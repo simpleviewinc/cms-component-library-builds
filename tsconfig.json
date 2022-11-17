@@ -21,5 +21,14 @@
       }
     ]
   },
-  "include" : ["src"],
+  "include": [
+    "src",
+    "jest.config.ts",
+    "jest.setup.ts",
+    "__MOCKS__/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }

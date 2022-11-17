@@ -64,26 +64,29 @@
 
 - `storybook`: Starts up Storybook
 - `build-storybook`: Builds storybook for production (GitHub Pages)
+- `code-quality`: Run type-check, lint, prettier, and tests
+- `type-check`: Run TypeScript against all code to check for type errors
+- `lint`: Lint all code, fix anything that can be fixed by `eslint` in the process
+- `lint:ci`: Lint all code, only print out errors
+- `prettier`: Format all code, overwrite files
+- `prettier:ci`: Check code formatting
 - `test`: Run all tests
-- `coverage`: Run all tests and generage a coverage report
-- `lint`: Lint all code, only print out errors
-- `link:fix` Lint all code, fix anything that can be fixed by `eslint` in the process
 
 ## Structure
 
 - `.storybook`: Configuration for Storybook
-- `__mocks__`: Jest mocks, used to stub out API or filesystem calls - [Learn More](https://jestjs.io/docs/manual-mocks)
+- `__MOCKS__`: Jest mocks, used to stub out API or filesystem calls - [Learn More](https://jestjs.io/docs/manual-mocks)
 - `src`: Main source code path
   - `components`: React components and their corresponding CSS files
-    - `ComponentName/__TESTS__/*.spec.js`: Tests for `ComponentName` component (More on tests below)
+    - `ComponentName/__TESTS__/*.spec.tsx`: Tests for `ComponentName` component (More on tests below)
   - `stories`: Storybook components (More on stories below)
   - `styles`: Global CSS files
     - `reboot.css`: Cross-browser default styles reboot
     - `swatches.css`: Global CSS variables (formerly `variables.css`)
 - `.eslintrc.yml`: ESLint configuration
 - `.prettierrc`: Prettier configuration
-- `babel.config.js`: Babel configuration for Jest
-- `jest.config.js`: Jest configuration
+- `jest.config.ts`: Jest configuration
+- `jest.setup.ts`: Jest setup (runs before all tests)
 
 ## Unit Testing
 
