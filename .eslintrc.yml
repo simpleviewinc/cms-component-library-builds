@@ -26,6 +26,7 @@ extends:
   - plugin:jsx-a11y/recommended
   - plugin:testing-library/react
   - prettier
+  - plugin:storybook/recommended
 plugins:
   - '@typescript-eslint'
   - react

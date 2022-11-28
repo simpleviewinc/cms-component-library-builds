@@ -1,3 +1,4 @@
+/* eslint-disable import/prefer-default-export */
 import './header.css';
 
 import React from 'react';

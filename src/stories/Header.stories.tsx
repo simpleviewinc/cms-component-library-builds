@@ -1,3 +1,4 @@
+/* eslint-disable react/function-component-definition */
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 

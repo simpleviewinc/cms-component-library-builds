@@ -1,3 +1,6 @@
+/* eslint-disable react/no-unescaped-entities */
+/* eslint-disable react/function-component-definition */
+/* eslint-disable import/prefer-default-export */
 import './page.css';
 
 import React from 'react';

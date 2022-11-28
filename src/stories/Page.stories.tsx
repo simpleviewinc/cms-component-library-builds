@@ -1,3 +1,5 @@
+/* eslint-disable testing-library/no-await-sync-query */
+/* eslint-disable react/function-component-definition */
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import { userEvent, within } from '@storybook/testing-library';
 import React from 'react';
