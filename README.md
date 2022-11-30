@@ -1,6 +1,6 @@
 # CMS Component Library
 
-[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=/story/introduction--page)
+[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=story/example-introduction--page)
 
 ## Quick Start
 
