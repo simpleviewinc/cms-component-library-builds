@@ -14,6 +14,7 @@ export default {
 } as ComponentMeta<typeof Button>;
 
 // More on component templates: https://storybook.js.org/docs/react/writing-stories/introduction#using-args
+// eslint-disable-next-line react/function-component-definition
 function Template(args: ButtonProps): ComponentStory<typeof Button> {
 	return <Button {...args} />;
 }
