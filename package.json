@@ -28,7 +28,7 @@
   },
   "homepage": "https://github.com/simpleviewinc/cms-component-library#readme",
   "peerDependencies": {
-    "next": "^13.0.3",
+    "next": "^12",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"
   },
@@ -53,7 +53,7 @@
     "eslint": "^8.27.0",
     "eslint-config-airbnb": "^19.0.4",
     "eslint-config-airbnb-typescript": "^17.0.0",
-    "eslint-config-next": "^13.0.3",
+    "eslint-config-next": "^12",
     "eslint-config-prettier": "^8.5.0",
     "eslint-plugin-import": "^2.26.0",
     "eslint-plugin-jsx-a11y": "^6.6.1",
@@ -68,7 +68,7 @@
     "jest": "^29.3.1",
     "jest-environment-jsdom": "^29.3.1",
     "lint-staged": "^13.0.3",
-    "next": "^13.0.3",
+    "next": "^12",
     "prettier": "^2.7.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
