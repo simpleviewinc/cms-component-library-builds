@@ -25,6 +25,8 @@
     "src",
     "jest.config.ts",
     "jest.setup.ts",
+    "modules.d.ts",
+    "babel.config.js",
     "__MOCKS__/*.ts"
   ],
   "exclude": [
