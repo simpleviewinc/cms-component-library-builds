@@ -4,7 +4,7 @@ import React from 'react';
 import { LinkProps } from '../../types/Link';
 import styles from './Link.module.css';
 
-const Link: React.FC<LinkProps> = ({
+const Link = ({
 	href,
 	as,
 	legacyBehavior,
@@ -16,7 +16,7 @@ const Link: React.FC<LinkProps> = ({
 	locale,
 	target,
 	children,
-}) => {
+}: LinkProps) => {
 	if (target && target !== '_self') {
 		return (
 			<a
