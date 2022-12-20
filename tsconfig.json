@@ -27,7 +27,8 @@
     "jest.setup.ts",
     "modules.d.ts",
     "babel.config.js",
-    "__MOCKS__/*.ts"
+    "__MOCKS__/*.ts",
+    ".storybook/*",
   ],
   "exclude": [
     "node_modules",

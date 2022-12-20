@@ -25,8 +25,8 @@ extends:
     - plugin:react-hooks/recommended
     - plugin:jsx-a11y/recommended
     - plugin:testing-library/react
-    - prettier
     - plugin:storybook/recommended
+    - prettier
 plugins:
     - '@typescript-eslint'
     - react
@@ -40,9 +40,6 @@ overrides:
       extends:
           - plugin:testing-library/react
 rules:
-    indent:
-        - error
-        - tab
     linebreak-style:
         - error
         - unix

@@ -13,5 +13,5 @@
 	"endOfLine": "lf",
 	"htmlWhitespaceSensitivity": "strict",
 	"proseWrap": "preserve",
-	"singleAttributePerLine": true,
+	"singleAttributePerLine": true
 }
