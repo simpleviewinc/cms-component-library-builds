@@ -4,20 +4,14 @@ import React from 'react';
 import { LinkProps } from '../../types/Link';
 import styles from './Link.module.css';
 
-const Link = (props: LinkProps) => {
-	const { href, children } = props;
-
+const Link = ({ children, ...props }: LinkProps) => {
 	if ('target' in props) {
-		const { target } = props;
+		const { href, target } = props;
 		if (target !== '_self') {
 			return (
 				<a
 					className={styles.link}
-					href={
-						typeof href === 'string'
-							? href
-							: href.toString()
-					}
+					href={href}
 					target={target}
 				>
 					{children}
@@ -30,7 +24,9 @@ const Link = (props: LinkProps) => {
 		<NextLink
 			className={styles.link}
 			{...props}
-		/>
+		>
+			{children}
+		</NextLink>
 	);
 };
 
