@@ -71,7 +71,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
 		styles.btn,
 		styles[variantClass],
 		styles[sizeClass],
-		...className.trim().split(' ').map((c) => styles[c]),
+		...(className.trim().split(' ').map((c) => styles[c]).filter((c) => c !== undefined)),
 	].join(' ').trim();
 
 	return (

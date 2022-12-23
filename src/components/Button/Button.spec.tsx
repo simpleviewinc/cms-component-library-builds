@@ -5,11 +5,12 @@ import Button, { LinkButtonSizes,LinkButtonStyleVariants } from './Button';
 
 // This is a test for the Button component
 describe('Button', () => {
-	// This is a test for the Button component
-	it('should render a button', () => {
-		// Arrange
+	// test that checks that the component renders
+	it('should render', () => {
 		// Act
+		render(<Button>test</Button>);
 		// Assert
+		expect(screen.getByRole('button')).toBeInTheDocument();
 	});
 });
 
@@ -91,16 +92,6 @@ it('should apply the onClick prop', () => {
 	expect(onClick).toHaveBeenCalled();
 });
 
-// test that checks that the className prop is applied
-it('should apply the className prop', () => {
-	// Arrange
-	const className = 'test-class';
-	// Act
-	render(<Button className={className}>test</Button>);
-	// Assert
-	expect(screen.getByRole('button')).toHaveClass(className);
-});
-
 // test that checks that the startIcon prop is applied
 it('should apply the startIcon prop', () => {
 	// Arrange
@@ -121,4 +112,26 @@ it('should apply the endIcon prop', () => {
 	const icon = screen.getByTestId('icon');
 	// Assert
 	expect(screen.getByRole('button')).toContainElement(icon);
+});
+
+// test that adds a couple classes and checks that they are applied
+it('should apply the className prop', () => {
+	// Arrange
+	const classes = ['text-class1', 'text-class2'];
+	const className = classes.join(' ');
+	// Act
+	render(<Button className={className}>test</Button>);
+	// Assert
+	expect(screen.getByRole('button')).toHaveClass(classes[0]);
+	expect(screen.getByRole('button')).toHaveClass(classes[1]);
+});
+
+// test that adds a class and checks that 'undefined' is not added
+it('should not add undefined to the className prop', () => {
+	// Arrange
+	const className = 'test-class';
+	// Act
+	render(<Button className={className}>test</Button>);
+	// Assert
+	expect(screen.getByRole('button')).not.toHaveClass('undefined');
 });
