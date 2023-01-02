@@ -1,5 +1,7 @@
 import React, { forwardRef } from 'react';
 
+import { SVComponentWithChildren } from '../types/shared';
+import { getClasses } from '../utils/componentLib';
 import styles from './Button.module.css';
 
 // TODO: Add support for tracking events
@@ -20,14 +22,6 @@ export enum LinkButtonSizes {
 
 export type ButtonProps = {
 	/**
-	 * The content of the button.
-	 */
-	children: React.ReactNode,
-	/**
-	 * The class name(s) to apply to the button.
-	 */
-	className?: string,
-	/**
 	 * Sets the visual size of the button.
 	 */
   size?: keyof typeof LinkButtonSizes,
@@ -45,7 +39,11 @@ export type ButtonProps = {
    * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
    */
   endIcon?: React.ReactElement,
-} & React.ButtonHTMLAttributes<HTMLButtonElement>;
+  /**
+   * The type of button to render.
+   */
+  type?: 'button' | 'submit' | 'reset',
+} & SVComponentWithChildren & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
  * The button component is used to trigger an action or event where the primary intention is not navigation.
@@ -57,25 +55,15 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
 	variant = 'primary',
 	startIcon,
 	endIcon,
+	type = 'button',
 	...props
 }, ref) {
 	const variantClass = LinkButtonStyleVariants[variant];
 	const sizeClass = LinkButtonSizes[size];
-	const classes = [
-		// Human-readable and user-defined class names
-		className,
-		'btn',
-		variantClass,
-		sizeClass,
-		// CSS Module class names
-		styles.btn,
-		styles[variantClass],
-		styles[sizeClass],
-		...(className.trim().split(' ').map((c) => styles[c]).filter((c) => c !== undefined)),
-	].join(' ').trim();
+	const classes = getClasses({ classes: ['btn', variantClass, sizeClass, ...className.trim().split(' ')], cssModules: [styles] });
 
 	return (
-		<button ref={ref} className={classes} type="button" {...props}>
+		<button ref={ref} className={classes} type={type} {...props}>
 			{startIcon}
 			<span>{children}</span>
 			{endIcon}
