@@ -39,10 +39,6 @@ export type ButtonProps = {
    * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
    */
   endIcon?: React.ReactElement,
-  /**
-   * The type of button to render.
-   */
-  type?: 'button' | 'submit' | 'reset',
 } & SVComponentWithChildren & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
@@ -55,7 +51,6 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
 	variant = 'primary',
 	startIcon,
 	endIcon,
-	type = 'button',
 	...props
 }, ref) {
 	const variantClass = LinkButtonStyleVariants[variant];
@@ -63,7 +58,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
 	const classes = getClasses({ classes: ['btn', variantClass, sizeClass, ...className.trim().split(' ')], cssModules: [styles] });
 
 	return (
-		<button ref={ref} className={classes} type={type} {...props}>
+		<button ref={ref} className={classes} {...props}>
 			{startIcon}
 			<span>{children}</span>
 			{endIcon}

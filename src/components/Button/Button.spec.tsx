@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import Button, { LinkButtonSizes,LinkButtonStyleVariants } from './Button';
+import Button, { LinkButtonSizes, LinkButtonStyleVariants } from './Button';
 
 // This is a test for the Button component
 describe('Button', () => {
@@ -138,4 +138,3 @@ describe('Button', () => {
 	});
 
 });
-
