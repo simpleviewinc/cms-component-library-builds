@@ -2,7 +2,7 @@ import './Text.module.css';
 
 import React, { forwardRef } from 'react';
 
-enum TextStyleVariants {
+export enum TextStyleVariants {
 	heading1 = 'text-heading1',
 	heading2 = 'text-heading2',
 	heading3 = 'text-heading3',
@@ -15,23 +15,20 @@ enum TextStyleVariants {
 
 export interface TextProps extends React.HTMLAttributes<HTMLElement> {
 	as?: React.ElementType;
-	variant?: typeof TextStyleVariants;
+	variant?: TextStyleVariants;
 	children?: React.ReactNode;
-	className?: string;
 }
 
 const Text = forwardRef<HTMLLIElement, TextProps>(function Text(
-	props,
-	ref,
-) {
-	const {
+	{
 		as: Component = 'p',
-		variant = 'body1',
+		variant = TextStyleVariants.body1,
 		children,
 		className,
 		...extraProps
-	} = props;
-
+	},
+	ref,
+) {
 	return (
 		<Component
 			ref={ref}
