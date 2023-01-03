@@ -9,16 +9,8 @@ import Button, {
 
 // This is a test for the Button component
 describe('Button', () => {
-	// test that checks that the component renders
-	it('should render', () => {
-		// Act
-		render(<Button>test</Button>);
-		// Assert
-		expect(screen.getByRole('button')).toBeInTheDocument();
-	});
-
 	// test that checks that children are rendered
-	it('should render children', () => {
+	it('should render w/ children', () => {
 		// Arrange
 		const children = 'Hello World';
 		// Act
@@ -29,91 +21,54 @@ describe('Button', () => {
 
 	// test that checks that the variant prop is applied
 	it('should apply the variant prop', () => {
+		const variants = Object.keys(
+			LinkButtonStyleVariants,
+		) as (keyof typeof LinkButtonStyleVariants)[];
 		// Act
 		render(
 			<>
-				<Button
-					variant='primary'
-					data-testid='primary'
-				>
-					test
-				</Button>
-				<Button
-					variant='secondary'
-					data-testid='secondary'
-				>
-					test
-				</Button>
-				<Button
-					variant='tertiary'
-					data-testid='tertiary'
-				>
-					test
-				</Button>
-				<Button
-					variant='link'
-					data-testid='link'
-				>
-					test
-				</Button>
-				<Button
-					variant='inherit'
-					data-testid='inherit'
-				>
-					test
-				</Button>
+				{variants.map((variant) => (
+					<Button
+						variant={variant}
+						data-testid={variant}
+						key={variant}
+					>
+						test
+					</Button>
+				))}
 			</>,
 		);
 
-		const primary = screen.getByTestId('primary');
-		const secondary = screen.getByTestId('secondary');
-		const tertiary = screen.getByTestId('tertiary');
-		const link = screen.getByTestId('link');
-		const inherit = screen.getByTestId('inherit');
-
-		// Assert
-		expect(primary).toHaveClass(LinkButtonStyleVariants.primary);
-		expect(secondary).toHaveClass(
-			LinkButtonStyleVariants.secondary,
-		);
-		expect(tertiary).toHaveClass(LinkButtonStyleVariants.tertiary);
-		expect(link).toHaveClass(LinkButtonStyleVariants.link);
-		expect(inherit).toHaveClass(LinkButtonStyleVariants.inherit);
+		variants.forEach((variant) => {
+			const btn = screen.getByTestId(variant);
+			expect(btn).toHaveClass(LinkButtonStyleVariants[variant]);
+		});
 	});
 
 	// test that checks that the size prop is applied
 	it('should apply the size prop', () => {
+		const sizes = Object.keys(
+			LinkButtonSizes,
+		) as (keyof typeof LinkButtonSizes)[];
 		// Act
 		render(
 			<>
-				<Button
-					size='small'
-					data-testid='small'
-				>
-					test
-				</Button>
-				<Button
-					size='medium'
-					data-testid='medium'
-				>
-					test
-				</Button>
-				<Button
-					size='large'
-					data-testid='large'
-				>
-					test
-				</Button>
+				{sizes.map((size) => (
+					<Button
+						size={size}
+						data-testid={size}
+						key={size}
+					>
+						test
+					</Button>
+				))}
 			</>,
 		);
 
-		const small = screen.getByTestId('small');
-		const medium = screen.getByTestId('medium');
-		const large = screen.getByTestId('large');
-		// Assert
-		expect(small).toHaveClass(LinkButtonSizes.small);
-		expect(medium).toHaveClass(LinkButtonSizes.medium);
-		expect(large).toHaveClass(LinkButtonSizes.large);
+		sizes.forEach((size) => {
+			const btn = screen.getByTestId(size);
+			expect(btn).toHaveClass(LinkButtonSizes[size]);
+		});
 	});
 
 	// test that checks that the disabled prop is applied
