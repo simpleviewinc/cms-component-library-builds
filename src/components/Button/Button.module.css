@@ -1,5 +1,8 @@
 @layer elements.atoms.button {
-	@layer base, variants, sizes, states;
+	@layer base,
+	variants,
+	sizes,
+	states;
 
 	@layer base {
 		:where(.btn) {

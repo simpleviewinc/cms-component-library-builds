@@ -1,4 +1,4 @@
-export function getClasses({ classes, cssModules }: { classes: string[], cssModules: Record<string, unknown>[]}) {
+export function getClasses({ classes, cssModules }: { classes: string[], cssModules: Record<string, unknown>[] }) {
 	let cssModuleClasses: string[] = [];
 	if (cssModules.length) {
 		cssModuleClasses = cssModules.map((cssModule) => {

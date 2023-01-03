@@ -8,10 +8,10 @@ import styles from './Button.module.css';
 
 export enum LinkButtonStyleVariants {
 	primary = 'btn-primary',
-  secondary = 'btn-secondary',
-  tertiary = 'btn-tertiary',
-  link = 'btn-link',
-  inherit = 'btn-inherit',
+	secondary = 'btn-secondary',
+	tertiary = 'btn-tertiary',
+	link = 'btn-link',
+	inherit = 'btn-inherit',
 }
 
 export enum LinkButtonSizes {
@@ -24,21 +24,21 @@ export type ButtonProps = {
 	/**
 	 * Sets the visual size of the button.
 	 */
-  size?: keyof typeof LinkButtonSizes,
-  /**
-   * Set the visual style of the button; these variants are shared with the `Link` component.
-   *
-   * `inherit` - This variant will inherit all the styles of its parent.
-   */
-  variant?: keyof typeof LinkButtonStyleVariants,
-  /**
-   * Takes an HTML element or React Element that renders out an icon and prepends it to the `children`.
-   */
-  startIcon?: React.ReactElement,
-  /**
-   * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
-   */
-  endIcon?: React.ReactElement,
+	size?: keyof typeof LinkButtonSizes,
+	/**
+	 * Set the visual style of the button; these variants are shared with the `Link` component.
+	 *
+	 * `inherit` - This variant will inherit all the styles of its parent.
+	 */
+	variant?: keyof typeof LinkButtonStyleVariants,
+	/**
+	 * Takes an HTML element or React Element that renders out an icon and prepends it to the `children`.
+	 */
+	startIcon?: React.ReactElement,
+	/**
+	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
+	 */
+	endIcon?: React.ReactElement,
 } & SVComponentWithChildren & React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
