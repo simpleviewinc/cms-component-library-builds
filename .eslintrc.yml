@@ -136,3 +136,5 @@ rules:
         - always
     no-underscore-dangle:
         - off
+    react/button-has-type:
+        - off
