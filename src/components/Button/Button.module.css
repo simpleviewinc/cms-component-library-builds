@@ -109,13 +109,13 @@
 	}
 
 	@layer states {
-		:where(.btn[disabled], .btn[aria-disabled="true"]) {
+		:where(.btn[disabled], .btn[aria-disabled='true']) {
 			/* tbd */
 			opacity: 50%;
 			cursor: not-allowed;
 		}
 
-		:where(.btn:not([disabled], [aria-disabled="true"]):active, .btn:not([disabled], [aria-disabled="true"])[aria-pressed="true"]) {
+		:where(.btn:not([disabled], [aria-disabled='true']):active, .btn:not([disabled], [aria-disabled='true'])[aria-pressed='true']) {
 			/* tbd */
 			--bg-color: var(--bg-color-hover);
 			--text-color: var(--text-color-hover);
@@ -128,7 +128,7 @@
 		}
 
 		@media (hover) {
-			:where(.btn:not([disabled], [aria-disabled="true"]):hover, .btn:not([disabled], [aria-disabled="true"]).btn-hover) {
+			:where(.btn:not([disabled], [aria-disabled='true']):hover, .btn:not([disabled], [aria-disabled='true']).btn-hover) {
 				/* tbd */
 				--bg-color: var(--bg-color-hover);
 				--text-color: var(--text-color-hover);

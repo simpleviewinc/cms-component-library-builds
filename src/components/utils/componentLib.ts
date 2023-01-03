@@ -1,9 +1,17 @@
-export function getClasses({ classes, cssModules }: { classes: string[], cssModules: Record<string, unknown>[] }) {
+export function getClasses({
+	classes,
+	cssModules,
+}: {
+	classes: string[];
+	cssModules: Record<string, unknown>[];
+}) {
 	let cssModuleClasses: string[] = [];
 	if (cssModules.length) {
-		cssModuleClasses = cssModules.map((cssModule) => {
-			return classes.map((className) => cssModule[className]);
-		}).flat() as string[];
+		cssModuleClasses = cssModules
+			.map((cssModule) => {
+				return classes.map((className) => cssModule[className]);
+			})
+			.flat() as string[];
 	}
 	return [...classes, ...cssModuleClasses].join(' ');
 }

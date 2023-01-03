@@ -24,46 +24,64 @@ export type ButtonProps = {
 	/**
 	 * Sets the visual size of the button.
 	 */
-	size?: keyof typeof LinkButtonSizes,
+	size?: keyof typeof LinkButtonSizes;
 	/**
 	 * Set the visual style of the button; these variants are shared with the `Link` component.
 	 *
 	 * `inherit` - This variant will inherit all the styles of its parent.
 	 */
-	variant?: keyof typeof LinkButtonStyleVariants,
+	variant?: keyof typeof LinkButtonStyleVariants;
 	/**
 	 * Takes an HTML element or React Element that renders out an icon and prepends it to the `children`.
 	 */
-	startIcon?: React.ReactElement,
+	startIcon?: React.ReactElement;
 	/**
 	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
 	 */
-	endIcon?: React.ReactElement,
-} & SVComponentWithChildren & React.ButtonHTMLAttributes<HTMLButtonElement>;
+	endIcon?: React.ReactElement;
+} & SVComponentWithChildren &
+	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
  * The button component is used to trigger an action or event where the primary intention is not navigation.
  */
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
-	children,
-	className = '',
-	size = 'medium',
-	variant = 'primary',
-	startIcon,
-	endIcon,
-	...props
-}, ref) {
-	const variantClass = LinkButtonStyleVariants[variant];
-	const sizeClass = LinkButtonSizes[size];
-	const classes = getClasses({ classes: ['btn', variantClass, sizeClass, ...className.trim().split(' ')], cssModules: [styles] });
+const Button = forwardRef<HTMLButtonElement, ButtonProps>(
+	function Button(
+		{
+			children,
+			className = '',
+			size = 'medium',
+			variant = 'primary',
+			startIcon,
+			endIcon,
+			...props
+		},
+		ref,
+	) {
+		const variantClass = LinkButtonStyleVariants[variant];
+		const sizeClass = LinkButtonSizes[size];
+		const classes = getClasses({
+			classes: [
+				'btn',
+				variantClass,
+				sizeClass,
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
-	return (
-		<button ref={ref} className={classes} {...props}>
-			{startIcon}
-			<span>{children}</span>
-			{endIcon}
-		</button>
-	);
-});
+		return (
+			<button
+				ref={ref}
+				className={classes}
+				{...props}
+			>
+				{startIcon}
+				<span>{children}</span>
+				{endIcon}
+			</button>
+		);
+	},
+);
 
 export default Button;

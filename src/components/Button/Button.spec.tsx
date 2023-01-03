@@ -2,7 +2,10 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import Button, { LinkButtonSizes, LinkButtonStyleVariants } from './Button';
+import Button, {
+	LinkButtonSizes,
+	LinkButtonStyleVariants,
+} from './Button';
 
 // This is a test for the Button component
 describe('Button', () => {
@@ -29,12 +32,37 @@ describe('Button', () => {
 		// Act
 		render(
 			<>
-				<Button variant="primary" data-testid="primary">test</Button>
-				<Button variant="secondary" data-testid="secondary">test</Button>
-				<Button variant="tertiary" data-testid="tertiary">test</Button>
-				<Button variant="link" data-testid="link">test</Button>
-				<Button variant="inherit" data-testid="inherit">test</Button>
-			</>
+				<Button
+					variant='primary'
+					data-testid='primary'
+				>
+					test
+				</Button>
+				<Button
+					variant='secondary'
+					data-testid='secondary'
+				>
+					test
+				</Button>
+				<Button
+					variant='tertiary'
+					data-testid='tertiary'
+				>
+					test
+				</Button>
+				<Button
+					variant='link'
+					data-testid='link'
+				>
+					test
+				</Button>
+				<Button
+					variant='inherit'
+					data-testid='inherit'
+				>
+					test
+				</Button>
+			</>,
 		);
 
 		const primary = screen.getByTestId('primary');
@@ -45,7 +73,9 @@ describe('Button', () => {
 
 		// Assert
 		expect(primary).toHaveClass(LinkButtonStyleVariants.primary);
-		expect(secondary).toHaveClass(LinkButtonStyleVariants.secondary);
+		expect(secondary).toHaveClass(
+			LinkButtonStyleVariants.secondary,
+		);
 		expect(tertiary).toHaveClass(LinkButtonStyleVariants.tertiary);
 		expect(link).toHaveClass(LinkButtonStyleVariants.link);
 		expect(inherit).toHaveClass(LinkButtonStyleVariants.inherit);
@@ -56,10 +86,25 @@ describe('Button', () => {
 		// Act
 		render(
 			<>
-				<Button size="small" data-testid="small">test</Button>
-				<Button size="medium" data-testid="medium">test</Button>
-				<Button size="large" data-testid="large">test</Button>
-			</>
+				<Button
+					size='small'
+					data-testid='small'
+				>
+					test
+				</Button>
+				<Button
+					size='medium'
+					data-testid='medium'
+				>
+					test
+				</Button>
+				<Button
+					size='large'
+					data-testid='large'
+				>
+					test
+				</Button>
+			</>,
 		);
 
 		const small = screen.getByTestId('small');
@@ -96,7 +141,7 @@ describe('Button', () => {
 	// test that checks that the startIcon prop is applied
 	it('should apply the startIcon prop', () => {
 		// Arrange
-		const startIcon = <b data-testid="icon">startIcon</b>;
+		const startIcon = <b data-testid='icon'>startIcon</b>;
 		// Act
 		render(<Button startIcon={startIcon}>test</Button>);
 		const icon = screen.getByTestId('icon');
@@ -107,7 +152,7 @@ describe('Button', () => {
 	// test that checks that the endIcon prop is applied
 	it('should apply the endIcon prop', () => {
 		// Arrange
-		const endIcon = <b data-testid="icon">endIcon</b>;
+		const endIcon = <b data-testid='icon'>endIcon</b>;
 		// Act
 		render(<Button endIcon={endIcon}>test</Button>);
 		const icon = screen.getByTestId('icon');
@@ -136,5 +181,4 @@ describe('Button', () => {
 		// Assert
 		expect(screen.getByRole('button')).not.toHaveClass('undefined');
 	});
-
 });
