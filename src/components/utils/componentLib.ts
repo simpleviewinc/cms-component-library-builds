@@ -9,7 +9,9 @@ export function getClasses({
 	if (cssModules.length) {
 		cssModuleClasses = cssModules
 			.map((cssModule) => {
-				return classes.map((className) => cssModule[className]);
+				return classes
+					.map((className) => cssModule[className])
+					.filter((c) => c !== undefined);
 			})
 			.flat() as string[];
 	}
