@@ -19,7 +19,7 @@ export interface TextProps extends React.HTMLAttributes<HTMLElement> {
 	children?: React.ReactNode;
 }
 
-const Text = forwardRef<HTMLLIElement, TextProps>(function Text(
+const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	{
 		as: Component = 'p',
 		variant = TextStyleVariants.body1,
