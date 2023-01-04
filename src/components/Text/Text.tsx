@@ -1,6 +1,8 @@
-import './Text.module.css';
-
 import React, { forwardRef } from 'react';
+import { SVComponentWithChildren } from '../types/shared';
+
+import { getClasses } from '../utils/componentLib';
+import styles from './Text.module.css';
 
 export enum TextStyleVariants {
 	heading1 = 'text-heading1',
@@ -13,26 +15,39 @@ export enum TextStyleVariants {
 	body2 = 'text-body2',
 }
 
-export interface TextProps extends React.HTMLAttributes<HTMLElement> {
+// export interface TextProps extends React.HTMLAttributes<HTMLElement> {
+// 	as?: React.ElementType;
+// 	variant?: keyof typeof TextStyleVariants;
+// 	children?: React.ReactNode;
+// }
+
+export type TextProps = {
 	as?: React.ElementType;
-	variant?: TextStyleVariants;
+	variant?: keyof typeof TextStyleVariants;
 	children?: React.ReactNode;
-}
+} & SVComponentWithChildren &
+	React.HTMLAttributes<HTMLElement>;
 
 const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	{
 		as: Component = 'p',
-		variant = TextStyleVariants.body1,
+		variant = 'body1',
 		children,
-		className,
+		className = '',
 		...extraProps
 	},
 	ref,
 ) {
+	const variantClass = TextStyleVariants[variant];
+	const classes = getClasses({
+		classes: ['text', variantClass, ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
 	return (
 		<Component
 			ref={ref}
-			className={`text ${variant} ${className}`}
+			className={classes}
 			{...extraProps}
 		>
 			{children}

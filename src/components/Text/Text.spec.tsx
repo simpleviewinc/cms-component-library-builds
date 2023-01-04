@@ -22,7 +22,7 @@ describe('Text', () => {
 			<>
 				{variants.map((variant) => (
 					<Text
-						variant={variant as TextStyleVariants}
+						variant={variant}
 						data-testid={variant}
 						key={variant}
 					>
