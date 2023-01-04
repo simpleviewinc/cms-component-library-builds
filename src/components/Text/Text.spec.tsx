@@ -5,7 +5,7 @@ import React from 'react';
 import Text, { TextStyleVariants } from './Text';
 
 describe('Text', () => {
-	it('should render', () => {
+	it('should render children', () => {
 		const children = 'Lorem ipsum';
 
 		render(<Text>{children}</Text>);
