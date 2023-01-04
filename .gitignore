@@ -4,3 +4,4 @@ storybook-static
 docs-build
 docs
 tsconfig.tsbuildinfo
+.DS_Store
