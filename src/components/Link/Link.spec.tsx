@@ -5,7 +5,7 @@ import Link from './Link';
 
 describe('Link', () => {
 	it('renders children', () => {
-		render(<Link href='/'>Test Link</Link>);
+		render(<Link to={{ url: '/' }}>Test Link</Link>);
 
 		const link = screen.getByText('Test Link');
 		expect(link).toBeInTheDocument();
@@ -13,12 +13,7 @@ describe('Link', () => {
 
 	it('handles target attribute', async () => {
 		render(
-			<Link
-				target='_blank'
-				href='/'
-			>
-				Test Link
-			</Link>,
+			<Link to={{ url: '/', target: '_blank' }}>Test Link</Link>,
 		);
 
 		const link = screen.getByText('Test Link');

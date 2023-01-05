@@ -3,7 +3,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
-import Link from '../components/Link';
+import Link from '.';
 
 export default {
 	title: 'Atoms',
@@ -17,6 +17,8 @@ const Template: ComponentStory<typeof Link> = (args) => {
 
 export const SimpleLink = Template.bind({});
 SimpleLink.args = {
-	href: '/',
+	to: {
+		url: '/',
+	},
 	children: 'This is a link',
 };
