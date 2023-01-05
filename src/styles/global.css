@@ -1,0 +1,29 @@
+@layer reset, swatches, base, elements, layouts;
+@layer swatches {
+	@layer library, theme;
+}
+@layer elements {
+	@layer atoms, molecules, widgets;
+}
+@layer layouts {
+	@layer containers, panels, pages;
+}
+
+@import url('./normalize.css');
+@import url('./open-props.css');
+
+@layer base {
+	:where(h1, h2, h3, h4, h5, h6) {
+		margin: 0;
+		font-weight: inherit;
+		line-height: inherit;
+	}
+
+	:where(b, strong) {
+		font-weight: var(--font-weight-7);
+	}
+
+	:where(i, em) {
+		font-style: italic;
+	}
+}
