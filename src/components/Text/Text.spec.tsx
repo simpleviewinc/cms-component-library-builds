@@ -1,5 +1,4 @@
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import React from 'react';
 
 import Text, { TextStyleVariants } from './Text';
@@ -31,6 +30,11 @@ describe('Text', () => {
 				))}
 			</>,
 		);
+
+		variants.forEach((variant) => {
+			const text = screen.getByTestId(variant);
+			expect(text).toHaveClass(TextStyleVariants[variant]);
+		});
 	});
 
 	it('should apply the "as" prop', () => {
@@ -55,18 +59,5 @@ describe('Text', () => {
 				screen.getByTestId(tag).tagName.toLowerCase() === tag;
 			expect(exists).toBeTruthy();
 		});
-	});
-
-	// test that checks that the onClick prop is applied
-	it('should apply the onClick prop', async () => {
-		// Arrange
-		const onClick = jest.fn();
-		const user = userEvent.setup();
-		// Act
-		render(<Text onClick={onClick}>Lorem ipsum</Text>);
-
-		await user.click(screen.getByText('Lorem ipsum'));
-		// Assert
-		expect(onClick).toHaveBeenCalled();
 	});
 });

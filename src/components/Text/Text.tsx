@@ -16,12 +16,21 @@ export enum TextStyleVariants {
 }
 
 export type TextProps = {
+	/**
+	 * Sets the html tag to be used for the root.
+	 */
 	as?: React.ElementType;
+	/**
+	 * Sets the visual size of the text.
+	 */
 	variant?: keyof typeof TextStyleVariants;
-	children?: React.ReactNode;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The text component is used to render text
+ * and paragraphs
+ */
 const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	{
 		as: Component = 'p',
