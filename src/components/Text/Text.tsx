@@ -15,12 +15,6 @@ export enum TextStyleVariants {
 	body2 = 'text-body2',
 }
 
-// export interface TextProps extends React.HTMLAttributes<HTMLElement> {
-// 	as?: React.ElementType;
-// 	variant?: keyof typeof TextStyleVariants;
-// 	children?: React.ReactNode;
-// }
-
 export type TextProps = {
 	as?: React.ElementType;
 	variant?: keyof typeof TextStyleVariants;
