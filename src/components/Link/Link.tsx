@@ -22,7 +22,7 @@ export type AnchorLinkAsset = {
 
 export type NextLinkAsset = {
 	url: InternalLinkUrl;
-	target?: never;
+	target?: '_self';
 };
 
 export type LinkAsset = NonNullable<AnchorLinkAsset | NextLinkAsset>;
@@ -45,7 +45,7 @@ export type AnchorProps = {
 export type CustomNextLinkProps = {
 	to: NextLinkAsset;
 	variant?: keyof typeof LinkButtonStyleVariants;
-	target?: never;
+	target?: '_self';
 	href?: never;
 	as?: NextLinkProps['as'];
 	replace?: NextLinkProps['replace'];
@@ -63,9 +63,16 @@ export type LinkProps = NonNullable<CustomNextLinkProps | AnchorProps> &
 const Link = ({ children, to, ...props }: LinkProps) => {
 	const { url } = to;
 
-	const isExternal = url.startsWith('http');
+	const isExternal = url.startsWith('http') || url.startsWith('//');
 
-	if ('target' in to || 'target' in props || isExternal) {
+	let isTargetSelf = true;
+	if ('target' in props) {
+		isTargetSelf = props.target === '_self';
+	} else if ('target' in to) {
+		isTargetSelf = to.target === '_self';
+	}
+
+	if (!isTargetSelf || isExternal) {
 		return (
 			<a
 				className={styles.link}
