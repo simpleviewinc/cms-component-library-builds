@@ -28,8 +28,8 @@ export type ImageSizes = {
 };
 
 export type SVAssetType = {
-	asset?: ImageAsset; // this will take precedence over 'src' if both are set
-	src?: string;
+	asset: ImageAsset; // this will take precedence over 'src' if both are set
+	src: string;
 };
 
 export type ImageProps = {
