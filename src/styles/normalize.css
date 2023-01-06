@@ -121,12 +121,10 @@
 
 	:where(h1) {
 		font-size: var(--font-size-8);
-		max-inline-size: var(--size-header-1);
 	}
 
 	:where(h2) {
 		font-size: var(--font-size-6);
-		max-inline-size: var(--size-header-2);
 	}
 
 	:where(h3) {
@@ -139,10 +137,6 @@
 
 	:where(h5) {
 		font-size: var(--font-size-3);
-	}
-
-	:where(h3, h4, h5, h6, dt) {
-		max-inline-size: var(--size-header-3);
 	}
 
 	:where(p, ul, ol, dl, h6) {
@@ -274,14 +268,6 @@
 		padding-inline-start: var(--size-2);
 	}
 
-	:where(li, dd, figcaption) {
-		max-inline-size: var(--size-content-2);
-	}
-
-	:where(p) {
-		max-inline-size: var(--size-content-3);
-	}
-
 	:where(dt, summary) {
 		font-weight: var(--font-weight-7);
 	}
@@ -292,7 +278,6 @@
 
 	:where(small) {
 		font-size: max(0.5em, var(--font-size-0));
-		max-inline-size: var(--size-content-1);
 	}
 
 	:where(hr) {
@@ -318,7 +303,6 @@
 	:where(blockquote) {
 		display: grid;
 		gap: var(--size-3);
-		max-inline-size: var(--size-content-2);
 		padding-block: var(--size-3);
 		padding-inline: var(--size-4);
 	}
