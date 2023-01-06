@@ -30,7 +30,6 @@
     "__MOCKS__/*.ts",
     ".storybook/*",
     "next.config.js",
-    "pages/*.tsx",
   ],
   "exclude": [
     "node_modules",
