@@ -1,5 +1,6 @@
 import React from 'react';
 import Image, { ImageProps as NextImageProps } from 'next/future/image';
+import { RequireAtLeastOne } from '../types/shared';
 
 export type CloudinaryResource = {
 	getThumbnailUrl: (configObj: {
@@ -8,7 +9,7 @@ export type CloudinaryResource = {
 		width?: number;
 		height?: number;
 		fetch_format?: string;
-		sv?: { gravity: string };
+		sv?: { [index: string]: string };
 	}) => string;
 	[index: string | number | symbol]: unknown;
 };
@@ -22,13 +23,19 @@ export type ImageSizes = {
 	mobile: string;
 };
 
-export type ImageProps = {
-	imageSizes?: ImageSizes;
+export type SVAssetType = {
 	asset?: ImageAsset; // this will take precedence over 'src' if both are set
 	src?: string;
-	alt?: string;
+};
+
+export type ImageProps = {
+	imageSizes?: ImageSizes;
 	imageFormat?: string;
-} & Omit<NextImageProps, 'src' | 'sizes' | 'alt'>;
+	alt?: string;
+	crop?: string;
+	sv?: { [index: string]: string };
+} & Omit<NextImageProps, 'src' | 'sizes' | 'alt'> &
+	RequireAtLeastOne<SVAssetType, 'asset' | 'src'>;
 
 /*
     Example of imageSizes object:
@@ -52,36 +59,17 @@ export type ImageProps = {
     For more info, see this doc (under attributes > sizes): https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-sizes
 */
 
-const cloudinarySettings = {
-	crop: 'fill',
-	sv: { gravity: 'focalPoint' },
-};
-
-function getOtherProps(props: ImageProps) {
-	const otherProps = {
-		...props,
-	};
-
-	delete otherProps.alt;
-	delete otherProps.asset;
-	delete otherProps.imageFormat;
-	delete otherProps.imageSizes;
-	delete otherProps.loading;
-	delete otherProps.quality;
-	delete otherProps.src;
-
-	return otherProps;
-}
-
 const SVImage = ({ ...props }: ImageProps) => {
+	const altText = props.alt || '';
 	const imageUrl = props.asset
 		? props.asset.resource.getThumbnailUrl({
-				...cloudinarySettings,
 				width: 1920,
 				quality: Number(props.quality || 65),
 				fetch_format: props.imageFormat || 'jpg',
+				crop: props.crop || 'fill',
+				sv: props.sv || { gravity: 'focalPoint' },
 		  })
-		: props.src; // TODO: default to default image
+		: props.src;
 	const imageSizes = props.imageSizes
 		? Object.keys(props.imageSizes)
 				.map((size) => {
@@ -92,18 +80,17 @@ const SVImage = ({ ...props }: ImageProps) => {
 				})
 				.join(', ')
 		: undefined;
-	const otherProps = getOtherProps(props);
 
 	return (
 		<Image
 			src={imageUrl!}
-			alt={props.alt || ''}
+			alt={altText}
 			sizes={imageSizes}
 			quality={100}
 			loading={
 				props.loading !== undefined ? props.loading : 'lazy'
 			}
-			{...otherProps}
+			{...props}
 		/>
 	);
 };
