@@ -12,13 +12,16 @@ export enum LinkButtonStyleVariants {
 	link = 'btn-link',
 }
 
+export type ExternalLinkUrl = `http${string}` | `//${string}`;
+export type InternalLinkUrl = `/${string}` | `#${string}`;
+
 export type AnchorLinkAsset = {
-	url: string;
+	url: ExternalLinkUrl | InternalLinkUrl;
 	target?: '_self' | '_blank' | '_parent' | '_top';
 };
 
 export type NextLinkAsset = {
-	url: string;
+	url: InternalLinkUrl;
 	target?: never;
 };
 
