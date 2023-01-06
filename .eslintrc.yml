@@ -52,6 +52,8 @@ rules:
         - always
     no-console:
         - error
+    no-var-requires:
+        - off
     import/extensions:
         - off
     no-plusplus:

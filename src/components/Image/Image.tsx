@@ -1,6 +1,7 @@
 import React from 'react';
 import Image, { ImageProps as NextImageProps } from 'next/future/image';
 import { RequireAtLeastOne } from '../types/shared';
+import styles from './Image.module.css';
 
 export type CloudinaryResource = {
 	getThumbnailUrl: (configObj: {
@@ -10,12 +11,15 @@ export type CloudinaryResource = {
 		height?: number;
 		fetch_format?: string;
 		sv?: { [index: string]: string };
+		[index: string | number | symbol]: unknown;
 	}) => string;
 	[index: string | number | symbol]: unknown;
 };
 
 export type ImageAsset = {
 	resource: CloudinaryResource;
+	crop?: string;
+	sv?: { [index: string]: string };
 };
 
 export type ImageSizes = {
@@ -32,8 +36,7 @@ export type ImageProps = {
 	imageSizes?: ImageSizes;
 	imageFormat?: string;
 	alt?: string;
-	crop?: string;
-	sv?: { [index: string]: string };
+	className?: string;
 } & Omit<NextImageProps, 'src' | 'sizes' | 'alt'> &
 	RequireAtLeastOne<SVAssetType, 'asset' | 'src'>;
 
@@ -66,8 +69,8 @@ const SVImage = ({ ...props }: ImageProps) => {
 				width: 1920,
 				quality: Number(props.quality || 65),
 				fetch_format: props.imageFormat || 'jpg',
-				crop: props.crop || 'fill',
-				sv: props.sv || { gravity: 'focalPoint' },
+				crop: props.asset.crop || 'fill',
+				sv: props.asset.sv || { gravity: 'focalPoint' },
 		  })
 		: props.src;
 	const imageSizes = props.imageSizes
@@ -80,9 +83,11 @@ const SVImage = ({ ...props }: ImageProps) => {
 				})
 				.join(', ')
 		: undefined;
+	const classes = [props.className, styles.image].filter((c) => c);
 
 	return (
 		<Image
+			className={classes.join(' ')}
 			src={imageUrl!}
 			alt={altText}
 			sizes={imageSizes}
