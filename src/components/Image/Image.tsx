@@ -20,7 +20,7 @@ export type ImageAsset = {
 	alt_text?: string;
 };
 
-type ImageSourceAspect = {
+export type ImageSourceAspect = {
 	width: number;
 	height: number;
 	minScreenWidth: string;
@@ -73,7 +73,7 @@ const SVImage = ({ ...props }: ImageProps) => {
 	}
 
 	if (typeof props.asset === 'object') {
-		resource = props.asset.resource!;
+		resource = props.asset.resource;
 		imgSources = props.sizes.sources
 			.map(
 				({
