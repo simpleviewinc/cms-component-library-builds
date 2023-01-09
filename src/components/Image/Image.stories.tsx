@@ -13,13 +13,24 @@ const Template: ComponentStory<typeof SVImage> = (args) => {
 
 export const TestImageWithSrc = Template.bind({});
 TestImageWithSrc.args = {
-	imageSizes: {
-		'(min-width: 64em)': '25vw',
-		'(min-width: 40em)': '50vw',
-		mobile: '100vw',
+	asset: 'https://images.unsplash.com/photo-1672990687937-1e9b3446f678?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1288&q=80',
+	sizes: {
+		sources: [
+			{
+				width: 1440,
+				height: 800,
+				minScreenWidth: '1024px',
+			},
+			{
+				width: 1024,
+				height: 500,
+				minScreenWidth: '640px',
+			},
+		],
+		mobile: {
+			width: 640,
+			height: 400,
+		},
 	},
 	alt: 'I heard you like blueberries',
-	src: 'https://images.unsplash.com/photo-1672990687937-1e9b3446f678?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1288&q=80',
-	width: 640,
-	height: 640,
 };

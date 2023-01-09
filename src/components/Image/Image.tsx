@@ -1,6 +1,5 @@
+// import Image from 'next/image';
 import React from 'react';
-import Image, { ImageProps as NextImageProps } from 'next/future/image';
-import { RequireAtLeastOne } from '../types/shared';
 import styles from './Image.module.css';
 
 export type CloudinaryResource = {
@@ -18,84 +17,146 @@ export type CloudinaryResource = {
 
 export type ImageAsset = {
 	resource: CloudinaryResource;
-	crop?: string;
-	sv?: { [index: string]: string };
+	alt_text?: string;
+};
+
+type ImageSourceAspect = {
+	width: number;
+	height: number;
+	minScreenWidth: string;
 };
 
 export type ImageSizes = {
-	[index: string]: string;
-	mobile: string;
-};
-
-export type SVAssetType = {
-	asset: ImageAsset; // this will take precedence over 'src' if both are set
-	src: string;
+	sources: ImageSourceAspect[];
+	mobile: {
+		width: number;
+		height: number;
+	};
 };
 
 export type ImageProps = {
-	imageSizes?: ImageSizes;
-	imageFormat?: string;
+	asset: ImageAsset | string;
+	sizes: ImageSizes;
+	quality?: number;
+	crop?: string;
 	alt?: string;
 	className?: string;
-} & Omit<NextImageProps, 'src' | 'sizes' | 'alt'> &
-	RequireAtLeastOne<SVAssetType, 'asset' | 'src'>;
+	loading?: 'lazy' | 'eager';
+};
 
-/*
-    Example of imageSizes object:
-
-    {
-        '(min-width: 640px)': '50vw',
-        '(min-width: 1024px)': '720px',
-        mobile: '100vw',
-    }
-
-    The **key** is the media query--with the exception of the
-    "mobile" property, which sets the default image width.
-
-    🛑 Important: the "mobile" property should go last. 🛑
-
-    The **value** object contains the image width at that breakpoint.
-
-    Note that you can use either hard pixel values ('720px') or
-    relative values ('50vw').
-
-    For more info, see this doc (under attributes > sizes): https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-sizes
-*/
+const formats = ['avif', 'webp', 'jpg']; // image formats
+const cloudinarySettings = {
+	// used on every cloudinary image
+	crop: 'fill',
+	quality: 65,
+	sv: { gravity: 'focalPoint' },
+};
 
 const SVImage = ({ ...props }: ImageProps) => {
-	const altText = props.alt || '';
-	const imageUrl = props.asset
-		? props.asset.resource.getThumbnailUrl({
-				width: 1920,
-				quality: Number(props.quality || 65),
-				fetch_format: props.imageFormat || 'jpg',
-				crop: props.asset.crop || 'fill',
-				sv: props.asset.sv || { gravity: 'focalPoint' },
-		  })
-		: props.src;
-	const imageSizes = props.imageSizes
-		? Object.keys(props.imageSizes)
-				.map((size) => {
-					if (size === 'mobile')
-						return props.imageSizes![size];
+	const classes = [styles.image, props.className].filter((c) => c);
+	let resource: CloudinaryResource;
+	let imgSources: {
+		src: string;
+		format: string;
+		id: string;
+		minScreenWidth?: string;
+		isDefault?: boolean;
+	}[];
+	let sizes = '';
 
-					return `${size} ${props.imageSizes![size]}`;
-				})
-				.join(', ')
-		: undefined;
-	const classes = [props.className, styles.image].filter((c) => c);
+	function imageLoadHandler(
+		event: React.SyntheticEvent<HTMLImageElement, Event>,
+	) {
+		const target = event.target as HTMLImageElement;
+
+		target.classList.add(styles.loaded);
+	}
+
+	if (typeof props.asset === 'object') {
+		resource = props.asset.resource!;
+		imgSources = props.sizes.sources
+			.map(
+				({
+					width,
+					height,
+					minScreenWidth,
+				}: ImageSourceAspect) => {
+					return formats.map((format) => {
+						return {
+							src: resource.getThumbnailUrl({
+								...cloudinarySettings,
+								fetch_format: format,
+								width,
+								height,
+							}),
+							format: format === 'jpg' ? 'jpeg' : format,
+							minScreenWidth,
+							id: `${Date.now()}`,
+						};
+					});
+				},
+			)
+			.flat(1);
+
+		formats.forEach((format) => {
+			imgSources.push({
+				src: resource.getThumbnailUrl({
+					...cloudinarySettings,
+					fetch_format: format,
+					width: props.sizes.mobile.width,
+					height: props.sizes.mobile.height,
+				}),
+				format: format === 'jpg' ? 'jpeg' : format,
+				isDefault: format.match(/jpe*g/) !== null,
+				id: `${Date.now()}`,
+			});
+		});
+
+		return (
+			<picture>
+				{imgSources.map((source) => {
+					return !source.isDefault ? (
+						<source
+							key={source.id}
+							srcSet={source.src}
+							media={
+								source.minScreenWidth
+									? `(min-width: ${source.minScreenWidth})`
+									: undefined
+							}
+							type={`image/${source.format}`}
+						/>
+					) : (
+						<img
+							className={classes.join(' ')}
+							src={source.src}
+							alt={props.alt || ''}
+							loading={props.loading || 'lazy'}
+							width={props.sizes.mobile.width}
+							height={props.sizes.mobile.height}
+							onLoad={imageLoadHandler}
+						/>
+					);
+				})}
+			</picture>
+		);
+	}
+
+	props.sizes.sources.forEach((source) => {
+		sizes += `(min-width: ${source.minScreenWidth}) ${source.width}px, `;
+	});
+	sizes += `${props.sizes.mobile.width}px`;
 
 	return (
-		<Image
+		<img
 			className={classes.join(' ')}
-			src={imageUrl!}
-			alt={altText}
-			sizes={imageSizes}
-			quality={100}
-			loading={
-				props.loading !== undefined ? props.loading : 'lazy'
-			}
-			{...props}
+			src={props.asset}
+			sizes={sizes}
+			width={props.sizes.mobile.width}
+			height={props.sizes.mobile.height}
+			alt={props.alt || ''}
+			onLoad={imageLoadHandler}
+			loading={props.loading || 'lazy'}
 		/>
 	);
 };
