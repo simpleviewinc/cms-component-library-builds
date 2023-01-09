@@ -6,7 +6,7 @@
 	@layer atoms, molecules, widgets;
 }
 @layer layouts {
-	@layer containers, panels, pages;
+	@layer containers, microlayouts, panels, pages;
 }
 
 @import url('./normalize.css');
