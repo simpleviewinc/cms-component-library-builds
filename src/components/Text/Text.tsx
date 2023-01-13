@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import { SVComponentWithChildren } from '../types/shared';
+import { SVComponentWithChildren } from '../../types/shared';
 
-import { getClasses } from '../utils/componentLib';
+import { getClasses } from '../../lib/componentLib';
 import styles from './Text.module.css';
 
 export enum TextStyleVariants {
