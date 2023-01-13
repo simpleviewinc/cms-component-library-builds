@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 
-import { SVComponentWithChildren } from '../types/shared';
-import { getClasses } from '../utils/componentLib';
+import { SVComponentWithChildren } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
 import styles from './Button.module.css';
 
 // TODO: Add support for tracking events
