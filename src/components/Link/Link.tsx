@@ -31,7 +31,6 @@ export type AnchorProps = {
 	to: AnchorLinkAsset;
 	variant?: keyof typeof LinkButtonStyleVariants;
 	target?: '_self' | '_blank' | '_parent' | '_top';
-	href?: never;
 	as?: never;
 	replace?: never;
 	scroll?: never;
@@ -46,16 +45,7 @@ export type CustomNextLinkProps = {
 	to: NextLinkAsset;
 	variant?: keyof typeof LinkButtonStyleVariants;
 	target?: '_self';
-	href?: never;
-	as?: NextLinkProps['as'];
-	replace?: NextLinkProps['replace'];
-	scroll?: NextLinkProps['scroll'];
-	shallow?: NextLinkProps['shallow'];
-	passHref?: NextLinkProps['passHref'];
-	prefetch?: NextLinkProps['prefetch'];
-	locale?: NextLinkProps['locale'];
-	legacyBehavior?: NextLinkProps['legacyBehavior'];
-};
+} & Omit<NextLinkProps, 'href'>;
 
 export type LinkProps = NonNullable<CustomNextLinkProps | AnchorProps> &
 	SVComponentWithChildren;
@@ -65,19 +55,14 @@ const Link = ({ children, to, ...props }: LinkProps) => {
 
 	const isExternal = url.startsWith('http') || url.startsWith('//');
 
-	let isTargetSelf = true;
-	if ('target' in props) {
-		isTargetSelf = props.target === '_self';
-	} else if ('target' in to) {
-		isTargetSelf = to.target === '_self';
-	}
+	const target = props.target || to.target || '_self';
 
-	if (!isTargetSelf || isExternal) {
+	if (target !== '_self' || isExternal) {
 		return (
 			<a
 				className={styles.link}
 				href={url}
-				target={props.target || to.target || '_self'}
+				target={target}
 				{...props}
 			>
 				{children}
