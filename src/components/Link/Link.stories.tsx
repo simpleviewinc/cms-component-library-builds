@@ -6,7 +6,7 @@ import React from 'react';
 import Link from '.';
 
 export default {
-	title: 'Atoms',
+	title: 'Link',
 	component: Link,
 } as ComponentMeta<typeof Link>;
 
