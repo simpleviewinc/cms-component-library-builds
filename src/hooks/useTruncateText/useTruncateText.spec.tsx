@@ -72,6 +72,9 @@ describe('useTruncateText', () => {
 		render(<Test data-testid="test"/>);
 
 		const TestNode = screen.getByTestId('test');
+
+		// Expected: "Hello World Test"
+		// Received: "Hello ..."
 		expect(TestNode.textContent).toBe('Hello World Test');
 	});
 });
