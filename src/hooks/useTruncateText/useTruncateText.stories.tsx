@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import { Meta, Story } from '@storybook/react';
 import useTruncateText, { TruncateTextArgs, Breakpoint } from './useTruncateText';
 
@@ -11,8 +11,7 @@ type DemoProps = {
 };
 
 const Demo = ({ containerSize, str, limit = 100, useEllipsis = true, preserveHTML = false }: DemoProps) => {
-	const ref = useRef<HTMLDivElement>(null);
-	const text = useTruncateText(str, { limit, useEllipsis, preserveHTML, ref });
+	const { truncatedText: text, ref } = useTruncateText(str, { limit, useEllipsis, preserveHTML });
 
 	return (
 		<div ref={ref} style={{ width: `${containerSize}%` }}>

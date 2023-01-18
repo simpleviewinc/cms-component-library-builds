@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import useResizeObserver from 'use-resize-observer';
 import * as stringLib from '../../lib/stringLib';
 
 export type Breakpoint = {
-  breakpoint: number;
+  breakpoint?: number;
   limit: number;
 }
 
@@ -10,7 +11,6 @@ export type TruncateTextArgs = {
   limit: number | Breakpoint[];
   useEllipsis?: boolean;
   preserveHTML?: boolean;
-	ref?: React.RefObject<HTMLElement>;
 }
 
 function truncateText(str: string, limit: number, useEllipsis: boolean, preserveHTML: boolean): string {
@@ -22,34 +22,23 @@ function truncateText(str: string, limit: number, useEllipsis: boolean, preserve
 	return stringLib.substringOnWord(cleanStr, limit, { ellipsis: useEllipsis });
 }
 
-export default function useTruncateText(str: string, { ref, limit, useEllipsis = true, preserveHTML = false }: TruncateTextArgs) {
+export default function useTruncateText(str: string, { limit, useEllipsis = true, preserveHTML = false }: TruncateTextArgs) {
 	const [truncatedText, setTruncatedText] = useState(str);
+	const { ref, width = 0 } = useResizeObserver<HTMLElement>();
 
-	useEffect((): undefined | (() => void) => {
-		let shouldRunResizeObserver = false;
-		let observer: ResizeObserver;
+	useEffect(() => {
 		if (typeof limit === 'number') {
 			setTruncatedText(truncateText(str, limit, useEllipsis, preserveHTML));
 		} else {
-			// truncate text based on width of ref using ResizeObserver
-			shouldRunResizeObserver = (ref && ref.current && limit.length > 0) as boolean;
-			const elementRef = ref && ref.current;
-			if (shouldRunResizeObserver) {
-				observer = new ResizeObserver((entries) => {
-					const { width } = entries[0].contentRect;
-					const breakpoint = limit.find((b) => width <= b.breakpoint);
-					if (breakpoint) {
-						setTruncatedText(truncateText(str, breakpoint.limit, useEllipsis, preserveHTML));
-					}
-				});
-				observer.observe(elementRef as Element);
+			const breakpointsDesc = [...limit].reverse();
+			const b = breakpointsDesc.find(({ breakpoint = 0 }) => width >= breakpoint);
+			if (b) {
+				setTruncatedText(truncateText(str, b.limit, useEllipsis, preserveHTML));
+			} else {
+				setTruncatedText(truncateText(str, limit[0].limit, useEllipsis, preserveHTML));
 			}
 		}
+	}, [str, limit, useEllipsis, preserveHTML, width]);
 
-		return () => {
-			if (shouldRunResizeObserver) { observer.disconnect(); }
-		};
-	}, [str, limit, useEllipsis, preserveHTML, ref]);
-
-	return truncatedText;
+	return { truncatedText, ref };
 }
