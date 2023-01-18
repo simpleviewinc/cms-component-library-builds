@@ -1,5 +1,6 @@
-// import Image from 'next/image';
 import React from 'react';
+import { Cloudinary } from '@cloudinary/url-gen';
+import { thumbnail } from '@cloudinary/url-gen/actions/resize';
 import styles from './Image.module.css';
 
 export type CloudinaryResource = {
@@ -45,24 +46,58 @@ export type ImageProps = {
 };
 
 const formats = ['avif', 'webp', 'jpg']; // image formats
-const cloudinarySettings = {
-	// used on every cloudinary image
-	crop: 'fill',
-	quality: 65,
-	sv: { gravity: 'focalPoint' },
-};
+// const cloudinarySettings = {
+// 	// used on every cloudinary image
+// 	crop: 'fill',
+// 	quality: 65,
+// 	sv: { gravity: 'focalPoint' },
+// };
 
 const SVImage = ({ ...props }: ImageProps) => {
+	const cloudinary = new Cloudinary({
+		cloud: {
+			cloudName: 'demo',
+		},
+	});
 	const classes = [styles.image, props.className].filter((c) => c);
-	let resource: CloudinaryResource;
-	let imgSources: {
-		src: string;
-		format: string;
-		id: string;
+	const sizes: {
+		width: number;
+		height: number;
 		minScreenWidth?: string;
-		isDefault?: boolean;
-	}[];
-	let sizes = '';
+	}[] = [...props.sizes.sources, props.sizes.mobile];
+	const image =
+		typeof props.asset === 'object'
+			? cloudinary.image(
+					props.asset.resource.getThumbnailUrl({
+						quality: 100,
+					}),
+			  )
+			: cloudinary.image(props.asset);
+	const sources = sizes
+		.map((size) => {
+			return formats.map((format) => {
+				return {
+					src: image
+						.resize(
+							thumbnail()
+								.width(size.width)
+								.height(size.height),
+						)
+						.format(format)
+						.quality(props.quality || 65)
+						.toURL(),
+					format: format === 'jpg' ? 'jpeg' : format,
+					minScreenWidth: size.minScreenWidth || undefined,
+					isDefault:
+						size.minScreenWidth === undefined &&
+						format.match(/jpe*g/) !== null,
+					alt_text: props.alt || '',
+					width: size.width,
+					height: size.height,
+				};
+			});
+		})
+		.flat(1);
 
 	function imageLoadHandler(
 		event: React.SyntheticEvent<HTMLImageElement, Event>,
@@ -72,92 +107,42 @@ const SVImage = ({ ...props }: ImageProps) => {
 		target.classList.add(styles.loaded);
 	}
 
-	if (typeof props.asset === 'object') {
-		resource = props.asset.resource;
-		imgSources = props.sizes.sources
-			.map(
-				({
-					width,
-					height,
-					minScreenWidth,
-				}: ImageSourceAspect) => {
-					return formats.map((format) => {
-						return {
-							src: resource.getThumbnailUrl({
-								...cloudinarySettings,
-								fetch_format: format,
-								width,
-								height,
-							}),
-							format: format === 'jpg' ? 'jpeg' : format,
-							minScreenWidth,
-							id: `${Date.now()}`,
-						};
-					});
-				},
-			)
-			.flat(1);
-
-		formats.forEach((format) => {
-			imgSources.push({
-				src: resource.getThumbnailUrl({
-					...cloudinarySettings,
-					fetch_format: format,
-					width: props.sizes.mobile.width,
-					height: props.sizes.mobile.height,
-				}),
-				format: format === 'jpg' ? 'jpeg' : format,
-				isDefault: format.match(/jpe*g/) !== null,
-				id: `${Date.now()}`,
-			});
-		});
-
-		return (
-			<picture>
-				{imgSources.map((source) => {
-					return !source.isDefault ? (
+	return (
+		<picture>
+			{sources.map((source) => {
+				if (!source.isDefault) {
+					return (
 						<source
-							key={source.id}
+							key={source.src}
 							srcSet={source.src}
 							media={
 								source.minScreenWidth
-									? `(min-width: ${source.minScreenWidth})`
+									? `screen and (min-width: ${source.minScreenWidth})`
 									: undefined
 							}
 							type={`image/${source.format}`}
 						/>
-					) : (
-						<img
-							className={classes.join(' ')}
-							src={source.src}
-							alt={props.alt || ''}
-							loading={props.loading || 'lazy'}
-							width={props.sizes.mobile.width}
-							height={props.sizes.mobile.height}
-							onLoad={imageLoadHandler}
-						/>
 					);
-				})}
-			</picture>
-		);
-	}
+				}
 
-	props.sizes.sources.forEach((source) => {
-		sizes += `(min-width: ${source.minScreenWidth}) ${source.width}px, `;
-	});
-	sizes += `${props.sizes.mobile.width}px`;
-
-	return (
-		<img
-			className={classes.join(' ')}
-			src={props.asset}
-			sizes={sizes}
-			width={props.sizes.mobile.width}
-			height={props.sizes.mobile.height}
-			alt={props.alt || ''}
-			onLoad={imageLoadHandler}
-			loading={props.loading || 'lazy'}
-		/>
+				return (
+					<img
+						key={source.src}
+						className={classes.join(' ')}
+						src={source.src}
+						alt={source.alt_text}
+						loading={
+							props.loading !== undefined
+								? props.loading
+								: 'lazy'
+						}
+						width={source.width}
+						height={source.height}
+						onLoad={imageLoadHandler}
+					/>
+				);
+			})}
+		</picture>
 	);
 };
 

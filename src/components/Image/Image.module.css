@@ -1,6 +1,7 @@
 .image {
     display: block;
     max-width: 100%;
+    width: auto;
     height: auto;
     background-color: #eee;
     background-position: 130% 0;
