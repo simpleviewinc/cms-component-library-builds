@@ -13,7 +13,7 @@ const Template: ComponentStory<typeof SVImage> = (args) => {
 
 export const TestImageWithSrc = Template.bind({});
 TestImageWithSrc.args = {
-	asset: 'front_face',
+	asset: 'clients/cincy/braxtonbrewco_Instagram_1244_ig_17857517806700348_46da9edd-9c41-47a6-bcbd-e96378989d3e',
 	sizes: {
 		sources: [
 			{
@@ -32,5 +32,5 @@ TestImageWithSrc.args = {
 			height: 400,
 		},
 	},
-	alt: 'I heard you like blueberries',
+	alt: 'tasty pretzies',
 };

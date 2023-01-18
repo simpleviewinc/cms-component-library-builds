@@ -56,7 +56,7 @@ const formats = ['avif', 'webp', 'jpg']; // image formats
 const SVImage = ({ ...props }: ImageProps) => {
 	const cloudinary = new Cloudinary({
 		cloud: {
-			cloudName: 'demo',
+			cloudName: 'simpleview',
 		},
 	});
 	const classes = [styles.image, props.className].filter((c) => c);
@@ -69,6 +69,7 @@ const SVImage = ({ ...props }: ImageProps) => {
 		typeof props.asset === 'object'
 			? cloudinary.image(
 					props.asset.resource.getThumbnailUrl({
+						width: 1920,
 						quality: 100,
 					}),
 			  )
