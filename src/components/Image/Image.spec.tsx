@@ -1,0 +1,113 @@
+/* eslint-disable testing-library/no-node-access */
+import { render } from '@testing-library/react';
+import React from 'react';
+import SVImage from './Image';
+
+// Arrange
+const dummyData = {
+	sources: [
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1440px',
+			imageFormat: 'avif',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1440px',
+			imageFormat: 'webp',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1440px',
+			imageFormat: 'jpeg',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1024px',
+			imageFormat: 'avif',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1024px',
+			imageFormat: 'webp',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '1024px',
+			imageFormat: 'jpeg',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '640px',
+			imageFormat: 'avif',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '640px',
+			imageFormat: 'webp',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '640px',
+			imageFormat: 'jpeg',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			imageFormat: 'avif',
+		},
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			imageFormat: 'webp',
+		},
+	],
+	defaultSource: {
+		imageUrl:
+			'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+		width: 640,
+		height: 996,
+	},
+	altText: 'SC Pride',
+};
+
+describe('Image', () => {
+	// ensure that it renders <source> tags AND an <img> tag, even if we don't pass the component a defaultSource object
+	it("renders <source> tags and an <img> tag even if we don't pass it a defaultSource prop", () => {
+		// Act
+		render(
+			<SVImage
+				sources={dummyData.sources}
+				altText={dummyData.altText}
+			/>,
+		);
+		// Assert
+		const sources = document.querySelectorAll('source');
+		const img = document.querySelector('img');
+		expect(sources.length && img).toBeTruthy();
+	});
+
+	// ensure that the <img> is lazy-loaded even if we don't pass it a "loading" prop
+	it("lazy-loads the image even if we don't pass it a loading prop", () => {
+		// Act
+		render(
+			<SVImage
+				sources={dummyData.sources}
+				defaultSource={dummyData.defaultSource}
+				altText={dummyData.altText}
+			/>,
+		);
+		// Assert
+		const img = document.querySelector('img');
+		expect(img?.getAttribute('loading') === 'lazy').toBeTruthy();
+	});
+});
