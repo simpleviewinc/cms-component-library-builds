@@ -7,9 +7,10 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './Link.module.css';
 
 export enum LinkStyleVariants {
-	primary = 'link-primary',
-	secondary = 'link-secondary',
-	tertiary = 'link-tertiary',
+	primary = 'btn-primary',
+	secondary = 'btn-secondary',
+	tertiary = 'btn-tertiary',
+	link = 'btn-link',
 }
 
 export type ExternalLinkUrl = `http${string}` | `//${string}`;
@@ -38,14 +39,13 @@ export type AnchorProps = {
 	prefetch?: never;
 	passHref?: never;
 	locale?: never;
-	legacyBehavior?: never;
 } & React.HTMLAttributes<HTMLAnchorElement>;
 
 export type CustomNextLinkProps = {
 	to: NextLinkAsset;
 	variant?: keyof typeof LinkStyleVariants;
 	target?: '_self';
-} & Omit<NextLinkProps, 'href'>;
+} & Omit<NextLinkProps, 'href' | 'legacyBehavior'>;
 
 export type LinkProps = NonNullable<CustomNextLinkProps | AnchorProps> &
 	SVComponentWithChildren;
@@ -53,7 +53,7 @@ export type LinkProps = NonNullable<CustomNextLinkProps | AnchorProps> &
 const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({
 	children,
 	to,
-	variant = 'primary',
+	variant = 'link',
 	className = '',
 	...props
 }: LinkProps) {
@@ -84,6 +84,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({
 		<NextLink
 			className={classes}
 			href={url}
+			legacyBehavior={false}
 			{...props}
 		>
 			{children}
