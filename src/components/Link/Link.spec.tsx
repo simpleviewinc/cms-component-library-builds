@@ -1,23 +1,104 @@
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import Link from './Link';
+import Link, { LinkStyleVariants } from './Link';
 
 describe('Link', () => {
-	it('renders children', () => {
-		render(<Link to={{ url: '/' }}>Test Link</Link>);
+	it('should render w/ children', () => {
+		const children = 'I am Link!';
 
-		const link = screen.getByText('Test Link');
-		expect(link).toBeInTheDocument();
+		render(<Link to={{ url: '/' }}>{children}</Link>);
+
+		expect(screen.getByText(children)).toBeInTheDocument();
 	});
 
-	it('handles target attribute', async () => {
+	it('should handle target attribute hierarchy correctly', async () => {
 		render(
-			<Link to={{ url: '/', target: '_blank' }}>Test Link</Link>,
+			<Link
+				target='_blank'
+				to={{ url: '/', target: '_self' }}
+			>
+				Test Link
+			</Link>,
 		);
 
 		const link = screen.getByText('Test Link');
-		expect(link).toBeInTheDocument();
 		expect(link).toHaveAttribute('target', '_blank');
+	});
+
+	it('should apply the variant prop', () => {
+		const variants = Object.keys(
+			LinkStyleVariants,
+		) as (keyof typeof LinkStyleVariants)[];
+
+		render(
+			<>
+				{variants.map((variant) => (
+					<Link
+						variant={variant}
+						data-testid={variant}
+						key={variant}
+						to={{ url: '/' }}
+					>
+						test
+					</Link>
+				))}
+			</>,
+		);
+
+		variants.forEach((variant) => {
+			const btn = screen.getByTestId(variant);
+			expect(btn).toHaveClass(LinkStyleVariants[variant]);
+		});
+	});
+
+	it('should apply the onClick prop', async () => {
+		const onClick = jest.fn();
+		const user = userEvent.setup();
+
+		render(
+			<Link
+				to={{ url: '/' }}
+				onClick={onClick}
+			>
+				test
+			</Link>,
+		);
+		await user.click(screen.getByRole('link'));
+
+		expect(onClick).toHaveBeenCalled();
+	});
+
+	it('should apply the className prop', () => {
+		const classes = ['text-class1', 'text-class2'];
+		const className = classes.join(' ');
+
+		render(
+			<Link
+				to={{ url: '/' }}
+				className={className}
+			>
+				test
+			</Link>,
+		);
+
+		expect(screen.getByRole('link')).toHaveClass(classes[0]);
+		expect(screen.getByRole('link')).toHaveClass(classes[1]);
+	});
+
+	it('should not add undefined to the className prop', () => {
+		const className = 'test-class';
+
+		render(
+			<Link
+				to={{ url: '/' }}
+				className={className}
+			>
+				test
+			</Link>,
+		);
+
+		expect(screen.getByRole('link')).not.toHaveClass('undefined');
 	});
 });

@@ -1,3 +1,5 @@
+/* eslint-disable no-param-reassign */
+
 module.exports = {
 	stories: [
 		'../src/**/*.stories.mdx',
@@ -12,5 +14,13 @@ module.exports = {
 	framework: '@storybook/react',
 	core: {
 		builder: '@storybook/builder-webpack5',
+	},
+	// Mock next/link
+	webpackFinal: async (config) => {
+		config.resolve.alias = {
+			...config.resolve.alias,
+			'next/router': 'next-router-mock',
+		};
+		return config;
 	},
 };
