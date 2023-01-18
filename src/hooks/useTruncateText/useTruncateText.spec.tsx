@@ -1,12 +1,10 @@
 import { render, renderHook, screen } from '@testing-library/react';
 import React from 'react';
-// import { act } from 'react-dom/test-utils';
-// import ReactDOM from 'react-dom';
-
 import useTruncateText from './useTruncateText';
 
-describe('useTruncateText', () => {
+jest.mock('use-resize-observer', () => jest.fn().mockReturnValue({ width: 1000 }));
 
+describe('useTruncateText', () => {
 	it('should return the truncated text', () => {
 		const text = 'Hello World';
 		const { result } = renderHook(() =>
@@ -66,15 +64,12 @@ describe('useTruncateText', () => {
 				]
 			});
 
-			return <div ref={ref} style={{ width: '100%', maxWidth: 3000 }} {...props}>{truncatedText}</div>;
+			return <div ref={ref} {...props}>{truncatedText}</div>;
 		};
 
 		render(<Test data-testid="test"/>);
 
 		const TestNode = screen.getByTestId('test');
-
-		// Expected: "Hello World Test"
-		// Received: "Hello ..."
 		expect(TestNode.textContent).toBe('Hello World Test');
 	});
 });
