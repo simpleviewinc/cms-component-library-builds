@@ -27,6 +27,34 @@ describe('Link', () => {
 		expect(link).toHaveAttribute('target', '_blank');
 	});
 
+	it('should add an href to both anchors and next/link', () => {
+		render(
+			<>
+				<Link
+					to={{ url: 'https://simpleviewinc.com' }}
+					data-testid='external'
+				>
+					External
+				</Link>
+				<Link
+					to={{ url: '/internal' }}
+					data-testid='internal'
+				>
+					Internal
+				</Link>
+			</>,
+		);
+
+		const external = screen.getByTestId('external');
+		const internal = screen.getByTestId('internal');
+
+		expect(external).toHaveAttribute(
+			'href',
+			'https://simpleviewinc.com',
+		);
+		expect(internal).toHaveAttribute('href', '/internal');
+	});
+
 	it('should apply the variant prop', () => {
 		const variants = Object.keys(
 			LinkStyleVariants,
