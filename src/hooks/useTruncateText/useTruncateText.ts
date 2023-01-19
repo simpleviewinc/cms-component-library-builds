@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
-import useResizeObserver from 'use-resize-observer';
-import * as stringLib from '../../lib/stringLib';
+import * as uro from 'use-resize-observer';
+import { htmlSubstring, stripHtml, substringOnWord } from '../../lib/stringLib';
+
+const useResizeObserver = uro.default;
 
 export type Breakpoint = {
   breakpoint?: number;
@@ -15,11 +17,11 @@ export type TruncateTextArgs = {
 
 function truncateText(str: string, limit: number, useEllipsis: boolean, preserveHTML: boolean): string {
 	if (preserveHTML) {
-		return stringLib.htmlSubstring(str, limit) as string;
+		return htmlSubstring(str, limit) as string;
 	}
 
-	const cleanStr = stringLib.stripHtml(str);
-	return stringLib.substringOnWord(cleanStr, limit, { ellipsis: useEllipsis });
+	const cleanStr = stripHtml(str);
+	return substringOnWord(cleanStr, limit, { ellipsis: useEllipsis });
 }
 
 export default function useTruncateText(str: string, { limit, useEllipsis = true, preserveHTML = false }: TruncateTextArgs) {
