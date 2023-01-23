@@ -29,7 +29,6 @@
     "babel.config.js",
     "__MOCKS__/*.ts",
     ".storybook/*",
-    "next.config.js",
   ],
   "exclude": [
     "node_modules",
