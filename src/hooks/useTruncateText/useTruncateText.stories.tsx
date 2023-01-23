@@ -1,21 +1,41 @@
 import React from 'react';
 import { Meta, Story } from '@storybook/react';
-import useTruncateText, { TruncateTextArgs, Breakpoint } from './useTruncateText';
+import useTruncateText, {
+	TruncateTextArgs,
+	Breakpoint,
+} from './useTruncateText';
 
 type DemoProps = {
 	containerSize: number;
-  str: string;
+	str: string;
 	limit?: number | Breakpoint[];
 	useEllipsis?: TruncateTextArgs['useEllipsis'];
 	preserveHTML?: TruncateTextArgs['preserveHTML'];
 };
 
-const Demo = ({ containerSize, str, limit = 100, useEllipsis = true, preserveHTML = false }: DemoProps) => {
-	const { truncatedText: text, ref } = useTruncateText(str, { limit, useEllipsis, preserveHTML });
+const Demo = ({
+	containerSize,
+	str,
+	limit = 100,
+	useEllipsis = true,
+	preserveHTML = false,
+}: DemoProps) => {
+	const { truncatedText: text, ref } = useTruncateText(str, {
+		limit,
+		useEllipsis,
+		preserveHTML,
+	});
 
 	return (
-		<div ref={ref} style={{ width: `${containerSize}%` }}>
-			{preserveHTML ? <div dangerouslySetInnerHTML={{ __html: text }} /> : <div>{text}</div>}
+		<div
+			ref={ref}
+			style={{ width: `${containerSize}%` }}
+		>
+			{preserveHTML ? (
+				<div dangerouslySetInnerHTML={{ __html: text }} />
+			) : (
+				<div>{text}</div>
+			)}
 		</div>
 	);
 };
@@ -36,7 +56,8 @@ const meta: Meta = {
 			control: {
 				type: 'text',
 			},
-			defaultValue: '<p>Yeah, but your <strong>scientists <em>were</em> so preoccupied</strong> with whether or not they could, <small>they didn\'t stop to think if they <b>should</b></small>. I was part of something special. Remind me to thank John for a lovely weekend. They\'re using our own satellites against us. And the clock is ticking. Do you have any idea how long it takes those cups to decompose. What do they got in there? King Kong? God creates dinosaurs. God destroys dinosaurs. God creates Man. Man destroys God. Man creates Dinosaurs. God help us, we\'re in the hands of engineers.</p>',
+			defaultValue:
+				"<p>Yeah, but your <strong>scientists <em>were</em> so preoccupied</strong> with whether or not they could, <small>they didn't stop to think if they <b>should</b></small>. I was part of something special. Remind me to thank John for a lovely weekend. They're using our own satellites against us. And the clock is ticking. Do you have any idea how long it takes those cups to decompose. What do they got in there? King Kong? God creates dinosaurs. God destroys dinosaurs. God creates Man. Man destroys God. Man creates Dinosaurs. God help us, we're in the hands of engineers.</p>",
 		},
 		limit: {
 			control: {
@@ -64,15 +85,13 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story<DemoProps> = args => (
-	<Demo {...args} />
-);
+const Template: Story<DemoProps> = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
 Default.args = {};
 
 export const WithHTML = Template.bind({});
 WithHTML.args = {
-	str: '<p>Yeah, but your <strong>scientists <em>were</em> so preoccupied</strong> with whether or not they could, <small>they didn\'t stop to think if they <b>should</b></small>. I was part of something special. Remind me to thank John for a lovely weekend. They\'re using our own satellites against us. And the clock is ticking. Do you have any idea how long it takes those cups to decompose. What do they got in there? King Kong? God creates dinosaurs. God destroys dinosaurs. God creates Man. Man destroys God. Man creates Dinosaurs. God help us, we\'re in the hands of engineers.</p>',
+	str: "<p>Yeah, but your <strong>scientists <em>were</em> so preoccupied</strong> with whether or not they could, <small>they didn't stop to think if they <b>should</b></small>. I was part of something special. Remind me to thank John for a lovely weekend. They're using our own satellites against us. And the clock is ticking. Do you have any idea how long it takes those cups to decompose. What do they got in there? King Kong? God creates dinosaurs. God destroys dinosaurs. God creates Man. Man destroys God. Man creates Dinosaurs. God help us, we're in the hands of engineers.</p>",
 	preserveHTML: true,
 };
 
@@ -83,5 +102,5 @@ WithResponsiveLimit.args = {
 		{ limit: 50, breakpoint: 300 },
 		{ limit: 100, breakpoint: 800 },
 		{ limit: 300, breakpoint: 1200 },
-	]
+	],
 };

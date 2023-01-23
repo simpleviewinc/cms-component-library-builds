@@ -1,2 +1,2 @@
-export type { TruncateTextArgs, ComplexLimit, Breakpoint } from './useTruncateText';
+export type { TruncateTextArgs, Breakpoint } from './useTruncateText';
 export { default as useTruncateText } from './useTruncateText';

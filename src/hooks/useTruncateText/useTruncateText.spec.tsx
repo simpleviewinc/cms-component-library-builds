@@ -59,123 +59,219 @@ describe('useTruncateText', () => {
 
 	// test where a Test component is made with a ref on it's root node is passed to the hook
 	it('should return the truncated text at the large breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 1000, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('Hello World Test', {
-				limit: [
-					{ limit: 5, breakpoint: 0 },
-					{ limit: 10, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				]
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 1000,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'Hello World Test',
+				{
+					limit: [
+						{ limit: 5, breakpoint: 0 },
+						{ limit: 10, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('Hello World Test');
 	});
 
 	it('should return the truncated text at the medium breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 500, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('Hello World Test', {
-				limit: [
-					{ limit: 5, breakpoint: 0 },
-					{ limit: 11, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				]
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 500,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'Hello World Test',
+				{
+					limit: [
+						{ limit: 5, breakpoint: 0 },
+						{ limit: 11, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('Hello World ...');
 	});
 
 	it('should return the truncated text at the default breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 300, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('Hello World Test', {
-				limit: [
-					{ limit: 5 },
-					{ limit: 10, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				]
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 300,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'Hello World Test',
+				{
+					limit: [
+						{ limit: 5 },
+						{ limit: 10, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('Hello ...');
 	});
 
 	it('should return the truncated HTML at the large breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 1000, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('<p>Hello World Test</p>', {
-				limit: [
-					{ limit: 5, breakpoint: 0 },
-					{ limit: 10, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				],
-				preserveHTML: true,
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 1000,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'<p>Hello World Test</p>',
+				{
+					limit: [
+						{ limit: 5, breakpoint: 0 },
+						{ limit: 10, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+					preserveHTML: true,
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('<p>Hello World Test</p>');
 	});
 
 	it('should return the truncated HTML at the medium breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 500, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('<p>Hello World Test</p>', {
-				limit: [
-					{ limit: 5, breakpoint: 0 },
-					{ limit: 11, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				],
-				preserveHTML: true,
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 500,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'<p>Hello World Test</p>',
+				{
+					limit: [
+						{ limit: 5, breakpoint: 0 },
+						{ limit: 11, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+					preserveHTML: true,
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('<p>Hello World</p>');
 	});
 
 	it('should return the truncated HTML at the default breakpoint', async () => {
-		jest.spyOn(uro, 'default').mockReturnValue({ width: 300, height: 0, ref: () => {} });
-		const Test: React.FC = (props: React.HTMLAttributes<HTMLElement>) => {
-			const { truncatedText, ref } = useTruncateText('<p>Hello World Test</p>', {
-				limit: [
-					{ limit: 5 },
-					{ limit: 10, breakpoint: 400 },
-					{ limit: 20, breakpoint: 800 },
-				],
-				preserveHTML: true,
-			});
+		jest.spyOn(uro, 'default').mockReturnValue({
+			width: 300,
+			height: 0,
+			ref: () => {},
+		});
+		const Test: React.FC = (
+			props: React.HTMLAttributes<HTMLElement>,
+		) => {
+			const { truncatedText, ref } = useTruncateText(
+				'<p>Hello World Test</p>',
+				{
+					limit: [
+						{ limit: 5 },
+						{ limit: 10, breakpoint: 400 },
+						{ limit: 20, breakpoint: 800 },
+					],
+					preserveHTML: true,
+				},
+			);
 
-			return <div ref={ref} {...props}>{truncatedText}</div>;
+			return (
+				<div
+					ref={ref}
+					{...props}
+				>
+					{truncatedText}
+				</div>
+			);
 		};
 
-		render(<Test data-testid="test"/>);
+		render(<Test data-testid='test' />);
 
 		const TestNode = screen.getByTestId('test');
 		expect(TestNode.textContent).toBe('<p>Hello</p>');
