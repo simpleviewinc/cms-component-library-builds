@@ -30,7 +30,7 @@
 	}
 
 	/* <ul> */
-	
+
 	:where(ul.list.list--show-markers) {
 		list-style-type: disc;
 	}
@@ -42,12 +42,14 @@
 	}
 
 	/* sublists */
-	
+
 	:where(.list.list--show-markers .list.list--show-markers) {
 		list-style-type: circle;
 	}
-	
-	:where(.list.list--show-markers .list.list--show-markers .list.list--show-markers) {
+
+	:where(.list.list--show-markers
+			.list.list--show-markers
+			.list.list--show-markers) {
 		list-style-type: square;
 	}
 }
