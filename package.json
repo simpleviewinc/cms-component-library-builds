@@ -80,5 +80,8 @@
     "react-dom": "^18.2.0",
     "ts-node": "^10.9.1",
     "typescript": ">=3.3.1 <4.9.0"
+  },
+  "dependencies": {
+    "use-resize-observer": "^9.1.0"
   }
 }
