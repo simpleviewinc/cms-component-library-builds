@@ -11,8 +11,8 @@ const Template: ComponentStory<typeof SVImage> = (args: ImageProps) => {
 	return <SVImage {...args} />;
 };
 
-export const TestImageWithSrc = Template.bind({});
-TestImageWithSrc.args = {
+export const Image = Template.bind({});
+Image.args = {
 	sources: [
 		{
 			imageUrl:

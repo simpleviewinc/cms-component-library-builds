@@ -10,17 +10,38 @@ export type DefaultSourceType = {
 };
 
 export type ImageProps = {
+	/**
+	 * Sets the `<source>` tag attributes
+	 *
+	 * `imageURL` is used to fill the `srcset` attribute
+	 * `minScreenWidth` is used to fill the `media` attribute
+	 * `imageFormat` is used to fill the `type` attribute
+	 */
 	sources: {
 		imageUrl: string;
 		minScreenWidth?: string;
 		imageFormat?: string;
 	}[];
-	defaultSource?: DefaultSourceType; // a jpeg image is strongly recommended for the defaultSource
+	/**
+	 * Sets the default `<img>` tag `src`, along with `width` and `height`, if they are provided
+	 *
+	 * A JPEG image is strongly recommended for the `defaultSource`
+	 */
+	defaultSource?: DefaultSourceType;
+	/**
+	 * Sets the `alt` attribute of the `<img>` tag
+	 */
 	altText?: string;
+	/**
+	 * Sets the `loading` attribute of the `<img>` tag
+	 */
 	loading?: 'lazy' | 'eager';
 } & SVComponent &
 	ImgHTMLAttributes<HTMLImageElement>;
 
+/**
+ * The SVImage component outputs a responsive `<picture>` tag with image sources for each provided breakpoint
+ */
 const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 	function SVImage(
 		{
@@ -34,7 +55,7 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [styles.image, className],
+			classes: ['image', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		let imgSource: DefaultSourceType;

@@ -81,7 +81,6 @@ const dummyData = {
 };
 
 describe('Image', () => {
-	// ensure that it renders <source> tags AND an <img> tag, even if we don't pass the component a defaultSource object
 	it("renders <source> tags and an <img> tag even if we don't pass it a defaultSource prop", () => {
 		// Act
 		render(
@@ -96,7 +95,6 @@ describe('Image', () => {
 		expect(sources.length && img).toBeTruthy();
 	});
 
-	// ensure that the <img> is lazy-loaded even if we don't pass it a "loading" prop
 	it("lazy-loads the image even if we don't pass it a loading prop", () => {
 		// Act
 		render(
@@ -109,5 +107,19 @@ describe('Image', () => {
 		// Assert
 		const img = document.querySelector('img');
 		expect(img?.getAttribute('loading') === 'lazy').toBeTruthy();
+	});
+
+	it('adds alt text', () => {
+		// Act
+		render(
+			<SVImage
+				sources={dummyData.sources}
+				defaultSource={dummyData.defaultSource}
+				altText={dummyData.altText}
+			/>,
+		);
+		// Assert
+		const img = document.querySelector('img');
+		expect(img?.getAttribute('alt') === 'SC Pride').toBeTruthy();
 	});
 });
