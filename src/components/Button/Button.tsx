@@ -3,22 +3,12 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Button.module.css';
+import {
+	LinkButtonStyleVariants,
+	LinkButtonSizes,
+} from '../../types/link-button';
 
 // TODO: Add support for tracking events
-
-export enum LinkButtonStyleVariants {
-	primary = 'btn-primary',
-	secondary = 'btn-secondary',
-	tertiary = 'btn-tertiary',
-	link = 'btn-link',
-	inherit = 'btn-inherit',
-}
-
-export enum LinkButtonSizes {
-	small = 'btn-small',
-	medium = 'btn-medium',
-	large = 'btn-large',
-}
 
 export type ButtonProps = {
 	/**

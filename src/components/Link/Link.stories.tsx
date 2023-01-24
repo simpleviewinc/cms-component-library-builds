@@ -31,6 +31,10 @@ const argTypes = {
 		description:
 			'The target attribute specifies where to open the linked document.',
 	},
+	size: {
+		description:
+			'Sets the visual size of the Link; these sizes are shared with the `Button` component.',
+	},
 	variant: {
 		description:
 			'Set the visual style of the Link; these variants are shared with the `Button` component.',
@@ -156,6 +160,12 @@ export const Variants: ComponentStory<typeof Link> = (args) => {
 				Link
 			</Link>
 			<Link
+				variant='inherit'
+				{...args}
+			>
+				Inherit
+			</Link>
+			<Link
 				variant='primary'
 				{...args}
 			>
@@ -190,6 +200,53 @@ Variants.parameters = {
 	},
 };
 
+export const Sizes: ComponentStory<typeof Link> = (args) => {
+	return (
+		<div
+			style={{
+				display: 'flex',
+				gap: '20px',
+				alignItems: 'center',
+			}}
+		>
+			<Link
+				variant='primary'
+				size='small'
+				{...args}
+			>
+				Small
+			</Link>
+			<Link
+				variant='primary'
+				size='medium'
+				{...args}
+			>
+				Medium
+			</Link>
+			<Link
+				variant='primary'
+				size='large'
+				{...args}
+			>
+				Large
+			</Link>
+		</div>
+	);
+};
+Sizes.argTypes = argTypes;
+Sizes.args = {
+	to: {
+		url: '/',
+		target: '_self',
+	},
+	target: '_self',
+};
+Sizes.parameters = {
+	controls: {
+		include: ['to'],
+	},
+};
+
 export const States: ComponentStory<typeof Link> = (args) => {
 	return (
 		<div style={{ display: 'grid', gap: '20px' }}>
@@ -217,6 +274,35 @@ export const States: ComponentStory<typeof Link> = (args) => {
 				<Link
 					className='btn-hover'
 					variant='link'
+					{...args}
+				>
+					Hovered
+				</Link>
+			</div>
+			<div
+				style={{
+					display: 'flex',
+					gap: '20px',
+					alignItems: 'center',
+				}}
+			>
+				<Link
+					aria-pressed='true'
+					variant='inherit'
+					{...args}
+				>
+					Active
+				</Link>
+				<Link
+					className='btn-focus-visible'
+					variant='inherit'
+					{...args}
+				>
+					Focused
+				</Link>
+				<Link
+					className='btn-hover'
+					variant='inherit'
 					{...args}
 				>
 					Hovered
