@@ -13,20 +13,55 @@ const Template: ComponentStory<typeof Icon> = (args) => (
 
 export const SolidIcon = Template.bind({});
 SolidIcon.args = {
-	name: 'gamepad',
+	name: 'game-console-handheld',
 	className: 'large',
 };
 
-export const RegularIconWithInvertedColor = Template.bind({});
-RegularIconWithInvertedColor.args = {
-	name: 'chess-rook',
+export const SharpIcon = Template.bind({});
+SharpIcon.args = {
+	name: 'game-console-handheld',
+	appearance: 'sharp',
+	className: 'large',
+};
+
+export const RegularIcon = Template.bind({});
+RegularIcon.args = {
+	name: 'game-console-handheld',
 	appearance: 'regular',
-	className: 'large invert-color',
+	className: 'large',
 };
 
 export const BrandIcon = Template.bind({});
 BrandIcon.args = {
-	name: 'instagram',
+	name: 'playstation',
 	appearance: 'brands',
+	className: 'large',
+};
+
+export const DuotoneIcon = Template.bind({});
+DuotoneIcon.args = {
+	name: 'game-console-handheld',
+	appearance: 'duotone',
+	className: 'large',
+};
+
+export const DuotoneIconInverted = Template.bind({});
+DuotoneIconInverted.args = {
+	name: 'game-console-handheld',
+	appearance: 'duotone',
+	className: 'large invert-color',
+};
+
+export const LightIcon = Template.bind({});
+LightIcon.args = {
+	name: 'game-console-handheld',
+	appearance: 'light',
+	className: 'large',
+};
+
+export const ThinIcon = Template.bind({});
+ThinIcon.args = {
+	name: 'game-console-handheld',
+	appearance: 'thin',
 	className: 'large',
 };

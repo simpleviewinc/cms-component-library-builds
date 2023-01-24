@@ -1,0 +1,151 @@
+import React from 'react';
+import { render, screen } from '@testing-library/react';
+import Icon, { IconPrefixes, IconProps } from './Icon';
+
+describe('Icon', () => {
+	it('renders a solid icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-solid'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-solid')
+				.getAttribute('data-prefix') === IconPrefixes.solid,
+		).toBeTruthy();
+	});
+
+	it('renders a sharp icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'sharp',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-sharp'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-sharp')
+				.getAttribute('data-prefix') === IconPrefixes.sharp,
+		).toBeTruthy();
+	});
+
+	it('renders a regular icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'regular',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-regular'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-regular')
+				.getAttribute('data-prefix') === IconPrefixes.regular,
+		).toBeTruthy();
+	});
+
+	it('renders a brand icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'playstation',
+			appearance: 'brands',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-brand'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-brand')
+				.getAttribute('data-prefix') === IconPrefixes.brands,
+		).toBeTruthy();
+	});
+
+	it('renders a duotone icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'duotone',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-duotone'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-duotone')
+				.getAttribute('data-prefix') === IconPrefixes.duotone,
+		).toBeTruthy();
+	});
+
+	it('renders a light icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'light',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-light'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-light')
+				.getAttribute('data-prefix') === IconPrefixes.light,
+		).toBeTruthy();
+	});
+
+	it('renders a thin icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'thin',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-thin'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-thin')
+				.getAttribute('data-prefix') === IconPrefixes.thin,
+		).toBeTruthy();
+	});
+});

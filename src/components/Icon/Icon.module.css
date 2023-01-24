@@ -15,7 +15,7 @@
 		:where(.icon.small) {
 			font-size: 0.75em;
 		}
-		
+
 		:where(.icon.med) {
 			font-size: 1.5em;
 		}
