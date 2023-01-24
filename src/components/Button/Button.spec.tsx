@@ -2,10 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import Button, {
+import Button from './Button';
+import {
 	LinkButtonSizes,
 	LinkButtonStyleVariants,
-} from './Button';
+} from '../../types/link-button';
 
 // This is a test for the Button component
 describe('Button', () => {

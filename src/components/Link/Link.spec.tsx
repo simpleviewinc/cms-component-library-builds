@@ -2,7 +2,8 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import React from 'react';
 
-import Link, { LinkStyleVariants } from './Link';
+import Link from './Link';
+import { LinkButtonStyleVariants } from '../../types/link-button';
 
 describe('Link', () => {
 	it('should render w/ children', () => {
@@ -57,8 +58,8 @@ describe('Link', () => {
 
 	it('should apply the variant prop', () => {
 		const variants = Object.keys(
-			LinkStyleVariants,
-		) as (keyof typeof LinkStyleVariants)[];
+			LinkButtonStyleVariants,
+		) as (keyof typeof LinkButtonStyleVariants)[];
 
 		render(
 			<>
@@ -77,7 +78,7 @@ describe('Link', () => {
 
 		variants.forEach((variant) => {
 			const btn = screen.getByTestId(variant);
-			expect(btn).toHaveClass(LinkStyleVariants[variant]);
+			expect(btn).toHaveClass(LinkButtonStyleVariants[variant]);
 		});
 	});
 
