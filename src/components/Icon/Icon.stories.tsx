@@ -14,16 +14,19 @@ const Template: ComponentStory<typeof Icon> = (args) => (
 export const SolidIcon = Template.bind({});
 SolidIcon.args = {
 	name: 'gamepad',
+	className: 'large',
 };
 
-export const RegularIcon = Template.bind({});
-RegularIcon.args = {
+export const RegularIconWithInvertedColor = Template.bind({});
+RegularIconWithInvertedColor.args = {
 	name: 'chess-rook',
 	appearance: 'regular',
+	className: 'large invert-color',
 };
 
 export const BrandIcon = Template.bind({});
 BrandIcon.args = {
 	name: 'instagram',
 	appearance: 'brands',
+	className: 'large',
 };
