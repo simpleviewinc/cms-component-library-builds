@@ -20,7 +20,7 @@ const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
 		// showThumbnails = false,
 		// showPreviewSlides = false,
 		showDots = false,
-		// gap = 0,
+		// gap = 24,
 		className = '',
 		children,
 	}: SliderProps,

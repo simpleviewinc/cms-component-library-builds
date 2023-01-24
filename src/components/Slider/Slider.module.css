@@ -1,4 +1,7 @@
 @import url(https://cdn.jsdelivr.net/npm/swiper@8/swiper-bundle.min.css);
 
 @layer layouts.microlayouts.slider {
+	.slider {
+		--swiper-theme-color: rebeccapurple;
+	}
 }
