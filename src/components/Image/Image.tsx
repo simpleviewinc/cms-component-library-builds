@@ -1,4 +1,4 @@
-import React, { ImgHTMLAttributes, forwardRef } from 'react';
+import React, { ImgHTMLAttributes, forwardRef, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import styles from './Image.module.css';
@@ -20,7 +20,7 @@ export type ImageProps = {
 	sources: {
 		imageUrl: string;
 		minScreenWidth?: string;
-		imageFormat?: string;
+		imageFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
 	}[];
 	/**
 	 * Sets the default `<img>` tag `src`, along with `width` and `height`, if they are provided
@@ -54,8 +54,13 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 		},
 		ref,
 	) {
+		const [imageLoaded, setImageLoaded] = useState(false);
 		const classes = getClasses({
-			classes: ['image', ...className.trim().split(' ')],
+			classes: [
+				'image',
+				imageLoaded ? 'loaded' : '',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		let imgSource: DefaultSourceType;
@@ -66,14 +71,6 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 			sources.splice(-1, 1);
 		} else {
 			imgSource = defaultSource;
-		}
-
-		function imageLoadHandler(
-			event: React.SyntheticEvent<HTMLImageElement, Event>,
-		) {
-			(event.target as HTMLImageElement).classList.add(
-				styles.loaded,
-			);
 		}
 
 		return (
@@ -88,11 +85,7 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 									? `screen and (min-width: ${source.minScreenWidth})`
 									: undefined
 							}
-							type={`image/${
-								source.imageFormat === 'jpg'
-									? 'jpeg'
-									: source.imageFormat
-							}`}
+							type={`image/${source.imageFormat}`}
 						/>
 					);
 				})}
@@ -104,7 +97,7 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 					loading={loading}
 					width={imgSource.width || undefined}
 					height={imgSource.height || undefined}
-					onLoad={imageLoadHandler}
+					onLoad={() => setImageLoaded(true)}
 					{...props}
 				/>
 			</picture>
