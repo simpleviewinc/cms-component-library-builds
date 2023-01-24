@@ -4,19 +4,28 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './List.module.css';
 
 // List
-type ListProps = {
+export type ListProps = {
+	/**
+	 * Sets the list type: `<ol>` or `<ul>`
+	 */
 	type?: 'ordered' | 'unordered';
+	/**
+	 * Sets whether to show list markers (e.g. numbers in an ordered list)
+	 */
 	showListMarkers?: boolean;
 } & SVComponentWithChildren;
-type OrderedListProps = ListProps &
+export type OrderedListProps = ListProps &
 	React.HTMLAttributes<HTMLOListElement>;
-type UnorderedListProps = ListProps &
+export type UnorderedListProps = ListProps &
 	React.HTMLAttributes<HTMLUListElement>;
 
 // ListItem
-type ListItemProps = SVComponentWithChildren &
+export type ListItemProps = SVComponentWithChildren &
 	React.HTMLAttributes<HTMLLIElement>;
 
+/**
+ * The List component creates an ordered or unordered list as well as any sublists provided in the `children` prop
+ */
 export const List = forwardRef<
 	HTMLOListElement,
 	OrderedListProps | UnorderedListProps
@@ -32,11 +41,7 @@ export const List = forwardRef<
 ) {
 	const Component = type === 'unordered' ? 'ul' : 'ol';
 	const classes = getClasses({
-		classes: [
-			styles.list,
-			showListMarkers ? styles['list--show-markers'] : '',
-			className,
-		],
+		classes: ['list', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
@@ -52,10 +57,13 @@ export const List = forwardRef<
 	);
 });
 
+/**
+ * The ListItem component creates an `<li>` element to be inserted into the List component (or another ordered or unordered list)
+ */
 export const ListItem = forwardRef<HTMLLIElement, ListItemProps>(
 	function ListItem({ children, className = '', ...props }, ref) {
 		const classes = getClasses({
-			classes: [styles.list__item, className],
+			classes: ['list-item', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 

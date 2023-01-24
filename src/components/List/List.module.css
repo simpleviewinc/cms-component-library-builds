@@ -1,55 +1,34 @@
 @layer layouts.microlayouts.list {
-	:where(.list) {
-		--space: var(--size-2);
+	@layer base, states;
 
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		gap: var(--space);
-		padding: 0;
-		margin: 0;
-		margin-block-end: var(--size-3);
-		font-size: var(--font-size-1);
-		line-height: var(--font-lineheight-1);
-		list-style: none;
+	@layer base {
+		:where(.list, .list-item) {
+			margin: 0;
+			padding: 0;
+		}
+
+		:where(.list) {
+			--space: var(--size-2);
+
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space);
+			padding-inline-start: 1.5em;
+			margin-block-end: 1em;
+		}
+
+		:where(.list .list) {
+			margin-block-start: var(--space);
+			margin-block-end: 0;
+		}
 	}
 
-	:where(.list .list) {
-		margin-block-start: var(--space);
-		margin-block-end: 0;
-	}
+	/*----- show/hide list markers -----*/
 
-	:where(.list__item) {
-		margin: 0;
-		padding: 0;
-	}
-
-	/*----- show list markers -----*/
-
-	:where(.list.list--show-markers) {
-		padding-inline-start: var(--size-5);
-	}
-
-	/* <ul> */
-
-	:where(ul.list.list--show-markers) {
-		list-style-type: disc;
-	}
-
-	/* <ol> */
-
-	:where(ol.list.list--show-markers) {
-		list-style-type: decimal;
-	}
-
-	/* sublists */
-
-	:where(.list.list--show-markers .list.list--show-markers) {
-		list-style-type: circle;
-	}
-
-	:where(.list.list--show-markers
-			.list.list--show-markers
-			.list.list--show-markers) {
-		list-style-type: square;
+	@layer states {
+		:where(.list[data-show-markers='false']) {
+			list-style: none;
+			padding-inline-start: 0;
+		}
 	}
 }
