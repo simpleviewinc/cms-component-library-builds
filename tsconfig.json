@@ -27,6 +27,7 @@
     "jest.setup.ts",
     "modules.d.ts",
     "babel.config.js",
+    "babel-plugin-macros.config.js",
     "__MOCKS__/*.ts",
     ".storybook/*",
   ],
