@@ -40,5 +40,5 @@ export const Standard: ComponentStory<typeof Slider> = (args) => {
 	);
 };
 Standard.args = {
-	showDots: false,
+	showDots: true,
 };

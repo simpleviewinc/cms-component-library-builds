@@ -2,6 +2,7 @@ import React, { Children, forwardRef } from 'react';
 import { Swiper, SwiperRef, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation } from 'swiper';
 
+import './Slider.reset.css';
 import type { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';
@@ -27,7 +28,7 @@ const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['slider', ...className.trim().split(' ')],
+		classes: ['slider', 'swiper', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
