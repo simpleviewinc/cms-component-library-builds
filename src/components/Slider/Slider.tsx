@@ -86,6 +86,7 @@ const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
 					watchSlidesProgress
 					modules={modules}
 					className={classes}
+					style={{ marginTop: gap }}
 				>
 					{Children.map(thumbnails, (child) => (
 						<SwiperSlide>{child}</SwiperSlide>

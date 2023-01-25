@@ -48,7 +48,7 @@ Standard.args = {
 	showDots: true,
 	slidesToShow: 3,
 	showPreviewSlides: true,
-	gap: 24,
+	gap: 12,
 	thumbnails: [...Array(10)].map((_, i) => (
 		<img
 			key={Math.random()}
