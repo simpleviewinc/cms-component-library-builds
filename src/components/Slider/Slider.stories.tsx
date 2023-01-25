@@ -8,6 +8,7 @@ export default {
 	component: Slider,
 } as ComponentMeta<typeof Slider>;
 
+/*
 function getRandomColor() {
 	const letters = '0123456789ABCDEF';
 	let color = '#';
@@ -16,6 +17,7 @@ function getRandomColor() {
 	}
 	return color;
 }
+*/
 
 export const Standard: ComponentStory<typeof Slider> = (args) => {
 	return (
@@ -24,8 +26,11 @@ export const Standard: ComponentStory<typeof Slider> = (args) => {
 				<div
 					key={Math.random()}
 					style={{
-						height: '200px',
-						background: getRandomColor(),
+						height: '400px',
+						backgroundImage: `url(https://picsum.photos/seed/${
+							i + 1
+						}/1200/1200)`,
+						backgroundSize: 'cover',
 						color: '#fff',
 						textShadow: '0 0 2px #000',
 						display: 'flex',
@@ -41,4 +46,19 @@ export const Standard: ComponentStory<typeof Slider> = (args) => {
 };
 Standard.args = {
 	showDots: true,
+	slidesToShow: 3,
+	showPreviewSlides: true,
+	gap: 24,
+	thumbnails: [...Array(10)].map((_, i) => (
+		<img
+			key={Math.random()}
+			style={{
+				height: '100px',
+				width: '100%',
+				objectFit: 'cover',
+			}}
+			alt={`Slide ${i + 1}`}
+			src={`https://picsum.photos/seed/${i + 1}/600/200`}
+		/>
+	)),
 };

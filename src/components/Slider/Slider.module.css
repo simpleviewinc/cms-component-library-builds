@@ -1,16 +1,29 @@
 @layer layouts.microlayouts.slider {
-	.slider {
-		--swiper-theme-color: var(--primary-color, #007aff); /* arrow and dots color */
-		--swiper-navigation-color: var(--swiper-theme-color); /* arrow color override */
-		--swiper-pagination-color: var(--swiper-theme-color); /* dot color override */
-		--swiper-navigation-size: 44px; /* arrow size */
-		--swiper-pagination-bullet-size: 10px; /* dot size */
-		--swiper-pagination-bullet-width: var(--swiper-pagination-bullet-size); /* dot width override */
-		--swiper-pagination-bullet-height: var(--swiper-pagination-bullet-size); /* dot height override */
-		--swiper-pagination-bullet-inactive-color: var(--swiper-pagination-color); /* dot inactive color */
-		--swiper-pagination-bullet-opacity: 1; /* dot opacity */
-		--swiper-pagination-bullet-inactive-opacity: 0.2; /* dot inactive opacity */
-		--swiper-pagination-bullet-vertical-gap: 6px; /* dot vertical gap */
-		--swiper-pagination-bullet-horizontal-gap: 4px; /* dot horizontal gap */
+	:where(.slider) {
+		/* tbd */
+		--swiper-theme-color: var(--primary-color, #007aff);
+		--swiper-navigation-color: var(--swiper-theme-color);
+		--swiper-pagination-color: var(--swiper-theme-color);
+		--swiper-navigation-size: 44px;
+		--swiper-pagination-bullet-size: 10px;
+		--swiper-pagination-bullet-width: var(
+			--swiper-pagination-bullet-size
+		);
+		--swiper-pagination-bullet-height: var(
+			--swiper-pagination-bullet-size
+		);
+		--swiper-pagination-bullet-inactive-color: var(
+			--swiper-pagination-color
+		);
+		--swiper-pagination-bullet-opacity: 1;
+		--swiper-pagination-bullet-inactive-opacity: 0.2;
+		--swiper-pagination-bullet-vertical-gap: 6px;
+		--swiper-pagination-bullet-horizontal-gap: 4px;
+
+		margin: 0 calc(var(--swiper-navigation-size) * 2);
+	}
+
+	.swiper-button-next {
+		right: calc(var(--swiper-navigation-size) * -1);
 	}
 }
