@@ -1,6 +1,6 @@
-import React, { Children, forwardRef, useState } from 'react';
-import { Swiper, SwiperRef, SwiperSlide } from 'swiper/react';
-import { Pagination, Navigation, Thumbs } from 'swiper';
+import React, { Children, forwardRef, useState, useRef } from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Pagination, Thumbs } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
 
 import './Slider.reset.css';
@@ -17,7 +17,7 @@ export type SliderProps = {
 	thumbnails?: React.ReactElement[];
 } & SVComponent;
 
-const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
+const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	{
 		slidesToShow = 1,
 		showPreviewSlides = false,
@@ -33,12 +33,15 @@ const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
 		SwiperType | undefined
 	>(undefined);
 
+	const swiperRef = useRef<SwiperType>();
+	const swiperThumbnailRef = useRef<SwiperType>();
+
 	const classes = getClasses({
-		classes: ['slider', 'swiper', ...className.trim().split(' ')],
+		classes: ['slider', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
-	const modules = [Navigation];
+	const modules = [];
 	if (showDots) {
 		modules.push(Pagination);
 	}
@@ -56,44 +59,110 @@ const Slider = forwardRef<SwiperRef, SliderProps>(function Slider(
 	};
 
 	return (
-		<>
-			<Swiper
-				loop
-				navigation
-				slidesPerView={thumbnails?.length ? 1 : slidesPerView}
-				spaceBetween={gap}
-				pagination={showDots ? pagination : undefined}
-				thumbs={
-					thumbnails?.length && !thumbsSwiper?.destroyed
-						? { swiper: thumbsSwiper }
-						: undefined
-				}
-				modules={modules}
-				className={classes}
-				ref={ref}
-			>
-				{Children.map(children, (child) => (
-					<SwiperSlide>{child}</SwiperSlide>
-				))}
-			</Swiper>
-			{thumbnails?.length && (
-				<Swiper
-					loop
-					navigation
-					slidesPerView={slidesPerView}
-					spaceBetween={gap}
-					onSwiper={setThumbsSwiper}
-					watchSlidesProgress
-					modules={modules}
-					className={classes}
-					style={{ marginTop: gap }}
+		<div
+			ref={ref}
+			className={classes}
+		>
+			<div className={styles['slider-cont']}>
+				<button
+					data-nav-direction='prev'
+					aria-label='Previous Slide'
+					className={styles['nav-button']}
+					onClick={() => swiperRef.current?.slidePrev()}
 				>
-					{Children.map(thumbnails, (child) => (
+					<i
+						aria-hidden='true'
+						className={styles['nav-button-icon']}
+					>
+						prev
+					</i>
+				</button>
+				<Swiper
+					onBeforeInit={(swiper) => {
+						swiperRef.current = swiper;
+					}}
+					loop
+					slidesPerView={
+						thumbnails?.length ? 1 : slidesPerView
+					}
+					spaceBetween={gap}
+					pagination={showDots ? pagination : undefined}
+					thumbs={
+						thumbnails?.length && !thumbsSwiper?.destroyed
+							? { swiper: thumbsSwiper }
+							: undefined
+					}
+					modules={modules}
+				>
+					{Children.map(children, (child) => (
 						<SwiperSlide>{child}</SwiperSlide>
 					))}
 				</Swiper>
+				<button
+					data-nav-direction='next'
+					aria-label='Next Slide'
+					className={styles['nav-button']}
+					onClick={() => swiperRef.current?.slideNext()}
+				>
+					<i
+						aria-hidden='true'
+						className={styles['nav-button-icon']}
+					>
+						next
+					</i>
+				</button>
+			</div>
+			{thumbnails?.length && (
+				<div className={styles['slider-cont']}>
+					<button
+						data-nav-direction='prev'
+						aria-label='Previous Slide'
+						className={styles['nav-button']}
+						onClick={() =>
+							swiperThumbnailRef.current?.slidePrev()
+						}
+					>
+						<i
+							aria-hidden='true'
+							className={styles['nav-button-icon']}
+						>
+							prev
+						</i>
+					</button>
+					<Swiper
+						onBeforeInit={(swiper) => {
+							swiperThumbnailRef.current = swiper;
+						}}
+						loop
+						slidesPerView={slidesPerView}
+						spaceBetween={gap}
+						onSwiper={setThumbsSwiper}
+						watchSlidesProgress
+						modules={modules}
+						style={{ marginTop: gap }}
+					>
+						{Children.map(thumbnails, (child) => (
+							<SwiperSlide>{child}</SwiperSlide>
+						))}
+					</Swiper>
+					<button
+						data-nav-direction='next'
+						aria-label='Next Slide'
+						className={styles['nav-button']}
+						onClick={() =>
+							swiperThumbnailRef.current?.slideNext()
+						}
+					>
+						<i
+							aria-hidden='true'
+							className={styles['nav-button-icon']}
+						>
+							next
+						</i>
+					</button>
+				</div>
 			)}
-		</>
+		</div>
 	);
 });
 

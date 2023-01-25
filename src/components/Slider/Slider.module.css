@@ -20,11 +20,42 @@
 		--swiper-pagination-bullet-vertical-gap: 6px;
 		--swiper-pagination-bullet-horizontal-gap: 4px;
 
-		margin: 0 calc(var(--swiper-navigation-size) * 2);
+		margin: 0 auto;
+		padding: 0 var(--swiper-navigation-size);
+		max-width: var(--width-base, 1200px);
 	}
 
-	.swiper-button-next,
-	.swiper-rtl .swiper-button-prev {
-		right: calc((var(--swiper-navigation-size) + 10px) * -1);
+	:where(.slider .slider-cont) {
+		position: relative;
+	}
+
+	:where(.slider .slider-cont .nav-button) {
+		position: absolute;
+		top: 50%;
+		transform: translateY(-50%);
+		background: transparent;
+	}
+
+	:where(.slider
+			.slider-cont
+			.nav-button[data-nav-direction='prev']) {
+		left: calc(var(--swiper-navigation-size) * -1);
+	}
+
+	:where(.slider
+			.slider-cont
+			.nav-button[data-nav-direction='next']) {
+		right: calc(var(--swiper-navigation-size) * -1);
+	}
+
+	:where(.slider .slider-cont i.nav-button-icon) {
+		font-family: swiper-icons;
+		font-size: var(--swiper-navigation-size);
+		color: var(--swiper-navigation-color);
+		text-transform: none !important;
+		font-style: normal;
+		letter-spacing: 0;
+		font-variant: initial;
+		line-height: 1;
 	}
 }
