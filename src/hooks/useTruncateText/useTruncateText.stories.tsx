@@ -32,6 +32,7 @@ const Demo = ({
 			style={{ width: `${containerSize}%` }}
 		>
 			{preserveHTML ? (
+				// eslint-disable-next-line react/no-danger
 				<div dangerouslySetInnerHTML={{ __html: text }} />
 			) : (
 				<div>{text}</div>
