@@ -1,0 +1,37 @@
+@layer layouts.microlayouts.grid {
+	@layer base;
+
+	@layer base {
+		:where(.grid) {
+			display: grid;
+			align-items: center;
+			justify-items: center;
+			gap: var(--gap);
+		}
+		@media (min-width: 320px) {
+			.grid {
+				grid-template-columns: repeat(var(--xs-cols), 1fr);
+			}
+		}
+		@media (min-width: 380px) {
+			.grid {
+				grid-template-columns: repeat(var(--sm-cols), 1fr);
+			}
+		}
+		@media (min-width: 580px) {
+			.grid {
+				grid-template-columns: repeat(var(--md-cols), 1fr);
+			}
+		}
+		@media (min-width: 780px) {
+			.grid {
+				grid-template-columns: repeat(var(--lg-cols), minmax(min-content, 1fr));
+			}
+		}
+		@media (min-width: 980px) {
+			.grid {
+				grid-template-columns: repeat(var(--xl-cols), auto);
+			}
+		}
+	}
+}
