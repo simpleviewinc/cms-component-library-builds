@@ -1,0 +1,34 @@
+@layer layouts.microlayouts.list {
+	@layer base, states;
+
+	@layer base {
+		:where(.list, .list-item) {
+			margin: 0;
+			padding: 0;
+		}
+
+		:where(.list) {
+			--space: var(--size-2);
+
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: var(--space);
+			padding-inline-start: 1.5em;
+			margin-block-end: 1em;
+		}
+
+		:where(.list .list) {
+			margin-block-start: var(--space);
+			margin-block-end: 0;
+		}
+	}
+
+	/*----- show/hide list markers -----*/
+
+	@layer states {
+		:where(.list[data-show-markers='false']) {
+			list-style: none;
+			padding-inline-start: 0;
+		}
+	}
+}
