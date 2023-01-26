@@ -1,141 +1,121 @@
-// import { render, screen } from '@testing-library/react';
-// import userEvent from '@testing-library/user-event';
-// import React from 'react';
+import { render, screen } from '@testing-library/react';
+import React from 'react';
 
-// import Grid, {
-// 	LinkButtonSizes,
-// 	LinkButtonStyleVariants,
-// } from './Grid';
+import Grid, { GapArrayOrNumber } from './Grid';
 
-export default {};
+describe('Grid', () => {
+	type GridItem = {
+		width: string;
+		height: string;
+		minHeight: string;
+		backgroundColor: string;
+	};
+	let handleGridItems: (num: number) => Array<GridItem>;
+	beforeEach(() => {
+		handleGridItems = (num) => {
+			const gridItemStyles = [];
+			const gridBgColor = ['red', 'green', 'blue'];
+			for (let i = 0; i < num; i++) {
+				const obj = {
+					width: '200px',
+					height: '200px',
+					minHeight: '100%',
+					backgroundColor:
+						gridBgColor[i % gridBgColor.length],
+				};
+				gridItemStyles.push(obj);
+			}
+			return gridItemStyles;
+		};
+	});
+	// test that checks that children are rendered
+	it('should render w/ children', () => {
+		render(
+			<Grid>
+				{handleGridItems(12).map((obj) => {
+					return (
+						<div
+							data-testid='grid-item'
+							style={obj}
+							key={Math.random()}
+						/>
+					);
+				})}
+			</Grid>,
+		);
+		expect(screen.getAllByTestId('grid-item').length).toBe(12);
+	});
+	it('should apply the "as" prop', () => {
+		const commonTags = ['h1', 'div', 'span'];
 
-// // This is a test for the Button component
-// describe('Button', () => {
-// 	// test that checks that children are rendered
-// 	it('should render w/ children', () => {
-// 		// Arrange
-// 		const children = 'Hello World';
-// 		// Act
-// 		render(<Button>{children}</Button>);
-// 		// Assert
-// 		expect(screen.getByText(children)).toBeInTheDocument();
-// 	});
+		render(
+			<>
+				{commonTags.map((tag) => (
+					<Grid
+						as={tag as React.ElementType}
+						key={tag}
+						data-testid={tag}
+					>
+						Lorem ipsum
+					</Grid>
+				))}
+			</>,
+		);
 
-// 	// test that checks that the variant prop is applied
-// 	it('should apply the variant prop', () => {
-// 		const variants = Object.keys(
-// 			LinkButtonStyleVariants,
-// 		) as (keyof typeof LinkButtonStyleVariants)[];
-// 		// Act
-// 		render(
-// 			<>
-// 				{variants.map((variant) => (
-// 					<Button
-// 						variant={variant}
-// 						data-testid={variant}
-// 						key={variant}
-// 					>
-// 						test
-// 					</Button>
-// 				))}
-// 			</>,
-// 		);
-
-// 		variants.forEach((variant) => {
-// 			const btn = screen.getByTestId(variant);
-// 			expect(btn).toHaveClass(LinkButtonStyleVariants[variant]);
-// 		});
-// 	});
-
-// 	// test that checks that the size prop is applied
-// 	it('should apply the size prop', () => {
-// 		const sizes = Object.keys(
-// 			LinkButtonSizes,
-// 		) as (keyof typeof LinkButtonSizes)[];
-// 		// Act
-// 		render(
-// 			<>
-// 				{sizes.map((size) => (
-// 					<Button
-// 						size={size}
-// 						data-testid={size}
-// 						key={size}
-// 					>
-// 						test
-// 					</Button>
-// 				))}
-// 			</>,
-// 		);
-
-// 		sizes.forEach((size) => {
-// 			const btn = screen.getByTestId(size);
-// 			expect(btn).toHaveClass(LinkButtonSizes[size]);
-// 		});
-// 	});
-
-// 	// test that checks that the disabled prop is applied
-// 	it('should apply the disabled prop', () => {
-// 		// Arrange
-// 		const disabled = true;
-// 		// Act
-// 		render(<Button disabled={disabled}>test</Button>);
-// 		// Assert
-// 		expect(screen.getByRole('button')).toBeDisabled();
-// 	});
-
-// 	// test that checks that the onClick prop is applied
-// 	it('should apply the onClick prop', async () => {
-// 		// Arrange
-// 		const onClick = jest.fn();
-// 		const user = userEvent.setup();
-// 		// Act
-// 		render(<Button onClick={onClick}>test</Button>);
-// 		await user.click(screen.getByRole('button'));
-// 		// Assert
-// 		expect(onClick).toHaveBeenCalled();
-// 	});
-
-// 	// test that checks that the startIcon prop is applied
-// 	it('should apply the startIcon prop', () => {
-// 		// Arrange
-// 		const startIcon = <b data-testid='icon'>startIcon</b>;
-// 		// Act
-// 		render(<Button startIcon={startIcon}>test</Button>);
-// 		const icon = screen.getByTestId('icon');
-// 		// Assert
-// 		expect(screen.getByRole('button')).toContainElement(icon);
-// 	});
-
-// 	// test that checks that the endIcon prop is applied
-// 	it('should apply the endIcon prop', () => {
-// 		// Arrange
-// 		const endIcon = <b data-testid='icon'>endIcon</b>;
-// 		// Act
-// 		render(<Button endIcon={endIcon}>test</Button>);
-// 		const icon = screen.getByTestId('icon');
-// 		// Assert
-// 		expect(screen.getByRole('button')).toContainElement(icon);
-// 	});
-
-// 	// test that adds a couple classes and checks that they are applied
-// 	it('should apply the className prop', () => {
-// 		// Arrange
-// 		const classes = ['text-class1', 'text-class2'];
-// 		const className = classes.join(' ');
-// 		// Act
-// 		render(<Button className={className}>test</Button>);
-// 		// Assert
-// 		expect(screen.getByRole('button')).toHaveClass(classes[0]);
-// 		expect(screen.getByRole('button')).toHaveClass(classes[1]);
-// 	});
-
-// 	// test that adds a class and checks that 'undefined' is not added
-// 	it('should not add undefined to the className prop', () => {
-// 		// Arrange
-// 		const className = 'test-class';
-// 		// Act
-// 		render(<Button className={className}>test</Button>);
-// 		// Assert
-// 		expect(screen.getByRole('button')).not.toHaveClass('undefined');
-// 	});
-// });
+		commonTags.forEach((tag) => {
+			const exists =
+				screen.getByTestId(tag).tagName.toLowerCase() === tag;
+			expect(exists).toBeTruthy();
+		});
+	});
+	it('should apply the cols prop', () => {
+		const colOptions = [
+			4,
+			{
+				xs: 1,
+				sm: 2,
+				md: 3,
+				lg: 4,
+				xl: 5,
+			},
+		];
+		render(
+			<>
+				{colOptions.map((cols, i) => (
+					<Grid
+						cols={cols}
+						key={Math.random()}
+						data-testid={i}
+					/>
+				))}
+			</>,
+		);
+		const grid1 = screen.getByTestId(0);
+		const grid2 = screen.getByTestId(1);
+		expect(grid1).toHaveStyle('--lg-cols:4');
+		expect(grid1).toHaveStyle('--xl-cols:4');
+		expect(grid2).toHaveStyle('--xs-cols:1');
+		expect(grid2).toHaveStyle('--sm-cols:2');
+		expect(grid2).toHaveStyle('--md-cols:3');
+		expect(grid2).toHaveStyle('--lg-cols:4');
+		expect(grid2).toHaveStyle('--xl-cols:5');
+	});
+	it('should apply the gap prop', () => {
+		const gapOptions: GapArrayOrNumber[] = [4, [4, 4]];
+		render(
+			<>
+				{gapOptions.map((gap, i) => (
+					<Grid
+						gap={gap}
+						key={Math.random()}
+						data-testid={i}
+					/>
+				))}
+			</>,
+		);
+		const grid1 = screen.getByTestId(0);
+		const grid2 = screen.getByTestId(1);
+		expect(grid1).toHaveStyle('--gap: var(--size-4)');
+		expect(grid2).toHaveStyle('--gap: var(--size-4) var(--size-4)');
+	});
+});

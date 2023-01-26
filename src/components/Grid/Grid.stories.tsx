@@ -13,8 +13,9 @@ function handleGridItems(num: number) {
 	const gridBgColor = ['red', 'green', 'blue'];
 	for (let i = 0; i < num; i++) {
 		const obj = {
-			width: '100%',
+			width: '200px',
 			height: '200px',
+			minHeight: '100%',
 			backgroundColor: gridBgColor[i % gridBgColor.length],
 		};
 		gridItemStyles.push(obj);
@@ -37,8 +38,8 @@ const Template: ComponentStory<typeof Grid> = (args) => {
 	);
 };
 
-export const Standard = Template.bind({});
-Standard.args = {
-	cols: { sm: 1, md: 3, lg: 4, xl: 5 },
-	gap: 1,
+export const Default = Template.bind({});
+Default.args = {
+	gap: 10,
+	as: 'div',
 };

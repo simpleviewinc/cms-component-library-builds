@@ -2,27 +2,33 @@
 	@layer base;
 
 	@layer base {
-		:where(.grid) {
+		:where(.grid-outer) {
+			--xs-cols: 1;
+			--sm-cols: 2;
+			--md-cols: 2;
+			--lg-cols: 3;
+			--xl-cols: 3;
 			container-type: inline-size;
-			container-name: grid-container;
 		}
 		:where(.grid-inner) {
 			display: grid;
 			align-items: center;
 			justify-items: center;
 			gap: var(--gap);
+			margin: 0 auto;
+			width: fit-content;
 		}
 		@container (min-width: 320px) {
 			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--xs-cols), 1fr);
 			}
 		}
-		@container grid-container (min-width: 380px) {
+		@container (min-width: 380px) {
 			.grid-inner {
 				grid-template-columns: repeat(var(--sm-cols), 1fr);
 			}
 		}
-		@container grid-container (min-width: 580px) {
+		@container (min-width: 580px) {
 			.grid-inner {
 				grid-template-columns: repeat(var(--md-cols), 1fr);
 			}
@@ -32,7 +38,7 @@
 				grid-template-columns: repeat(var(--lg-cols), 1fr);
 			}
 		}
-		@container grid-container (min-width: 980px) {
+		@container (min-width: 980px) {
 			.grid-inner {
 				grid-template-columns: repeat(var(--xl-cols), 1fr);
 			}
