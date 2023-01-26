@@ -35,8 +35,13 @@ const Grid = forwardRef<React.HTMLAttributes<HTMLElement>, GridProps>(
 		},
 		ref,
 	) {
-		const classes = getClasses({
+		const classesOuter = getClasses({
 			classes: ['grid', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+
+		const classesInner = getClasses({
+			classes: ['grid-inner', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -69,11 +74,11 @@ const Grid = forwardRef<React.HTMLAttributes<HTMLElement>, GridProps>(
 		return (
 			<Component
 				ref={ref}
-				className={classes}
+				className={classesOuter}
 				style={colStyles}
 				{...props}
 			>
-				{children}
+				<div className={classesInner}>{children}</div>
 			</Component>
 		);
 	},

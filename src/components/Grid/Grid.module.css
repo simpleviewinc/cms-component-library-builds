@@ -3,34 +3,38 @@
 
 	@layer base {
 		:where(.grid) {
+			container-type: inline-size;
+			container-name: grid-container;
+		}
+		:where(.grid-inner) {
 			display: grid;
 			align-items: center;
 			justify-items: center;
 			gap: var(--gap);
 		}
-		@media (min-width: 320px) {
-			.grid {
+		@container (min-width: 320px) {
+			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--xs-cols), 1fr);
 			}
 		}
-		@media (min-width: 380px) {
-			.grid {
+		@container grid-container (min-width: 380px) {
+			.grid-inner {
 				grid-template-columns: repeat(var(--sm-cols), 1fr);
 			}
 		}
-		@media (min-width: 580px) {
-			.grid {
+		@container grid-container (min-width: 580px) {
+			.grid-inner {
 				grid-template-columns: repeat(var(--md-cols), 1fr);
 			}
 		}
-		@media (min-width: 780px) {
-			.grid {
-				grid-template-columns: repeat(var(--lg-cols), minmax(min-content, 1fr));
+		@container (min-width: 780px) {
+			.grid-inner {
+				grid-template-columns: repeat(var(--lg-cols), 1fr);
 			}
 		}
-		@media (min-width: 980px) {
-			.grid {
-				grid-template-columns: repeat(var(--xl-cols), auto);
+		@container grid-container (min-width: 980px) {
+			.grid-inner {
+				grid-template-columns: repeat(var(--xl-cols), 1fr);
 			}
 		}
 	}
