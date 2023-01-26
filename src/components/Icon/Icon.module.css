@@ -1,0 +1,10 @@
+@layer elements.atoms.icons {
+	:where(.icon) {
+		inline-size: auto;
+		font-size: inherit;
+		font-style: normal;
+		line-height: inherit;
+		color: inherit;
+		text-decoration: none;
+	}
+}
