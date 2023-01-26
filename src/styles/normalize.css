@@ -48,28 +48,12 @@
 	}
 
 	:where(html)
-		:where(
-			button,
-			button[type],
-			input[type='button'],
-			input[type='submit'],
-			input[type='reset']
-		)[disabled] {
+		:where(button, button[type], input[type='button'], input[type='submit'], input[type='reset'])[disabled] {
 		--_text: var(--gray-6);
 	}
 
 	:where(html)
-		:where(
-			textarea,
-			select,
-			input:not(
-					button,
-					button[type],
-					input[type='button'],
-					input[type='submit'],
-					input[type='reset']
-				)
-		) {
+		:where(textarea, select, input:not(button, button[type], input[type='button'], input[type='submit'], input[type='reset'])) {
 		background-color: var(--surface-2);
 	}
 
@@ -169,17 +153,7 @@
 		}
 	}
 
-	:where(
-			a[href],
-			area,
-			button,
-			input,
-			label[for],
-			select,
-			summary,
-			textarea,
-			[tabindex]:not([tabindex*='-'])
-		) {
+	:where(a[href], area, button, input, label[for], select, summary, textarea, [tabindex]:not([tabindex*='-'])) {
 		-webkit-tap-highlight-color: transparent;
 		cursor: pointer;
 		touch-action: manipulation;
@@ -236,17 +210,7 @@
 		padding-inline: 1.25ch 0;
 	}
 
-	:where(
-			textarea,
-			select,
-			input:not(
-					button,
-					button[type],
-					input[type='button'],
-					input[type='submit'],
-					input[type='reset']
-				)
-		) {
+	:where(textarea, select, input:not(button, button[type], input[type='button'], input[type='submit'], input[type='reset'])) {
 		background-color: var(--surface-2);
 		border-radius: var(--radius-2);
 	}

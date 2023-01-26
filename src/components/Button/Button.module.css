@@ -87,30 +87,21 @@
 	}
 
 	@layer sizes {
-		:where(
-				.btn:not(.btn-link, .btn-inherit).btn-small,
-				.link:not(.btn-link, .btn-inherit).btn-small
-			) {
+		:where(.btn:not(.btn-link, .btn-inherit).btn-small, .link:not(.btn-link, .btn-inherit).btn-small) {
 			/* tbd */
 			--inline-padding: calc(var(--inline-padding-default) / 2);
 			--block-padding: calc(var(--block-padding-default) / 2);
 			--font-size: calc(var(--font-size-default) * 0.8);
 		}
 
-		:where(
-				.btn:not(.btn-link, .btn-inherit).btn-medium,
-				.link:not(.btn-link, .btn-inherit).btn-medium
-			) {
+		:where(.btn:not(.btn-link, .btn-inherit).btn-medium, .link:not(.btn-link, .btn-inherit).btn-medium) {
 			/* tbd */
 			--inline-padding: var(--inline-padding-default);
 			--block-padding: var(--block-padding-default);
 			--font-size: var(--font-size-default);
 		}
 
-		:where(
-				.btn:not(.btn-link, .btn-inherit).btn-large,
-				.link:not(.btn-link, .btn-inherit).btn-large
-			) {
+		:where(.btn:not(.btn-link, .btn-inherit).btn-large, .link:not(.btn-link, .btn-inherit).btn-large) {
 			/* tbd */
 			--inline-padding: calc(var(--inline-padding-default) * 2);
 			--block-padding: calc(var(--block-padding-default) * 2);
@@ -119,58 +110,26 @@
 	}
 
 	@layer states {
-		:where(
-				.btn[disabled],
-				.btn[aria-disabled='true'],
-				.link[disabled],
-				.link[aria-disabled='true']
-			) {
+		:where(.btn[disabled], .btn[aria-disabled='true'], .link[disabled], .link[aria-disabled='true']) {
 			/* tbd */
 			opacity: 50%;
 			cursor: not-allowed;
 		}
 
-		:where(
-				.btn:not([disabled], [aria-disabled='true']):active,
-				.btn:not(
-						[disabled],
-						[aria-disabled='true']
-					)[aria-pressed='true'],
-				.link:not([disabled], [aria-disabled='true']):active,
-				.link:not(
-						[disabled],
-						[aria-disabled='true']
-					)[aria-pressed='true']
-			) {
+		:where(.btn:not([disabled], [aria-disabled='true']):active, .btn:not([disabled], [aria-disabled='true'])[aria-pressed='true'], .link:not([disabled], [aria-disabled='true']):active, .link:not([disabled], [aria-disabled='true'])[aria-pressed='true']) {
 			/* tbd */
 			--bg-color: var(--bg-color-hover);
 			--text-color: var(--text-color-hover);
 		}
 
-		:where(
-				.btn:focus-visible,
-				.btn.btn-focus-visible,
-				.link:focus-visible,
-				.link.btn-focus-visible
-			) {
+		:where(.btn:focus-visible, .btn.btn-focus-visible, .link:focus-visible, .link.btn-focus-visible) {
 			/* tbd */
 			outline-offset: 2px;
 			outline: 2px solid black;
 		}
 
 		@media (hover) {
-			:where(
-					.btn:not([disabled], [aria-disabled='true']):hover,
-					.btn:not(
-							[disabled],
-							[aria-disabled='true']
-						).btn-hover,
-					.link:not([disabled], [aria-disabled='true']):hover,
-					.link:not(
-							[disabled],
-							[aria-disabled='true']
-						).btn-hover
-				) {
+			:where(.btn:not([disabled], [aria-disabled='true']):hover, .btn:not([disabled], [aria-disabled='true']).btn-hover, .link:not([disabled], [aria-disabled='true']):hover, .link:not([disabled], [aria-disabled='true']).btn-hover) {
 				/* tbd */
 				--bg-color: var(--bg-color-hover);
 				--text-color: var(--text-color-hover);
