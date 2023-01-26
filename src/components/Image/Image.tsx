@@ -63,6 +63,11 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 			],
 			cssModules: [styles],
 		});
+		const Img = 'img' as React.ElementType<
+			React.HtmlHTMLAttributes<HTMLImageElement> & {
+				fetchpriority: 'low' | 'high';
+			}
+		>;
 		let imgSource: DefaultSourceType;
 
 		// if there is no default source, use the final source in the sources array instead
@@ -90,12 +95,12 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 					);
 				})}
 
-				<img
+				<Img
 					className={classes}
 					src={imgSource.imageUrl}
 					alt={altText}
 					loading={loading}
-					// TODO: add fetchpriority when supported
+					fetchpriority={loading === 'lazy' ? 'low' : 'high'}
 					width={imgSource.width || undefined}
 					height={imgSource.height || undefined}
 					onLoad={() => setImageLoaded(true)}
