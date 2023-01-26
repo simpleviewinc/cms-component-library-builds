@@ -24,22 +24,22 @@
 			}
 		}
 		@container (min-width: 380px) {
-			.grid-inner {
+			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--sm-cols), 1fr);
 			}
 		}
 		@container (min-width: 580px) {
-			.grid-inner {
+			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--md-cols), 1fr);
 			}
 		}
 		@container (min-width: 780px) {
-			.grid-inner {
+			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--lg-cols), 1fr);
 			}
 		}
 		@container (min-width: 980px) {
-			.grid-inner {
+			:where(.grid-inner) {
 				grid-template-columns: repeat(var(--xl-cols), 1fr);
 			}
 		}
