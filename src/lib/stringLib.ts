@@ -15,7 +15,7 @@ const blockTags = [
 	'object',
 	'canvas',
 ];
-const blockMatch = blockTags.map(function (val) {
+const blockMatch = blockTags.map((val) => {
 	return `<${val}[\\s\\S]*?>[\\s\\S]*?</${val}>`;
 });
 // match comments any then any characters
@@ -133,12 +133,9 @@ export function stripHtml(str: string, args: { allowTags?: [] } = {}) {
 	}
 
 	// pre-lowercase all HTML tags which contain an upper-case letter
-	let strReplaced = str.replace(
-		/<\/?\w*[A-Z]\w*[\s\>]/g,
-		function (match) {
-			return match.toLowerCase();
-		},
-	);
+	let strReplaced = str.replace(/<\/?\w*[A-Z]\w*[\s\>]/g, (match) => {
+		return match.toLowerCase();
+	});
 
 	// remove tags, strips out the contents of a specific set of tags declared above, otherwise just removes start and end tags
 	let regex = defaultRegex;
@@ -154,7 +151,7 @@ export function stripHtml(str: string, args: { allowTags?: [] } = {}) {
 		);
 	}
 
-	strReplaced = strReplaced.replace(regex, function (tag, tagName) {
+	strReplaced = strReplaced.replace(regex, (tag, tagName) => {
 		if (inlineTags.indexOf(tagName) > -1) {
 			return '';
 		}
