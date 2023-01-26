@@ -95,6 +95,7 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 					src={imgSource.imageUrl}
 					alt={altText}
 					loading={loading}
+					// TODO: add fetchpriority when supported
 					width={imgSource.width || undefined}
 					height={imgSource.height || undefined}
 					onLoad={() => setImageLoaded(true)}
