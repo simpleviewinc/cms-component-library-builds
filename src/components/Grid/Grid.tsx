@@ -26,10 +26,10 @@ export type GridProps = {
 	 */
 	cols?: AvailableGridBreakpoints | 'auto' | number;
 	/**
-	 * Sets the gap values for the grid. GapValue uses existing
-	 * --size-${number} CSS variables, reference for availabele sizes.
-	 * Use an array with two numbers for adjusting row and column gaps
-	 * individually. Use a number to adjust both.
+	 * Sets the gap values for the grid, values 1 through 15. GapValue uses existing
+	 * --size-${number} CSS variables, reference for available size values.
+	 * Use an array with two numbers for adjusting row and column gaps individually.
+	 * Use a number to adjust both at the same time.
 	 */
 	gap?: GapArrayOrNumber | undefined;
 } & SVComponentWithChildren &
