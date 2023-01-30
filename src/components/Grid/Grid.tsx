@@ -12,9 +12,7 @@ export type AvailableGridBreakpoints = {
 	xl?: number;
 };
 
-export type GapArrayOrNumber = number | [GapValue, GapValue];
-
-export type GapValue = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
+export type GapArrayOrNumber = number | [number, number];
 
 export type GridProps = {
 	/**
@@ -24,13 +22,14 @@ export type GridProps = {
 	/**
 	 * Sets the number of columns for the grid. Using a number will
 	 * only set lg and xl breakpoints, an object will individually override
-	 * each breakpoint. Default columnn values are in Grid.module.css.
+	 * each breakpoint provided. Default columnn values are in Grid.module.css.
 	 */
 	cols?: AvailableGridBreakpoints | 'auto' | number;
 	/**
-	 * Sets the gap values for the grid. Use an array with two numbers for adjusting row
-	 * and column gaps individually. Use a number to adjust both. GapValue uses existing
-	 * --size-${number} CSS variables, reference for size values.
+	 * Sets the gap values for the grid. GapValue uses existing
+	 * --size-${number} CSS variables, reference for availabele sizes.
+	 * Use an array with two numbers for adjusting row and column gaps
+	 * individually. Use a number to adjust both.
 	 */
 	gap?: GapArrayOrNumber | undefined;
 } & SVComponentWithChildren &
