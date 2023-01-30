@@ -8,6 +8,7 @@
 			--md-cols: 2;
 			--lg-cols: 3;
 			--xl-cols: 3;
+			--min-auto-column-size: 280px;
 			container-type: inline-size;
 		}
 		:where(.grid-inner) {
@@ -16,30 +17,35 @@
 			justify-items: center;
 			gap: var(--gap);
 			margin: 0 auto;
+		}
+		:where(.grid-inner.auto) {
+			grid-template-columns: repeat(auto-fit, minmax(var(--min-auto-column-size), 1fr));
+		}
+		:where(.grid-inner:not(.auto)) {
 			width: fit-content;
 		}
 		@container (min-width: 320px) {
-			:where(.grid-inner) {
+			:where(.grid-inner:not(.auto)) {
 				grid-template-columns: repeat(var(--xs-cols), 1fr);
 			}
 		}
 		@container (min-width: 380px) {
-			:where(.grid-inner) {
+			:where(.grid-inner:not(.auto)) {
 				grid-template-columns: repeat(var(--sm-cols), 1fr);
 			}
 		}
 		@container (min-width: 580px) {
-			:where(.grid-inner) {
+			:where(.grid-inner:not(.auto)) {
 				grid-template-columns: repeat(var(--md-cols), 1fr);
 			}
 		}
 		@container (min-width: 780px) {
-			:where(.grid-inner) {
+			:where(.grid-inner:not(.auto)) {
 				grid-template-columns: repeat(var(--lg-cols), 1fr);
 			}
 		}
 		@container (min-width: 980px) {
-			:where(.grid-inner) {
+			:where(.grid-inner:not(.auto)) {
 				grid-template-columns: repeat(var(--xl-cols), 1fr);
 			}
 		}

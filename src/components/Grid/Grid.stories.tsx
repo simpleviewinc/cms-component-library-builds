@@ -13,7 +13,8 @@ function handleGridItems(num: number) {
 	const gridBgColor = ['red', 'green', 'blue'];
 	for (let i = 0; i < num; i++) {
 		const obj = {
-			width: '200px',
+			width: '100%',
+			minWidth: '200px',
 			height: '200px',
 			minHeight: '100%',
 			backgroundColor: gridBgColor[i % gridBgColor.length],

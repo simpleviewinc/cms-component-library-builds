@@ -26,7 +26,7 @@ export type GridProps = {
 	 * only set lg and xl breakpoints, an object will individually override
 	 * each breakpoint. Default columnn values are in Grid.module.css.
 	 */
-	cols?: AvailableGridBreakpoints | number;
+	cols?: AvailableGridBreakpoints | 'auto' | number;
 	/**
 	 * Sets the gap values for the grid. Use an array with two numbers for adjusting row
 	 * and column gaps individually. Use a number to adjust both. GapValue uses existing
@@ -56,15 +56,19 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 	});
 
 	const classesInner = getClasses({
-		classes: ['grid-inner', ...className.trim().split(' ')],
+		classes: [
+			'grid-inner',
+			cols === 'auto' ? 'auto' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	function handleColsAndGap(
-		obj: AvailableGridBreakpoints | undefined,
+		obj: AvailableGridBreakpoints | 'auto' | undefined,
 		gapParam: GapArrayOrNumber | undefined,
 	): React.CSSProperties {
 		const rtn: { [key: string]: number | string | undefined } = {};
-		if (obj) {
+		if (obj && typeof obj === 'object') {
 			const keys = Object.keys(obj) as Array<
 				keyof AvailableGridBreakpoints
 			>;
