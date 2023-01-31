@@ -1,6 +1,5 @@
 @layer layouts.microlayouts.slider {
 	:where(.slider) {
-		/* tbd */
 		--swiper-theme-color: var(--primary-color, #007aff);
 		--swiper-navigation-color: var(--swiper-theme-color);
 		--swiper-pagination-color: var(--swiper-theme-color);

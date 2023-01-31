@@ -1,7 +1,7 @@
 import React, { Children, forwardRef, useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Thumbs } from 'swiper';
-import type { Swiper as SwiperType } from 'swiper/types';
+import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 
 import './Slider.reset.css';
 import type { SVComponent } from '../../types/shared';
@@ -9,25 +9,48 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';
 
 export type SliderProps = {
-	slidesToShow?: number;
-	showPreviewSlides?: boolean;
+	/**
+	 * The number of slides to show at a time, overridden by `breakpoints`. To show a preview of the next slide, set this to a floating-point number such as `1.333`.
+	 */
+	slidesPerView?: number;
+
+	/**
+	 * The number of pixels between slides.
+	 */
+	spaceBetween?: number;
+
+	/**
+	 * The breakpoints to use for the slider. e.g. `{ 768: { slidesPerView: 2 } }`
+	 */
+	breakpoints?: SwiperOptions['breakpoints'];
+
+	/**
+	 * Whether to show the pagination dots.
+	 */
 	showDots?: boolean;
-	gap?: number;
-	children: React.ReactElement[];
+
+	/**
+	 * Thumbnails to show below the slider.
+	 */
 	thumbnails?: React.ReactElement[];
+
+	children: React.ReactElement[];
 } & SVComponent;
 
+/**
+ * The slider component is used to display a series of slides without taking up too much vertical space on the page.
+ */
 const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	{
-		slidesToShow = 1,
-		showPreviewSlides = false,
+		slidesPerView = 1,
+		breakpoints,
 		showDots = false,
-		gap = 24,
+		spaceBetween = 12,
 		className = '',
 		children,
 		thumbnails,
 	}: SliderProps,
-	ref,
+	forwardedRef,
 ) {
 	const [thumbsSwiper, setThumbsSwiper] = useState<
 		SwiperType | undefined
@@ -49,18 +72,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		modules.push(Thumbs);
 	}
 
-	const slidesPerView =
-		showPreviewSlides && !thumbnails?.length
-			? slidesToShow + 0.333
-			: slidesToShow;
-
-	const pagination = {
-		clickable: true,
-	};
-
 	return (
 		<div
-			ref={ref}
+			ref={forwardedRef}
 			className={classes}
 		>
 			<div className={styles['slider-cont']}>
@@ -85,8 +99,13 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					slidesPerView={
 						thumbnails?.length ? 1 : slidesPerView
 					}
-					spaceBetween={gap}
-					pagination={showDots ? pagination : undefined}
+					spaceBetween={spaceBetween}
+					breakpoints={
+						thumbnails?.length ? undefined : breakpoints
+					}
+					pagination={
+						showDots ? { clickable: true } : undefined
+					}
 					thumbs={
 						thumbnails?.length && !thumbsSwiper?.destroyed
 							? { swiper: thumbsSwiper }
@@ -134,12 +153,13 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 							swiperThumbnailRef.current = swiper;
 						}}
 						loop
+						breakpoints={breakpoints}
 						slidesPerView={slidesPerView}
-						spaceBetween={gap}
+						spaceBetween={spaceBetween}
 						onSwiper={setThumbsSwiper}
 						watchSlidesProgress
 						modules={modules}
-						style={{ marginTop: gap }}
+						style={{ marginTop: spaceBetween }}
 					>
 						{Children.map(thumbnails, (child) => (
 							<SwiperSlide>{child}</SwiperSlide>
