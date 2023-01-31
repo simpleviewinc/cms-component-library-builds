@@ -25,13 +25,6 @@ export type GridProps = {
 	 * each breakpoint provided. Default columnn values are in Grid.module.css.
 	 */
 	cols?: AvailableGridBreakpoints | 'auto' | number;
-	/**
-	 * Sets the gap values for the grid, values 1 through 15. GapValue uses existing
-	 * --size-${number} CSS variables, reference for available size values.
-	 * Use an array with two numbers for adjusting row and column gaps individually.
-	 * Use a number to adjust both at the same time.
-	 */
-	gap?: GapArrayOrNumber | undefined;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 /**
@@ -39,32 +32,19 @@ export type GridProps = {
  * in a grid structure.
  */
 const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
-	{
-		as: Component = 'div',
-		cols,
-		gap,
-		className = '',
-		children,
-		...props
-	},
+	{ as: Component = 'div', cols, className = '', children, ...props },
 	ref,
 ) {
-	const classesOuter = getClasses({
-		classes: ['grid-outer', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
-
-	const classesInner = getClasses({
+	const classes = getClasses({
 		classes: [
-			'grid-inner',
+			'grid',
 			cols === 'auto' ? 'auto' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
-	function handleColsAndGap(
+	function handleCols(
 		obj: AvailableGridBreakpoints | 'auto' | undefined,
-		gapParam: GapArrayOrNumber | undefined,
 	): React.CSSProperties {
 		const rtn: { [key: string]: number | string | undefined } = {};
 		if (obj && typeof obj === 'object') {
@@ -75,28 +55,21 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 				rtn[`--${key}-cols`] = obj[key];
 			});
 		}
-		if (Array.isArray(gapParam)) {
-			rtn[
-				'--gap'
-			] = `var(--size-${gapParam[0]}) var(--size-${gapParam[1]})`;
-		} else {
-			rtn['--gap'] = `var(--size-${gapParam})`;
-		}
 		return rtn;
 	}
 	const colsIsNumber = typeof cols === 'number';
 	const colStyles = colsIsNumber
-		? handleColsAndGap({ lg: cols, xl: cols }, gap)
-		: (handleColsAndGap(cols, gap) as React.CSSProperties);
+		? handleCols({ lg: cols, xl: cols })
+		: (handleCols(cols) as React.CSSProperties);
 
 	return (
 		<Component
 			ref={ref}
-			className={classesOuter}
+			className={classes}
 			style={colStyles}
 			{...props}
 		>
-			<div className={classesInner}>{children}</div>
+			<div className={styles.inner}>{children}</div>
 		</Component>
 	);
 });

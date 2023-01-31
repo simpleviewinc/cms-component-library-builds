@@ -4,46 +4,18 @@ import React from 'react';
 import Grid, { GapArrayOrNumber } from './Grid';
 
 describe('Grid', () => {
-	type GridItem = {
-		width: string;
-		height: string;
-		minHeight: string;
-		backgroundColor: string;
-	};
-	let handleGridItems: (num: number) => Array<GridItem>;
-	beforeEach(() => {
-		handleGridItems = (num) => {
-			const gridItemStyles = [];
-			const gridBgColor = ['red', 'green', 'blue'];
-			for (let i = 0; i < num; i++) {
-				const obj = {
-					width: '200px',
-					height: '200px',
-					minHeight: '100%',
-					backgroundColor:
-						gridBgColor[i % gridBgColor.length],
-				};
-				gridItemStyles.push(obj);
-			}
-			return gridItemStyles;
-		};
-	});
-	// test that checks that children are rendered
 	it('should render w/ children', () => {
 		render(
 			<Grid>
-				{handleGridItems(12).map((obj) => {
-					return (
-						<div
-							data-testid='grid-item'
-							style={obj}
-							key={Math.random()}
-						/>
-					);
-				})}
+				<div data-testid='grid-item' />
+				<div data-testid='grid-item' />
+				<div data-testid='grid-item' />
+				<div data-testid='grid-item' />
+				<div data-testid='grid-item' />
+				<div data-testid='grid-item' />
 			</Grid>,
 		);
-		expect(screen.getAllByTestId('grid-item').length).toBe(12);
+		expect(screen.getAllByTestId('grid-item').length).toBe(6);
 	});
 	it('should apply the "as" prop', () => {
 		const commonTags = ['h1', 'div', 'span'];
@@ -106,7 +78,6 @@ describe('Grid', () => {
 			<>
 				{gapOptions.map((gap, i) => (
 					<Grid
-						gap={gap}
 						key={Math.random()}
 						data-testid={i}
 					/>

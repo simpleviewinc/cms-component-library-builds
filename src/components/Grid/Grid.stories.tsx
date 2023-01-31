@@ -41,6 +41,5 @@ const Template: ComponentStory<typeof Grid> = (args) => {
 
 export const Default = Template.bind({});
 Default.args = {
-	gap: 10,
 	as: 'div',
 };
