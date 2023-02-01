@@ -1,0 +1,31 @@
+@layer layouts.microlayouts.list {
+	@layer base, states;
+
+	/*----- mini calendar -----*/
+	@layer states {
+		:where(.date-mini) {
+            background-color: black;
+            color: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            pointer-events: none;
+            text-transform: uppercase;
+            font-weight: 700;
+            z-index: 2;
+		}
+
+        :where(.date-day) {
+            font-size: 24px;
+        }
+
+        :where(.date-month) {
+            line-height: normal;
+        }
+	}
+}
