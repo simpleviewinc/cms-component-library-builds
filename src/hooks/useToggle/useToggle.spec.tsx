@@ -2,10 +2,16 @@ import { renderHook } from '@testing-library/react';
 import useToggle from './useToggle';
 
 describe('useToggle', () => {
-	it('should return the correct initial state', () => {
+	it('should return the correct initial state is true', () => {
 		const { result } = renderHook(() => useToggle(true));
 
 		expect(result.current[0]).toBe(true);
+	});
+
+	it('should return the correct initial state is false', () => {
+		const { result } = renderHook(() => useToggle(false));
+
+		expect(result.current[0]).toBe(false);
 	});
 
 	it('should toggle the state', () => {
