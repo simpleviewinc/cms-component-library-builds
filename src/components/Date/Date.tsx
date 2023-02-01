@@ -65,7 +65,7 @@ const SVDate = forwardRef<HTMLElement, DateProps>(function SVDate({
 			className={isMini ? classes : undefined}
 			{...(isMini ? extraProps : {})}
 			// datetime only for time tag
-			dateTime={isMini ? undefined : dateTimeFormat}
+			dateTime={!isMini ? dateTimeFormat : undefined}
 		>
 			{isMini && (
 				<>
