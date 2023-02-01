@@ -52,7 +52,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['icon-button', className],
+			classes: ['icon-button', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
