@@ -16,7 +16,12 @@ describe('Tag', () => {
 		const link = {
 			url: '/',
 		} as LinkAsset;
-		render(<Tag title={title} link={link} />);
+		render(
+			<Tag
+				title={title}
+				link={link}
+			/>,
+		);
 		const a = screen.getByRole('link');
 		expect(a).toHaveAttribute('href', link.url);
 	});

@@ -1,8 +1,11 @@
-import React, { forwardRef } from "react";
-import { SVComponent, SVComponentWithChildren } from "../../types/shared";
-import { getClasses } from "../../lib/componentLib";
-import Link, { LinkAsset } from "../Link";
-import styles from "./Tag.module.css";
+import React, { forwardRef } from 'react';
+import {
+	SVComponent,
+	SVComponentWithChildren,
+} from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import Link, { LinkAsset } from '../Link';
+import styles from './Tag.module.css';
 
 export type TagProps = {
 	/**
@@ -13,7 +16,8 @@ export type TagProps = {
 	 * The link to navigate to when the tag is clicked.
 	 */
 	link?: LinkAsset;
-} & SVComponent & React.HTMLAttributes<HTMLSpanElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLSpanElement>;
 
 type WrapLinkProps = {
 	link: LinkAsset | null;
@@ -31,16 +35,20 @@ const WrapLink = ({ children, link = null }: WrapLinkProps) => {
  * The tag component is used to display a small singular piece of information.
  */
 const Tag = forwardRef<HTMLDivElement, TagProps>(function Tag(
-	{ title, link = null, className = "", ...props },
+	{ title, link = null, className = '', ...props },
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ["tag", ...className.trim().split(" ")],
+		classes: ['tag', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
 	return (
-		<div ref={ref} className={classes} {...props}>
+		<div
+			ref={ref}
+			className={classes}
+			{...props}
+		>
 			<WrapLink link={link}>{title}</WrapLink>
 		</div>
 	);

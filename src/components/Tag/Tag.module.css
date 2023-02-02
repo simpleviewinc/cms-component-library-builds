@@ -14,7 +14,7 @@
 	}
 
 	@layer states {
-		@media (hover) {
+		@media (hover: hover) {
 			:where(.tag > a):hover {
 				background-color: #d5d5d5;
 			}
