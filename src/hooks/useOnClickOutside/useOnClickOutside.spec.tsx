@@ -11,8 +11,13 @@ describe('useOnClickOutside', () => {
 
 			return (
 				<div>
-					<div ref={ref} data-testid="inside">Hello World</div>
-					<div data-testid="outside" />
+					<div
+						ref={ref}
+						data-testid='inside'
+					>
+						Hello World
+					</div>
+					<div data-testid='outside' />
 				</div>
 			);
 		};
@@ -47,8 +52,13 @@ describe('useOnClickOutside', () => {
 
 			return (
 				<div>
-					<div ref={ref} data-testid="inside">Hello World</div>
-					<div data-testid="outside" />
+					<div
+						ref={ref}
+						data-testid='inside'
+					>
+						Hello World
+					</div>
+					<div data-testid='outside' />
 				</div>
 			);
 		};
