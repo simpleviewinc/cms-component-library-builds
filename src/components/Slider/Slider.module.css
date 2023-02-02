@@ -35,15 +35,15 @@
 		background: transparent;
 	}
 
-	:where(.slider
-			.slider-cont
-			.nav-button[data-nav-direction='prev']) {
+	:where(
+			.slider .slider-cont .nav-button[data-nav-direction='prev']
+		) {
 		left: calc(var(--swiper-navigation-size) * -1);
 	}
 
-	:where(.slider
-			.slider-cont
-			.nav-button[data-nav-direction='next']) {
+	:where(
+			.slider .slider-cont .nav-button[data-nav-direction='next']
+		) {
 		right: calc(var(--swiper-navigation-size) * -1);
 	}
 
