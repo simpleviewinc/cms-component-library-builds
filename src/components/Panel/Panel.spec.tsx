@@ -2,7 +2,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { Panel, PanelColumn } from './Panel';
-import styles from './Panel.module.css';
 
 // Arrange
 const dummyData = {
@@ -70,7 +69,9 @@ describe('Panel', () => {
 		// Assert
 		const panelCol = screen.getByTestId('full-width-column');
 		expect(
-			panelCol.classList.contains(styles['panel-column-12']),
+			getComputedStyle(panelCol).getPropertyValue(
+				'--col-size',
+			) === '12',
 		).toBeTruthy();
 	});
 
@@ -102,8 +103,11 @@ describe('Panel', () => {
 			screen.getByTestId('test-panel').children,
 		);
 		expect(
-			columns.every((col) =>
-				col.classList.contains(styles['panel-column-6']),
+			columns.every(
+				(col) =>
+					getComputedStyle(col).getPropertyValue(
+						'--col-size',
+					) === '6',
 			),
 		).toBeTruthy();
 	});
@@ -121,8 +125,12 @@ describe('Panel', () => {
 			screen.getByTestId('test-panel').children,
 		);
 		expect(
-			columns[0].classList.contains(styles['panel-column-4']) &&
-				columns[1].classList.contains(styles['panel-column-8']),
+			getComputedStyle(columns[0]).getPropertyValue(
+				'--col-size',
+			) === '4' &&
+				getComputedStyle(columns[1]).getPropertyValue(
+					'--col-size',
+				) === '8',
 		).toBeTruthy();
 	});
 
@@ -139,8 +147,12 @@ describe('Panel', () => {
 			screen.getByTestId('test-panel').children,
 		);
 		expect(
-			columns[0].classList.contains(styles['panel-column-8']) &&
-				columns[1].classList.contains(styles['panel-column-4']),
+			getComputedStyle(columns[0]).getPropertyValue(
+				'--col-size',
+			) === '8' &&
+				getComputedStyle(columns[1]).getPropertyValue(
+					'--col-size',
+				) === '4',
 		).toBeTruthy();
 	});
 

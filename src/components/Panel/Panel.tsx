@@ -19,15 +19,11 @@ export type PanelColumnProps = {
  */
 export const PanelColumn = forwardRef<HTMLDivElement, PanelColumnProps>(
 	function PanelColumn(
-		{ size, children, className = '', ...props },
+		{ size, children, className = '', style = {}, ...props },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'panel-column',
-				`panel-column-${size}`,
-				...className.trim().split(' '),
-			],
+			classes: ['panel-column', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -35,6 +31,12 @@ export const PanelColumn = forwardRef<HTMLDivElement, PanelColumnProps>(
 			<div
 				className={classes}
 				ref={ref}
+				style={
+					{
+						'--col-size': size,
+						...style,
+					} as React.CSSProperties
+				}
 				{...props}
 			>
 				{children}

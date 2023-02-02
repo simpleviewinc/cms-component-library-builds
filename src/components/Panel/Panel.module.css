@@ -21,38 +21,8 @@
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 
-		:where(.panel-column-2) {
-			grid-column: span 2;
-		}
-		:where(.panel-column-3) {
-			grid-column: span 3;
-		}
-		:where(.panel-column-4) {
-			grid-column: span 4;
-		}
-		:where(.panel-column-5) {
-			grid-column: span 5;
-		}
-		:where(.panel-column-6) {
-			grid-column: span 6;
-		}
-		:where(.panel-column-7) {
-			grid-column: span 7;
-		}
-		:where(.panel-column-8) {
-			grid-column: span 8;
-		}
-		:where(.panel-column-9) {
-			grid-column: span 9;
-		}
-		:where(.panel-column-10) {
-			grid-column: span 10;
-		}
-		:where(.panel-column-11) {
-			grid-column: span 11;
-		}
-		:where(.panel-column-12) {
-			grid-column: span 12;
+		:where(.panel-column) {
+			grid-column: span var(--col-size);
 		}
 	}
 }
