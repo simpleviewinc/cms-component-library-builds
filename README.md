@@ -186,7 +186,7 @@ Primary.args = {
 
 ## Dependency Notes
 
-1. `swiper`, and `@types/swiper` have been version locked in `package.json`, future updates will require replacing the CSS in the file `src/components/Slider/Slider.reset.css`. If at a later date CSS Cascade Layer imports are supported we can use that instead of manually copying the CSS to its appropriate layer.
+1. `swiper` has been version locked in `package.json`, future updates will require replacing the CSS in the file `src/components/Slider/Slider.reset.css`. If at a later date CSS Cascade Layer imports are supported we can use that instead of manually copying the CSS to its appropriate layer.
 
 ## Refernces
 
