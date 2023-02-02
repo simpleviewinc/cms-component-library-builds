@@ -1,11 +1,17 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
-import SVDate from './Date';
+import SVDate, { DateStyleVariants } from './Date';
 
 export default {
 	title: 'Date',
 	component: SVDate,
+	argTypes: {
+		variant: {
+			control: 'select',
+			options: Object.keys(DateStyleVariants),
+		},
+	},
 } as ComponentMeta<typeof SVDate>;
 
 const Template: ComponentStory<typeof SVDate> = (args) => {

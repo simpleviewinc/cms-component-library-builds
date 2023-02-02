@@ -24,20 +24,26 @@ export type DateProps = {
 	 */
 	variant?: keyof typeof DateStyleVariants;
 } & SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLElement>;
+	React.HtmlHTMLAttributes<HTMLTimeElement>;
 
 /**
  * A handy Date component to format times
  */
-const SVDate = forwardRef<HTMLElement, DateProps>(function SVDate({
-	date,
-	format = 'MMM d, yyyy',
-	variant = 'inherit',
-	className = '',
-	...extraProps
-}) {
+const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
+	{
+		date,
+		format = 'MMM d, yyyy',
+		variant = 'inherit',
+		className = '',
+		...extraProps
+	},
+	ref,
+) {
 	const dateString: string = formatDate(date, format);
 	const variantClass = DateStyleVariants[variant];
+	const isMini =
+		DateStyleVariants[variant] === DateStyleVariants.mini;
+
 	const classes = getClasses({
 		classes: ['date', variantClass, ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -52,39 +58,28 @@ const SVDate = forwardRef<HTMLElement, DateProps>(function SVDate({
 		},
 	);
 
-	const isMini =
-		DateStyleVariants[variant] === DateStyleVariants.mini;
 	const dateTimeFormat = formatISO(date, { representation: 'date' });
 
-	// Conditionally render that tag
-	const Tag: React.ElementType = isMini ? 'span' : 'time';
-
 	return (
-		<Tag
-			// classes and extraProps only for the span tag
-			className={isMini ? classes : undefined}
-			{...(isMini ? extraProps : {})}
-			// datetime only for time tag
-			dateTime={!isMini ? dateTimeFormat : undefined}
+		<time
+			ref={ref}
+			className={classes}
+			dateTime={dateTimeFormat}
+			{...extraProps}
 		>
-			{isMini && (
+			{isMini ? (
 				<>
-					<time
-						className={dateMonth}
-						dateTime={dateTimeFormat}
-					>
+					<span className={dateMonth}>
 						{formatDate(date, 'MMM')}
-					</time>
-					<time
-						className={dateDay}
-						dateTime={dateTimeFormat}
-					>
+					</span>
+					<span className={dateDay}>
 						{formatDate(date, 'd')}
-					</time>
+					</span>
 				</>
+			) : (
+				dateString
 			)}
-			{!isMini && dateString}
-		</Tag>
+		</time>
 	);
 });
 
