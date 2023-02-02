@@ -64,12 +64,10 @@
 
 - `storybook`: Starts up Storybook
 - `build-storybook`: Builds storybook for production (GitHub Pages)
-- `code-quality`: Run type-check, lint, prettier, and tests
+- `code-quality`: Run type-check, lint, and prettier
 - `type-check`: Run TypeScript against all code to check for type errors
 - `lint`: Lint all code, fix anything that can be fixed by `eslint` in the process
-- `lint:ci`: Lint all code, only print out errors
 - `prettier`: Format all code, overwrite files
-- `prettier:ci`: Check code formatting
 - `test`: Run all tests
 
 ## Structure

@@ -1,29 +1,33 @@
 name: Lint and Test
+
 on:
   push:
     branches:
       - main
-      - dev
   pull_request:
     types:
       - opened
       - synchronize
       - reopened
       - ready_for_review
+
+env:
+  # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
+  NODE_VERSION: "18.x"
+
 jobs:
-  test:
+  lint-and-test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        # See supported Node.js release schedule at https://nodejs.org/en/about/releases/
-        node-version:
-          - 18.x
     steps:
       - uses: actions/checkout@v3
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@v3
+      - uses: actions/setup-node@v3
         with:
-          node-version: ${{ matrix.node-version }}
+          node-version: ${{ env.NODE_VERSION }}
           cache: "npm"
       - run: npm ci
-      - run: npm run code-quality:ci
+      - run: npm run code-quality
+      - run: npm run test:ci
+      - uses: stefanzweifel/git-auto-commit-action@v4
+        with:
+          commit_message: Automated code formatting
+          branch: ${{ github.head_ref }}
