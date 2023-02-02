@@ -58,7 +58,7 @@
 		line-height: 1;
 	}
 
-	:where(.slider [class~="swiper-thumbs"] [class~="swiper-slide"]) {
+	:where(.slider [class~='swiper-thumbs'] [class~='swiper-slide']) {
 		cursor: pointer;
 	}
 }
