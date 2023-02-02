@@ -2,8 +2,13 @@ import React from 'react';
 import { Story, Meta } from '@storybook/react';
 import useExpander from './useExpander';
 
-const Demo = () => {
-	const { ref, open, height, handleExpanderClick } = useExpander();
+export type DemoProps = {
+	defaultOpen?: boolean;
+};
+
+export const Demo = ({ defaultOpen = false }: DemoProps) => {
+	const { ref, open, height, handleExpanderClick } =
+		useExpander(defaultOpen);
 
 	const contentContainer = {
 		height: '200px',
@@ -16,17 +21,25 @@ const Demo = () => {
 				className='animated-container'
 				style={{
 					overflow: 'hidden',
-					transition: 'height 300ms ease-in-out',
+					// transition: 'height 300ms ease-in-out',
 					height,
 				}}
+				data-testid='animated-container'
 			>
 				<div
 					ref={ref}
 					className='content-container'
 					style={contentContainer}
-				/>
+					data-testid='content-container'
+					aria-hidden
+				>
+					Some content
+				</div>
 			</div>
-			<button onClick={handleExpanderClick}>
+			<button
+				onClick={handleExpanderClick}
+				data-testid='button'
+			>
 				{open ? 'close' : 'open'}
 			</button>
 		</div>
