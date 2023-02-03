@@ -36,7 +36,7 @@ export const Demo = () => {
 		color: string;
 		size: string;
 	}>({
-		key: 'useLocalStorage_demo_toggle',
+		key: 'useLocalStorage_demo_options',
 		defaultValue: {
 			enabled: false,
 			color: 'red',
