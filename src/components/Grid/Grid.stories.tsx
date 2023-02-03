@@ -42,6 +42,11 @@ const Template: ComponentStory<typeof Grid> = (args) => {
 export const Default = Template.bind({});
 Default.args = {};
 
+export const Breakpoints = Template.bind({});
+Breakpoints.args = {
+	cols: { xs: 1, sm: 2, md: 3, lg: 4, xl: 5 },
+};
+
 export const Number = Template.bind({});
 Number.args = {
 	cols: 4,
