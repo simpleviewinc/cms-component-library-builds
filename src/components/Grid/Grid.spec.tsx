@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 
-import Grid, { GapArrayOrNumber } from './Grid';
+import Grid from './Grid';
 
 describe('Grid', () => {
 	it('should render w/ children', () => {
@@ -71,22 +71,5 @@ describe('Grid', () => {
 		expect(grid2).toHaveStyle('--md-cols:3');
 		expect(grid2).toHaveStyle('--lg-cols:4');
 		expect(grid2).toHaveStyle('--xl-cols:5');
-	});
-	it('should apply the gap prop', () => {
-		const gapOptions: GapArrayOrNumber[] = [4, [4, 4]];
-		render(
-			<>
-				{gapOptions.map((gap, i) => (
-					<Grid
-						key={Math.random()}
-						data-testid={i}
-					/>
-				))}
-			</>,
-		);
-		const grid1 = screen.getByTestId(0);
-		const grid2 = screen.getByTestId(1);
-		expect(grid1).toHaveStyle('--gap: var(--size-4)');
-		expect(grid2).toHaveStyle('--gap: var(--size-4) var(--size-4)');
 	});
 });

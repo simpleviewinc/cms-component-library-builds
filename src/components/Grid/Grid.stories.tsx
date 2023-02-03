@@ -40,6 +40,18 @@ const Template: ComponentStory<typeof Grid> = (args) => {
 };
 
 export const Default = Template.bind({});
-Default.args = {
-	as: 'div',
+Default.args = {};
+
+export const Number = Template.bind({});
+Number.args = {
+	cols: 4,
+};
+
+export const Auto = Template.bind({});
+Auto.args = {
+	cols: 'auto',
+	style: {
+		maxWidth: '70%',
+		margin: '0 auto',
+	},
 };
