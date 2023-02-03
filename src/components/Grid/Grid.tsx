@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { CSSProperties, forwardRef } from 'react';
 
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -12,7 +12,11 @@ export type AvailableGridBreakpoints = {
 	xl?: number;
 };
 
-export type GapArrayOrNumber = number | [number, number];
+export type ColumnsType =
+	| AvailableGridBreakpoints
+	| 'auto'
+	| number
+	| undefined;
 
 export type GridProps = {
 	/**
@@ -24,7 +28,8 @@ export type GridProps = {
 	 * only set lg and xl breakpoints, an object will individually override
 	 * each breakpoint provided. Default columnn values are in Grid.module.css.
 	 */
-	cols?: AvailableGridBreakpoints | 'auto' | number;
+	cols?: ColumnsType;
+	style?: CSSProperties;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 /**
@@ -32,7 +37,14 @@ export type GridProps = {
  * in a grid structure.
  */
 const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
-	{ as: Component = 'div', cols, className = '', children, ...props },
+	{
+		as: Component = 'div',
+		cols,
+		style = {},
+		className = '',
+		children,
+		...props
+	},
 	ref,
 ) {
 	const classes = getClasses({
@@ -43,9 +55,7 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 		],
 		cssModules: [styles],
 	});
-	function handleCols(
-		obj: AvailableGridBreakpoints | 'auto' | undefined,
-	): React.CSSProperties {
+	function handleCols(obj: ColumnsType): CSSProperties {
 		const rtn: { [key: string]: number | string | undefined } = {};
 		if (obj && typeof obj === 'object') {
 			const keys = Object.keys(obj) as Array<
@@ -60,13 +70,12 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 	const colsIsNumber = typeof cols === 'number';
 	const colStyles = colsIsNumber
 		? handleCols({ lg: cols, xl: cols })
-		: (handleCols(cols) as React.CSSProperties);
-
+		: (handleCols(cols) as CSSProperties);
 	return (
 		<Component
 			ref={ref}
 			className={classes}
-			style={colStyles}
+			style={{ ...style, ...colStyles }}
 			{...props}
 		>
 			<div className={styles.inner}>{children}</div>
