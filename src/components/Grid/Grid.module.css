@@ -19,7 +19,10 @@
 			margin: 0 auto;
 		}
 		:where(.grid.auto .inner) {
-			grid-template-columns: repeat(auto-fit, minmax(var(--min-auto-column-size), 1fr));
+			grid-template-columns: repeat(
+				auto-fit,
+				minmax(var(--min-auto-column-size), 1fr)
+			);
 		}
 		:where(.grid:not(.auto) .inner) {
 			width: fit-content;
