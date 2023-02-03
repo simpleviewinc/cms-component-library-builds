@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export type ExpanderReturn = {
 	ref: React.RefObject<HTMLDivElement> | undefined;
@@ -14,14 +14,14 @@ export default function useExpander(
 	const [height, setHeight] = useState<number | undefined>(0);
 	const ref = useRef<HTMLDivElement | null>(null);
 
-	function handleExpanderClick() {
-		if (open) {
-			setHeight(0);
-			setOpen(false);
-		} else {
+	useEffect(() => {
+		if (ref) {
 			setHeight(ref.current?.offsetHeight);
-			setOpen(true);
 		}
+	}, [ref]);
+
+	function handleExpanderClick() {
+		setOpen(!open);
 	}
 
 	return { ref, open, height, handleExpanderClick };

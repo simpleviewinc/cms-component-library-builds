@@ -4,9 +4,13 @@ import useExpander from './useExpander';
 
 export type DemoProps = {
 	defaultOpen?: boolean;
+	initialHeight?: number;
 };
 
-export const Demo = ({ defaultOpen = false }: DemoProps) => {
+export const Demo = ({
+	defaultOpen = false,
+	initialHeight = 0,
+}: DemoProps) => {
 	const { ref, open, height, handleExpanderClick } =
 		useExpander(defaultOpen);
 
@@ -21,8 +25,8 @@ export const Demo = ({ defaultOpen = false }: DemoProps) => {
 				className='animated-container'
 				style={{
 					overflow: 'hidden',
-					// transition: 'height 300ms ease-in-out',
-					height,
+					transition: 'height 300ms ease-in-out',
+					height: open ? height : initialHeight,
 				}}
 				data-testid='animated-container'
 			>
@@ -32,9 +36,7 @@ export const Demo = ({ defaultOpen = false }: DemoProps) => {
 					style={contentContainer}
 					data-testid='content-container'
 					aria-hidden
-				>
-					Some content
-				</div>
+				/>
 			</div>
 			<button
 				onClick={handleExpanderClick}
@@ -64,3 +66,8 @@ export default meta;
 const Template: Story = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
 Default.args = {};
+
+export const VariableHeight = Template.bind({});
+VariableHeight.args = {
+	initialHeight: '100px',
+};
