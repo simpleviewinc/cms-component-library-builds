@@ -24,9 +24,9 @@ describe('useLocalStorage', () => {
 
 			return (
 				<>
-					<div data-testid="value">{value}</div>
+					<div data-testid='value'>{value}</div>
 					<button
-						data-testid="button"
+						data-testid='button'
 						onClick={() => setValue(newValue)}
 					>
 						Change value
@@ -39,12 +39,18 @@ describe('useLocalStorage', () => {
 
 		render(<TestComponent />);
 
-		expect(localStorage.getItem(key)).toBe(JSON.stringify(defaultValue));
-		expect(screen.getByTestId('value').textContent).toBe(defaultValue);
+		expect(localStorage.getItem(key)).toBe(
+			JSON.stringify(defaultValue),
+		);
+		expect(screen.getByTestId('value').textContent).toBe(
+			defaultValue,
+		);
 
 		await user.click(screen.getByTestId('button'));
 
-		expect(localStorage.getItem(key)).toBe(JSON.stringify(newValue));
+		expect(localStorage.getItem(key)).toBe(
+			JSON.stringify(newValue),
+		);
 		expect(screen.getByTestId('value').textContent).toBe(newValue);
 	});
 
@@ -63,9 +69,9 @@ describe('useLocalStorage', () => {
 
 			return (
 				<>
-					<div data-testid="value">{value.test}</div>
+					<div data-testid='value'>{value.test}</div>
 					<button
-						data-testid="button"
+						data-testid='button'
 						onClick={() => setValue(newValue)}
 					>
 						Change value
@@ -78,12 +84,20 @@ describe('useLocalStorage', () => {
 
 		render(<TestComponent />);
 
-		expect(localStorage.getItem(key)).toBe(JSON.stringify(defaultValue));
-		expect(screen.getByTestId('value').textContent).toBe(defaultValue.test);
+		expect(localStorage.getItem(key)).toBe(
+			JSON.stringify(defaultValue),
+		);
+		expect(screen.getByTestId('value').textContent).toBe(
+			defaultValue.test,
+		);
 
 		await user.click(screen.getByTestId('button'));
 
-		expect(localStorage.getItem(key)).toBe(JSON.stringify(newValue));
-		expect(screen.getByTestId('value').textContent).toBe(newValue.test);
+		expect(localStorage.getItem(key)).toBe(
+			JSON.stringify(newValue),
+		);
+		expect(screen.getByTestId('value').textContent).toBe(
+			newValue.test,
+		);
 	});
 });
