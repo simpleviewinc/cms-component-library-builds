@@ -7,7 +7,7 @@ export type DemoProps = {
 	initialHeight?: number;
 };
 
-export const Demo = ({
+const Demo = ({
 	defaultOpen = false,
 	initialHeight = 0,
 }: DemoProps) => {
