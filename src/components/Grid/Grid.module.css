@@ -1,0 +1,56 @@
+@layer layouts.microlayouts.grid {
+	@layer base;
+
+	@layer base {
+		:where(.grid) {
+			--xs-cols: 1;
+			--sm-cols: 2;
+			--md-cols: 2;
+			--lg-cols: 3;
+			--xl-cols: 3;
+			--min-auto-column-size: 280px;
+			container-type: inline-size;
+		}
+		:where(.grid .inner) {
+			display: grid;
+			align-items: center;
+			justify-items: center;
+			gap: var(--size-8);
+			margin: 0 auto;
+		}
+		:where(.grid.auto .inner) {
+			grid-template-columns: repeat(
+				auto-fit,
+				minmax(var(--min-auto-column-size), 1fr)
+			);
+		}
+		:where(.grid:not(.auto) .inner) {
+			width: fit-content;
+		}
+		@container (min-width: 320px) {
+			:where(.grid:not(.auto) .inner) {
+				grid-template-columns: repeat(var(--xs-cols), 1fr);
+			}
+		}
+		@container (min-width: 380px) {
+			:where(.grid:not(.auto) .inner) {
+				grid-template-columns: repeat(var(--sm-cols), 1fr);
+			}
+		}
+		@container (min-width: 580px) {
+			:where(.grid:not(.auto) .inner) {
+				grid-template-columns: repeat(var(--md-cols), 1fr);
+			}
+		}
+		@container (min-width: 780px) {
+			:where(.grid:not(.auto) .inner) {
+				grid-template-columns: repeat(var(--lg-cols), 1fr);
+			}
+		}
+		@container (min-width: 980px) {
+			:where(.grid:not(.auto) .inner) {
+				grid-template-columns: repeat(var(--xl-cols), 1fr);
+			}
+		}
+	}
+}
