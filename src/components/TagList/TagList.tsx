@@ -30,7 +30,9 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					!toggleRef.current ||
 					!toggleRef?.current.contains(target)
 				) {
-					toggleExpanded();
+					if (expanded) {
+						toggleExpanded();
+					}
 				}
 			},
 		);
@@ -73,25 +75,23 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 							aria-expanded={expanded}
 							onClick={toggleExpanded}
 						/>
-						{expanded && (
-							<ul
-								ref={overflowRef}
-								className={styles['dropdown-menu']}
-								data-dropdown-expanded={expanded}
-							>
-								{overflowTags.map((tag) => (
-									<li
-										key={tag.title}
-										data-placement='overflow'
-									>
-										<Tag
-											title={tag.title}
-											link={tag.link}
-										/>
-									</li>
-								))}
-							</ul>
-						)}
+						<ul
+							ref={overflowRef}
+							className={styles['dropdown-menu']}
+							data-dropdown-expanded={expanded}
+						>
+							{overflowTags.map((tag) => (
+								<li
+									key={tag.title}
+									data-placement='overflow'
+								>
+									<Tag
+										title={tag.title}
+										link={tag.link}
+									/>
+								</li>
+							))}
+						</ul>
 					</li>
 				)}
 			</ul>
