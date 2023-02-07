@@ -1,0 +1,54 @@
+@layer elements.molecules.taglist {
+	@layer base, states;
+
+	@layer base {
+		:where(.taglist) {
+			--gap: 4px;
+		}
+
+		:where(.taglist, .dropdown-menu) {
+			display: flex;
+			gap: var(--gap);
+			align-items: center;
+			margin: 0;
+			padding: 0;
+			list-style: none;
+		}
+
+		:where(.taglist li) {
+			margin: 0;
+			padding: 0;
+		}
+
+		:where(.dropdown) {
+			position: relative;
+			font-size: 0;
+		}
+
+		:where(.dropdown-toggle) {
+			aspect-ratio: auto;
+		}
+
+		:where(.dropdown-toggle :is(a, span)) {
+			font-size: 12px;
+			line-height: 1;
+		}
+
+		:where(.dropdown-menu) {
+			position: absolute;
+			top: calc(100% + var(--gap));
+			left: 0;
+			flex-wrap: wrap;
+			padding: 8px;
+			width: 140px;
+			border-radius: 8px;
+			border: 1px solid #ccc;
+		}
+	}
+
+	@layer states {
+		:where(.dropdown-menu[data-dropdown-expanded="false"]) {
+			display: none;
+		}
+	}
+}

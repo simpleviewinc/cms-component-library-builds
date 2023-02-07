@@ -6,7 +6,11 @@ const Demo = () => {
 	const ref = React.useRef<HTMLDialogElement>(null);
 	const [open, setOpen] = useState(false);
 
-	useOnClickOutside(ref, () => setOpen(false));
+	useOnClickOutside(ref, () => {
+		if (open) {
+			setOpen(false);
+		}
+	});
 
 	return (
 		<div>
