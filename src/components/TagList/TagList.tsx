@@ -9,11 +9,20 @@ import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
 
 export type TagListProps = {
+	/**
+	 * An array of tags to display
+	 */
 	tags: TagProps[];
+	/**
+	 * The number of tags to show before the overflow menu
+	 */
 	itemsToShow?: number;
 } & SVComponent &
 	React.HTMLAttributes<HTMLUListElement>;
 
+/**
+ * A list of tags that can be expanded to show more tags
+ */
 const TagList = forwardRef<HTMLUListElement, TagListProps>(
 	function TagList({ className = '', tags, itemsToShow = 2 }, ref) {
 		const overflowRef = useRef<HTMLUListElement>(null);
