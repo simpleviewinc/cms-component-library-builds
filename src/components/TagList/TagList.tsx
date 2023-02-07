@@ -1,62 +1,90 @@
-import React, { forwardRef, useRef } from "react";
-import IconButton from "../IconButton";
-import Tag, { TagProps } from "../Tag";
-import useToggle from "../../hooks/useToggle";
-import useOnClickOutside from "../../hooks/useOnClickOutside";
-import { SVComponent } from "../../types/shared";
-import styles from "./TagList.module.css";
-import tagStyles from "../Tag/Tag.module.css";
-import { getClasses } from "../../lib/componentLib";
+import React, { forwardRef, useRef } from 'react';
+import IconButton from '../IconButton';
+import Tag, { TagProps } from '../Tag';
+import useToggle from '../../hooks/useToggle';
+import useOnClickOutside from '../../hooks/useOnClickOutside';
+import { SVComponent } from '../../types/shared';
+import styles from './TagList.module.css';
+import tagStyles from '../Tag/Tag.module.css';
+import { getClasses } from '../../lib/componentLib';
 
 export type TagListProps = {
 	tags: TagProps[];
 	itemsToShow?: number;
-} & SVComponent & React.HTMLAttributes<HTMLUListElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLUListElement>;
 
-const TagList = forwardRef<HTMLUListElement, TagListProps>(function TagList({
-	className = '',
-	tags,
-	itemsToShow = 2,
-}, ref) {
-	const overflowRef = useRef<HTMLUListElement>(null);
-	const [expanded, setExpanded] = useToggle();
-	const showableTags = tags.slice(0, itemsToShow);
-	const overflowTags = tags.slice(itemsToShow);
+const TagList = forwardRef<HTMLUListElement, TagListProps>(
+	function TagList({ className = '', tags, itemsToShow = 2 }, ref) {
+		const overflowRef = useRef<HTMLUListElement>(null);
+		const [expanded, setExpanded] = useToggle();
+		const showableTags = tags.slice(0, itemsToShow);
+		const overflowTags = tags.slice(itemsToShow);
 
-	useOnClickOutside(overflowRef, () => {
-		if (expanded) {
-			setExpanded();
-		}
-	});
+		useOnClickOutside(overflowRef, () => {
+			if (expanded) {
+				setExpanded();
+			}
+		});
 
-	const classes = getClasses({
-		classes: ['taglist', ...className.trim().split(' ')],
-		cssModules: [styles]
-	});
-	const dropdownToggleClasses = getClasses({
-		classes: ['dropdown-toggle', 'tag'],
-		cssModules: [styles, tagStyles]
-	});
+		const classes = getClasses({
+			classes: ['taglist', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+		const dropdownToggleClasses = getClasses({
+			classes: ['dropdown-toggle', 'tag'],
+			cssModules: [styles, tagStyles],
+		});
 
-	return (
-		<ul ref={ref} className={classes}>
-			{showableTags.map((tag) => <li key={tag.title} data-placement="shown"><Tag title={tag.title} link={tag.link} /></li>)}
-			{overflowTags.length > 0 && (
-				<li className={styles.dropdown}>
-					<IconButton
-						className={dropdownToggleClasses}
-						iconName="ellipsis"
-						variant="inherit"
-						label={`${expanded ? 'hide' : 'show'} more tags`}
-						aria-expanded={expanded}
-						onClick={expanded ? undefined : setExpanded}
-					/>
-					<ul ref={overflowRef} className={styles['dropdown-menu']} data-dropdown-expanded={expanded}>
-						{overflowTags.map((tag) => <li key={tag.title} data-placement="overflow"><Tag title={tag.title} link={tag.link} /></li>)}
-					</ul>
-				</li>
-			)}
-		</ul>
-	);
-});
+		return (
+			<ul
+				ref={ref}
+				className={classes}
+			>
+				{showableTags.map((tag) => (
+					<li
+						key={tag.title}
+						data-placement='shown'
+					>
+						<Tag
+							title={tag.title}
+							link={tag.link}
+						/>
+					</li>
+				))}
+				{overflowTags.length > 0 && (
+					<li className={styles.dropdown}>
+						<IconButton
+							className={dropdownToggleClasses}
+							iconName='ellipsis'
+							variant='inherit'
+							label={`${
+								expanded ? 'hide' : 'show'
+							} more tags`}
+							aria-expanded={expanded}
+							onClick={expanded ? undefined : setExpanded}
+						/>
+						<ul
+							ref={overflowRef}
+							className={styles['dropdown-menu']}
+							data-dropdown-expanded={expanded}
+						>
+							{overflowTags.map((tag) => (
+								<li
+									key={tag.title}
+									data-placement='overflow'
+								>
+									<Tag
+										title={tag.title}
+										link={tag.link}
+									/>
+								</li>
+							))}
+						</ul>
+					</li>
+				)}
+			</ul>
+		);
+	},
+);
 export default TagList;

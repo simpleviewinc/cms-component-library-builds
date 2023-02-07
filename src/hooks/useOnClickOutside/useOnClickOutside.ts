@@ -17,10 +17,8 @@ export default function useOnClickOutside(
 		};
 
 		document.addEventListener('click', listener);
-		// document.addEventListener('touchstart', listener);
 		return () => {
 			document.removeEventListener('click', listener);
-			// document.removeEventListener('touchstart', listener);
 		};
 	}, [ref, handler]);
 }

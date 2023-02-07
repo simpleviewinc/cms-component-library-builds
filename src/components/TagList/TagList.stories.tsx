@@ -11,7 +11,10 @@ const Template: ComponentStory<typeof TagList> = (args) => {
 	const { tags } = args;
 	return (
 		<div style={{ paddingBlockEnd: 200 }}>
-			<TagList {...args} tags={tags} />
+			<TagList
+				{...args}
+				tags={tags}
+			/>
 		</div>
 	);
 };
@@ -20,7 +23,7 @@ export const Standard = Template.bind({});
 Standard.args = {
 	tags: [
 		{
-			title: 'Hiking'
+			title: 'Hiking',
 		},
 		{
 			title: 'Dog Friendly',
@@ -50,6 +53,6 @@ Standard.args = {
 		{
 			title: 'Waterfalls',
 			link: { url: 'https://www.google.com' },
-		}
+		},
 	],
 };

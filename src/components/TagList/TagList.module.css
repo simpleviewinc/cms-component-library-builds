@@ -47,7 +47,7 @@
 	}
 
 	@layer states {
-		:where(.dropdown-menu[data-dropdown-expanded="false"]) {
+		:where(.dropdown-menu[data-dropdown-expanded='false']) {
 			display: none;
 		}
 	}

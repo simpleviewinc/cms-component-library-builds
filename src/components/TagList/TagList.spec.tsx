@@ -18,10 +18,19 @@ describe('TagList', () => {
 				title: 'Hello World 4',
 			},
 		];
-		render(<TagList tags={tags} itemsToShow={3} />);
+		render(
+			<TagList
+				tags={tags}
+				itemsToShow={3}
+			/>,
+		);
 		const listItems = screen.getAllByRole('listitem');
-		const shownListItems = listItems.filter((li) => li.dataset.placement === 'shown');
-		const hiddenListItems = listItems.filter((li) => li.dataset.placement === 'overflow');
+		const shownListItems = listItems.filter(
+			(li) => li.dataset.placement === 'shown',
+		);
+		const hiddenListItems = listItems.filter(
+			(li) => li.dataset.placement === 'overflow',
+		);
 		expect(shownListItems).toHaveLength(3);
 		expect(hiddenListItems).toHaveLength(1);
 	});
@@ -41,10 +50,19 @@ describe('TagList', () => {
 				title: 'Hello World 4',
 			},
 		];
-		render(<TagList tags={tags} itemsToShow={Infinity} />);
+		render(
+			<TagList
+				tags={tags}
+				itemsToShow={Infinity}
+			/>,
+		);
 		const listItems = screen.getAllByRole('listitem');
-		const shownListItems = listItems.filter((li) => li.dataset.placement === 'shown');
-		const hiddenListItems = listItems.filter((li) => li.dataset.placement === 'overflow');
+		const shownListItems = listItems.filter(
+			(li) => li.dataset.placement === 'shown',
+		);
+		const hiddenListItems = listItems.filter(
+			(li) => li.dataset.placement === 'overflow',
+		);
 		expect(shownListItems).toHaveLength(tags.length);
 		expect(hiddenListItems).toHaveLength(0);
 	});
@@ -64,10 +82,19 @@ describe('TagList', () => {
 				title: 'Hello World 4',
 			},
 		];
-		render(<TagList tags={tags} itemsToShow={0} />);
+		render(
+			<TagList
+				tags={tags}
+				itemsToShow={0}
+			/>,
+		);
 		const listItems = screen.getAllByRole('listitem');
-		const shownListItems = listItems.filter((li) => li.dataset.placement === 'shown');
-		const hiddenListItems = listItems.filter((li) => li.dataset.placement === 'overflow');
+		const shownListItems = listItems.filter(
+			(li) => li.dataset.placement === 'shown',
+		);
+		const hiddenListItems = listItems.filter(
+			(li) => li.dataset.placement === 'overflow',
+		);
 		expect(shownListItems).toHaveLength(0);
 		expect(hiddenListItems).toHaveLength(tags.length);
 	});
