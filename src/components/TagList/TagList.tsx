@@ -17,15 +17,23 @@ export type TagListProps = {
 const TagList = forwardRef<HTMLUListElement, TagListProps>(
 	function TagList({ className = '', tags, itemsToShow = 2 }, ref) {
 		const overflowRef = useRef<HTMLUListElement>(null);
-		const [expanded, setExpanded] = useToggle();
+		const toggleRef = useRef<HTMLButtonElement>(null);
+		const [expanded, toggleExpanded] = useToggle();
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
 
-		useOnClickOutside(overflowRef, () => {
-			if (expanded) {
-				setExpanded();
-			}
-		});
+		useOnClickOutside(
+			overflowRef,
+			(event: MouseEvent | TouchEvent) => {
+				const target = event.target as Node;
+				if (
+					!toggleRef.current ||
+					!toggleRef?.current.contains(target)
+				) {
+					toggleExpanded();
+				}
+			},
+		);
 
 		const classes = getClasses({
 			classes: ['taglist', ...className.trim().split(' ')],
@@ -55,6 +63,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 				{overflowTags.length > 0 && (
 					<li className={styles.dropdown}>
 						<IconButton
+							ref={toggleRef}
 							className={dropdownToggleClasses}
 							iconName='ellipsis'
 							variant='inherit'
@@ -62,25 +71,27 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 								expanded ? 'hide' : 'show'
 							} more tags`}
 							aria-expanded={expanded}
-							onClick={expanded ? undefined : setExpanded}
+							onClick={toggleExpanded}
 						/>
-						<ul
-							ref={overflowRef}
-							className={styles['dropdown-menu']}
-							data-dropdown-expanded={expanded}
-						>
-							{overflowTags.map((tag) => (
-								<li
-									key={tag.title}
-									data-placement='overflow'
-								>
-									<Tag
-										title={tag.title}
-										link={tag.link}
-									/>
-								</li>
-							))}
-						</ul>
+						{expanded && (
+							<ul
+								ref={overflowRef}
+								className={styles['dropdown-menu']}
+								data-dropdown-expanded={expanded}
+							>
+								{overflowTags.map((tag) => (
+									<li
+										key={tag.title}
+										data-placement='overflow'
+									>
+										<Tag
+											title={tag.title}
+											link={tag.link}
+										/>
+									</li>
+								))}
+							</ul>
+						)}
 					</li>
 				)}
 			</ul>
