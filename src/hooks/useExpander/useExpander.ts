@@ -1,7 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
 
-export type GenericHTML<T> = T & { offsetHeight: number };
-
 export type ExpanderReturn<T> = {
 	ref: React.RefObject<T> | undefined;
 	open: boolean;
@@ -9,12 +7,12 @@ export type ExpanderReturn<T> = {
 	handleExpanderClick: () => void;
 };
 
-export default function useExpander<T>(
+export default function useExpander<T extends HTMLElement>(
 	defaultOpen = false,
 ): ExpanderReturn<T> {
 	const [open, setOpen] = useState<boolean>(defaultOpen);
 	const [height, setHeight] = useState<number | undefined>(0);
-	const ref = useRef<GenericHTML<T> | null>(null);
+	const ref = useRef<T>(null);
 
 	useEffect(() => {
 		if (ref) {
