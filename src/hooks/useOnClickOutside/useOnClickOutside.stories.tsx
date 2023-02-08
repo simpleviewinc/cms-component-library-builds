@@ -4,9 +4,18 @@ import useOnClickOutside from './useOnClickOutside';
 
 const Demo = () => {
 	const ref = React.useRef<HTMLDialogElement>(null);
+	const btnRef = React.useRef<HTMLButtonElement>(null);
 	const [open, setOpen] = useState(false);
 
-	useOnClickOutside(ref, () => setOpen(false));
+	useOnClickOutside(ref, (event) => {
+		const target = event.target as Node;
+
+		if (!btnRef.current || !btnRef.current.contains(target)) {
+			if (open) {
+				setOpen(false);
+			}
+		}
+	});
 
 	return (
 		<div>
@@ -16,7 +25,12 @@ const Demo = () => {
 			>
 				Click outside me to close
 			</dialog>
-			<button onClick={() => setOpen(true)}>Open Dialog</button>
+			<button
+				ref={btnRef}
+				onClick={() => setOpen((state) => !state)}
+			>
+				Open Dialog
+			</button>
 		</div>
 	);
 };

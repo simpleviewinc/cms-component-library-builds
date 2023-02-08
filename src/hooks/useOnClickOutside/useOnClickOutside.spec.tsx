@@ -26,16 +26,7 @@ describe('useOnClickOutside', () => {
 
 		const outside = screen.getByTestId('outside');
 		outside?.dispatchEvent(
-			new MouseEvent('mousedown', {
-				bubbles: true,
-				cancelable: true,
-			}),
-		);
-
-		expect(callback).toHaveBeenCalled();
-
-		outside?.dispatchEvent(
-			new TouchEvent('touchstart', {
+			new Event('click', {
 				bubbles: true,
 				cancelable: true,
 			}),
@@ -67,16 +58,7 @@ describe('useOnClickOutside', () => {
 
 		const inside = screen.getByTestId('inside');
 		inside?.dispatchEvent(
-			new MouseEvent('mousedown', {
-				bubbles: true,
-				cancelable: true,
-			}),
-		);
-
-		expect(callback).not.toHaveBeenCalled();
-
-		inside?.dispatchEvent(
-			new TouchEvent('touchstart', {
+			new Event('click', {
 				bubbles: true,
 				cancelable: true,
 			}),

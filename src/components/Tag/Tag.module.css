@@ -2,6 +2,10 @@
 	@layer base, states;
 
 	@layer base {
+		:where(.tag) {
+			font-size: 0;
+		}
+
 		:where(.tag > :is(a, span)) {
 			display: inline-block;
 			padding: 0.25rem 0.5rem;
