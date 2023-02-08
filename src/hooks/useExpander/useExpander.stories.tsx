@@ -50,7 +50,7 @@ const Demo = ({
 			>
 				{withText && (
 					<div
-						ref={ref}
+						ref={ref as React.RefObject<HTMLDivElement>}
 						className='content-container'
 						style={contentContainerStyles}
 						data-testid='content-container'
@@ -60,7 +60,7 @@ const Demo = ({
 				)}
 				{!withText && (
 					<div
-						ref={ref}
+						ref={ref as React.RefObject<HTMLDivElement>}
 						className='content-container'
 						style={contentContainerStyles}
 						data-testid='content-container'

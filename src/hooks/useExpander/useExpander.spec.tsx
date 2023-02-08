@@ -49,7 +49,7 @@ describe('useExpander', () => {
 					data-testid='animated-container'
 				>
 					<div
-						ref={ref}
+						ref={ref as React.RefObject<HTMLDivElement>}
 						className='content-container'
 						style={contentContainer}
 						data-testid='content-container'
