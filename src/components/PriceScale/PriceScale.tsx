@@ -25,7 +25,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [...className.trim().split(' ')],
+			classes: ['price-scale', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const guid = Date.now();
