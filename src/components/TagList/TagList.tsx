@@ -24,7 +24,10 @@ export type TagListProps = {
  * A list of tags that can be expanded to show more tags
  */
 const TagList = forwardRef<HTMLUListElement, TagListProps>(
-	function TagList({ className = '', tags, itemsToShow = 2 }, ref) {
+	function TagList(
+		{ className = '', tags, itemsToShow = 2, ...props },
+		ref,
+	) {
 		const overflowRef = useRef<HTMLUListElement>(null);
 		const toggleRef = useRef<HTMLButtonElement>(null);
 		const [expanded, toggleExpanded] = useToggle();
@@ -59,6 +62,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 			<ul
 				ref={ref}
 				className={classes}
+				{...props}
 			>
 				{showableTags.map((tag) => (
 					<li
