@@ -10,9 +10,17 @@ export type DateRangeProps = {
 	 */
 	startDate: Date | undefined;
 	/**
+	 * Sets the prefix for the start date; only shows if there isn't an end date
+	 */
+	startDatePrefix?: string;
+	/**
 	 * Sets the end date
 	 */
 	endDate: Date | undefined;
+	/**
+	 * Sets the prefix for the end date; only shows if there isn't a start date
+	 */
+	endDatePrefix?: string;
 	/**
 	 * Sets the format of the date
 	 */
@@ -32,7 +40,9 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 		{
 			className = '',
 			startDate,
+			startDatePrefix = 'Starting',
 			endDate,
+			endDatePrefix = 'Ending',
 			format = 'MMM d, yyyy',
 			separator = '-',
 			...props
@@ -43,24 +53,39 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 			classes: ['date-range', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		// if we don't have a startDate we shouldn't render anything
-		if (!startDate)
-			return (
-				<span
-					ref={ref}
-					className={classes}
-					{...props}
-				/>
-			);
 
-		// if we only have the startDate that's all we should render
-		if (!endDate)
+		// if we don't have either a startDate or endDate, then render nothing
+		if (!startDate && !endDate) return null;
+
+		// if we only have the endDate that's all we should render
+		if (!startDate && endDate) {
 			return (
 				<span
 					ref={ref}
 					className={classes}
 					{...props}
 				>
+					<span className='date-prefix'>{endDatePrefix}</span>
+					<Date
+						date={endDate}
+						format={format}
+						variant='inherit'
+					/>
+				</span>
+			);
+		}
+
+		// if we only have the startDate that's all we should render
+		if (!endDate && startDate) {
+			return (
+				<span
+					ref={ref}
+					className={classes}
+					{...props}
+				>
+					<span className='date-prefix'>
+						{startDatePrefix}
+					</span>
 					<Date
 						date={startDate}
 						format={format}
@@ -68,6 +93,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 					/>
 				</span>
 			);
+		}
 
 		// if we have both a startDate and endDate, then render a range
 		return (
@@ -77,13 +103,13 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 				{...props}
 			>
 				<Date
-					date={startDate}
+					date={startDate as Date}
 					format={format}
 					variant='inherit'
 				/>
 				<span className='separator'>{separator}</span>
 				<Date
-					date={endDate}
+					date={endDate as Date}
 					format={format}
 					variant='inherit'
 				/>

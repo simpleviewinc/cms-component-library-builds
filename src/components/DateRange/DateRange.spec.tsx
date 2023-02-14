@@ -32,7 +32,7 @@ describe('DateRange', () => {
 		expect(date).toBeInTheDocument();
 	});
 
-	it('should not render anything with only the end date', () => {
+	it('should render the end date only', () => {
 		const endDate = new Date('2023-02-01T21:00:41.525Z');
 
 		render(
@@ -42,8 +42,8 @@ describe('DateRange', () => {
 			/>,
 		);
 
-		const dates = screen.queryAllByText('Feb 1, 2023');
-		expect(dates).toHaveLength(0);
+		const date = screen.getByText('Feb 1, 2023');
+		expect(date).toBeInTheDocument();
 	});
 
 	it('should not render anything with no dates', () => {
@@ -90,5 +90,32 @@ describe('DateRange', () => {
 
 		const date = screen.getByText(separator);
 		expect(date).toBeInTheDocument();
+	});
+
+	it('should render the start date and end date with a custom prefix', () => {
+		const startDate = new Date('2023-02-01T21:00:41.525Z');
+		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDatePrefix = 'Starts';
+		const endDatePrefix = 'Ends';
+
+		render(
+			<div>
+				<DateRange
+					startDate={startDate}
+					endDate={undefined}
+					startDatePrefix={startDatePrefix}
+				/>
+				<DateRange
+					startDate={undefined}
+					endDate={endDate}
+					endDatePrefix={endDatePrefix}
+				/>
+			</div>,
+		);
+
+		const startPrefix = screen.getByText(startDatePrefix);
+		const endPrefix = screen.getByText(endDatePrefix);
+		expect(startPrefix).toBeInTheDocument();
+		expect(endPrefix).toBeInTheDocument();
 	});
 });

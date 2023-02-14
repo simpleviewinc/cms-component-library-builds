@@ -3,7 +3,7 @@ import React from 'react';
 import DateRange from './DateRange';
 
 export default {
-	title: 'Molecules/DateRange',
+	title: 'DateRange',
 	component: DateRange,
 } as ComponentMeta<typeof DateRange>;
 
