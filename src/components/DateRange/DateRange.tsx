@@ -8,7 +8,7 @@ export type DateRangeProps = {
 	/**
 	 * Sets the start date
 	 */
-	startDate: Date | undefined;
+	startDate?: Date;
 	/**
 	 * Sets the prefix for the start date; only shows if there isn't an end date
 	 */
@@ -16,7 +16,7 @@ export type DateRangeProps = {
 	/**
 	 * Sets the end date
 	 */
-	endDate: Date | undefined;
+	endDate?: Date;
 	/**
 	 * Sets the prefix for the end date; only shows if there isn't a start date
 	 */

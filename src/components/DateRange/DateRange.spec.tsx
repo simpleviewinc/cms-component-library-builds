@@ -21,12 +21,7 @@ describe('DateRange', () => {
 	it('should render the start date only', () => {
 		const startDate = new Date('2023-02-01T21:00:41.525Z');
 
-		render(
-			<DateRange
-				startDate={startDate}
-				endDate={undefined}
-			/>,
-		);
+		render(<DateRange startDate={startDate} />);
 
 		const date = screen.getByText('Feb 1, 2023');
 		expect(date).toBeInTheDocument();
@@ -35,24 +30,14 @@ describe('DateRange', () => {
 	it('should render the end date only', () => {
 		const endDate = new Date('2023-02-01T21:00:41.525Z');
 
-		render(
-			<DateRange
-				startDate={undefined}
-				endDate={endDate}
-			/>,
-		);
+		render(<DateRange endDate={endDate} />);
 
 		const date = screen.getByText('Feb 1, 2023');
 		expect(date).toBeInTheDocument();
 	});
 
 	it('should not render anything with no dates', () => {
-		render(
-			<DateRange
-				startDate={undefined}
-				endDate={undefined}
-			/>,
-		);
+		render(<DateRange />);
 
 		const dates = screen.queryAllByText('Feb 1, 2023');
 		expect(dates).toHaveLength(0);
@@ -102,11 +87,9 @@ describe('DateRange', () => {
 			<div>
 				<DateRange
 					startDate={startDate}
-					endDate={undefined}
 					startDatePrefix={startDatePrefix}
 				/>
 				<DateRange
-					startDate={undefined}
 					endDate={endDate}
 					endDatePrefix={endDatePrefix}
 				/>
