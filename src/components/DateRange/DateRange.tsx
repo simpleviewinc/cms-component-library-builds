@@ -49,40 +49,37 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 		},
 		ref,
 	) {
+		let children: React.ReactNode;
 		const classes = getClasses({
 			classes: ['date-range', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
 		// if we don't have either a startDate or endDate, then render nothing
-		if (!startDate && !endDate) return null;
+		if (!startDate && !endDate) {
+			// TODO: Determine method for handling no start or end date scenario
+			// console.warn('DateRange: No start or end date provided');
+			return null;
+		}
 
 		// if we only have the endDate that's all we should render
 		if (!startDate && endDate) {
-			return (
-				<span
-					ref={ref}
-					className={classes}
-					{...props}
-				>
+			children = (
+				<>
 					<span className='date-prefix'>{endDatePrefix}</span>
 					<Date
 						date={endDate}
 						format={format}
 						variant='inherit'
 					/>
-				</span>
+				</>
 			);
 		}
 
 		// if we only have the startDate that's all we should render
 		if (!endDate && startDate) {
-			return (
-				<span
-					ref={ref}
-					className={classes}
-					{...props}
-				>
+			children = (
+				<>
 					<span className='date-prefix'>
 						{startDatePrefix}
 					</span>
@@ -91,7 +88,25 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 						format={format}
 						variant='inherit'
 					/>
-				</span>
+				</>
+			);
+		}
+
+		if (startDate && endDate) {
+			children = (
+				<>
+					<Date
+						date={startDate as Date}
+						format={format}
+						variant='inherit'
+					/>
+					<span className='separator'>{separator}</span>
+					<Date
+						date={endDate as Date}
+						format={format}
+						variant='inherit'
+					/>
+				</>
 			);
 		}
 
@@ -102,17 +117,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 				className={classes}
 				{...props}
 			>
-				<Date
-					date={startDate as Date}
-					format={format}
-					variant='inherit'
-				/>
-				<span className='separator'>{separator}</span>
-				<Date
-					date={endDate as Date}
-					format={format}
-					variant='inherit'
-				/>
+				{children}
 			</span>
 		);
 	},
