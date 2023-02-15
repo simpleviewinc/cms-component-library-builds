@@ -43,14 +43,16 @@ export const Standard: ComponentStory<typeof Slider> = (args) => {
 	);
 };
 Standard.args = {
-	slidesPerView: 1,
 	spaceBetween: 8,
-	breakpoints: {
-		600: {
-			slidesPerView: 2,
-		},
-		900: {
-			slidesPerView: 3,
+	slidesPerView: {
+		default: 1,
+		breakpoints: {
+			600: {
+				slidesPerView: 2,
+			},
+			900: {
+				slidesPerView: 3,
+			},
 		},
 	},
 };
@@ -78,16 +80,58 @@ export const Preview: ComponentStory<typeof Slider> = (args) => {
 	);
 };
 Preview.args = {
-	slidesPerView: 1.333,
-	spaceBetween: 8,
-	breakpoints: {
-		600: {
-			slidesPerView: 2.333,
-		},
-		900: {
-			slidesPerView: 3.333,
+	slidesPerView: {
+		default: 1.333,
+		breakpoints: {
+			600: {
+				slidesPerView: 2.333,
+			},
+			900: {
+				slidesPerView: 3.333,
+			},
 		},
 	},
+	spaceBetween: 8,
+};
+
+export const PreviewCentered: ComponentStory<typeof Slider> = (
+	args,
+) => {
+	return (
+		<Slider {...args}>
+			{[...Array(numSlides)].map((_, i) => (
+				<div
+					key={Math.random()}
+					style={{
+						height: '400px',
+						backgroundColor: colors[i],
+						color: '#fff',
+						textShadow: '0 0 2px #000',
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
+					}}
+				>
+					Slide {i + 1}
+				</div>
+			))}
+		</Slider>
+	);
+};
+PreviewCentered.args = {
+	centeredSlides: true,
+	slidesPerView: {
+		default: 1.333,
+		breakpoints: {
+			600: {
+				slidesPerView: 2.333,
+			},
+			900: {
+				slidesPerView: 3.333,
+			},
+		},
+	},
+	spaceBetween: 8,
 };
 
 export const Dots: ComponentStory<typeof Slider> = (args) => {
@@ -114,14 +158,16 @@ export const Dots: ComponentStory<typeof Slider> = (args) => {
 };
 Dots.args = {
 	showDots: true,
-	slidesPerView: 1,
 	spaceBetween: 8,
-	breakpoints: {
-		600: {
-			slidesPerView: 2,
-		},
-		900: {
-			slidesPerView: 3,
+	slidesPerView: {
+		default: 1,
+		breakpoints: {
+			600: {
+				slidesPerView: 2,
+			},
+			900: {
+				slidesPerView: 3,
+			},
 		},
 	},
 };
@@ -150,14 +196,16 @@ export const Thumbnails: ComponentStory<typeof Slider> = (args) => {
 };
 Thumbnails.args = {
 	showDots: true,
-	slidesPerView: 2,
 	spaceBetween: 8,
-	breakpoints: {
-		600: {
-			slidesPerView: 4,
-		},
-		900: {
-			slidesPerView: 6,
+	slidesPerView: {
+		default: 1,
+		breakpoints: {
+			600: {
+				slidesPerView: 2,
+			},
+			900: {
+				slidesPerView: 3,
+			},
 		},
 	},
 	thumbnails: [...Array(numSlides)].map((_, i) => (

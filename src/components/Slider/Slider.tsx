@@ -10,19 +10,24 @@ import styles from './Slider.module.css';
 
 export type SliderProps = {
 	/**
-	 * The number of slides to show at a time, overridden by `breakpoints`. To show a preview of the next slide, set this to a floating-point number such as `1.333`.
+	 * The number of slides to show at a time, or an object of breakpoints and the number of slides to show at that breakpoint, (e.g. `{ default: 1, breakpoints: [{ 640: { slidesPerView: 2 }}]}`). Use a number with a decimal to show a fraction of a slide (e.g. `3.333`).
 	 */
-	slidesPerView?: number;
+	slidesPerView?:
+		| number
+		| {
+				default?: number;
+				breakpoints: SwiperOptions['breakpoints'];
+		  };
+
+	/**
+	 * Will center the active slide if `true`.
+	 */
+	centeredSlides?: boolean;
 
 	/**
 	 * The number of pixels between slides.
 	 */
 	spaceBetween?: number;
-
-	/**
-	 * The breakpoints to use for the slider. e.g. `{ 768: { slidesPerView: 2 } }`
-	 */
-	breakpoints?: SwiperOptions['breakpoints'];
 
 	/**
 	 * Whether to show the pagination dots.
@@ -43,7 +48,7 @@ export type SliderProps = {
 const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	{
 		slidesPerView = 1,
-		breakpoints,
+		centeredSlides = false,
 		showDots = false,
 		spaceBetween = 12,
 		className = '',
@@ -72,6 +77,14 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		modules.push(Thumbs);
 	}
 
+	let slidesToShow = 1;
+	let breakpoints: SwiperOptions['breakpoints'] | undefined;
+
+	if (typeof slidesPerView === 'object') {
+		slidesToShow = slidesPerView.default || 1;
+		breakpoints = slidesPerView.breakpoints;
+	}
+
 	return (
 		<div
 			ref={forwardedRef}
@@ -92,12 +105,15 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					</i>
 				</button>
 				<Swiper
+					centeredSlides={
+						thumbnails?.length ? false : centeredSlides
+					}
 					onBeforeInit={(swiper) => {
 						swiperRef.current = swiper;
 					}}
 					loop
 					slidesPerView={
-						thumbnails?.length ? 1 : slidesPerView
+						thumbnails?.length ? 1 : slidesToShow
 					}
 					spaceBetween={spaceBetween}
 					breakpoints={
@@ -149,12 +165,13 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 						</i>
 					</button>
 					<Swiper
+						centeredSlides={centeredSlides}
 						onBeforeInit={(swiper) => {
 							swiperThumbnailRef.current = swiper;
 						}}
 						loop
 						breakpoints={breakpoints}
-						slidesPerView={slidesPerView}
+						slidesPerView={slidesToShow}
 						spaceBetween={spaceBetween}
 						onSwiper={setThumbsSwiper}
 						watchSlidesProgress
