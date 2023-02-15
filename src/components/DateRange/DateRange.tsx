@@ -96,13 +96,13 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 			children = (
 				<>
 					<Date
-						date={startDate as Date}
+						date={startDate}
 						format={format}
 						variant='inherit'
 					/>
 					<span className='separator'>{separator}</span>
 					<Date
-						date={endDate as Date}
+						date={endDate}
 						format={format}
 						variant='inherit'
 					/>
