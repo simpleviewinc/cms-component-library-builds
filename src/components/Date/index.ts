@@ -1,2 +1,5 @@
+import Date from './Date';
+
 export type { DateProps } from './Date';
-export { default as SVTest, DateStyleVariants } from './Date';
+export { DateStyleVariants } from './Date';
+export default Date;

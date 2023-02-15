@@ -1,0 +1,125 @@
+import React, { forwardRef } from 'react';
+import { getClasses } from '../../lib/componentLib';
+import { SVComponent } from '../../types/shared';
+import styles from './DateRange.module.css';
+import Date from '../Date';
+
+export type DateRangeProps = {
+	/**
+	 * Sets the start date
+	 */
+	startDate?: Date;
+	/**
+	 * Sets the prefix for the start date; only shows if there isn't an end date
+	 */
+	startDatePrefix?: string;
+	/**
+	 * Sets the end date
+	 */
+	endDate?: Date;
+	/**
+	 * Sets the prefix for the end date; only shows if there isn't a start date
+	 */
+	endDatePrefix?: string;
+	/**
+	 * Sets the format of the date
+	 */
+	format?: string;
+	/**
+	 * Sets the separator between the dates
+	 */
+	separator?: string;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLSpanElement>;
+
+/**
+ * A component to quickly display the range between two dates with a consistent format
+ */
+const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
+	function DateRange(
+		{
+			className = '',
+			startDate,
+			startDatePrefix = 'Starting',
+			endDate,
+			endDatePrefix = 'Ending',
+			format = 'MMM d, yyyy',
+			separator = '-',
+			...props
+		},
+		ref,
+	) {
+		let children: React.ReactNode;
+		const classes = getClasses({
+			classes: ['date-range', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+
+		// if we don't have either a startDate or endDate, then render nothing
+		if (!startDate && !endDate) {
+			// TODO: Determine method for handling no start or end date scenario
+			// console.warn('DateRange: No start or end date provided');
+			return null;
+		}
+
+		// if we only have the endDate that's all we should render
+		if (!startDate && endDate) {
+			children = (
+				<>
+					<span className='date-prefix'>{endDatePrefix}</span>
+					<Date
+						date={endDate}
+						format={format}
+						variant='inherit'
+					/>
+				</>
+			);
+		}
+
+		// if we only have the startDate that's all we should render
+		if (!endDate && startDate) {
+			children = (
+				<>
+					<span className='date-prefix'>
+						{startDatePrefix}
+					</span>
+					<Date
+						date={startDate}
+						format={format}
+						variant='inherit'
+					/>
+				</>
+			);
+		}
+
+		if (startDate && endDate) {
+			children = (
+				<>
+					<Date
+						date={startDate}
+						format={format}
+						variant='inherit'
+					/>
+					<span className='separator'>{separator}</span>
+					<Date
+						date={endDate}
+						format={format}
+						variant='inherit'
+					/>
+				</>
+			);
+		}
+
+		// if we have both a startDate and endDate, then render a range
+		return (
+			<span
+				ref={ref}
+				className={classes}
+				{...props}
+			>
+				{children}
+			</span>
+		);
+	},
+);
+export default DateRange;

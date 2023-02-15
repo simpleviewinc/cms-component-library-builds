@@ -1,0 +1,9 @@
+@layer elements.molecules.date-range {
+	@layer base {
+		:where(.date-range) {
+			display: inline-flex;
+			align-items: baseline;
+			gap: 4px;
+		}
+	}
+}
