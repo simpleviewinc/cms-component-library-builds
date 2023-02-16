@@ -1,4 +1,2 @@
-import OfferDateValid from './OfferDateValid';
-
-export type { OfferDateValidProps } from './OfferDateValid';
-export default OfferDateValid;
+export { default } from './OfferDateValid';
+export * from './OfferDateValid';
