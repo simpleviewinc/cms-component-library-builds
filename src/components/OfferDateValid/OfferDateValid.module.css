@@ -1,0 +1,7 @@
+@layer elements.molecules.offer-date-valid {
+	:where(.offer-date-valid) {
+		display: inline-flex;
+		align-items: baseline;
+		gap: 6px;
+	}
+}
