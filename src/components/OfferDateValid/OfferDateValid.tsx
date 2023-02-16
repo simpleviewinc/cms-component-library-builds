@@ -78,7 +78,9 @@ const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
 				ref={ref}
 				{...remainingProps}
 			>
-				<b className={styles['valid-prefix']}>{validPrefix}:</b>
+				<span className={styles['valid-prefix']}>
+					{validPrefix}:
+				</span>
 				{!!startDate && !!endDate && (
 					<DateRange
 						startDate={startDate}

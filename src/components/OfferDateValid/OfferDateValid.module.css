@@ -4,4 +4,8 @@
 		align-items: baseline;
 		gap: 6px;
 	}
+
+	:where(.valid-prefix) {
+		font-weight: bold;
+	}
 }
