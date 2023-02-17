@@ -5,7 +5,7 @@
 		gap: 6px;
 	}
 
-	:where(.valid-prefix) {
+	:where(.valid-prefix, .offer-date-valid :global(.date-prefix)) {
 		font-weight: bold;
 	}
 }
