@@ -52,6 +52,8 @@ const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
 		},
 		ref,
 	) {
+		if (!startDate && !endDate) return null;
+
 		const classes = getClasses({
 			classes: [
 				'offer-date-valid',
@@ -59,17 +61,34 @@ const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
 			],
 			cssModules: [styles],
 		});
-		let validPrefix: string;
+		let validPrefix = '';
+		let children: React.ReactNode;
 
-		if (!!startDate && !!endDate) {
+		if (startDate && endDate) {
 			validPrefix = validRangePrefix;
-		} else if (!!startDate && !endDate) {
+			children = (
+				<DateRange
+					startDate={startDate}
+					endDate={endDate}
+					format={format}
+				/>
+			);
+		} else if (startDate && !endDate) {
 			validPrefix = validStartDatePrefix;
-		} else if (!startDate && !!endDate) {
+			children = (
+				<Date
+					date={startDate}
+					format={format}
+				/>
+			);
+		} else if (!startDate && endDate) {
 			validPrefix = validEndDatePrefix;
-		} else {
-			// return null if there is no valid start or end date
-			return null;
+			children = (
+				<Date
+					date={endDate}
+					format={format}
+				/>
+			);
 		}
 
 		return (
@@ -81,25 +100,8 @@ const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
 				<span className={styles['valid-prefix']}>
 					{validPrefix}:
 				</span>
-				{!!startDate && !!endDate && (
-					<DateRange
-						startDate={startDate}
-						endDate={endDate}
-						format={format}
-					/>
-				)}
-				{!!startDate && !endDate && (
-					<Date
-						date={startDate}
-						format={format}
-					/>
-				)}
-				{!startDate && !!endDate && (
-					<Date
-						date={endDate}
-						format={format}
-					/>
-				)}
+
+				{children}
 			</span>
 		);
 	},
