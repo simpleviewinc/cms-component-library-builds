@@ -1,6 +1,6 @@
 import React, { Children, forwardRef, useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, Pagination, Thumbs } from 'swiper';
+import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 
 import './Slider.reset.css';
@@ -61,6 +61,8 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		SwiperType | undefined
 	>(undefined);
 
+	const [activeIndex, setActiveIndex] = useState(0);
+
 	const swiperRef = useRef<SwiperType>();
 	const swiperThumbnailRef = useRef<SwiperType>();
 
@@ -70,9 +72,6 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	});
 
 	const modules = [A11y];
-	if (showDots) {
-		modules.push(Pagination);
-	}
 	if (thumbnails) {
 		modules.push(Thumbs);
 	}
@@ -111,6 +110,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					onBeforeInit={(swiper) => {
 						swiperRef.current = swiper;
 					}}
+					onActiveIndexChange={(swiper) => {
+						setActiveIndex(swiper.realIndex);
+					}}
 					loop
 					slidesPerView={
 						thumbnails?.length ? 1 : slidesToShow
@@ -118,9 +120,6 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					spaceBetween={spaceBetween}
 					breakpoints={
 						thumbnails?.length ? undefined : breakpoints
-					}
-					pagination={
-						showDots ? { clickable: true } : undefined
 					}
 					thumbs={
 						thumbnails?.length && !thumbsSwiper?.destroyed
@@ -146,6 +145,34 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 						next
 					</i>
 				</button>
+				{showDots && (
+					<div
+						style={{ margin: `${spaceBetween}px 0` }}
+						className={styles['dots-cont']}
+					>
+						{children.map((_, index) => (
+							<button
+								aria-label={`Jump to slide ${
+									index + 1
+								}`}
+								// the dots are static and will never change order
+								// eslint-disable-next-line react/no-array-index-key
+								key={index}
+								className={`${styles.dot} ${
+									activeIndex === index
+										? styles.active
+										: ''
+								}`}
+								onClick={() => {
+									swiperRef?.current?.slideTo(
+										index + 1,
+									);
+									setActiveIndex(index);
+								}}
+							/>
+						))}
+					</div>
+				)}
 			</div>
 			{thumbnails?.length && (
 				<div className={styles['slider-cont']}>
@@ -170,6 +197,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 							swiperThumbnailRef.current = swiper;
 						}}
 						loop
+						allowTouchMove={false}
 						breakpoints={breakpoints}
 						slidesPerView={slidesToShow}
 						spaceBetween={spaceBetween}

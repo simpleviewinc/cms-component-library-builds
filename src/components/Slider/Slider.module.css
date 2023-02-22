@@ -61,4 +61,36 @@
 	:where(.slider [class~='swiper-thumbs'] [class~='swiper-slide']) {
 		cursor: pointer;
 	}
+
+	:where(.slider .dots-cont) {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		column-gap: calc(
+			var(--swiper-pagination-bullet-horizontal-gap) * 2
+		);
+		row-gap: calc(var(--swiper-pagination-bullet-vertical-gap) * 2);
+	}
+
+	:where(.slider .dots-cont .dot) {
+		padding: 0;
+		margin: 0;
+		width: var(
+			--swiper-pagination-bullet-width,
+			var(--swiper-pagination-bullet-size)
+		);
+		height: var(
+			--swiper-pagination-bullet-height,
+			var(--swiper-pagination-bullet-size)
+		);
+		border-radius: 50%;
+		background: var(--swiper-pagination-bullet-inactive-color);
+		cursor: pointer;
+		opacity: var(--swiper-pagination-bullet-inactive-opacity);
+	}
+
+	:where(.slider .dots-cont .dot.active) {
+		opacity: var(--swiper-pagination-bullet-opacity);
+		background-color: var(--swiper-pagination-color);
+	}
 }

@@ -27,7 +27,7 @@ describe('Slider', () => {
 	});
 
 	it('should not show dots if disabled', () => {
-		const { container } = render(
+		render(
 			<Slider>
 				{[...Array(8)].map(() => (
 					<div key={Math.random()} />
@@ -35,14 +35,14 @@ describe('Slider', () => {
 			</Slider>,
 		);
 
-		/* NOTE: The dots are not rendered in Jest DOM, but they are in the browser, I am not sure why. */
-		/* eslint-disable-next-line testing-library/no-container,testing-library/no-node-access */
-		const dots = container.querySelectorAll('.swiper-pagination');
-		expect(dots.length).toBe(0);
+		const buttons = screen.queryAllByRole('button', {
+			name: /Jump to slide \d/i,
+		});
+		expect(buttons).toHaveLength(0);
 	});
 
 	it('should show dots if enabled', async () => {
-		const { container } = render(
+		render(
 			<Slider showDots>
 				{[...Array(8)].map(() => (
 					<div key={Math.random()} />
@@ -50,10 +50,11 @@ describe('Slider', () => {
 			</Slider>,
 		);
 
-		/* NOTE: The dots are not rendered in Jest DOM, but they are in the browser, I am not sure why. */
-		/* eslint-disable-next-line testing-library/no-container,testing-library/no-node-access */
-		const dots = container.querySelectorAll('.swiper-pagination');
-		expect(dots.length).toBe(1);
+		expect(
+			screen.getAllByRole('button', {
+				name: /Jump to slide \d/i,
+			}),
+		).toHaveLength(8);
 	});
 
 	it('should render thumbnails', () => {
