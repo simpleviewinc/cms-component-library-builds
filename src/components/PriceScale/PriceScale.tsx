@@ -4,11 +4,13 @@ import { getClasses } from '../../lib/componentLib';
 import { Text } from '../Text';
 import styles from './PriceScale.module.css';
 
+export type PriceRatingType = 1 | 2 | 3 | 4 | 5;
+
 export type PriceScaleProps = {
 	/**
 	 * Sets the price level on a scale of 5
 	 */
-	level: 1 | 2 | 3 | 4 | 5;
+	level: PriceRatingType;
 	/**
 	 * Sets the money sign. Default is "$".
 	 */

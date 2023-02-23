@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import React from 'react';
 
 import Link from './Link';
+import WrapLink from './WrapLink';
 import { LinkButtonStyleVariants } from '../../types/link-button';
 
 describe('Link', () => {
@@ -129,5 +130,28 @@ describe('Link', () => {
 		);
 
 		expect(screen.getByRole('link')).not.toHaveClass('undefined');
+	});
+});
+
+describe('WrapLink', () => {
+	it('should render an anchor tag when provided a link object', () => {
+		render(
+			<WrapLink
+				link={{
+					url: '/',
+				}}
+				data-testid='wrap-link-test'
+			>
+				stuff
+			</WrapLink>,
+		);
+		const link = screen.getByTestId('wrap-link-test');
+		expect(link.tagName === 'A').toBeTruthy();
+	});
+
+	it('should render a span tag when not provided a link', () => {
+		render(<WrapLink data-testid='wrap-link-test'>stuff</WrapLink>);
+		const link = screen.getByTestId('wrap-link-test');
+		expect(link.tagName === 'SPAN').toBeTruthy();
 	});
 });
