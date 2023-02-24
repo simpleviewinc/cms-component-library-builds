@@ -1,18 +1,18 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
-import SVImage, { ImageProps } from './Image';
+import Image, { ImageProps } from './Image';
 
 export default {
 	title: 'Image',
-	component: SVImage,
-} as ComponentMeta<typeof SVImage>;
+	component: Image,
+} as ComponentMeta<typeof Image>;
 
-const Template: ComponentStory<typeof SVImage> = (args: ImageProps) => {
-	return <SVImage {...args} />;
+const Template: ComponentStory<typeof Image> = (args: ImageProps) => {
+	return <Image {...args} />;
 };
 
-export const Image = Template.bind({});
-Image.args = {
+export const SVImage = Template.bind({});
+SVImage.args = {
 	sources: [
 		{
 			imageUrl:

@@ -2,11 +2,18 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import { Text } from '../Text';
-import { WrapLink } from '../Link';
-import SVImage, { ImageType } from '../Image';
+import { WrapLink, LinkAsset } from '../Link';
+import Image, { ImageType } from '../Image';
 import Tag from '../Tag';
+import TagList from '../TagList';
 import StarScale, { StarRatingType } from '../StarScale';
 import PriceScale, { PriceRatingType } from '../PriceScale';
+import Date from '../Date';
+import DateRange from '../DateRange';
+import { List, ListItem } from '../List';
+import Icon from '../Icon';
+import OfferDateValid from '../OfferDateValid';
+import IconButton from '../IconButton';
 import styles from './Card.module.css';
 
 /**
@@ -19,6 +26,11 @@ export type CategoryMap = {
 	tour: number[];
 };
 
+export type CategoryType = {
+	id: number;
+	name: string;
+};
+
 export type CardProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
@@ -26,16 +38,41 @@ export type CardProps = {
 	data: {
 		[index: string]: any;
 		title: string;
-		asset: ImageType;
-		description?: string;
-		category?: {
-			id: number;
-			name: string;
+		asset: ImageType & {
+			credits?: string;
+			isVideo?: boolean;
+			aspectRatio?: [number, number];
 		};
+		link?: LinkAsset;
+		description?: string;
+		primaryCategory?: CategoryType;
+		categories?: CategoryType[];
 		region?: string;
 		recid?: string | number;
 		rating?: StarRatingType;
 		priceLevel?: PriceRatingType;
+		startDate?: Date;
+		endDate?: Date;
+		nextDate?: Date;
+		publishDate?: Date;
+		location?: string;
+		timeRange?: number | string;
+		difficulty?:
+			| 'easy'
+			| 'Easy'
+			| 'moderate'
+			| 'Moderate'
+			| 'difficult'
+			| 'Difficult';
+		distance?: number | string;
+		feedType?:
+			| 'listings'
+			| 'events'
+			| 'offers'
+			| 'trails'
+			| 'blogs'
+			| 'mediagallery';
+		sponsored?: boolean;
 	};
 	/**
 	 * An object with category IDs grouped into macro-categories.
@@ -71,33 +108,90 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		'slide',
 		...className.trim().split(' '),
 	];
-	let catKey: keyof CategoryMap;
 
-	if (data.category) {
-		// eslint-disable-next-line no-restricted-syntax
-		for (catKey in listingsCategoryMap) {
+	if (data.primaryCategory) {
+		Object.keys(listingsCategoryMap).forEach((k) => {
+			const key = k as keyof CategoryMap;
+
 			if (
-				listingsCategoryMap[catKey].some(
-					(cat) => cat === data.category?.id,
+				listingsCategoryMap[key].some(
+					(cat) => cat === data.primaryCategory?.id,
 				)
 			) {
-				isOfType[catKey] = true;
-				classesArr.push(catKey);
+				isOfType[key] = true;
+				classesArr.push(k);
 			}
-		}
+		});
 	}
-
-	// Object.keys(listingsCategoryMap).forEach((k: keyof CategoryMap) => {
-	// 	if (listingsCategoryMap[k].some(cat => cat == data.category)) {
-	// 		isOfType[k] = true;
-	// 		classesArr.push(k);
-	// 	}
-	// });
 
 	const classes = getClasses({
 		classes: classesArr,
 		cssModules: [styles],
 	});
+	const detailList = {
+		primaryCategory: isOfType.accommodation && data.primaryCategory,
+		region:
+			!isOfType.accommodation &&
+			!!data.region?.trim().length &&
+			data.region.trim(),
+		location:
+			!isOfType.accommodation &&
+			!!data.location?.trim().length &&
+			data.location.trim(),
+		rating:
+			Object.values(isOfType).some((val) => val) && data.rating,
+		priceLevel: isOfType.restaurant && data.priceLevel,
+		dateRange: data.feedType === 'events' && {
+			start: data.startDate,
+			end: data.endDate,
+		},
+		categories:
+			!isOfType.accommodation &&
+			!isOfType.restaurant &&
+			(data.feedType === 'listings' ||
+				data.feedType === 'trails') &&
+			!!data.categories?.length &&
+			data.categories,
+		publishDate: data.publishDate,
+		timeRange:
+			!!data.timeRange &&
+			(typeof data.timeRange === 'string'
+				? data.timeRange.trim()
+				: `${Math.floor(data.timeRange)} Hours${
+					data.timeRange - Math.floor(data.timeRange) >
+							0 &&
+						`${(
+							(data.timeRange -
+								Math.floor(data.timeRange)) *
+							60
+						).toFixed(2)} Mins.`
+				  }`),
+		distance:
+			!!data.distance &&
+			(typeof data.distance === 'string'
+				? data.distance.trim()
+				: `${data.distance} Miles`),
+		validDate: data.feedType === 'offers' && {
+			start: data.startDate,
+			end: data.endDate,
+		},
+	};
+	const showDetailList =
+		!!detailList.primaryCategory ||
+		!!detailList.region ||
+		!!detailList.location ||
+		!!detailList.rating ||
+		!!detailList.priceLevel ||
+		(!!detailList.dateRange &&
+			(!!detailList.dateRange.start ||
+				!!detailList.dateRange.end)) ||
+		(!!detailList.categories && !!detailList.categories?.length) ||
+		!!detailList.publishDate ||
+		!!detailList.timeRange ||
+		!!detailList.distance ||
+		(!!detailList.validDate &&
+			(!!detailList.validDate.start ||
+				!!detailList.validDate.end));
 
 	return (
 		<article
@@ -106,79 +200,252 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			data-recid={data.recid}
 			{...otherProps}
 		>
-			<div className={styles['content-section']}>
-				{/* accommodation region */}
-				{isOfType.accommodation && !!data.region && (
-					<Tag
-						className={styles['card-tag']}
-						title={data.region}
-					/>
-				)}
-
-				{/* restaurant category */}
-				{isOfType.restaurant && !!data.category && (
-					<Text
-						className={styles['card-cat']}
-						as='span'
-					>
-						{data.category.name}
-					</Text>
-				)}
-
-				{/* title */}
+			{!!data.sponsored && (
 				<Text
-					className={styles['card-title']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+					as='span'
+					className={`${styles['minor-text']} ${styles.sponsored}`}
 				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
+					Sponsored
 				</Text>
+			)}
 
-				{/* accommodation category */}
-				{isOfType.accommodation && !!data.category && (
+			<div className={styles['card-inner']}>
+				<div className={styles['content-section']}>
+					{/* accommodation region */}
+					{isOfType.accommodation && !!data.region && (
+						<Tag
+							className={styles['card-tag']}
+							title={data.region}
+						/>
+					)}
+
+					{/* restaurant category */}
+					{isOfType.restaurant && !!data.primaryCategory && (
+						<Tag
+							className={styles['card-tag']}
+							title={data.primaryCategory.name}
+						/>
+					)}
+
+					{/* trail difficulty */}
+					{!!data.difficulty && (
+						<Tag
+							className={`${styles['card-tag']} ${
+								styles.difficulty
+							} ${data.difficulty.toLowerCase()}`}
+							title={data.difficulty}
+						/>
+					)}
+
+					{/* event date */}
+					{!!data.nextDate && (
+						<Date
+							className={styles['date-box']}
+							variant='mini'
+							date={data.nextDate}
+						/>
+					)}
+
+					{/* blog category */}
+					{!!data.primaryCategory &&
+						data.feedType === 'blogs' && (
+						<Text
+							as='span'
+							className={styles['minor-text']}
+						>
+							{data.primaryCategory.name}
+						</Text>
+					)}
+
+					{/* title */}
 					<Text
-						className={styles['card-cat']}
-						as='span'
+						className={styles.title}
+						as={`h${heading}`}
+						variant={`heading${heading}`}
 					>
-						{data.category.name}
+						<WrapLink link={data.link}>
+							{data.title}
+						</WrapLink>
 					</Text>
-				)}
 
-				{/* restaurant region */}
-				{isOfType.restaurant && !!data.region && (
-					<Tag
-						className={styles['card-tag']}
-						title={data.region}
-					/>
-				)}
+					{showDetailList && (
+						<List className={styles['detail-list']}>
+							{/* accommodation category */}
+							{!!detailList.primaryCategory && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									{detailList.primaryCategory.name.trim()}
+								</ListItem>
+							)}
 
-				{/* star rating */}
-				{(isOfType.accommodation || isOfType.restaurant || isOfType.tour || isOfType.attraction) && !!data.rating && (
-					<StarScale className={styles['card-stars']} level={data.rating} />
-				)}
+							{/* region */}
+							{!!detailList.region && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									{detailList.region}
+								</ListItem>
+							)}
 
-				{/* restaurant price level */}
-				{isOfType.restaurant && !!data.priceLevel && (
-					<PriceScale className={styles['card-price']} level={data.priceLevel} />
-				)}
+							{/* location */}
+							{!!detailList.location && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									{detailList.location}
+								</ListItem>
+							)}
 
-				{/* description (doesn't appear on any of the macro-categories) */}
-				{Object.values(isOfType).every((val) => !val) &&
-					!!data.description && (
-					<Text className={styles['card-desc']}>
-						{data.description}
-					</Text>
-				)}
-			</div>
+							{/* categories list */}
+							{!!detailList.categories && (
+								<ListItem className={styles.categories}>
+									<TagList
+										tags={detailList.categories.map(
+											(cat) => ({
+												title: cat.name.trim(),
+											}),
+										)}
+									/>
+								</ListItem>
+							)}
 
-			{/* slide asset */}
-			<div className={styles['card-img-cont']}>
-				<SVImage
-					sources={data.asset.sources}
-					defaultSource={data.asset.defaultSource}
-					altText={data.asset.altText}
-					loading={data.asset.loading}
-				/>
+							{/* tour time range */}
+							{!!detailList.timeRange && (
+								<ListItem
+									className={`${styles['detail-item']} ${styles['icon-item']}`}
+								>
+									<Icon
+										name='clock'
+										appearance='regular'
+									/>
+									{detailList.timeRange}
+								</ListItem>
+							)}
+
+							{/* star rating */}
+							{!!detailList.rating && (
+								<ListItem>
+									<StarScale
+										className={styles.stars}
+										level={detailList.rating}
+									/>
+								</ListItem>
+							)}
+
+							{/* restaurant price level */}
+							{!!detailList.priceLevel && (
+								<ListItem>
+									<PriceScale
+										level={detailList.priceLevel}
+									/>
+								</ListItem>
+							)}
+
+							{/* event date range */}
+							{!!detailList.dateRange && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									<DateRange
+										startDate={
+											detailList.dateRange.start
+										}
+										endDate={
+											detailList.dateRange.end
+										}
+									/>
+								</ListItem>
+							)}
+
+							{/* distance */}
+							{!!detailList.distance && (
+								<ListItem
+									className={`${styles['detail-item']} ${styles['icon-item']}`}
+								>
+									<Icon name='person-hiking' />
+									{detailList.distance}
+								</ListItem>
+							)}
+
+							{/* publish date */}
+							{!!detailList.publishDate && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									<Date
+										date={detailList.publishDate}
+										format='MMM d yyyy'
+									/>
+								</ListItem>
+							)}
+
+							{/* offer valid date */}
+							{!!detailList.validDate && (
+								<ListItem
+									className={styles['detail-item']}
+								>
+									<OfferDateValid
+										startDate={
+											detailList.validDate.start
+										}
+										endDate={
+											detailList.validDate.end
+										}
+										format='MMM. d, yyyy'
+									/>
+								</ListItem>
+							)}
+						</List>
+					)}
+
+					{/* description (doesn't appear on any of the macro-categories) */}
+					{Object.values(isOfType).every((val) => !val) &&
+						!!data.description && (
+						<Text className={styles.description}>
+							{data.description}
+						</Text>
+					)}
+
+					{/* photo credit */}
+					{data.feedType === 'mediagallery' &&
+						!!data.asset.credits?.trim().length && (
+						<Text
+							as='span'
+							className={styles['minor-text']}
+						>
+								Photo Credit:{' '}
+							{data.asset.credits.trim()}
+						</Text>
+					)}
+				</div>
+
+				{/* slide asset */}
+				<div
+					className={styles['img-cont']}
+					style={{
+						aspectRatio: data.asset.aspectRatio
+							? `${data.asset.aspectRatio[0]} / ${data.asset.aspectRatio[1]}`
+							: '2 / 3',
+					}}
+				>
+					<WrapLink link={data.link}>
+						<Image
+							sources={data.asset.sources}
+							defaultSource={data.asset.defaultSource}
+							altText={data.asset.altText}
+							loading={data.asset.loading}
+						/>
+					</WrapLink>
+
+					{!!data.asset.isVideo && (
+						<IconButton
+							className={styles['play-button']}
+							iconName='play'
+							label='play video'
+						/>
+					)}
+				</div>
 			</div>
 		</article>
 	);

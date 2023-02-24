@@ -1,0 +1,226 @@
+@layer elements.molecules.card {
+	/*=============================*/
+	/*=====----- GENERAL -----=====*/
+	/*=============================*/
+
+	:where(.card) {
+		--content-side-padding: 24px;
+		--blue-bg-color: #3b71fe;
+		--dark-text-color: var(--gray-11);
+		--minor-text-color: var(--gray-6);
+		--minor-text-size: 0.875rem;
+		--tag-text-size: var(--font-size-0);
+
+		position: relative;
+		z-index: 2;
+		width: 100%;
+		max-width: 345px;
+	}
+
+	:where(.card .card-inner) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		width: 100%;
+		border-radius: 16px;
+		background: white;
+		border: 1px solid var(--gray-4);
+		overflow: hidden;
+	}
+
+	:where(.card :global(.link)) {
+		font: inherit;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:where(.card .minor-text, .card .detail-item) {
+		display: block;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-5);
+		font-size: var(--minor-text-size);
+		color: var(--minor-text-color);
+		line-height: 1;
+	}
+
+	:where(.card .sponsored) {
+		position: absolute;
+		inset: -9px auto auto var(--content-side-padding);
+		transform: translateY(-100%);
+	}
+
+	@media (hover: hover) {
+		:where(.card :global(.link)):hover {
+			font: inherit;
+			color: inherit;
+			text-decoration: none;
+		}
+	}
+
+	/*===========================*/
+	/*=====----- IMAGE -----=====*/
+	/*===========================*/
+
+	:where(.card .img-cont, .card .image) {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+	}
+
+	:where(.card .img-cont) {
+		order: -1;
+	}
+
+	:where(.card .image) {
+		height: 100%;
+		object-fit: cover;
+	}
+
+	:where(.card .play-button) {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		transform: translateY(-50%, -50%);
+	}
+
+	/*=============================*/
+	/*=====----- CONTENT -----=====*/
+	/*=============================*/
+
+	:where(.card .content-section) {
+		position: relative;
+		z-index: 2;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: 4px;
+		padding: 26px var(--content-side-padding);
+	}
+
+	/*----- tags -----*/
+
+	:where(.card .card-tag) {
+		position: absolute;
+		inset: 0 auto auto var(--content-side-padding);
+		transform: translate(-50%);
+		display: block;
+		padding: 0.25rem 0.75rem;
+		background-color: var(--blue-bg-color);
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-6);
+		font-size: var(--tag-text-size);
+		color: white;
+	}
+
+	:where(.card .card-tag.difficulty) {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		color: var(--dark-text-color);
+	}
+
+	:where(.card .card-tag.difficulty.easy) {
+		background-color: hsl(158, 64%, 89%);
+	}
+
+	:where(.card .card-tag.difficulty.moderate) {
+		background-color: hsl(42, 64%, 89%);
+	}
+
+	:where(.card .card-tag.difficulty.difficult) {
+		background-color: hsl(14, 64%, 89%);
+	}
+
+	:where(.card .card-tag.difficulty)::before {
+		display: block;
+		width: var(--minor-text-size);
+		aspect-ratio: 1;
+		flex-shrink: 0;
+		border-radius: 50%;
+		content: '';
+	}
+
+	:where(.card .card-tag.difficulty.easy)::before {
+		background-color: hsl(158, 95%, 34%);
+	}
+
+	:where(.card .card-tag.difficulty.moderate)::before {
+		background-color: hsl(42, 86%, 60%);
+	}
+
+	:where(.card .card-tag.difficulty.difficult)::before {
+		background-color: hsl(14, 97%, 56%);
+	}
+
+	/*----- date box -----*/
+
+	:where(.card .date-box) {
+		inset: 12px auto auto var(--content-side-padding);
+		transform: translateY(-100%);
+		padding: 0.25rem 1rem;
+		background-color: var(--blue-bg-color);
+		border-radius: 4px;
+		font-family: var(--font-sans);
+		text-transform: none;
+		text-align: center;
+		line-height: 1.2;
+	}
+
+	:where(.card .date-box :global(.date-month)) {
+		font-weight: var(--font-weight-5);
+		font-size: var(--font-size-0);
+	}
+
+	:where(.card .date-box :global(.date-day)) {
+		font-weight: var(--font-weight-6);
+		font-size: 1.625rem;
+	}
+
+	/*----- title -----*/
+
+	:where(.card .title) {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-6);
+		font-size: var(--font-size-3);
+		line-height: 1.3;
+		color: var(--dark-text-color);
+	}
+
+	/*----- detail list -----*/
+
+	:where(.card .detail-list) {
+		--space: var(--size-1);
+
+		margin: 0;
+	}
+
+	:where(.card .detail-item a) {
+		font: inherit;
+		color: inherit;
+		line-height: inherit;
+	}
+
+	:where(.card .detail-item.icon-item) {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	:where(.card :global(.price-scale)) {
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-5);
+		font-size: var(--minor-text-size);
+		color: var(--dark-text-color);
+	}
+
+	/*----- description -----*/
+
+	:where(.card .description) {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-4);
+		font-size: var(--font-size-1);
+		line-height: 1.5;
+		color: var(--dark-text-color);
+	}
+}

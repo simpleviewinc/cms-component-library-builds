@@ -2,7 +2,6 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import DateRange from '../DateRange';
-import Date from '../Date';
 import styles from './OfferDateValid.module.css';
 
 export type OfferDateValidProps = {
