@@ -9,7 +9,7 @@
 			align-items: center;
 			padding-block: 4px;
 			padding-inline: 12px;
-			gap: 8px;;
+			gap: 8px;
 			font-size: 0.8125rem;
 			font-weight: 600;
 			line-height: 1.5;
@@ -19,7 +19,7 @@
 		}
 
 		:where(.difficulty)::before {
-			content: "";
+			content: '';
 			display: block;
 			inline-size: 10px;
 			aspect-ratio: 1;
@@ -30,18 +30,18 @@
 
 	@layer levels {
 		:where(.difficulty-easy) {
-			--difficulty-color: #04A96C;
-			--difficulty-alt-color: #D2F5E8;
+			--difficulty-color: #04a96c;
+			--difficulty-alt-color: #d2f5e8;
 		}
 
 		:where(.difficulty-moderate) {
-			--difficulty-color: #FFB916;
-			--difficulty-alt-color: #FFEBBC;
+			--difficulty-color: #ffb916;
+			--difficulty-alt-color: #ffebbc;
 		}
 
 		:where(.difficulty-hard) {
-			--difficulty-color: #F55120;
-			--difficulty-alt-color: #FEDACF;
+			--difficulty-color: #f55120;
+			--difficulty-alt-color: #fedacf;
 		}
 	}
 }

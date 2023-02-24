@@ -11,27 +11,35 @@ export enum DifficultyLevel {
 
 export type DifficultyProps = {
 	level: keyof typeof DifficultyLevel;
-} & SVComponent & React.HTMLAttributes<HTMLSpanElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLSpanElement>;
 
-const Difficulty = forwardRef<HTMLSpanElement, DifficultyProps>(function Difficulty(
-	{ className = '', level, ...props },
-	ref
-) {
-	const classes = getClasses({
-		classes: ['difficulty', DifficultyLevel[level], ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const Difficulty = forwardRef<HTMLSpanElement, DifficultyProps>(
+	function Difficulty({ className = '', level, ...props }, ref) {
+		const classes = getClasses({
+			classes: [
+				'difficulty',
+				DifficultyLevel[level],
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
-	const label = {
-		easy: 'Easy',
-		moderate: 'Moderate',
-		hard: 'Hard',
-	};
+		const label = {
+			easy: 'Easy',
+			moderate: 'Moderate',
+			hard: 'Hard',
+		};
 
-	return (
-		<span ref={ref} className={classes} {...props}>
-			{label[level]}
-		</span>
-	);
-});
+		return (
+			<span
+				ref={ref}
+				className={classes}
+				{...props}
+			>
+				{label[level]}
+			</span>
+		);
+	},
+);
 export default Difficulty;

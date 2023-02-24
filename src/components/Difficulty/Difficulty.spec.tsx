@@ -15,12 +15,14 @@ describe('Difficulty', () => {
 						data-testid={level}
 					/>
 				))}
-			</>
+			</>,
 		);
 
 		levels.forEach((level) => {
 			const difficulty = screen.getByTestId(level);
-			expect(difficulty).toHaveClass(DifficultyLevel[level]);
+			expect(difficulty).toHaveClass(
+				DifficultyLevel[level as keyof typeof DifficultyLevel],
+			);
 		});
 	});
 });
