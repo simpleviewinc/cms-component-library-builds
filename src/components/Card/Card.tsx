@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import { Text } from '../Text';
@@ -6,7 +6,6 @@ import { WrapLink, LinkAsset } from '../Link';
 import Image, { ImageType } from '../Image';
 import Tag from '../Tag';
 import TagList from '../TagList';
-import StarScale, { StarRatingType } from '../StarScale';
 import PriceScale, { PriceRatingType } from '../PriceScale';
 import Date from '../Date';
 import DateRange from '../DateRange';
@@ -49,7 +48,6 @@ export type CardProps = {
 		categories?: CategoryType[];
 		region?: string;
 		recid?: string | number;
-		rating?: StarRatingType;
 		priceLevel?: PriceRatingType;
 		startDate?: Date;
 		endDate?: Date;
@@ -73,6 +71,17 @@ export type CardProps = {
 			| 'blogs'
 			| 'mediagallery';
 		sponsored?: boolean;
+		hasTripBuilder?: boolean;
+		hasYelp?: boolean;
+		hasTripadvisor?: boolean;
+		yelpRating?: {
+			alt: string;
+			image: string | JSX.Element;
+		};
+		tripadvisorRating?: {
+			alt: string;
+			image: string | JSX.Element;
+		};
 	};
 	/**
 	 * An object with category IDs grouped into macro-categories.
@@ -81,7 +90,7 @@ export type CardProps = {
 	/**
 	 * Determines the heading tag in the card's content section.
 	 */
-	heading: 1 | 2 | 3 | 4 | 5 | 6;
+	heading?: 1 | 2 | 3 | 4 | 5 | 6;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -95,6 +104,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	},
 	ref,
 ) {
+	const [addedToTrip, setAddedToTrip] = useState(false);
 	const isOfType: {
 		[Property in keyof CategoryMap]: boolean;
 	} = {
@@ -108,6 +118,11 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		'slide',
 		...className.trim().split(' '),
 	];
+	const hasTripBuilder =
+		!!data.hasTripBuilder &&
+		(data.feedType === 'listings' ||
+			data.feedType === 'events' ||
+			data.feedType === 'offers');
 
 	if (data.primaryCategory) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
@@ -119,7 +134,6 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 				)
 			) {
 				isOfType[key] = true;
-				classesArr.push(k);
 			}
 		});
 	}
@@ -138,8 +152,38 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			!isOfType.accommodation &&
 			!!data.location?.trim().length &&
 			data.location.trim(),
-		rating:
-			Object.values(isOfType).some((val) => val) && data.rating,
+		yelpRating:
+			['listings', 'events', 'offers'].some(
+				(feed) => data.feedType === feed,
+			) &&
+			!!data.hasYelp &&
+			!!data.yelpRating &&
+			(typeof data.yelpRating?.image === 'string' ? (
+				<Image
+					defaultSource={{
+						imageUrl: data.yelpRating.image,
+					}}
+					alt={data.yelpRating.alt}
+				/>
+			) : (
+				data.yelpRating.image
+			)),
+		tripadvisorRating:
+			['listings', 'events', 'offers'].some(
+				(feed) => data.feedType === feed,
+			) &&
+			!!data.hasTripadvisor &&
+			!!data.tripadvisorRating &&
+			(typeof data.tripadvisorRating?.image === 'string' ? (
+				<Image
+					defaultSource={{
+						imageUrl: data.tripadvisorRating.image,
+					}}
+					alt={data.tripadvisorRating.alt}
+				/>
+			) : (
+				data.tripadvisorRating.image
+			)),
 		priceLevel: isOfType.restaurant && data.priceLevel,
 		dateRange: data.feedType === 'events' && {
 			start: data.startDate,
@@ -160,11 +204,11 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 				: `${Math.floor(data.timeRange)} Hours${
 					data.timeRange - Math.floor(data.timeRange) >
 							0 &&
-						`${(
+						` ${Math.round(
 							(data.timeRange -
 								Math.floor(data.timeRange)) *
-							60
-						).toFixed(2)} Mins.`
+								60,
+						)} Mins.`
 				  }`),
 		distance:
 			!!data.distance &&
@@ -180,7 +224,8 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		!!detailList.primaryCategory ||
 		!!detailList.region ||
 		!!detailList.location ||
-		!!detailList.rating ||
+		!!detailList.yelpRating ||
+		!!detailList.tripadvisorRating ||
 		!!detailList.priceLevel ||
 		(!!detailList.dateRange &&
 			(!!detailList.dateRange.start ||
@@ -232,7 +277,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 						<Tag
 							className={`${styles['card-tag']} ${
 								styles.difficulty
-							} ${data.difficulty.toLowerCase()}`}
+							} ${styles[data.difficulty.toLowerCase()]}`}
 							title={data.difficulty}
 						/>
 					)}
@@ -273,7 +318,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* accommodation category */}
 							{!!detailList.primaryCategory && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									{detailList.primaryCategory.name.trim()}
 								</ListItem>
@@ -282,7 +327,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* region */}
 							{!!detailList.region && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									{detailList.region}
 								</ListItem>
@@ -291,7 +336,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* location */}
 							{!!detailList.location && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									{detailList.location}
 								</ListItem>
@@ -313,7 +358,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* tour time range */}
 							{!!detailList.timeRange && (
 								<ListItem
-									className={`${styles['detail-item']} ${styles['icon-item']}`}
+									className={`${styles['minor-text']} ${styles['icon-item']}`}
 								>
 									<Icon
 										name='clock'
@@ -323,13 +368,21 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 								</ListItem>
 							)}
 
-							{/* star rating */}
-							{!!detailList.rating && (
-								<ListItem>
-									<StarScale
-										className={styles.stars}
-										level={detailList.rating}
-									/>
+							{/* Yelp rating */}
+							{!!detailList.yelpRating && (
+								<ListItem
+									className={styles['yelp-rating']}
+								>
+									{detailList.yelpRating}
+								</ListItem>
+							)}
+
+							{/* Tripadvisor rating */}
+							{!!detailList.tripadvisorRating && (
+								<ListItem
+									className={styles['ta-rating']}
+								>
+									{detailList.tripadvisorRating}
 								</ListItem>
 							)}
 
@@ -345,7 +398,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* event date range */}
 							{!!detailList.dateRange && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									<DateRange
 										startDate={
@@ -361,7 +414,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* distance */}
 							{!!detailList.distance && (
 								<ListItem
-									className={`${styles['detail-item']} ${styles['icon-item']}`}
+									className={`${styles['minor-text']} ${styles['icon-item']}`}
 								>
 									<Icon name='person-hiking' />
 									{detailList.distance}
@@ -371,7 +424,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* publish date */}
 							{!!detailList.publishDate && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									<Date
 										date={detailList.publishDate}
@@ -383,7 +436,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 							{/* offer valid date */}
 							{!!detailList.validDate && (
 								<ListItem
-									className={styles['detail-item']}
+									className={styles['minor-text']}
 								>
 									<OfferDateValid
 										startDate={
@@ -392,7 +445,6 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 										endDate={
 											detailList.validDate.end
 										}
-										format='MMM. d, yyyy'
 									/>
 								</ListItem>
 							)}
@@ -426,11 +478,12 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					style={{
 						aspectRatio: data.asset.aspectRatio
 							? `${data.asset.aspectRatio[0]} / ${data.asset.aspectRatio[1]}`
-							: '2 / 3',
+							: '3 / 2',
 					}}
 				>
 					<WrapLink link={data.link}>
 						<Image
+							className={styles['card-image']}
 							sources={data.asset.sources}
 							defaultSource={data.asset.defaultSource}
 							altText={data.asset.altText}
@@ -442,7 +495,24 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 						<IconButton
 							className={styles['play-button']}
 							iconName='play'
+							iconAppearance='solid'
 							label='play video'
+						/>
+					)}
+
+					{!!hasTripBuilder && (
+						<IconButton
+							className={styles['tb-button']}
+							iconName='heart'
+							label={`${
+								addedToTrip ? 'remove from' : 'add to'
+							} your trip`}
+							iconAppearance={
+								addedToTrip ? 'solid' : 'regular'
+							}
+							onClick={() =>
+								setAddedToTrip((prev) => !prev)
+							}
 						/>
 					)}
 				</div>

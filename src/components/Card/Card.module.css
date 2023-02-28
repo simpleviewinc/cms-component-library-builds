@@ -1,4 +1,4 @@
-@layer elements.molecules.card {
+@layer layouts.microlayouts.card {
 	/*=============================*/
 	/*=====----- GENERAL -----=====*/
 	/*=============================*/
@@ -19,8 +19,9 @@
 
 	:where(.card .card-inner) {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		grid-template: auto / minmax(0, 1fr);
 		align-items: start;
+		align-content: start;
 		width: 100%;
 		border-radius: 16px;
 		background: white;
@@ -34,7 +35,7 @@
 		text-decoration: none;
 	}
 
-	:where(.card .minor-text, .card .detail-item) {
+	:where(.card .minor-text) {
 		display: block;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-5);
@@ -49,19 +50,11 @@
 		transform: translateY(-100%);
 	}
 
-	@media (hover: hover) {
-		:where(.card :global(.link)):hover {
-			font: inherit;
-			color: inherit;
-			text-decoration: none;
-		}
-	}
-
 	/*===========================*/
 	/*=====----- IMAGE -----=====*/
 	/*===========================*/
 
-	:where(.card .img-cont, .card .image) {
+	:where(.card .img-cont, .card .card-image) {
 		position: relative;
 		z-index: 1;
 		width: 100%;
@@ -71,7 +64,12 @@
 		order: -1;
 	}
 
-	:where(.card .image) {
+	:where(.card .img-cont :global(.link)) {
+		display: block;
+		height: 100%;
+	}
+
+	:where(.card .card-image) {
 		height: 100%;
 		object-fit: cover;
 	}
@@ -79,7 +77,30 @@
 	:where(.card .play-button) {
 		position: absolute;
 		inset: 50% auto auto 50%;
-		transform: translateY(-50%, -50%);
+		z-index: 2;
+		transform: translate(-50%, -50%);
+		background-color: rgba(0, 0, 0, 0.5);
+		color: white;
+		transition: background-color 0.3s ease;
+	}
+
+	:where(.card .tb-button) {
+		position: absolute;
+		inset: 16px 16px auto auto;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		aspect-ratio: 1;
+		padding: 0;
+		margin: 0;
+		background-color: rgba(0, 0, 0, 0.35);
+		border: none;
+		border-radius: 50%;
+		font-size: 1.125rem;
+		color: white;
+		transition: background-color 0.3s ease;
 	}
 
 	/*=============================*/
@@ -92,7 +113,8 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
-		gap: 4px;
+		align-content: start;
+		gap: 8px;
 		padding: 26px var(--content-side-padding);
 	}
 
@@ -101,14 +123,24 @@
 	:where(.card .card-tag) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
-		transform: translate(-50%);
+		transform: translateY(-50%);
 		display: block;
 		padding: 0.25rem 0.75rem;
 		background-color: var(--blue-bg-color);
+		border-radius: 0.25rem;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-6);
 		font-size: var(--tag-text-size);
 		color: white;
+	}
+
+	:where(.card .card-tag > :is(a, span)) {
+		display: block;
+		padding: 0;
+		background: transparent;
+		border-radius: 0;
+		font: inherit;
+		color: inherit;
 	}
 
 	:where(.card .card-tag.difficulty) {
@@ -116,6 +148,7 @@
 		align-items: center;
 		gap: 10px;
 		color: var(--dark-text-color);
+		text-transform: capitalize;
 	}
 
 	:where(.card .card-tag.difficulty.easy) {
@@ -189,9 +222,12 @@
 	/*----- detail list -----*/
 
 	:where(.card .detail-list) {
-		--space: var(--size-1);
-
 		margin: 0;
+		line-height: 1;
+	}
+
+	:where(.card .detail-list li) {
+		line-height: inherit;
 	}
 
 	:where(.card .detail-item a) {
@@ -200,7 +236,7 @@
 		line-height: inherit;
 	}
 
-	:where(.card .detail-item.icon-item) {
+	:where(.card .icon-item) {
 		display: flex;
 		align-items: baseline;
 		gap: 8px;
@@ -210,17 +246,56 @@
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-5);
 		font-size: var(--minor-text-size);
+		line-height: 1;
 		color: var(--dark-text-color);
+	}
+
+	:where(.card :global(.taglist .tag) > :is(a, span)) {
+		font-size: var(--minor-text-size);
+	}
+
+	:where(
+			.card .yelp-rating :global(.image),
+			.card .ta-rating :global(.image)
+		) {
+		width: auto;
+		background: none;
+		object-fit: contain;
+	}
+
+	.card .yelp-rating :global(.image) {
+		max-height: 0.9375rem;
+	}
+
+	.card .ta-rating :global(.image) {
+		max-height: 1rem;
 	}
 
 	/*----- description -----*/
 
 	:where(.card .description) {
-		margin: 0;
+		margin: 4px 0 0;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-4);
 		font-size: var(--font-size-1);
 		line-height: 1.5;
 		color: var(--dark-text-color);
+	}
+
+	/*===================================*/
+	/*=====----- MEDIA QUERIES -----=====*/
+	/*===================================*/
+
+	@media (hover: hover) {
+		:where(.card):hover :where(.play-button),
+		:where(.card):hover :where(.tb-button) {
+			background-color: rgba(0, 0, 0, 0.85);
+		}
+
+		:where(.card :global(.link)):hover {
+			font: inherit;
+			color: inherit;
+			text-decoration: none;
+		}
 	}
 }
