@@ -12,7 +12,17 @@ const Template: ComponentStory<typeof Difficulty> = (args) => {
 	return <Difficulty {...args} />;
 };
 
-export const Default = Template.bind({});
-Default.args = {
+export const Easy = Template.bind({});
+Easy.args = {
 	level: 'easy',
+};
+
+export const Moderate = Template.bind({});
+Moderate.args = {
+	level: 'moderate',
+};
+
+export const Hard = Template.bind({});
+Hard.args = {
+	level: 'hard',
 };
