@@ -1,0 +1,47 @@
+@layer elements.atoms.difficulty {
+	@layer base, variants, levels;
+	@layer base {
+		:where(.difficulty) {
+			--difficulty-color: #141416;
+			--difficulty-alt-color: #fff;
+
+			display: inline-flex;
+			align-items: center;
+			padding-block: 4px;
+			padding-inline: 12px;
+			gap: 8px;
+			font-size: 0.8125rem;
+			font-weight: 600;
+			line-height: 1.5;
+			color: #141416;
+			border-radius: 4px;
+			background-color: var(--difficulty-alt-color);
+		}
+
+		:where(.difficulty)::before {
+			content: '';
+			display: block;
+			inline-size: 10px;
+			aspect-ratio: 1;
+			border-radius: 50%;
+			background-color: var(--difficulty-color);
+		}
+	}
+
+	@layer levels {
+		:where(.difficulty-easy) {
+			--difficulty-color: #04a96c;
+			--difficulty-alt-color: #d2f5e8;
+		}
+
+		:where(.difficulty-moderate) {
+			--difficulty-color: #ffb916;
+			--difficulty-alt-color: #ffebbc;
+		}
+
+		:where(.difficulty-hard) {
+			--difficulty-color: #f55120;
+			--difficulty-alt-color: #fedacf;
+		}
+	}
+}
