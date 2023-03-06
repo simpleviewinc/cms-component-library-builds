@@ -272,7 +272,7 @@ describe('Card', () => {
 					location,
 					categories,
 					distance: 5.5,
-					difficulty: 'Difficult',
+					difficulty: 'hard',
 					feedType: 'trails',
 				}}
 				listingsCategoryMap={listingsCategoryMap}
@@ -287,7 +287,7 @@ describe('Card', () => {
 		const hasTitle = card.textContent?.includes(title);
 		const hasLocation = card.textContent?.includes(location);
 		const hasDistance = card.textContent?.includes('5.5 Miles');
-		const hasDifficulty = card.textContent?.includes('Difficult');
+		const hasDifficulty = card.textContent?.includes('Hard');
 		const hasCategories = categories.every((cat) =>
 			card.textContent?.includes(cat.name),
 		);

@@ -13,6 +13,7 @@ import { List, ListItem } from '../List';
 import Icon from '../Icon';
 import OfferDateValid from '../OfferDateValid';
 import IconButton from '../IconButton';
+import Difficulty, { DifficultyLevel } from '../Difficulty';
 import styles from './Card.module.css';
 
 /**
@@ -55,13 +56,7 @@ export type CardProps = {
 		publishDate?: Date;
 		location?: string;
 		timeRange?: number | string;
-		difficulty?:
-			| 'easy'
-			| 'Easy'
-			| 'moderate'
-			| 'Moderate'
-			| 'difficult'
-			| 'Difficult';
+		difficulty?: keyof typeof DifficultyLevel;
 		distance?: number | string;
 		feedType?:
 			| 'listings'
@@ -274,11 +269,11 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 
 					{/* trail difficulty */}
 					{!!data.difficulty && (
-						<Tag
-							className={`${styles['card-tag']} ${
+						<Difficulty
+							className={`${styles['card-difficulty']} ${
 								styles.difficulty
 							} ${styles[data.difficulty.toLowerCase()]}`}
-							title={data.difficulty}
+							level={data.difficulty}
 						/>
 					)}
 

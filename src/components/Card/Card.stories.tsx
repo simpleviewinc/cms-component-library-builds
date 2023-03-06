@@ -160,7 +160,7 @@ Trail.args = {
 		location,
 		categories,
 		distance: 5.5,
-		difficulty: 'Difficult',
+		difficulty: 'hard',
 		feedType: 'trails',
 	},
 	listingsCategoryMap,

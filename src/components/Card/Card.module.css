@@ -120,10 +120,16 @@
 
 	/*----- tags -----*/
 
-	:where(.card .card-tag) {
+	:where(
+		.card .card-tag,
+		.card .card-difficulty
+	) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
+	}
+
+	:where(.card .card-tag) {
 		display: block;
 		padding: 0.25rem 0.75rem;
 		background-color: var(--blue-bg-color);
@@ -141,47 +147,6 @@
 		border-radius: 0;
 		font: inherit;
 		color: inherit;
-	}
-
-	:where(.card .card-tag.difficulty) {
-		display: flex;
-		align-items: center;
-		gap: 10px;
-		color: var(--dark-text-color);
-		text-transform: capitalize;
-	}
-
-	:where(.card .card-tag.difficulty.easy) {
-		background-color: hsl(158, 64%, 89%);
-	}
-
-	:where(.card .card-tag.difficulty.moderate) {
-		background-color: hsl(42, 64%, 89%);
-	}
-
-	:where(.card .card-tag.difficulty.difficult) {
-		background-color: hsl(14, 64%, 89%);
-	}
-
-	:where(.card .card-tag.difficulty)::before {
-		display: block;
-		width: var(--minor-text-size);
-		aspect-ratio: 1;
-		flex-shrink: 0;
-		border-radius: 50%;
-		content: '';
-	}
-
-	:where(.card .card-tag.difficulty.easy)::before {
-		background-color: hsl(158, 95%, 34%);
-	}
-
-	:where(.card .card-tag.difficulty.moderate)::before {
-		background-color: hsl(42, 86%, 60%);
-	}
-
-	:where(.card .card-tag.difficulty.difficult)::before {
-		background-color: hsl(14, 97%, 56%);
 	}
 
 	/*----- date box -----*/
