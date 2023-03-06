@@ -197,7 +197,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			(typeof data.timeRange === 'string'
 				? data.timeRange.trim()
 				: `${Math.floor(data.timeRange)} Hours${
-					data.timeRange - Math.floor(data.timeRange) >
+						data.timeRange - Math.floor(data.timeRange) >
 							0 &&
 						` ${Math.round(
 							(data.timeRange -
@@ -289,13 +289,13 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{/* blog category */}
 					{!!data.primaryCategory &&
 						data.feedType === 'blogs' && (
-						<Text
-							as='span'
-							className={styles['minor-text']}
-						>
-							{data.primaryCategory.name}
-						</Text>
-					)}
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
+								{data.primaryCategory.name}
+							</Text>
+						)}
 
 					{/* title */}
 					<Text
@@ -449,22 +449,22 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{/* description (doesn't appear on any of the macro-categories) */}
 					{Object.values(isOfType).every((val) => !val) &&
 						!!data.description && (
-						<Text className={styles.description}>
-							{data.description}
-						</Text>
-					)}
+							<Text className={styles.description}>
+								{data.description}
+							</Text>
+						)}
 
 					{/* photo credit */}
 					{data.feedType === 'mediagallery' &&
 						!!data.asset.credits?.trim().length && (
-						<Text
-							as='span'
-							className={styles['minor-text']}
-						>
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
 								Photo Credit:{' '}
-							{data.asset.credits.trim()}
-						</Text>
-					)}
+								{data.asset.credits.trim()}
+							</Text>
+						)}
 				</div>
 
 				{/* slide asset */}

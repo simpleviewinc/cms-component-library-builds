@@ -120,10 +120,7 @@
 
 	/*----- tags -----*/
 
-	:where(
-		.card .card-tag,
-		.card .card-difficulty
-	) {
+	:where(.card .card-tag, .card .card-difficulty) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
