@@ -31,6 +31,8 @@ export type CategoryType = {
 	name: string;
 };
 
+export type HeadingType = 1 | 2 | 3 | 4 | 5 | 6;
+
 export type CardProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
@@ -72,10 +74,12 @@ export type CardProps = {
 		yelpRating?: {
 			alt: string;
 			image: string | JSX.Element;
+			url: string;
 		};
 		tripadvisorRating?: {
 			alt: string;
 			image: string | JSX.Element;
+			url: string;
 		};
 	};
 	/**
@@ -85,9 +89,9 @@ export type CardProps = {
 	/**
 	 * Determines the heading tag in the card's content section.
 	 */
-	heading?: 1 | 2 | 3 | 4 | 5 | 6;
+	heading?: HeadingType;
 } & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+	React.HTMLAttributes<HTMLElement>;
 
 const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	{
@@ -197,7 +201,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			(typeof data.timeRange === 'string'
 				? data.timeRange.trim()
 				: `${Math.floor(data.timeRange)} Hours${
-						data.timeRange - Math.floor(data.timeRange) >
+					data.timeRange - Math.floor(data.timeRange) >
 							0 &&
 						` ${Math.round(
 							(data.timeRange -
@@ -289,13 +293,13 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{/* blog category */}
 					{!!data.primaryCategory &&
 						data.feedType === 'blogs' && (
-							<Text
-								as='span'
-								className={styles['minor-text']}
-							>
-								{data.primaryCategory.name}
-							</Text>
-						)}
+						<Text
+							as='span'
+							className={styles['minor-text']}
+						>
+							{data.primaryCategory.name}
+						</Text>
+					)}
 
 					{/* title */}
 					<Text
@@ -449,22 +453,22 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{/* description (doesn't appear on any of the macro-categories) */}
 					{Object.values(isOfType).every((val) => !val) &&
 						!!data.description && (
-							<Text className={styles.description}>
-								{data.description}
-							</Text>
-						)}
+						<Text className={styles.description}>
+							{data.description}
+						</Text>
+					)}
 
 					{/* photo credit */}
 					{data.feedType === 'mediagallery' &&
 						!!data.asset.credits?.trim().length && (
-							<Text
-								as='span'
-								className={styles['minor-text']}
-							>
+						<Text
+							as='span'
+							className={styles['minor-text']}
+						>
 								Photo Credit:{' '}
-								{data.asset.credits.trim()}
-							</Text>
-						)}
+							{data.asset.credits.trim()}
+						</Text>
+					)}
 				</div>
 
 				{/* slide asset */}
