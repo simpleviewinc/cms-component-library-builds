@@ -179,7 +179,7 @@ Trail.args = {
 export const Attraction = Template.bind({});
 Attraction.args = {
 	data: {
-		title: 'A Very Cool Attraction',
+		title: 'A Very Attractive Attraction',
 		asset,
 		link,
 		location,

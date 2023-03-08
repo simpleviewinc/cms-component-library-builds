@@ -53,6 +53,10 @@
 		padding: 26px var(--content-side-padding);
 	}
 
+	:where(.card :global(.date-mini)) {
+		position: absolute;
+	}
+
 	/*----- tags -----*/
 
 	:where(.card :global(.detail-tag), .card :global(.difficulty)) {

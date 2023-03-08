@@ -44,13 +44,15 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 		const heading = details.heading || 2;
 		const { detailList, listContents } =
 			useDetailsValidation(details);
-		const title = (
+		const title = !!detailList.title && (
 			<Text
 				className={styles['detail-title']}
 				as={`h${heading}`}
 				variant={`heading${heading}`}
 			>
-				<WrapLink link={details.link}>{details.title}</WrapLink>
+				<WrapLink link={details.link}>
+					{detailList.title}
+				</WrapLink>
 			</Text>
 		);
 		const yelpRating = !!detailList.yelpRating && (

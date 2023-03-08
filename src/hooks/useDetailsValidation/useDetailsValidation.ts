@@ -1,7 +1,15 @@
 import { DetailsType, CardTypes } from '../../types/details';
 
+/**
+ * The `useDetailsValidation` hook takes a data object and returns two new objects: `detailList` and `listContents`.
+ * `detailList` contains getter functions that validate every piece of data.
+ * `listContents`' properties pertain to different card "types" (accommodation, restaurant, event, etc.), and each contain an array of details that can be found on those card types.
+ */
 export default function useDetailsValidation(props: DetailsType) {
 	const detailList = {
+		get title() {
+			return !!props.title?.trim().length && props.title.trim();
+		},
 		get primaryCategory() {
 			return (
 				!!props.primaryCategory &&
