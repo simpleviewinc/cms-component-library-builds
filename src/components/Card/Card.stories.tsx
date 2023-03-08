@@ -69,11 +69,13 @@ Accommodation.args = {
 		yelpRating: {
 			image: stars,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasYelp: true,
 		tripadvisorRating: {
 			image: taRating,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasTripadvisor: true,
 		feedType: 'listings',
@@ -96,11 +98,13 @@ Restaurant.args = {
 		yelpRating: {
 			image: stars,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasYelp: true,
 		tripadvisorRating: {
 			image: taRating,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasTripadvisor: true,
 		priceLevel: 3,
@@ -134,15 +138,21 @@ Tour.args = {
 		link,
 		location,
 		categories,
+		primaryCategory: {
+			id: 3,
+			name: 'tour',
+		},
 		timeRange: 3.5,
 		yelpRating: {
 			image: stars,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasYelp: true,
 		tripadvisorRating: {
 			image: taRating,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasTripadvisor: true,
 		feedType: 'listings',
@@ -173,15 +183,21 @@ Attraction.args = {
 		asset,
 		link,
 		location,
+		primaryCategory: {
+			id: 2,
+			name: 'attraction',
+		},
 		categories,
 		yelpRating: {
 			image: stars,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasYelp: true,
 		tripadvisorRating: {
 			image: taRating,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasTripadvisor: true,
 		feedType: 'listings',
@@ -240,6 +256,7 @@ NavItem.args = {
 		title: 'A Nav Item',
 		asset,
 		link,
+		feedType: 'nav',
 	},
 	listingsCategoryMap,
 };
@@ -258,11 +275,13 @@ Sponsored.args = {
 		yelpRating: {
 			image: stars,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasYelp: true,
 		tripadvisorRating: {
 			image: taRating,
 			alt: '4.5 stars',
+			url: 'https://kylejorve.com',
 		},
 		hasTripadvisor: true,
 		feedType: 'listings',
@@ -282,6 +301,7 @@ Video.args = {
 		},
 		link,
 		description,
+		feedType: 'slides',
 	},
 	listingsCategoryMap,
 };

@@ -1,7 +1,5 @@
 @layer layouts.microlayouts.card {
-	/*=============================*/
-	/*=====----- GENERAL -----=====*/
-	/*=============================*/
+	/*----- general -----*/
 
 	:where(.card) {
 		--content-side-padding: 24px;
@@ -29,13 +27,10 @@
 		overflow: hidden;
 	}
 
-	:where(.card :global(.link)) {
-		font: inherit;
-		color: inherit;
-		text-decoration: none;
-	}
-
-	:where(.card .minor-text) {
+	:where(.card .sponsored) {
+		position: absolute;
+		inset: -9px auto auto var(--content-side-padding);
+		transform: translateY(-100%);
 		display: block;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-5);
@@ -44,209 +39,36 @@
 		line-height: 1;
 	}
 
-	:where(.card .sponsored) {
-		position: absolute;
-		inset: -9px auto auto var(--content-side-padding);
-		transform: translateY(-100%);
-	}
+	/*----- image -----*/
 
-	/*===========================*/
-	/*=====----- IMAGE -----=====*/
-	/*===========================*/
-
-	:where(.card .img-cont, .card .card-image) {
-		position: relative;
-		z-index: 1;
-		width: 100%;
-	}
-
-	:where(.card .img-cont) {
+	:where(.card :global(.img-cont)) {
 		order: -1;
 	}
 
-	:where(.card .img-cont :global(.link)) {
-		display: block;
-		height: 100%;
-	}
-
-	:where(.card .card-image) {
-		height: 100%;
-		object-fit: cover;
-	}
-
-	:where(.card .play-button) {
-		position: absolute;
-		inset: 50% auto auto 50%;
-		z-index: 2;
-		transform: translate(-50%, -50%);
-		background-color: rgba(0, 0, 0, 0.5);
-		color: white;
-		transition: background-color 0.3s ease;
-	}
-
-	:where(.card .tb-button) {
-		position: absolute;
-		inset: 16px 16px auto auto;
-		z-index: 2;
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 2rem;
-		aspect-ratio: 1;
-		padding: 0;
-		margin: 0;
-		background-color: rgba(0, 0, 0, 0.35);
-		border: none;
-		border-radius: 50%;
-		font-size: 1.125rem;
-		color: white;
-		transition: background-color 0.3s ease;
-	}
-
-	/*=============================*/
-	/*=====----- CONTENT -----=====*/
-	/*=============================*/
+	/*----- content -----*/
 
 	:where(.card .content-section) {
 		position: relative;
 		z-index: 2;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		align-content: start;
-		gap: 8px;
 		padding: 26px var(--content-side-padding);
 	}
 
 	/*----- tags -----*/
 
-	:where(.card .card-tag, .card .card-difficulty) {
+	:where(.card :global(.detail-tag), .card :global(.difficulty)) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
 	}
 
-	:where(.card .card-tag) {
-		display: block;
-		padding: 0.25rem 0.75rem;
-		background-color: var(--blue-bg-color);
-		border-radius: 0.25rem;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--tag-text-size);
-		color: white;
-	}
-
-	:where(.card .card-tag > :is(a, span)) {
-		display: block;
-		padding: 0;
-		background: transparent;
-		border-radius: 0;
-		font: inherit;
-		color: inherit;
-	}
-
 	/*----- date box -----*/
 
-	:where(.card .date-box) {
+	:where(.card :global(.date-mini)) {
 		inset: 12px auto auto var(--content-side-padding);
 		transform: translateY(-100%);
-		padding: 0.25rem 1rem;
-		background-color: var(--blue-bg-color);
-		border-radius: 4px;
-		font-family: var(--font-sans);
-		text-transform: none;
-		text-align: center;
-		line-height: 1.2;
 	}
 
-	:where(.card .date-box :global(.date-month)) {
-		font-weight: var(--font-weight-5);
-		font-size: var(--font-size-0);
-	}
-
-	:where(.card .date-box :global(.date-day)) {
-		font-weight: var(--font-weight-6);
-		font-size: 1.625rem;
-	}
-
-	/*----- title -----*/
-
-	:where(.card .title) {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--font-size-3);
-		line-height: 1.3;
-		color: var(--dark-text-color);
-	}
-
-	/*----- detail list -----*/
-
-	:where(.card .detail-list) {
-		margin: 0;
-		line-height: 1;
-	}
-
-	:where(.card .detail-list li) {
-		line-height: inherit;
-	}
-
-	:where(.card .detail-item a) {
-		font: inherit;
-		color: inherit;
-		line-height: inherit;
-	}
-
-	:where(.card .icon-item) {
-		display: flex;
-		align-items: baseline;
-		gap: 8px;
-	}
-
-	:where(.card :global(.price-scale)) {
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-5);
-		font-size: var(--minor-text-size);
-		line-height: 1;
-		color: var(--dark-text-color);
-	}
-
-	:where(.card :global(.taglist .tag) > :is(a, span)) {
-		font-size: var(--minor-text-size);
-	}
-
-	:where(
-			.card .yelp-rating :global(.image),
-			.card .ta-rating :global(.image)
-		) {
-		width: auto;
-		background: none;
-		object-fit: contain;
-	}
-
-	.card .yelp-rating :global(.image) {
-		max-height: 0.9375rem;
-	}
-
-	.card .ta-rating :global(.image) {
-		max-height: 1rem;
-	}
-
-	/*----- description -----*/
-
-	:where(.card .description) {
-		margin: 4px 0 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-4);
-		font-size: var(--font-size-1);
-		line-height: 1.5;
-		color: var(--dark-text-color);
-	}
-
-	/*===================================*/
-	/*=====----- MEDIA QUERIES -----=====*/
-	/*===================================*/
+	/*----- media queries -----*/
 
 	@media (hover: hover) {
 		:where(.card):hover :where(.play-button),

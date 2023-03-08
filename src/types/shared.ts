@@ -8,3 +8,5 @@ export type SVComponent = {
 export type SVComponentWithChildren = SVComponent & {
 	children?: React.ReactNode;
 };
+
+export type HeadingType = 1 | 2 | 3 | 4 | 5 | 6;

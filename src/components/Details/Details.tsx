@@ -1,319 +1,501 @@
-/* eslint-disable react/no-unstable-nested-components */
 import React, { forwardRef, Fragment } from 'react';
 import { SVComponent } from '../../types/shared';
+import { DetailsType, CardTypes } from '../../types/details';
 import { getClasses } from '../../lib/componentLib';
 import Image from '../Image';
 import Tag from '../Tag';
 import TagList from '../TagList';
-import PriceScale, { PriceRatingType } from '../PriceScale';
+import PriceScale from '../PriceScale';
 import Date from '../Date';
 import DateRange from '../DateRange';
 import { List, ListItem } from '../List';
-import { WrapLink, LinkAsset, ExternalLinkUrl } from '../Link';
+import { WrapLink } from '../Link';
 import { Text } from '../Text';
 import Icon from '../Icon';
 import OfferDateValid from '../OfferDateValid';
-import IconButton from '../IconButton';
-import Difficulty, { DifficultyLevel } from '../Difficulty';
-import { CategoryType, HeadingType } from '../Card';
+import Difficulty from '../Difficulty';
+import useDetailsValidation from '../../hooks/useDetailsValidation';
 import styles from './Details.module.css';
 
-export type CardTypes = 'accommodation' | 'restaurant' | 'attraction' | 'tour' | 'trails' | 'events' | 'blogs' | 'offers' | 'mediagallery' | 'navitem';
-
 export type DetailsProps = {
-	details: {
-		title: string;
-		heading: HeadingType;
-		credits: string;
-		link?: LinkAsset;
-		description?: string;
-		primaryCategory?: CategoryType;
-		categories?: CategoryType[];
-		region?: string;
-		priceLevel?: PriceRatingType;
-		startDate?: Date;
-		endDate?: Date;
-		nextDate?: Date;
-		publishDate?: Date;
-		location?: string;
-		timeRange?: number | string;
-		difficulty?: keyof typeof DifficultyLevel;
-		distance?: number | string;
-		hasYelp?: boolean;
-		hasTripadvisor?: boolean;
-		yelpRating?: {
-			alt: string;
-			image: string | JSX.Element;
-			url: ExternalLinkUrl;
-		};
-		tripadvisorRating?: {
-			alt: string;
-			image: string | JSX.Element;
-			url: ExternalLinkUrl;
-		};
-	};
+	/**
+	 * An object containing relevant details to display
+	 */
+	details: DetailsType;
+	/**
+	 * The type of card in which the details will be displayed
+	 */
 	type: CardTypes;
-} & SVComponent & React.HTMLAttributes<HTMLDivElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLDivElement>;
 
+/**
+ * The `Details` component renders details like categories, title, location, and more for components like `Card`.
+ */
 const Details = forwardRef<HTMLDivElement, DetailsProps>(
 	function Details(
-		{
-			details,
-			type,
-			className = '',
-			...otherProps
-		},
+		{ details, type, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'details',
-				...className.trim().split(' ')
-			],
-			cssModules: [styles]
+			classes: ['details', ...className.trim().split(' ')],
+			cssModules: [styles],
 		});
-		const detailList = {
-			get primaryCategory() {
-				return !!details.primaryCategory && !!Object.values(details.primaryCategory).length && !!details.primaryCategory?.name && {
-					id: details.primaryCategory.id,
-					name: details.primaryCategory.name.trim()
-				};
-			},
-			get region() {
-				return !!details.region?.trim().length && details.region.trim();
-			},
-			get location() {
-				return !!details.location?.trim().length && details.location.trim();
-			},
-			get yelpRating() {
-				return !!details.hasYelp && !!details.yelpRating && !!Object.values(details.yelpRating).length && !!details.yelpRating?.image && (
-					typeof details.yelpRating?.image === 'string' ? (
-						<WrapLink link={{
-							url: details.yelpRating.url,
-							target: '_blank'
-						}}>
-							<Image
-								defaultSource={{
-									imageUrl: details.yelpRating.image,
-								}}
-								alt={details.yelpRating.alt || ''}
-							/>
-						</WrapLink>
-					) : (
-						<WrapLink link={{
-							url: details.yelpRating.url,
-							target: '_blank'
-						}}>
-							{details.yelpRating.image}
-						</WrapLink>
-					)
-				);
-			},
-			get tripadvisorRating() {
-				return !!details.hasTripadvisor && !!details.tripadvisorRating && !!Object.values(details.tripadvisorRating).length && !!details.tripadvisorRating?.image && (
-					typeof details.tripadvisorRating?.image === 'string' ? (
-						<WrapLink link={{
-							url: details.tripadvisorRating.url,
-							target: '_blank'
-						}}>
-							<Image
-								defaultSource={{
-									imageUrl: details.tripadvisorRating.image,
-								}}
-								alt={details.tripadvisorRating.alt || ''}
-							/>
-						</WrapLink>
-					) : (
-						<WrapLink link={{
-							url: details.tripadvisorRating.url,
-							target: '_blank'
-						}}>
-							{details.tripadvisorRating.image}
-						</WrapLink>
-					)
-				);
-			},
-			get priceLevel() {
-				return !!details.priceLevel && details.priceLevel;
-			},
-			get dateRange() {
-				return (!!details.startDate || !!details.endDate) && {
-					start: details.startDate,
-					end: details.endDate
-				};
-			},
-			get categories() {
-				return !!details.categories?.length && details.categories;
-			},
-			get publishDate() {
-				return !!details.publishDate && details.publishDate;
-			},
-			get timeRange() {
-				return !!details.timeRange && (typeof details.timeRange === 'string'
-					? details.timeRange.trim()
-					: `${Math.floor(details.timeRange)} Hours${
-						details.timeRange - Math.floor(details.timeRange) >
-							0 &&
-						` ${Math.round(
-							(details.timeRange -
-								Math.floor(details.timeRange)) *
-								60,
-						)} Mins.`
-				  }`);
-			},
-			get distance() {
-				return !!details.distance && (typeof details.distance === 'string'
-					? details.distance.trim()
-					: `${details.distance} Miles`);
-			},
-			get validDate() {
-				return (!!details.startDate || !!details.endDate) && {
-					start: details.startDate,
-					end: details.endDate,
-				};
-			}
-		};
-		const listContents: {
-			[Property in Exclude<CardTypes, 'mediagallery' | 'navitem'>]: any[];
-		} = {
-			accommodation: [
-				detailList.primaryCategory,
-				detailList.yelpRating,
-				detailList.tripadvisorRating,
-			],
-			restaurant: [
-				detailList.region,
-				detailList.yelpRating,
-				detailList.tripadvisorRating,
-				detailList.priceLevel,
-			],
-			events: [
-				detailList.location,
-				detailList.dateRange
-			],
-			tour: [
-				detailList.region,
-				detailList.categories,
-				detailList.timeRange,
-				detailList.yelpRating,
-				detailList.tripadvisorRating
-			],
-			trails: [
-				detailList.region,
-				detailList.categories,
-				detailList.distance,
-			],
-			attraction: [
-				detailList.region,
-				detailList.categories,
-				detailList.yelpRating,
-				detailList.tripadvisorRating,
-			],
-			blogs: [
-				detailList.publishDate
-			],
-			offers: [
-				detailList.location,
-				detailList.validDate
-			],
-		};
-		const title = <Text className={styles['detail-title']} as={`h${details.heading}`} variant={`heading${details.heading}`}>
-			<WrapLink link={details.link}>
-				{details.title}
-			</WrapLink>
-		</Text>;
+		const heading = details.heading || 2;
+		const { detailList, listContents } =
+			useDetailsValidation(details);
+		const title = (
+			<Text
+				className={styles['detail-title']}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
+			>
+				<WrapLink link={details.link}>{details.title}</WrapLink>
+			</Text>
+		);
+		const yelpRating = !!detailList.yelpRating && (
+			<ListItem className={styles['yelp-rating']}>
+				{typeof detailList.yelpRating.image === 'string' ? (
+					<WrapLink
+						link={{
+							url: detailList.yelpRating.url,
+							target: '_blank',
+						}}
+					>
+						<Image
+							defaultSource={{
+								imageUrl: detailList.yelpRating.image,
+							}}
+							alt={detailList.yelpRating.alt || ''}
+						/>
+					</WrapLink>
+				) : (
+					<WrapLink
+						link={{
+							url: detailList.yelpRating.url,
+							target: '_blank',
+						}}
+					>
+						{detailList.yelpRating.image}
+					</WrapLink>
+				)}
+			</ListItem>
+		);
+		const taRating = !!detailList.tripadvisorRating && (
+			<ListItem className={styles['ta-rating']}>
+				{typeof detailList.tripadvisorRating.image ===
+				'string' ? (
+					<WrapLink
+						link={{
+							url: detailList.tripadvisorRating.url,
+							target: '_blank',
+						}}
+					>
+						<Image
+							defaultSource={{
+								imageUrl:
+									detailList.tripadvisorRating.image,
+							}}
+							alt={detailList.tripadvisorRating.alt || ''}
+						/>
+					</WrapLink>
+				) : (
+					<WrapLink
+						link={{
+							url: detailList.tripadvisorRating.url,
+							target: '_blank',
+						}}
+					>
+						{detailList.tripadvisorRating.image}
+					</WrapLink>
+				)}
+			</ListItem>
+		);
+		const categories = !!detailList.categories &&
+			!!detailList.categories.length && (
+				<ListItem>
+					<TagList
+						tags={detailList.categories.map((cat) => ({
+							title: cat.name,
+						}))}
+					/>
+				</ListItem>
+			);
+		const description = !!detailList.description && (
+			<Text className={styles.description}>
+				{detailList.description}
+			</Text>
+		);
 
 		return (
-			<div className={classes} ref={ref} {...otherProps}>
+			<div
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
 				{/* accommodation details */}
 				{type === 'accommodation' && (
 					<>
-						{detailList.region && (
+						{/* region */}
+						{!!detailList.region && (
 							<Tag
-								className={styles['detail-tag']}
+								className='detail-tag'
 								title={detailList.region}
-							/>)}
+							/>
+						)}
 
+						{/* title */}
 						{title}
 
-						{
-							!!listContents.accommodation.filter(li => li).length &&
+						{!!listContents.accommodation.length && (
 							<List className={styles['detail-list']}>
 								{/* primary category */}
-								{detailList.primaryCategory && (
+								{!!detailList.primaryCategory && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{detailList.primaryCategory.name}
+										{
+											detailList.primaryCategory
+												.name
+										}
 									</ListItem>
 								)}
 
 								{/* yelp rating */}
-								{detailList.yelpRating && (
-									<ListItem className={styles['yelp-rating']}>
-										{detailList.yelpRating}
-									</ListItem>
-								)}
+								{yelpRating}
 
 								{/* tripadvisor rating */}
-								{detailList.tripadvisorRating && (
-									<ListItem className={styles['ta-rating']}>
-										{detailList.tripadvisorRating}
-									</ListItem>
-								)}
+								{taRating}
 							</List>
-						}
+						)}
 					</>
 				)}
 
 				{/* restaurant details */}
 				{type === 'restaurant' && (
 					<>
+						{/* primary category */}
 						{detailList.primaryCategory && (
 							<Tag
-								className={styles['detail-tag']}
+								className='detail-tag'
 								title={detailList.primaryCategory.name}
 							/>
 						)}
 
+						{/* title */}
 						{title}
 
-						{!!listContents.restaurant.filter(li => li).length && (
+						{!!listContents.restaurant.filter((li) => li)
+							.length && (
 							<List className={styles['detail-list']}>
 								{/* region */}
 								{detailList.region && (
-									<ListItem className={styles['minor-text']}>
+									<ListItem
+										className={styles['minor-text']}
+									>
 										{detailList.region}
 									</ListItem>
 								)}
 
 								{/* yelp rating */}
-								{detailList.yelpRating && (
-									<ListItem className={styles['yelp-rating']}>
-										{detailList.yelpRating}
-									</ListItem>
-								)}
+								{yelpRating}
 
 								{/* tripadvisor rating */}
-								{detailList.tripadvisorRating && (
-									<ListItem className={styles['ta-rating']}>
-										{detailList.tripadvisorRating}
-									</ListItem>
-								)}
+								{taRating}
 
 								{/* price scale */}
 								{detailList.priceLevel && (
 									<ListItem>
-										<PriceScale level={detailList.priceLevel} />
+										<PriceScale
+											level={
+												detailList.priceLevel
+											}
+										/>
 									</ListItem>
 								)}
 							</List>
 						)}
 					</>
 				)}
+
+				{/* event details */}
+				{type === 'events' && (
+					<>
+						{/* event date */}
+						{!!detailList.nextDate && (
+							<Date
+								className={styles['date-box']}
+								variant='mini'
+								date={detailList.nextDate}
+							/>
+						)}
+
+						{/* title */}
+						{title}
+
+						{!!listContents.events.length && (
+							<List className={styles['detail-list']}>
+								{/* location */}
+								{!!detailList.location && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{detailList.location}
+									</ListItem>
+								)}
+
+								{/* date range */}
+								{!!detailList.dateRange && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										<DateRange
+											startDate={
+												detailList.dateRange
+													.start
+											}
+											endDate={
+												detailList.dateRange.end
+											}
+										/>
+									</ListItem>
+								)}
+							</List>
+						)}
+					</>
+				)}
+
+				{/* tour details */}
+				{type === 'tour' && (
+					<>
+						{/* title */}
+						{title}
+
+						{!!listContents.tour.length && (
+							<List className={styles['detail-list']}>
+								{/* region */}
+								{!!detailList.region && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{detailList.region}
+									</ListItem>
+								)}
+
+								{/* categories */}
+								{categories}
+
+								{/* time range */}
+								{!!detailList.timeRange && (
+									<ListItem
+										className={`${styles['minor-text']} ${styles['icon-item']}`}
+									>
+										<Icon
+											name='clock'
+											appearance='regular'
+										/>
+										{detailList.timeRange}
+									</ListItem>
+								)}
+
+								{/* yelp rating */}
+								{yelpRating}
+
+								{/* tripadvisor rating */}
+								{taRating}
+							</List>
+						)}
+					</>
+				)}
+
+				{/* trail details */}
+				{type === 'trails' && (
+					<>
+						{/* difficulty */}
+						{!!detailList.difficulty && (
+							<Difficulty
+								className={styles['detail-difficulty']}
+								level={detailList.difficulty}
+							/>
+						)}
+
+						{/* title */}
+						{title}
+
+						{!!listContents.trails.length && (
+							<List className={styles['detail-list']}>
+								{/* region */}
+								{!!detailList.region && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{detailList.region}
+									</ListItem>
+								)}
+
+								{/* categories */}
+								{categories}
+
+								{/* distance */}
+								{!!detailList.distance && (
+									<ListItem
+										className={`${styles['minor-text']} ${styles['icon-item']}`}
+									>
+										<Icon name='person-hiking' />
+										{detailList.distance}
+									</ListItem>
+								)}
+							</List>
+						)}
+					</>
+				)}
+
+				{/* attraction details */}
+				{type === 'attraction' && (
+					<>
+						{/* title */}
+						{title}
+
+						{!!listContents.attraction.length && (
+							<List className={styles['detail-list']}>
+								{/* region */}
+								{!!detailList.region && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{detailList.region}
+									</ListItem>
+								)}
+
+								{/* categories */}
+								{categories}
+
+								{/* yelp rating */}
+								{yelpRating}
+
+								{/* tripadvisor rating */}
+								{taRating}
+							</List>
+						)}
+					</>
+				)}
+
+				{/* blog details */}
+				{type === 'blogs' && (
+					<>
+						{/* primary category */}
+						{!!detailList.primaryCategory && (
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
+								{detailList.primaryCategory.name}
+							</Text>
+						)}
+
+						{/* title */}
+						{title}
+
+						{!!listContents.blogs.length && (
+							<List className={styles['detail-list']}>
+								{/* publish date */}
+								{!!detailList.publishDate && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										<Date
+											date={
+												detailList.publishDate
+											}
+											format='MMM d yyyy'
+										/>
+									</ListItem>
+								)}
+							</List>
+						)}
+
+						{/* description */}
+						{description}
+					</>
+				)}
+
+				{/* offer details */}
+				{type === 'offers' && (
+					<>
+						{/* title */}
+						{title}
+
+						{!!listContents.offers.length && (
+							<List className={styles['detail-list']}>
+								{/* location */}
+								{!!detailList.location && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{detailList.location}
+									</ListItem>
+								)}
+
+								{/* valid date */}
+								{!!detailList.validDate && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										<OfferDateValid
+											startDate={
+												detailList.validDate
+													.start
+											}
+											endDate={
+												detailList.validDate.end
+											}
+										/>
+									</ListItem>
+								)}
+							</List>
+						)}
+					</>
+				)}
+
+				{/* media gallery details */}
+				{type === 'mediagallery' && (
+					<>
+						{/* title */}
+						{title}
+
+						{/* description */}
+						{description}
+
+						{/* image credits */}
+						{!!detailList.credits && (
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
+								Photo Credit: {detailList.credits}
+							</Text>
+						)}
+					</>
+				)}
+
+				{/* nav item details */}
+				{type === 'nav' &&
+					// title
+					title}
+
+				{/* slide details */}
+				{type === 'slides' && (
+					<>
+						{/* title */}
+						{title}
+
+						{/* description */}
+						{description}
+					</>
+				)}
 			</div>
 		);
-	}
+	},
 );
 
 export default Details;
