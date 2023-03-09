@@ -15,9 +15,9 @@ import Icon from '../Icon';
 import OfferDateValid from '../OfferDateValid';
 import Difficulty from '../Difficulty';
 import useDetailsValidation from '../../hooks/useDetailsValidation';
-import styles from './Details.module.css';
+import styles from './Card.module.css';
 
-export type DetailsProps = {
+export type CardDetailsProps = {
 	/**
 	 * An object containing relevant details to display
 	 */
@@ -32,8 +32,8 @@ export type DetailsProps = {
 /**
  * The `Details` component renders details like categories, title, location, and more for components like `Card`.
  */
-const Details = forwardRef<HTMLDivElement, DetailsProps>(
-	function Details(
+const CardDetails = forwardRef<HTMLDivElement, CardDetailsProps>(
+	function CardDetails(
 		{ details, type, className = '', ...otherProps },
 		ref,
 	) {
@@ -135,23 +135,19 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{/* accommodation details */}
 				{type === 'accommodation' && (
 					<>
-						{/* region */}
 						{!!detailList.region && (
 							<Tag
-								className='detail-tag'
+								className={styles['detail-tag']}
 								title={detailList.region}
 							/>
 						)}
 
-						{/* title */}
 						{title}
 
 						{!!listContents.accommodation.length && (
 							<List className={styles['detail-list']}>
-								{/* primary category */}
 								{!!detailList.primaryCategory && (
 									<ListItem
 										className={styles['minor-text']}
@@ -163,34 +159,28 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* yelp rating */}
 								{yelpRating}
 
-								{/* tripadvisor rating */}
 								{taRating}
 							</List>
 						)}
 					</>
 				)}
 
-				{/* restaurant details */}
 				{type === 'restaurant' && (
 					<>
-						{/* primary category */}
 						{detailList.primaryCategory && (
 							<Tag
-								className='detail-tag'
+								className={styles['detail-tag']}
 								title={detailList.primaryCategory.name}
 							/>
 						)}
 
-						{/* title */}
 						{title}
 
 						{!!listContents.restaurant.filter((li) => li)
 							.length && (
 							<List className={styles['detail-list']}>
-								{/* region */}
 								{detailList.region && (
 									<ListItem
 										className={styles['minor-text']}
@@ -199,13 +189,10 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* yelp rating */}
 								{yelpRating}
 
-								{/* tripadvisor rating */}
 								{taRating}
 
-								{/* price scale */}
 								{detailList.priceLevel && (
 									<ListItem>
 										<PriceScale
@@ -220,10 +207,8 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 					</>
 				)}
 
-				{/* event details */}
 				{type === 'events' && (
 					<>
-						{/* event date */}
 						{!!detailList.nextDate && (
 							<Date
 								className={styles['date-box']}
@@ -232,12 +217,10 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 							/>
 						)}
 
-						{/* title */}
 						{title}
 
 						{!!listContents.events.length && (
 							<List className={styles['detail-list']}>
-								{/* location */}
 								{!!detailList.location && (
 									<ListItem
 										className={styles['minor-text']}
@@ -246,7 +229,6 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* date range */}
 								{!!detailList.dateRange && (
 									<ListItem
 										className={styles['minor-text']}
@@ -267,15 +249,12 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 					</>
 				)}
 
-				{/* tour details */}
 				{type === 'tour' && (
 					<>
-						{/* title */}
 						{title}
 
 						{!!listContents.tour.length && (
 							<List className={styles['detail-list']}>
-								{/* region */}
 								{!!detailList.region && (
 									<ListItem
 										className={styles['minor-text']}
@@ -284,10 +263,8 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* categories */}
 								{categories}
 
-								{/* time range */}
 								{!!detailList.timeRange && (
 									<ListItem
 										className={`${styles['minor-text']} ${styles['icon-item']}`}
@@ -300,20 +277,16 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* yelp rating */}
 								{yelpRating}
 
-								{/* tripadvisor rating */}
 								{taRating}
 							</List>
 						)}
 					</>
 				)}
 
-				{/* trail details */}
 				{type === 'trails' && (
 					<>
-						{/* difficulty */}
 						{!!detailList.difficulty && (
 							<Difficulty
 								className={styles['detail-difficulty']}
@@ -321,12 +294,10 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 							/>
 						)}
 
-						{/* title */}
 						{title}
 
 						{!!listContents.trails.length && (
 							<List className={styles['detail-list']}>
-								{/* region */}
 								{!!detailList.region && (
 									<ListItem
 										className={styles['minor-text']}
@@ -335,10 +306,8 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* categories */}
 								{categories}
 
-								{/* distance */}
 								{!!detailList.distance && (
 									<ListItem
 										className={`${styles['minor-text']} ${styles['icon-item']}`}
@@ -352,15 +321,12 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 					</>
 				)}
 
-				{/* attraction details */}
 				{type === 'attraction' && (
 					<>
-						{/* title */}
 						{title}
 
 						{!!listContents.attraction.length && (
 							<List className={styles['detail-list']}>
-								{/* region */}
 								{!!detailList.region && (
 									<ListItem
 										className={styles['minor-text']}
@@ -369,23 +335,18 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* categories */}
 								{categories}
 
-								{/* yelp rating */}
 								{yelpRating}
 
-								{/* tripadvisor rating */}
 								{taRating}
 							</List>
 						)}
 					</>
 				)}
 
-				{/* blog details */}
 				{type === 'blogs' && (
 					<>
-						{/* primary category */}
 						{!!detailList.primaryCategory && (
 							<Text
 								as='span'
@@ -395,12 +356,10 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 							</Text>
 						)}
 
-						{/* title */}
 						{title}
 
 						{!!listContents.blogs.length && (
 							<List className={styles['detail-list']}>
-								{/* publish date */}
 								{!!detailList.publishDate && (
 									<ListItem
 										className={styles['minor-text']}
@@ -416,20 +375,16 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 							</List>
 						)}
 
-						{/* description */}
 						{description}
 					</>
 				)}
 
-				{/* offer details */}
 				{type === 'offers' && (
 					<>
-						{/* title */}
 						{title}
 
 						{!!listContents.offers.length && (
 							<List className={styles['detail-list']}>
-								{/* location */}
 								{!!detailList.location && (
 									<ListItem
 										className={styles['minor-text']}
@@ -438,7 +393,6 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 									</ListItem>
 								)}
 
-								{/* valid date */}
 								{!!detailList.validDate && (
 									<ListItem
 										className={styles['minor-text']}
@@ -459,16 +413,12 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 					</>
 				)}
 
-				{/* media gallery details */}
 				{type === 'mediagallery' && (
 					<>
-						{/* title */}
 						{title}
 
-						{/* description */}
 						{description}
 
-						{/* image credits */}
 						{!!detailList.credits && (
 							<Text
 								as='span'
@@ -480,18 +430,12 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 					</>
 				)}
 
-				{/* nav item details */}
-				{type === 'nav' &&
-					// title
-					title}
+				{type === 'nav' && title}
 
-				{/* slide details */}
 				{type === 'slides' && (
 					<>
-						{/* title */}
 						{title}
 
-						{/* description */}
 						{description}
 					</>
 				)}
@@ -500,4 +444,4 @@ const Details = forwardRef<HTMLDivElement, DetailsProps>(
 	},
 );
 
-export default Details;
+export default CardDetails;

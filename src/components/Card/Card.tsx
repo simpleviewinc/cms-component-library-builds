@@ -6,7 +6,7 @@ import {
 	CategoryMap,
 	DetailsType,
 } from '../../types/details';
-import Details from '../Details';
+import CardDetails from './CardDetails';
 import SlideMedia, { AssetType } from '../SlideMedia';
 import { Text } from '../Text';
 import styles from './Card.module.css';
@@ -107,7 +107,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			<div className={styles['card-inner']}>
 				{!!cardType && (
 					<div className={styles['content-section']}>
-						<Details
+						<CardDetails
 							details={details}
 							type={cardType}
 						/>

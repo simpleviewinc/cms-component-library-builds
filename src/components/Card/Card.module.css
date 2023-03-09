@@ -1,5 +1,7 @@
 @layer layouts.microlayouts.card {
-	/*----- general -----*/
+	/*=============================*/
+	/*=====----- GENERAL -----=====*/
+	/*=============================*/
 
 	:where(.card) {
 		--content-side-padding: 24px;
@@ -39,13 +41,32 @@
 		line-height: 1;
 	}
 
-	/*----- image -----*/
+	:where(.card :global(.link)) {
+		font: inherit;
+		color: inherit;
+		text-decoration: none;
+	}
+
+	:where(.card .minor-text) {
+		display: block;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-5);
+		font-size: var(--minor-text-size);
+		color: var(--minor-text-color);
+		line-height: 1;
+	}
+
+	/*===========================*/
+	/*=====----- IMAGE -----=====*/
+	/*===========================*/
 
 	:where(.card :global(.img-cont)) {
 		order: -1;
 	}
 
-	/*----- content -----*/
+	/*=============================*/
+	/*=====----- CONTENT -----=====*/
+	/*=============================*/
 
 	:where(.card .content-section) {
 		position: relative;
@@ -53,33 +74,147 @@
 		padding: 26px var(--content-side-padding);
 	}
 
-	:where(.card :global(.date-mini)) {
-		position: absolute;
+	:where(.card .details) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		align-content: start;
+		justify-items: start;
+		gap: 8px;
 	}
 
 	/*----- tags -----*/
 
-	:where(.card :global(.detail-tag), .card :global(.difficulty)) {
+	:where(.card .detail-tag, .card :global(.difficulty)) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
 	}
 
-	/*----- date box -----*/
-
-	:where(.card :global(.date-mini)) {
-		inset: 12px auto auto var(--content-side-padding);
-		transform: translateY(-100%);
+	:where(.card .detail-tag) {
+		display: inline-block;
+		padding: 0.25rem 0.75rem;
+		background-color: var(--blue-bg-color);
+		border-radius: 0.25rem;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-6);
+		font-size: var(--tag-text-size);
+		color: white;
 	}
 
-	/*----- media queries -----*/
+	:where(.card .detail-tag > :is(a, span)) {
+		display: block;
+		padding: 0;
+		background: transparent;
+		border-radius: 0;
+		font: inherit;
+		color: inherit;
+	}
+
+	/*----- date box -----*/
+
+	:where(.card .date-box) {
+		position: absolute;
+		inset: 12px auto auto var(--content-side-padding);
+		transform: translateY(-100%);
+		padding: 0.25rem 1rem;
+		background-color: var(--blue-bg-color);
+		border-radius: 4px;
+		font-family: var(--font-sans);
+		text-transform: none;
+		text-align: center;
+		line-height: 1.2;
+	}
+
+	:where(.card .date-box :global(.date-month)) {
+		font-weight: var(--font-weight-5);
+		font-size: var(--font-size-0);
+	}
+
+	:where(.card .date-box :global(.date-day)) {
+		font-weight: var(--font-weight-6);
+		font-size: 1.625rem;
+	}
+
+	/*----- title -----*/
+
+	:where(.card .detail-title) {
+		margin: 0;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-6);
+		font-size: var(--font-size-3);
+		line-height: 1.3;
+		color: var(--dark-text-color);
+	}
+
+	/*----- detail list -----*/
+
+	:where(.card .detail-list) {
+		margin: 0;
+		line-height: 1;
+	}
+
+	:where(.card .detail-list li) {
+		line-height: inherit;
+	}
+
+	:where(.card .detail-item a) {
+		font: inherit;
+		color: inherit;
+		line-height: inherit;
+	}
+
+	:where(.card .icon-item) {
+		display: flex;
+		align-items: baseline;
+		gap: 8px;
+	}
+
+	:where(.card :global(.price-scale)) {
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-5);
+		font-size: var(--minor-text-size);
+		line-height: 1;
+		color: var(--dark-text-color);
+	}
+
+	:where(.card :global(.taglist .tag) > :is(a, span)) {
+		font-size: var(--minor-text-size);
+	}
+
+	:where(
+			.card .yelp-rating :global(.image),
+			.card .ta-rating :global(.image)
+		) {
+		width: auto;
+		background: none;
+		object-fit: contain;
+	}
+
+	:where(.card .yelp-rating :global(.image)) {
+		max-height: 0.9375rem;
+	}
+
+	:where(.card .ta-rating :global(.image)) {
+		max-height: 1rem;
+	}
+
+	/*----- description -----*/
+
+	:where(.card .description) {
+		margin: 4px 0 0;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-4);
+		font-size: var(--font-size-1);
+		line-height: 1.5;
+		color: var(--dark-text-color);
+	}
+
+	/*===================================*/
+	/*=====----- MEDIA QUERIES -----=====*/
+	/*===================================*/
 
 	@media (hover: hover) {
-		:where(.card):hover :where(.play-button),
-		:where(.card):hover :where(.tb-button) {
-			background-color: rgba(0, 0, 0, 0.85);
-		}
-
 		:where(.card :global(.link)):hover {
 			font: inherit;
 			color: inherit;
