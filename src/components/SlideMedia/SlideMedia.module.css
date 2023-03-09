@@ -1,0 +1,53 @@
+@layer layouts.microlayouts.slide-media {
+	:where(.img-cont, .img-cont .slide-image) {
+		position: relative;
+		z-index: 1;
+		width: 100%;
+	}
+
+	:where(.img-cont :global(.link)) {
+		display: block;
+		height: 100%;
+	}
+
+	:where(.img-cont .slide-image) {
+		height: 100%;
+		object-fit: cover;
+	}
+
+	:where(.img-cont .play-button) {
+		position: absolute;
+		inset: 50% auto auto 50%;
+		z-index: 2;
+		transform: translate(-50%, -50%);
+		background-color: rgba(0, 0, 0, 0.5);
+		color: white;
+		transition: background-color 0.3s ease;
+	}
+
+	:where(.img-cont .tb-button) {
+		position: absolute;
+		inset: 16px 16px auto auto;
+		z-index: 2;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 2rem;
+		aspect-ratio: 1;
+		padding: 0;
+		margin: 0;
+		background-color: rgba(0, 0, 0, 0.35);
+		border: none;
+		border-radius: 50%;
+		font-size: 1.125rem;
+		color: white;
+		transition: background-color 0.3s ease;
+	}
+
+	@media (hover: hover) {
+		:where(.img-cont):hover :where(.play-button),
+		:where(.img-cont):hover :where(.tb-button) {
+			background-color: rgba(0, 0, 0, 0.85);
+		}
+	}
+}
