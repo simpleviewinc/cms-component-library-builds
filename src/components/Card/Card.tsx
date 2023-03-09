@@ -30,7 +30,6 @@ export type CardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
-	variant?: 'card' | 'postcard' | 'cover';
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -39,7 +38,6 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		data,
 		listingsCategoryMap,
 		heading = 2,
-		variant = 'card',
 		className = '',
 		...otherProps
 	},
@@ -59,7 +57,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			data.feedType === 'events' ||
 			data.feedType === 'offers');
 	const classes = getClasses({
-		classes: [variant, 'slide', ...className.trim().split(' ')],
+		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	let cardType: CardTypes | null = null;
@@ -89,16 +87,6 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		heading,
 		credits: data.asset.credits,
 	};
-
-	if (variant !== 'card') {
-		if (isOfType.accommodation) {
-			details.region = undefined;
-		}
-
-		if (isOfType.restaurant) {
-			details.primaryCategory = undefined;
-		}
-	}
 
 	return (
 		<article
