@@ -1,4 +1,4 @@
-import SVImage from './Image';
+import Image from './Image';
 
-export type { ImageProps, DefaultSourceType } from './Image';
-export default SVImage;
+export type { ImageProps, ImageType } from './Image';
+export default Image;

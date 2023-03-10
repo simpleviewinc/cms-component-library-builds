@@ -1,7 +1,7 @@
 /* eslint-disable testing-library/no-node-access */
 import { render } from '@testing-library/react';
 import React from 'react';
-import SVImage, { ImageProps } from './Image';
+import Image, { ImageProps } from './Image';
 
 // Arrange
 const dummyData: ImageProps = {
@@ -81,11 +81,12 @@ const dummyData: ImageProps = {
 };
 
 describe('Image', () => {
-	it("renders <source> tags and an <img> tag even if we don't pass it a defaultSource prop", () => {
+	it('renders <source> tags and an <img> tag', () => {
 		// Act
 		render(
-			<SVImage
+			<Image
 				sources={dummyData.sources}
+				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}
 			/>,
 		);
@@ -98,7 +99,7 @@ describe('Image', () => {
 	it("lazy-loads the image even if we don't pass it a loading prop", () => {
 		// Act
 		render(
-			<SVImage
+			<Image
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}
@@ -112,7 +113,7 @@ describe('Image', () => {
 	it('adds alt text', () => {
 		// Act
 		render(
-			<SVImage
+			<Image
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}

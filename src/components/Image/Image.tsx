@@ -3,13 +3,7 @@ import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import styles from './Image.module.css';
 
-export type DefaultSourceType = {
-	imageUrl: string;
-	width?: number;
-	height?: number;
-};
-
-export type ImageProps = {
+export type ImageType = {
 	/**
 	 * Sets the `<source>` tag attributes
 	 *
@@ -17,7 +11,7 @@ export type ImageProps = {
 	 * `minScreenWidth` is used to fill the `media` attribute
 	 * `imageFormat` is used to fill the `type` attribute
 	 */
-	sources: {
+	sources?: {
 		imageUrl: string;
 		minScreenWidth?: string;
 		imageFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
@@ -27,7 +21,11 @@ export type ImageProps = {
 	 *
 	 * A JPEG image is strongly recommended for the `defaultSource`
 	 */
-	defaultSource?: DefaultSourceType;
+	defaultSource: {
+		imageUrl: string;
+		width?: number;
+		height?: number;
+	};
 	/**
 	 * Sets the `alt` attribute of the `<img>` tag
 	 */
@@ -36,51 +34,46 @@ export type ImageProps = {
 	 * Sets the `loading` attribute of the `<img>` tag
 	 */
 	loading?: 'lazy' | 'eager';
-} & SVComponent &
+};
+
+export type ImageProps = ImageType &
+	SVComponent &
 	ImgHTMLAttributes<HTMLImageElement>;
 
 /**
- * The SVImage component outputs a responsive `<picture>` tag with image sources for each provided breakpoint
+ * The Image component outputs a responsive `<picture>` tag with image sources for each provided breakpoint
  */
-const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
-	function SVImage(
-		{
-			sources,
-			defaultSource,
-			altText = '',
-			className = '',
-			loading = 'lazy',
-			...props
-		},
-		ref,
-	) {
-		const [imageLoaded, setImageLoaded] = useState(false);
-		const classes = getClasses({
-			classes: [
-				'image',
-				imageLoaded ? 'loaded' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const Img = 'img' as React.ElementType<
-			React.HtmlHTMLAttributes<HTMLImageElement> & {
-				fetchpriority: 'low' | 'high';
-			}
-		>;
-		let imgSource: DefaultSourceType;
-
-		// if there is no default source, use the final source in the sources array instead
-		if (!defaultSource) {
-			imgSource = sources[sources.length - 1];
-			sources.splice(-1, 1);
-		} else {
-			imgSource = defaultSource;
+const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
+	{
+		sources,
+		defaultSource,
+		altText = '',
+		className = '',
+		loading = 'lazy',
+		...props
+	},
+	ref,
+) {
+	const [imageLoaded, setImageLoaded] = useState(false);
+	const classes = getClasses({
+		classes: [
+			'image',
+			imageLoaded ? 'loaded' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const Img = 'img' as React.ElementType<
+		React.HtmlHTMLAttributes<HTMLImageElement> & {
+			fetchpriority: 'low' | 'high';
 		}
+	>;
 
-		return (
-			<picture ref={ref}>
-				{sources.map((source) => {
+	return (
+		<picture ref={ref}>
+			{!!sources &&
+				!!sources.length &&
+				sources.map((source) => {
 					return (
 						<source
 							key={source.imageUrl}
@@ -95,20 +88,19 @@ const SVImage = forwardRef<HTMLPictureElement, ImageProps>(
 					);
 				})}
 
-				<Img
-					className={classes}
-					src={imgSource.imageUrl}
-					alt={altText}
-					loading={loading}
-					fetchpriority={loading === 'lazy' ? 'low' : 'high'}
-					width={imgSource.width || undefined}
-					height={imgSource.height || undefined}
-					onLoad={() => setImageLoaded(true)}
-					{...props}
-				/>
-			</picture>
-		);
-	},
-);
+			<Img
+				className={classes}
+				src={defaultSource.imageUrl}
+				alt={altText}
+				loading={loading}
+				fetchpriority={loading === 'lazy' ? 'low' : 'high'}
+				width={defaultSource.width || undefined}
+				height={defaultSource.height || undefined}
+				onLoad={() => setImageLoaded(true)}
+				{...props}
+			/>
+		</picture>
+	);
+});
 
-export default SVImage;
+export default Image;
