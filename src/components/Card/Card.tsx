@@ -1,14 +1,22 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../types/shared';
-import {
-	CardTypes,
-	CategoryMap,
-	DetailsType,
-} from '../../types/details';
-import CardDetails from './CardDetails';
-import SlideMedia, { AssetType } from '../SlideMedia';
-import { Text } from '../Text';
+import { LinkAsset } from '../Link';
+import { PriceRatingType } from '../PriceScale';
+import { DifficultyLevel } from '../Difficulty';
+import { AssetType } from '../SlideMedia';
+import * as CardTypes from './types';
+import AccommodationCard from './CardTypes/AccommodationCard';
+import AttractionCard from './CardTypes/AttractionCard';
+import BlogCard from './CardTypes/BlogCard';
+import EventCard from './CardTypes/EventCard';
+import MediaGalleryCard from './CardTypes/MediaGalleryCard';
+import NavItemCard from './CardTypes/NavItemCard';
+import OfferCard from './CardTypes/OfferCard';
+import RestaurantCard from './CardTypes/RestaurantCard';
+import SlideCard from './CardTypes/SlideCard';
+import TourCard from './CardTypes/TourCard';
+import TrailCard from './CardTypes/TrailCard';
 import styles from './Card.module.css';
 
 export type CardProps = {
@@ -17,15 +25,35 @@ export type CardProps = {
 	 */
 	data: {
 		[index: string]: any;
+		title: string;
 		asset: AssetType;
-		feedType: Exclude<CardTypes, keyof CategoryMap> | 'listings';
+		feedType: CardTypes.FeedTypes;
 		recid?: string | number;
 		sponsored?: boolean;
-	} & Exclude<DetailsType, 'credits' | 'heading'>;
+		link?: LinkAsset;
+		description?: string;
+		primaryCategory?: CardTypes.CategoryType;
+		categories?: CardTypes.CategoryType[];
+		region?: string;
+		priceLevel?: PriceRatingType;
+		startDate?: Date;
+		endDate?: Date;
+		nextDate?: Date;
+		publishDate?: Date;
+		location?: string;
+		timeRange?: number;
+		difficulty?: keyof typeof DifficultyLevel;
+		distance?: CardTypes.DistanceType;
+		hasTripBuilder?: boolean;
+		hasYelp?: boolean;
+		hasTripadvisor?: boolean;
+		yelpRating?: CardTypes.RatingType;
+		tripadvisorRating?: CardTypes.RatingType;
+	};
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: CategoryMap;
+	listingsCategoryMap: CardTypes.CategoryMap;
 	/**
 	 * Determines the heading tag in the card's content section.
 	 */
@@ -43,29 +71,45 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	},
 	ref,
 ) {
+	const cardTags: {
+		[Property in CardTypes.CardTypes]: typeof AccommodationCard | typeof AttractionCard | typeof BlogCard | typeof EventCard | typeof MediaGalleryCard | typeof NavItemCard | typeof OfferCard | typeof RestaurantCard | typeof TourCard | typeof TrailCard | typeof SlideCard;
+	} = {
+		accommodation: AccommodationCard,
+		attraction: AttractionCard,
+		blogs: BlogCard,
+		events: EventCard,
+		mediagallery: MediaGalleryCard,
+		nav: NavItemCard,
+		offers: OfferCard,
+		restaurant: RestaurantCard,
+		tour: TourCard,
+		trails: TrailCard,
+		slides: SlideCard,
+	};
 	const isOfType: {
-		[Property in keyof CategoryMap]: boolean;
+		[Property in CardTypes.CardTypes]: boolean;
 	} = {
 		accommodation: false,
 		restaurant: false,
 		attraction: false,
 		tour: false,
+		trails: false,
+		events: false,
+		blogs: false,
+		offers: false,
+		mediagallery: false,
+		nav: false,
+		slides: false,
 	};
-	const hasTripBuilder =
-		!!data.hasTripBuilder &&
-		(data.feedType === 'listings' ||
-			data.feedType === 'events' ||
-			data.feedType === 'offers');
 	const classes = getClasses({
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let cardType: CardTypes | null = null;
-	let details: DetailsType | null = null;
+	let Component = cardTags.slides as React.ElementType;
 
 	if (data.primaryCategory) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof CategoryMap;
+			const key = k as keyof CardTypes.CategoryMap;
 
 			if (
 				listingsCategoryMap[key].some(
@@ -73,56 +117,23 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 				)
 			) {
 				isOfType[key] = true;
-				cardType = key;
 			}
 		});
 	}
 
-	if (!cardType && data.feedType && data.feedType !== 'listings') {
-		cardType = data.feedType;
+	if (Object.values(isOfType).every(val => !val) && data.feedType !== 'listings') {
+		isOfType[data.feedType] = true;
 	}
 
-	details = {
-		...data,
-		heading,
-		credits: data.asset.credits,
-	};
+	Object.entries(isOfType).forEach(([key, val]) => {
+		const k = key as keyof typeof cardTags;
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			data-recid={data.recid}
-			{...otherProps}
-		>
-			{!!data.sponsored && (
-				<Text
-					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
-				>
-					Sponsored
-				</Text>
-			)}
+		if (val) {
+			Component = cardTags[k] as React.ElementType;
+		}
+	});
 
-			<div className={styles['card-inner']}>
-				{!!cardType && (
-					<div className={styles['content-section']}>
-						<CardDetails
-							details={details}
-							type={cardType}
-						/>
-					</div>
-				)}
-
-				{/* slide asset */}
-				<SlideMedia
-					asset={data.asset}
-					link={data.link}
-					hasTripBuilder={hasTripBuilder}
-				/>
-			</div>
-		</article>
-	);
+	return <Component data={data} heading={heading} className={classes} ref={ref} {...otherProps} />;
 });
 
 export default Card;

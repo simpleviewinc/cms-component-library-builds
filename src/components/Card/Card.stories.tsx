@@ -169,7 +169,10 @@ Trail.args = {
 		link,
 		location,
 		categories,
-		distance: 5.5,
+		distance: {
+			distance: 5.5,
+			units: 'Miles'
+		},
 		difficulty: 'hard',
 		feedType: 'trails',
 	},

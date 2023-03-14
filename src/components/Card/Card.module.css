@@ -68,13 +68,7 @@
 	/*=====----- CONTENT -----=====*/
 	/*=============================*/
 
-	:where(.card .content-section) {
-		position: relative;
-		z-index: 2;
-		padding: 26px var(--content-side-padding);
-	}
-
-	:where(.card .details) {
+	:where(.card .details, .card .card-header) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -82,16 +76,22 @@
 		justify-items: start;
 		gap: 8px;
 	}
+	
+	:where(.card .details) {
+		position: relative;
+		z-index: 2;
+		padding: 26px var(--content-side-padding);
+	}
 
 	/*----- tags -----*/
 
-	:where(.card .detail-tag, .card :global(.difficulty)) {
+	:where(.card .card-tag, .card :global(.difficulty)) {
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
 	}
 
-	:where(.card .detail-tag) {
+	:where(.card .card-tag) {
 		display: inline-block;
 		padding: 0.25rem 0.75rem;
 		background-color: var(--blue-bg-color);
@@ -102,7 +102,7 @@
 		color: white;
 	}
 
-	:where(.card .detail-tag > :is(a, span)) {
+	:where(.card .card-tag > :is(a, span)) {
 		display: block;
 		padding: 0;
 		background: transparent;
@@ -138,7 +138,7 @@
 
 	/*----- title -----*/
 
-	:where(.card .detail-title) {
+	:where(.card .card-title) {
 		margin: 0;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-6);
@@ -149,16 +149,16 @@
 
 	/*----- detail list -----*/
 
-	:where(.card .detail-list) {
+	:where(.card .card-list) {
 		margin: 0;
 		line-height: 1;
 	}
 
-	:where(.card .detail-list li) {
+	:where(.card .card-list li) {
 		line-height: inherit;
 	}
 
-	:where(.card .detail-item a) {
+	:where(.card .card-list a) {
 		font: inherit;
 		color: inherit;
 		line-height: inherit;

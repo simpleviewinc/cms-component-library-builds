@@ -293,7 +293,10 @@ describe('Card', () => {
 					link,
 					region,
 					categories,
-					distance: 5.5,
+					distance: {
+						distance: 5.5,
+						units: 'Miles',
+					},
 					difficulty: 'hard',
 					feedType: 'trails',
 				}}
@@ -562,7 +565,7 @@ describe('Card', () => {
 		);
 		const card = screen.getByTestId('test-card');
 		const titleIsH3 =
-			card.querySelector(`.${detailStyles['detail-title']}`)
+			card.querySelector(`.${detailStyles['card-title']}`)
 				?.tagName === 'H3';
 
 		expect(titleIsH3).toBeTruthy();
