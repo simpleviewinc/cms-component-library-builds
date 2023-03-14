@@ -171,7 +171,7 @@ Trail.args = {
 		categories,
 		distance: {
 			distance: 5.5,
-			units: 'Miles'
+			units: 'Miles',
 		},
 		difficulty: 'hard',
 		feedType: 'trails',

@@ -76,7 +76,7 @@
 		justify-items: start;
 		gap: 8px;
 	}
-	
+
 	:where(.card .details) {
 		position: relative;
 		z-index: 2;

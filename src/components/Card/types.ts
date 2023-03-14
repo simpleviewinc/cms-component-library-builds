@@ -1,4 +1,4 @@
-import { ExternalLinkUrl } from "../Link";
+import { ExternalLinkUrl } from '../Link';
 
 export type CategoryMap = {
 	accommodation: number[];
@@ -13,19 +13,21 @@ export type CategoryType = {
 };
 
 export type CardTypes =
-	'accommodation' |
-	'restaurant' |
-	'attraction' |
-	'tour' |
-	'trails' |
-	'events' |
-	'blogs' |
-	'offers' |
-	'mediagallery' |
-	'nav' |
-	'slides';
+	| 'accommodation'
+	| 'restaurant'
+	| 'attraction'
+	| 'tour'
+	| 'trails'
+	| 'events'
+	| 'blogs'
+	| 'offers'
+	| 'mediagallery'
+	| 'nav'
+	| 'slides';
 
-export type FeedTypes = Exclude<CardTypes, keyof CategoryMap> | 'listings';
+export type FeedTypes =
+	| Exclude<CardTypes, keyof CategoryMap>
+	| 'listings';
 
 export type RatingType = {
 	image: string;
@@ -36,4 +38,4 @@ export type RatingType = {
 export type DistanceType = {
 	distance: number;
 	units: 'Miles' | 'Km';
-}
+};

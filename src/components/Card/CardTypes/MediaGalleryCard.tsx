@@ -15,68 +15,70 @@ export type MediaGalleryCardProps = {
 		sponsored?: boolean;
 	};
 	heading?: HeadingType;
-} & SVComponent & React.HTMLAttributes<HTMLElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLElement>;
 
-const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(function MediaGalleryCard(
-	{
-		data,
-		heading = 2,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'card',
-			'slide',
-			...className.trim().split(' ')
-		],
-		cssModules: [styles]
-	});
+const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
+	function MediaGalleryCard(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['card', 'slide', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article className={classes} ref={ref} {...otherProps}>
-			{!!data.sponsored && (
-				<Text
-					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['card-inner']}>
-				<div className={styles.details}>
-					<Text className={styles['card-title']} as={`h${heading}`} variant={`heading${heading}`}>
-						<WrapLink link={data.link}>
-							{data.title}
-						</WrapLink>
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				{!!data.sponsored && (
+					<Text
+						as='span'
+						className={`${styles['minor-text']} ${styles.sponsored}`}
+					>
+						Sponsored
 					</Text>
+				)}
 
-					{!!data.description?.trim().length && (
-						<Text className={styles.description}>
-							{data.description}
-						</Text>
-					)}
-
-					{!!data.asset.credits?.trim().length && (
+				<div className={styles['card-inner']}>
+					<div className={styles.details}>
 						<Text
-							as='span'
-							className={styles['minor-text']}
+							className={styles['card-title']}
+							as={`h${heading}`}
+							variant={`heading${heading}`}
 						>
-						Photo Credit: {data.asset.credits}
+							<WrapLink link={data.link}>
+								{data.title}
+							</WrapLink>
 						</Text>
-					)}
-				</div>
 
-				<SlideMedia
-					asset={data.asset}
-					link={data.link}
-				/>
-			</div>
-		</article>
-	);
-});
+						{!!data.description?.trim().length && (
+							<Text className={styles.description}>
+								{data.description}
+							</Text>
+						)}
+
+						{!!data.asset.credits?.trim().length && (
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
+								Photo Credit: {data.asset.credits}
+							</Text>
+						)}
+					</div>
+
+					<SlideMedia
+						asset={data.asset}
+						link={data.link}
+					/>
+				</div>
+			</article>
+		);
+	},
+);
 
 export default MediaGalleryCard;

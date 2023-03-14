@@ -23,86 +23,100 @@ export type TrailCardProps = {
 		sponsored?: boolean;
 	};
 	heading?: HeadingType;
-} & SVComponent & React.HTMLAttributes<HTMLElement>;
+} & SVComponent &
+	React.HTMLAttributes<HTMLElement>;
 
-const TrailCard = forwardRef<HTMLElement, TrailCardProps>(function TrailCard(
-	{
-		data,
-		heading = 2,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'card',
-			'slide',
-			...className.trim().split(' ')
-		],
-		cssModules: [styles]
-	});
-	const hasDetailList = [
-		!!data.region?.trim().length,
-		!!data.categories?.length,
-		!!data.distance,
-	].some(item => item);
+const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
+	function TrailCard(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['card', 'slide', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+		const hasDetailList = [
+			!!data.region?.trim().length,
+			!!data.categories?.length,
+			!!data.distance,
+		].some((item) => item);
 
-	return (
-		<article className={classes} ref={ref} {...otherProps}>
-			{!!data.sponsored && (
-				<Text
-					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['card-inner']}>
-				<div className={styles.details}>
-					{!!data.difficulty && (
-						<Difficulty className={styles['card-difficulty']} level={data.difficulty} />
-					)}
-
-					<Text className={styles['card-title']} as={`h${heading}`} variant={`heading${heading}`}>
-						<WrapLink link={data.link}>
-							{data.title}
-						</WrapLink>
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				{!!data.sponsored && (
+					<Text
+						as='span'
+						className={`${styles['minor-text']} ${styles.sponsored}`}
+					>
+						Sponsored
 					</Text>
+				)}
 
-					{hasDetailList && (
-						<List className={styles['card-list']}>
-							{!!data.region?.trim().length && (
-								<ListItem className={styles['minor-text']}>
-									{data.region}
-								</ListItem>
-							)}
+				<div className={styles['card-inner']}>
+					<div className={styles.details}>
+						{!!data.difficulty && (
+							<Difficulty
+								className={styles['card-difficulty']}
+								level={data.difficulty}
+							/>
+						)}
 
-							{!!data.categories?.length && (
-								<ListItem>
-									<TagList tags={data.categories.map(cat => ({ title: cat.name }))} />
-								</ListItem>
+						<Text
+							className={styles['card-title']}
+							as={`h${heading}`}
+							variant={`heading${heading}`}
+						>
+							<WrapLink link={data.link}>
+								{data.title}
+							</WrapLink>
+						</Text>
 
-							)}
+						{hasDetailList && (
+							<List className={styles['card-list']}>
+								{!!data.region?.trim().length && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{data.region}
+									</ListItem>
+								)}
 
-							{!!data.distance && (
-								<ListItem className={`${styles['minor-text']} ${styles['icon-item']}`}>
-									<Icon name='person-hiking' />
-									{`${data.distance.distance} ${data.distance.units}`}
-								</ListItem>
-							)}
-						</List>
-					)}
+								{!!data.categories?.length && (
+									<ListItem>
+										<TagList
+											tags={data.categories.map(
+												(cat) => ({
+													title: cat.name,
+												}),
+											)}
+										/>
+									</ListItem>
+								)}
+
+								{!!data.distance && (
+									<ListItem
+										className={`${styles['minor-text']} ${styles['icon-item']}`}
+									>
+										<Icon name='person-hiking' />
+										{`${data.distance.distance} ${data.distance.units}`}
+									</ListItem>
+								)}
+							</List>
+						)}
+					</div>
+
+					<SlideMedia
+						asset={data.asset}
+						link={data.link}
+					/>
 				</div>
-
-				<SlideMedia
-					asset={data.asset}
-					link={data.link}
-				/>
-			</div>
-		</article>
-	);
-});
+			</article>
+		);
+	},
+);
 
 export default TrailCard;

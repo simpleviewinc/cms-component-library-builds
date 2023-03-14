@@ -72,7 +72,18 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	ref,
 ) {
 	const cardTags: {
-		[Property in CardTypes.CardTypes]: typeof AccommodationCard | typeof AttractionCard | typeof BlogCard | typeof EventCard | typeof MediaGalleryCard | typeof NavItemCard | typeof OfferCard | typeof RestaurantCard | typeof TourCard | typeof TrailCard | typeof SlideCard;
+		[Property in CardTypes.CardTypes]:
+			| typeof AccommodationCard
+			| typeof AttractionCard
+			| typeof BlogCard
+			| typeof EventCard
+			| typeof MediaGalleryCard
+			| typeof NavItemCard
+			| typeof OfferCard
+			| typeof RestaurantCard
+			| typeof TourCard
+			| typeof TrailCard
+			| typeof SlideCard;
 	} = {
 		accommodation: AccommodationCard,
 		attraction: AttractionCard,
@@ -121,7 +132,10 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		});
 	}
 
-	if (Object.values(isOfType).every(val => !val) && data.feedType !== 'listings') {
+	if (
+		Object.values(isOfType).every((val) => !val) &&
+		data.feedType !== 'listings'
+	) {
 		isOfType[data.feedType] = true;
 	}
 
@@ -133,7 +147,15 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		}
 	});
 
-	return <Component data={data} heading={heading} className={classes} ref={ref} {...otherProps} />;
+	return (
+		<Component
+			data={data}
+			heading={heading}
+			className={classes}
+			ref={ref}
+			{...otherProps}
+		/>
+	);
 });
 
 export default Card;
