@@ -25,7 +25,7 @@ const asset = {
 		imageUrl:
 			'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
 	},
-	credits: 'Kyle Jorve',
+	credits: 'Klyve Gorber',
 };
 const link: LinkAsset = {
 	url: 'https://kylejorve.com',
@@ -167,7 +167,7 @@ Trail.args = {
 		title: 'A Very Long Trail',
 		asset,
 		link,
-		location,
+		region,
 		categories,
 		distance: {
 			distance: 5.5,
@@ -185,7 +185,7 @@ Attraction.args = {
 		title: 'A Very Attractive Attraction',
 		asset,
 		link,
-		location,
+		region,
 		primaryCategory: {
 			id: 2,
 			name: 'attraction',
@@ -271,6 +271,7 @@ Sponsored.args = {
 		asset,
 		link,
 		region,
+		priceLevel: 3,
 		primaryCategory: {
 			id: 1,
 			name: 'Edible',

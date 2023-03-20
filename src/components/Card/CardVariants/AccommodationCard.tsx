@@ -37,11 +37,10 @@ const AccommodationCard = forwardRef<
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const hasDetailList = [
-		!!data.primaryCategory,
-		!!data.yelpRating,
-		!!data.tripadvisorRating,
-	].some((item) => item);
+	const hasDetailList =
+		!!data.primaryCategory ||
+		!!data.yelpRating ||
+		!!data.tripadvisorRating;
 
 	return (
 		<article

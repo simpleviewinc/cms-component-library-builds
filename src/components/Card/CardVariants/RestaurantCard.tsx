@@ -37,12 +37,11 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 			classes: ['card', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList = [
-			!!data.region?.trim().length,
-			!!data.yelpRating,
-			!!data.tripadvisorRating,
-			!!data.priceLevel,
-		].some((item) => item);
+		const hasDetailList =
+			!!data.region?.trim().length ||
+			!!data.yelpRating ||
+			!!data.tripadvisorRating ||
+			!!data.priceLevel;
 
 		return (
 			<article

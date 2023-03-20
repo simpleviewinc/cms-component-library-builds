@@ -1,32 +1,33 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
+import { CategoryType, DistanceType } from '../types';
 import { Text } from '../../Text';
 import SlideMedia, { AssetType } from '../../SlideMedia';
 import { WrapLink, LinkAsset } from '../../Link';
-import Date from '../../Date';
 import { List, ListItem } from '../../List';
-import DateRange from '../../DateRange';
+import TagList from '../../TagList';
+import Difficulty, { DifficultyLevel } from '../../Difficulty';
+import Icon from '../../Icon';
 import styles from '../Card.module.css';
 
-export type EventCardProps = {
+export type TrailCardProps = {
 	data: {
 		asset: AssetType;
 		title: string;
 		link?: LinkAsset;
-		location?: string;
-		startDate?: Date;
-		endDate?: Date;
-		nextDate?: Date;
-		hasTripBuilder?: boolean;
+		difficulty?: keyof typeof DifficultyLevel;
+		region?: string;
+		categories?: CategoryType[];
+		distance?: DistanceType;
 		sponsored?: boolean;
 	};
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const EventCard = forwardRef<HTMLElement, EventCardProps>(
-	function EventCard(
+const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
+	function TrailCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
@@ -34,10 +35,10 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 			classes: ['card', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList = [
-			!!data.location?.trim().length,
-			!!data.startDate || !!data.endDate,
-		].some((item) => item);
+		const hasDetailList =
+			!!data.region?.trim().length ||
+			!!data.categories?.length ||
+			!!data.distance;
 
 		return (
 			<article
@@ -56,11 +57,10 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						{!!data.nextDate && (
-							<Date
-								className={styles['date-box']}
-								variant='mini'
-								date={data.nextDate}
+						{!!data.difficulty && (
+							<Difficulty
+								className={styles['card-difficulty']}
+								level={data.difficulty}
 							/>
 						)}
 
@@ -76,23 +76,32 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.location?.trim().length && (
+								{!!data.region?.trim().length && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.location}
+										{data.region}
 									</ListItem>
 								)}
 
-								{(!!data.startDate ||
-									!!data.endDate) && (
-									<ListItem
-										className={styles['minor-text']}
-									>
-										<DateRange
-											startDate={data.startDate}
-											endDate={data.endDate}
+								{!!data.categories?.length && (
+									<ListItem>
+										<TagList
+											tags={data.categories.map(
+												(cat) => ({
+													title: cat.name,
+												}),
+											)}
 										/>
+									</ListItem>
+								)}
+
+								{!!data.distance && (
+									<ListItem
+										className={`${styles['minor-text']} ${styles['icon-item']}`}
+									>
+										<Icon name='person-hiking' />
+										{`${data.distance.distance} ${data.distance.units}`}
 									</ListItem>
 								)}
 							</List>
@@ -102,7 +111,6 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 					<SlideMedia
 						asset={data.asset}
 						link={data.link}
-						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>
 			</article>
@@ -110,4 +118,4 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 	},
 );
 
-export default EventCard;
+export default TrailCard;

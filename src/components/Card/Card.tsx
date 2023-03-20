@@ -6,17 +6,17 @@ import { PriceRatingType } from '../PriceScale';
 import { DifficultyLevel } from '../Difficulty';
 import { AssetType } from '../SlideMedia';
 import * as CardTypes from './types';
-import AccommodationCard from './CardTypes/AccommodationCard';
-import AttractionCard from './CardTypes/AttractionCard';
-import BlogCard from './CardTypes/BlogCard';
-import EventCard from './CardTypes/EventCard';
-import MediaGalleryCard from './CardTypes/MediaGalleryCard';
-import NavItemCard from './CardTypes/NavItemCard';
-import OfferCard from './CardTypes/OfferCard';
-import RestaurantCard from './CardTypes/RestaurantCard';
-import SlideCard from './CardTypes/SlideCard';
-import TourCard from './CardTypes/TourCard';
-import TrailCard from './CardTypes/TrailCard';
+import AccommodationCard from './CardVariants/AccommodationCard';
+import AttractionCard from './CardVariants/AttractionCard';
+import BlogCard from './CardVariants/BlogCard';
+import EventCard from './CardVariants/EventCard';
+import MediaGalleryCard from './CardVariants/MediaGalleryCard';
+import NavItemCard from './CardVariants/NavItemCard';
+import OfferCard from './CardVariants/OfferCard';
+import RestaurantCard from './CardVariants/RestaurantCard';
+import SlideCard from './CardVariants/SlideCard';
+import TourCard from './CardVariants/TourCard';
+import TrailCard from './CardVariants/TrailCard';
 import styles from './Card.module.css';
 
 export type CardProps = {
@@ -72,18 +72,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	ref,
 ) {
 	const cardTags: {
-		[Property in CardTypes.CardTypes]:
-			| typeof AccommodationCard
-			| typeof AttractionCard
-			| typeof BlogCard
-			| typeof EventCard
-			| typeof MediaGalleryCard
-			| typeof NavItemCard
-			| typeof OfferCard
-			| typeof RestaurantCard
-			| typeof TourCard
-			| typeof TrailCard
-			| typeof SlideCard;
+		[Property in CardTypes.CardTypes]: React.ElementType;
 	} = {
 		accommodation: AccommodationCard,
 		attraction: AttractionCard,
@@ -97,28 +86,15 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		trails: TrailCard,
 		slides: SlideCard,
 	};
-	const isOfType: {
-		[Property in CardTypes.CardTypes]: boolean;
-	} = {
-		accommodation: false,
-		restaurant: false,
-		attraction: false,
-		tour: false,
-		trails: false,
-		events: false,
-		blogs: false,
-		offers: false,
-		mediagallery: false,
-		nav: false,
-		slides: false,
-	};
 	const classes = getClasses({
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	let Component = cardTags.slides as React.ElementType;
 
-	if (data.primaryCategory) {
+	if (data.feedType !== 'listings') {
+		Component = cardTags[data.feedType];
+	} else if (data.primaryCategory) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
 			const key = k as keyof CardTypes.CategoryMap;
 
@@ -127,25 +103,10 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					(cat) => cat === data.primaryCategory?.id,
 				)
 			) {
-				isOfType[key] = true;
+				Component = cardTags[key];
 			}
 		});
 	}
-
-	if (
-		Object.values(isOfType).every((val) => !val) &&
-		data.feedType !== 'listings'
-	) {
-		isOfType[data.feedType] = true;
-	}
-
-	Object.entries(isOfType).forEach(([key, val]) => {
-		const k = key as keyof typeof cardTags;
-
-		if (val) {
-			Component = cardTags[k] as React.ElementType;
-		}
-	});
 
 	return (
 		<Component

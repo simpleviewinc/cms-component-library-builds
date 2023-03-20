@@ -35,12 +35,11 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 			classes: ['card', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList = [
-			!!data.region?.trim().length,
-			!!data.categories?.length,
-			!!data.yelpRating,
-			!!data.tripadvisorRating,
-		].some((item) => item);
+		const hasDetailList =
+			!!data.region?.trim().length ||
+			!!data.categories?.length ||
+			!!data.yelpRating ||
+			!!data.tripadvisorRating;
 
 		return (
 			<article

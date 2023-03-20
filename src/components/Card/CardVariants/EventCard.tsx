@@ -4,11 +4,12 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia, { AssetType } from '../../SlideMedia';
 import { WrapLink, LinkAsset } from '../../Link';
+import Date from '../../Date';
 import { List, ListItem } from '../../List';
-import OfferDateValid from '../../OfferDateValid';
+import DateRange from '../../DateRange';
 import styles from '../Card.module.css';
 
-export type OfferCardProps = {
+export type EventCardProps = {
 	data: {
 		asset: AssetType;
 		title: string;
@@ -16,15 +17,16 @@ export type OfferCardProps = {
 		location?: string;
 		startDate?: Date;
 		endDate?: Date;
-		sponsored?: boolean;
+		nextDate?: Date;
 		hasTripBuilder?: boolean;
+		sponsored?: boolean;
 	};
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
-	function OfferCard(
+const EventCard = forwardRef<HTMLElement, EventCardProps>(
+	function EventCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
@@ -32,10 +34,10 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 			classes: ['card', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList = [
-			!!data.location?.trim().length,
-			!!data.startDate || !!data.endDate,
-		].some((item) => item);
+		const hasDetailList =
+			!!data.location?.trim().length ||
+			!!data.startDate ||
+			!!data.endDate;
 
 		return (
 			<article
@@ -54,6 +56,14 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
+						{!!data.nextDate && (
+							<Date
+								className={styles['date-box']}
+								variant='mini'
+								date={data.nextDate}
+							/>
+						)}
+
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
@@ -79,7 +89,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 									<ListItem
 										className={styles['minor-text']}
 									>
-										<OfferDateValid
+										<DateRange
 											startDate={data.startDate}
 											endDate={data.endDate}
 										/>
@@ -100,4 +110,4 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 	},
 );
 
-export default OfferCard;
+export default EventCard;

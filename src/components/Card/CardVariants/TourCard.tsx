@@ -1,33 +1,35 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import { CategoryType, DistanceType } from '../types';
+import { CategoryType, RatingType } from '../types';
 import { Text } from '../../Text';
 import SlideMedia, { AssetType } from '../../SlideMedia';
 import { WrapLink, LinkAsset } from '../../Link';
 import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
-import Difficulty, { DifficultyLevel } from '../../Difficulty';
 import Icon from '../../Icon';
+import Image from '../../Image';
 import styles from '../Card.module.css';
 
-export type TrailCardProps = {
+export type TourCardProps = {
 	data: {
 		asset: AssetType;
 		title: string;
 		link?: LinkAsset;
-		difficulty?: keyof typeof DifficultyLevel;
 		region?: string;
 		categories?: CategoryType[];
-		distance?: DistanceType;
+		timeRange?: number;
+		yelpRating?: RatingType;
+		tripadvisorRating?: RatingType;
+		hasTripBuilder?: boolean;
 		sponsored?: boolean;
 	};
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
-	function TrailCard(
+const TourCard = forwardRef<HTMLElement, TourCardProps>(
+	function TourCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
@@ -35,11 +37,12 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 			classes: ['card', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList = [
-			!!data.region?.trim().length,
-			!!data.categories?.length,
-			!!data.distance,
-		].some((item) => item);
+		const hasDetailList =
+			!!data.region?.trim().length ||
+			!!data.categories?.length ||
+			!!data.timeRange ||
+			!!data.yelpRating ||
+			!!data.tripadvisorRating;
 
 		return (
 			<article
@@ -58,13 +61,6 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						{!!data.difficulty && (
-							<Difficulty
-								className={styles['card-difficulty']}
-								level={data.difficulty}
-							/>
-						)}
-
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
@@ -97,12 +93,86 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 									</ListItem>
 								)}
 
-								{!!data.distance && (
+								{!!data.timeRange && (
 									<ListItem
 										className={`${styles['minor-text']} ${styles['icon-item']}`}
 									>
-										<Icon name='person-hiking' />
-										{`${data.distance.distance} ${data.distance.units}`}
+										<Icon
+											name='clock'
+											appearance='regular'
+										/>
+										{`${Math.floor(
+											data.timeRange,
+										)} Hours${
+											data.timeRange -
+												Math.floor(
+													data.timeRange,
+												) >
+												0 &&
+											` ${Math.round(
+												(data.timeRange -
+													Math.floor(
+														data.timeRange,
+													)) *
+													60,
+											)} Mins.`
+										}`}
+									</ListItem>
+								)}
+
+								{!!data.yelpRating && (
+									<ListItem
+										className={
+											styles['yelp-rating']
+										}
+									>
+										<WrapLink
+											link={{
+												url: data.yelpRating
+													.url,
+												target: '_blank',
+											}}
+										>
+											<Image
+												defaultSource={{
+													imageUrl:
+														data.yelpRating
+															.image,
+												}}
+												alt={
+													data.yelpRating.alt
+												}
+											/>
+										</WrapLink>
+									</ListItem>
+								)}
+
+								{!!data.tripadvisorRating && (
+									<ListItem
+										className={styles['ta-rating']}
+									>
+										<WrapLink
+											link={{
+												url: data
+													.tripadvisorRating
+													.url,
+												target: '_blank',
+											}}
+										>
+											<Image
+												defaultSource={{
+													imageUrl:
+														data
+															.tripadvisorRating
+															.image,
+												}}
+												alt={
+													data
+														.tripadvisorRating
+														.alt
+												}
+											/>
+										</WrapLink>
 									</ListItem>
 								)}
 							</List>
@@ -112,6 +182,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 					<SlideMedia
 						asset={data.asset}
 						link={data.link}
+						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>
 			</article>
@@ -119,4 +190,4 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 	},
 );
 
-export default TrailCard;
+export default TourCard;
