@@ -71,29 +71,14 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	},
 	ref,
 ) {
-	const cardTags: {
-		[Property in CardTypes.CardTypes]: React.ElementType;
-	} = {
-		accommodation: AccommodationCard,
-		attraction: AttractionCard,
-		blogs: BlogCard,
-		events: EventCard,
-		mediagallery: MediaGalleryCard,
-		nav: NavItemCard,
-		offers: OfferCard,
-		restaurant: RestaurantCard,
-		tour: TourCard,
-		trails: TrailCard,
-		slides: SlideCard,
-	};
 	const classes = getClasses({
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let Component = cardTags.slides as React.ElementType;
+	let dataType: CardTypes.CardTypes = 'slides';
 
 	if (data.feedType !== 'listings') {
-		Component = cardTags[data.feedType];
+		dataType = data.feedType as CardTypes.CardTypes;
 	} else if (data.primaryCategory) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
 			const key = k as keyof CardTypes.CategoryMap;
@@ -103,20 +88,123 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					(cat) => cat === data.primaryCategory?.id,
 				)
 			) {
-				Component = cardTags[key];
+				dataType = key as CardTypes.CardTypes;
 			}
 		});
 	}
 
-	return (
-		<Component
-			data={data}
-			heading={heading}
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		/>
-	);
+	switch (dataType) {
+		case 'accommodation':
+			return (
+				<AccommodationCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'restaurant':
+			return (
+				<RestaurantCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'attraction':
+			return (
+				<AttractionCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'tour':
+			return (
+				<TourCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'trails':
+			return (
+				<TrailCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'events':
+			return (
+				<EventCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'blogs':
+			return (
+				<BlogCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'offers':
+			return (
+				<OfferCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'mediagallery':
+			return (
+				<MediaGalleryCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		case 'nav':
+			return (
+				<NavItemCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+		default:
+			return (
+				<SlideCard
+					data={data}
+					heading={heading}
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				/>
+			);
+	}
 });
 
 export default Card;
