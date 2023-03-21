@@ -27,6 +27,7 @@ describe('SlideMedia', () => {
 		render(
 			<SlideMedia
 				asset={asset}
+				type='image'
 				data-testid='test-slide-media'
 			/>,
 		);
@@ -43,6 +44,7 @@ describe('SlideMedia', () => {
 		render(
 			<SlideMedia
 				asset={asset}
+				type='image'
 				data-testid='test-slide-media'
 				link={link}
 			/>,
@@ -58,10 +60,8 @@ describe('SlideMedia', () => {
 	it('renders a play button', () => {
 		render(
 			<SlideMedia
-				asset={{
-					...asset,
-					isVideo: true,
-				}}
+				asset={asset}
+				type='video'
 				data-testid='test-slide-media'
 			/>,
 		);
@@ -78,6 +78,7 @@ describe('SlideMedia', () => {
 		render(
 			<SlideMedia
 				asset={asset}
+				type='image'
 				data-testid='test-slide-media'
 				hasTripBuilder
 			/>,
@@ -97,6 +98,7 @@ describe('SlideMedia', () => {
 		render(
 			<SlideMedia
 				asset={asset}
+				type='image'
 				data-testid='test-slide-media'
 				hasTripBuilder
 			/>,

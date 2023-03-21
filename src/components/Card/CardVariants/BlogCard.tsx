@@ -1,23 +1,16 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import { CategoryType } from '../types';
+import { DataType } from '../types';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
-import Date from '../../Date';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
+// eslint-disable-next-line import/no-named-default
+import { default as SVDate } from '../../Date';
 import styles from '../Card.module.css';
 
 export type BlogCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		primaryCategory?: CategoryType;
-		publishDate?: Date;
-		description?: string;
-		sponsored?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -38,7 +31,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -50,12 +43,14 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
 						<header className={styles['card-header']}>
-							{!!data.primaryCategory && (
+							{!!data.cats?.length && (
 								<Text
 									as='span'
 									className={styles['minor-text']}
 								>
-									{data.primaryCategory.name}
+									{data.cats
+										.map((cat) => cat.title)
+										.join(', ')}
 								</Text>
 							)}
 
@@ -70,23 +65,28 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 							</Text>
 
 							{!!data.publishDate && (
-								<Date
+								<SVDate
 									className={styles['minor-text']}
-									date={data.publishDate}
+									date={new Date(data.publishDate)}
 									format='MMM d yyyy'
 								/>
 							)}
 						</header>
 
-						{!!data.description?.trim().length && (
+						{!!data.teaser?.trim().length && (
 							<Text className={styles.description}>
-								{data.description}
+								{data.teaser}
 							</Text>
 						)}
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 					/>
 				</div>

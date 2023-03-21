@@ -184,7 +184,8 @@
 
 	:where(
 			.card .yelp-rating :global(.image),
-			.card .ta-rating :global(.image)
+			.card .ta-rating :global(.image),
+			.card .rating :global(.image)
 		) {
 		width: auto;
 		background: none;
@@ -195,7 +196,8 @@
 		max-height: 0.9375rem;
 	}
 
-	:where(.card .ta-rating :global(.image)) {
+	:where(.card .ta-rating :global(.image)),
+	:where(.card .rating :global(.image)) {
 		max-height: 1rem;
 	}
 

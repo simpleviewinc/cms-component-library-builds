@@ -1,27 +1,17 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import { CategoryType, RatingType } from '../types';
+import { DataType } from '../types';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
 import Image from '../../Image';
 import styles from '../Card.module.css';
 
 export type AttractionCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		region?: string;
-		categories?: CategoryType[];
-		yelpRating?: RatingType;
-		tripadvisorRating?: RatingType;
-		sponsored?: boolean;
-		hasTripBuilder?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -36,10 +26,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region?.trim().length ||
-			!!data.categories?.length ||
-			!!data.yelpRating ||
-			!!data.tripadvisorRating;
+			!!data.region || !!data.subcats?.length || !!data.rating;
 
 		return (
 			<article
@@ -47,7 +34,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -70,77 +57,41 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.region?.trim().length && (
+								{!!data.region && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.region}
+										{data.region.title}
 									</ListItem>
 								)}
 
-								{!!data.categories?.length && (
+								{!!data.subcats?.length && (
 									<ListItem>
 										<TagList
-											tags={data.categories.map(
+											tags={data.subcats.map(
 												(cat) => ({
-													title: cat.name,
+													title: cat.title,
 												}),
 											)}
 										/>
 									</ListItem>
 								)}
 
-								{!!data.yelpRating && (
-									<ListItem
-										className={
-											styles['yelp-rating']
-										}
-									>
+								{!!data.rating && (
+									<ListItem className={styles.rating}>
 										<WrapLink
 											link={{
-												url: data.yelpRating
-													.url,
+												url: data.rating.link,
 												target: '_blank',
 											}}
 										>
 											<Image
 												defaultSource={{
 													imageUrl:
-														data.yelpRating
+														data.rating
 															.image,
 												}}
-												alt={
-													data.yelpRating.alt
-												}
-											/>
-										</WrapLink>
-									</ListItem>
-								)}
-
-								{!!data.tripadvisorRating && (
-									<ListItem
-										className={styles['ta-rating']}
-									>
-										<WrapLink
-											link={{
-												url: data
-													.tripadvisorRating
-													.url,
-												target: '_blank',
-											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data
-															.tripadvisorRating
-															.image,
-												}}
-												alt={
-													data
-														.tripadvisorRating
-														.alt
-												}
+												alt={`${data.rating.rating} star rating`}
 											/>
 										</WrapLink>
 									</ListItem>
@@ -150,7 +101,12 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>

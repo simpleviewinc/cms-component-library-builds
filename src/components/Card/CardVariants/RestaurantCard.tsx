@@ -2,28 +2,17 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import { CategoryType, RatingType } from '../types';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import { DataType } from '../types';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import Tag from '../../Tag';
 import { List, ListItem } from '../../List';
 import Image from '../../Image';
-import PriceScale, { PriceRatingType } from '../../PriceScale';
+import PriceScale from '../../PriceScale';
 import styles from '../Card.module.css';
 
 export type RestaurantCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		hasTripBuilder?: boolean;
-		link?: LinkAsset;
-		sponsored?: boolean;
-		region?: string;
-		primaryCategory?: CategoryType;
-		yelpRating?: RatingType;
-		tripadvisorRating?: RatingType;
-		priceLevel?: PriceRatingType;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -38,10 +27,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region?.trim().length ||
-			!!data.yelpRating ||
-			!!data.tripadvisorRating ||
-			!!data.priceLevel;
+			!!data.region || !!data.rating || !!data.price;
 
 		return (
 			<article
@@ -49,7 +35,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -60,10 +46,10 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						{!!data.primaryCategory && (
+						{!!data.primary_cat && (
 							<Tag
 								className={styles['card-tag']}
-								title={data.primaryCategory.name}
+								title={data.primary_cat.title}
 							/>
 						)}
 
@@ -79,74 +65,38 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.region?.trim().length && (
+								{!!data.region && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.region}
+										{data.region.title}
 									</ListItem>
 								)}
 
-								{!!data.yelpRating && (
-									<ListItem
-										className={
-											styles['yelp-rating']
-										}
-									>
+								{!!data.rating && (
+									<ListItem className={styles.rating}>
 										<WrapLink
 											link={{
-												url: data.yelpRating
-													.url,
+												url: data.rating.link,
 												target: '_blank',
 											}}
 										>
 											<Image
 												defaultSource={{
 													imageUrl:
-														data.yelpRating
+														data.rating
 															.image,
 												}}
-												alt={
-													data.yelpRating.alt
-												}
+												alt={`${data.rating.rating} star rating`}
 											/>
 										</WrapLink>
 									</ListItem>
 								)}
 
-								{!!data.tripadvisorRating && (
-									<ListItem
-										className={styles['ta-rating']}
-									>
-										<WrapLink
-											link={{
-												url: data
-													.tripadvisorRating
-													.url,
-												target: '_blank',
-											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data
-															.tripadvisorRating
-															.image,
-												}}
-												alt={
-													data
-														.tripadvisorRating
-														.alt
-												}
-											/>
-										</WrapLink>
-									</ListItem>
-								)}
-
-								{!!data.priceLevel && (
+								{!!data.price && (
 									<ListItem>
 										<PriceScale
-											level={data.priceLevel}
+											level={data.price.value}
 										/>
 									</ListItem>
 								)}
@@ -155,7 +105,12 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>

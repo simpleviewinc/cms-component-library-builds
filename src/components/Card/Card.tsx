@@ -1,10 +1,6 @@
 import React, { forwardRef } from 'react';
-import { getClasses } from '../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../types/shared';
-import { LinkAsset } from '../Link';
-import { PriceRatingType } from '../PriceScale';
-import { DifficultyLevel } from '../Difficulty';
-import { AssetType } from '../SlideMedia';
+import { getClasses } from '../../lib/componentLib';
 import * as CardTypes from './types';
 import AccommodationCard from './CardVariants/AccommodationCard';
 import AttractionCard from './CardVariants/AttractionCard';
@@ -23,33 +19,7 @@ export type CardProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
 	 */
-	data: {
-		[index: string]: any;
-		title: string;
-		asset: AssetType;
-		feedType: CardTypes.FeedTypes;
-		recid?: string | number;
-		sponsored?: boolean;
-		link?: LinkAsset;
-		description?: string;
-		primaryCategory?: CardTypes.CategoryType;
-		categories?: CardTypes.CategoryType[];
-		region?: string;
-		priceLevel?: PriceRatingType;
-		startDate?: Date;
-		endDate?: Date;
-		nextDate?: Date;
-		publishDate?: Date;
-		location?: string;
-		timeRange?: number;
-		difficulty?: keyof typeof DifficultyLevel;
-		distance?: CardTypes.DistanceType;
-		hasTripBuilder?: boolean;
-		hasYelp?: boolean;
-		hasTripadvisor?: boolean;
-		yelpRating?: CardTypes.RatingType;
-		tripadvisorRating?: CardTypes.RatingType;
-	};
+	data: CardTypes.DataType;
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
@@ -75,17 +45,17 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let dataType: CardTypes.CardTypes = 'slides';
+	let dataType: CardTypes.CardTypes = 'slide';
 
-	if (data.feedType !== 'listings') {
-		dataType = data.feedType as CardTypes.CardTypes;
-	} else if (data.primaryCategory) {
+	if (data.type !== 'listing') {
+		dataType = data.type as CardTypes.CardTypes;
+	} else if (data.primary_cat) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
 			const key = k as keyof CardTypes.CategoryMap;
 
 			if (
 				listingsCategoryMap[key].some(
-					(cat) => cat === data.primaryCategory?.id,
+					(cat) => cat === data.primary_cat?.id,
 				)
 			) {
 				dataType = key as CardTypes.CardTypes;
@@ -134,7 +104,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{...otherProps}
 				/>
 			);
-		case 'trails':
+		case 'trail':
 			return (
 				<TrailCard
 					data={data}
@@ -144,7 +114,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{...otherProps}
 				/>
 			);
-		case 'events':
+		case 'event':
 			return (
 				<EventCard
 					data={data}
@@ -154,7 +124,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{...otherProps}
 				/>
 			);
-		case 'blogs':
+		case 'blog':
 			return (
 				<BlogCard
 					data={data}
@@ -164,7 +134,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{...otherProps}
 				/>
 			);
-		case 'offers':
+		case 'offer':
 			return (
 				<OfferCard
 					data={data}
@@ -184,7 +154,7 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					{...otherProps}
 				/>
 			);
-		case 'nav':
+		case 'navItem':
 			return (
 				<NavItemCard
 					data={data}

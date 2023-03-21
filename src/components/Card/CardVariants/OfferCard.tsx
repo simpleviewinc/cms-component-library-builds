@@ -1,24 +1,16 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
+import { DataType } from '../types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Card.module.css';
 
 export type OfferCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		location?: string;
-		startDate?: Date;
-		endDate?: Date;
-		sponsored?: boolean;
-		hasTripBuilder?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -33,7 +25,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.location?.trim().length ||
+			!!data.listings?.length ||
 			!!data.startDate ||
 			!!data.endDate;
 
@@ -43,7 +35,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -66,11 +58,16 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.location?.trim().length && (
+								{!!data.listings?.length && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.location}
+										{data.listings
+											.map(
+												(listing) =>
+													listing.title,
+											)
+											.join(', ')}
 									</ListItem>
 								)}
 
@@ -80,8 +77,20 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 										className={styles['minor-text']}
 									>
 										<OfferDateValid
-											startDate={data.startDate}
-											endDate={data.endDate}
+											startDate={
+												data.startDate
+													? new Date(
+															data.startDate,
+													  )
+													: undefined
+											}
+											endDate={
+												data.endDate
+													? new Date(
+															data.endDate,
+													  )
+													: undefined
+											}
 										/>
 									</ListItem>
 								)}
@@ -90,7 +99,12 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>

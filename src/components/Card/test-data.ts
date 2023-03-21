@@ -1,0 +1,330 @@
+import { DataType } from './types';
+
+export const accommodation: DataType = {
+	recid: 1,
+	type: 'listing',
+	title: 'Hilton El Conquistador Golf Resort and Spa',
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
+	},
+	link: { url: '/listing/hilton-el-conquistador-golf-resort-spa/1' },
+	primary_cat: {
+		id: 1,
+		title: 'Accommodation',
+	},
+	subcats: [
+		{
+			id: 1,
+			title: 'Hotel Resort',
+		},
+	],
+	region: {
+		id: 1,
+		title: 'Oro Valley',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Hotel_Review-g60950-d74588-Reviews-El_Conquistador_Tucson_A_Hilton_Resort-Tucson_Arizona.html',
+		rating: 4.5,
+		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
+	},
+};
+
+export const restaurant: DataType = {
+	recid: 2,
+	type: 'listing',
+	title: 'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
+	link: { url: '/listing/contigo-latin-kitchen/2' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	primary_cat: {
+		id: 2,
+		title: 'Restaurants',
+	},
+	subcats: [
+		{
+			id: 2,
+			title: 'Latin American',
+		},
+	],
+	region: {
+		id: 2,
+		title: 'Eastside',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
+		rating: 3.5,
+		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+	},
+	price: {
+		value: 3,
+		text: '$$$',
+	},
+};
+
+export const attraction: DataType = {
+	recid: 3,
+	type: 'listing',
+	title: 'Topgolf',
+	link: { url: '/listing/topgolf/3' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1550707227-6140ec0a5044?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2748&q=80',
+	},
+	primary_cat: {
+		id: 3,
+		title: 'Attraction',
+	},
+	subcats: [
+		{
+			id: 3,
+			title: 'Golf',
+		},
+		{
+			id: 4,
+			title: 'Sports',
+		},
+		{
+			id: 5,
+			title: 'Entertainment',
+		},
+		{
+			id: 6,
+			title: 'Family Friendly',
+		},
+		{
+			id: 7,
+			title: 'Nightlife',
+		},
+	],
+	region: {
+		id: 3,
+		title: 'Marana',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
+		rating: 3.5,
+		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+	},
+};
+
+export const tour: DataType = {
+	recid: 4,
+	type: 'listing',
+	title: 'Mexican Food Tour',
+	link: { url: '/listing/mexican-food-tour/4' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	primary_cat: {
+		id: 4,
+		title: 'Tour',
+	},
+	subcats: [
+		{
+			id: 10,
+			title: 'Food',
+		},
+		{
+			id: 11,
+			title: 'Bike Friendly',
+		},
+		{
+			id: 12,
+			title: 'Family Friendly',
+		},
+	],
+	region: {
+		id: 4,
+		title: 'Tucson',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
+		rating: 3.5,
+		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+	},
+	time_range: '3 Hours and 30 Mins.',
+};
+
+export const event: DataType = {
+	recid: 1,
+	type: 'event',
+	title: 'The 1975 At Their Very Best Featuring Phoebe Bridgers',
+	link: {
+		url: '/event/the-1975-at-their-very-best-featuring-phoebe-bridgers/1',
+	},
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	cat: {
+		id: 4,
+		title: 'Concerts',
+	},
+	venue: {
+		id: 4,
+		title: 'Tucson Music Hall',
+	},
+	nextDate: '2023-02-13T21:00:41.525Z',
+	startDate: '2023-02-13T21:00:41.525Z',
+	endDate: '2023-02-15T21:00:41.525Z',
+	tickets_link:
+		'https://www.ticketmaster.com/the-1975-at-their-very-best-featuring-phoebe-bridgers-tucson-arizona-02-13-2023/event/1C0057E1E1E5E1E1',
+};
+
+export const blog: DataType = {
+	recid: 1,
+	type: 'blog',
+	title: '11 Best Brunch Spots Around Tucson Eastside',
+	link: {
+		url: '/blog/post/11-best-brunch-spots-around-tucson-eastside',
+	},
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	cats: [
+		{
+			id: 4,
+			title: 'Food & Dining',
+		},
+		{
+			id: 5,
+			title: 'Lifestyle',
+		},
+	],
+	publishDate: '2023-02-13T21:00:41.525Z',
+	teaser: "I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+};
+
+export const trail: DataType = {
+	recid: 1,
+	type: 'trail',
+	title: 'Romero Pools',
+	link: { url: '/trails/romero-pools/1' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1580802524170-eea4c13b6c5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	difficulty: 'moderate',
+	tags: [
+		{
+			id: 4,
+			title: 'Hiking',
+		},
+		{
+			id: 5,
+			title: 'Dog Friendly',
+		},
+		{
+			id: 6,
+			title: 'Kid Friendly',
+		},
+		{
+			id: 7,
+			title: 'Waterfall',
+		},
+		{
+			id: 8,
+			title: 'Free',
+		},
+	],
+	region: {
+		id: 1,
+		title: 'Oro Valley',
+	},
+	distance: '2.5 Miles',
+};
+
+export const offer: DataType = {
+	recid: 1,
+	type: 'offer',
+	title: 'Kids Eat Free On Mondays',
+	link: { url: '/coupon/kids-eat-free-on-mondays/1' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1533777419517-3e4017e2e15a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
+	},
+	startDate: '2023-02-13T21:00:41.525Z',
+	endDate: '2023-02-15T21:00:41.525Z',
+	region: {
+		id: 1,
+		title: 'Oro Valley',
+	},
+	listings: [
+		{
+			id: 20,
+			title: 'Applebees',
+		},
+	],
+};
+
+export const navItem: DataType = {
+	recid: 1,
+	type: 'navItem',
+	title: 'Things To Do',
+	link: { url: '/things-to-do' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1470565931308-9bdbacb80c60?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2976&q=80',
+	},
+};
+
+export const video: DataType = {
+	recid: 1,
+	type: 'slide',
+	title: '11 Best Brunch Spots Around Tucson Eastside',
+	subtitle: 'Food & Dining',
+	link: {
+		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
+	},
+	asset: {
+		type: 'video',
+		videourl: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
+		thumbnail:
+			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+};
+
+export const slide: DataType = {
+	recid: 1,
+	type: 'slide',
+	title: '11 Best Brunch Spots Around Tucson Eastside',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	link: {
+		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
+	},
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+};
+
+export const mediaGallery: DataType = {
+	recid: 1,
+	type: 'mediagallery',
+	title: 'Media Gallery Title',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	credit: 'Lamar Jackson',
+	link: { url: '/media-gallery/album/1' },
+	asset: {
+		type: 'image',
+		thumbnail:
+			'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+};

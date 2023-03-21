@@ -1,27 +1,17 @@
 import React, { forwardRef } from 'react';
+import { DataType } from '../types';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import { CategoryType, RatingType } from '../types';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import Tag from '../../Tag';
 import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import styles from '../Card.module.css';
 
 export type AccommodationCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		hasTripBuilder?: boolean;
-		link?: LinkAsset;
-		sponsored?: boolean;
-		region?: string;
-		primaryCategory?: CategoryType;
-		yelpRating?: RatingType;
-		tripadvisorRating?: RatingType;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -37,10 +27,7 @@ const AccommodationCard = forwardRef<
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const hasDetailList =
-		!!data.primaryCategory ||
-		!!data.yelpRating ||
-		!!data.tripadvisorRating;
+	const hasDetailList = !!data.primary_cat || !!data.rating;
 
 	return (
 		<article
@@ -48,7 +35,7 @@ const AccommodationCard = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			{!!data.sponsored && (
+			{!!data.isDTN && (
 				<Text
 					as='span'
 					className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -62,7 +49,7 @@ const AccommodationCard = forwardRef<
 					{!!data.region && (
 						<Tag
 							className={styles['card-tag']}
-							title={data.region}
+							title={data.region.title}
 						/>
 					)}
 
@@ -78,58 +65,28 @@ const AccommodationCard = forwardRef<
 
 					{hasDetailList && (
 						<List className={styles['card-list']}>
-							{!!data.primaryCategory && (
+							{!!data.primary_cat && (
 								<ListItem
 									className={styles['minor-text']}
 								>
-									{data.primaryCategory.name}
+									{data.primary_cat.title}
 								</ListItem>
 							)}
 
-							{!!data.yelpRating && (
-								<ListItem
-									className={styles['yelp-rating']}
-								>
+							{!!data.rating && (
+								<ListItem className={styles.rating}>
 									<WrapLink
 										link={{
-											url: data.yelpRating.url,
+											url: data.rating.link,
 											target: '_blank',
 										}}
 									>
 										<Image
 											defaultSource={{
 												imageUrl:
-													data.yelpRating
-														.image,
+													data.rating.image,
 											}}
-											alt={data.yelpRating.alt}
-										/>
-									</WrapLink>
-								</ListItem>
-							)}
-
-							{!!data.tripadvisorRating && (
-								<ListItem
-									className={styles['ta-rating']}
-								>
-									<WrapLink
-										link={{
-											url: data.tripadvisorRating
-												.url,
-											target: '_blank',
-										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data
-														.tripadvisorRating
-														.image,
-											}}
-											alt={
-												data.tripadvisorRating
-													.alt
-											}
+											alt={`${data.rating.rating} star rating`}
 										/>
 									</WrapLink>
 								</ListItem>
@@ -139,7 +96,12 @@ const AccommodationCard = forwardRef<
 				</div>
 
 				<SlideMedia
-					asset={data.asset}
+					asset={{
+						defaultSource: {
+							imageUrl: data.asset.thumbnail,
+						},
+					}}
+					type={data.asset.type}
 					link={data.link}
 					hasTripBuilder={data.hasTripBuilder}
 				/>

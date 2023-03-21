@@ -1,10 +1,10 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import { CategoryType, RatingType } from '../types';
+import { DataType } from '../types';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
 import Icon from '../../Icon';
@@ -12,18 +12,7 @@ import Image from '../../Image';
 import styles from '../Card.module.css';
 
 export type TourCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		region?: string;
-		categories?: CategoryType[];
-		timeRange?: number;
-		yelpRating?: RatingType;
-		tripadvisorRating?: RatingType;
-		hasTripBuilder?: boolean;
-		sponsored?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -38,11 +27,10 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region?.trim().length ||
-			!!data.categories?.length ||
-			!!data.timeRange ||
-			!!data.yelpRating ||
-			!!data.tripadvisorRating;
+			!!data.region ||
+			!!data.subcats?.length ||
+			!!data.time_range ||
+			!!data.rating;
 
 		return (
 			<article
@@ -50,7 +38,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -73,27 +61,27 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.region?.trim().length && (
+								{!!data.region && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.region}
+										{data.region.title}
 									</ListItem>
 								)}
 
-								{!!data.categories?.length && (
+								{!!data.subcats?.length && (
 									<ListItem>
 										<TagList
-											tags={data.categories.map(
+											tags={data.subcats.map(
 												(cat) => ({
-													title: cat.name,
+													title: cat.title,
 												}),
 											)}
 										/>
 									</ListItem>
 								)}
 
-								{!!data.timeRange && (
+								{!!data.time_range && (
 									<ListItem
 										className={`${styles['minor-text']} ${styles['icon-item']}`}
 									>
@@ -101,76 +89,25 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 											name='clock'
 											appearance='regular'
 										/>
-										{`${Math.floor(
-											data.timeRange,
-										)} Hours${
-											data.timeRange -
-												Math.floor(
-													data.timeRange,
-												) >
-												0 &&
-											` ${Math.round(
-												(data.timeRange -
-													Math.floor(
-														data.timeRange,
-													)) *
-													60,
-											)} Mins.`
-										}`}
+										{data.time_range}
 									</ListItem>
 								)}
 
-								{!!data.yelpRating && (
-									<ListItem
-										className={
-											styles['yelp-rating']
-										}
-									>
+								{!!data.rating && (
+									<ListItem className={styles.rating}>
 										<WrapLink
 											link={{
-												url: data.yelpRating
-													.url,
+												url: data.rating.link,
 												target: '_blank',
 											}}
 										>
 											<Image
 												defaultSource={{
 													imageUrl:
-														data.yelpRating
+														data.rating
 															.image,
 												}}
-												alt={
-													data.yelpRating.alt
-												}
-											/>
-										</WrapLink>
-									</ListItem>
-								)}
-
-								{!!data.tripadvisorRating && (
-									<ListItem
-										className={styles['ta-rating']}
-									>
-										<WrapLink
-											link={{
-												url: data
-													.tripadvisorRating
-													.url,
-												target: '_blank',
-											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data
-															.tripadvisorRating
-															.image,
-												}}
-												alt={
-													data
-														.tripadvisorRating
-														.alt
-												}
+												alt={`${data.rating.rating} star rating`}
 											/>
 										</WrapLink>
 									</ListItem>
@@ -180,7 +117,12 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>

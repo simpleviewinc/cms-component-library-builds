@@ -1,4 +1,6 @@
-import { ExternalLinkUrl } from '../Link';
+import { ExternalLinkUrl, LinkAsset } from '../Link';
+import { DifficultyLevel } from '../Difficulty';
+import { PriceRatingType } from '../PriceScale';
 
 export type CategoryMap = {
 	accommodation: number[];
@@ -9,7 +11,7 @@ export type CategoryMap = {
 
 export type CategoryType = {
 	id: number;
-	name: string;
+	title: string;
 };
 
 export type CardTypes =
@@ -17,25 +19,62 @@ export type CardTypes =
 	| 'restaurant'
 	| 'attraction'
 	| 'tour'
-	| 'trails'
-	| 'events'
-	| 'blogs'
-	| 'offers'
+	| 'trail'
+	| 'event'
+	| 'blog'
+	| 'offer'
 	| 'mediagallery'
-	| 'nav'
-	| 'slides';
+	| 'navItem'
+	| 'slide';
 
 export type FeedTypes =
 	| Exclude<CardTypes, keyof CategoryMap>
 	| 'listings';
 
 export type RatingType = {
+	link: ExternalLinkUrl;
+	rating: number;
 	image: string;
-	url: ExternalLinkUrl;
-	alt?: string;
 };
 
-export type DistanceType = {
-	distance: number;
-	units: 'Miles' | 'Km';
+export type AssetType = {
+	type: 'image' | 'video';
+	thumbnail: string;
+	videourl?: string;
+};
+
+export type DataType = {
+	[index: string]: any;
+	asset: AssetType;
+	type: Exclude<CardTypes, keyof CategoryMap> | 'listing';
+	title: string;
+	recid?: number;
+	subtitle?: string;
+	link?: LinkAsset;
+	cat?: CategoryType;
+	primary_cat?: CategoryType;
+	cats?: CategoryType[];
+	subcats?: CategoryType[];
+	venue?: CategoryType;
+	region?: CategoryType;
+	nextDate?: string;
+	startDate?: string;
+	endDate?: string;
+	publishDate?: string;
+	teaser?: string;
+	description?: string;
+	tickets_link?: string;
+	rating?: RatingType;
+	price?: {
+		value: PriceRatingType;
+		text?: string;
+	};
+	difficulty?: keyof typeof DifficultyLevel;
+	distance?: string;
+	time_range?: string;
+	tags?: CategoryType[];
+	listings?: CategoryType[];
+	credit?: string;
+	hasTripBuilder?: boolean;
+	isDTN?: boolean;
 };

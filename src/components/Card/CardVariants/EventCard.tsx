@@ -1,26 +1,18 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
+import { DataType } from '../types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
-import Date from '../../Date';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
+// eslint-disable-next-line import/no-named-default
+import { default as SVDate } from '../../Date';
 import { List, ListItem } from '../../List';
 import DateRange from '../../DateRange';
 import styles from '../Card.module.css';
 
 export type EventCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		location?: string;
-		startDate?: Date;
-		endDate?: Date;
-		nextDate?: Date;
-		hasTripBuilder?: boolean;
-		sponsored?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -35,9 +27,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.location?.trim().length ||
-			!!data.startDate ||
-			!!data.endDate;
+			!!data.venue || !!data.startDate || !!data.endDate;
 
 		return (
 			<article
@@ -45,7 +35,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -57,10 +47,10 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
 						{!!data.nextDate && (
-							<Date
+							<SVDate
 								className={styles['date-box']}
 								variant='mini'
-								date={data.nextDate}
+								date={new Date(data.nextDate)}
 							/>
 						)}
 
@@ -76,11 +66,11 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.location?.trim().length && (
+								{!!data.venue && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.location}
+										{data.venue.title}
 									</ListItem>
 								)}
 
@@ -90,8 +80,20 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 										className={styles['minor-text']}
 									>
 										<DateRange
-											startDate={data.startDate}
-											endDate={data.endDate}
+											startDate={
+												data.startDate
+													? new Date(
+															data.startDate,
+													  )
+													: undefined
+											}
+											endDate={
+												data.endDate
+													? new Date(
+															data.endDate,
+													  )
+													: undefined
+											}
 										/>
 									</ListItem>
 								)}
@@ -100,7 +102,12 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>

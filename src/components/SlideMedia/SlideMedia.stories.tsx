@@ -46,9 +46,7 @@ WithTripBuilder.args = {
 
 export const Video = Template.bind({});
 Video.args = {
-	asset: {
-		...asset,
-		isVideo: true,
-	},
+	asset,
+	type: 'video',
 	link,
 };

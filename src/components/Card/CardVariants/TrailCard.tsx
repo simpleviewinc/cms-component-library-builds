@@ -1,27 +1,18 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import { CategoryType, DistanceType } from '../types';
+import { DataType } from '../types';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
-import Difficulty, { DifficultyLevel } from '../../Difficulty';
+import Difficulty from '../../Difficulty';
 import Icon from '../../Icon';
 import styles from '../Card.module.css';
 
 export type TrailCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		difficulty?: keyof typeof DifficultyLevel;
-		region?: string;
-		categories?: CategoryType[];
-		distance?: DistanceType;
-		sponsored?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -36,9 +27,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region?.trim().length ||
-			!!data.categories?.length ||
-			!!data.distance;
+			!!data.region || !!data.tags?.length || !!data.distance;
 
 		return (
 			<article
@@ -46,7 +35,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -76,20 +65,20 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['card-list']}>
-								{!!data.region?.trim().length && (
+								{!!data.region && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.region}
+										{data.region.title}
 									</ListItem>
 								)}
 
-								{!!data.categories?.length && (
+								{!!data.tags?.length && (
 									<ListItem>
 										<TagList
-											tags={data.categories.map(
-												(cat) => ({
-													title: cat.name,
+											tags={data.tags.map(
+												(tag) => ({
+													title: tag.title,
 												}),
 											)}
 										/>
@@ -101,7 +90,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 										className={`${styles['minor-text']} ${styles['icon-item']}`}
 									>
 										<Icon name='person-hiking' />
-										{`${data.distance.distance} ${data.distance.units}`}
+										{data.distance}
 									</ListItem>
 								)}
 							</List>
@@ -109,7 +98,12 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 					/>
 				</div>

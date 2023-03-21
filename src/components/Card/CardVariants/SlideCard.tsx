@@ -1,19 +1,14 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
+import { DataType } from '../types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia, { AssetType } from '../../SlideMedia';
-import { WrapLink, LinkAsset } from '../../Link';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
 
 export type SlideCardProps = {
-	data: {
-		asset: AssetType;
-		title: string;
-		link?: LinkAsset;
-		description?: string;
-		sponsored?: boolean;
-	};
+	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -34,7 +29,7 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				{!!data.sponsored && (
+				{!!data.isDTN && (
 					<Text
 						as='span'
 						className={`${styles['minor-text']} ${styles.sponsored}`}
@@ -63,7 +58,12 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 					</div>
 
 					<SlideMedia
-						asset={data.asset}
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
 						link={data.link}
 					/>
 				</div>
