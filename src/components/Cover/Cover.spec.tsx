@@ -3,7 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Cover from './Cover';
-import * as testData from './test-data';
+import * as testData from '../../utils/test-data';
 import styles from './Cover.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 

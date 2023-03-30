@@ -1,4 +1,4 @@
-import { DataType } from './types';
+import { DataType } from '../types/data-types';
 
 export const accommodation: DataType = {
 	recid: 1,

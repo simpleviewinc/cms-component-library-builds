@@ -1,7 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Card, { CardProps } from './Card';
-import * as testData from './test-data';
+import * as testData from '../../utils/test-data';
 
 export default {
 	title: 'Card',

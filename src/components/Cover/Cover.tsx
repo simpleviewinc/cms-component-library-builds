@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as CoverTypes from './types';
+import * as DataTypes from '../../types/data-types';
 import AccommodationCover from './CoverVariants/AccommodationCover';
 import AttractionCover from './CoverVariants/AttractionCover';
 import BlogCover from './CoverVariants/BlogCover';
@@ -19,11 +19,11 @@ export type CoverProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
 	 */
-	data: CoverTypes.DataType;
+	data: DataTypes.DataType;
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: CoverTypes.CategoryMap;
+	listingsCategoryMap: DataTypes.CategoryMap;
 	/**
 	 * Determines the heading tag in the card's content section.
 	 */
@@ -45,20 +45,20 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 		classes: ['cover', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let dataType: CoverTypes.CoverTypes = 'slide';
+	let dataType: DataTypes.VariantTypes = 'slide';
 
 	if (data.type !== 'listing') {
-		dataType = data.type as CoverTypes.CoverTypes;
+		dataType = data.type as DataTypes.VariantTypes;
 	} else if (data.primary_cat) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof CoverTypes.CategoryMap;
+			const key = k as keyof DataTypes.CategoryMap;
 
 			if (
 				listingsCategoryMap[key].some(
 					(cat) => cat === data.primary_cat?.id,
 				)
 			) {
-				dataType = key as CoverTypes.CoverTypes;
+				dataType = key as DataTypes.VariantTypes;
 			}
 		});
 	}

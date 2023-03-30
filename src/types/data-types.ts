@@ -1,6 +1,6 @@
-import { ExternalLinkUrl, LinkAsset } from '../Link';
-import { DifficultyLevel } from '../Difficulty';
-import { PriceRatingType } from '../PriceScale';
+import { ExternalLinkUrl, LinkAsset } from '../components/Link';
+import { DifficultyLevel } from '../components/Difficulty';
+import { PriceRatingType } from '../components/PriceScale';
 
 export type CategoryMap = {
 	accommodation: number[];
@@ -14,7 +14,7 @@ export type CategoryType = {
 	title: string;
 };
 
-export type CoverTypes =
+export type VariantTypes =
 	| 'accommodation'
 	| 'restaurant'
 	| 'attraction'
@@ -28,7 +28,7 @@ export type CoverTypes =
 	| 'slide';
 
 export type FeedTypes =
-	| Exclude<CoverTypes, keyof CategoryMap>
+	| Exclude<VariantTypes, keyof CategoryMap>
 	| 'listings';
 
 export type RatingType = {
@@ -46,7 +46,7 @@ export type AssetType = {
 export type DataType = {
 	[index: string]: any;
 	asset: AssetType;
-	type: Exclude<CoverTypes, keyof CategoryMap> | 'listing';
+	type: Exclude<VariantTypes, keyof CategoryMap> | 'listing';
 	title: string;
 	recid?: number;
 	subtitle?: string;

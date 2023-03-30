@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../types';
+import { DataType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
