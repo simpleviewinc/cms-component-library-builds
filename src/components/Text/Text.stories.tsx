@@ -4,7 +4,7 @@ import React from 'react';
 import Text from './Text';
 
 export default {
-	title: 'Text',
+	title: 'Components/Atoms/Text',
 	component: Text,
 } as ComponentMeta<typeof Text>;
 

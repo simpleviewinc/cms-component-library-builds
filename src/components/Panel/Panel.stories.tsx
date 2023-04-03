@@ -58,7 +58,7 @@ const dummyData = {
 };
 
 export default {
-	title: 'Panel',
+	title: 'Components/Layouts/Panel',
 	component: Panel,
 } as ComponentMeta<typeof Panel>;
 

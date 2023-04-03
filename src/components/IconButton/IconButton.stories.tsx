@@ -55,7 +55,7 @@ function markup(
 }
 
 export default {
-	title: 'Icon Button',
+	title: 'Components/Molecules/IconButton',
 	component: IconButton,
 } as ComponentMeta<typeof IconButton>;
 

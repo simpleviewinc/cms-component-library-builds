@@ -4,7 +4,7 @@ import React from 'react';
 import Tag from './Tag';
 
 export default {
-	title: 'Tag',
+	title: 'Components/Atoms/Tag',
 	component: Tag,
 } as ComponentMeta<typeof Tag>;
 

@@ -4,7 +4,7 @@ import Card, { CardProps } from './Card';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Card',
+	title: 'Components/Molecules/Card',
 	component: Card,
 } as ComponentMeta<typeof Card>;
 

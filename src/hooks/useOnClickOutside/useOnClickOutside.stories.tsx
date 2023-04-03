@@ -36,7 +36,7 @@ const Demo = () => {
 };
 
 const meta: Meta = {
-	title: 'useOnClickOutside',
+	title: 'Hooks/useOnClickOutside',
 	component: Demo,
 };
 
