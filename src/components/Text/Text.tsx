@@ -2,18 +2,8 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 
 import { getClasses } from '../../lib/componentLib';
+import TextStyleVariants from './TextStyleVariants';
 import styles from './Text.module.css';
-
-export enum TextStyleVariants {
-	heading1 = 'text-heading1',
-	heading2 = 'text-heading2',
-	heading3 = 'text-heading3',
-	heading4 = 'text-heading4',
-	heading5 = 'text-heading5',
-	heading6 = 'text-heading6',
-	body1 = 'text-body1',
-	body2 = 'text-body2',
-}
 
 export type TextProps = {
 	/**

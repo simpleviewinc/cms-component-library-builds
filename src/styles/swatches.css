@@ -1,3 +1,13 @@
+@layer swatches.theme {
+	:where(html) {
+		--color-text-primary: #141416;
+		--color-text-meta: #717171;
+		--color-slide-border: #dddddd;
+		--color-white: #ffffff;
+		--color-brand-primary: #346AF4;
+	}
+}
+
 @layer swatches.library {
 	:where(html) {
 		/* Font Families */
