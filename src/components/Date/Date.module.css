@@ -1,7 +1,7 @@
 @layer layouts.microlayouts.list {
-	@layer base, states;
+	@layer base, variants;
 
-	@layer base {
+	@layer states {
 		:where(.date-inherit) {
 			font: inherit;
 			font-family: inherit;
@@ -13,33 +13,34 @@
 			color: inherit;
 			text-decoration: inherit;
 		}
-	}
 
-	/*----- mini calendar -----*/
-	@layer states {
-		:where(.date-mini) {
-			background-color: black;
-			color: white;
-			position: absolute;
-			top: 0;
-			left: 0;
+		:where(.date-sticker) {
 			display: flex;
 			flex-direction: column;
-			justify-content: center;
 			align-items: center;
-			padding: 10px;
+			justify-content: center;
+			gap: var(--date-sticker-gap-override, 2px);
+			padding-block: var(--date-sticker-padding-block-override, 8px);
+			padding-inline: var(--date-sticker-padding-inline-override, 16px);
+			inline-size: var(--date-sticker-inline-size-override, 58px);
+			block-size: var(--date-sticker-block-size-override, 54px);
+			color: var(--color-white);
+			text-align: center;
+			background: var(--date-sticker-bg-color-override, var(--color-brand-primary));
+			border-radius: var(--date-sticker-border-radius-override, 4px);
 			pointer-events: none;
-			text-transform: uppercase;
-			font-weight: 700;
-			z-index: 2;
 		}
 
 		:where(.date-day) {
-			font-size: 24px;
+			font-weight: var(--date-sticker-day-font-weight-override, 600);
+			font-size: var(--date-sticker-day-font-size-override, 1.625rem);
+			line-height: 1;
 		}
 
 		:where(.date-month) {
-			line-height: normal;
+			font-weight: var(--date-sticker-month-font-weight-override, 500);
+			font-size: var(--date-sticker-month-font-size-override, 0.75rem);
+			line-height: 1;
 		}
 	}
 }

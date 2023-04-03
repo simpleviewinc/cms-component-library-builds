@@ -2,9 +2,18 @@
 	:where(html) {
 		--color-text-primary: #141416;
 		--color-text-meta: #717171;
+		--color-bg-meta: #ebeef3;
+		--color-bg-meta-hover: #dcdee1;
 		--color-slide-border: #dddddd;
 		--color-white: #ffffff;
 		--color-brand-primary: #346AF4;
+
+		--color-difficulty-easy: #04a96c;
+		--color-difficulty-easy-light: #d2f5e8;
+		--color-difficulty-moderate: #ffb916;
+		--color-difficulty-moderate-light: #ffebbc;
+		--color-difficulty-hard: #f55120;
+		--color-difficulty-hard-light: #fedacf;
 	}
 }
 

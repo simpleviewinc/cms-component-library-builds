@@ -23,7 +23,7 @@ export const Mini = Template.bind({});
 Mini.args = {
 	date: new Date(),
 	format: 'MMM d, yy',
-	variant: 'mini',
+	variant: 'sticker',
 };
 
 export const PlainDate = Template.bind({});

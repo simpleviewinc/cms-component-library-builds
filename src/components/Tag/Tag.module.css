@@ -8,19 +8,20 @@
 
 		:where(.tag > :is(a, span)) {
 			display: inline-block;
-			padding: 0.25rem 0.5rem;
-			font-size: 8px;
-			color: #666;
+			padding-block: var(--tag-padding-block-override, 6px);
+			padding-inline: var(--tag-padding-inline-override, 8px);
+			font-size: var(--tag-font-size-override, 0.75rem);
+			color: var(--color-text-primary);
 			text-decoration: inherit;
-			border-radius: 4px;
-			background-color: #e5e5e5;
+			border-radius: var(--tag-border-radius-override, 4px);
+			background-color: var(--tag-bg-color-override, var(--color-bg-meta));
 		}
 	}
 
 	@layer states {
 		@media (hover: hover) {
 			:where(.tag > a):hover {
-				background-color: #d5d5d5;
+				background-color: var(--tag-bg-color-hover-override, var(--color-bg-meta-hover));
 			}
 		}
 	}
