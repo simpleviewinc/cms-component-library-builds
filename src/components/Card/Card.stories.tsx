@@ -16,7 +16,7 @@ const listingsCategoryMap = {
 };
 
 const Template: ComponentStory<typeof Card> = (args: CardProps) => {
-	return <Card {...args} />;
+	return <div style={{ maxWidth: '345px' }}><Card {...args} /></div>;
 };
 
 export const Accommodation = Template.bind({});
