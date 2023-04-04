@@ -19,7 +19,7 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['nav-item', ...className.trim().split(' ')],
+			classes: ['card', 'card-nav', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -29,12 +29,22 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}

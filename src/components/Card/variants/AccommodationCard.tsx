@@ -6,7 +6,6 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import Tag from '../../Tag';
-import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import styles from '../Card.module.css';
 
@@ -66,32 +65,29 @@ const AccommodationCard = forwardRef<
 					</Text>
 
 					{hasDetailList && (
-						<List className={styles['card-list']}>
+						<>
 							{data?.subcats?.length && data.subcats.length > 0 && (
-								<ListItem>
-									<Text variant='slideMeta'>{data.subcats[0].title}</Text>
-								</ListItem>
+								<Text variant='slideMeta'>{data.subcats[0].title}</Text>
 							)}
 
 							{!!data.rating && (
-								<ListItem className={styles.rating}>
-									<WrapLink
-										link={{
-											url: data.rating.link,
-											target: '_blank',
+								<WrapLink
+									className={styles.rating}
+									link={{
+										url: data.rating.link,
+										target: '_blank',
+									}}
+								>
+									<Image
+										defaultSource={{
+											imageUrl:
+												data.rating.image,
 										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								</ListItem>
+										alt={`${data.rating.rating} star rating`}
+									/>
+								</WrapLink>
 							)}
-						</List>
+						</>
 					)}
 				</div>
 

@@ -33,7 +33,8 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				{!!data.isDTN && (
 					<Text
 						as='span'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
+						variant='slideSponsored'
+						className={styles.sponsored}
 					>
 						Sponsored
 					</Text>

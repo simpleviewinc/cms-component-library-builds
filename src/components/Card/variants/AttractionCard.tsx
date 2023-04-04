@@ -5,7 +5,6 @@ import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
 import Image from '../../Image';
 import styles from '../Card.module.css';
@@ -57,45 +56,40 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['card-list']}>
+							<>
 								{!!data.region && (
-									<ListItem>
-										<Text variant='slideMeta'>{data.region.title}</Text>
-									</ListItem>
+									<Text variant='slideMeta'>{data.region.title}</Text>
 								)}
 
 								{!!data.subcats?.length && (
-									<ListItem>
-										<TagList
-											tags={data.subcats.map(
-												(cat) => ({
-													title: cat.title,
-												}),
-											)}
-										/>
-									</ListItem>
+									<TagList
+										tags={data.subcats.map(
+											(cat) => ({
+												title: cat.title,
+											}),
+										)}
+									/>
 								)}
 
 								{!!data.rating && (
-									<ListItem className={styles.rating}>
-										<WrapLink
-											link={{
-												url: data.rating.link,
-												target: '_blank',
+									<WrapLink
+										className={styles.rating}
+										link={{
+											url: data.rating.link,
+											target: '_blank',
+										}}
+									>
+										<Image
+											defaultSource={{
+												imageUrl:
+													data.rating
+														.image,
 											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data.rating
-															.image,
-												}}
-												alt={`${data.rating.rating} star rating`}
-											/>
-										</WrapLink>
-									</ListItem>
+											alt={`${data.rating.rating} star rating`}
+										/>
+									</WrapLink>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

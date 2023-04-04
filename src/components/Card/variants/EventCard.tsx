@@ -6,8 +6,7 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 // eslint-disable-next-line import/no-named-default
-import { default as SVDate } from '../../Date';
-import { List, ListItem } from '../../List';
+import SVDate from '../../Date';
 import DateRange from '../../DateRange';
 import styles from '../Card.module.css';
 
@@ -23,7 +22,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['event', ...className.trim().split(' ')],
+			classes: ['card', 'card-event', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -38,7 +37,8 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				{!!data.isDTN && (
 					<Text
 						as='span'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
+						variant='slideSponsored'
+						className={styles.sponsored}
 					>
 						Sponsored
 					</Text>
@@ -49,7 +49,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						{!!data.nextDate && (
 							<SVDate
 								className={styles['date-box']}
-								variant='mini'
+								variant='sticker'
 								date={new Date(data.nextDate)}
 							/>
 						)}
@@ -57,7 +57,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -65,39 +65,33 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['card-list']}>
+							<>
 								{!!data.venue && (
-									<ListItem
-										className={styles['minor-text']}
-									>
-										{data.venue.title}
-									</ListItem>
+									<Text variant='slideMeta'>{data.venue.title}</Text>
 								)}
 
 								{(!!data.startDate ||
 									!!data.endDate) && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										<DateRange
 											startDate={
 												data.startDate
 													? new Date(
 															data.startDate,
-													  )
+														)
 													: undefined
 											}
 											endDate={
 												data.endDate
 													? new Date(
 															data.endDate,
-													  )
+														)
 													: undefined
 											}
 										/>
-									</ListItem>
+									</Text>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

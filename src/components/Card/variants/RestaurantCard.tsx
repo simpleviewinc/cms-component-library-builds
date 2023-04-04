@@ -6,7 +6,6 @@ import { DataType } from '../../../types/data-types';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import Tag from '../../Tag';
-import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Card.module.css';
@@ -23,7 +22,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['restaurant', ...className.trim().split(' ')],
+			classes: ['card', 'card-restaurant', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -38,7 +37,8 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 				{!!data.isDTN && (
 					<Text
 						as='span'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
+						variant='slideSponsored'
+						className={styles.sponsored}
 					>
 						Sponsored
 					</Text>
@@ -46,17 +46,18 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						{!!data.primary_cat && (
+						{!!data.subcats?.length && (
 							<Tag
 								className={styles['card-tag']}
-								title={data.primary_cat.title}
+								variant='sticker'
+								title={data.subcats[0].title}
 							/>
 						)}
 
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -64,43 +65,36 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['card-list']}>
+							<>
 								{!!data.region && (
-									<ListItem
-										className={styles['minor-text']}
-									>
-										{data.region.title}
-									</ListItem>
+									<Text variant='slideMeta'>{data.region.title}</Text>
 								)}
 
 								{!!data.rating && (
-									<ListItem className={styles.rating}>
-										<WrapLink
-											link={{
-												url: data.rating.link,
-												target: '_blank',
+									<WrapLink
+										className={styles.rating}
+										link={{
+											url: data.rating.link,
+											target: '_blank',
+										}}
+									>
+										<Image
+											defaultSource={{
+												imageUrl:
+													data.rating
+														.image,
 											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data.rating
-															.image,
-												}}
-												alt={`${data.rating.rating} star rating`}
-											/>
-										</WrapLink>
-									</ListItem>
+											alt={`${data.rating.rating} star rating`}
+										/>
+									</WrapLink>
 								)}
 
 								{!!data.price && (
-									<ListItem>
-										<PriceScale
-											level={data.price.value}
-										/>
-									</ListItem>
+									<PriceScale
+										level={data.price.value}
+									/>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

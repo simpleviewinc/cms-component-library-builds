@@ -4,8 +4,4 @@
 		align-items: baseline;
 		gap: 6px;
 	}
-
-	:where(.valid-prefix, .offer-date-valid :global(.date-prefix)) {
-		font-weight: 600;
-	}
 }
