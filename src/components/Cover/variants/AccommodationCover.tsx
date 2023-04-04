@@ -5,7 +5,6 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import styles from '../Cover.module.css';
 
@@ -23,7 +22,7 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['accommodation', ...className.trim().split(' ')],
+		classes: ['cover', 'cover-accommodation', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;
@@ -34,12 +33,22 @@ const AccommodationCard = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
+			{!!data.isDTN && (
+				<Text
+					as='span'
+					variant='slideSponsored'
+					className={styles.sponsored}
+				>
+					Sponsored
+				</Text>
+			)}
+
 			<div className={styles['cover-inner']}>
 				<div className={styles.details}>
 					<Text
 						className={styles['cover-title']}
 						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='slideTitle'
 					>
 						<WrapLink link={data.link}>
 							{data.title}
@@ -47,34 +56,31 @@ const AccommodationCard = forwardRef<
 					</Text>
 
 					{hasDetailList && (
-						<List className={styles['cover-list']}>
+						<>
 							{data.subcats && data.subcats[0] && (
-								<ListItem
-									className={styles['minor-text']}
-								>
+								<Text variant='slideMeta'>
 									{data.subcats[0].title}
-								</ListItem>
+								</Text>
 							)}
 
 							{!!data.rating && (
-								<ListItem className={styles.rating}>
-									<WrapLink
-										link={{
-											url: data.rating.link,
-											target: '_blank',
+								<WrapLink
+									className={styles.rating}
+									link={{
+										url: data.rating.link,
+										target: '_blank',
+									}}
+								>
+									<Image
+										defaultSource={{
+											imageUrl:
+												data.rating.image,
 										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								</ListItem>
+										alt={`${data.rating.rating} star rating`}
+									/>
+								</WrapLink>
 							)}
-						</List>
+						</>
 					)}
 				</div>
 

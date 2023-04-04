@@ -5,7 +5,6 @@ import { Text } from '../../Text';
 import { DataType } from '../../../types/data-types';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Cover.module.css';
@@ -22,7 +21,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['restaurant', ...className.trim().split(' ')],
+			classes: ['cover', 'cover-restaurant', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -34,12 +33,22 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -47,43 +56,36 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<>
 								{data.subcats && data.subcats[0] && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										{data.subcats[0].title}
-									</ListItem>
+									</Text>
 								)}
 
 								{!!data.rating && (
-									<ListItem className={styles.rating}>
-										<WrapLink
-											link={{
-												url: data.rating.link,
-												target: '_blank',
+									<WrapLink
+										className={styles.rating}
+										link={{
+											url: data.rating.link,
+											target: '_blank',
+										}}
+									>
+										<Image
+											defaultSource={{
+												imageUrl:
+													data.rating
+														.image,
 											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data.rating
-															.image,
-												}}
-												alt={`${data.rating.rating} star rating`}
-											/>
-										</WrapLink>
-									</ListItem>
+											alt={`${data.rating.rating} star rating`}
+										/>
+									</WrapLink>
 								)}
 
 								{!!data.price && (
-									<ListItem>
-										<PriceScale
-											level={data.price.value}
-										/>
-									</ListItem>
+									<PriceScale level={data.price.value} />
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

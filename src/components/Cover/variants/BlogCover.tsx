@@ -6,7 +6,6 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 // eslint-disable-next-line import/no-named-default
-import { default as SVDate } from '../../Date';
 import styles from '../Cover.module.css';
 
 export type BlogCardProps = {
@@ -21,7 +20,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['blog', ...className.trim().split(' ')],
+			classes: ['cover', 'cover-blog', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -31,37 +30,37 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<header className={styles['cover-header']}>
 							{!!data.cats?.length && (
 								<Text
 									as='span'
-									className={styles['minor-text']}
+									variant='slideMeta'
 								>
-									{data.cats
-										.map((cat) => cat.title)
-										.join(', ')}
+									{data.cats[0].title}
 								</Text>
 							)}
 
 							<Text
 								className={styles['cover-title']}
 								as={`h${heading}`}
-								variant={`heading${heading}`}
+								variant='slideTitle'
 							>
 								<WrapLink link={data.link}>
 									{data.title}
 								</WrapLink>
 							</Text>
-
-							{!!data.publishDate && (
-								<SVDate
-									className={styles['minor-text']}
-									date={new Date(data.publishDate)}
-									format='MMM d yyyy'
-								/>
-							)}
 						</header>
 					</div>
 

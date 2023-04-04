@@ -5,7 +5,6 @@ import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
@@ -22,7 +21,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['tour', ...className.trim().split(' ')],
+			classes: ['cover', 'cover-tour', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -37,12 +36,22 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -50,39 +59,33 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<>
 								{!!data.region && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										{data.region.title}
-									</ListItem>
+									</Text>
 								)}
 
 								{!!data.subcats?.length && (
-									<ListItem>
-										<TagList
-											tags={data.subcats.map(
-												(cat) => ({
-													title: cat.title,
-												}),
-											)}
-										/>
-									</ListItem>
+									<TagList
+										tags={data.subcats.map(
+											(cat) => ({
+												title: cat.title,
+											}),
+										)}
+									/>
 								)}
 
 								{!!data.time_range && (
-									<ListItem
-										className={`${styles['minor-text']} ${styles['icon-item']}`}
-									>
+									<Text className={styles['icon-item']} variant='slideMeta'>
 										<Icon
 											name='clock'
 											appearance='regular'
 										/>
 										{data.time_range}
-									</ListItem>
+									</Text>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

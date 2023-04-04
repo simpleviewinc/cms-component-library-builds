@@ -5,7 +5,6 @@ import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
 import Difficulty from '../../Difficulty';
 import Icon from '../../Icon';
@@ -23,7 +22,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['trail', ...className.trim().split(' ')],
+			classes: ['cover', 'cover-trail', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -35,6 +34,16 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						{!!data.difficulty && (
@@ -47,7 +56,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -55,36 +64,30 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<>
 								{!!data.region && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										{data.region.title}
-									</ListItem>
+									</Text>
 								)}
 
 								{!!data.tags?.length && (
-									<ListItem>
-										<TagList
-											tags={data.tags.map(
-												(tag) => ({
-													title: tag.title,
-												}),
-											)}
-										/>
-									</ListItem>
+									<TagList
+										tags={data.tags.map(
+											(tag) => ({
+												title: tag.title,
+											}),
+										)}
+									/>
 								)}
 
 								{!!data.distance && (
-									<ListItem
-										className={`${styles['minor-text']} ${styles['icon-item']}`}
-									>
+									<Text className={styles['icon-item']} variant='slideMeta'>
 										<Icon name='person-hiking' />
 										{data.distance}
-									</ListItem>
+									</Text>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 
