@@ -6,6 +6,6 @@
 	}
 
 	:where(.valid-prefix, .offer-date-valid :global(.date-prefix)) {
-		font-weight: bold;
+		font-weight: 600;
 	}
 }

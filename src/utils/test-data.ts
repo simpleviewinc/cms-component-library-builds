@@ -29,6 +29,7 @@ export const accommodation: DataType = {
 		rating: 4.5,
 		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
 	},
+	isDTN: true,
 };
 
 export const restaurant: DataType = {

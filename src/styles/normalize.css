@@ -2,9 +2,9 @@
 	:where(html) {
 		--link: var(--indigo-7);
 		--link-visited: var(--purple-7);
-		--text-1: var(--gray-9);
-		--text-2: var(--gray-7);
-		--surface-1: white;
+		--text-1: var(--color-text-primary);
+		--text-2: var(--color-text-primary);
+		--surface-1: var(--color-white);
 		--surface-2: var(--gray-2);
 		--surface-3: var(--gray-3);
 		--surface-4: var(--gray-4);
@@ -18,7 +18,7 @@
 		caret-color: var(--brand, var(--link));
 		color: var(--text-2);
 		color-scheme: light;
-		font-family: var(--font-sans);
+		font-family: var(--font-brand-body);
 		line-height: var(--font-lineheight-3);
 		scrollbar-color: var(--scrollthumb-color) transparent;
 	}

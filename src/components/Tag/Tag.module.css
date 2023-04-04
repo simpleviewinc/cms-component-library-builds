@@ -1,27 +1,50 @@
 @layer elements.atoms.tag {
-	@layer base, states;
+	@layer base, variants, states;
 
 	@layer base {
 		:where(.tag) {
 			font-size: 0;
 		}
+	}
 
-		:where(.tag > :is(a, span)) {
+	@layer variants {
+		:where(.tag-tag > :is(a, span)) {
 			display: inline-block;
-			padding-block: var(--tag-padding-block-override, 6px);
-			padding-inline: var(--tag-padding-inline-override, 8px);
-			font-size: var(--tag-font-size-override, 0.75rem);
-			color: var(--color-text-primary);
+			padding-block: var(--tag-tag-padding-block-override, 6px);
+			padding-inline: var(--tag-tag-padding-inline-override, 8px);
+			font-size: var(--tag-tag-font-size-override, 0.75rem);
+			font-weight: var(--tag-tag-font-weight-override, 500);
+			line-height: 1;
+			color: var(--tag-tag-text-color-override, var(--color-text-primary));
 			text-decoration: inherit;
-			border-radius: var(--tag-border-radius-override, 4px);
-			background-color: var(--tag-bg-color-override, var(--color-bg-meta));
+			border-radius: var(--tag-tag-border-radius-override, 4px);
+			background-color: var(--tag-tag-bg-color-override, var(--color-bg-meta));
+		}
+
+		:where(.tag-sticker > :is(a, span)) {
+			display: inline-block;
+			padding-block: var(--tag-sticker-padding-block-override, 8px);
+			padding-inline: var(--tag-sticker-padding-inline-override, 12px);
+			font-size: var(--tag-sticker-font-size-override, 0.75rem);
+			font-weight: var(--tag-sticker-font-weight-override, 500);
+			line-height: 1;
+			color: var(--tag-sticker-text-color-override, var(--color-white));
+			text-decoration: inherit;
+			border-radius: var(--tag-sticker-border-radius-override, 4px);
+			background-color: var(--tag-sticker-bg-color-override, var(--color-brand-primary));
 		}
 	}
 
 	@layer states {
 		@media (hover: hover) {
-			:where(.tag > a):hover {
-				background-color: var(--tag-bg-color-hover-override, var(--color-bg-meta-hover));
+			:where(.tag-tag > a):hover {
+				background-color: var(--tag-tag-bg-color-hover-override, var(--color-bg-meta-hover));
+			}
+		}
+
+		@media (hover: hover) {
+			:where(.tag-sticker > a):hover {
+				background-color: var(--tag-sticker-bg-color-hover-override, var(--color-brand-primary-dark));
 			}
 		}
 	}

@@ -22,7 +22,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['attraction', ...className.trim().split(' ')],
+			classes: ['card', 'card-attraction', 'slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -37,7 +37,8 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 				{!!data.isDTN && (
 					<Text
 						as='span'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
+						variant='slideSponsored'
+						className={styles.sponsored}
 					>
 						Sponsored
 					</Text>
@@ -48,7 +49,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -58,10 +59,8 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						{hasDetailList && (
 							<List className={styles['card-list']}>
 								{!!data.region && (
-									<ListItem
-										className={styles['minor-text']}
-									>
-										{data.region.title}
+									<ListItem>
+										<Text variant='slideMeta'>{data.region.title}</Text>
 									</ListItem>
 								)}
 

@@ -24,7 +24,7 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['accommodation', ...className.trim().split(' ')],
+		classes: ['card', 'card-accommodation', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;
@@ -38,7 +38,8 @@ const AccommodationCard = forwardRef<
 			{!!data.isDTN && (
 				<Text
 					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
+					variant='slideSponsored'
+					className={styles.sponsored}
 				>
 					Sponsored
 				</Text>
@@ -49,6 +50,7 @@ const AccommodationCard = forwardRef<
 					{!!data.region && (
 						<Tag
 							className={styles['card-tag']}
+							variant='sticker'
 							title={data.region.title}
 						/>
 					)}
@@ -56,7 +58,7 @@ const AccommodationCard = forwardRef<
 					<Text
 						className={styles['card-title']}
 						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='slideTitle'
 					>
 						<WrapLink link={data.link}>
 							{data.title}
@@ -65,11 +67,9 @@ const AccommodationCard = forwardRef<
 
 					{hasDetailList && (
 						<List className={styles['card-list']}>
-							{!!data.primary_cat && (
-								<ListItem
-									className={styles['minor-text']}
-								>
-									{data.primary_cat.title}
+							{data?.subcats?.length && data.subcats.length > 0 && (
+								<ListItem>
+									<Text variant='slideMeta'>{data.subcats[0].title}</Text>
 								</ListItem>
 							)}
 

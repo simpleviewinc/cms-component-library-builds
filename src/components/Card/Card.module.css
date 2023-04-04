@@ -14,7 +14,6 @@
 		position: relative;
 		z-index: 2;
 		width: 100%;
-		max-width: 345px;
 	}
 
 	:where(.card .card-inner) {
@@ -34,26 +33,12 @@
 		inset: -9px auto auto var(--content-side-padding);
 		transform: translateY(-100%);
 		display: block;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-5);
-		font-size: var(--minor-text-size);
-		color: var(--minor-text-color);
-		line-height: 1;
 	}
 
 	:where(.card :global(.link)) {
 		font: inherit;
 		color: inherit;
 		text-decoration: none;
-	}
-
-	:where(.card .minor-text) {
-		display: block;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-5);
-		font-size: var(--minor-text-size);
-		color: var(--minor-text-color);
-		line-height: 1;
 	}
 
 	/*===========================*/
@@ -81,6 +66,7 @@
 		position: relative;
 		z-index: 2;
 		padding: 26px var(--content-side-padding);
+		container-type: inline-size;
 	}
 
 	/*----- tags -----*/
@@ -89,26 +75,6 @@
 		position: absolute;
 		inset: 0 auto auto var(--content-side-padding);
 		transform: translateY(-50%);
-	}
-
-	:where(.card .card-tag) {
-		display: inline-block;
-		padding: 0.25rem 0.75rem;
-		background-color: var(--blue-bg-color);
-		border-radius: 0.25rem;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--tag-text-size);
-		color: white;
-	}
-
-	:where(.card .card-tag > :is(a, span)) {
-		display: block;
-		padding: 0;
-		background: transparent;
-		border-radius: 0;
-		font: inherit;
-		color: inherit;
 	}
 
 	/*----- date box -----*/
@@ -134,17 +100,6 @@
 	:where(.card .date-box :global(.date-day)) {
 		font-weight: var(--font-weight-6);
 		font-size: 1.625rem;
-	}
-
-	/*----- title -----*/
-
-	:where(.card .card-title) {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--font-size-3);
-		line-height: 1.3;
-		color: var(--dark-text-color);
 	}
 
 	/*----- detail list -----*/
@@ -199,17 +154,6 @@
 	:where(.card .ta-rating :global(.image)),
 	:where(.card .rating :global(.image)) {
 		max-height: 1rem;
-	}
-
-	/*----- description -----*/
-
-	:where(.card .description) {
-		margin: 4px 0 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-4);
-		font-size: var(--font-size-1);
-		line-height: 1.5;
-		color: var(--dark-text-color);
 	}
 
 	/*===================================*/

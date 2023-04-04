@@ -54,7 +54,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 			cssModules: [styles],
 		});
 		const dropdownToggleClasses = getClasses({
-			classes: ['dropdown-toggle', 'tag'],
+			classes: ['dropdown-toggle', 'tag', 'tag-tag'],
 			cssModules: [styles, tagStyles],
 		});
 

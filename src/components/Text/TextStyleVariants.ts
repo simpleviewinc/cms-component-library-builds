@@ -10,6 +10,7 @@ enum TextStyleVariants {
 	slideTitle = 'text-slide-title',
 	slideMeta = 'text-slide-meta',
 	slideBody = 'text-slide-body',
+	slideSponsored = 'text-slide-sponsored',
 }
 
 export default TextStyleVariants;
