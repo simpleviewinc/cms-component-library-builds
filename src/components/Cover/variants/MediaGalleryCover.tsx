@@ -7,19 +7,19 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import styles from '../Cover.module.css';
 
-export type NavItemCardProps = {
+export type MediaGalleryCardProps = {
 	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
-	function NavItemCard(
+const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
+	function MediaGalleryCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: className.trim().split(' '),
+			classes: ['media-gallery', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -40,6 +40,15 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 								{data.title}
 							</WrapLink>
 						</Text>
+
+						{!!data.credit?.trim().length && (
+							<Text
+								as='span'
+								className={styles['minor-text']}
+							>
+								Photo Credit: {data.credit}
+							</Text>
+						)}
 					</div>
 
 					<SlideMedia
@@ -57,4 +66,4 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 	},
 );
 
-export default NavItemCard;
+export default MediaGalleryCard;

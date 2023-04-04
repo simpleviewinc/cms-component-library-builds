@@ -5,23 +5,29 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
+import { List, ListItem } from '../../List';
+import OfferDateValid from '../../OfferDateValid';
 import styles from '../Card.module.css';
 
-export type MediaGalleryCardProps = {
+export type OfferCardProps = {
 	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
-	function MediaGalleryCard(
+const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
+	function OfferCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'slide', ...className.trim().split(' ')],
+			classes: ['offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const hasDetailList =
+			!!data.listings?.length ||
+			!!data.startDate ||
+			!!data.endDate;
 
 		return (
 			<article
@@ -50,19 +56,45 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 							</WrapLink>
 						</Text>
 
-						{!!data.description?.trim().length && (
-							<Text className={styles.description}>
-								{data.description}
-							</Text>
-						)}
+						{hasDetailList && (
+							<List className={styles['card-list']}>
+								{!!data.listings?.length && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										{data.listings
+											.map(
+												(listing) =>
+													listing.title,
+											)
+											.join(', ')}
+									</ListItem>
+								)}
 
-						{!!data.credit?.trim().length && (
-							<Text
-								as='span'
-								className={styles['minor-text']}
-							>
-								Photo Credit: {data.credit}
-							</Text>
+								{(!!data.startDate ||
+									!!data.endDate) && (
+									<ListItem
+										className={styles['minor-text']}
+									>
+										<OfferDateValid
+											startDate={
+												data.startDate
+													? new Date(
+															data.startDate,
+													  )
+													: undefined
+											}
+											endDate={
+												data.endDate
+													? new Date(
+															data.endDate,
+													  )
+													: undefined
+											}
+										/>
+									</ListItem>
+								)}
+							</List>
 						)}
 					</div>
 
@@ -74,6 +106,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
+						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>
 			</article>
@@ -81,4 +114,4 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 	},
 );
 
-export default MediaGalleryCard;
+export default OfferCard;

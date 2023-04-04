@@ -1,35 +1,33 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
+import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
-import TagList from '../../TagList';
-import Icon from '../../Icon';
+import OfferDateValid from '../../OfferDateValid';
 import styles from '../Cover.module.css';
 
-export type TourCardProps = {
+export type OfferCardProps = {
 	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const TourCard = forwardRef<HTMLElement, TourCardProps>(
-	function TourCard(
+const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
+	function OfferCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'slide', ...className.trim().split(' ')],
+			classes: ['offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region ||
-			!!data.subcats?.length ||
-			!!data.time_range ||
-			!!data.rating;
+			!!data.listings?.length ||
+			!!data.startDate ||
+			!!data.endDate;
 
 		return (
 			<article
@@ -51,35 +49,40 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['cover-list']}>
-								{!!data.region && (
+								{!!data.listings?.length && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.region.title}
+										{data.listings
+											.map(
+												(listing) =>
+													listing.title,
+											)
+											.join(', ')}
 									</ListItem>
 								)}
 
-								{!!data.subcats?.length && (
-									<ListItem>
-										<TagList
-											tags={data.subcats.map(
-												(cat) => ({
-													title: cat.title,
-												}),
-											)}
-										/>
-									</ListItem>
-								)}
-
-								{!!data.time_range && (
+								{(!!data.startDate ||
+									!!data.endDate) && (
 									<ListItem
-										className={`${styles['minor-text']} ${styles['icon-item']}`}
+										className={styles['minor-text']}
 									>
-										<Icon
-											name='clock'
-											appearance='regular'
+										<OfferDateValid
+											startDate={
+												data.startDate
+													? new Date(
+															data.startDate,
+													  )
+													: undefined
+											}
+											endDate={
+												data.endDate
+													? new Date(
+															data.endDate,
+													  )
+													: undefined
+											}
 										/>
-										{data.time_range}
 									</ListItem>
 								)}
 							</List>
@@ -102,4 +105,4 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 	},
 );
 
-export default TourCard;
+export default OfferCard;

@@ -5,10 +5,9 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import Tag from '../../Tag';
 import { List, ListItem } from '../../List';
 import Image from '../../Image';
-import styles from '../Card.module.css';
+import styles from '../Cover.module.css';
 
 export type AccommodationCardProps = {
 	data: DataType;
@@ -24,7 +23,7 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['card', 'slide', ...className.trim().split(' ')],
+		classes: ['accommodation', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;
@@ -35,26 +34,10 @@ const AccommodationCard = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['card-inner']}>
+			<div className={styles['cover-inner']}>
 				<div className={styles.details}>
-					{!!data.region && (
-						<Tag
-							className={styles['card-tag']}
-							title={data.region.title}
-						/>
-					)}
-
 					<Text
-						className={styles['card-title']}
+						className={styles['cover-title']}
 						as={`h${heading}`}
 						variant={`heading${heading}`}
 					>
@@ -64,12 +47,12 @@ const AccommodationCard = forwardRef<
 					</Text>
 
 					{hasDetailList && (
-						<List className={styles['card-list']}>
-							{!!data.primary_cat && (
+						<List className={styles['cover-list']}>
+							{data.subcats && data.subcats[0] && (
 								<ListItem
 									className={styles['minor-text']}
 								>
-									{data.primary_cat.title}
+									{data.subcats[0].title}
 								</ListItem>
 							)}
 

@@ -23,7 +23,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'slide', ...className.trim().split(' ')],
+			classes: ['event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

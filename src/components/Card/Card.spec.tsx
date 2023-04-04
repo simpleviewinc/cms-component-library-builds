@@ -45,16 +45,13 @@ describe('Card', () => {
 			testData.accommodation.primary_cat!.title,
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasTitle,
-			hasRegionTag,
-			hasCategory,
-			hasRating,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTbButton).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasRegionTag).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
+		expect(hasRating).toBeTruthy();
 	});
 
 	it('renders restaurant data', () => {
@@ -88,17 +85,14 @@ describe('Card', () => {
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!card.querySelector('.price-scale');
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasTitle,
-			hasRegion,
-			hasCategoryTag,
-			hasRating,
-			hasPriceScale,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTbButton).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasRegion).toBeTruthy();
+		expect(hasCategoryTag).toBeTruthy();
+		expect(hasRating).toBeTruthy();
+		expect(hasPriceScale).toBeTruthy();
 	});
 
 	it('renders event data', () => {
@@ -129,16 +123,13 @@ describe('Card', () => {
 		);
 		const hasDateBlock = !!card.querySelector('.date-mini');
 		const hasDateRange = !!card.querySelector('.date-range');
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasTitle,
-			hasLocation,
-			hasDateBlock,
-			hasDateRange,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTbButton).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasLocation).toBeTruthy();
+		expect(hasDateBlock).toBeTruthy();
+		expect(hasDateRange).toBeTruthy();
 	});
 
 	it('renders tour data', () => {
@@ -173,17 +164,14 @@ describe('Card', () => {
 		const hasCategories = testData.tour.subcats!.every((cat) =>
 			card.textContent?.includes(cat.title),
 		);
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasRating,
-			hasTitle,
-			hasRegion,
-			hasTimeRange,
-			hasCategories,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTbButton).toBeTruthy();
+		expect(hasRating).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasRegion).toBeTruthy();
+		expect(hasTimeRange).toBeTruthy();
+		expect(hasCategories).toBeTruthy();
 	});
 
 	it('renders trail data', () => {
@@ -213,16 +201,13 @@ describe('Card', () => {
 		const hasCategories = testData.trail.tags!.every((tag) =>
 			card.textContent?.includes(tag.title),
 		);
-		const all = [
-			hasImage,
-			hasTitle,
-			hasRegion,
-			hasDistance,
-			hasCategories,
-			hasDifficulty,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasRegion).toBeTruthy();
+		expect(hasDistance).toBeTruthy();
+		expect(hasCategories).toBeTruthy();
+		expect(hasDifficulty).toBeTruthy();
 	});
 
 	it('renders attraction data', () => {
@@ -249,15 +234,12 @@ describe('Card', () => {
 			(cat) => card.textContent?.includes(cat.title),
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
-		const all = [
-			hasImage,
-			hasTitle,
-			hasRegion,
-			hasCategories,
-			hasRating,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasRegion).toBeTruthy();
+		expect(hasCategories).toBeTruthy();
+		expect(hasRating).toBeTruthy();
 	});
 
 	it('renders blog data', () => {
@@ -283,15 +265,12 @@ describe('Card', () => {
 		const hasDescription = card.textContent?.includes(
 			testData.blog.teaser!,
 		);
-		const all = [
-			hasImage,
-			hasTitle,
-			hasCategory,
-			hasDate,
-			hasDescription,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
+		expect(hasDate).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 	});
 
 	it('renders offer data', () => {
@@ -323,15 +302,12 @@ describe('Card', () => {
 		const hasValidDate =
 			card.textContent?.includes('Feb 13, 2023') &&
 			card.textContent?.includes('Feb 15, 2023');
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasTitle,
-			hasLocation,
-			hasValidDate,
-		];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTbButton).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasLocation).toBeTruthy();
+		expect(hasValidDate).toBeTruthy();
 	});
 
 	it('renders media gallery data', () => {
@@ -357,9 +333,11 @@ describe('Card', () => {
 		const hasCredits = card.textContent?.includes(
 			testData.mediaGallery.credit!,
 		);
-		const all = [hasImage, hasTitle, hasDescription, hasCredits];
 
-		expect(all.every((item) => item)).toBeTruthy();
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
+		expect(hasCredits).toBeTruthy();
 	});
 
 	it('renders a sponsored card', () => {

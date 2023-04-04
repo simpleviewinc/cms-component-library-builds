@@ -2,17 +2,18 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationCover from './CoverVariants/AccommodationCover';
-import AttractionCover from './CoverVariants/AttractionCover';
-import BlogCover from './CoverVariants/BlogCover';
-import EventCover from './CoverVariants/EventCover';
-import MediaGalleryCover from './CoverVariants/MediaGalleryCover';
-import NavItemCover from './CoverVariants/NavItemCover';
-import OfferCover from './CoverVariants/OfferCover';
-import RestaurantCover from './CoverVariants/RestaurantCover';
-import SlideCover from './CoverVariants/SlideCover';
-import TourCover from './CoverVariants/TourCover';
-import TrailCover from './CoverVariants/TrailCover';
+import AccommodationCover from './variants/AccommodationCover';
+import AttractionCover from './variants/AttractionCover';
+import BlogCover from './variants/BlogCover';
+import EventCover from './variants/EventCover';
+import MediaGalleryCover from './variants/MediaGalleryCover';
+import NavItemCover from './variants/NavItemCover';
+import OfferCover from './variants/OfferCover';
+import RestaurantCover from './variants/RestaurantCover';
+import SlideCover from './variants/SlideCover';
+import TourCover from './variants/TourCover';
+import TrailCover from './variants/TrailCover';
+import { getVariantType } from '../../utils/utils';
 import styles from './Cover.module.css';
 
 export type CoverProps = {
@@ -45,23 +46,11 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 		classes: ['cover', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let dataType: DataTypes.VariantTypes = 'slide';
-
-	if (data.type !== 'listing') {
-		dataType = data.type as DataTypes.VariantTypes;
-	} else if (data.primary_cat) {
-		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof DataTypes.CategoryMap;
-
-			if (
-				listingsCategoryMap[key].some(
-					(cat) => cat === data.primary_cat?.id,
-				)
-			) {
-				dataType = key as DataTypes.VariantTypes;
-			}
-		});
-	}
+	const dataType = getVariantType({
+		type: data.type,
+		listingsCategoryMap,
+		primaryCategory: data.primary_cat,
+	});
 
 	switch (dataType) {
 		case 'accommodation':

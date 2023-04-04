@@ -5,29 +5,29 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
+// eslint-disable-next-line import/no-named-default
+import { default as SVDate } from '../../Date';
 import { List, ListItem } from '../../List';
-import OfferDateValid from '../../OfferDateValid';
+import DateRange from '../../DateRange';
 import styles from '../Cover.module.css';
 
-export type OfferCardProps = {
+export type EventCardProps = {
 	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
-	function OfferCard(
+const EventCard = forwardRef<HTMLElement, EventCardProps>(
+	function EventCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'slide', ...className.trim().split(' ')],
+			classes: ['event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.listings?.length ||
-			!!data.startDate ||
-			!!data.endDate;
+			!!data.venue || !!data.startDate || !!data.endDate;
 
 		return (
 			<article
@@ -37,6 +37,14 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 			>
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
+						{!!data.nextDate && (
+							<SVDate
+								className={styles['date-box']}
+								variant='mini'
+								date={new Date(data.nextDate)}
+							/>
+						)}
+
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
@@ -49,16 +57,11 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 
 						{hasDetailList && (
 							<List className={styles['cover-list']}>
-								{!!data.listings?.length && (
+								{!!data.venue && (
 									<ListItem
 										className={styles['minor-text']}
 									>
-										{data.listings
-											.map(
-												(listing) =>
-													listing.title,
-											)
-											.join(', ')}
+										{data.venue.title}
 									</ListItem>
 								)}
 
@@ -67,7 +70,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 									<ListItem
 										className={styles['minor-text']}
 									>
-										<OfferDateValid
+										<DateRange
 											startDate={
 												data.startDate
 													? new Date(
@@ -105,4 +108,4 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 	},
 );
 
-export default OfferCard;
+export default EventCard;

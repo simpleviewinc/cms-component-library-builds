@@ -23,7 +23,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'slide', ...className.trim().split(' ')],
+			classes: ['restaurant', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

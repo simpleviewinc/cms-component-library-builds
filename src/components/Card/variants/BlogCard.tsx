@@ -7,7 +7,7 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 // eslint-disable-next-line import/no-named-default
 import { default as SVDate } from '../../Date';
-import styles from '../Cover.module.css';
+import styles from '../Card.module.css';
 
 export type BlogCardProps = {
 	data: DataType;
@@ -21,7 +21,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'slide', ...className.trim().split(' ')],
+			classes: ['blog', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -31,9 +31,18 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<div className={styles['cover-inner']}>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						className={`${styles['minor-text']} ${styles.sponsored}`}
+					>
+						Sponsored
+					</Text>
+				)}
+
+				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						<header className={styles['cover-header']}>
+						<header className={styles['card-header']}>
 							{!!data.cats?.length && (
 								<Text
 									as='span'
@@ -46,7 +55,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 							)}
 
 							<Text
-								className={styles['cover-title']}
+								className={styles['card-title']}
 								as={`h${heading}`}
 								variant={`heading${heading}`}
 							>
@@ -63,6 +72,12 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 								/>
 							)}
 						</header>
+
+						{!!data.teaser?.trim().length && (
+							<Text className={styles.description}>
+								{data.teaser}
+							</Text>
+						)}
 					</div>
 
 					<SlideMedia

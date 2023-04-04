@@ -2,17 +2,18 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationCard from './CardVariants/AccommodationCard';
-import AttractionCard from './CardVariants/AttractionCard';
-import BlogCard from './CardVariants/BlogCard';
-import EventCard from './CardVariants/EventCard';
-import MediaGalleryCard from './CardVariants/MediaGalleryCard';
-import NavItemCard from './CardVariants/NavItemCard';
-import OfferCard from './CardVariants/OfferCard';
-import RestaurantCard from './CardVariants/RestaurantCard';
-import SlideCard from './CardVariants/SlideCard';
-import TourCard from './CardVariants/TourCard';
-import TrailCard from './CardVariants/TrailCard';
+import AccommodationCard from './variants/AccommodationCard';
+import AttractionCard from './variants/AttractionCard';
+import BlogCard from './variants/BlogCard';
+import EventCard from './variants/EventCard';
+import MediaGalleryCard from './variants/MediaGalleryCard';
+import NavItemCard from './variants/NavItemCard';
+import OfferCard from './variants/OfferCard';
+import RestaurantCard from './variants/RestaurantCard';
+import SlideCard from './variants/SlideCard';
+import TourCard from './variants/TourCard';
+import TrailCard from './variants/TrailCard';
+import { getVariantType } from '../../utils/utils';
 import styles from './Card.module.css';
 
 export type CardProps = {
@@ -45,23 +46,11 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		classes: ['card', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	let dataType: DataTypes.VariantTypes = 'slide';
-
-	if (data.type !== 'listing') {
-		dataType = data.type as DataTypes.VariantTypes;
-	} else if (data.primary_cat) {
-		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof DataTypes.CategoryMap;
-
-			if (
-				listingsCategoryMap[key].some(
-					(cat) => cat === data.primary_cat?.id,
-				)
-			) {
-				dataType = key as DataTypes.VariantTypes;
-			}
-		});
-	}
+	const dataType = getVariantType({
+		type: data.type,
+		listingsCategoryMap,
+		primaryCategory: data.primary_cat,
+	});
 
 	switch (dataType) {
 		case 'accommodation':

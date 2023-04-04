@@ -7,26 +7,27 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import { List, ListItem } from '../../List';
 import TagList from '../../TagList';
-import Image from '../../Image';
-import styles from '../Cover.module.css';
+import Difficulty from '../../Difficulty';
+import Icon from '../../Icon';
+import styles from '../Card.module.css';
 
-export type AttractionCardProps = {
+export type TrailCardProps = {
 	data: DataType;
 	heading?: HeadingType;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
-	function AttractionCard(
+const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
+	function TrailCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'slide', ...className.trim().split(' ')],
+			classes: ['trail', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
-			!!data.region || !!data.subcats?.length || !!data.rating;
+			!!data.region || !!data.tags?.length || !!data.distance;
 
 		return (
 			<article
@@ -34,10 +35,26 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<div className={styles['cover-inner']}>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						className={`${styles['minor-text']} ${styles.sponsored}`}
+					>
+						Sponsored
+					</Text>
+				)}
+
+				<div className={styles['card-inner']}>
 					<div className={styles.details}>
+						{!!data.difficulty && (
+							<Difficulty
+								className={styles['card-difficulty']}
+								level={data.difficulty}
+							/>
+						)}
+
 						<Text
-							className={styles['cover-title']}
+							className={styles['card-title']}
 							as={`h${heading}`}
 							variant={`heading${heading}`}
 						>
@@ -47,7 +64,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<List className={styles['card-list']}>
 								{!!data.region && (
 									<ListItem
 										className={styles['minor-text']}
@@ -56,35 +73,24 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 									</ListItem>
 								)}
 
-								{!!data.subcats?.length && (
+								{!!data.tags?.length && (
 									<ListItem>
 										<TagList
-											tags={data.subcats.map(
-												(cat) => ({
-													title: cat.title,
+											tags={data.tags.map(
+												(tag) => ({
+													title: tag.title,
 												}),
 											)}
 										/>
 									</ListItem>
 								)}
 
-								{!!data.rating && (
-									<ListItem className={styles.rating}>
-										<WrapLink
-											link={{
-												url: data.rating.link,
-												target: '_blank',
-											}}
-										>
-											<Image
-												defaultSource={{
-													imageUrl:
-														data.rating
-															.image,
-												}}
-												alt={`${data.rating.rating} star rating`}
-											/>
-										</WrapLink>
+								{!!data.distance && (
+									<ListItem
+										className={`${styles['minor-text']} ${styles['icon-item']}`}
+									>
+										<Icon name='person-hiking' />
+										{data.distance}
 									</ListItem>
 								)}
 							</List>
@@ -99,7 +105,6 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
-						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>
 			</article>
@@ -107,4 +112,4 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 	},
 );
 
-export default AttractionCard;
+export default TrailCard;
