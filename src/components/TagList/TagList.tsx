@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef } from 'react';
+// import { createPortal } from 'react-dom';
 import IconButton from '../IconButton';
 import Tag, { TagProps } from '../Tag';
 import useToggle from '../../hooks/useToggle';
@@ -7,6 +8,7 @@ import { SVComponent } from '../../types/shared';
 import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
+import usePopover from '../../hooks/usePopover/usePopover';
 
 export type TagListProps = {
 	/**
@@ -31,6 +33,8 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		const overflowRef = useRef<HTMLUListElement>(null);
 		const toggleRef = useRef<HTMLButtonElement>(null);
 		const [expanded, toggleExpanded] = useToggle();
+		const popover = usePopover(toggleRef, { anchorInline: 'right' });
+
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
 
@@ -88,23 +92,25 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 							aria-expanded={expanded}
 							onClick={toggleExpanded}
 						/>
-						<ul
-							ref={overflowRef}
-							className={styles['dropdown-menu']}
-							data-dropdown-expanded={expanded}
-						>
-							{overflowTags.map((tag) => (
-								<li
-									key={tag.title}
-									data-placement='overflow'
-								>
-									<Tag
-										title={tag.title}
-										link={tag.link}
-									/>
-								</li>
-							))}
-						</ul>
+						{popover((
+							<ul
+								ref={overflowRef}
+								className={styles['dropdown-menu']}
+								data-dropdown-expanded={expanded}
+							>
+								{overflowTags.map((tag) => (
+									<li
+										key={tag.title}
+										data-placement='overflow'
+									>
+										<Tag
+											title={tag.title}
+											link={tag.link}
+										/>
+									</li>
+								))}
+							</ul>
+						))}
 					</li>
 				)}
 			</ul>

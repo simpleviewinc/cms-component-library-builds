@@ -35,9 +35,10 @@
 		}
 
 		:where(.dropdown-menu) {
-			position: absolute;
-			top: calc(100% + var(--gap));
-			left: 0;
+			/* position: absolute; */
+			/* top: calc(100% + var(--gap)); */
+			/* left: 0; */
+			--gap: 4px;
 			flex-wrap: wrap;
 			padding-block: var(--taglist-dropdown-padding-block-override, 8px);
 			padding-inline: var(--taglist-dropdown-padding-inline-override, 8px);
@@ -45,6 +46,11 @@
 			border-radius: var(--taglist-dropdown-border-radius-override, 4px);
 			border: var(--taglist-dropdown-border-size-override, 1px) solid var(--taglist-dropdown-border-color, var(--color-slide-border));
 			background: var(--taglist-dropdown-bg-color-override, var(--color-white));
+		}
+
+		:where(.dropdown-menu li) {
+			margin: 0;
+			padding: 0;
 		}
 	}
 

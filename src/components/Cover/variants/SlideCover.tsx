@@ -50,6 +50,12 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 								{data.title}
 							</WrapLink>
 						</Text>
+
+						{!!data.description?.trim().length && (
+							<Text className={styles.description} variant='slideBody'>
+								{data.description}
+							</Text>
+						)}
 					</div>
 
 					<SlideMedia
