@@ -33,7 +33,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		const overflowRef = useRef<HTMLUListElement>(null);
 		const toggleRef = useRef<HTMLButtonElement>(null);
 		const [expanded, toggleExpanded] = useToggle();
-		const popover = usePopover(toggleRef, { anchorInline: 'right' });
+		const popover = usePopover(toggleRef);
 
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
