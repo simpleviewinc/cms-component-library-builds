@@ -77,7 +77,10 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 								)}
 
 								{!!data.time_range && (
-									<Text className={styles['icon-item']} variant='slideMeta'>
+									<Text
+										className={styles['icon-item']}
+										variant='slideMeta'
+									>
 										<Icon
 											name='clock'
 											appearance='regular'

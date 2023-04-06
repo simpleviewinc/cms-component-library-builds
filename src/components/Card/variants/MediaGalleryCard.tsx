@@ -19,7 +19,10 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card-media-gallery', ...className.trim().split(' ')],
+			classes: [
+				'card-media-gallery',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -52,7 +55,10 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						</Text>
 
 						{!!data.description?.trim().length && (
-							<Text className={styles.description} variant='slideBody'>
+							<Text
+								className={styles.description}
+								variant='slideBody'
+							>
 								{data.description}
 							</Text>
 						)}

@@ -21,7 +21,10 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card-attraction', ...className.trim().split(' ')],
+			classes: [
+				'card-attraction',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -58,7 +61,9 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 						{hasDetailList && (
 							<>
 								{!!data.region && (
-									<Text variant='slideMeta'>{data.region.title}</Text>
+									<Text variant='slideMeta'>
+										{data.region.title}
+									</Text>
 								)}
 
 								{!!data.subcats?.length && (
@@ -82,8 +87,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 										<Image
 											defaultSource={{
 												imageUrl:
-													data.rating
-														.image,
+													data.rating.image,
 											}}
 											alt={`${data.rating.rating} star rating`}
 										/>

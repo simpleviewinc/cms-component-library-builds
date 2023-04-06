@@ -7,7 +7,14 @@ const Demo = () => {
 	const rect = useBoundingClientRect(ref);
 	return (
 		<div>
-			<div ref={ref} style={{ inlineSize: 400, blockSize: 300, backgroundColor: 'red' }} />
+			<div
+				ref={ref}
+				style={{
+					inlineSize: 400,
+					blockSize: 300,
+					backgroundColor: 'red',
+				}}
+			/>
 			<p>{JSON.stringify(rect?.toJSON())}</p>
 		</div>
 	);

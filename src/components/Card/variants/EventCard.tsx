@@ -67,7 +67,9 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						{hasDetailList && (
 							<>
 								{!!data.venue && (
-									<Text variant='slideMeta'>{data.venue.title}</Text>
+									<Text variant='slideMeta'>
+										{data.venue.title}
+									</Text>
 								)}
 
 								{(!!data.startDate ||
@@ -78,14 +80,14 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 												data.startDate
 													? new Date(
 															data.startDate,
-														)
+													  )
 													: undefined
 											}
 											endDate={
 												data.endDate
 													? new Date(
 															data.endDate,
-														)
+													  )
 													: undefined
 											}
 										/>

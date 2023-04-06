@@ -7,13 +7,22 @@
 
 			display: inline-flex;
 			align-items: center;
-			padding-block: var(--difficulty-padding-block-override, 4px);
-			padding-inline: var(--difficulty-padding-inline-override, 12px);
+			padding-block: var(
+				--difficulty-padding-block-override,
+				4px
+			);
+			padding-inline: var(
+				--difficulty-padding-inline-override,
+				12px
+			);
 			gap: var(--difficulty-gap-override, 8px);
 			font-size: var(--difficulty-font-size-override, 0.75rem);
 			font-weight: var(--difficulty-font-weight-override, 500);
 			line-height: 1;
-			color: var(--difficulty-text-color-override, var(--color-text-primary));
+			color: var(
+				--difficulty-text-color-override,
+				var(--color-text-primary)
+			);
 			border-radius: var(--difficulty-border-radius, 4px);
 			background-color: var(--difficulty-bg-color);
 		}
@@ -30,18 +39,36 @@
 
 	@layer levels {
 		:where(.difficulty-easy) {
-			--difficulty-text-color: var(--difficulty-easy-text-color-override, var(--color-difficulty-easy));
-			--difficulty-bg-color: var(--difficulty-easy-bg-color-override, var(--color-difficulty-easy-light));
+			--difficulty-text-color: var(
+				--difficulty-easy-text-color-override,
+				var(--color-difficulty-easy)
+			);
+			--difficulty-bg-color: var(
+				--difficulty-easy-bg-color-override,
+				var(--color-difficulty-easy-light)
+			);
 		}
 
 		:where(.difficulty-moderate) {
-			--difficulty-text-color: var(--difficulty-easy-text-color-override, var(--color-difficulty-moderate));
-			--difficulty-bg-color: var(--difficulty-easy-bg-color-override, var(--color-difficulty-moderate-light));
+			--difficulty-text-color: var(
+				--difficulty-easy-text-color-override,
+				var(--color-difficulty-moderate)
+			);
+			--difficulty-bg-color: var(
+				--difficulty-easy-bg-color-override,
+				var(--color-difficulty-moderate-light)
+			);
 		}
 
 		:where(.difficulty-hard) {
-			--difficulty-text-color: var(--difficulty-easy-text-color-override, var(--color-difficulty-hard));
-			--difficulty-bg-color: var(--difficulty-easy-bg-color-override, var(--color-difficulty-hard-light));
+			--difficulty-text-color: var(
+				--difficulty-easy-text-color-override,
+				var(--color-difficulty-hard)
+			);
+			--difficulty-bg-color: var(
+				--difficulty-easy-bg-color-override,
+				var(--color-difficulty-hard-light)
+			);
 		}
 	}
 }

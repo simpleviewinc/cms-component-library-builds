@@ -21,7 +21,10 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover-attraction', ...className.trim().split(' ')],
+			classes: [
+				'cover-attraction',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -84,8 +87,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 										<Image
 											defaultSource={{
 												imageUrl:
-													data.rating
-														.image,
+													data.rating.image,
 											}}
 											alt={`${data.rating.rating} star rating`}
 										/>

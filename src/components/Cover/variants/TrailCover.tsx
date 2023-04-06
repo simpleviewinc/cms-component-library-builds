@@ -73,16 +73,17 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 								{!!data.tags?.length && (
 									<TagList
-										tags={data.tags.map(
-											(tag) => ({
-												title: tag.title,
-											}),
-										)}
+										tags={data.tags.map((tag) => ({
+											title: tag.title,
+										}))}
 									/>
 								)}
 
 								{!!data.distance && (
-									<Text className={styles['icon-item']} variant='slideMeta'>
+									<Text
+										className={styles['icon-item']}
+										variant='slideMeta'
+									>
 										<Icon name='person-hiking' />
 										{data.distance}
 									</Text>

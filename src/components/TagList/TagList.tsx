@@ -84,7 +84,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 						{overflowTags.map((tag) => (
 							<li
 								key={tag.title}
-								className="sr-only"
+								className='sr-only'
 							>
 								<Tag
 									title={tag.title}
@@ -92,7 +92,10 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 								/>
 							</li>
 						))}
-						<li className={styles.dropdown} aria-hidden="true">
+						<li
+							className={styles.dropdown}
+							aria-hidden='true'
+						>
 							<IconButton
 								ref={toggleRef}
 								className={dropdownToggleClasses}
@@ -104,7 +107,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 								aria-expanded={expanded}
 								onClick={toggleExpanded}
 							/>
-							{popover((
+							{popover(
 								<ul
 									ref={overflowRef}
 									className={styles['dropdown-menu']}
@@ -121,8 +124,8 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 											/>
 										</li>
 									))}
-								</ul>
-							))}
+								</ul>,
+							)}
 						</li>
 					</>
 				)}

@@ -52,7 +52,10 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 						</Text>
 
 						{!!data.description?.trim().length && (
-							<Text className={styles.description} variant='slideBody'>
+							<Text
+								className={styles.description}
+								variant='slideBody'
+							>
 								{data.description}
 							</Text>
 						)}

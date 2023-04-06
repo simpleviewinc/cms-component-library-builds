@@ -64,7 +64,10 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 						</header>
 
 						{!!data.teaser?.trim().length && (
-							<Text className={styles.description} variant='slideBody'>
+							<Text
+								className={styles.description}
+								variant='slideBody'
+							>
 								{data.teaser}
 							</Text>
 						)}

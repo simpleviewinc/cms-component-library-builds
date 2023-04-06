@@ -255,9 +255,11 @@ describe('Card', () => {
 			testData.blog.title,
 		);
 
-		const hasCategory = testData.blog.cats?.splice(0, 1).every((cat) => {
-			return card.textContent?.includes(cat.title);
-		});
+		const hasCategory = testData.blog.cats
+			?.splice(0, 1)
+			.every((cat) => {
+				return card.textContent?.includes(cat.title);
+			});
 		const hasDescription = card.textContent?.includes(
 			testData.blog.teaser!,
 		);

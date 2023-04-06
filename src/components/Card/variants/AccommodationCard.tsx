@@ -66,9 +66,12 @@ const AccommodationCard = forwardRef<
 
 					{hasDetailList && (
 						<>
-							{data?.subcats?.length && data.subcats.length > 0 && (
-								<Text variant='slideMeta'>{data.subcats[0].title}</Text>
-							)}
+							{data?.subcats?.length &&
+								data.subcats.length > 0 && (
+									<Text variant='slideMeta'>
+										{data.subcats[0].title}
+									</Text>
+								)}
 
 							{!!data.rating && (
 								<WrapLink
@@ -80,8 +83,7 @@ const AccommodationCard = forwardRef<
 								>
 									<Image
 										defaultSource={{
-											imageUrl:
-												data.rating.image,
+											imageUrl: data.rating.image,
 										}}
 										alt={`${data.rating.rating} star rating`}
 									/>

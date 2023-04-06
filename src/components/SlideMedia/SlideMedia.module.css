@@ -6,7 +6,7 @@
 	}
 
 	:where(.img-cont)::after {
-		content: "";
+		content: '';
 		position: absolute;
 		z-index: 2;
 		inset: 0;

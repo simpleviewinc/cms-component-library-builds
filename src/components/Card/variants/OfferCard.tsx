@@ -72,14 +72,14 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 												data.startDate
 													? new Date(
 															data.startDate,
-														)
+													  )
 													: undefined
 											}
 											endDate={
 												data.endDate
 													? new Date(
 															data.endDate,
-														)
+													  )
 													: undefined
 											}
 										/>

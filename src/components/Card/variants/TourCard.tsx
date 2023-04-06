@@ -61,7 +61,9 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 						{hasDetailList && (
 							<>
 								{!!data.region && (
-									<Text variant='slideMeta'>{data.region.title}</Text>
+									<Text variant='slideMeta'>
+										{data.region.title}
+									</Text>
 								)}
 
 								{!!data.subcats?.length && (
@@ -85,8 +87,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 										<Image
 											defaultSource={{
 												imageUrl:
-													data.rating
-														.image,
+													data.rating.image,
 											}}
 											alt={`${data.rating.rating} star rating`}
 										/>

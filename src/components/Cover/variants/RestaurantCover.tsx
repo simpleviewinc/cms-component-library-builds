@@ -21,7 +21,10 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover-restaurant', ...className.trim().split(' ')],
+			classes: [
+				'cover-restaurant',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -74,8 +77,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 										<Image
 											defaultSource={{
 												imageUrl:
-													data.rating
-														.image,
+													data.rating.image,
 											}}
 											alt={`${data.rating.rating} star rating`}
 										/>
@@ -83,7 +85,9 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 								)}
 
 								{!!data.price && (
-									<PriceScale level={data.price.value} />
+									<PriceScale
+										level={data.price.value}
+									/>
 								)}
 							</>
 						)}

@@ -16,14 +16,18 @@
 		width: 100%;
 		border-radius: var(--card-border-radius-override, 16px);
 		background: var(--card-bg-color-override, var(--color-white));
-		border: var(--card-border-size-override, 1px) solid var(--card-border-color-override, var(--color-slide-border));
+		border: var(--card-border-size-override, 1px) solid
+			var(--card-border-color-override, var(--color-slide-border));
 		overflow: hidden;
 	}
 
 	:where(.card .sponsored) {
 		position: absolute;
 		inset: -9px auto auto;
-		inset-inline-start: var(--card-details-sponsored-inset-inline-start-override, var(--content-side-padding));
+		inset-inline-start: var(
+			--card-details-sponsored-inset-inline-start-override,
+			var(--content-side-padding)
+		);
 		transform: translateY(-100%);
 		display: block;
 	}
@@ -44,7 +48,10 @@
 		position: relative;
 		z-index: 2;
 		padding-block: var(--card-details-padding-block-override, 26px);
-		padding-inline: var(--card-details-padding-inline-override, var(--content-side-padding));
+		padding-inline: var(
+			--card-details-padding-inline-override,
+			var(--content-side-padding)
+		);
 		container-type: inline-size;
 	}
 
@@ -52,7 +59,10 @@
 	:where(.card .card-tag) {
 		position: absolute;
 		inset: 0 auto auto;
-		inset-inline-start: var(--card-details-tag-inset-inline-start-override, var(--content-side-padding));
+		inset-inline-start: var(
+			--card-details-tag-inset-inline-start-override,
+			var(--content-side-padding)
+		);
 		transform: translateY(-50%);
 	}
 
@@ -60,7 +70,10 @@
 	:where(.card .date-box) {
 		position: absolute;
 		inset: 12px auto auto;
-		inset-inline-start: var(--card-details-date-inset-inline-start-override, var(--content-side-padding));
+		inset-inline-start: var(
+			--card-details-date-inset-inline-start-override,
+			var(--content-side-padding)
+		);
 		transform: translateY(-100%);
 	}
 
@@ -71,7 +84,10 @@
 	}
 
 	:where(.card :global(.taglist)) {
-		padding-block: var(--card-detail-taglist-padding-block-override, 4px);
+		padding-block: var(
+			--card-detail-taglist-padding-block-override,
+			4px
+		);
 	}
 
 	:where(.card :global(.price-scale)) {

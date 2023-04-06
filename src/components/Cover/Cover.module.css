@@ -24,7 +24,10 @@
 	:where(.cover .sponsored) {
 		position: absolute;
 		inset: -9px auto auto;
-		inset-inline-start: var(--card-details-sponsored-inset-inline-start-override, var(--content-side-padding));
+		inset-inline-start: var(
+			--card-details-sponsored-inset-inline-start-override,
+			var(--content-side-padding)
+		);
 		transform: translateY(-100%);
 		display: block;
 	}
@@ -35,7 +38,11 @@
 
 	:where(.cover :global(.img-cont)) {
 		grid-area: 1 / 1 / 1 / 1;
-		--slide-media-bg-override: linear-gradient(180deg, rgba(0, 0, 0, 0) 50%, rgba(0, 0, 0, 0.55) 100%);
+		--slide-media-bg-override: linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0) 50%,
+			rgba(0, 0, 0, 0.55) 100%
+		);
 	}
 
 	/*=============================*/
@@ -73,7 +80,10 @@
 	}
 
 	:where(.cover :global(.taglist)) {
-		padding-block: var(--card-detail-taglist-padding-block-override, 4px);
+		padding-block: var(
+			--card-detail-taglist-padding-block-override,
+			4px
+		);
 	}
 
 	/*----- date box -----*/

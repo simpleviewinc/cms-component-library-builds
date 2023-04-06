@@ -22,7 +22,10 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['cover-accommodation', ...className.trim().split(' ')],
+		classes: [
+			'cover-accommodation',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;
@@ -73,8 +76,7 @@ const AccommodationCard = forwardRef<
 								>
 									<Image
 										defaultSource={{
-											imageUrl:
-												data.rating.image,
+											imageUrl: data.rating.image,
 										}}
 										alt={`${data.rating.rating} star rating`}
 									/>

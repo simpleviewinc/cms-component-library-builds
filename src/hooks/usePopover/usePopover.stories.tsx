@@ -9,8 +9,17 @@ const Demo = () => {
 	const popover = usePopover(ref);
 	return (
 		<div>
-			<button ref={ref} onClick={toggle}>Toggle Popover</button>
-			{popover(<p style={{ display: state ? 'block' : 'none' }}>hello world!</p>)}
+			<button
+				ref={ref}
+				onClick={toggle}
+			>
+				Toggle Popover
+			</button>
+			{popover(
+				<p style={{ display: state ? 'block' : 'none' }}>
+					hello world!
+				</p>,
+			)}
 		</div>
 	);
 };
