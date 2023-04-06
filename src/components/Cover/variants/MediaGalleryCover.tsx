@@ -4,7 +4,6 @@ import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
 import styles from '../Cover.module.css';
 
 export type MediaGalleryCardProps = {
@@ -49,9 +48,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{!!data.credit?.trim().length && (

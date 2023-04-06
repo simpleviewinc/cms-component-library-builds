@@ -2,25 +2,31 @@ import React, { forwardRef, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import Image, { ImageType } from '../Image';
-import { LinkAsset, WrapLink } from '../Link';
 import IconButton from '../IconButton';
+import { LinkAsset, WrapLink } from '../Link';
 import styles from './SlideMedia.module.css';
 
 export type SlideMediaProps = {
 	/**
-	 * Sets the slide image and, optionally, aspect ratio and whether or not the asset is a video
+	 * Sets the slide image
 	 */
 	asset: ImageType;
-	type: 'image' | 'video';
-	aspectRatio?: [number, number];
 	/**
-	 * Sets the link that wraps the image
+	 * Sets the asset type (image or video)
 	 */
-	link?: LinkAsset;
+	type: 'image' | 'video';
+	/**
+	 * Sets the aspect ratio
+	 */
+	aspectRatio?: [number, number];
 	/**
 	 * Determines whether to render the Tripbuilder button
 	 */
 	hasTripBuilder?: boolean;
+	/**
+	 * Adds a link to wrap the image
+	 */
+	link?: LinkAsset;
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -33,8 +39,8 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			asset,
 			type,
 			aspectRatio = [3, 2],
-			link = null,
 			hasTripBuilder = false,
+			link = undefined,
 			className = '',
 			...otherProps
 		},

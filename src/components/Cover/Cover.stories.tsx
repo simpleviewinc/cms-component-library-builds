@@ -54,7 +54,10 @@ Tour.args = {
 
 export const Trail = Template.bind({});
 Trail.args = {
-	data: testData.trail,
+	data: {
+		...testData.trail,
+		hasTripBuilder: true,
+	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
 

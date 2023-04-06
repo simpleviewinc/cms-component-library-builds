@@ -4,7 +4,6 @@ import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
 // eslint-disable-next-line import/no-named-default
 import { default as SVDate } from '../../Date';
 import DateRange from '../../DateRange';
@@ -59,9 +58,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{hasDetailList && (
@@ -104,8 +101,8 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
 					/>
 				</div>
 			</article>

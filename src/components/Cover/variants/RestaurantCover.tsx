@@ -53,9 +53,7 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{hasDetailList && (
@@ -100,8 +98,8 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
 					/>
 				</div>
 			</article>

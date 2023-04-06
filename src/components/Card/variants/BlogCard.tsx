@@ -57,7 +57,10 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 								as={`h${heading}`}
 								variant='slideTitle'
 							>
-								<WrapLink link={data.link}>
+								<WrapLink
+									link={data.link}
+									className={styles['card-link']}
+								>
 									{data.title}
 								</WrapLink>
 							</Text>
@@ -80,7 +83,6 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 					/>
 				</div>
 			</article>

@@ -46,7 +46,10 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
+							<WrapLink
+								link={data.link}
+								className={styles['card-link']}
+							>
 								{data.title}
 							</WrapLink>
 						</Text>
@@ -59,7 +62,6 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 					/>
 				</div>
 			</article>

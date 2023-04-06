@@ -51,7 +51,10 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
+							<WrapLink
+								link={data.link}
+								className={styles['card-link']}
+							>
 								{data.title}
 							</WrapLink>
 						</Text>
@@ -96,7 +99,6 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>
