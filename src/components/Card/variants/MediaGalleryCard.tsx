@@ -19,7 +19,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'card-media-gallery', 'slide', ...className.trim().split(' ')],
+			classes: ['card-media-gallery', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 

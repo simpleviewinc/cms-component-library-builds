@@ -21,7 +21,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'cover-tour', 'slide', ...className.trim().split(' ')],
+			classes: ['cover-tour', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

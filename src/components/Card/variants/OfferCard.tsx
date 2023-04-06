@@ -20,7 +20,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'card-offer', 'slide', ...className.trim().split(' ')],
+			classes: ['card-offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

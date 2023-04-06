@@ -19,7 +19,7 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'card-nav', 'slide', ...className.trim().split(' ')],
+			classes: ['card-nav', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 

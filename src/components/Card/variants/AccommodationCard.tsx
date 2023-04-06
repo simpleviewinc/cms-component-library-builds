@@ -23,7 +23,7 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['card', 'card-accommodation', 'slide', ...className.trim().split(' ')],
+		classes: ['card-accommodation', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;

@@ -21,7 +21,7 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'cover-attraction', 'slide', ...className.trim().split(' ')],
+			classes: ['cover-attraction', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

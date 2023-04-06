@@ -22,7 +22,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['cover', 'cover-trail', 'slide', ...className.trim().split(' ')],
+			classes: ['cover-trail', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =

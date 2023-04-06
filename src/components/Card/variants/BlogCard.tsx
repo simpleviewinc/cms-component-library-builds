@@ -20,7 +20,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'card-blog', 'slide', ...className.trim().split(' ')],
+			classes: ['card-blog', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 

@@ -19,7 +19,7 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['card', 'card-slide', 'slide', ...className.trim().split(' ')],
+			classes: ['card-slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
