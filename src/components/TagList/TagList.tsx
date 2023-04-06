@@ -8,7 +8,7 @@ import { SVComponent } from '../../types/shared';
 import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
-import usePopover from '../../hooks/usePopover/usePopover';
+import usePopover from '../../hooks/usePopover';
 
 export type TagListProps = {
 	/**
@@ -80,38 +80,51 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					</li>
 				))}
 				{overflowTags.length > 0 && (
-					<li className={styles.dropdown}>
-						<IconButton
-							ref={toggleRef}
-							className={dropdownToggleClasses}
-							iconName='ellipsis'
-							variant='inherit'
-							label={`${
-								expanded ? 'hide' : 'show'
-							} more tags`}
-							aria-expanded={expanded}
-							onClick={toggleExpanded}
-						/>
-						{popover((
-							<ul
-								ref={overflowRef}
-								className={styles['dropdown-menu']}
-								data-dropdown-expanded={expanded}
+					<>
+						{overflowTags.map((tag) => (
+							<li
+								key={tag.title}
+								className="sr-only"
 							>
-								{overflowTags.map((tag) => (
-									<li
-										key={tag.title}
-										data-placement='overflow'
-									>
-										<Tag
-											title={tag.title}
-											link={tag.link}
-										/>
-									</li>
-								))}
-							</ul>
+								<Tag
+									title={tag.title}
+									link={tag.link}
+								/>
+							</li>
 						))}
-					</li>
+						<li className={styles.dropdown} aria-hidden="true">
+							<IconButton
+								ref={toggleRef}
+								className={dropdownToggleClasses}
+								iconName='ellipsis'
+								variant='inherit'
+								label={`${
+									expanded ? 'hide' : 'show'
+								} more tags`}
+								aria-expanded={expanded}
+								onClick={toggleExpanded}
+							/>
+							{popover((
+								<ul
+									ref={overflowRef}
+									className={styles['dropdown-menu']}
+									data-dropdown-expanded={expanded}
+								>
+									{overflowTags.map((tag) => (
+										<li
+											key={tag.title}
+											data-placement='overflow'
+										>
+											<Tag
+												title={tag.title}
+												link={tag.link}
+											/>
+										</li>
+									))}
+								</ul>
+							))}
+						</li>
+					</>
 				)}
 			</ul>
 		);

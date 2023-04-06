@@ -16,6 +16,7 @@ export default function useBoundingClientRect(ref: React.RefObject<HTMLElement>)
 		return () => {
 			window.removeEventListener('resize', listener);
 		};
+	// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, []);
 
 	return rect;

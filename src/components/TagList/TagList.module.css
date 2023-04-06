@@ -35,9 +35,6 @@
 		}
 
 		:where(.dropdown-menu) {
-			/* position: absolute; */
-			/* top: calc(100% + var(--gap)); */
-			/* left: 0; */
 			--gap: 4px;
 			flex-wrap: wrap;
 			padding-block: var(--taglist-dropdown-padding-block-override, 8px);

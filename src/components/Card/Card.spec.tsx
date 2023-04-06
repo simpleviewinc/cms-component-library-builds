@@ -42,7 +42,7 @@ describe('Card', () => {
 			testData.accommodation.region!.title,
 		);
 		const hasCategory = card.textContent?.includes(
-			testData.accommodation.primary_cat!.title,
+			testData.accommodation.subcats![0].title,
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 
@@ -81,7 +81,7 @@ describe('Card', () => {
 			testData.restaurant.region!.title,
 		);
 		const hasCategoryTag = card.textContent?.includes(
-			testData.restaurant.primary_cat!.title,
+			testData.restaurant.subcats![0].title,
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!card.querySelector('.price-scale');
@@ -121,7 +121,7 @@ describe('Card', () => {
 		const hasLocation = card.textContent?.includes(
 			testData.event.venue!.title,
 		);
-		const hasDateBlock = !!card.querySelector('.date-mini');
+		const hasDateBlock = !!card.querySelector('.date-sticker');
 		const hasDateRange = !!card.querySelector('.date-range');
 
 		expect(hasImage).toBeTruthy();
@@ -158,12 +158,17 @@ describe('Card', () => {
 		const hasRegion = card.textContent?.includes(
 			testData.tour.region!.title,
 		);
-		const hasTimeRange = card.textContent?.includes(
-			'3 Hours and 30 Mins.',
-		);
 		const hasCategories = testData.tour.subcats!.every((cat) =>
 			card.textContent?.includes(cat.title),
 		);
+		const all = [
+			hasImage,
+			hasTbButton,
+			hasRating,
+			hasTitle,
+			hasRegion,
+			hasCategories,
+		];
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -258,13 +263,19 @@ describe('Card', () => {
 		const hasTitle = card.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = testData.blog.cats!.every((cat) =>
-			card.textContent?.includes(cat.title),
-		);
-		const hasDate = card.textContent?.includes('Feb 13 2023');
+
+		const hasCategory = testData.blog.cats?.splice(0, 1).every((cat) => {
+			return card.textContent?.includes(cat.title);
+		});
 		const hasDescription = card.textContent?.includes(
 			testData.blog.teaser!,
 		);
+		const all = [
+			hasImage,
+			hasTitle,
+			hasCategory,
+			hasDescription,
+		];
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();

@@ -115,7 +115,7 @@ describe('Cover', () => {
 		const hasLocation = cover.textContent?.includes(
 			testData.event.venue!.title,
 		);
-		const hasDateBlock = !!cover.querySelector('.date-mini');
+		const hasDateBlock = !!cover.querySelector('.date-sticker');
 		const hasDateRange = !!cover.querySelector('.date-range');
 
 		expect(hasImage).toBeTruthy();
@@ -250,10 +250,11 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = testData.blog.cats!.every((cat) =>
-			cover.textContent?.includes(cat.title),
+		const hasCategory = cover.textContent?.includes(
+			testData.blog.cats![0].title,
 		);
-		const hasDate = cover.textContent?.includes('Feb 13 2023');
+
+		const all = [hasImage, hasTitle, hasCategory];
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();

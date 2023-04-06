@@ -1,4 +1,4 @@
-import React, { CSSProperties } from 'react';
+import React, { useRef, CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import useBoundingClientRect from '../useBoundingClientRect';
 
@@ -9,37 +9,45 @@ type PopoverArgs = {
 }
 
 export default function usePopover(
-	ref: React.RefObject<HTMLElement>,
+	triggerRef: React.RefObject<HTMLElement>,
 	{ anchorBlock = 'bottom', anchorInline = 'left', gap = 4 }: PopoverArgs = {}
 ) {
-	const rect = useBoundingClientRect(ref);
-	const { top = 0, left = 0, bottom = 0, right = 0 } = rect || {};
+	const wrapperRef = useRef<HTMLDivElement>(null);
+	const wrapperRect = useBoundingClientRect(wrapperRef);
+	const {
+		width: wrapperWidth = 0,
+		height: wrapperHeight = 0
+	} = wrapperRect || {};
+
+	const triggerRect = useBoundingClientRect(triggerRef);
+	const {
+		top: triggerTop = 0,
+		left: triggerLeft = 0,
+		bottom: triggerBottom = 0,
+		right: triggerRight = 0
+	} = triggerRect || {};
+
 	const anchor = {} as CSSProperties;
 	if (anchorBlock === 'top') {
-		anchor.top = top - gap;
-		anchor.translate = '0 -100%';
+		anchor.insetBlockStart = triggerTop - gap - wrapperHeight ;
 	} else {
-		anchor.top = bottom + gap;
+		anchor.insetBlockStart = triggerBottom + gap;
 	}
 
 	if (anchorInline === 'left') {
-		anchor.left = left;
+		anchor.insetInlineStart = triggerLeft;
 	} else {
-		anchor.left = right;
-		anchor.translate = '-100%';
-	}
-
-	if (anchorInline === 'right' && anchorBlock === 'top') {
-		anchor.translate = '-100% -100%';
+		anchor.insetInlineStart = triggerRight - wrapperWidth;
 	}
 
 	const popover = (children: React.ReactNode) => {
-		if (!rect) {
+		if (!triggerRect) {
 			return null;
 		}
 		return createPortal(
 			(
 				<div
+					ref={wrapperRef}
 					className="popover"
 					style={{
 						position: 'absolute',

@@ -24,7 +24,7 @@
 			padding-inline: var(--date-sticker-padding-inline-override, 16px);
 			inline-size: var(--date-sticker-inline-size-override, 58px);
 			block-size: var(--date-sticker-block-size-override, 54px);
-			color: var(--color-white);
+			color: var(--date-sticker-text-color-override, var(--color-white));
 			text-align: center;
 			background: var(--date-sticker-bg-color-override, var(--color-brand-primary));
 			border-radius: var(--date-sticker-border-radius-override, 4px);
