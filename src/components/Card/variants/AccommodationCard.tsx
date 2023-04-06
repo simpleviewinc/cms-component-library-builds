@@ -69,7 +69,7 @@ const AccommodationCard = forwardRef<
 
 					{hasDetailList && (
 						<>
-							{data?.subcats?.length &&
+							{data.subcats?.length &&
 								data.subcats.length > 0 && (
 									<Text variant='slideMeta'>
 										{data.subcats[0].title}

@@ -9,6 +9,8 @@
 
 		position: relative;
 		inline-size: 100%;
+		container-type: inline-size;
+		color: white;
 	}
 
 	:where(.cover .cover-inner) {

@@ -14,7 +14,7 @@ export type WrapLinkProps = {
  */
 const WrapLink = ({
 	children,
-	link = null,
+	link = undefined,
 	className = '',
 	...otherProps
 }: WrapLinkProps) => {

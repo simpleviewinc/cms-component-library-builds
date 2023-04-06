@@ -5,7 +5,7 @@
 		width: 100%;
 	}
 
-	:where(.img-cont a, .img-cont button) {
+	:where(.img-cont) :where(a, button) {
 		pointer-events: all;
 	}
 

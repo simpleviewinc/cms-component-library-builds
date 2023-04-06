@@ -5,11 +5,11 @@
 
 	:where(.card) {
 		--content-padding: 24px;
-		--card-border-radius-override: 16px;
 
 		position: relative;
 		z-index: 2;
 		width: 100%;
+		container-type: inline-size;
 	}
 
 	:where(.card .card-inner) {
@@ -39,7 +39,6 @@
 
 	:where(.card :global(.img-cont)) {
 		z-index: 4;
-		order: -1;
 		border-radius: var(--card-border-radius-override, 16px)
 			var(--card-border-radius-override, 16px) 0 0;
 		pointer-events: none;
@@ -60,8 +59,6 @@
 	}
 
 	:where(.card .details) {
-		position: relative;
-		z-index: 2;
 		padding-block: var(
 			--card-details-padding-block-override,
 			var(--content-padding, 24px)
@@ -70,7 +67,6 @@
 			--card-details-padding-inline-override,
 			var(--content-padding, 24px)
 		);
-		container-type: inline-size;
 	}
 
 	:where(.card .card-link)::before {
@@ -80,7 +76,7 @@
 		content: '';
 	}
 
-	:where(.card .card-list) :where(a, button) {
+	:where(.card .details) :where(a, button):not(.card-link) {
 		position: relative;
 		z-index: 4;
 	}
@@ -91,7 +87,6 @@
 		position: relative;
 		z-index: 5;
 		margin-block-start: calc((var(--content-padding) * -1) - 12px);
-		margin-block-end: 6px;
 		pointer-events: none;
 	}
 
