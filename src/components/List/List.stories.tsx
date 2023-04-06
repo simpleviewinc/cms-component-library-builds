@@ -26,7 +26,7 @@ const dummyData = [
 ];
 
 export default {
-	title: 'List',
+	title: 'Components/Layouts/List',
 	component: List,
 } as ComponentMeta<typeof List>;
 

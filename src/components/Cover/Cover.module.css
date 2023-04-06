@@ -5,40 +5,31 @@
 
 	:where(.cover) {
 		--content-side-padding: 24px;
-		--blue-bg-color: #3b71fe;
-		--dark-text-color: var(--gray-11);
-		--minor-text-color: var(--gray-6);
-		--minor-text-size: 0.875rem;
-		--tag-text-size: var(--font-size-0);
 
 		position: relative;
-		color: white;
-		max-width: 500px;
+		inline-size: 100%;
 	}
 
 	:where(.cover .cover-inner) {
 		display: grid;
 		grid-template-columns: 1fr;
-		width: 100%;
+		inline-size: 100%;
 		position: relative;
 		border-radius: 16px;
-		background: white;
-		border: 1px solid var(--gray-4);
+		background-color: white;
+		border: 1px solid var(--color-slide-border);
 		overflow: hidden;
 	}
 
-	:where(.cover :global(.link)) {
-		font: inherit;
-		color: white;
-		text-decoration: none;
-	}
-
-	:where(.cover .minor-text) {
+	:where(.cover .sponsored) {
+		position: absolute;
+		inset: -9px auto auto;
+		inset-inline-start: var(
+			--card-details-sponsored-inset-inline-start-override,
+			var(--content-side-padding)
+		);
+		transform: translateY(-100%);
 		display: block;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-5);
-		font-size: var(--minor-text-size);
-		line-height: 1;
 	}
 
 	/*===========================*/
@@ -47,6 +38,11 @@
 
 	:where(.cover :global(.img-cont)) {
 		grid-area: 1 / 1 / 1 / 1;
+		--slide-media-bg-override: linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0) 50%,
+			rgba(0, 0, 0, 0.55) 100%
+		);
 	}
 
 	/*=============================*/
@@ -70,97 +66,40 @@
 		padding: 26px var(--content-side-padding);
 	}
 
-	/*----- tags -----*/
-
-	:where(.cover :global(.difficulty)) {
-		position: absolute;
-		inset: 0 auto auto var(--content-side-padding);
-		transform: translateY(-50%);
+	:where(.cover .details :global(.text)) {
+		--text-base-color-override: #fff;
 	}
 
-	:where(.cover .cover-tag) {
-		display: inline-block;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--tag-text-size);
+	:where(.cover .details :global(.text-slide-title)) {
+		inline-size: calc(100% * (2 / 3));
+		text-shadow: 0px 3px 6px rgba(0, 0, 0, 0.3);
 	}
 
-	:where(.cover .cover-tag > :is(a, span)) {
-		display: block;
-		padding: 0;
-		background: transparent;
-		border-radius: 0;
-		font: inherit;
-		color: inherit;
+	:where(.cover .details :global(.text-slide-meta)) {
+		text-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+	}
+
+	:where(.cover :global(.taglist)) {
+		padding-block: var(
+			--card-detail-taglist-padding-block-override,
+			4px
+		);
 	}
 
 	/*----- date box -----*/
-
-	:where(.cover .date-box) {
+	:where(.cover :global(.date-sticker)) {
 		position: absolute;
 		inset: 12px auto auto var(--content-side-padding);
 		transform: translateY(-100%);
-		padding: 0.25rem 1rem;
-		background-color: black;
-		border-radius: 4px;
-		font-family: var(--font-sans);
-		text-transform: none;
-		text-align: center;
-		line-height: 1.2;
-	}
-
-	:where(.cover .date-box :global(.date-month)) {
-		font-weight: var(--font-weight-5);
-		font-size: var(--font-size-0);
-	}
-
-	:where(.cover .date-box :global(.date-day)) {
-		font-weight: var(--font-weight-6);
-		font-size: 1.625rem;
-	}
-
-	/*----- title -----*/
-
-	:where(.cover .cover-title) {
-		margin: 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-6);
-		font-size: var(--font-size-3);
-		line-height: 1.3;
+		--date-sticker-bg-color-override: rgb(0 0 0 / 0.25);
+		backdrop-filter: blur(2px);
 	}
 
 	/*----- detail list -----*/
-
-	:where(.cover .cover-list) {
-		margin: 0;
-		line-height: 1;
-	}
-
-	:where(.cover .cover-list li) {
-		line-height: inherit;
-	}
-
-	:where(.cover .cover-list a) {
-		font: inherit;
-		color: inherit;
-		line-height: inherit;
-	}
-
 	:where(.cover .icon-item) {
 		display: flex;
-		align-items: baseline;
+		align-items: center;
 		gap: 8px;
-	}
-
-	:where(.cover :global(.price-scale)) {
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-5);
-		font-size: var(--minor-text-size);
-		line-height: 1;
-	}
-
-	:where(.cover :global(.taglist .tag) > :is(a, span)) {
-		font-size: var(--minor-text-size);
 	}
 
 	:where(
@@ -180,26 +119,5 @@
 	:where(.cover .ta-rating :global(.image)),
 	:where(.cover .rating :global(.image)) {
 		max-height: 1rem;
-	}
-
-	/*----- description -----*/
-
-	:where(.cover .description) {
-		margin: 4px 0 0;
-		font-family: var(--font-sans);
-		font-weight: var(--font-weight-4);
-		font-size: var(--font-size-1);
-		line-height: 1.5;
-	}
-
-	/*===================================*/
-	/*=====----- MEDIA QUERIES -----=====*/
-	/*===================================*/
-
-	@media (hover: hover) {
-		:where(.cover :global(.link)):hover {
-			font: inherit;
-			text-decoration: none;
-		}
 	}
 }

@@ -1,9 +1,9 @@
 @layer elements.atoms.price-scale {
 	:where(.sign-full) {
-		opacity: 1;
+		opacity: var(--price-scale-sign-full-opacity-override, 1);
 	}
 
 	:where(.sign-empty) {
-		opacity: 0.3;
+		opacity: var(--price-scale-sign-empty-opacity-override, 0.3);
 	}
 }

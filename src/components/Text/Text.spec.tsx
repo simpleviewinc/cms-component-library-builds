@@ -1,7 +1,8 @@
 import { render, screen } from '@testing-library/react';
 import React from 'react';
 
-import Text, { TextStyleVariants } from './Text';
+import Text from './Text';
+import TextStyleVariants from './TextStyleVariants';
 
 describe('Text', () => {
 	it('should render children', () => {

@@ -42,7 +42,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'useTruncateText',
+	title: 'Hooks/useTruncateText',
 	component: Demo,
 	argTypes: {
 		containerSize: {

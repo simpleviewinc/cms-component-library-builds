@@ -2,10 +2,19 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
 import Text from './Text';
+import TextStyleVariants from './TextStyleVariants';
 
 export default {
-	title: 'Text',
+	title: 'Components/Atoms/Text',
 	component: Text,
+	argTypes: {
+		variant: {
+			control: {
+				type: 'select',
+				options: Object.keys(TextStyleVariants),
+			},
+		},
+	},
 } as ComponentMeta<typeof Text>;
 
 const Template: ComponentStory<typeof Text> = (args) => {

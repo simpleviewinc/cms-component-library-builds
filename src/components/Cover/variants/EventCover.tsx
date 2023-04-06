@@ -7,7 +7,6 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 // eslint-disable-next-line import/no-named-default
 import { default as SVDate } from '../../Date';
-import { List, ListItem } from '../../List';
 import DateRange from '../../DateRange';
 import styles from '../Cover.module.css';
 
@@ -23,7 +22,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['event', ...className.trim().split(' ')],
+			classes: ['cover-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -35,12 +34,22 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						{!!data.nextDate && (
 							<SVDate
 								className={styles['date-box']}
-								variant='mini'
+								variant='sticker'
 								date={new Date(data.nextDate)}
 							/>
 						)}
@@ -48,7 +57,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -56,20 +65,16 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<>
 								{!!data.venue && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										{data.venue.title}
-									</ListItem>
+									</Text>
 								)}
 
 								{(!!data.startDate ||
 									!!data.endDate) && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										<DateRange
 											startDate={
 												data.startDate
@@ -86,9 +91,9 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 													: undefined
 											}
 										/>
-									</ListItem>
+									</Text>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

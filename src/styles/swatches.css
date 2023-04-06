@@ -1,3 +1,28 @@
+@layer swatches.theme {
+	:where(html) {
+		--font-brand-heading: 'Poppins', Arial, Helvetica,
+			var(--font-sans);
+		--font-brand-body: 'Poppins', Arial, Helvetica, var(--font-sans);
+
+		--color-text-primary: #141416;
+		--color-text-meta: #717171;
+		--color-text-sponsored: #777e90;
+		--color-bg-meta: #ebeef3;
+		--color-bg-meta-hover: #dcdee1;
+		--color-slide-border: #dddddd;
+		--color-white: #ffffff;
+		--color-brand-primary: #346af4;
+		--color-brand-primary-dark: #1251ef;
+
+		--color-difficulty-easy: #04a96c;
+		--color-difficulty-easy-light: #d2f5e8;
+		--color-difficulty-moderate: #ffb916;
+		--color-difficulty-moderate-light: #ffebbc;
+		--color-difficulty-hard: #f55120;
+		--color-difficulty-hard-light: #fedacf;
+	}
+}
+
 @layer swatches.library {
 	:where(html) {
 		/* Font Families */

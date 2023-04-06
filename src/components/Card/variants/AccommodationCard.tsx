@@ -6,7 +6,6 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import Tag from '../../Tag';
-import { List, ListItem } from '../../List';
 import Image from '../../Image';
 import styles from '../Card.module.css';
 
@@ -24,7 +23,7 @@ const AccommodationCard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['accommodation', ...className.trim().split(' ')],
+		classes: ['card-accommodation', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const hasDetailList = !!data.primary_cat || !!data.rating;
@@ -38,7 +37,8 @@ const AccommodationCard = forwardRef<
 			{!!data.isDTN && (
 				<Text
 					as='span'
-					className={`${styles['minor-text']} ${styles.sponsored}`}
+					variant='slideSponsored'
+					className={styles.sponsored}
 				>
 					Sponsored
 				</Text>
@@ -49,6 +49,7 @@ const AccommodationCard = forwardRef<
 					{!!data.region && (
 						<Tag
 							className={styles['card-tag']}
+							variant='sticker'
 							title={data.region.title}
 						/>
 					)}
@@ -56,7 +57,7 @@ const AccommodationCard = forwardRef<
 					<Text
 						className={styles['card-title']}
 						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='slideTitle'
 					>
 						<WrapLink link={data.link}>
 							{data.title}
@@ -64,34 +65,31 @@ const AccommodationCard = forwardRef<
 					</Text>
 
 					{hasDetailList && (
-						<List className={styles['card-list']}>
-							{!!data.primary_cat && (
-								<ListItem
-									className={styles['minor-text']}
-								>
-									{data.primary_cat.title}
-								</ListItem>
-							)}
+						<>
+							{data?.subcats?.length &&
+								data.subcats.length > 0 && (
+									<Text variant='slideMeta'>
+										{data.subcats[0].title}
+									</Text>
+								)}
 
 							{!!data.rating && (
-								<ListItem className={styles.rating}>
-									<WrapLink
-										link={{
-											url: data.rating.link,
-											target: '_blank',
+								<WrapLink
+									className={styles.rating}
+									link={{
+										url: data.rating.link,
+										target: '_blank',
+									}}
+								>
+									<Image
+										defaultSource={{
+											imageUrl: data.rating.image,
 										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								</ListItem>
+										alt={`${data.rating.rating} star rating`}
+									/>
+								</WrapLink>
 							)}
-						</List>
+						</>
 					)}
 				</div>
 

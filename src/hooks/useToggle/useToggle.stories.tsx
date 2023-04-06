@@ -13,7 +13,7 @@ const Demo = () => {
 };
 
 const meta: Meta = {
-	title: 'useToggle',
+	title: 'Hooks/useToggle',
 	component: Demo,
 };
 

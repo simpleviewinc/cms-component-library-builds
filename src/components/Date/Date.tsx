@@ -6,7 +6,7 @@ import styles from './Date.module.css';
 import { SVComponentWithChildren } from '../../types/shared';
 
 export enum DateStyleVariants {
-	mini = 'date-mini',
+	sticker = 'date-sticker',
 	inherit = 'date-inherit',
 }
 
@@ -42,7 +42,7 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 	const dateString: string = formatDate(date, format);
 	const variantClass = DateStyleVariants[variant];
 	const isMini =
-		DateStyleVariants[variant] === DateStyleVariants.mini;
+		DateStyleVariants[variant] === DateStyleVariants.sticker;
 
 	const classes = getClasses({
 		classes: ['date', variantClass, ...className.trim().split(' ')],

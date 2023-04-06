@@ -19,7 +19,10 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['media-gallery', ...className.trim().split(' ')],
+			classes: [
+				'card-media-gallery',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -32,7 +35,8 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 				{!!data.isDTN && (
 					<Text
 						as='span'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
+						variant='slideSponsored'
+						className={styles.sponsored}
 					>
 						Sponsored
 					</Text>
@@ -43,7 +47,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						<Text
 							className={styles['card-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -51,7 +55,10 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						</Text>
 
 						{!!data.description?.trim().length && (
-							<Text className={styles.description}>
+							<Text
+								className={styles.description}
+								variant='slideBody'
+							>
 								{data.description}
 							</Text>
 						)}
@@ -59,7 +66,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						{!!data.credit?.trim().length && (
 							<Text
 								as='span'
-								className={styles['minor-text']}
+								variant='slideMeta'
 							>
 								Photo Credit: {data.credit}
 							</Text>

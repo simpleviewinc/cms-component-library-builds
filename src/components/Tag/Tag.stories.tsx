@@ -1,26 +1,43 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
-import Tag from './Tag';
+import SVTag from './Tag';
 
 export default {
-	title: 'Tag',
-	component: Tag,
-} as ComponentMeta<typeof Tag>;
+	title: 'Components/Atoms/Tag',
+	component: SVTag,
+} as ComponentMeta<typeof SVTag>;
 
-const Template: ComponentStory<typeof Tag> = (args) => {
-	return <Tag {...args} />;
+const Template: ComponentStory<typeof SVTag> = (args) => {
+	return <SVTag {...args} />;
 };
 
-export const Standard = Template.bind({});
-Standard.args = {
+export const Tag = Template.bind({});
+Tag.args = {
 	title: 'Tag w/o link',
+	variant: 'tag',
 };
 
-export const WithLink = Template.bind({});
-WithLink.args = {
+export const TagWithLink = Template.bind({});
+TagWithLink.args = {
 	title: 'Tag w/ link',
 	link: {
 		url: '/',
 	},
+	variant: 'tag',
+};
+
+export const Sticker = Template.bind({});
+Sticker.args = {
+	title: 'Sticker w/o link',
+	variant: 'sticker',
+};
+
+export const StickerWithLink = Template.bind({});
+StickerWithLink.args = {
+	title: 'Sticker w/ link',
+	link: {
+		url: '/',
+	},
+	variant: 'sticker',
 };

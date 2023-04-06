@@ -98,7 +98,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'useExpander',
+	title: 'Hooks/useExpander',
 	component: Demo,
 	parameters: {
 		docs: {

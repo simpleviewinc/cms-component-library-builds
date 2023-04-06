@@ -37,6 +37,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 			<Text
 				as='span'
 				className={classes}
+				variant='slideMeta'
 				ref={ref}
 				{...props}
 			>

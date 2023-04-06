@@ -19,7 +19,7 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: className.trim().split(' '),
+			classes: ['cover-slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -29,17 +29,36 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
 							</WrapLink>
 						</Text>
+
+						{!!data.description?.trim().length && (
+							<Text
+								className={styles.description}
+								variant='slideBody'
+							>
+								{data.description}
+							</Text>
+						)}
 					</div>
 
 					<SlideMedia

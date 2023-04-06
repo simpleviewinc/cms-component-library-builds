@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef } from 'react';
+// import { createPortal } from 'react-dom';
 import IconButton from '../IconButton';
 import Tag, { TagProps } from '../Tag';
 import useToggle from '../../hooks/useToggle';
@@ -7,6 +8,7 @@ import { SVComponent } from '../../types/shared';
 import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
+import usePopover from '../../hooks/usePopover';
 
 export type TagListProps = {
 	/**
@@ -31,6 +33,8 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		const overflowRef = useRef<HTMLUListElement>(null);
 		const toggleRef = useRef<HTMLButtonElement>(null);
 		const [expanded, toggleExpanded] = useToggle();
+		const popover = usePopover(toggleRef);
+
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
 
@@ -54,7 +58,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 			cssModules: [styles],
 		});
 		const dropdownToggleClasses = getClasses({
-			classes: ['dropdown-toggle', 'tag'],
+			classes: ['dropdown-toggle', 'tag', 'tag-tag'],
 			cssModules: [styles, tagStyles],
 		});
 
@@ -76,36 +80,54 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					</li>
 				))}
 				{overflowTags.length > 0 && (
-					<li className={styles.dropdown}>
-						<IconButton
-							ref={toggleRef}
-							className={dropdownToggleClasses}
-							iconName='ellipsis'
-							variant='inherit'
-							label={`${
-								expanded ? 'hide' : 'show'
-							} more tags`}
-							aria-expanded={expanded}
-							onClick={toggleExpanded}
-						/>
-						<ul
-							ref={overflowRef}
-							className={styles['dropdown-menu']}
-							data-dropdown-expanded={expanded}
+					<>
+						{overflowTags.map((tag) => (
+							<li
+								key={tag.title}
+								className='sr-only'
+							>
+								<Tag
+									title={tag.title}
+									link={tag.link}
+								/>
+							</li>
+						))}
+						<li
+							className={styles.dropdown}
+							aria-hidden='true'
 						>
-							{overflowTags.map((tag) => (
-								<li
-									key={tag.title}
-									data-placement='overflow'
+							<IconButton
+								ref={toggleRef}
+								className={dropdownToggleClasses}
+								iconName='ellipsis'
+								variant='inherit'
+								label={`${
+									expanded ? 'hide' : 'show'
+								} more tags`}
+								aria-expanded={expanded}
+								onClick={toggleExpanded}
+							/>
+							{popover(
+								<ul
+									ref={overflowRef}
+									className={styles['dropdown-menu']}
+									data-dropdown-expanded={expanded}
 								>
-									<Tag
-										title={tag.title}
-										link={tag.link}
-									/>
-								</li>
-							))}
-						</ul>
-					</li>
+									{overflowTags.map((tag) => (
+										<li
+											key={tag.title}
+											data-placement='overflow'
+										>
+											<Tag
+												title={tag.title}
+												link={tag.link}
+											/>
+										</li>
+									))}
+								</ul>,
+							)}
+						</li>
+					</>
 				)}
 			</ul>
 		);

@@ -5,7 +5,6 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import { List, ListItem } from '../../List';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Cover.module.css';
 
@@ -21,7 +20,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['offer', ...className.trim().split(' ')],
+			classes: ['cover-offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const hasDetailList =
@@ -35,12 +34,22 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -48,25 +57,16 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 						</Text>
 
 						{hasDetailList && (
-							<List className={styles['cover-list']}>
+							<>
 								{!!data.listings?.length && (
-									<ListItem
-										className={styles['minor-text']}
-									>
-										{data.listings
-											.map(
-												(listing) =>
-													listing.title,
-											)
-											.join(', ')}
-									</ListItem>
+									<Text variant='slideMeta'>
+										{data.listings[0].title}
+									</Text>
 								)}
 
 								{(!!data.startDate ||
 									!!data.endDate) && (
-									<ListItem
-										className={styles['minor-text']}
-									>
+									<Text variant='slideMeta'>
 										<OfferDateValid
 											startDate={
 												data.startDate
@@ -83,9 +83,9 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 													: undefined
 											}
 										/>
-									</ListItem>
+									</Text>
 								)}
-							</List>
+							</>
 						)}
 					</div>
 

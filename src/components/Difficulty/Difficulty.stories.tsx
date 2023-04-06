@@ -4,7 +4,7 @@ import React from 'react';
 import Difficulty from './Difficulty';
 
 export default {
-	title: 'Difficulty',
+	title: 'Components/Atoms/Difficulty',
 	component: Difficulty,
 } as ComponentMeta<typeof Difficulty>;
 

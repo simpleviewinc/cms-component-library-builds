@@ -19,7 +19,10 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['media-gallery', ...className.trim().split(' ')],
+			classes: [
+				'cover-media-gallery',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -29,12 +32,22 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 				ref={ref}
 				{...otherProps}
 			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
 				<div className={styles['cover-inner']}>
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
 							as={`h${heading}`}
-							variant={`heading${heading}`}
+							variant='slideTitle'
 						>
 							<WrapLink link={data.link}>
 								{data.title}
@@ -42,10 +55,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 						</Text>
 
 						{!!data.credit?.trim().length && (
-							<Text
-								as='span'
-								className={styles['minor-text']}
-							>
+							<Text variant='slideMeta'>
 								Photo Credit: {data.credit}
 							</Text>
 						)}

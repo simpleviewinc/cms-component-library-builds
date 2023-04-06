@@ -22,6 +22,7 @@ const WrapLink = ({
 		return (
 			<Link
 				className={className}
+				variant='inherit'
 				to={link}
 				{...otherProps}
 			>

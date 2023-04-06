@@ -4,7 +4,7 @@ import Cover, { CoverProps } from './Cover';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Cover',
+	title: 'Components/Molecules/Cover',
 	component: Cover,
 } as ComponentMeta<typeof Cover>;
 
@@ -16,7 +16,11 @@ const listingsCategoryMap = {
 };
 
 const Template: ComponentStory<typeof Cover> = (args: CoverProps) => {
-	return <Cover {...args} />;
+	return (
+		<div style={{ maxWidth: '500px' }}>
+			<Cover {...args} />
+		</div>
+	);
 };
 
 export const Accommodation = Template.bind({});
