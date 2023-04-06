@@ -4,7 +4,6 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
 import TagList from '../../TagList';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
@@ -53,9 +52,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{hasDetailList && (
@@ -99,8 +96,8 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
 					/>
 				</div>
 			</article>

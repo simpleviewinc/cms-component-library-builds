@@ -4,7 +4,6 @@ import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Cover.module.css';
 
@@ -51,9 +50,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{hasDetailList && (
@@ -96,8 +93,8 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							},
 						}}
 						type={data.asset.type}
-						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
 					/>
 				</div>
 			</article>

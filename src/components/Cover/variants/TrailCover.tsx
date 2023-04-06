@@ -4,7 +4,6 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
 import TagList from '../../TagList';
 import Difficulty from '../../Difficulty';
 import Icon from '../../Icon';
@@ -58,9 +57,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.title}
 						</Text>
 
 						{hasDetailList && (

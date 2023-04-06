@@ -2,8 +2,10 @@
 	/*=============================*/
 	/*=====----- GENERAL -----=====*/
 	/*=============================*/
+
 	:where(.card) {
-		--content-side-padding: 24px;
+		--content-padding: 24px;
+		--card-border-radius-override: 16px;
 
 		position: relative;
 		z-index: 2;
@@ -18,7 +20,6 @@
 		background: var(--card-bg-color-override, var(--color-white));
 		border: var(--card-border-size-override, 1px) solid
 			var(--card-border-color-override, var(--color-slide-border));
-		overflow: hidden;
 	}
 
 	:where(.card .sponsored) {
@@ -26,15 +27,29 @@
 		inset: -9px auto auto;
 		inset-inline-start: var(
 			--card-details-sponsored-inset-inline-start-override,
-			var(--content-side-padding)
+			var(--content-padding, 24px)
 		);
 		transform: translateY(-100%);
 		display: block;
 	}
 
+	/*===========================*/
+	/*=====----- IMAGE -----=====*/
+	/*===========================*/
+
+	:where(.card :global(.img-cont)) {
+		z-index: 4;
+		order: -1;
+		border-radius: var(--card-border-radius-override, 16px)
+			var(--card-border-radius-override, 16px) 0 0;
+		pointer-events: none;
+		overflow: hidden;
+	}
+
 	/*=============================*/
 	/*=====----- CONTENT -----=====*/
 	/*=============================*/
+
 	:where(.card .details, .card .card-header) {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -47,34 +62,45 @@
 	:where(.card .details) {
 		position: relative;
 		z-index: 2;
-		padding-block: var(--card-details-padding-block-override, 26px);
+		padding-block: var(
+			--card-details-padding-block-override,
+			var(--content-padding, 24px)
+		);
 		padding-inline: var(
 			--card-details-padding-inline-override,
-			var(--content-side-padding)
+			var(--content-padding, 24px)
 		);
 		container-type: inline-size;
 	}
 
-	/*----- tags -----*/
-	:where(.card .card-tag) {
+	:where(.card .card-link)::before {
 		position: absolute;
-		inset: 0 auto auto;
-		inset-inline-start: var(
-			--card-details-tag-inset-inline-start-override,
-			var(--content-side-padding)
-		);
-		transform: translateY(-50%);
+		inset: 0;
+		z-index: 3;
+		content: '';
+	}
+
+	:where(.card .card-list) :where(a, button) {
+		position: relative;
+		z-index: 4;
+	}
+
+	/*----- tags -----*/
+
+	:where(.card .card-tag) {
+		position: relative;
+		z-index: 5;
+		margin-block-start: calc((var(--content-padding) * -1) - 12px);
+		margin-block-end: 6px;
+		pointer-events: none;
 	}
 
 	/*----- date box -----*/
+
 	:where(.card .date-box) {
-		position: absolute;
-		inset: 12px auto auto;
-		inset-inline-start: var(
-			--card-details-date-inset-inline-start-override,
-			var(--content-side-padding)
-		);
-		transform: translateY(-100%);
+		position: relative;
+		z-index: 5;
+		margin-block-start: calc((var(--content-padding) * -1) - 42px);
 	}
 
 	:where(.card .icon-item) {
