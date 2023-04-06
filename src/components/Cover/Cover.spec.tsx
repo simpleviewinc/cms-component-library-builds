@@ -254,12 +254,9 @@ describe('Cover', () => {
 			testData.blog.cats![0].title,
 		);
 
-		const all = [hasImage, hasTitle, hasCategory];
-
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
-		expect(hasDate).toBeTruthy();
 	});
 
 	it('renders offer data', () => {

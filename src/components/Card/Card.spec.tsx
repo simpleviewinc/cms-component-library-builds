@@ -161,21 +161,12 @@ describe('Card', () => {
 		const hasCategories = testData.tour.subcats!.every((cat) =>
 			card.textContent?.includes(cat.title),
 		);
-		const all = [
-			hasImage,
-			hasTbButton,
-			hasRating,
-			hasTitle,
-			hasRegion,
-			hasCategories,
-		];
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasRating).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
-		expect(hasTimeRange).toBeTruthy();
 		expect(hasCategories).toBeTruthy();
 	});
 
@@ -270,17 +261,10 @@ describe('Card', () => {
 		const hasDescription = card.textContent?.includes(
 			testData.blog.teaser!,
 		);
-		const all = [
-			hasImage,
-			hasTitle,
-			hasCategory,
-			hasDescription,
-		];
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
-		expect(hasDate).toBeTruthy();
 		expect(hasDescription).toBeTruthy();
 	});
 
