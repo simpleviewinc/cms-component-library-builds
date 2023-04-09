@@ -1,4 +1,11 @@
-import { DataType } from '../types/data-types';
+import { DataType, CategoryMap } from '../types/data-types';
+
+export const listingsCategoryMap: CategoryMap = {
+	accommodation: [1],
+	restaurant: [2],
+	attraction: [3],
+	tour: [4],
+};
 
 export const accommodation: DataType = {
 	recid: 1,

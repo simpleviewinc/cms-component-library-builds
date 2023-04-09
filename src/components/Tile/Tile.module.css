@@ -1,0 +1,49 @@
+@layer layouts.microlayouts.tile {
+	:where(.tile) {
+		position: relative;
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		width: 100%;
+		aspect-ratio: var(--aspect-ratio);
+		padding: 20px;
+		color: white;
+		border-radius: 16px;
+		overflow: hidden;
+	}
+
+	:where(.tile :global(.img-cont), .tile :global(.image)) {
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+	}
+
+	:where(.tile :global(.image)) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	:where(.tile .tile-title) {
+		position: relative;
+		z-index: 2;
+		margin: 0;
+		font-family: var(--font-sans);
+		font-weight: var(--font-weight-6);
+		font-size: 1.875rem;
+		line-height: 1.3;
+		text-align: center;
+		text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+		color: inherit;
+		pointer-events: none;
+	}
+
+	:where(.tile.quarter .tile-title) {
+		font-size: 1.5rem;
+	}
+
+	:where(.tile :global(.link)) {
+		text-decoration: none;
+		color: inherit;
+	}
+}

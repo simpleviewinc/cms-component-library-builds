@@ -7,13 +7,6 @@ import * as testData from '../../utils/test-data';
 import styles from './Card.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
-const listingsCategoryMap = {
-	accommodation: [1],
-	restaurant: [2],
-	attraction: [3],
-	tour: [4],
-};
-
 describe('Card', () => {
 	it('renders hotel data', () => {
 		render(
@@ -22,7 +15,7 @@ describe('Card', () => {
 					...testData.accommodation,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -61,7 +54,7 @@ describe('Card', () => {
 					...testData.restaurant,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -102,7 +95,7 @@ describe('Card', () => {
 					...testData.event,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -139,7 +132,7 @@ describe('Card', () => {
 					...testData.tour,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -174,7 +167,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.trail}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -210,7 +203,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.attraction}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -242,7 +235,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.blog}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -277,7 +270,7 @@ describe('Card', () => {
 					...testData.offer,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -311,7 +304,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.mediaGallery}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -344,7 +337,7 @@ describe('Card', () => {
 					...testData.restaurant,
 					isDTN: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -360,7 +353,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 				heading={3}
 			/>,
@@ -377,7 +370,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -399,7 +392,7 @@ describe('Card', () => {
 		render(
 			<Card
 				data={testData.video}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);
@@ -420,7 +413,7 @@ describe('Card', () => {
 					...testData.restaurant,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			/>,
 		);

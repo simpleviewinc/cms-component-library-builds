@@ -7,13 +7,6 @@ import * as testData from '../../utils/test-data';
 import styles from './Cover.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
-const listingsCategoryMap = {
-	accommodation: [1],
-	restaurant: [2],
-	attraction: [3],
-	tour: [4],
-};
-
 describe('Cover', () => {
 	it('renders hotel data', () => {
 		render(
@@ -22,7 +15,7 @@ describe('Cover', () => {
 					...testData.accommodation,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -58,7 +51,7 @@ describe('Cover', () => {
 					...testData.restaurant,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -96,7 +89,7 @@ describe('Cover', () => {
 					...testData.event,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -133,7 +126,7 @@ describe('Cover', () => {
 					...testData.tour,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -170,7 +163,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.trail}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -206,7 +199,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.attraction}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -238,7 +231,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.blog}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -266,7 +259,7 @@ describe('Cover', () => {
 					...testData.offer,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -300,7 +293,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.mediaGallery}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -326,7 +319,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 				heading={3}
 			/>,
@@ -343,7 +336,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -365,7 +358,7 @@ describe('Cover', () => {
 		render(
 			<Cover
 				data={testData.video}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
@@ -386,7 +379,7 @@ describe('Cover', () => {
 					...testData.restaurant,
 					hasTripBuilder: true,
 				}}
-				listingsCategoryMap={listingsCategoryMap}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-cover'
 			/>,
 		);
