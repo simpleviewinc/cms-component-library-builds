@@ -15,7 +15,7 @@
 	:where(.tile :global(.img-cont), .tile :global(.image)) {
 		position: absolute;
 		inset: 0;
-		z-index: 1;
+		z-index: var(--layer-1);
 	}
 
 	:where(.tile :global(.image)) {
@@ -26,7 +26,7 @@
 
 	:where(.tile .tile-title) {
 		position: relative;
-		z-index: 2;
+		z-index: var(--layer-2);
 		margin: 0;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-6);
