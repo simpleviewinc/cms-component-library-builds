@@ -7,7 +7,7 @@
 		--content-padding: 24px;
 
 		position: relative;
-		z-index: 2;
+		z-index: var(--layer-2);
 		width: 100%;
 		container-type: inline-size;
 	}
@@ -38,7 +38,7 @@
 	/*===========================*/
 
 	:where(.card :global(.img-cont)) {
-		z-index: 4;
+		z-index: var(--layer-4);
 		border-radius: var(--card-border-radius-override, 16px)
 			var(--card-border-radius-override, 16px) 0 0;
 		pointer-events: none;
@@ -72,20 +72,20 @@
 	:where(.card .card-link)::before {
 		position: absolute;
 		inset: 0;
-		z-index: 3;
+		z-index: var(--layer-3);
 		content: '';
 	}
 
 	:where(.card .details) :where(a, button):not(.card-link) {
 		position: relative;
-		z-index: 4;
+		z-index: var(--layer-4);
 	}
 
 	/*----- tags -----*/
 
 	:where(.card .card-tag) {
 		position: relative;
-		z-index: 5;
+		z-index: var(--layer-5);
 		margin-block-start: calc((var(--content-padding) * -1) - 12px);
 		pointer-events: none;
 	}
@@ -94,7 +94,7 @@
 
 	:where(.card .date-box) {
 		position: relative;
-		z-index: 5;
+		z-index: var(--layer-5);
 		margin-block-start: calc((var(--content-padding) * -1) - 42px);
 	}
 
