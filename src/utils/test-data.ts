@@ -119,6 +119,10 @@ export const attraction: DataType = {
 		rating: 3.5,
 		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
 	},
+	price: {
+		value: 3,
+		text: '$$$',
+	},
 };
 
 export const tour: DataType = {
