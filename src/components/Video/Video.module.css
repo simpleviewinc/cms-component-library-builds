@@ -1,0 +1,15 @@
+@layer elements.molecules.video {
+	:where(.video) {
+		position: relative;
+		z-index: var(--layer-2);
+	}
+
+	:where(.video-player) {
+		width: 100%;
+		aspect-ratio: 16 / 9;
+	}
+
+	:where(.video.vertical .video-player) {
+		aspect-ratio: 9 / 16;
+	}
+}
