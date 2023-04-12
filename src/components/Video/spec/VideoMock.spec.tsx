@@ -3,7 +3,7 @@
 // import ReactPlayer from 'react-player';
 import React from 'react';
 import { render } from '@testing-library/react';
-import Video, { VideoProps } from "../Video";
+import Video, { VideoProps } from '../Video';
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -19,49 +19,41 @@ const mockComponent = jest.fn();
 jest.mock('../Video', () => (props: VideoProps) => {
 	mockComponent(props);
 
-	return (<pre><code>{JSON.stringify(props, null, '\n')}</code></pre>);
+	return (
+		<pre>
+			<code>{JSON.stringify(props, null, '\n')}</code>
+		</pre>
+	);
 });
 
 describe('Mock Video', () => {
 	it('will render a YouTube video', () => {
-		render(
-			<Video
-				source={videos.youtube}
-			/>
-		);
+		render(<Video source={videos.youtube} />);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
-				source: videos.youtube
-			})
+				source: videos.youtube,
+			}),
 		);
 	});
 
 	it('will render a Vimeo video', () => {
-		render(
-			<Video
-				source={videos.vimeo}
-			/>
-		);
+		render(<Video source={videos.vimeo} />);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
-				source: videos.vimeo
-			})
+				source: videos.vimeo,
+			}),
 		);
 	});
 
 	it('will render an MP4', () => {
-		render(
-			<Video
-				source={videos.mp4}
-			/>
-		);
+		render(<Video source={videos.mp4} />);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
-				source: videos.mp4
-			})
+				source: videos.mp4,
+			}),
 		);
 	});
 
@@ -70,14 +62,14 @@ describe('Mock Video', () => {
 			<Video
 				source={videos.loop}
 				controls={false}
-			/>
+			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
 				controls: false,
-			})
+			}),
 		);
 	});
 
@@ -86,14 +78,14 @@ describe('Mock Video', () => {
 			<Video
 				source={videos.loop}
 				muted={false}
-			/>
+			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
-				muted: false
-			})
+				muted: false,
+			}),
 		);
 	});
 
@@ -102,14 +94,14 @@ describe('Mock Video', () => {
 			<Video
 				source={videos.loop}
 				loop
-			/>
+			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
 				loop: true,
-			})
+			}),
 		);
 	});
 
@@ -118,14 +110,14 @@ describe('Mock Video', () => {
 			<Video
 				source={videos.loop}
 				autoplay
-			/>
+			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
-				autoplay: true
-			})
+				autoplay: true,
+			}),
 		);
 	});
 
@@ -134,14 +126,14 @@ describe('Mock Video', () => {
 			<Video
 				source={videos.loop}
 				poster={poster}
-			/>
+			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
-				poster
-			})
+				poster,
+			}),
 		);
 	});
 });

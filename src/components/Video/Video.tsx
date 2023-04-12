@@ -1,9 +1,15 @@
 import React, { forwardRef } from 'react';
-import ReactPlayer from 'react-player';
+import dynamic from 'next/dynamic';
+// eslint-disable-next-line import/no-named-default
+import { default as RPlayer } from 'react-player';
 import IconButton from '../IconButton';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Video.module.css';
+
+const ReactPlayer = dynamic(() => import('react-player/lazy'), {
+	ssr: false,
+});
 
 export type VideoProps = {
 	/**
@@ -40,7 +46,7 @@ export type VideoProps = {
 /**
  * The Video component acts as a wrapper for the ReactPlayer component. It is used to display videos from virtually any source.
  */
-const Video = forwardRef<ReactPlayer, VideoProps>(function Video(
+const Video = forwardRef<RPlayer, VideoProps>(function Video(
 	{
 		source,
 		controls = true,

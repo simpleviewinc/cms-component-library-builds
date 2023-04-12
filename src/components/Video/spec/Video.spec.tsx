@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import ReactPlayer from 'react-player';
-import Video from "../Video";
+import Video from '../Video';
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -17,7 +17,7 @@ describe('Video', () => {
 				source={videos.loop}
 				vertical
 				data-testid='test-video'
-			/>
+			/>,
 		);
 		const vid = screen.getByTestId('test-video');
 
