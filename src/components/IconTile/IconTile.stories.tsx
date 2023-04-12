@@ -3,7 +3,7 @@ import React from 'react';
 import IconTile from './IconTile';
 
 export default {
-	title: 'Icon Tile',
+	title: 'Components/Molecules/IconTile',
 	component: IconTile,
 } as ComponentMeta<typeof IconTile>;
 
