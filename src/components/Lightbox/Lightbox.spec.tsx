@@ -5,14 +5,10 @@ import userEvent from '@testing-library/user-event';
 import { SVComponentWithChildren } from '../../types/shared';
 import Lightbox from './Lightbox';
 
-jest.mock('react', () => {
-	const originReact = jest.requireActual('react');
-	const mUseRef = jest.fn();
-	return {
-		...originReact,
-		useRef: mUseRef,
-	};
-});
+jest.mock('react', () => ({
+	...jest.requireActual('react'),
+	useEffect: jest.fn()
+}));
 
 describe('Lightbox', () => {
 	const Demo = ({ children }: SVComponentWithChildren) => {
