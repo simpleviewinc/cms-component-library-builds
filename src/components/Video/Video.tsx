@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
 import dynamic from 'next/dynamic';
 // eslint-disable-next-line import/no-named-default
-import { default as RPlayer } from 'react-player';
 import IconButton from '../IconButton';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -21,7 +20,7 @@ export type VideoProps = {
 	 */
 	controls?: boolean;
 	/**
-	 * Defaults to `true`. Controls whether the video should be muted when it first starts playing.
+	 * Defaults to `true`. Controls whether the video should be muted when it first starts playing. This must be set at the time of instantiation.
 	 */
 	muted?: boolean;
 	/**
@@ -46,7 +45,7 @@ export type VideoProps = {
 /**
  * The Video component acts as a wrapper for the ReactPlayer component. It is used to display videos from virtually any source.
  */
-const Video = forwardRef<RPlayer, VideoProps>(function Video(
+const Video = forwardRef<HTMLDivElement, VideoProps>(function Video(
 	{
 		source,
 		controls = true,
@@ -79,17 +78,17 @@ const Video = forwardRef<RPlayer, VideoProps>(function Video(
 	return (
 		<div
 			className={classes}
+			ref={ref}
 			{...otherProps}
 		>
 			<ReactPlayer
-				ref={ref}
 				className={styles['video-player']}
 				url={source}
 				controls={controls}
 				muted={autoplay ? true : muted}
 				volume={1}
 				loop={loop}
-				playing={autoplay}
+				playing={poster ? true : autoplay}
 				playsinline={autoplay}
 				playIcon={playIcon}
 				light={poster || false}
