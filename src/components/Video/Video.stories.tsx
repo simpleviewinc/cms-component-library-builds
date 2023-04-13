@@ -13,7 +13,7 @@ const videos = {
 	mp4: 'https://cdn.glitch.me/cf562e80-be8c-4e9a-9127-9c9274ecf553%2FSimpleview%202014%20Overview.mp4',
 	loop: 'https://vimeo.com/674583355',
 };
-const poster =
+const thumbnail =
 	'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/base/spenser_sembrat_wBDbN6djuUU_unsplash_cda683ae-568b-457a-83ed-099dffc1c6f1.jpg';
 
 const Template: ComponentStory<typeof Video> = (args: VideoProps) => {
@@ -50,7 +50,7 @@ AutoplayLoop.args = {
 export const HasPoster = Template.bind({});
 HasPoster.args = {
 	source: videos.youtube,
-	poster,
+	thumbnail,
 };
 
 export const NoControls = Template.bind({});

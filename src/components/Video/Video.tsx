@@ -1,6 +1,5 @@
 import React, { forwardRef } from 'react';
 import dynamic from 'next/dynamic';
-// eslint-disable-next-line import/no-named-default
 import IconButton from '../IconButton';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -34,7 +33,7 @@ export type VideoProps = {
 	/**
 	 * Defaults to `undefined`. Defines the image that should be used as the thumbnail for the video.
 	 */
-	poster?: string;
+	thumbnail?: string;
 	/**
 	 * Defaults to `false`. Determines whether the video is vertically oriented.
 	 */
@@ -52,7 +51,7 @@ const Video = forwardRef<HTMLDivElement, VideoProps>(function Video(
 		muted = true,
 		loop = false,
 		autoplay = false,
-		poster = undefined,
+		thumbnail = undefined,
 		vertical = false,
 		className = '',
 		...otherProps
@@ -88,10 +87,10 @@ const Video = forwardRef<HTMLDivElement, VideoProps>(function Video(
 				muted={autoplay ? true : muted}
 				volume={1}
 				loop={loop}
-				playing={poster ? true : autoplay}
+				playing={thumbnail ? true : autoplay}
 				playsinline={autoplay}
 				playIcon={playIcon}
-				light={poster || false}
+				light={thumbnail || false}
 				width='auto'
 				height='auto'
 			/>

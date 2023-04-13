@@ -11,7 +11,7 @@ const videos = {
 	mp4: 'https://cdn.glitch.me/cf562e80-be8c-4e9a-9127-9c9274ecf553%2FSimpleview%202014%20Overview.mp4',
 	loop: 'https://vimeo.com/674583355',
 };
-const poster =
+const thumbnail =
 	'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/base/spenser_sembrat_wBDbN6djuUU_unsplash_cda683ae-568b-457a-83ed-099dffc1c6f1.jpg';
 
 const mockComponent = jest.fn();
@@ -121,18 +121,18 @@ describe('Mock Video', () => {
 		);
 	});
 
-	it('will render a poster', () => {
+	it('will render a thumbnail', () => {
 		render(
 			<Video
 				source={videos.loop}
-				poster={poster}
+				thumbnail={thumbnail}
 			/>,
 		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
-				poster,
+				thumbnail,
 			}),
 		);
 	});
