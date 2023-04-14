@@ -1,4 +1,4 @@
-@layer elements.atoms.lightbox {
+@layer elements.molecules.lightbox {
 	:where(.modal) {
 		position: relative;
 		margin: 0;
