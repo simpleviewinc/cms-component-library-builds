@@ -26,14 +26,14 @@
 	}
 
 	:where(.modal[open] .inner-inner > *) {
-		margin: 5% auto auto auto;
-		max-width: 90%;
+		margin: 5% auto auto auto !important;
+		max-width: 90% !important;
 	}
 
 	@media screen and (min-width: 32em) {
 		:where(.modal[open] .inner-inner > *) {
-			margin: auto;
-			max-width: 75%;
+			margin: auto !important;
+			max-width: 75% !important;
 		}
 	}
 
