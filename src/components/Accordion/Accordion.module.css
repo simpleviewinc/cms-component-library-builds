@@ -1,0 +1,122 @@
+@layer layouts.panels.accordion {
+	@layer base, states;
+
+	@layer base {
+		:where(.accordion) {
+			--tab-button-background-color: var(
+				--color-bg-meta,
+				#ededed
+			);
+			--tab-button-background-color-hover: var(
+				--color-bg-meta-hover,
+				#ddd
+			);
+			--tab-button-background-color-active: var(
+				--color-brand-primary,
+				#346af4
+			);
+
+			--tab-button-text-color: var(--color-text-primary, #141416);
+			--tab-button-text-color-hover: var(--tab-button-text-color);
+			--tab-button-text-color-active: var(--color-white, #fff);
+
+			--tab-icon-color: var(--color-text-meta, #717171);
+			--tab-icon-color-hover: var(--tab-icon-color);
+			--tab-icon-color-active: var(
+				--tab-button-text-color-active
+			);
+
+			--tab-padding: 24px;
+
+			position: relative;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			gap: 12px;
+			container-type: inline-size;
+		}
+
+		:where(.accordion-tab) {
+			position: relative;
+		}
+
+		:where(
+				.accordion-tab .accordion-heading,
+				.accordion-tab .accordion-title
+			) {
+			margin: 0;
+		}
+
+		:where(.accordion-tab .accordion-trigger) {
+			display: block;
+			width: 100%;
+			padding: var(--tab-padding);
+			margin: 0;
+			font-family: var(--font-brand-body);
+			font-weight: var(--font-weight-6);
+			font-size: var(--font-size-1);
+			line-height: 1;
+			text-align: left;
+			color: var(--tab-button-text-color);
+			border: none;
+			border-radius: 16px;
+			background-color: var(--tab-button-background-color);
+		}
+
+		:where(.accordion-tab .accordion-title) {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 16px;
+			font: inherit;
+			line-height: inherit;
+			color: inherit;
+		}
+
+		:where(.accordion-tab .accordion-trigger :global(.icon)) {
+			flex-shrink: 0;
+			font-size: var(--font-size-4);
+			color: var(--tab-icon-color);
+		}
+
+		:where(.accordion-tab .accordion-content) {
+			display: none;
+			padding: var(--tab-padding);
+		}
+
+		@container (min-width: 64em) {
+			:where(.accordion-tab .accordion-trigger) {
+				font-size: var(--font-size-3);
+				line-height: var(--font-lineheight-1);
+			}
+		}
+	}
+
+	@layer states {
+		:where(.accordion-tab.open .accordion-trigger) {
+			background-color: var(--tab-button-background-color-active);
+			color: var(--tab-button-text-color-active);
+		}
+
+		:where(.accordion-tab.open .accordion-trigger :global(.icon)) {
+			color: var(--tab-icon-color-active);
+		}
+
+		:where(.accordion-tab.open .accordion-content) {
+			display: block;
+		}
+
+		@media (hover: hover) {
+			:where(.accordion-tab:not(.open) .accordion-trigger):hover {
+				color: var(--tab-button-text-color-hover);
+				background-color: var(
+					--tab-button-background-color-hover
+				);
+			}
+
+			:where(.accordion-tab:not(.open) .accordion-trigger):hover
+				:where(:global(.icon)) {
+				color: var(--tab-icon-color-hover);
+			}
+		}
+	}
+}

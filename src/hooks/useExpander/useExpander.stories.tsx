@@ -87,7 +87,7 @@ const Demo = ({
 				)}
 			</div>
 			<button
-				onClick={handleExpanderClick}
+				onClick={() => handleExpanderClick()}
 				data-testid='button'
 				style={buttonStyles}
 			>

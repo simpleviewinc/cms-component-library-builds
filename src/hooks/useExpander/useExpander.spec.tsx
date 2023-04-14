@@ -57,7 +57,7 @@ describe('useExpander', () => {
 					/>
 				</div>
 				<button
-					onClick={handleExpanderClick}
+					onClick={() => handleExpanderClick()}
 					data-testid='button'
 				>
 					{open ? 'close' : 'open'}
