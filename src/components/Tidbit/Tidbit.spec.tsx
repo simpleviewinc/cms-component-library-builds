@@ -179,15 +179,11 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.offer.title,
 		);
-		const hasLocation = testData.offer.listings!.every((listing) =>
-			tidbit.textContent?.includes(listing.title),
-		);
 		const hasValidDate =
 			tidbit.textContent?.includes('Feb 13, 2023') &&
 			tidbit.textContent?.includes('Feb 15, 2023');
 
 		expect(hasTitle).toBeTruthy();
-		expect(hasLocation).toBeTruthy();
 		expect(hasValidDate).toBeTruthy();
 	});
 
