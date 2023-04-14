@@ -2,7 +2,9 @@ import React, { useState } from 'react';
 import { Story, Meta } from '@storybook/react';
 import Lightbox from './Lightbox';
 import Image from '../Image';
-import { accommodation } from '../../utils/test-data';
+import { Text } from '../Text';
+import Icon from '../Icon';
+import { mediaGallery } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
 
 const Demo = ({ children }: SVComponentWithChildren) => {
@@ -61,10 +63,14 @@ const Template: Story = (args) => <Demo {...args} />;
 export const WithSingleImage = Template.bind({});
 WithSingleImage.args = {
 	children: (
-		<Image
-			defaultSource={{
-				imageUrl: accommodation.asset.thumbnail,
-			}}
-		/>
+		<div>
+			<Image
+				defaultSource={{
+					imageUrl: mediaGallery.asset.thumbnail,
+				}}
+			/>
+			<Text variant='lightBoxCaption'>Lorem ipsum dolor sit amet, consectetur adipiscing elit</Text>
+			<Text variant='lightBoxCaption'><Icon name='camera-retro' appearance='regular' style={{ marginRight: '5px' }} />{mediaGallery.credit}</Text>
+		</div>
 	),
 };

@@ -98,5 +98,12 @@
 				)
 			);
 		}
+
+		:where(.text-lightbox-caption) {
+			color: var(--stone-1);
+			padding: var(--size-1);
+			font-size: min(1.3vw, var(--font-size-1));
+			font-weight: var(--font-weight-1);
+		}
 	}
 }
