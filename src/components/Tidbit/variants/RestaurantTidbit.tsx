@@ -31,53 +31,51 @@ const RestaurantTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			<div className={styles.tidbit}>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.subcats && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
-
+			{!!data.isDTN && (
 				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+					as='span'
+					variant='slideSponsored'
+					className={styles['tidbit-sponsored']}
 				>
-					<WrapLink link={data.link}>
-						{data.title}
-					</WrapLink>
+					Sponsored
 				</Text>
+			)}
 
-				{!!data.price && (
-					<PriceScale
-						level={data.price.value}
-					/>
-				)}
+			{!!data.subcats && (
+				<Text
+					as='span'
+					variant='slideMeta'
+					className={styles['tidbit-meta']}
+				>
+					{data.subcats[0].title}
+				</Text>
+			)}
 
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</div>
+			<Text
+				className={styles['tidbit-primary']}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
+			>
+				<WrapLink link={data.link}>
+					{data.title}
+				</WrapLink>
+			</Text>
+
+			{!!data.price && (
+				<PriceScale
+					level={data.price.value}
+				/>
+			)}
+
+			{!!data.description && (
+				<Text
+					as='p'
+					variant='slideBody'
+					className={styles['tidbit-description']}
+				>
+					{data.description}
+				</Text>
+			)}
 		</article>
 	);
 });

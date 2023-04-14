@@ -4,16 +4,9 @@ import Tidbit, { TidbitProps } from './Tidbit';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: "Tidbit",
+	title: "Component/Molecules/Tidbit",
 	component: Tidbit,
 } as ComponentMeta<typeof Tidbit>;
-
-const listingsCategoryMap = {
-	accommodation: [1],
-	restaurant: [2],
-	attraction: [3],
-	tour: [4],
-};
 
 const Template: ComponentStory<typeof Tidbit> = (args: TidbitProps) => {
 	return <Tidbit { ...args } />;
@@ -25,7 +18,7 @@ Accommodation.args = {
 		...testData.accommodation,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Attraction = Template.bind({});
@@ -34,13 +27,13 @@ Attraction.args = {
 		...testData.attraction,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Blog = Template.bind({});
 Blog.args = {
 	data: testData.blog,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Event = Template.bind({});
@@ -49,19 +42,19 @@ Event.args = {
 		...testData.event,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const MediaGallery = Template.bind({});
 MediaGallery.args = {
 	data: testData.mediaGallery,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const NavItem = Template.bind({});
 NavItem.args = {
 	data: testData.navItem,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Offer = Template.bind({});
@@ -70,7 +63,7 @@ Offer.args = {
 		...testData.offer,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Restaurant = Template.bind({});
@@ -79,13 +72,13 @@ Restaurant.args = {
 		...testData.restaurant,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap
+	listingsCategoryMap: testData.listingsCategoryMap
 };
 
 export const Slide = Template.bind({});
 Slide.args = {
 	data: testData.slide,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Tour = Template.bind({});
@@ -94,17 +87,17 @@ Tour.args = {
 		...testData.tour,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Trail = Template.bind({});
 Trail.args = {
 	data: testData.trail,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Video = Template.bind({});
 Video.args = {
 	data: testData.video,
-	listingsCategoryMap,
+	listingsCategoryMap: testData.listingsCategoryMap,
 };

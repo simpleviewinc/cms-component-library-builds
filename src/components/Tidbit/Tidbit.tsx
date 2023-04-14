@@ -34,7 +34,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 		primaryCategory: data.primary_cat,
 	});
 	const classes = getClasses({
-		classes: [...className.trim().split(' ')],
+		classes: ['tidbit', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 

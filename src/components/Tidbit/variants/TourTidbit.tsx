@@ -30,47 +30,45 @@ const TourTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			<div className={styles.tidbit}>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.time_range && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.time_range}
-					</Text>
-				)}
-
+			{!!data.isDTN && (
 				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+					as='span'
+					variant='slideSponsored'
+					className={styles['tidbit-sponsored']}
 				>
-					<WrapLink link={data.link}>
-						{data.title}
-					</WrapLink>
+					Sponsored
 				</Text>
+			)}
 
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</div>
+			{!!data.time_range && (
+				<Text
+					as='span'
+					variant='slideMeta'
+					className={styles['tidbit-meta']}
+				>
+					{data.time_range}
+				</Text>
+			)}
+
+			<Text
+				className={styles['tidbit-primary']}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
+			>
+				<WrapLink link={data.link}>
+					{data.title}
+				</WrapLink>
+			</Text>
+
+			{!!data.description && (
+				<Text
+					as='p'
+					variant='slideBody'
+					className={styles['tidbit-description']}
+				>
+					{data.description}
+				</Text>
+			)}
 		</article>
 	);
 });

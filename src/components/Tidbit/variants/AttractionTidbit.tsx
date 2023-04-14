@@ -30,37 +30,45 @@ const AttractionTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			<div className={styles.tidbit}>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.region && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.region.title}
-					</Text>
-				)}
-
+			{!!data.isDTN && (
 				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+					as='span'
+					variant='slideSponsored'
+					className={styles['tidbit-sponsored']}
 				>
-					<WrapLink link={data.link}>
-						{data.title}
-					</WrapLink>
+					Sponsored
 				</Text>
-			</div>
+			)}
+
+			{!!data.region && (
+				<Text
+					as='span'
+					variant='slideMeta'
+					className={styles['tidbit-meta']}
+				>
+					{data.region.title}
+				</Text>
+			)}
+
+			<Text
+				className={styles['tidbit-primary']}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
+			>
+				<WrapLink link={data.link}>
+					{data.title}
+				</WrapLink>
+			</Text>
+
+			{!!data.description && (
+				<Text
+					as='p'
+					variant='slideBody'
+					className={styles['tidbit-description']}
+				>
+					{data.description}
+				</Text>
+			)}
 		</article>
 	);
 });

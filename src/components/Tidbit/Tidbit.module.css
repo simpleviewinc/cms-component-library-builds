@@ -2,7 +2,6 @@
 	:where(.tidbit) {
 		--primary-text-color: #141416;
 		--secondary-text-color: #717171;
-		--trail-meta-color: #04A96C;
 		--max-layout-width: 560px;
 
 		position: relative;
@@ -14,7 +13,8 @@
 	}
 
 	:where(.tidbit .tidbit-sponsored),
-	:where(.tidbit .tidbit-meta) {
+	:where(.tidbit .tidbit-meta),
+	:where(.tidbit .tidbit-difficulty) {
 		display: block;
 		font-size: var(--font-size-0);
 		line-height: 1;
@@ -23,19 +23,11 @@
 		margin-bottom: var(--size-1);
 	}
 
-	:where(.trail .tidbit .tidbit-meta) {
+	:where(.tidbit .tidbit-difficulty) {
 		display: inline-flex;
 		align-items: center;
-	}
-
-	:where(.trail > .tidbit .tidbit-meta)::before {
-		display: inline-block;
-		content: '';
-		width: 6px;
-		height: 6px;
-		border-radius: 100%;
-		margin-right: 6px;
-		background-color: var(--trail-meta-color);
+		background-color: transparent;
+		padding: 0;
 	}
 
 	:where(.tidbit .tidbit-primary) {

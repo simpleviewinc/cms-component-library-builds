@@ -33,68 +33,66 @@ const EventTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			<div className={styles.tidbit}>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{hasDates && (
-					<div className={styles['tidbit-meta']}>
-						<DateRange
-							startDate={
-								data.startDate
-									? new Date(
-											data.startDate,
-										)
-									: undefined
-							}
-							endDate={
-								data.endDate
-									? new Date(
-											data.endDate,
-										)
-									: undefined
-							}
-						/>
-					</div>
-				)}
-
+			{!!data.isDTN && (
 				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+					as='span'
+					variant='slideSponsored'
+					className={styles['tidbit-sponsored']}
 				>
-					<WrapLink link={data.link}>
-						{data.title}
-					</WrapLink>
+					Sponsored
 				</Text>
+			)}
 
-				{!!data.venue && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.venue.title}
-					</Text>
-				)}
+			{hasDates && (
+				<div className={styles['tidbit-meta']}>
+					<DateRange
+						startDate={
+							data.startDate
+								? new Date(
+										data.startDate,
+									)
+								: undefined
+						}
+						endDate={
+							data.endDate
+								? new Date(
+										data.endDate,
+									)
+								: undefined
+						}
+					/>
+				</div>
+			)}
 
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</div>
+			<Text
+				className={styles['tidbit-primary']}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
+			>
+				<WrapLink link={data.link}>
+					{data.title}
+				</WrapLink>
+			</Text>
+
+			{!!data.venue && (
+				<Text
+					as='span'
+					variant='slideMeta'
+					className={styles['tidbit-meta']}
+				>
+					{data.venue.title}
+				</Text>
+			)}
+
+			{!!data.description && (
+				<Text
+					as='p'
+					variant='slideBody'
+					className={styles['tidbit-description']}
+				>
+					{data.description}
+				</Text>
+			)}
 		</article>
 	);
 });

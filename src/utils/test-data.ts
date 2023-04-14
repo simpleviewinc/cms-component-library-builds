@@ -11,6 +11,8 @@ export const accommodation: DataType = {
 	recid: 1,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	asset: {
 		type: 'image',
 		thumbnail:
@@ -43,6 +45,8 @@ export const restaurant: DataType = {
 	recid: 2,
 	type: 'listing',
 	title: 'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/contigo-latin-kitchen/2' },
 	asset: {
 		type: 'image',
@@ -78,6 +82,8 @@ export const attraction: DataType = {
 	recid: 3,
 	type: 'listing',
 	title: 'Topgolf',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/topgolf/3' },
 	asset: {
 		type: 'image',
@@ -129,6 +135,8 @@ export const tour: DataType = {
 	recid: 4,
 	type: 'listing',
 	title: 'Mexican Food Tour',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/mexican-food-tour/4' },
 	asset: {
 		type: 'image',
@@ -169,6 +177,8 @@ export const event: DataType = {
 	recid: 1,
 	type: 'event',
 	title: 'The 1975 At Their Very Best Featuring Phoebe Bridgers',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: {
 		url: '/event/the-1975-at-their-very-best-featuring-phoebe-bridgers/1',
 	},
@@ -222,6 +232,8 @@ export const trail: DataType = {
 	recid: 1,
 	type: 'trail',
 	title: 'Romero Pools',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/trails/romero-pools/1' },
 	asset: {
 		type: 'image',
@@ -262,6 +274,8 @@ export const offer: DataType = {
 	recid: 1,
 	type: 'offer',
 	title: 'Kids Eat Free On Mondays',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/coupon/kids-eat-free-on-mondays/1' },
 	asset: {
 		type: 'image',
@@ -286,6 +300,8 @@ export const navItem: DataType = {
 	recid: 1,
 	type: 'navItem',
 	title: 'Things To Do',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/things-to-do' },
 	asset: {
 		type: 'image',
@@ -298,6 +314,8 @@ export const video: DataType = {
 	recid: 1,
 	type: 'slide',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	subtitle: 'Food & Dining',
 	link: {
 		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
