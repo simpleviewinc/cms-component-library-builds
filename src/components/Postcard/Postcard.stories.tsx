@@ -1,6 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Postcard, { PostcardProps } from './Postcard';
+import { Panel, PanelColumn } from '../Panel';
 import * as testData from '../../utils/test-data';
 
 export default {
@@ -8,17 +9,24 @@ export default {
 	component: Postcard,
 } as ComponentMeta<typeof Postcard>;
 
-const listingsCategoryMap = {
-	accommodation: [1],
-	restaurant: [2],
-	attraction: [3],
-	tour: [4],
-};
+// eslint-disable-next-line prefer-destructuring
+const listingsCategoryMap = testData.listingsCategoryMap;
 
 const Template: ComponentStory<typeof Postcard> = (
 	args: PostcardProps,
 ) => {
-	return <Postcard {...args} />;
+	return (
+		<div
+			style={
+				{
+					maxWidth: '1162px',
+					containerType: 'inline-size',
+				} as React.CSSProperties
+			}
+		>
+			<Postcard {...args} />
+		</div>
+	);
 };
 
 export const Accommodation = Template.bind({});
@@ -26,7 +34,6 @@ Accommodation.args = {
 	data: {
 		...testData.accommodation,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -36,7 +43,6 @@ Restaurant.args = {
 	data: {
 		...testData.restaurant,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -46,7 +52,6 @@ Event.args = {
 	data: {
 		...testData.event,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -56,7 +61,6 @@ Tour.args = {
 	data: {
 		...testData.tour,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -65,7 +69,6 @@ export const Trail = Template.bind({});
 Trail.args = {
 	data: testData.trail,
 	listingsCategoryMap,
-	variant: 'one-across',
 };
 
 export const Attraction = Template.bind({});
@@ -73,7 +76,6 @@ Attraction.args = {
 	data: {
 		...testData.attraction,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -82,7 +84,6 @@ export const Blog = Template.bind({});
 Blog.args = {
 	data: testData.blog,
 	listingsCategoryMap,
-	variant: 'one-across',
 };
 
 export const Offer = Template.bind({});
@@ -90,7 +91,6 @@ Offer.args = {
 	data: {
 		...testData.offer,
 		hasTripBuilder: true,
-		variant: 'one-across',
 	},
 	listingsCategoryMap,
 };
@@ -99,26 +99,39 @@ export const MediaGallery = Template.bind({});
 MediaGallery.args = {
 	data: testData.mediaGallery,
 	listingsCategoryMap,
-	variant: 'one-across',
 };
 
 export const NavItem = Template.bind({});
 NavItem.args = {
 	data: testData.navItem,
 	listingsCategoryMap,
-	variant: 'one-across',
 };
 
 export const Slide = Template.bind({});
 Slide.args = {
 	data: testData.slide,
 	listingsCategoryMap,
-	variant: 'one-across',
 };
 
 export const Video = Template.bind({});
 Video.args = {
 	data: testData.video,
 	listingsCategoryMap,
-	variant: 'one-across',
+};
+
+export const TwoAcross: ComponentStory<typeof Postcard> = (args) => {
+	return (
+		<Panel>
+			<PanelColumn size={6}>
+				<Postcard {...args} />
+			</PanelColumn>
+			<PanelColumn size={6}>
+				<Postcard {...args} />
+			</PanelColumn>
+		</Panel>
+	);
+};
+TwoAcross.args = {
+	data: testData.slide,
+	listingsCategoryMap,
 };

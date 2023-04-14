@@ -6,19 +6,17 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 import { useTruncateText } from '../../../hooks/useTruncateText';
 
 export type SlidePostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const SlidePostcard = forwardRef<HTMLElement, SlidePostcardProps>(
 	function SlidePostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const { truncatedText: text, ref: textRef } = useTruncateText(
@@ -87,7 +85,6 @@ const SlidePostcard = forwardRef<HTMLElement, SlidePostcardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
-						aspectRatio={aspectRatios[variant]}
 					/>
 				</div>
 			</article>

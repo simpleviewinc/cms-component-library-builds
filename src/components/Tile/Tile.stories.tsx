@@ -2,84 +2,96 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import { slide, video } from '../../utils/test-data';
-import Tile, { TileProps, TileWidths } from './Tile';
-import { Panel, PanelColumn, PanelColumnProps } from '../Panel';
+import Tile from './Tile';
+import { Panel, PanelColumn } from '../Panel';
 
 export default {
 	title: 'Components/Molecules/Tile',
 	component: Tile,
 } as ComponentMeta<typeof Tile>;
 
-const Template: ComponentStory<typeof Tile> = ({
-	data,
-	width,
-	heading = 2,
-	...otherProps
-}: TileProps) => {
-	const columns: {
-		[Property in keyof typeof TileWidths]: number;
-	} = {
-		quarter: 4,
-		third: 3,
-		half: 2,
-		full: 1,
-	};
-	const columnSize: {
-		[Property in keyof typeof TileWidths]: PanelColumnProps['size'];
-	} = {
-		quarter: 3,
-		third: 4,
-		half: 6,
-		full: 12,
-	};
-
+export const FullWidth: ComponentStory<typeof Tile> = (args) => {
 	return (
 		<Panel>
-			{[...new Array(columns[width])].map((_, index) => {
-				return (
-					<PanelColumn
-						key={`panel-col-${index}`}
-						size={columnSize[width]}
-					>
-						<Tile
-							data={data}
-							width={width}
-							heading={heading}
-							{...otherProps}
-						/>
-					</PanelColumn>
-				);
-			})}
+			<PanelColumn size={12}>
+				<Tile {...args} />
+			</PanelColumn>
 		</Panel>
 	);
 };
-
-export const FullWidth = Template.bind({});
 FullWidth.args = {
 	data: slide,
-	width: 'full',
 };
 
-export const HalfWidth = Template.bind({});
+export const HalfWidth: ComponentStory<typeof Tile> = (args) => {
+	return (
+		<Panel>
+			<PanelColumn size={6}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={6}>
+				<Tile {...args} />
+			</PanelColumn>
+		</Panel>
+	);
+};
 HalfWidth.args = {
 	data: slide,
-	width: 'half',
 };
 
-export const ThirdWidth = Template.bind({});
+export const ThirdWidth: ComponentStory<typeof Tile> = (args) => {
+	return (
+		<Panel>
+			<PanelColumn size={4}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={4}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={4}>
+				<Tile {...args} />
+			</PanelColumn>
+		</Panel>
+	);
+};
 ThirdWidth.args = {
 	data: slide,
-	width: 'third',
 };
 
-export const QuarterWidth = Template.bind({});
+export const QuarterWidth: ComponentStory<typeof Tile> = (args) => {
+	return (
+		<Panel>
+			<PanelColumn size={3}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={3}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={3}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={3}>
+				<Tile {...args} />
+			</PanelColumn>
+		</Panel>
+	);
+};
 QuarterWidth.args = {
 	data: slide,
-	width: 'quarter',
 };
 
-export const Video = Template.bind({});
+export const Video: ComponentStory<typeof Tile> = (args) => {
+	return (
+		<Panel>
+			<PanelColumn size={6}>
+				<Tile {...args} />
+			</PanelColumn>
+			<PanelColumn size={6}>
+				<Tile {...args} />
+			</PanelColumn>
+		</Panel>
+	);
+};
 Video.args = {
 	data: video,
-	width: 'half',
 };

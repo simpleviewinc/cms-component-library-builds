@@ -8,12 +8,10 @@ import { WrapLink } from '../../Link';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type RestaurantPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -21,7 +19,7 @@ const RestaurantPostcard = forwardRef<
 	HTMLElement,
 	RestaurantPostcardProps
 >(function RestaurantPostcard(
-	{ data, heading = 2, className = '', variant, ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -105,7 +103,6 @@ const RestaurantPostcard = forwardRef<
 					type={data.asset.type}
 					link={data.link}
 					hasTripBuilder={data.hasTripBuilder}
-					aspectRatio={aspectRatios[variant]}
 				/>
 			</div>
 		</article>

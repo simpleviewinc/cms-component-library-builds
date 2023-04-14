@@ -9,12 +9,10 @@ import TagList from '../../TagList';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type AttractionPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -22,7 +20,7 @@ const AttractionPostcard = forwardRef<
 	HTMLElement,
 	AttractionPostcardProps
 >(function AttractionPostcard(
-	{ data, heading = 2, className = '', variant, ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -108,7 +106,6 @@ const AttractionPostcard = forwardRef<
 					type={data.asset.type}
 					link={data.link}
 					hasTripBuilder={data.hasTripBuilder}
-					aspectRatio={aspectRatios[variant]}
 				/>
 			</div>
 		</article>

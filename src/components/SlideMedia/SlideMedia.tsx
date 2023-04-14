@@ -55,9 +55,11 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		return (
 			<div
 				className={classes}
-				style={{
-					aspectRatio: `${aspectRatio[0]} / ${aspectRatio[1]}`,
-				}}
+				style={
+					{
+						'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
+					} as React.CSSProperties
+				}
 				ref={ref}
 				{...otherProps}
 			>

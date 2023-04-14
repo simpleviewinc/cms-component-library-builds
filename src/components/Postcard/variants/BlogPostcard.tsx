@@ -9,18 +9,16 @@ import { WrapLink } from '../../Link';
 import { default as SVDate } from '../../Date';
 import styles from '../Postcard.module.css';
 import { useTruncateText } from '../../../hooks/useTruncateText';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type BlogPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const BlogPostcard = forwardRef<HTMLElement, BlogPostcardProps>(
 	function BlogPostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const { truncatedText: text, ref: textRef } = useTruncateText(
@@ -100,7 +98,6 @@ const BlogPostcard = forwardRef<HTMLElement, BlogPostcardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
-						aspectRatio={aspectRatios[variant]}
 					/>
 				</div>
 			</article>

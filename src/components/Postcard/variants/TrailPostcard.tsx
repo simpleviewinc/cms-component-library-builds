@@ -9,18 +9,16 @@ import TagList from '../../TagList';
 import Difficulty from '../../Difficulty';
 import Icon from '../../Icon';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type TrailPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 	function TrailPostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -100,7 +98,6 @@ const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
-						aspectRatio={aspectRatios[variant]}
 					/>
 				</div>
 			</article>

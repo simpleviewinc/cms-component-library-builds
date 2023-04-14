@@ -15,7 +15,6 @@ import TourPostcard from './variants/TourPostcard';
 import TrailPostcard from './variants/TrailPostcard';
 import { getVariantType } from '../../utils/utils';
 import styles from './Postcard.module.css';
-import { PostcardVariants } from './Postcard.types';
 
 export type PostcardProps = {
 	/**
@@ -30,10 +29,6 @@ export type PostcardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
-	/**
-	 * Determines which variant this is for proper image aspect ratio and component styling.
-	 */
-	variant?: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -43,7 +38,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 			data,
 			listingsCategoryMap,
 			heading = 2,
-			variant = 'one-across',
 			className = '',
 			...otherProps
 		},
@@ -53,7 +47,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 			classes: [
 				'postcard',
 				'slide',
-				variant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -69,7 +62,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<AccommodationPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -80,7 +72,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<RestaurantPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -91,7 +82,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<AttractionPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -102,7 +92,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<TourPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -113,7 +102,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<TrailPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -124,7 +112,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<EventPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -135,7 +122,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<BlogPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -146,7 +132,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<OfferPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -157,7 +142,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<MediaGalleryPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -168,7 +152,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<NavItemPostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}
@@ -179,7 +162,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 				return (
 					<SlidePostcard
 						data={data}
-						variant={variant}
 						heading={heading}
 						className={classes}
 						ref={ref}

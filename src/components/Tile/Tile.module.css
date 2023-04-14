@@ -1,11 +1,14 @@
 @layer layouts.microlayouts.tile {
+	:where(.tile, .tile :global(.img-cont)) {
+		aspect-ratio: 11 / 6;
+	}
+
 	:where(.tile) {
 		position: relative;
 		display: flex;
 		justify-content: center;
 		align-items: center;
 		width: 100%;
-		aspect-ratio: var(--aspect-ratio);
 		padding: 20px;
 		color: white;
 		border-radius: 16px;
@@ -30,7 +33,7 @@
 		margin: 0;
 		font-family: var(--font-sans);
 		font-weight: var(--font-weight-6);
-		font-size: 1.875rem;
+		font-size: 1.5rem;
 		line-height: 1.3;
 		text-align: center;
 		text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
@@ -38,12 +41,30 @@
 		pointer-events: none;
 	}
 
-	:where(.tile.quarter .tile-title) {
-		font-size: 1.5rem;
-	}
-
 	:where(.tile :global(.link)) {
 		text-decoration: none;
 		color: inherit;
+	}
+
+	@container (min-width: 375px) {
+		:where(.tile, .tile :global(.img-cont)) {
+			aspect-ratio: 15 / 8;
+		}
+
+		:where(.tile .tile-title) {
+			font-size: 1.875rem;
+		}
+	}
+
+	@container (min-width: 580px) {
+		:where(.tile, .tile :global(.img-cont)) {
+			aspect-ratio: 29 / 10;
+		}
+	}
+
+	@container (min-width: 1160px) {
+		:where(.tile, .tile :global(.img-cont)) {
+			aspect-ratio: 59 / 15;
+		}
 	}
 }

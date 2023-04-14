@@ -7,12 +7,10 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import styles from '../Postcard.module.css';
 import { useTruncateText } from '../../../hooks/useTruncateText';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type MediaGalleryPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -20,7 +18,7 @@ const MediaGalleryPostcard = forwardRef<
 	HTMLElement,
 	MediaGalleryPostcardProps
 >(function MediaGalleryPostcard(
-	{ data, heading = 2, className = '', variant, ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const { truncatedText: text, ref: textRef } = useTruncateText(
@@ -95,7 +93,6 @@ const MediaGalleryPostcard = forwardRef<
 					}}
 					type={data.asset.type}
 					link={data.link}
-					aspectRatio={aspectRatios[variant]}
 				/>
 			</div>
 		</article>

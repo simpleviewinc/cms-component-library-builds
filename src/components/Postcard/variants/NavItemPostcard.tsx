@@ -6,18 +6,16 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type NavItemPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const NavItemPostcard = forwardRef<HTMLElement, NavItemPostcardProps>(
 	function NavItemPostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -55,7 +53,6 @@ const NavItemPostcard = forwardRef<HTMLElement, NavItemPostcardProps>(
 						}}
 						type={data.asset.type}
 						link={data.link}
-						aspectRatio={aspectRatios[variant]}
 					/>
 				</div>
 			</article>

@@ -15,7 +15,7 @@
 
 	:where(.cover .cover-inner) {
 		display: grid;
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
 		border-radius: var(--border-radius);
 		border: 1px solid var(--color-slide-border);

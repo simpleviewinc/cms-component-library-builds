@@ -9,18 +9,16 @@ import { WrapLink } from '../../Link';
 import { default as SVDate } from '../../Date';
 import DateRange from '../../DateRange';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type EventPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 	function EventPostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -105,7 +103,6 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 							type={data.asset.type}
 							link={data.link}
 							hasTripBuilder={data.hasTripBuilder}
-							aspectRatio={aspectRatios[variant]}
 						/>
 					</div>
 				</div>

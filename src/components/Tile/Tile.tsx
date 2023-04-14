@@ -6,34 +6,11 @@ import SlideMedia from '../SlideMedia';
 import { Text } from '../Text';
 import styles from './Tile.module.css';
 
-/**
- * Determines the screen- or container-width of the Tile
- */
-export enum TileWidths {
-	quarter,
-	third,
-	half,
-	full,
-}
-
-export const aspectRatios: {
-	[Property in keyof typeof TileWidths]: [number, number];
-} = {
-	quarter: [11, 6],
-	third: [15, 8],
-	half: [29, 10],
-	full: [59, 15],
-};
-
 export type TileProps = {
 	/**
 	 * The data to be rendered by the component. Refer to `DataType` for more information.
 	 */
 	data: DataTypes.DataType;
-	/**
-	 * The width of the component relative to its container
-	 */
-	width: keyof typeof TileWidths;
 	/**
 	 * The heading level of the title in the component
 	 */
@@ -42,23 +19,11 @@ export type TileProps = {
 	React.HTMLAttributes<HTMLElement>;
 
 const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
-	{
-		data,
-		width,
-		heading = 2,
-		className = '',
-		style = {},
-		...otherProps
-	},
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'tile',
-			'slide',
-			width,
-			...className.trim().split(' '),
-		],
+		classes: ['tile', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
@@ -66,12 +31,6 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 		<article
 			className={classes}
 			ref={ref}
-			style={
-				{
-					'--aspect-ratio': `${aspectRatios[width][0]} / ${aspectRatios[width][1]}`,
-					...style,
-				} as React.CSSProperties
-			}
 			{...otherProps}
 		>
 			{data.asset.type !== 'video' && (
@@ -92,7 +51,6 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 				}}
 				type={data.asset.type}
 				link={data.link}
-				aspectRatio={aspectRatios[width]}
 			/>
 		</article>
 	);

@@ -11,7 +11,6 @@ describe('Tile', () => {
 		render(
 			<Tile
 				data={slide}
-				width='third'
 				data-testid='test-tile'
 			/>,
 		);
@@ -28,7 +27,6 @@ describe('Tile', () => {
 		render(
 			<Tile
 				data={slide}
-				width='third'
 				data-testid='test-tile'
 			/>,
 		);
@@ -42,7 +40,6 @@ describe('Tile', () => {
 		render(
 			<Tile
 				data={video}
-				width='third'
 				data-testid='test-tile'
 			/>,
 		);
@@ -59,7 +56,6 @@ describe('Tile', () => {
 			<Tile
 				data={slide}
 				heading={3}
-				width='third'
 				data-testid='test-tile'
 			/>,
 		);
@@ -69,73 +65,5 @@ describe('Tile', () => {
 			'H3';
 
 		expect(titleIsH3).toBeTruthy();
-	});
-
-	it('renders a full-width tile', () => {
-		render(
-			<Tile
-				data={slide}
-				width='full'
-				data-testid='test-tile'
-			/>,
-		);
-		const tile = screen.getByTestId('test-tile');
-		const style = tile.getAttribute('style');
-		const tileIsFullWidth =
-			style?.includes('--aspect-ratio') &&
-			style?.includes('59 / 15');
-
-		expect(tileIsFullWidth).toBeTruthy();
-	});
-
-	it('renders a half-width tile', () => {
-		render(
-			<Tile
-				data={slide}
-				width='half'
-				data-testid='test-tile'
-			/>,
-		);
-		const tile = screen.getByTestId('test-tile');
-		const style = tile.getAttribute('style');
-		const tileIsHalfWidth =
-			style?.includes('--aspect-ratio') &&
-			style?.includes('29 / 10');
-
-		expect(tileIsHalfWidth).toBeTruthy();
-	});
-
-	it('renders a third-width tile', () => {
-		render(
-			<Tile
-				data={slide}
-				width='third'
-				data-testid='test-tile'
-			/>,
-		);
-		const tile = screen.getByTestId('test-tile');
-		const style = tile.getAttribute('style');
-		const tileIsThirdWidth =
-			style?.includes('--aspect-ratio') &&
-			style?.includes('15 / 8');
-
-		expect(tileIsThirdWidth).toBeTruthy();
-	});
-
-	it('renders a quarter-width tile', () => {
-		render(
-			<Tile
-				data={slide}
-				width='quarter'
-				data-testid='test-tile'
-			/>,
-		);
-		const tile = screen.getByTestId('test-tile');
-		const style = tile.getAttribute('style');
-		const tileIsQuarterWidth =
-			style?.includes('--aspect-ratio') &&
-			style?.includes('11 / 6');
-
-		expect(tileIsQuarterWidth).toBeTruthy();
 	});
 });

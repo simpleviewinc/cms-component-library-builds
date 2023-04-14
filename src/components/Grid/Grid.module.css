@@ -29,27 +29,42 @@
 		}
 		@container (min-width: 320px) {
 			:where(.grid:not(.auto) .inner) {
-				grid-template-columns: repeat(var(--xs-cols), 1fr);
+				grid-template-columns: repeat(
+					var(--xs-cols),
+					minmax(0, 1fr)
+				);
 			}
 		}
 		@container (min-width: 380px) {
 			:where(.grid:not(.auto) .inner) {
-				grid-template-columns: repeat(var(--sm-cols), 1fr);
+				grid-template-columns: repeat(
+					var(--sm-cols),
+					minmax(0, 1fr)
+				);
 			}
 		}
 		@container (min-width: 580px) {
 			:where(.grid:not(.auto) .inner) {
-				grid-template-columns: repeat(var(--md-cols), 1fr);
+				grid-template-columns: repeat(
+					var(--md-cols),
+					minmax(0, 1fr)
+				);
 			}
 		}
 		@container (min-width: 780px) {
 			:where(.grid:not(.auto) .inner) {
-				grid-template-columns: repeat(var(--lg-cols), 1fr);
+				grid-template-columns: repeat(
+					var(--lg-cols),
+					minmax(0, 1fr)
+				);
 			}
 		}
 		@container (min-width: 980px) {
 			:where(.grid:not(.auto) .inner) {
-				grid-template-columns: repeat(var(--xl-cols), 1fr);
+				grid-template-columns: repeat(
+					var(--xl-cols),
+					minmax(0, 1fr)
+				);
 			}
 		}
 	}

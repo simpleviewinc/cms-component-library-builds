@@ -7,18 +7,16 @@ import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Postcard.module.css';
-import { PostcardVariants, aspectRatios } from '../Postcard.types';
 
 export type OfferPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	variant: keyof typeof PostcardVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 	function OfferPostcard(
-		{ data, heading = 2, className = '', variant, ...otherProps },
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -98,7 +96,6 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 						type={data.asset.type}
 						link={data.link}
 						hasTripBuilder={data.hasTripBuilder}
-						aspectRatio={aspectRatios[variant]}
 					/>
 				</div>
 			</article>
