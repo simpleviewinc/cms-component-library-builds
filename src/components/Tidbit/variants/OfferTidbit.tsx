@@ -76,16 +76,6 @@ const OfferTidbit = forwardRef<
 				</WrapLink>
 			</Text>
 
-			{!!data.listings?.length && (
-				<Text
-					as='p'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					{data.listings[0].title}
-				</Text>
-			)}
-
 			{!!data.description && (
 				<Text
 					as='p'
