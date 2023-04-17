@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, forwardRef } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -10,23 +10,25 @@ export type LightboxProps = {
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDialogElement>;
 
-const Lightbox = ({
+const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(function Lightbox({
 	isOpen,
 	setIsOpen,
 	className = '',
 	children,
 	...args
-}: LightboxProps) => {
-	const ref = useRef<HTMLDialogElement>(null);
+}, ref) {
+	const dialogRef = useRef<HTMLDialogElement>(null);
+	const instanceRef = (ref ||
+		dialogRef) as React.RefObject<HTMLDialogElement>;
 	function toggleModal() {
 		setIsOpen((_open) => !_open);
 	}
 
 	useEffect(() => {
-		if (!ref.current) return;
+		if (!instanceRef.current) return;
 
-		if (isOpen) ref.current.showModal();
-	}, [ref, isOpen]);
+		if (isOpen) instanceRef.current.showModal();
+	}, [instanceRef, isOpen]);
 
 	const classes = getClasses({
 		classes: [
@@ -40,7 +42,7 @@ const Lightbox = ({
 	return (
 		<dialog
 			className={classes}
-			ref={ref}
+			ref={instanceRef}
 			onClose={toggleModal}
 			{...args}
 		>
@@ -57,6 +59,6 @@ const Lightbox = ({
 			</div>
 		</dialog>
 	);
-};
+});
 
 export default Lightbox;
