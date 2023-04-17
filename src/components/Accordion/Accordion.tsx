@@ -1,9 +1,4 @@
-import React, {
-	forwardRef,
-	useEffect,
-	useRef,
-	useCallback,
-} from 'react';
+import React, { forwardRef, useEffect, useCallback } from 'react';
 import {
 	SVComponent,
 	SVComponentWithChildren,
@@ -68,9 +63,9 @@ export const AccordionTab = forwardRef<
 	},
 	ref,
 ) {
-	const tabRef = useRef<HTMLDivElement>(null);
-	const instanceRef = (ref ||
-		tabRef) as React.RefObject<HTMLDivElement>;
+	let instanceRef = ref
+		? (ref as React.RefObject<HTMLDivElement>)
+		: null;
 	const expanderCallback = useCallback(
 		(_open: boolean) => {
 			if (_open) {
@@ -88,10 +83,11 @@ export const AccordionTab = forwardRef<
 		},
 		[instanceRef],
 	);
-	const { open, handleExpanderClick: toggleOpen } = useExpander(
-		false,
-		expanderCallback,
-	);
+	const {
+		ref: newRef,
+		open,
+		handleExpanderClick: toggleOpen,
+	} = useExpander<HTMLDivElement>(false, expanderCallback);
 	const classes = getClasses({
 		classes: [
 			'accordion-tab',
@@ -100,6 +96,8 @@ export const AccordionTab = forwardRef<
 		],
 		cssModules: [styles],
 	});
+
+	instanceRef = (ref || newRef) as React.RefObject<HTMLDivElement>;
 
 	useEffect(() => {
 		const returnValue = () => toggleOpen(false);
