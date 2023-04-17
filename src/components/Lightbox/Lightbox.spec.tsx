@@ -7,7 +7,7 @@ import Lightbox from './Lightbox';
 
 jest.mock('react', () => ({
 	...jest.requireActual('react'),
-	useEffect: jest.fn()
+	useEffect: jest.fn(),
 }));
 
 describe('Lightbox', () => {

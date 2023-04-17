@@ -11,7 +11,7 @@ enum TextStyleVariants {
 	slideMeta = 'text-slide-meta',
 	slideBody = 'text-slide-body',
 	slideSponsored = 'text-slide-sponsored',
-	lightBoxCaption= 'text-lightbox-caption'
+	lightBoxCaption = 'text-lightbox-caption',
 }
 
 export default TextStyleVariants;

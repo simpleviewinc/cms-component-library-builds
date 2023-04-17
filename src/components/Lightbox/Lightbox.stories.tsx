@@ -69,8 +69,17 @@ WithSingleImage.args = {
 					imageUrl: mediaGallery.asset.thumbnail,
 				}}
 			/>
-			<Text variant='lightBoxCaption'>Lorem ipsum dolor sit amet, consectetur adipiscing elit</Text>
-			<Text variant='lightBoxCaption'><Icon name='camera-retro' appearance='regular' style={{ marginRight: '5px' }} />{mediaGallery.credit}</Text>
+			<Text variant='lightBoxCaption'>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit
+			</Text>
+			<Text variant='lightBoxCaption'>
+				<Icon
+					name='camera-retro'
+					appearance='regular'
+					style={{ marginRight: '5px' }}
+				/>
+				{mediaGallery.credit}
+			</Text>
 		</div>
 	),
 };
