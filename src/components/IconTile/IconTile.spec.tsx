@@ -1,49 +1,36 @@
 /* eslint-disable testing-library/no-node-access */
 import { render, screen } from '@testing-library/react';
 import React from 'react';
-import { IconName } from '@fortawesome/fontawesome-svg-core';
-import { LinkAsset } from '../Link';
+import * as testData from '../../utils/test-data';
 import IconTile from './IconTile';
-
-// Arrange
-const iconName: IconName = 'gamepad-modern';
-const label = 'Gamer';
-const title = 'Hello World';
-const link = {
-	url: '/',
-} as LinkAsset;
 
 describe('Icon Tile', () => {
 	it('should render the icon and title', () => {
 		render(
 			<IconTile
-				iconName={iconName}
-				label={label}
-				title={title}
-				link={link}
+				data={testData.navItem}
+				data-testid='test-icontile'
 			/>,
 		);
 
 		// Assert
-		const icon = screen.getByLabelText(label);
+		const icontile = screen.getByTestId('test-icontile');
+		const icon = icontile.querySelector(`[data-icon='${testData.navItem.icon}']`);
 		expect(icon).toBeInTheDocument();
 
-		const titleElement = screen.getByText(title);
+		const titleElement = screen.getByText(testData.navItem.title);
 		expect(titleElement).toBeInTheDocument();
 	});
 
 	it('should render a link with the correct href', () => {
 		render(
 			<IconTile
-				iconName={iconName}
-				label={label}
-				title={title}
-				link={link}
+				data={testData.navItem}
 			/>,
 		);
 
 		// Assert
 		const linkElement = screen.getByRole('link');
-		expect(linkElement).toHaveAttribute('href', link.url);
+		expect(linkElement).toHaveAttribute('href', testData.navItem.link?.url);
 	});
 });

@@ -1,6 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import IconTile from './IconTile';
+import * as testData from '../../utils/test-data';
 
 export default {
 	title: 'Components/Molecules/IconTile',
@@ -13,10 +14,5 @@ const Template: ComponentStory<typeof IconTile> = (args) => {
 
 export const Standard = Template.bind({});
 Standard.args = {
-	iconName: 'wand-magic-sparkles',
-	label: 'Magic',
-	title: 'Magic Icon Tile',
-	link: {
-		url: '/',
-	},
+	data: { ...testData.navItem }
 };

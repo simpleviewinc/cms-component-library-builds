@@ -1,9 +1,14 @@
 @layer elements.molecules.icon-tile {
 	:where(.icon-tile) {
+		display: inline-block;
+	}
+
+	:where(.icon-tile a) {
 		display: inline-flex;
 		flex-direction: column;
 		align-items: center;
 		justify-content: center;
+		text-align: center;
 		padding: var(
 			--icon-tile-padding-override,
 			1.375rem 1.625rem 1.125rem
