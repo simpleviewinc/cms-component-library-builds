@@ -14,6 +14,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 		<>
 			<div
 				style={{
+					position: 'relative',
 					width: '50%',
 					height: '50%',
 					margin: '5%',
@@ -29,10 +30,16 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 						left: '0',
 						right: '0',
 						zIndex: '5',
+						width: '100%',
+						height: '100%'
 					}}
 					onClick={() => setLightBoxOpen(true)}
 				/>
-				{children}
+				<Image
+					defaultSource={{
+						imageUrl: mediaGallery.asset.thumbnail,
+					}}
+				/>
 			</div>
 			<Lightbox
 				isOpen={lightBoxOpen}
