@@ -52,7 +52,10 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			>
 				<div className={styles.inner}>
 					<form method='dialog'>
-						<Button value='cancel'>
+						<Button
+							value='cancel'
+							aria-label='Close Modal Button'
+						>
 							<Icon
 								name='xmark-large'
 								appearance='solid'
@@ -63,6 +66,8 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 						<Button
 							variant='inherit'
 							onClick={(event) => event.stopPropagation()}
+							aria-label='Content Button Wrapper'
+							aria-hidden
 						>
 							{children}
 						</Button>
