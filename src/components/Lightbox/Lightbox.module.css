@@ -12,7 +12,6 @@
 		cursor: pointer;
 	}
 
-	
 	:where(.modal[open] .inner) {
 		display: grid;
 		grid-template-rows: auto 1fr auto;
@@ -28,7 +27,7 @@
 		container-type: inline-size;
 	}
 
-	:where(.modal[open] .inner-inner > *) {
+	:where(.modal[open] .inner-inner button) {
 		position: relative;
 		height: fit-content;
 		margin: 5% auto auto auto !important;
@@ -37,15 +36,15 @@
 	}
 
 	@container (min-width: 1100px) {
-		:where(.modal[open] .inner-inner > *) {
+		:where(.modal[open] .inner-inner button) {
 			margin: auto !important;
 			max-width: 60% !important;
 		}
 	}
 
 	@container (min-width: 1700px) {
-		:where(.modal[open] .inner-inner > *) {
-			max-width: 50% !important;
+		:where(.modal[open] .inner-inner button) {
+			max-width: 1100px !important;
 		}
 	}
 

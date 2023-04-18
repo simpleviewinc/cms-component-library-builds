@@ -19,13 +19,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		const dialogRef = useRef<HTMLDialogElement>(null);
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
-		const stopPropagation = (event: React.MouseEvent) => {
-			event.stopPropagation();
-		};
-		const childrenWithEventListener =
-			React.Children.map(children, child => {
-				return React.cloneElement(child as React.ReactElement, { onClick: stopPropagation });
-			});
 
 		useEffect(() => {
 			function toggleModal() {
@@ -57,7 +50,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				{...args}
 				role='presentation'
 			>
- 				<div className={styles.inner}>
+				<div className={styles.inner}>
 					<form method='dialog'>
 						<Button value='cancel'>
 							<Icon
@@ -67,7 +60,12 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 						</Button>
 					</form>
 					<div className={styles['inner-inner']}>
-						{childrenWithEventListener}
+						<Button
+							variant='inherit'
+							onClick={(event) => event.stopPropagation()}
+						>
+							{children}
+						</Button>
 					</div>
 				</div>
 			</dialog>
