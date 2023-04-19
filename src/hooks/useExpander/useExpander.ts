@@ -1,44 +1,42 @@
-import { useState, useRef, useEffect, useCallback } from 'react';
+import { useState, useRef, useEffect } from 'react';
 
 export type ExpanderReturn<T> = {
 	ref: React.RefObject<T> | undefined;
 	open: boolean;
 	height: string | number | undefined;
-	handleExpanderClick: (setValue?: undefined | boolean) => void;
+	handleExpanderClick: () => void;
 };
 
 export default function useExpander<T extends HTMLElement>(
 	defaultOpen = false,
-	setOpenCallback: ReturnType<typeof useCallback> = (
-		_open: boolean,
-	) => {},
 ): ExpanderReturn<T> {
 	const [open, setOpen] = useState<boolean>(defaultOpen);
 	const [height, setHeight] = useState<number | undefined>(0);
 	const ref = useRef<T>(null);
 
 	useEffect(() => {
-		if (ref) {
-			setHeight(ref.current?.offsetHeight);
+		function resizeHandler() {
+			if (!ref?.current) return;
+
+			setHeight(ref.current.offsetHeight);
 		}
+
+		resizeHandler();
+
+		['resize', 'orientationchange'].forEach((ev) =>
+			window.addEventListener(ev, resizeHandler),
+		);
+
+		return () => {
+			['resize', 'orientationchange'].forEach((ev) =>
+				window.removeEventListener(ev, resizeHandler),
+			);
+		};
 	}, [ref]);
 
-	const handleExpanderClick = useCallback(
-		(setValue: undefined | boolean = undefined) => {
-			if (typeof setValue === 'boolean') {
-				setOpenCallback(setValue);
-				setOpen(setValue);
-				return;
-			}
-
-			setOpen((_open) => {
-				setOpenCallback(!_open);
-
-				return !_open;
-			});
-		},
-		[setOpenCallback],
-	);
+	function handleExpanderClick() {
+		setOpen(!open);
+	}
 
 	return { ref, open, height, handleExpanderClick };
 }

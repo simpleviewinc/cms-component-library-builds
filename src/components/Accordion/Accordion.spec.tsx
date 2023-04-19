@@ -57,7 +57,7 @@ describe('Accordion', () => {
 		await waitFor(() => {
 			expect(
 				children.every(
-					(child) => child.dataset.accordionTab === 'closed',
+					(child) => !child.classList.contains('open'),
 				),
 			).toBeTruthy();
 		});
@@ -80,8 +80,8 @@ describe('Accordion', () => {
 
 		await waitFor(() => {
 			expect(
-				children.every(
-					(child) => child.dataset.accordionTab === 'open',
+				children.every((child) =>
+					child.classList.contains('open'),
 				),
 			).toBeTruthy();
 		});
@@ -103,14 +103,12 @@ describe('Accordion', () => {
 		];
 
 		await waitFor(() => {
-			expect(
-				children[0].dataset.accordionTab === 'open',
-			).toBeTruthy();
+			expect(children[0].classList.contains('open')).toBeTruthy();
 		});
 
 		expect(
 			[children[1], children[2]].every(
-				(child) => child.dataset.accordionTab === 'closed',
+				(child) => !child.classList.contains('open'),
 			),
 		).toBeTruthy();
 	});
@@ -129,6 +127,6 @@ describe('Accordion', () => {
 
 		await user.click(firstChildButton);
 
-		expect(firstChild.dataset.accordionTab === 'open').toBeTruthy();
+		expect(firstChild.classList.contains('open')).toBeTruthy();
 	});
 });

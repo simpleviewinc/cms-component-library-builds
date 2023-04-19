@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useCallback } from 'react';
+import React, { forwardRef, useContext, useMemo } from 'react';
 import {
 	SVComponent,
 	SVComponentWithChildren,
@@ -7,8 +7,33 @@ import {
 import { getClasses } from '../../lib/componentLib';
 import { useExpander } from '../../hooks/useExpander';
 import { Text } from '../Text';
-import Icon from '../Icon';
+import Icon, { IconProps } from '../Icon';
 import styles from './Accordion.module.css';
+
+export type AccordionContextType = {
+	defaultOpen: AccordionProps['defaultOpen'];
+};
+
+const AccordionContext = React.createContext<AccordionContextType>({
+	defaultOpen: 'none',
+});
+
+export const AccordionContextProvider = ({
+	children,
+	defaultOpen = 'none',
+}: AccordionContextType & React.PropsWithChildren) => {
+	const defaultContext = useMemo(() => {
+		return {
+			defaultOpen,
+		};
+	}, [defaultOpen]);
+
+	return (
+		<AccordionContext.Provider value={defaultContext}>
+			{children}
+		</AccordionContext.Provider>
+	);
+};
 
 export type AccordionTabProps = {
 	/**
@@ -26,68 +51,50 @@ export type AccordionTabProps = {
 	/**
 	 * Defaults to the `'minus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the closed tab state.
 	 */
-	closedIcon?: ReturnType<typeof Icon>;
+	closedIcon?:
+		| React.ReactElement<IconProps>[]
+		| React.ReactElement<IconProps>;
 	/**
 	 * Defaults to the `'plus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the open tab state.
 	 */
-	openIcon?: ReturnType<typeof Icon>;
+	openIcon?:
+		| React.ReactElement<IconProps>[]
+		| React.ReactElement<IconProps>;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * The AccordionTab component is a child of the Accordion component. Each AccordionTab is a distinct element with its own open state, heading, and content.
  */
-export const AccordionTab = forwardRef<
-	HTMLDivElement,
-	AccordionTabProps
->(function AccordionTab(
-	{
-		id,
-		label,
-		children,
-		heading = 3,
-		closedIcon = (
-			<Icon
-				name='plus-circle'
-				appearance='regular'
-			/>
-		),
-		openIcon = (
-			<Icon
-				name='minus-circle'
-				appearance='regular'
-			/>
-		),
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
-	let instanceRef = ref
-		? (ref as React.RefObject<HTMLDivElement>)
-		: null;
-	const expanderCallback = useCallback(
-		(_open: boolean) => {
-			if (_open) {
-				instanceRef?.current?.setAttribute(
-					'data-accordion-tab',
-					'open',
-				);
-				return;
-			}
-
-			instanceRef?.current?.setAttribute(
-				'data-accordion-tab',
-				'closed',
-			);
-		},
-		[instanceRef],
-	);
+export const AccordionTab = ({
+	id,
+	label,
+	children,
+	heading = 3,
+	closedIcon = (
+		<Icon
+			name='plus-circle'
+			appearance='regular'
+		/>
+	),
+	openIcon = (
+		<Icon
+			name='minus-circle'
+			appearance='regular'
+		/>
+	),
+	className = '',
+	style = {},
+	...otherProps
+}: AccordionTabProps) => {
+	const { defaultOpen } = useContext(AccordionContext);
+	const isOpen = defaultOpen === 'all' || defaultOpen === id;
 	const {
-		ref: newRef,
+		ref,
 		open,
+		height,
 		handleExpanderClick: toggleOpen,
-	} = useExpander<HTMLDivElement>(false, expanderCallback);
+	} = useExpander<HTMLDivElement>(isOpen);
 	const classes = getClasses({
 		classes: [
 			'accordion-tab',
@@ -97,38 +104,10 @@ export const AccordionTab = forwardRef<
 		cssModules: [styles],
 	});
 
-	instanceRef = (ref || newRef) as React.RefObject<HTMLDivElement>;
-
-	useEffect(() => {
-		const returnValue = () => toggleOpen(false);
-		let parent: null | undefined | HTMLDivElement =
-			instanceRef?.current?.closest('[data-accordion]');
-
-		if (!parent) {
-			expanderCallback(false);
-			return returnValue;
-		}
-
-		parent = parent as HTMLDivElement;
-
-		const { defaultOpen } = parent.dataset;
-
-		if (defaultOpen === 'all' || defaultOpen === id) {
-			toggleOpen(true);
-			return returnValue;
-		}
-
-		expanderCallback(false);
-
-		return returnValue;
-	}, [id, instanceRef, expanderCallback, toggleOpen]);
-
 	return (
 		<div
 			className={classes}
 			id={id}
-			ref={instanceRef}
-			data-accordion-tab={undefined}
 			{...otherProps}
 		>
 			<Text
@@ -155,22 +134,34 @@ export const AccordionTab = forwardRef<
 			</Text>
 
 			<div
-				className={styles['accordion-content']}
+				className={styles['accordion-inner']}
 				id={`${id}_content`}
 				role='region'
+				style={{
+					height: open ? `${height}px` : 0,
+					...style,
+				}}
 				aria-labelledby={`${id}_tab`}
-			>
-				{children}
+				>
+				<div
+					className={styles['accordion-content']}
+					aria-hidden={!open}
+					ref={ref}
+				>
+					{children}
+				</div>
 			</div>
 		</div>
 	);
-});
+};
 
 export type AccordionProps = {
 	/**
 	 * Defines the child nodes. Should be AccordionTabs only.
 	 */
-	children: ReturnType<typeof AccordionTab>;
+	children:
+		| React.ReactElement<AccordionTabProps>[]
+		| React.ReactElement<AccordionTabProps>;
 	/**
 	 * Defaults to `'none'`. Sets the default state of the child accordion tabs. Pass in the id of an accordion tab to set a specific tab's default state to open.
 	 */
@@ -197,15 +188,15 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 		});
 
 		return (
-			<div
-				className={classes}
-				ref={ref}
-				data-default-open={defaultOpen}
-				data-accordion
-				{...otherProps}
-			>
-				{children}
-			</div>
+			<AccordionContextProvider defaultOpen={defaultOpen}>
+				<div
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				>
+					{children}
+				</div>
+			</AccordionContextProvider>
 		);
 	},
 );
