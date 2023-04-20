@@ -170,3 +170,54 @@ VariableHeightOpenSingle.args = {
 		</>
 	),
 };
+
+export const FunIcons = Template.bind({});
+FunIcons.args = {
+	defaultOpen: `none`,
+	children: (
+		<>
+			<AccordionTab
+				openIcon={{
+					name: 'bomb',
+					appearance: 'solid',
+				}}
+				closedIcon={{
+					name: 'explosion',
+					appearance: 'solid',
+				}}
+				id={`${idPrefix}-1`}
+				label='Accordion to Jeff'
+			>
+				{content}
+			</AccordionTab>
+			<AccordionTab
+				openIcon={{
+					name: 'bomb',
+					appearance: 'solid',
+				}}
+				closedIcon={{
+					name: 'explosion',
+					appearance: 'solid',
+				}}
+				id={`${idPrefix}-2`}
+				label='Accordion to Jeff'
+			>
+				{content}
+			</AccordionTab>
+			<AccordionTab
+				openIcon={{
+					name: 'bomb',
+					appearance: 'solid',
+				}}
+				closedIcon={{
+					name: 'explosion',
+					appearance: 'solid',
+				}}
+				id={`${idPrefix}-3`}
+				label='Accordion to Jeff'
+			>
+				{content}
+			</AccordionTab>
+		</>
+	),
+};

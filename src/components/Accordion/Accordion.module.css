@@ -27,6 +27,7 @@
 			);
 
 			--tab-padding: 24px;
+			--tab-transition: 0.3s ease;
 
 			position: relative;
 			display: grid;
@@ -60,6 +61,8 @@
 			border: none;
 			border-radius: 16px;
 			background-color: var(--tab-button-background-color);
+			transition: background-color var(--tab-transition),
+				color var(--tab-transition);
 		}
 
 		:where(.accordion-tab .accordion-title) {
@@ -72,15 +75,28 @@
 			color: inherit;
 		}
 
-		:where(.accordion-tab .accordion-trigger :global(.icon)) {
+		:where(.accordion-tab .expander-icon) {
+			position: relative;
+			display: block;
 			flex-shrink: 0;
+		}
+
+		:where(.accordion-tab .expander-icon :global(.icon)) {
 			font-size: var(--font-size-4);
 			color: var(--tab-icon-color);
+			transition: opacity var(--tab-transition);
+		}
+
+		:where(.accordion-tab .expander-icon .closed-icon) {
+			position: absolute;
+			top: 0;
+			left: 0;
+			opacity: 0;
 		}
 
 		:where(.accordion-tab .accordion-inner) {
 			overflow: hidden;
-			transition: height 0.3s ease;
+			transition: height var(--tab-transition);
 		}
 
 		:where(.accordion-tab .accordion-content) {
@@ -103,6 +119,14 @@
 
 		:where(.accordion-tab.open .accordion-trigger :global(.icon)) {
 			color: var(--tab-icon-color-active);
+		}
+
+		:where(.accordion-tab.open .expander-icon .open-icon) {
+			opacity: 0;
+		}
+
+		:where(.accordion-tab.open .expander-icon .closed-icon) {
+			opacity: 1;
 		}
 
 		@media (hover: hover) {

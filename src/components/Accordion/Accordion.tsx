@@ -4,10 +4,11 @@ import {
 	SVComponentWithChildren,
 	HeadingType,
 } from '../../types/shared';
+import { IconType } from '../../types/data-types';
 import { getClasses } from '../../lib/componentLib';
 import { useExpander } from '../../hooks/useExpander';
 import { Text } from '../Text';
-import Icon, { IconProps } from '../Icon';
+import Icon from '../Icon';
 import styles from './Accordion.module.css';
 
 export type AccordionContextType = {
@@ -55,15 +56,11 @@ export type AccordionTabProps = {
 	/**
 	 * Defaults to the `'minus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the closed tab state.
 	 */
-	closedIcon?:
-		| React.ReactElement<IconProps>[]
-		| React.ReactElement<IconProps>;
+	closedIcon?: IconType;
 	/**
 	 * Defaults to the `'plus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the open tab state.
 	 */
-	openIcon?:
-		| React.ReactElement<IconProps>[]
-		| React.ReactElement<IconProps>;
+	openIcon?: IconType;
 	/**
 	 * Defaults to 0, sets initialHeight for single Accordion tab
 	 */
@@ -79,18 +76,14 @@ export const AccordionTab = ({
 	label,
 	children,
 	heading = 3,
-	closedIcon = (
-		<Icon
-			name='plus-circle'
-			appearance='regular'
-		/>
-	),
-	openIcon = (
-		<Icon
-			name='minus-circle'
-			appearance='regular'
-		/>
-	),
+	closedIcon = {
+		name: 'plus-circle',
+		appearance: 'regular',
+	},
+	openIcon = {
+		name: 'minus-circle',
+		appearance: 'regular',
+	},
 	initialHeight = 0,
 	className = '',
 	style = {},
@@ -138,7 +131,18 @@ export const AccordionTab = ({
 						className={styles['accordion-title']}
 					>
 						{label}
-						{open ? openIcon : closedIcon}
+						<span className={styles['expander-icon']}>
+							<Icon
+								className={styles['open-icon']}
+								name={openIcon.name}
+								appearance={openIcon.appearance}
+							/>
+							<Icon
+								className={styles['closed-icon']}
+								name={closedIcon.name}
+								appearance={closedIcon.appearance}
+							/>
+						</span>
 					</Text>
 				</button>
 			</Text>

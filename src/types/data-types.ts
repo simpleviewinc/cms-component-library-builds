@@ -1,6 +1,8 @@
+import { IconName } from '@fortawesome/fontawesome-svg-core';
 import { ExternalLinkUrl, LinkAsset } from '../components/Link';
 import { DifficultyLevel } from '../components/Difficulty';
 import { PriceRatingType } from '../components/PriceScale';
+import { IconPrefixes } from '../components/Icon';
 
 export type CategoryMap = {
 	accommodation: number[];
@@ -41,6 +43,11 @@ export type AssetType = {
 	type: 'image' | 'video';
 	thumbnail: string;
 	videourl?: string;
+};
+
+export type IconType = {
+	name: IconName;
+	appearance?: keyof typeof IconPrefixes;
 };
 
 export type DataType = {

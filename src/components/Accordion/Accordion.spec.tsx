@@ -129,4 +129,32 @@ describe('Accordion', () => {
 
 		expect(firstChild.classList.contains('open')).toBeTruthy();
 	});
+
+	it('renders a Game Boy icon as the "open" icon', () => {
+		const iconName = 'game-console-handheld';
+
+		render(
+			<Accordion data-testid='test-accordion'>
+				<AccordionTab
+					openIcon={{
+						name: iconName,
+						appearance: 'solid',
+					}}
+					id={`${idPrefix}-1`}
+					label='So you two dig up, dig up dinosaurs?'
+					data-testid='test-accordion-tab-1'
+				>
+					{content}
+				</AccordionTab>
+			</Accordion>,
+		);
+		const tab = screen.getByTestId('test-accordion-tab-1');
+		const openIcon = tab.querySelector(
+			`.${styles['open-icon']}`,
+		) as HTMLElement;
+		const openIconIsGameBoy =
+			openIcon?.getAttribute('data-icon') === iconName;
+
+		expect(openIconIsGameBoy).toBeTruthy();
+	});
 });
