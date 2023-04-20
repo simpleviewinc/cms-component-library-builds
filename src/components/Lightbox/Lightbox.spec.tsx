@@ -59,7 +59,7 @@ describe('Lightbox', () => {
 				.length,
 		).toBe(2);
 	});
-	it('renders when clicked', async () => {
+	it('adds open class when clicked', async () => {
 		const user = userEvent.setup();
 		render(
 			<Demo>
