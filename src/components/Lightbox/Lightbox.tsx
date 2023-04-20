@@ -23,6 +23,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
+				console.log(isOpen);
 				if (isOpen) {
 					instanceRef.current?.showModal();
 				} else {
@@ -45,7 +46,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			<dialog
 				className={classes}
 				ref={instanceRef}
-				onClose={() => setIsOpen(false)}
 				onClick={() => setIsOpen(false)}
 				{...args}
 				role='presentation'
@@ -53,8 +53,8 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				<div className={styles.inner}>
 					<form method='dialog'>
 						<Button
-							value='cancel'
 							aria-label='Close Modal Button'
+							onClick={() => setIsOpen(false)}
 						>
 							<Icon
 								name='xmark-large'
