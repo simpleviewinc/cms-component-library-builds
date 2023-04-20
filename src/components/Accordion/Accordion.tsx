@@ -131,7 +131,7 @@ export const AccordionTab = ({
 						className={styles['accordion-title']}
 					>
 						{label}
-						<span className={styles['expander-icon']}>
+						<span className={styles['expander-icon']} aria-hidden="true">
 							<Icon
 								className={styles['open-icon']}
 								name={openIcon.name}
