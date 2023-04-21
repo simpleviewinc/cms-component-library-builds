@@ -11,7 +11,7 @@ import { Text } from '../Text';
 import Icon from '../Icon';
 import styles from './Accordion.module.css';
 
-export type AccordionContextType = {
+type AccordionContextType = {
 	defaultOpen: AccordionProps['defaultOpen'];
 	initialHeightAll: number;
 };
@@ -21,7 +21,7 @@ const AccordionContext = React.createContext<AccordionContextType>({
 	initialHeightAll: 0,
 });
 
-export const AccordionContextProvider = ({
+const AccordionContextProvider = ({
 	children,
 	defaultOpen = 'none',
 	initialHeightAll = 0,
