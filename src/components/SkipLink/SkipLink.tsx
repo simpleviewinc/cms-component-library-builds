@@ -2,7 +2,6 @@ import React, { forwardRef } from 'react';
 import type { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './SkipLink.module.css';
-import Link, { NextLinkAsset } from '../Link';
 import { Text } from '../Text';
 
 export type SkipLinkProps = {
@@ -13,7 +12,7 @@ export type SkipLinkProps = {
 		/**
 	 * The #id of the content that the skip link should direct to.
 	 */
-		anchor: NextLinkAsset
+		anchor: string
 
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -34,14 +33,14 @@ export type SkipLinkProps = {
 			});
 
 			return (
-				<Link
+				<a
 					ref={ref}
-					to={anchor}
+					href={anchor}
 					className={classes}
 					{...props}
 				>
 					<Text>{text}</Text>
-				</Link>
+				</a>
 			);
 		},
 	);

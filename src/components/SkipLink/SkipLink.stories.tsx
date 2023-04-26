@@ -13,8 +13,6 @@ const Template: ComponentStory<typeof SkipLink> = (args) => {
 
 export const Standard = Template.bind({});
 Standard.args = {
-	anchor: {
-		url: '#'
-	},
+	anchor: '#',
 	text: 'Hit TAB from Canvas to focus/see link'
 };
