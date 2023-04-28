@@ -76,11 +76,11 @@ export const AccordionTab = ({
 	label,
 	children,
 	heading = 3,
-	closedIcon = {
+	openIcon = {
 		name: 'plus-circle',
 		appearance: 'regular',
 	},
-	openIcon = {
+	closedIcon = {
 		name: 'minus-circle',
 		appearance: 'regular',
 	},
@@ -131,7 +131,10 @@ export const AccordionTab = ({
 						className={styles['accordion-title']}
 					>
 						{label}
-						<span className={styles['expander-icon']} aria-hidden="true">
+						<span
+							className={styles['expander-icon']}
+							aria-hidden='true'
+						>
 							<Icon
 								className={styles['open-icon']}
 								name={openIcon.name}
