@@ -23,7 +23,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
-				console.log(isOpen);
 				if (isOpen) {
 					instanceRef.current?.showModal();
 				} else {
