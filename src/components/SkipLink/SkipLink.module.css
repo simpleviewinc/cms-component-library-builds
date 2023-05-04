@@ -5,6 +5,7 @@
     width: 1px;
     height: 1px;
     top: auto;
+    z-index: 99999;
   }
 
   :where(.skip-link:focus) {
