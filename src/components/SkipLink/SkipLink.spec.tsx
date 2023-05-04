@@ -31,6 +31,6 @@ describe('Skip Link', () => {
 
 		// Assert
 		const linkElement = screen.getByRole('link');
-		expect(linkElement).toHaveAttribute('href', `${url}`);
+		expect(linkElement).toHaveAttribute('href', `/${url}`);
 	});
 });

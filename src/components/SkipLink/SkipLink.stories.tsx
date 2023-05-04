@@ -3,7 +3,7 @@ import React from 'react';
 import SkipLink from './SkipLink';
 
 export default {
-	title: 'Components/Molecules/SkipLink',
+	title: 'Components/Atoms/SkipLink',
 	component: SkipLink,
 } as ComponentMeta<typeof SkipLink>;
 

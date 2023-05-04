@@ -1,4 +1,4 @@
-@layer elements.molecules.skip-link {
+@layer elements.atoms.skip-link {
   :where(.skip-link) {
     position: absolute;
     left: -999px;
@@ -9,9 +9,9 @@
 
   :where(.skip-link:focus) {
     display: inline-block;
+    left: 0;
     height: auto;
     width: auto;
-    position: static;
     margin: auto;
   }
 }
