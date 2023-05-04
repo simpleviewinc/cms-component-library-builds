@@ -1,0 +1,79 @@
+import { ComponentMeta, ComponentStory } from '@storybook/react';
+import React from 'react';
+import Marquee, { MarqueeProps } from './Marquee';
+
+export default {
+	title: 'Components/Layouts/Marquee',
+	component: Marquee,
+} as ComponentMeta<typeof Marquee>;
+
+function handleMarqueeItems(num: number) {
+	const marqueeItemStyles = [];
+	const marqueeBgColor = ['red', 'green', 'blue', 'yellow', 'purple', 'orange', 'teal', 'pink'];
+	for (let i = 0; i < num; i++) {
+		const obj = {
+			width: '100%',
+			minWidth: '200px',
+			height: '200px',
+			minHeight: '100%',
+			backgroundColor: marqueeBgColor[i % marqueeBgColor.length],
+		};
+		marqueeItemStyles.push(obj);
+	}
+	return marqueeItemStyles;
+}
+
+const Template: ComponentStory<typeof Marquee> = (args: MarqueeProps) => {
+	return (
+		<Marquee {...args} >
+			{handleMarqueeItems(8).map((obj) => {
+				return (
+					<div
+						style={obj}
+						key={Math.random()}
+					/>
+				);
+			})}
+		</Marquee>
+	);
+};
+
+export const Variant1 = Template.bind({});
+Variant1.args = {
+	variant: 'variant1'
+};
+
+export const Variant2 = Template.bind({});
+Variant2.args = {
+	variant: 'variant2'
+};
+
+export const Variant3 = Template.bind({});
+Variant3.args = {
+	variant: 'variant3'
+};
+
+export const Variant4 = Template.bind({});
+Variant4.args = {
+	variant: 'variant4'
+};
+
+export const Variant5 = Template.bind({});
+Variant5.args = {
+	variant: 'variant5'
+};
+
+export const Variant6 = Template.bind({});
+Variant6.args = {
+	variant: 'variant6'
+};
+
+export const Variant7 = Template.bind({});
+Variant7.args = {
+	variant: 'variant7'
+};
+
+export const Variant8 = Template.bind({});
+Variant8.args = {
+	variant: 'variant8'
+};
