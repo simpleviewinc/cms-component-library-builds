@@ -13,25 +13,21 @@ import styles from './Accordion.module.css';
 
 type AccordionContextType = {
 	defaultOpen: AccordionProps['defaultOpen'];
-	initialHeightAll: number;
 };
 
 const AccordionContext = React.createContext<AccordionContextType>({
 	defaultOpen: 'none',
-	initialHeightAll: 0,
 });
 
 const AccordionContextProvider = ({
 	children,
 	defaultOpen = 'none',
-	initialHeightAll = 0,
 }: AccordionContextType & React.PropsWithChildren) => {
 	const defaultContext = useMemo(() => {
 		return {
 			defaultOpen,
-			initialHeightAll,
 		};
-	}, [defaultOpen, initialHeightAll]);
+	}, [defaultOpen]);
 
 	return (
 		<AccordionContext.Provider value={defaultContext}>
@@ -61,10 +57,6 @@ export type AccordionTabProps = {
 	 * Defaults to the `'plus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the open tab state.
 	 */
 	openIcon?: IconType;
-	/**
-	 * Defaults to 0, sets initialHeight for single Accordion tab
-	 */
-	initialHeight?: number;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -84,13 +76,11 @@ export const AccordionTab = ({
 		name: 'minus-circle',
 		appearance: 'regular',
 	},
-	initialHeight = 0,
 	className = '',
 	style = {},
 	...otherProps
 }: AccordionTabProps) => {
-	const { defaultOpen, initialHeightAll } =
-		useContext(AccordionContext);
+	const { defaultOpen } = useContext(AccordionContext);
 	const isOpen = defaultOpen === 'all' || defaultOpen === id;
 	const {
 		ref,
@@ -155,9 +145,7 @@ export const AccordionTab = ({
 				id={`${id}_content`}
 				role='region'
 				style={{
-					height: open
-						? `${height}px`
-						: `${initialHeightAll || initialHeight}px`,
+					height: open ? `${height}px` : 0,
 					...style,
 				}}
 				aria-labelledby={`${id}_tab`}
@@ -185,10 +173,6 @@ export type AccordionProps = {
 	 * Defaults to `'none'`. Sets the default state of the child accordion tabs. Pass in the id of an accordion tab to set a specific tab's default state to open.
 	 */
 	defaultOpen?: 'none' | 'all' | string;
-	/**
-	 * Defaults to 0, sets initialHeight for all Accordion tabs
-	 */
-	initialHeightAll?: number;
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -200,7 +184,6 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 		{
 			children,
 			defaultOpen = 'none',
-			initialHeightAll = 0,
 			className = '',
 			...otherProps
 		},
@@ -212,10 +195,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 		});
 
 		return (
-			<AccordionContextProvider
-				defaultOpen={defaultOpen}
-				initialHeightAll={initialHeightAll}
-			>
+			<AccordionContextProvider defaultOpen={defaultOpen}>
 				<div
 					className={classes}
 					ref={ref}

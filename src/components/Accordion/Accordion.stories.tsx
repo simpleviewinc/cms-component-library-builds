@@ -22,16 +22,9 @@ export default {
 const Template: ComponentStory<typeof Accordion> = (
 	args: AccordionProps,
 ) => {
-	const { defaultOpen, initialHeightAll, children } = args;
+	const { defaultOpen, children } = args;
 
-	return (
-		<Accordion
-			defaultOpen={defaultOpen}
-			initialHeightAll={initialHeightAll}
-		>
-			{children}
-		</Accordion>
-	);
+	return <Accordion defaultOpen={defaultOpen}>{children}</Accordion>;
 };
 
 export const AllTabsClosed = Template.bind({});
@@ -96,62 +89,6 @@ FirstTabOpen.args = {
 			<AccordionTab
 				id={`${idPrefix}-1`}
 				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-2`}
-				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-3`}
-				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-		</>
-	),
-};
-
-export const VariableHeightOpenAll = Template.bind({});
-VariableHeightOpenAll.args = {
-	defaultOpen: `none`,
-	initialHeightAll: 50,
-	children: (
-		<>
-			<AccordionTab
-				id={`${idPrefix}-1`}
-				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-2`}
-				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-3`}
-				label='Accordion to Jeff'
-			>
-				{content}
-			</AccordionTab>
-		</>
-	),
-};
-
-export const VariableHeightOpenSingle = Template.bind({});
-VariableHeightOpenSingle.args = {
-	defaultOpen: `none`,
-	children: (
-		<>
-			<AccordionTab
-				id={`${idPrefix}-1`}
-				label='Accordion to Jeff'
-				initialHeight={50}
 			>
 				{content}
 			</AccordionTab>
