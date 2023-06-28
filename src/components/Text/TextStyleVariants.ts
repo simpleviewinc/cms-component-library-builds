@@ -12,6 +12,7 @@ enum TextStyleVariants {
 	slideBody = 'text-slide-body',
 	slideSponsored = 'text-slide-sponsored',
 	lightBoxCaption = 'text-lightbox-caption',
+	bulletText = 'text-bullet-text',
 }
 
 export default TextStyleVariants;
