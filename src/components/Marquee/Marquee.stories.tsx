@@ -9,13 +9,13 @@ export default {
 
 function handleMarqueeItems(num: number) {
 	const marqueeItemStyles = [];
-	const marqueeBgColor = ['red', 'green', 'blue', 'yellow', 'purple', 'orange', 'teal', 'pink'];
+	const marqueeBgColor = ['royalblue', 'sandybrown', 'blueviolet', 'yellowgreen', 'purple', 'orange', 'teal', 'pink', 'magenta'];
 	for (let i = 0; i < num; i++) {
 		const obj = {
-			width: '100%',
-			minWidth: '200px',
-			height: '200px',
-			minHeight: '100%',
+			// width: '100%',
+			// minWidth: '200px',
+			// height: '200px',
+			// minHeight: '100%',
 			backgroundColor: marqueeBgColor[i % marqueeBgColor.length],
 		};
 		marqueeItemStyles.push(obj);
@@ -26,7 +26,7 @@ function handleMarqueeItems(num: number) {
 const Template: ComponentStory<typeof Marquee> = (args: MarqueeProps) => {
 	return (
 		<Marquee {...args} >
-			{handleMarqueeItems(8).map((obj) => {
+			{handleMarqueeItems(9).map((obj) => {
 				return (
 					<div
 						style={obj}
