@@ -1,4 +1,4 @@
-@layer elements.atoms.bullet {
+@layer ui.elements.bullet {
     @layer base {
         :where(.bullet) {
             --meta-bg: #EBEEF3;

@@ -1,4 +1,4 @@
-@layer elements.atoms.icons {
+@layer ui.elements.icons {
 	:where(.icon) {
 		inline-size: auto;
 		font-size: inherit;

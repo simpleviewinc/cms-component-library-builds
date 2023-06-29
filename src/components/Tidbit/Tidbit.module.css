@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.tidbit {
+@layer ui.patterns.tidbit {
 	:where(.tidbit) {
 		--primary-text-color: #141416;
 		--secondary-text-color: #717171;

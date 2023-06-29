@@ -1,4 +1,4 @@
-@layer elements.atoms.skip-link {
+@layer ui.elements.skip-link {
   :where(.skip-link) {
     position: absolute;
     left: -999px;

@@ -1,4 +1,4 @@
-@layer elements.molecules.icon-tile {
+@layer ui.patterns.icon-tile {
 	:where(.icon-tile) {
 		display: inline-block;
 	}

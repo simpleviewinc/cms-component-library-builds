@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.list {
+@layer structure.layouts.list {
 	@layer base, states;
 
 	@layer base {

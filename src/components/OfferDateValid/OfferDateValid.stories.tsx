@@ -3,7 +3,7 @@ import React from 'react';
 import OfferDateValid from './OfferDateValid';
 
 export default {
-	title: 'Components/Molecules/OfferDateValid',
+	title: 'Components/Patterns/OfferDateValid',
 	component: OfferDateValid,
 } as ComponentMeta<typeof OfferDateValid>;
 

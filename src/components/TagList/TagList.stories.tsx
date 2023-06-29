@@ -3,7 +3,7 @@ import React from 'react';
 import TagList from './TagList';
 
 export default {
-	title: 'Components/Molecules/TagList',
+	title: 'Components/Patterns/TagList',
 	component: TagList,
 } as ComponentMeta<typeof TagList>;
 

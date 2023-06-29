@@ -4,7 +4,7 @@ import Bullet from './Bullet';
 import { IconProps } from '../Icon';
 
 export default {
-  title: 'Components/Atoms/Bullet',
+  title: 'Components/Elements/Bullet',
   component: Bullet,
 } as ComponentMeta<typeof Bullet>;
 

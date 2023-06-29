@@ -1,4 +1,4 @@
-@layer elements.molecules.lightbox {
+@layer ui.patterns.lightbox {
 	:where(.modal) {
 		margin: 0;
 		padding: 0;

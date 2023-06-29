@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.slide-media {
+@layer ui.patterns.slide-media {
 	:where(.img-cont) {
 		aspect-ratio: var(--aspect-ratio);
 	}

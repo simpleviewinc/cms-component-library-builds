@@ -1,4 +1,4 @@
-@layer layouts.panels.accordion {
+@layer structure.panels.accordion {
 	@layer base, states;
 
 	@layer base {

@@ -1,4 +1,4 @@
-@layer elements.atoms.difficulty {
+@layer ui.elements.difficulty {
 	@layer base, variants, levels;
 	@layer base {
 		:where(.difficulty) {

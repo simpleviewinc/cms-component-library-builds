@@ -1,12 +1,12 @@
-@layer reset, swatches, base, elements, layouts;
+@layer reset, swatches, base, ui, layouts;
 @layer swatches {
-	@layer library, theme;
+	@layer tokens, theme;
 }
-@layer elements {
-	@layer atoms, molecules, widgets;
+@layer ui {
+	@layer elements, patterns, blocks;
 }
-@layer layouts {
-	@layer containers, microlayouts, panels, pages;
+@layer structure {
+	@layer containers, layouts, panels, pages;
 }
 
 @import url('./normalize.css');

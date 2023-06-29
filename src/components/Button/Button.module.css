@@ -1,4 +1,4 @@
-@layer elements.atoms.button {
+@layer ui.elements.button {
 	@layer base,
 	variants,
 	sizes,

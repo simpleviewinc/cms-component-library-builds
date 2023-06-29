@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.slider {
+@layer structure.layouts.slider {
 	:where(.slider) {
 		--swiper-theme-color: var(--primary-color, #007aff);
 		--swiper-navigation-color: var(--swiper-theme-color);

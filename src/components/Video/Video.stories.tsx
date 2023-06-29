@@ -3,7 +3,7 @@ import React from 'react';
 import Video, { VideoProps } from './Video';
 
 export default {
-	title: 'Components/Molecules/Video',
+	title: 'Components/Patterns/Video',
 	component: Video,
 } as ComponentMeta<typeof Video>;
 

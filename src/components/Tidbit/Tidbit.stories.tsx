@@ -4,7 +4,7 @@ import Tidbit, { TidbitProps } from './Tidbit';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: "Components/Molecules/Tidbit",
+	title: "Components/Patterns/Tidbit",
 	component: Tidbit,
 } as ComponentMeta<typeof Tidbit>;
 

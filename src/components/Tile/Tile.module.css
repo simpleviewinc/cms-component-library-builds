@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.tile {
+@layer ui.patterns.tile {
 	:where(.tile, .tile :global(.img-cont)) {
 		aspect-ratio: 11 / 6;
 	}

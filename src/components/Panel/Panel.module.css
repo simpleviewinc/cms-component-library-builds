@@ -1,4 +1,4 @@
-@layer layouts.panels {
+@layer structure.panels {
 	:where(.panel-container, .panel-column) {
 		container-type: inline-size;
 	}

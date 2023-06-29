@@ -4,7 +4,7 @@ import IconTile from './IconTile';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/Molecules/IconTile',
+	title: 'Components/Patterns/IconTile',
 	component: IconTile,
 } as ComponentMeta<typeof IconTile>;
 

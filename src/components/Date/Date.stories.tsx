@@ -4,7 +4,7 @@ import React from 'react';
 import SVDate, { DateStyleVariants } from './Date';
 
 export default {
-	title: 'Components/Atoms/Date',
+	title: 'Components/Elements/Date',
 	component: SVDate,
 	argTypes: {
 		variant: {

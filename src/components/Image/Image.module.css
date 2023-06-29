@@ -1,4 +1,4 @@
-@layer elements.atoms.image {
+@layer ui.elements.image {
 	:where(.image) {
 		display: block;
 		max-width: 100%;

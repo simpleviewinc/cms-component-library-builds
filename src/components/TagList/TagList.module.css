@@ -1,4 +1,4 @@
-@layer elements.molecules.taglist {
+@layer ui.patterns.taglist {
 	@layer base, states;
 
 	@layer base {

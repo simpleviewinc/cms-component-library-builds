@@ -3,7 +3,7 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import PriceScale from './PriceScale';
 
 export default {
-	title: 'Components/Atoms/PriceScale',
+	title: 'Components/Elements/PriceScale',
 	component: PriceScale,
 } as ComponentMeta<typeof PriceScale>;
 

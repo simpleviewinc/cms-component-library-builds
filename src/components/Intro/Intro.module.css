@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.intro {
+@layer ui.patterns.intro {
 	:where(.intro) {
 		position: relative;
 		display: flex;

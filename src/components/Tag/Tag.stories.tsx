@@ -4,7 +4,7 @@ import React from 'react';
 import SVTag from './Tag';
 
 export default {
-	title: 'Components/Atoms/Tag',
+	title: 'Components/Elements/Tag',
 	component: SVTag,
 } as ComponentMeta<typeof SVTag>;
 

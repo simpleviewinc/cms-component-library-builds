@@ -1,4 +1,4 @@
-@layer elements.atoms.price-scale {
+@layer ui.elements.price-scale {
 	:where(.sign-full) {
 		opacity: var(--price-scale-sign-full-opacity-override, 1);
 	}

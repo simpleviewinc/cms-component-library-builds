@@ -5,7 +5,7 @@ import Text from './Text';
 import TextStyleVariants from './TextStyleVariants';
 
 export default {
-	title: 'Components/Atoms/Text',
+	title: 'Components/Elements/Text',
 	component: Text,
 	argTypes: {
 		variant: {

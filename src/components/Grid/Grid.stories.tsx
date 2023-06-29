@@ -4,7 +4,7 @@ import React from 'react';
 import Grid from './Grid';
 
 export default {
-	title: 'Components/Layouts/Grid',
+	title: 'Components/Structure/Grid',
 	component: Grid,
 } as ComponentMeta<typeof Grid>;
 

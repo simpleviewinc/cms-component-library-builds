@@ -1,4 +1,4 @@
-@layer elements.molecules.video {
+@layer ui.patterns.video {
 	:where(.video) {
 		position: relative;
 		z-index: var(--layer-2);
