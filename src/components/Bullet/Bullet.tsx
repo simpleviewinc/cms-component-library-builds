@@ -18,6 +18,11 @@ const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
         cssModules: [styles],
     });
 
+		const bulletIconClass = getClasses({
+					classes: ['bullet-icon'],
+					cssModules: [styles],
+				});
+
     if (typeof marker === 'string') {
         return (
           <div className={classes} ref={ref}>
@@ -29,7 +34,7 @@ const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
     }
     return (
       <div className={classes} ref={ref}>
-        <Icon {...marker} />
+        <Icon className={bulletIconClass} {...marker} />
       </div>
     );
 });

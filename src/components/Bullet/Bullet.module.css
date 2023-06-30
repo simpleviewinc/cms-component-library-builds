@@ -3,13 +3,16 @@
         :where(.bullet) {
             --meta-bg: #EBEEF3;
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 90px;
-            height: 90px;
-            border-radius: 8px;
-            background-color: var(--meta-bg);
+            display: grid;
+            place-items: center;
+            inline-size: var(--bullet-inline-size-override, 90px);
+						aspect-ratio: var(--bullet-aspect-ratio-override, 1);
+            border-radius: var(--bullet-border-radius-override, 16px);
+            background-color: var(--bullet-bg-color-override, var(--meta-bg));
         }
+
+				:where(.bullet-icon) {
+					height: 1.625rem !important;
+				}
     }
 }

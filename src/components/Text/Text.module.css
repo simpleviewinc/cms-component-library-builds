@@ -106,5 +106,22 @@
 			font-weight: var(--font-weight-1);
 			text-align: start;
 		}
+
+		:where(.text-bullet-text) {
+			font-family: var(
+				--text-bullet-text-font-family-override,
+				var(
+					--text-base-font-family-override,
+					var(--font-brand-body)
+				)
+			);
+			font-weight: 600;
+			font-size: 1.875rem;
+			line-height: 1.3;
+			color: var(
+				--text-bullet-text-color-override,
+				var(--text-base-color-override, var(--color-text-primary))
+			);
+		}
 	}
 }
