@@ -4,7 +4,7 @@ import React from 'react';
 import Link from './Link';
 
 export default {
-	title: 'Components/Elements/Link',
+	title: 'Components/UI/Elements/Link',
 	component: Link,
 	parameters: {
 		docs: {

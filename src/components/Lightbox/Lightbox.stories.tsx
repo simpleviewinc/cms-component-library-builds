@@ -52,7 +52,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 };
 
 const meta: Meta = {
-	title: 'Components/Patterns/Lightbox',
+	title: 'Components/UI/Patterns/Lightbox',
 	component: Demo,
 	parameters: {
 		docs: {

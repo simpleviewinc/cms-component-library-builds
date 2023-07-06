@@ -4,7 +4,7 @@ import React from 'react';
 import Slider from './Slider';
 
 export default {
-	title: 'Components/Structure/Slider',
+	title: 'Components/Structure/Layouts/Slider',
 	component: Slider,
 } as ComponentMeta<typeof Slider>;
 

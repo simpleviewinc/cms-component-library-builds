@@ -4,7 +4,7 @@ import React from 'react';
 import Button from './Button';
 
 export default {
-	title: 'Components/Elements/Button',
+	title: 'Components/UI/Elements/Button',
 	component: Button,
 } as ComponentMeta<typeof Button>;
 

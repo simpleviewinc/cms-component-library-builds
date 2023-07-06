@@ -1,73 +1,75 @@
 @layer ui.patterns.slide-media {
-	:where(.img-cont) {
-		aspect-ratio: var(--aspect-ratio);
-	}
+	@layer base {
+		:where(.img-cont) {
+			aspect-ratio: var(--aspect-ratio);
+		}
 
-	:where(.img-cont, .img-cont .slide-image) {
-		position: relative;
-		z-index: var(--layer-1);
-		width: 100%;
-	}
+		:where(.img-cont, .img-cont .slide-image) {
+			position: relative;
+			z-index: var(--layer-1);
+			width: 100%;
+		}
 
-	:where(.img-cont) :where(a, button) {
-		pointer-events: all;
-	}
+		:where(.img-cont) :where(a, button) {
+			pointer-events: all;
+		}
 
-	:where(.img-cont)::after {
-		content: '';
-		position: absolute;
-		z-index: var(--layer-2);
-		inset: 0;
-		background: var(--slide-media-bg-override, transparent);
-		pointer-events: none;
-	}
+		:where(.img-cont)::after {
+			content: '';
+			position: absolute;
+			z-index: var(--layer-2);
+			inset: 0;
+			background: var(--slide-media-bg-override, transparent);
+			pointer-events: none;
+		}
 
-	:where(.img-cont :global(.link)) {
-		display: block;
-		width: 100%;
-		height: 100%;
-		text-decoration: none;
-		color: inherit;
-	}
+		:where(.img-cont :global(.link)) {
+			display: block;
+			width: 100%;
+			height: 100%;
+			text-decoration: none;
+			color: inherit;
+		}
 
-	:where(.img-cont .slide-image) {
-		height: 100%;
-		object-fit: cover;
-	}
+		:where(.img-cont .slide-image) {
+			height: 100%;
+			object-fit: cover;
+		}
 
-	:where(.img-cont .play-button) {
-		position: absolute;
-		inset: 50% auto auto 50%;
-		z-index: var(--layer-4);
-		transform: translate(-50%, -50%);
-		background-color: rgba(0, 0, 0, 0.5);
-		color: white;
-		transition: background-color 0.3s ease;
-	}
+		:where(.img-cont .play-button) {
+			position: absolute;
+			inset: 50% auto auto 50%;
+			z-index: var(--layer-4);
+			transform: translate(-50%, -50%);
+			background-color: rgba(0, 0, 0, 0.5);
+			color: white;
+			transition: background-color 0.3s ease;
+		}
 
-	:where(.img-cont .tb-button) {
-		position: absolute;
-		inset: 16px 16px auto auto;
-		z-index: var(--layer-4);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		width: 2rem;
-		aspect-ratio: 1;
-		padding: 0;
-		margin: 0;
-		background-color: rgba(0, 0, 0, 0.35);
-		border: none;
-		border-radius: 50%;
-		font-size: 1.125rem;
-		color: white;
-		transition: background-color 0.3s ease;
-	}
+		:where(.img-cont .tb-button) {
+			position: absolute;
+			inset: 16px 16px auto auto;
+			z-index: var(--layer-4);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			width: 2rem;
+			aspect-ratio: 1;
+			padding: 0;
+			margin: 0;
+			background-color: rgba(0, 0, 0, 0.35);
+			border: none;
+			border-radius: 50%;
+			font-size: 1.125rem;
+			color: white;
+			transition: background-color 0.3s ease;
+		}
 
-	@media (hover: hover) {
-		:where(.img-cont):hover :where(.play-button),
-		:where(.img-cont):hover :where(.tb-button) {
-			background-color: rgba(0, 0, 0, 0.85);
+		@media (hover: hover) {
+			:where(.img-cont):hover :where(.play-button),
+			:where(.img-cont):hover :where(.tb-button) {
+				background-color: rgba(0, 0, 0, 0.85);
+			}
 		}
 	}
 }

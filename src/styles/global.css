@@ -1,4 +1,4 @@
-@layer reset, swatches, base, ui, layouts;
+@layer reset, swatches, base, ui, structure;
 @layer swatches {
 	@layer tokens, theme;
 }

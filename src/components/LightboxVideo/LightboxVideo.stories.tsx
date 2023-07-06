@@ -58,7 +58,7 @@ const Demo = ({ source, caption = '' }: DemoProps) => {
 };
 
 const meta: ComponentMeta<typeof LightboxVideo> = {
-	title: 'Components/Patterns/LightboxVideo',
+	title: 'Components/UI/Patterns/LightboxVideo',
 	component: LightboxVideo,
 	parameters: {
 		docs: {

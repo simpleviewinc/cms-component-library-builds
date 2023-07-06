@@ -1,29 +1,31 @@
 @layer ui.elements.image {
-	:where(.image) {
-		display: block;
-		max-width: 100%;
-		width: auto;
-		height: auto;
-		background-color: #eee;
-		background-position: 130% 0;
-		background-size: 200% 100%;
-		background-repeat: no-repeat;
-		background-image: linear-gradient(
-			to right,
-			#eee 45%,
-			#f6f6f6,
-			#eee 65%
-		);
-		animation: img-loading 1200ms infinite ease-in-out;
-	}
+	@layer base {
+		:where(.image) {
+			display: block;
+			max-width: 100%;
+			width: auto;
+			height: auto;
+			background-color: #eee;
+			background-position: 130% 0;
+			background-size: 200% 100%;
+			background-repeat: no-repeat;
+			background-image: linear-gradient(
+				to right,
+				#eee 45%,
+				#f6f6f6,
+				#eee 65%
+			);
+			animation: img-loading 1200ms infinite ease-in-out;
+		}
 
-	:where(.image.loaded) {
-		animation: none;
-	}
+		:where(.image.loaded) {
+			animation: none;
+		}
 
-	@keyframes img-loading {
-		to {
-			background-position: -30% 0;
+		@keyframes img-loading {
+			to {
+				background-position: -30% 0;
+			}
 		}
 	}
 }

@@ -5,7 +5,7 @@ import { Panel, PanelColumn } from '../Panel';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/Patterns/Postcard',
+	title: 'Components/UI/Patterns/Postcard',
 	component: Postcard,
 } as ComponentMeta<typeof Postcard>;
 

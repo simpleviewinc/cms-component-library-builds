@@ -1,9 +1,11 @@
 @layer ui.elements.price-scale {
-	:where(.sign-full) {
-		opacity: var(--price-scale-sign-full-opacity-override, 1);
-	}
+	@layer base {
+		:where(.sign-full) {
+			opacity: var(--price-scale-sign-full-opacity-override, 1);
+		}
 
-	:where(.sign-empty) {
-		opacity: var(--price-scale-sign-empty-opacity-override, 0.3);
+		:where(.sign-empty) {
+			opacity: var(--price-scale-sign-empty-opacity-override, 0.3);
+		}
 	}
 }

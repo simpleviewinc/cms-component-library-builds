@@ -1,56 +1,58 @@
 @layer ui.patterns.icon-tile {
-	:where(.icon-tile) {
-		display: inline-block;
-	}
+	@layer base {
+		:where(.icon-tile) {
+			display: inline-block;
+		}
 
-	:where(.icon-tile a) {
-		display: inline-flex;
-		flex-direction: column;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		padding: var(
-			--icon-tile-padding-override,
-			1.375rem 1.625rem 1.125rem
-		);
-		border-radius: 16px;
-		aspect-ratio: 197/90;
-		height: var(--icon-tile-height-override, 90px);
-		flex-shrink: 0;
-		gap: 2px;
-		background: var(--icon-tile-background-color-override, #ebeef3);
-		backdrop-filter: blur(2px);
-		/* Note: backdrop-filter has minimal browser support */
-		text-decoration: none;
-	}
+		:where(.icon-tile a) {
+			display: inline-flex;
+			flex-direction: column;
+			align-items: center;
+			justify-content: center;
+			text-align: center;
+			padding: var(
+				--icon-tile-padding-override,
+				1.375rem 1.625rem 1.125rem
+			);
+			border-radius: 16px;
+			aspect-ratio: 197/90;
+			height: var(--icon-tile-height-override, 90px);
+			flex-shrink: 0;
+			gap: 2px;
+			background: var(--icon-tile-background-color-override, #ebeef3);
+			backdrop-filter: blur(2px);
+			/* Note: backdrop-filter has minimal browser support */
+			text-decoration: none;
+		}
 
-	:where(.icon-tile svg) {
-		font-size: var(--icon-tile-icon-font-size, 1.625rem);
-		line-height: var(--font-lineheight-0);
-		color: var(
-			--icon-tile-icon-color-override,
-			var(--icon-tile-base-color-override, #141416)
-		);
-	}
+		:where(.icon-tile svg) {
+			font-size: var(--icon-tile-icon-font-size, 1.625rem);
+			line-height: var(--font-lineheight-0);
+			color: var(
+				--icon-tile-icon-color-override,
+				var(--icon-tile-base-color-override, #141416)
+			);
+		}
 
-	:where(.icon-tile p) {
-		color: var(
-			--icon-tile-text-color-override,
-			var(--icon-tile-base-color-override, #141416)
-		);
-		font-family: var(
-			--icon-tile-font-override,
-			var(--font-sans, inherit)
-		);
-		font-style: normal;
-		font-weight: var(
-			--icon-tile-font-weight-override,
-			var(--font-weight-5, 500)
-		);
-		font-size: var(
-			--icon-tile-font-size-override,
-			var(--font-size-1)
-		);
-		line-height: var(--font-lineheight-3);
+		:where(.icon-tile p) {
+			color: var(
+				--icon-tile-text-color-override,
+				var(--icon-tile-base-color-override, #141416)
+			);
+			font-family: var(
+				--icon-tile-font-override,
+				var(--font-sans, inherit)
+			);
+			font-style: normal;
+			font-weight: var(
+				--icon-tile-font-weight-override,
+				var(--font-weight-5, 500)
+			);
+			font-size: var(
+				--icon-tile-font-size-override,
+				var(--font-size-1)
+			);
+			line-height: var(--font-lineheight-3);
+		}
 	}
 }

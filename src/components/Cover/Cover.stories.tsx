@@ -4,7 +4,7 @@ import Cover, { CoverProps } from './Cover';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/Patterns/Cover',
+	title: 'Components/UI/Patterns/Cover',
 	component: Cover,
 } as ComponentMeta<typeof Cover>;
 

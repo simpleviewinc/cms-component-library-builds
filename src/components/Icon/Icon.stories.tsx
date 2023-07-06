@@ -3,7 +3,7 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import Icon from './Icon';
 
 export default {
-	title: 'Components/Elements/Icon',
+	title: 'Components/UI/Elements/Icon',
 	component: Icon,
 } as ComponentMeta<typeof Icon>;
 

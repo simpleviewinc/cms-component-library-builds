@@ -6,7 +6,7 @@ import Tile from './Tile';
 import { Panel, PanelColumn } from '../Panel';
 
 export default {
-	title: 'Components/Patterns/Tile',
+	title: 'Components/UI/Patterns/Tile',
 	component: Tile,
 } as ComponentMeta<typeof Tile>;
 
