@@ -15,6 +15,7 @@
 @layer base {
 	:where(body) {
 		container-type: inline-size;
+		text-align: start;
 	}
 
 	:where(h1, h2, h3, h4, h5, h6) {

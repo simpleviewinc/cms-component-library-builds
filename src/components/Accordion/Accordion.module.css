@@ -56,7 +56,7 @@
 			font-weight: var(--font-weight-6);
 			font-size: var(--font-size-1);
 			line-height: 1;
-			text-align: left;
+			text-align: start;
 			color: var(--tab-button-text-color);
 			border: none;
 			border-radius: 16px;
