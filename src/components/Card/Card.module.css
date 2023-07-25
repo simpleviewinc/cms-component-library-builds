@@ -61,11 +61,11 @@
 		:where(.card .details) {
 			padding-block: var(
 				--card-details-padding-block-override,
-				var(--content-padding, 24px)
+				var(--content-padding)
 			);
 			padding-inline: var(
 				--card-details-padding-inline-override,
-				var(--content-padding, 24px)
+				var(--content-padding)
 			);
 		}
 
