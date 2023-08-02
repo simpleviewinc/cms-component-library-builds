@@ -23,7 +23,7 @@
 	}
 }
 
-@layer swatches.library {
+@layer swatches.tokens {
 	:where(html) {
 		/* Font Families */
 		--font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,

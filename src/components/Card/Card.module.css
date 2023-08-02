@@ -1,136 +1,147 @@
-@layer layouts.microlayouts.card {
-	/*=============================*/
-	/*=====----- GENERAL -----=====*/
-	/*=============================*/
+@layer ui.patterns.card {
+	@layer base {
+		/*=============================*/
+		/*=====----- GENERAL -----=====*/
+		/*=============================*/
+		:where(.card) {
+			--content-padding: 24px;
 
-	:where(.card) {
-		--content-padding: 24px;
+			position: relative;
+			z-index: var(--layer-2);
+			width: 100%;
+			container-type: inline-size;
+		}
 
-		position: relative;
-		z-index: var(--layer-2);
-		width: 100%;
-		container-type: inline-size;
-	}
+		:where(.card .card-inner) {
+			display: flex;
+			flex-direction: column-reverse;
+			width: 100%;
+			border-radius: var(--card-border-radius-override, 16px);
+			background: var(
+				--card-bg-color-override,
+				var(--color-white)
+			);
+			border: var(--card-border-size-override, 1px) solid
+				var(
+					--card-border-color-override,
+					var(--color-slide-border)
+				);
+		}
 
-	:where(.card .card-inner) {
-		display: flex;
-		flex-direction: column-reverse;
-		width: 100%;
-		border-radius: var(--card-border-radius-override, 16px);
-		background: var(--card-bg-color-override, var(--color-white));
-		border: var(--card-border-size-override, 1px) solid
-			var(--card-border-color-override, var(--color-slide-border));
-	}
+		:where(.card .sponsored) {
+			position: absolute;
+			inset: -9px auto auto;
+			inset-inline-start: var(
+				--card-details-sponsored-inset-inline-start-override,
+				var(--content-padding, 24px)
+			);
+			transform: translateY(-100%);
+			display: block;
+		}
 
-	:where(.card .sponsored) {
-		position: absolute;
-		inset: -9px auto auto;
-		inset-inline-start: var(
-			--card-details-sponsored-inset-inline-start-override,
-			var(--content-padding, 24px)
-		);
-		transform: translateY(-100%);
-		display: block;
-	}
+		/*===========================*/
+		/*=====----- IMAGE -----=====*/
+		/*===========================*/
 
-	/*===========================*/
-	/*=====----- IMAGE -----=====*/
-	/*===========================*/
+		:where(.card :global(.img-cont)) {
+			z-index: var(--layer-4);
+			border-radius: var(--card-border-radius-override, 16px)
+				var(--card-border-radius-override, 16px) 0 0;
+			pointer-events: none;
+			overflow: hidden;
+		}
 
-	:where(.card :global(.img-cont)) {
-		z-index: var(--layer-4);
-		border-radius: var(--card-border-radius-override, 16px)
-			var(--card-border-radius-override, 16px) 0 0;
-		pointer-events: none;
-		overflow: hidden;
-	}
+		/*=============================*/
+		/*=====----- CONTENT -----=====*/
+		/*=============================*/
 
-	/*=============================*/
-	/*=====----- CONTENT -----=====*/
-	/*=============================*/
+		:where(.card .details, .card .card-header) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+			align-content: start;
+			justify-items: start;
+			gap: var(--card-details-gap-override, 8px);
+		}
 
-	:where(.card .details, .card .card-header) {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-items: start;
-		align-content: start;
-		justify-items: start;
-		gap: var(--card-details-gap-override, 8px);
-	}
+		:where(.card .details) {
+			padding-block: var(
+				--card-details-padding-block-override,
+				var(--content-padding)
+			);
+			padding-inline: var(
+				--card-details-padding-inline-override,
+				var(--content-padding)
+			);
+		}
 
-	:where(.card .details) {
-		padding-block: var(
-			--card-details-padding-block-override,
-			var(--content-padding, 24px)
-		);
-		padding-inline: var(
-			--card-details-padding-inline-override,
-			var(--content-padding, 24px)
-		);
-	}
+		:where(.card .card-link)::before {
+			position: absolute;
+			inset: 0;
+			z-index: var(--layer-3);
+			content: '';
+		}
 
-	:where(.card .card-link)::before {
-		position: absolute;
-		inset: 0;
-		z-index: var(--layer-3);
-		content: '';
-	}
+		:where(.card .details) :where(a, button):not(.card-link) {
+			position: relative;
+			z-index: var(--layer-4);
+		}
 
-	:where(.card .details) :where(a, button):not(.card-link) {
-		position: relative;
-		z-index: var(--layer-4);
-	}
+		/*----- tags -----*/
 
-	/*----- tags -----*/
+		:where(.card .card-tag) {
+			position: relative;
+			z-index: var(--layer-5);
+			margin-block-start: calc(
+				(var(--content-padding) * -1) - 12px
+			);
+			pointer-events: none;
+		}
 
-	:where(.card .card-tag) {
-		position: relative;
-		z-index: var(--layer-5);
-		margin-block-start: calc((var(--content-padding) * -1) - 12px);
-		pointer-events: none;
-	}
+		/*----- date box -----*/
 
-	/*----- date box -----*/
+		:where(.card .date-box) {
+			position: relative;
+			z-index: var(--layer-5);
+			margin-block-start: calc(
+				(var(--content-padding) * -1) - 42px
+			);
+		}
 
-	:where(.card .date-box) {
-		position: relative;
-		z-index: var(--layer-5);
-		margin-block-start: calc((var(--content-padding) * -1) - 42px);
-	}
+		:where(.card .icon-item) {
+			display: flex;
+			align-items: center;
+			gap: var(--card-detail-icon-item-gap-override, 8px);
+		}
 
-	:where(.card .icon-item) {
-		display: flex;
-		align-items: center;
-		gap: var(--card-detail-icon-item-gap-override, 8px);
-	}
+		:where(.card :global(.taglist)) {
+			padding-block: var(
+				--card-detail-taglist-padding-block-override,
+				4px
+			);
+		}
 
-	:where(.card :global(.taglist)) {
-		padding-block: var(
-			--card-detail-taglist-padding-block-override,
-			4px
-		);
-	}
+		:where(.card :global(.price-scale)) {
+			color: var(--color-primary-text);
+		}
 
-	:where(.card :global(.price-scale)) {
-		color: var(--color-primary-text);
-	}
+		:where(
+				.card .yelp-rating :global(.image),
+				.card .ta-rating :global(.image),
+				.card .rating :global(.image)
+			) {
+			width: auto;
+			background: none;
+			object-fit: contain;
+		}
 
-	:where(
-			.card .yelp-rating :global(.image),
-			.card .ta-rating :global(.image),
-			.card .rating :global(.image)
-		) {
-		width: auto;
-		background: none;
-		object-fit: contain;
-	}
+		:where(.card .yelp-rating :global(.image)) {
+			max-height: 0.9375rem;
+		}
 
-	:where(.card .yelp-rating :global(.image)) {
-		max-height: 0.9375rem;
-	}
-
-	:where(.card .ta-rating :global(.image)),
-	:where(.card .rating :global(.image)) {
-		max-height: 1rem;
+		:where(.card .ta-rating :global(.image)),
+		:where(.card .rating :global(.image)) {
+			max-height: 1rem;
+		}
 	}
 }

@@ -1,26 +1,21 @@
-@layer layouts.panels.accordion {
+@layer structure.panels.accordion {
 	@layer base, states;
 
 	@layer base {
 		:where(.accordion) {
-			--tab-button-background-color: var(
-				--color-bg-meta,
-				#ededed
-			);
+			--tab-button-background-color: var(--color-bg-meta);
 			--tab-button-background-color-hover: var(
-				--color-bg-meta-hover,
-				#ddd
+				--color-bg-meta-hover
 			);
 			--tab-button-background-color-active: var(
-				--color-brand-primary,
-				#346af4
+				--color-brand-primary
 			);
 
-			--tab-button-text-color: var(--color-text-primary, #141416);
+			--tab-button-text-color: var(--color-text-primary);
 			--tab-button-text-color-hover: var(--tab-button-text-color);
-			--tab-button-text-color-active: var(--color-white, #fff);
+			--tab-button-text-color-active: var(--color-white);
 
-			--tab-icon-color: var(--color-text-meta, #717171);
+			--tab-icon-color: var(--color-text-meta);
 			--tab-icon-color-hover: var(--tab-icon-color);
 			--tab-icon-color-active: var(
 				--tab-button-text-color-active
@@ -56,7 +51,7 @@
 			font-weight: var(--font-weight-6);
 			font-size: var(--font-size-1);
 			line-height: 1;
-			text-align: left;
+			text-align: start;
 			color: var(--tab-button-text-color);
 			border: none;
 			border-radius: 16px;

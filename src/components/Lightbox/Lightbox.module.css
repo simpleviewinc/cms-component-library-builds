@@ -1,64 +1,66 @@
-@layer elements.molecules.lightbox {
-	:where(.modal) {
-		margin: 0;
-		padding: 0;
-		inline-size: 100%;
-		max-inline-size: 100%;
-		block-size: 100%;
-		max-block-size: 100%;
-		border: none;
-		background-color: var(--stone-11);
-		border-radius: 0;
-		cursor: pointer;
-	}
-
-	:where(.modal[open] .inner) {
-		display: grid;
-		grid-template-rows: auto 1fr auto;
-		inline-size: 100%;
-		max-inline-size: 100%;
-		block-size: 100%;
-		max-block-size: 100%;
-	}
-
-	:where(.modal[open] .inner-inner) {
-		display: flex;
-		width: 100vw;
-		container-type: inline-size;
-	}
-
-	:where(.modal[open] .inner-inner button) {
-		position: relative;
-		height: fit-content;
-		margin: 5% auto auto auto !important;
-		width: 90%;
-		max-width: 90% !important;
-		cursor: default;
-	}
-
-	@container (min-width: 1100px) {
-		:where(.modal[open] .inner-inner button) {
-			margin: auto !important;
-			max-width: 60% !important;
+@layer ui.patterns.lightbox {
+	@layer base {
+		:where(.modal) {
+			margin: 0;
+			padding: 0;
+			inline-size: 100%;
+			max-inline-size: 100%;
+			block-size: 100%;
+			max-block-size: 100%;
+			border: none;
+			background-color: var(--stone-11);
+			border-radius: 0;
+			cursor: pointer;
 		}
-	}
 
-	@container (min-width: 1700px) {
-		:where(.modal[open] .inner-inner button) {
-			max-width: 1100px !important;
+		:where(.modal[open] .inner) {
+			display: grid;
+			grid-template-rows: auto 1fr auto;
+			inline-size: 100%;
+			max-inline-size: 100%;
+			block-size: 100%;
+			max-block-size: 100%;
 		}
-	}
 
-	:where(.modal[open] form) {
-		margin: 2% 2% 2% auto;
-		width: fit-content;
-	}
+		:where(.modal[open] .inner-inner) {
+			display: flex;
+			width: 100vw;
+			container-type: inline-size;
+		}
 
-	:where(.modal[open] form button) {
-		width: 50px;
-		height: 50px;
-		border-radius: 50%;
-		color: var(--stone-0);
-		background-color: var(--stone-12);
+		:where(.modal[open] .inner-inner button) {
+			position: relative;
+			height: fit-content;
+			margin: 5% auto auto auto !important;
+			width: 90%;
+			max-width: 90% !important;
+			cursor: default;
+		}
+
+		@container (min-width: 1100px) {
+			:where(.modal[open] .inner-inner button) {
+				margin: auto !important;
+				max-width: 60% !important;
+			}
+		}
+
+		@container (min-width: 1700px) {
+			:where(.modal[open] .inner-inner button) {
+				max-width: 1100px !important;
+			}
+		}
+
+		:where(.modal[open] form) {
+			margin: 2% 2% 2% auto;
+			width: fit-content;
+		}
+
+		:where(.modal[open] form button) {
+			width: 50px;
+			height: 50px;
+			border-radius: 50%;
+			color: var(--stone-0);
+			background-color: var(--stone-12);
+		}
 	}
 }

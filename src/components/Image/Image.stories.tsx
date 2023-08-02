@@ -3,7 +3,7 @@ import React from 'react';
 import Image, { ImageProps } from './Image';
 
 export default {
-	title: 'Components/Atoms/Image',
+	title: 'Components/UI/Elements/Image',
 	component: Image,
 } as ComponentMeta<typeof Image>;
 

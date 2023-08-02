@@ -3,7 +3,7 @@ import React from 'react';
 import Intro from './Intro';
 
 export default {
-	title: 'Components/Layouts/Intro',
+	title: 'Components/UI/Patterns/Intro',
 	component: Intro,
 } as ComponentMeta<typeof Intro>;
 

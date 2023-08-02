@@ -55,9 +55,7 @@ const AccommodationTidbit = forwardRef<
 				as={`h${heading}`}
 				variant={`heading${heading}`}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
+				<WrapLink link={data.link}>{data.title}</WrapLink>
 			</Text>
 
 			{!!data.description && (

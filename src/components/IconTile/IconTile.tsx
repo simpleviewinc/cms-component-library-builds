@@ -21,12 +21,7 @@ export type IconTileProps = {
 
 const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 	function IconTile(
-		{
-			iconAppearance = 'regular',
-			data,
-			className = '',
-			...props
-		},
+		{ iconAppearance = 'regular', data, className = '', ...props },
 		ref,
 	) {
 		const classes = getClasses({
@@ -41,7 +36,7 @@ const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 				aria-label={data.title}
 				{...props}
 			>
-				<WrapLink	link={data.link}>
+				<WrapLink link={data.link}>
 					<Icon
 						name={data.icon}
 						appearance={iconAppearance}

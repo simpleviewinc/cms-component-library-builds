@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.grid {
+@layer structure.layouts.grid {
 	@layer base;
 
 	@layer base {

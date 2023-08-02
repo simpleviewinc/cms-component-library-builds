@@ -24,10 +24,9 @@ export type TidbitProps = {
 	React.HTMLAttributes<HTMLElement>;
 
 const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
-	{ data, listingsCategoryMap, className = "", ...otherProps },
-	ref
+	{ data, listingsCategoryMap, className = '', ...otherProps },
+	ref,
 ) {
-
 	const dataType = getVariantType({
 		type: data.type,
 		listingsCategoryMap,
@@ -138,7 +137,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 					{...otherProps}
 				/>
 			);
-	};
+	}
 });
 
 export default Tidbit;

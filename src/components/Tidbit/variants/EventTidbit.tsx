@@ -13,88 +13,81 @@ export type EventTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const EventTidbit = forwardRef<
-	HTMLElement,
-	EventTidbitProps
->(function EventsTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['event', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const EventTidbit = forwardRef<HTMLElement, EventTidbitProps>(
+	function EventsTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['event', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	const hasDates = !!data.startDate || !!data.endDate;
+		const hasDates = !!data.startDate || !!data.endDate;
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			{hasDates && (
-				<div className={styles['tidbit-meta']}>
-					<DateRange
-						startDate={
-							data.startDate
-								? new Date(
-										data.startDate,
-									)
-								: undefined
-						}
-						endDate={
-							data.endDate
-								? new Date(
-										data.endDate,
-									)
-								: undefined
-						}
-					/>
-				</div>
-			)}
-
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.venue && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					{data.venue.title}
-				</Text>
-			)}
+				{hasDates && (
+					<div className={styles['tidbit-meta']}>
+						<DateRange
+							startDate={
+								data.startDate
+									? new Date(data.startDate)
+									: undefined
+							}
+							endDate={
+								data.endDate
+									? new Date(data.endDate)
+									: undefined
+							}
+						/>
+					</div>
+				)}
 
-			{!!data.description && (
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.description}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.venue && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
+					>
+						{data.venue.title}
+					</Text>
+				)}
+
+				{!!data.description && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.description}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default EventTidbit;

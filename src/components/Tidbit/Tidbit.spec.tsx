@@ -9,7 +9,7 @@ describe('Tidbit', () => {
 		render(
 			<Tidbit
 				data={{
-					...testData.accommodation
+					...testData.accommodation,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-tidbit'
@@ -31,7 +31,7 @@ describe('Tidbit', () => {
 		render(
 			<Tidbit
 				data={{
-					...testData.restaurant
+					...testData.restaurant,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-tidbit'
@@ -55,7 +55,7 @@ describe('Tidbit', () => {
 		render(
 			<Tidbit
 				data={{
-					...testData.event
+					...testData.event,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-tidbit'

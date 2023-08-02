@@ -1,4 +1,4 @@
-@layer elements.atoms.tag {
+@layer ui.elements.tag {
 	@layer base, variants, states;
 
 	@layer base {

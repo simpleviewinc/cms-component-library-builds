@@ -39,7 +39,7 @@ export const accommodation: DataType = {
 		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
 	},
 	isDTN: true,
-	icon: "game-console-handheld",
+	icon: 'game-console-handheld',
 };
 
 export const restaurant: DataType = {
@@ -77,7 +77,7 @@ export const restaurant: DataType = {
 		value: 3,
 		text: '$$$',
 	},
-	icon: "meteor",
+	icon: 'meteor',
 };
 
 export const attraction: DataType = {
@@ -131,7 +131,7 @@ export const attraction: DataType = {
 		value: 3,
 		text: '$$$',
 	},
-	icon: "octagon",
+	icon: 'octagon',
 };
 
 export const tour: DataType = {
@@ -174,7 +174,7 @@ export const tour: DataType = {
 		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
 	},
 	time_range: '3 Hours and 30 Mins.',
-	icon: "cowbell-more",
+	icon: 'cowbell-more',
 };
 
 export const event: DataType = {
@@ -204,7 +204,7 @@ export const event: DataType = {
 	endDate: '2023-02-15T21:00:41.525Z',
 	tickets_link:
 		'https://www.ticketmaster.com/the-1975-at-their-very-best-featuring-phoebe-bridgers-tucson-arizona-02-13-2023/event/1C0057E1E1E5E1E1',
-	icon: "cloud-bolt-moon",
+	icon: 'cloud-bolt-moon',
 };
 
 export const blog: DataType = {
@@ -231,7 +231,7 @@ export const blog: DataType = {
 	],
 	publishDate: '2023-02-13T21:00:41.525Z',
 	teaser: "I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
-	icon: "hands-asl-interpreting"
+	icon: 'hands-asl-interpreting',
 };
 
 export const trail: DataType = {
@@ -274,7 +274,7 @@ export const trail: DataType = {
 		title: 'Oro Valley',
 	},
 	distance: '2.5 Miles',
-	icon: "camera-security",
+	icon: 'camera-security',
 };
 
 export const offer: DataType = {
@@ -301,7 +301,7 @@ export const offer: DataType = {
 			title: 'Applebees',
 		},
 	],
-	icon: "water-arrow-down",
+	icon: 'water-arrow-down',
 };
 
 export const navItem: DataType = {
@@ -316,7 +316,7 @@ export const navItem: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1470565931308-9bdbacb80c60?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2976&q=80',
 	},
-	icon: "wand-magic-sparkles",
+	icon: 'wand-magic-sparkles',
 };
 
 export const video: DataType = {
@@ -335,7 +335,7 @@ export const video: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
-	icon: "router",
+	icon: 'router',
 };
 
 export const slide: DataType = {
@@ -352,7 +352,7 @@ export const slide: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
-	icon: "sprinkler"
+	icon: 'sprinkler',
 };
 
 export const mediaGallery: DataType = {
@@ -368,5 +368,5 @@ export const mediaGallery: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
-	icon: "face-grin",
+	icon: 'face-grin',
 };

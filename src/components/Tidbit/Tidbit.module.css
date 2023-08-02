@@ -1,66 +1,68 @@
-@layer layouts.microlayouts.tidbit {
-	:where(.tidbit) {
-		--primary-text-color: #141416;
-		--secondary-text-color: #717171;
-		--max-layout-width: 560px;
+@layer ui.patterns.tidbit {
+	@layer base {
+		:where(.tidbit) {
+			--primary-text-color: #141416;
+			--secondary-text-color: #717171;
+			--max-layout-width: 560px;
 
-		position: relative;
-	}
+			position: relative;
+		}
 
-	:where(.tidbit) {
-		max-width: var(--max-layout-width);
-		margin: 0 auto var(--size-2) 0;
-	}
+		:where(.tidbit) {
+			max-width: var(--max-layout-width);
+			margin: 0 auto var(--size-2) 0;
+		}
 
-	:where(.tidbit .tidbit-sponsored),
-	:where(.tidbit .tidbit-meta),
-	:where(.tidbit .tidbit-difficulty) {
-		display: block;
-		font-size: var(--font-size-0);
-		line-height: 1;
-		color: var(--secondary-text-color);
-		text-transform: capitalize;
-		margin-bottom: var(--size-1);
-	}
+		:where(.tidbit .tidbit-sponsored),
+		:where(.tidbit .tidbit-meta),
+		:where(.tidbit .tidbit-difficulty) {
+			display: block;
+			font-size: var(--font-size-0);
+			line-height: 1;
+			color: var(--secondary-text-color);
+			text-transform: capitalize;
+			margin-bottom: var(--size-1);
+		}
 
-	:where(.tidbit .tidbit-difficulty) {
-		display: inline-flex;
-		align-items: center;
-		background-color: transparent;
-		padding: 0;
-	}
+		:where(.tidbit .tidbit-difficulty) {
+			display: inline-flex;
+			align-items: center;
+			background-color: transparent;
+			padding: 0;
+		}
 
-	:where(.tidbit .tidbit-primary) {
-		margin: var(--size-1) 0;
-		font-size: var(--font-size-3);
-		line-height: 1.6;
-		color: var(--primary-text-color);
-	}
+		:where(.tidbit .tidbit-primary) {
+			margin: var(--size-1) 0;
+			font-size: var(--font-size-3);
+			line-height: 1.6;
+			color: var(--primary-text-color);
+		}
 
-	:where(.tidbit .tidbit-primary > a)::before {
-		content: "";
-		position: absolute;
-		top: 0;
-		left: 0;
-		width: 100%;
-		height: 100%;
-		z-index: 1;
-	}
+		:where(.tidbit .tidbit-primary > a)::before {
+			content: '';
+			position: absolute;
+			top: 0;
+			left: 0;
+			width: 100%;
+			height: 100%;
+			z-index: 1;
+		}
 
-	:where(.tidbit .tidbit-description) {
-		font-size: var(--font-size-1);
-		line-height: var(--font-lineheight-3);
-		color: var(--secondary-text-color);
-	}
+		:where(.tidbit .tidbit-description) {
+			font-size: var(--font-size-1);
+			line-height: var(--font-lineheight-3);
+			color: var(--secondary-text-color);
+		}
 
-	:where(.tidbit a) {
-		text-decoration: none;
-	}
-
-	@media(hover: hover) {
-		:where(.tidbit:hover .tidbit-primary > a) {
-			color: inherit;
+		:where(.tidbit a) {
 			text-decoration: none;
+		}
+
+		@media (hover: hover) {
+			:where(.tidbit:hover .tidbit-primary > a) {
+				color: inherit;
+				text-decoration: none;
+			}
 		}
 	}
 }

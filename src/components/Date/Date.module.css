@@ -1,4 +1,4 @@
-@layer layouts.microlayouts.list {
+@layer ui.elements.list {
 	@layer base, variants;
 
 	@layer states {

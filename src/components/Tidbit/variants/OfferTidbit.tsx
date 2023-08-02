@@ -13,80 +13,73 @@ export type OfferTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const OfferTidbit = forwardRef<
-	HTMLElement,
-	OfferTidbitProps
->(function OfferTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['offer', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const OfferTidbit = forwardRef<HTMLElement, OfferTidbitProps>(
+	function OfferTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['offer', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			{(!!data.startDate || !!data.endDate) && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					<OfferDateValid
-						startDate={
-							data.startDate
-								? new Date(
-										data.startDate,
-									)
-								: undefined
-						}
-						endDate={
-							data.endDate
-								? new Date(
-										data.endDate,
-									)
-								: undefined
-						}
-					/>
-				</Text>
-			)}
-
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.description && (
+				{(!!data.startDate || !!data.endDate) && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
+					>
+						<OfferDateValid
+							startDate={
+								data.startDate
+									? new Date(data.startDate)
+									: undefined
+							}
+							endDate={
+								data.endDate
+									? new Date(data.endDate)
+									: undefined
+							}
+						/>
+					</Text>
+				)}
+
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.description}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.description && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.description}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default OfferTidbit;

@@ -1,11 +1,13 @@
-@layer elements.molecules.icon-button {
-	:where(.icon-button) {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		aspect-ratio: 1;
-		flex-shrink: 0;
-		border-radius: 50%;
-		text-align: center;
+@layer ui.patterns.icon-button {
+	@layer base {
+		:where(.icon-button) {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			aspect-ratio: 1;
+			flex-shrink: 0;
+			border-radius: 50%;
+			text-align: center;
+		}
 	}
 }

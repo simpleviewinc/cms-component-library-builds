@@ -1,18 +1,20 @@
-@layer elements.atoms.skip-link {
-  :where(.skip-link) {
-    position: absolute;
-    left: -999px;
-    width: 1px;
-    height: 1px;
-    top: auto;
-    z-index: 99999;
-  }
+@layer ui.patterns.skip-link {
+	@layer base {
+		:where(.skip-link) {
+			position: absolute;
+			left: -999px;
+			width: 1px;
+			height: 1px;
+			top: auto;
+			z-index: 99999;
+		}
 
-  :where(.skip-link:focus) {
-    display: inline-block;
-    left: 0;
-    height: auto;
-    width: auto;
-    margin: auto;
-  }
+		:where(.skip-link:focus) {
+			display: inline-block;
+			left: 0;
+			height: auto;
+			width: auto;
+			margin: auto;
+		}
+	}
 }

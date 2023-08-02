@@ -13,71 +13,66 @@ export type RestaurantTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const RestaurantTidbit = forwardRef<
-	HTMLElement,
-	RestaurantTidbitProps
->(function RestaurantTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['restaurant', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const RestaurantTidbit = forwardRef<HTMLElement, RestaurantTidbitProps>(
+	function RestaurantTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['restaurant', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			{!!data.subcats && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					{data.subcats[0].title}
-				</Text>
-			)}
-
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.price && (
-				<PriceScale
-					level={data.price.value}
-				/>
-			)}
+				{!!data.subcats && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
+					>
+						{data.subcats[0].title}
+					</Text>
+				)}
 
-			{!!data.description && (
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.description}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.price && (
+					<PriceScale level={data.price.value} />
+				)}
+
+				{!!data.description && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.description}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default RestaurantTidbit;

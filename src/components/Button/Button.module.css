@@ -1,4 +1,4 @@
-@layer elements.atoms.button {
+@layer ui.elements.button {
 	@layer base,
 	variants,
 	sizes,
@@ -158,7 +158,7 @@
 			outline: 2px solid black;
 		}
 
-		@media (hover) {
+		@media (hover: hover) {
 			:where(
 					.btn:not([disabled], [aria-disabled='true']):hover,
 					.btn:not(

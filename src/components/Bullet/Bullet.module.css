@@ -1,15 +1,16 @@
-@layer elements.atoms.bullet {
-    @layer base {
-        :where(.bullet) {
-            --meta-bg: #EBEEF3;
+@layer ui.patterns.bullet {
+	@layer base {
+		:where(.bullet) {
+			display: grid;
+			place-items: center;
+			inline-size: var(--bullet-inline-size-override, 90px);
+			aspect-ratio: var(--bullet-aspect-ratio-override, 1);
+			border-radius: var(--bullet-border-radius-override, 16px);
+			background-color: var(--bullet-bg-color, #ebeef3);
+		}
 
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 90px;
-            height: 90px;
-            border-radius: 8px;
-            background-color: var(--meta-bg);
-        }
-    }
+		:where(.bullet-icon) {
+			height: 1.625rem !important;
+		}
+	}
 }

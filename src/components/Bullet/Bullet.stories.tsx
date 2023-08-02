@@ -4,21 +4,23 @@ import Bullet from './Bullet';
 import { IconProps } from '../Icon';
 
 export default {
-  title: 'Components/Atoms/Bullet',
-  component: Bullet,
+	title: 'Components/UI/Patterns/Bullet',
+	component: Bullet,
 } as ComponentMeta<typeof Bullet>;
 
-const Template: ComponentStory<typeof Bullet> = (args) => <Bullet {...args} />;
+const Template: ComponentStory<typeof Bullet> = (args) => (
+	<Bullet {...args} />
+);
 
 export const TextMarker = Template.bind({});
 TextMarker.args = {
-  marker: '3',
+	marker: '3',
 };
 
 export const IconMarker = Template.bind({});
 IconMarker.args = {
-  marker: {
-    name: 'umbrella-beach',
-    appearance: 'solid',
-  } as IconProps,
+	marker: {
+		name: 'umbrella-beach',
+		appearance: 'solid',
+	} as IconProps,
 };

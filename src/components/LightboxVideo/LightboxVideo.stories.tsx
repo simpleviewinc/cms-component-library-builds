@@ -58,7 +58,7 @@ const Demo = ({ source, caption = '' }: DemoProps) => {
 };
 
 const meta: ComponentMeta<typeof LightboxVideo> = {
-	title: 'Components/Molecules/LightboxVideo',
+	title: 'Components/UI/Patterns/LightboxVideo',
 	component: LightboxVideo,
 	parameters: {
 		docs: {
@@ -72,7 +72,9 @@ const meta: ComponentMeta<typeof LightboxVideo> = {
 
 export default meta;
 
-const Template: ComponentStory<typeof LightboxVideo> = (args) => <Demo {...args} />;
+const Template: ComponentStory<typeof LightboxVideo> = (args) => (
+	<Demo {...args} />
+);
 
 export const Standard = Template.bind({});
 Standard.args = {

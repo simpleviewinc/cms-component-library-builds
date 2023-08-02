@@ -15,7 +15,7 @@ const content = (
 const idPrefix = Date.now();
 
 export default {
-	title: 'Components/Layouts/Accordion',
+	title: 'Components/Structure/Panels/Accordion',
 	component: Accordion,
 } as ComponentMeta<typeof Accordion>;
 

@@ -1,4 +1,4 @@
-@layer elements.molecules.date-range {
+@layer ui.patterns.date-range {
 	@layer base {
 		:where(.date-range) {
 			display: inline-flex;
