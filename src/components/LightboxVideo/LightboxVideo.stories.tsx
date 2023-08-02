@@ -72,7 +72,9 @@ const meta: ComponentMeta<typeof LightboxVideo> = {
 
 export default meta;
 
-const Template: ComponentStory<typeof LightboxVideo> = (args) => <Demo {...args} />;
+const Template: ComponentStory<typeof LightboxVideo> = (args) => (
+	<Demo {...args} />
+);
 
 export const Standard = Template.bind({});
 Standard.args = {

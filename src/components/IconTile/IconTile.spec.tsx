@@ -15,7 +15,9 @@ describe('Icon Tile', () => {
 
 		// Assert
 		const icontile = screen.getByTestId('test-icontile');
-		const icon = icontile.querySelector(`[data-icon='${testData.navItem.icon}']`);
+		const icon = icontile.querySelector(
+			`[data-icon='${testData.navItem.icon}']`,
+		);
 		expect(icon).toBeInTheDocument();
 
 		const titleElement = screen.getByText(testData.navItem.title);
@@ -23,14 +25,13 @@ describe('Icon Tile', () => {
 	});
 
 	it('should render a link with the correct href', () => {
-		render(
-			<IconTile
-				data={testData.navItem}
-			/>,
-		);
+		render(<IconTile data={testData.navItem} />);
 
 		// Assert
 		const linkElement = screen.getByRole('link');
-		expect(linkElement).toHaveAttribute('href', testData.navItem.link?.url);
+		expect(linkElement).toHaveAttribute(
+			'href',
+			testData.navItem.link?.url,
+		);
 	});
 });

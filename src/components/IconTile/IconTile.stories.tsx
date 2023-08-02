@@ -14,5 +14,5 @@ const Template: ComponentStory<typeof IconTile> = (args) => {
 
 export const Standard = Template.bind({});
 Standard.args = {
-	data: { ...testData.navItem }
+	data: { ...testData.navItem },
 };

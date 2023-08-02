@@ -39,7 +39,7 @@
 		}
 
 		:where(.tidbit .tidbit-primary > a)::before {
-			content: "";
+			content: '';
 			position: absolute;
 			top: 0;
 			left: 0;
@@ -58,7 +58,7 @@
 			text-decoration: none;
 		}
 
-		@media(hover: hover) {
+		@media (hover: hover) {
 			:where(.tidbit:hover .tidbit-primary > a) {
 				color: inherit;
 				text-decoration: none;

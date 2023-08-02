@@ -17,9 +17,15 @@
 			flex-direction: column-reverse;
 			width: 100%;
 			border-radius: var(--card-border-radius-override, 16px);
-			background: var(--card-bg-color-override, var(--color-white));
+			background: var(
+				--card-bg-color-override,
+				var(--color-white)
+			);
 			border: var(--card-border-size-override, 1px) solid
-				var(--card-border-color-override, var(--color-slide-border));
+				var(
+					--card-border-color-override,
+					var(--color-slide-border)
+				);
 		}
 
 		:where(.card .sponsored) {
@@ -86,7 +92,9 @@
 		:where(.card .card-tag) {
 			position: relative;
 			z-index: var(--layer-5);
-			margin-block-start: calc((var(--content-padding) * -1) - 12px);
+			margin-block-start: calc(
+				(var(--content-padding) * -1) - 12px
+			);
 			pointer-events: none;
 		}
 
@@ -95,7 +103,9 @@
 		:where(.card .date-box) {
 			position: relative;
 			z-index: var(--layer-5);
-			margin-block-start: calc((var(--content-padding) * -1) - 42px);
+			margin-block-start: calc(
+				(var(--content-padding) * -1) - 42px
+			);
 		}
 
 		:where(.card .icon-item) {

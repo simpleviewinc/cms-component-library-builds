@@ -12,65 +12,62 @@ export type TourTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const TourTidbit = forwardRef<
-	HTMLElement,
-	TourTidbitProps
->(function TourTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['tour', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const TourTidbit = forwardRef<HTMLElement, TourTidbitProps>(
+	function TourTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['tour', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			{!!data.time_range && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					{data.time_range}
-				</Text>
-			)}
-
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.description && (
+				{!!data.time_range && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
+					>
+						{data.time_range}
+					</Text>
+				)}
+
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.description}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.description && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.description}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default TourTidbit;

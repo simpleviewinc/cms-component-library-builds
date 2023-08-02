@@ -3,10 +3,22 @@
 
 	@layer base {
 		:where(.text) {
-			--_base-font-family: var(--text-base-font-family-override, var(--font-brand-body));
-			--_base-color: var(--text-base-color-override, var(--color-text-primary));
-			--_meta-color: var(--text-meta-color-override, var(--color-text-meta));
-			--_sponsored-color: var(--text-sponsored-color-override, var(--color-text-sponsored));
+			--_base-font-family: var(
+				--text-base-font-family-override,
+				var(--font-brand-body)
+			);
+			--_base-color: var(
+				--text-base-color-override,
+				var(--color-text-primary)
+			);
+			--_meta-color: var(
+				--text-meta-color-override,
+				var(--color-text-meta)
+			);
+			--_sponsored-color: var(
+				--text-sponsored-color-override,
+				var(--color-text-sponsored)
+			);
 
 			font-family: var(--_base-font-family);
 			font-size: 1rem;

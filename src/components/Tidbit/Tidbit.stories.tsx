@@ -4,12 +4,12 @@ import Tidbit, { TidbitProps } from './Tidbit';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: "Components/UI/Patterns/Tidbit",
+	title: 'Components/UI/Patterns/Tidbit',
 	component: Tidbit,
 } as ComponentMeta<typeof Tidbit>;
 
 const Template: ComponentStory<typeof Tidbit> = (args: TidbitProps) => {
-	return <Tidbit { ...args } />;
+	return <Tidbit {...args} />;
 };
 
 export const Accommodation = Template.bind({});
@@ -72,7 +72,7 @@ Restaurant.args = {
 		...testData.restaurant,
 		hasTripBuilder: true,
 	},
-	listingsCategoryMap: testData.listingsCategoryMap
+	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 export const Slide = Template.bind({});

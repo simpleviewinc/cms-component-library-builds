@@ -24,9 +24,15 @@
 			align-content: start;
 			width: 100%;
 			border: var(--card-border-size-override, 1px) solid
-				var(--card-border-color-override, var(--color-slide-border));
+				var(
+					--card-border-color-override,
+					var(--color-slide-border)
+				);
 			border-radius: var(--card-border-radius-override, 16px);
-			background: var(--card-bg-color-override, var(--color-white));
+			background: var(
+				--card-bg-color-override,
+				var(--color-white)
+			);
 			overflow: hidden;
 		}
 
@@ -94,7 +100,10 @@
 		:where(.postcard .details) {
 			height: 100%;
 			position: relative;
-			padding-block: var(--card-details-padding-block-override, 26px);
+			padding-block: var(
+				--card-details-padding-block-override,
+				26px
+			);
 			padding-inline: var(
 				--card-details-padding-inline-override,
 				var(--content-side-padding)

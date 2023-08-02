@@ -12,65 +12,62 @@ export type AttractionTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const AttractionTidbit = forwardRef<
-	HTMLElement,
-	AttractionTidbitProps
->(function AttractionTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['attraction', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const AttractionTidbit = forwardRef<HTMLElement, AttractionTidbitProps>(
+	function AttractionTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['attraction', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			{!!data.region && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
-				>
-					{data.region.title}
-				</Text>
-			)}
-
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.description && (
+				{!!data.region && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
+					>
+						{data.region.title}
+					</Text>
+				)}
+
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.description}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.description && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.description}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default AttractionTidbit;

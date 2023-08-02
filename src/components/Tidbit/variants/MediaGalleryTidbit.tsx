@@ -52,12 +52,10 @@ const MediaGalleryTidbit = forwardRef<
 
 			<Text
 				className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
+				as={`h${heading}`}
+				variant={`heading${heading}`}
 			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
+				<WrapLink link={data.link}>{data.title}</WrapLink>
 			</Text>
 
 			{!!data.description && (

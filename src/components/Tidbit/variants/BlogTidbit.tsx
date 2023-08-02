@@ -12,65 +12,62 @@ export type BlogTidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const BlogTidbit = forwardRef<
-	HTMLElement,
-	BlogTidbitProps
->(function BlogTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
-	ref,
-) {
-	const classes = getClasses({
-		classes: ['blog', ...className.trim().split(' ')],
-		cssModules: [styles],
-	});
+const BlogTidbit = forwardRef<HTMLElement, BlogTidbitProps>(
+	function BlogTidbit(
+		{ data, heading = 2, className = '', ...otherProps },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['blog', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles['tidbit-sponsored']}
-				>
-					Sponsored
-				</Text>
-			)}
+		return (
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles['tidbit-sponsored']}
+					>
+						Sponsored
+					</Text>
+				)}
 
-			{!!data.cats?.length && (
-				<Text
-					as='span'
-					variant='slideMeta'
-					className={styles['tidbit-meta']}
+				{!!data.cats?.length && (
+					<Text
+						as='span'
+						variant='slideMeta'
+						className={styles['tidbit-meta']}
 					>
 						{data.cats[0].title}
-				</Text>
-			)}
+					</Text>
+				)}
 
-			<Text
-				className={styles['tidbit-primary']}
-				as={`h${heading}`}
-				variant={`heading${heading}`}
-			>
-				<WrapLink link={data.link}>
-					{data.title}
-				</WrapLink>
-			</Text>
-
-			{!!data.teaser && (
 				<Text
-					as='p'
-					variant='slideBody'
-					className={styles['tidbit-description']}
+					className={styles['tidbit-primary']}
+					as={`h${heading}`}
+					variant={`heading${heading}`}
 				>
-					{data.teaser}
+					<WrapLink link={data.link}>{data.title}</WrapLink>
 				</Text>
-			)}
-		</article>
-	);
-});
+
+				{!!data.teaser && (
+					<Text
+						as='p'
+						variant='slideBody'
+						className={styles['tidbit-description']}
+					>
+						{data.teaser}
+					</Text>
+				)}
+			</article>
+		);
+	},
+);
 
 export default BlogTidbit;

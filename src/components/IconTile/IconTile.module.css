@@ -19,7 +19,10 @@
 			height: var(--icon-tile-height-override, 90px);
 			flex-shrink: 0;
 			gap: 2px;
-			background: var(--icon-tile-background-color-override, #ebeef3);
+			background: var(
+				--icon-tile-background-color-override,
+				#ebeef3
+			);
 			backdrop-filter: blur(2px);
 			/* Note: backdrop-filter has minimal browser support */
 			text-decoration: none;
