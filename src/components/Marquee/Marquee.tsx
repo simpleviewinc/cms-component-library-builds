@@ -16,11 +16,11 @@ enum MarqueeStyleVariants {
 
 export type MarqueeProps = {
 	/**
-	 * UPDATE
+	 * Sets the html tag to be used for the root.
 	 */
 	as?: React.ElementType
 	/**
-	 * UPDATE.
+	 * Sets the layout style.
 	 */
 	variant?: keyof typeof MarqueeStyleVariants;
 } & SVComponentWithChildren &
@@ -29,7 +29,7 @@ export type MarqueeProps = {
 const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 	{
 		as: Component = 'div',
-		variant = MarqueeStyleVariants,
+		variant = 'variant1',
 		className = '',
 		children,
 		...otherProps

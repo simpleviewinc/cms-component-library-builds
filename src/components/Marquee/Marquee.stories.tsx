@@ -3,7 +3,7 @@ import React from 'react';
 import Marquee, { MarqueeProps } from './Marquee';
 
 export default {
-	title: 'Components/Layouts/Marquee',
+	title: 'Components/Structure/Layouts/Marquee',
 	component: Marquee,
 } as ComponentMeta<typeof Marquee>;
 
@@ -12,10 +12,6 @@ function handleMarqueeItems(num: number) {
 	const marqueeBgColor = ['royalblue', 'sandybrown', 'blueviolet', 'yellowgreen', 'purple', 'orange', 'teal', 'pink', 'magenta'];
 	for (let i = 0; i < num; i++) {
 		const obj = {
-			// width: '100%',
-			// minWidth: '200px',
-			// height: '200px',
-			// minHeight: '100%',
 			backgroundColor: marqueeBgColor[i % marqueeBgColor.length],
 		};
 		marqueeItemStyles.push(obj);
@@ -37,6 +33,9 @@ const Template: ComponentStory<typeof Marquee> = (args: MarqueeProps) => {
 		</Marquee>
 	);
 };
+
+export const Default = Template.bind({});
+Default.args = {};
 
 export const Variant1 = Template.bind({});
 Variant1.args = {
