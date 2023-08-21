@@ -1,4 +1,4 @@
-import Cover from './Marquee';
+import Marquee from './Marquee';
 
-export type { CoverProps } from './Marquee';
-export default Cover;
+export type { MarqueeProps } from './Marquee';
+export default Marquee;
