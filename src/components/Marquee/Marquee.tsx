@@ -4,21 +4,21 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './Marquee.module.css';
 
 enum MarqueeStyleVariants {
-  variant1 = 'marquee-variant1',
-  variant2 = 'marquee-variant2',
-  variant3 = 'marquee-variant3',
-  variant4 = 'marquee-variant4',
-  variant5 = 'marquee-variant5',
-  variant6 = 'marquee-variant6',
-  variant7 = 'marquee-variant7',
-  variant8 = 'marquee-variant8',
+	variant1 = 'marquee-variant1',
+	variant2 = 'marquee-variant2',
+	variant3 = 'marquee-variant3',
+	variant4 = 'marquee-variant4',
+	variant5 = 'marquee-variant5',
+	variant6 = 'marquee-variant6',
+	variant7 = 'marquee-variant7',
+	variant8 = 'marquee-variant8',
 }
 
 export type MarqueeProps = {
 	/**
 	 * Sets the html tag to be used for the root.
 	 */
-	as?: React.ElementType
+	as?: React.ElementType;
 	/**
 	 * Sets the layout style.
 	 */
@@ -37,7 +37,11 @@ const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['marquee', `${variant}`, ...className.trim().split(' ')],
+		classes: [
+			'marquee',
+			`${variant}`,
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -51,7 +55,6 @@ const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 			{children}
 		</Component>
 	);
-
 });
 
 export default Marquee;

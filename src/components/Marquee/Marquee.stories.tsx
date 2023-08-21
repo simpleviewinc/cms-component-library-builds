@@ -9,7 +9,17 @@ export default {
 
 function handleMarqueeItems(num: number) {
 	const marqueeItemStyles = [];
-	const marqueeBgColor = ['royalblue', 'sandybrown', 'blueviolet', 'yellowgreen', 'purple', 'orange', 'teal', 'pink', 'magenta'];
+	const marqueeBgColor = [
+		'royalblue',
+		'sandybrown',
+		'blueviolet',
+		'yellowgreen',
+		'purple',
+		'orange',
+		'teal',
+		'pink',
+		'magenta',
+	];
 	for (let i = 0; i < num; i++) {
 		const obj = {
 			backgroundColor: marqueeBgColor[i % marqueeBgColor.length],
@@ -19,9 +29,11 @@ function handleMarqueeItems(num: number) {
 	return marqueeItemStyles;
 }
 
-const Template: ComponentStory<typeof Marquee> = (args: MarqueeProps) => {
+const Template: ComponentStory<typeof Marquee> = (
+	args: MarqueeProps,
+) => {
 	return (
-		<Marquee {...args} >
+		<Marquee {...args}>
 			{handleMarqueeItems(9).map((obj) => {
 				return (
 					<div
@@ -39,40 +51,40 @@ Default.args = {};
 
 export const Variant1 = Template.bind({});
 Variant1.args = {
-	variant: 'variant1'
+	variant: 'variant1',
 };
 
 export const Variant2 = Template.bind({});
 Variant2.args = {
-	variant: 'variant2'
+	variant: 'variant2',
 };
 
 export const Variant3 = Template.bind({});
 Variant3.args = {
-	variant: 'variant3'
+	variant: 'variant3',
 };
 
 export const Variant4 = Template.bind({});
 Variant4.args = {
-	variant: 'variant4'
+	variant: 'variant4',
 };
 
 export const Variant5 = Template.bind({});
 Variant5.args = {
-	variant: 'variant5'
+	variant: 'variant5',
 };
 
 export const Variant6 = Template.bind({});
 Variant6.args = {
-	variant: 'variant6'
+	variant: 'variant6',
 };
 
 export const Variant7 = Template.bind({});
 Variant7.args = {
-	variant: 'variant7'
+	variant: 'variant7',
 };
 
 export const Variant8 = Template.bind({});
 Variant8.args = {
-	variant: 'variant8'
+	variant: 'variant8',
 };
