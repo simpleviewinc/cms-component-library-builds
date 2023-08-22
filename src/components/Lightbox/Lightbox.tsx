@@ -62,14 +62,14 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 						</Button>
 					</form>
 					<div className={styles['inner-inner']}>
-						<Button
-							variant='inherit'
+						<div
+							className={styles['inner-button-wrapper']}
 							onClick={(event) => event.stopPropagation()}
-							aria-label='Content Button Wrapper'
+							aria-label='Content Wrapper'
 							aria-hidden
 						>
 							{children}
-						</Button>
+						</div>
 					</div>
 				</div>
 			</dialog>

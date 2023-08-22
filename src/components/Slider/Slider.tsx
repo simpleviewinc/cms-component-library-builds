@@ -1,12 +1,20 @@
-import React, { Children, forwardRef, useState, useRef } from 'react';
+import React, {
+	Children,
+	forwardRef,
+	useState,
+	useRef,
+	useEffect,
+} from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 
 import './Slider.reset.css';
+import { Text } from '../Text';
 import type { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';
+import lightboxSliderStyles from '../LightboxSlider/LightboxSlider.module.css';
 
 export type SliderProps = {
 	/**
@@ -39,6 +47,11 @@ export type SliderProps = {
 	 */
 	thumbnails?: React.ReactElement[];
 
+	/**
+	 * Indicates if usage is within LightboxSlider
+	 */
+	isLightbox?: boolean;
+
 	children: React.ReactElement[];
 } & SVComponent;
 
@@ -54,6 +67,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		className = '',
 		children,
 		thumbnails,
+		isLightbox
 	}: SliderProps,
 	forwardedRef,
 ) {
@@ -84,25 +98,56 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		breakpoints = slidesPerView.breakpoints;
 	}
 
+	useEffect(() => {
+		// -> swiperRef.current.realIndex inits to 1, which is a bug
+		// -> potentially related issue below, even though it's for
+		//    react-native-swiper, since we're using loop
+		//    https://github.com/leecade/react-native-swiper/issues/527
+		// -> this forces index to 0 only on component mount, which is correct behavior
+		setActiveIndex(0);
+	}, []);
+
+	function resolveButton(dir: 'prev' | 'next') {
+		return (
+			<button
+				data-nav-direction={dir}
+				aria-label={
+					dir === 'prev' ? 'Previous Slide' : 'Next Slide'
+				}
+				className={
+					isLightbox
+						? lightboxSliderStyles['nav-button']
+						: styles['nav-button']
+				}
+				onClick={() => {
+					if (dir === 'prev') {
+						swiperRef.current?.slidePrev();
+					} else if (dir === 'next') {
+						swiperRef.current?.slideNext();
+					}
+				}}
+			>
+				<i
+					aria-hidden='true'
+					className={
+						isLightbox
+							? lightboxSliderStyles['nav-button-icon']
+							: styles['nav-button-icon']
+					}
+				>
+					{dir}
+				</i>
+			</button>
+		);
+	}
+
 	return (
 		<div
 			ref={forwardedRef}
 			className={classes}
 		>
 			<div className={styles['slider-cont']}>
-				<button
-					data-nav-direction='prev'
-					aria-label='Previous Slide'
-					className={styles['nav-button']}
-					onClick={() => swiperRef.current?.slidePrev()}
-				>
-					<i
-						aria-hidden='true'
-						className={styles['nav-button-icon']}
-					>
-						prev
-					</i>
-				</button>
+				{!isLightbox && resolveButton('prev')}
 				<Swiper
 					centeredSlides={
 						thumbnails?.length ? false : centeredSlides
@@ -132,19 +177,28 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 						<SwiperSlide>{child}</SwiperSlide>
 					))}
 				</Swiper>
-				<button
-					data-nav-direction='next'
-					aria-label='Next Slide'
-					className={styles['nav-button']}
-					onClick={() => swiperRef.current?.slideNext()}
-				>
-					<i
-						aria-hidden='true'
-						className={styles['nav-button-icon']}
+				{!isLightbox && resolveButton('next')}
+				{isLightbox && (
+					<div
+						className={
+							lightboxSliderStyles['lightbox-button-cont']
+						}
 					>
-						next
-					</i>
-				</button>
+						{resolveButton('prev')}
+						{swiperRef && swiperRef.current && (
+							<Text
+								className={
+									lightboxSliderStyles[
+										'lightbox-button-text'
+									]
+								}
+							>{`${activeIndex + 1} of ${
+								children.length
+							}`}</Text>
+						)}
+						{resolveButton('next')}
+					</div>
+				)}
 				{showDots && (
 					<div
 						style={{ margin: `${spaceBetween}px 0` }}
@@ -176,21 +230,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 			</div>
 			{thumbnails?.length && (
 				<div className={styles['slider-cont']}>
-					<button
-						data-nav-direction='prev'
-						aria-label='Previous Slide'
-						className={styles['nav-button']}
-						onClick={() =>
-							swiperThumbnailRef.current?.slidePrev()
-						}
-					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
-						>
-							prev
-						</i>
-					</button>
+					{!isLightbox && resolveButton('prev')}
 					<Swiper
 						centeredSlides={centeredSlides}
 						onBeforeInit={(swiper) => {
@@ -210,21 +250,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 							<SwiperSlide>{child}</SwiperSlide>
 						))}
 					</Swiper>
-					<button
-						data-nav-direction='next'
-						aria-label='Next Slide'
-						className={styles['nav-button']}
-						onClick={() =>
-							swiperThumbnailRef.current?.slideNext()
-						}
-					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
-						>
-							next
-						</i>
-					</button>
+					{!isLightbox && resolveButton('next')}
 				</div>
 			)}
 		</div>

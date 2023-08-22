@@ -1,0 +1,47 @@
+@layer ui.patterns.lightboxSlider {
+	:where(.lightbox-slider) {
+		position: relative;
+		--button-text-size: min(1.5vw, var(--font-size-1));
+	}
+
+	:where(.lightbox-slider .caption-text) {
+		color: var(--stone-1);
+		padding: var(--size-1);
+		font-size: min(1.3vw, var(--font-size-1));
+		font-weight: var(--font-weight-1);
+	}
+
+	:where(.lightbox-slider .nav-button) {
+		background: transparent;
+		cursor: pointer;
+	}
+
+	:where(.lightbox-slider i.nav-button-icon) {
+		font-family: swiper-icons;
+		color: white;
+		text-transform: none !important;
+		font-style: normal;
+		letter-spacing: 0;
+		font-variant: initial;
+		line-height: 1;
+	}
+
+	:where(.lightbox-button-cont) {
+		display: flex;
+		align-items: center;
+		margin: var(--size-3) auto;
+		padding: min(2%, var(--size-3));
+		border-radius: var(--radius-4);
+		color: white;
+		background-color: var(--stone-12);
+		width: fit-content;
+		font-size: var(--button-text-size);
+		white-space: nowrap;
+	}
+
+	:where(.lightbox-button-cont .lightbox-button-text) {
+		color: var(--stone-1);
+		font-size: var(--button-text-size);
+		margin: 0 var(--size-2);
+	}
+}

@@ -8,6 +8,7 @@ export const listingsCategoryMap: CategoryMap = {
 };
 
 export const accommodation: DataType = {
+	_id: 'K239854BH5',
 	recid: 1,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
@@ -43,6 +44,7 @@ export const accommodation: DataType = {
 };
 
 export const restaurant: DataType = {
+	_id: 'SWFH4H224098',
 	recid: 2,
 	type: 'listing',
 	title: 'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
@@ -81,6 +83,7 @@ export const restaurant: DataType = {
 };
 
 export const attraction: DataType = {
+	_id: 'ASDNFO234U09',
 	recid: 3,
 	type: 'listing',
 	title: 'Topgolf',
@@ -135,6 +138,7 @@ export const attraction: DataType = {
 };
 
 export const tour: DataType = {
+	_id: '0824093498GH',
 	recid: 4,
 	type: 'listing',
 	title: 'Mexican Food Tour',
@@ -178,6 +182,7 @@ export const tour: DataType = {
 };
 
 export const event: DataType = {
+	_id: '4088354HUG34',
 	recid: 1,
 	type: 'event',
 	title: 'The 1975 At Their Very Best Featuring Phoebe Bridgers',
@@ -208,6 +213,7 @@ export const event: DataType = {
 };
 
 export const blog: DataType = {
+	_id: '092454Y89G',
 	recid: 1,
 	type: 'blog',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
@@ -235,6 +241,7 @@ export const blog: DataType = {
 };
 
 export const trail: DataType = {
+	_id: '82498GH484',
 	recid: 1,
 	type: 'trail',
 	title: 'Romero Pools',
@@ -278,6 +285,7 @@ export const trail: DataType = {
 };
 
 export const offer: DataType = {
+	_id: '835448N48FG8',
 	recid: 1,
 	type: 'offer',
 	title: 'Kids Eat Free On Mondays',
@@ -305,6 +313,7 @@ export const offer: DataType = {
 };
 
 export const navItem: DataType = {
+	_id: '58080H8F4CN8',
 	recid: 1,
 	type: 'navItem',
 	title: 'Things To Do',
@@ -320,6 +329,7 @@ export const navItem: DataType = {
 };
 
 export const video: DataType = {
+	_id: '5388VGH8CV',
 	recid: 1,
 	type: 'slide',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
@@ -339,6 +349,7 @@ export const video: DataType = {
 };
 
 export const slide: DataType = {
+	_id: '54893HV848',
 	recid: 1,
 	type: 'slide',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
@@ -356,6 +367,7 @@ export const slide: DataType = {
 };
 
 export const mediaGallery: DataType = {
+	_id: '4283498HGV4',
 	recid: 1,
 	type: 'mediagallery',
 	title: 'Media Gallery Title',
