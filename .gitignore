@@ -5,3 +5,5 @@ docs-build
 docs
 tsconfig.tsbuildinfo
 .DS_Store
+.rollup.cache
+dist
