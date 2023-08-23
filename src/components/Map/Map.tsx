@@ -1,3 +1,4 @@
+import React from 'react';
 import { SVComponent } from '../../types/shared';
 import { LinkAsset } from '../Link';
 
@@ -53,6 +54,8 @@ export type MapProps = {
 
 const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
+	/* TODO: Delete this eslint override when we have a map provider */
+	/* eslint-disable @typescript-eslint/no-unused-vars */
 	pois = [],
 	centerPoint = { lat: 0, long: 0 },
 	zoom,
@@ -75,7 +78,8 @@ const Map: React.FC<MapProps> = ({
 	}
 
 	return (
-		<>
+		<div>
+			{/* TODO: Remove this useless div when we have a map provider */}
 			{/*
 				<MapProvider
 					pois={pois}
@@ -86,7 +90,7 @@ const Map: React.FC<MapProps> = ({
 					defaultSelectedPOI={defaultSelectedPOI}
 				/>
 			*/}
-		</>
+		</div>
 	);
 };
 
