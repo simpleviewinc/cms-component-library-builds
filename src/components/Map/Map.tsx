@@ -15,8 +15,8 @@ export type POI = {
 };
 
 export enum MapProviders {
-	google,
-	mapbox,
+	google = 'map-provider-google',
+	// mapbox = 'map-provider-mapbox',
 }
 
 export type MapProps = {
@@ -55,7 +55,7 @@ export const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
 	pois = [],
 	centerPoint = { lat: 0, long: 0 },
-	zoom = () => {},
+	zoom,
 	onPanHandler = () => {},
 	onPOISelectHandler = (_id: string) => {},
 	defaultSelectedPOI = '',
