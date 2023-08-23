@@ -71,7 +71,7 @@ const meta: Meta = {
 		docs: {
 			description: {
 				component:
-					'LightboxSlider is for displaying any supplied children as a LightboxSlider on click of some arbritrary button.',
+					'LightboxSlider is for displaying any supplied children as a slider inside of a Lightbox component. The slider is toggled visible on click of a specified button.',
 			},
 		},
 	},
