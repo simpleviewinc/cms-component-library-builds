@@ -51,7 +51,7 @@ export type MapProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-export const Map: React.FC<MapProps> = ({
+const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
 	pois = [],
 	centerPoint = { lat: 0, long: 0 },
