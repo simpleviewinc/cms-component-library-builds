@@ -1,9 +1,4 @@
-import React, {
-	forwardRef,
-	useState,
-	useRef,
-	useEffect,
-} from 'react';
+import React, { forwardRef, useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
@@ -28,14 +23,14 @@ export type LightboxSliderItemType = {
 
 export type LightboxSliderProps = {
 	/**
- * The number of slides to show at a time, or an object of breakpoints and the number of slides to show at that breakpoint, (e.g. `{ default: 1, breakpoints: [{ 640: { slidesPerView: 2 }}]}`). Use a number with a decimal to show a fraction of a slide (e.g. `3.333`).
- */
+	 * The number of slides to show at a time, or an object of breakpoints and the number of slides to show at that breakpoint, (e.g. `{ default: 1, breakpoints: [{ 640: { slidesPerView: 2 }}]}`). Use a number with a decimal to show a fraction of a slide (e.g. `3.333`).
+	 */
 	slidesPerView?:
-	| number
-	| {
-			default?: number;
-			breakpoints: SwiperOptions['breakpoints'];
-		};
+		| number
+		| {
+				default?: number;
+				breakpoints: SwiperOptions['breakpoints'];
+		  };
 	/**
 	 * Will center the active slide if `true`.
 	 */
@@ -56,11 +51,11 @@ export type LightboxSliderProps = {
 	 * If using thumbnails the number of slides to show at a time, or an object of breakpoints and the number of slides to show at that breakpoint, (e.g. `{ default: 1, breakpoints: [{ 640: { slidesPerView: 2 }}]}`). Use a number with a decimal to show a fraction of a slide (e.g. `3.333`).
 	 */
 	thumbnailSlidesPerView?:
-	| number
-	| {
-			default?: number;
-			breakpoints?: SwiperOptions['breakpoints'];
-		};
+		| number
+		| {
+				default?: number;
+				breakpoints?: SwiperOptions['breakpoints'];
+		  };
 	/**
 	 * The items to render in the slider.
 	 */
@@ -81,14 +76,19 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}: LightboxSliderProps,
 		forwardedRef,
 	) {
-		const [thumbsSwiper, setThumbsSwiper] = useState<SwiperType | undefined>(undefined);
+		const [thumbsSwiper, setThumbsSwiper] = useState<
+			SwiperType | undefined
+		>(undefined);
 		const [activeIndex, setActiveIndex] = useState(0);
 
 		const swiperRef = useRef<SwiperType>();
 		const swiperThumbnailRef = useRef<SwiperType>();
 
 		const classes = getClasses({
-			classes: ['lightbox-slider', ...className.trim().split(' ')],
+			classes: [
+				'lightbox-slider',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -106,14 +106,16 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}
 
 		let thumbnailSlidesToShow: number | undefined;
-    let thumbnailBreakpoints: SwiperOptions['breakpoints'] | undefined;
+		let thumbnailBreakpoints:
+			| SwiperOptions['breakpoints']
+			| undefined;
 
 		if (typeof thumbnailSlidesPerView === 'object') {
 			thumbnailSlidesToShow = thumbnailSlidesPerView.default || 1;
-      thumbnailBreakpoints = thumbnailSlidesPerView.breakpoints;
+			thumbnailBreakpoints = thumbnailSlidesPerView.breakpoints;
 		} else {
-      thumbnailSlidesToShow = thumbnailSlidesPerView;
-    }
+			thumbnailSlidesToShow = thumbnailSlidesPerView;
+		}
 
 		useEffect(() => {
 			// -> swiperRef.current.realIndex inits to 1, which is a bug
@@ -175,7 +177,10 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					);
 				case 'video':
 					return (
-						<SwiperSlide className={styles['video-cont']} key={item._id}>
+						<SwiperSlide
+							className={styles['video-cont']}
+							key={item._id}
+						>
 							<Image
 								defaultSource={{
 									imageUrl: item.defaultImage,
@@ -198,138 +203,143 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			}
 		}
 
-	return (
-		<div
-			ref={forwardedRef}
-			className={classes}
-		>
-			<div className={styles['slider-cont']}>
-				<Swiper
-					centeredSlides={
-						thumbnails?.length ? false : centeredSlides
-					}
-					onBeforeInit={(swiper) => {
-						swiperRef.current = swiper;
-					}}
-					onActiveIndexChange={(swiper) => {
-						setActiveIndex(swiper.realIndex);
-					}}
-					loop
-					slidesPerView={
-						thumbnails?.length ? 1 : slidesToShow
-					}
-					spaceBetween={spaceBetween}
-					breakpoints={
-						thumbnails?.length ? undefined : breakpoints
-					}
-					thumbs={
-						thumbnails?.length && !thumbsSwiper?.destroyed
-							? { swiper: thumbsSwiper }
-							: undefined
-					}
-					modules={modules}
-				>
-					{items.map((item) => {
-						return resolveSliderItemComponent(item);
-					})}
-				</Swiper>
-				<div
-					className={
-						styles['lightbox-button-cont']
-					}
-				>
-					<button
-						data-nav-direction='prev'
-						aria-label='Previous Slide'
-						className={styles['nav-button']}
-						onClick={() => swiperRef.current?.slidePrev()}
+		return (
+			<div
+				ref={forwardedRef}
+				className={classes}
+			>
+				<div className={styles['slider-cont']}>
+					<Swiper
+						centeredSlides={
+							thumbnails?.length ? false : centeredSlides
+						}
+						onBeforeInit={(swiper) => {
+							swiperRef.current = swiper;
+						}}
+						onActiveIndexChange={(swiper) => {
+							setActiveIndex(swiper.realIndex);
+						}}
+						loop
+						slidesPerView={
+							thumbnails?.length ? 1 : slidesToShow
+						}
+						spaceBetween={spaceBetween}
+						breakpoints={
+							thumbnails?.length ? undefined : breakpoints
+						}
+						thumbs={
+							thumbnails?.length &&
+							!thumbsSwiper?.destroyed
+								? { swiper: thumbsSwiper }
+								: undefined
+						}
+						modules={modules}
 					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
-						>
-							prev
-						</i>
-					</button>
-					{swiperRef && swiperRef.current && (
-						<Text
-							className={
-								styles['lightbox-button-text']
+						{items.map((item) => {
+							return resolveSliderItemComponent(item);
+						})}
+					</Swiper>
+					<div className={styles['lightbox-button-cont']}>
+						<button
+							data-nav-direction='prev'
+							aria-label='Previous Slide'
+							className={styles['nav-button']}
+							onClick={() =>
+								swiperRef.current?.slidePrev()
 							}
 						>
-							{`${activeIndex + 1} of ${
-								items.length
-							}`}
-						</Text>
-					)}
-					<button
-						data-nav-direction='next'
-						aria-label='Next Slide'
-						className={styles['nav-button']}
-						onClick={() => swiperRef.current?.slideNext()}
-					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
+							<i
+								aria-hidden='true'
+								className={styles['nav-button-icon']}
+							>
+								prev
+							</i>
+						</button>
+						{swiperRef && swiperRef.current && (
+							<Text
+								className={
+									styles['lightbox-button-text']
+								}
+							>
+								{`${activeIndex + 1} of ${
+									items.length
+								}`}
+							</Text>
+						)}
+						<button
+							data-nav-direction='next'
+							aria-label='Next Slide'
+							className={styles['nav-button']}
+							onClick={() =>
+								swiperRef.current?.slideNext()
+							}
 						>
-							next
-						</i>
-					</button>
+							<i
+								aria-hidden='true'
+								className={styles['nav-button-icon']}
+							>
+								next
+							</i>
+						</button>
+					</div>
+					{showDots && (
+						<div
+							style={{ margin: `${spaceBetween}px 0` }}
+							className={styles['dots-cont']}
+						>
+							{items.map((_, index) => (
+								<button
+									aria-label={`Jump to slide ${
+										index + 1
+									}`}
+									// the dots are static and will never change order
+									// eslint-disable-next-line react/no-array-index-key
+									key={index}
+									className={`${styles.dot} ${
+										activeIndex === index
+											? styles.active
+											: ''
+									}`}
+									onClick={() => {
+										swiperRef?.current?.slideTo(
+											index + 1,
+										);
+										setActiveIndex(index);
+									}}
+								/>
+							))}
+						</div>
+					)}
 				</div>
-				{showDots && (
+				{thumbnails?.length && thumbnails.length > 0 && (
 					<div
-						style={{ margin: `${spaceBetween}px 0` }}
-						className={styles['dots-cont']}
+						className={styles['slider-cont']}
+						data-testid='thumbnail'
 					>
-						{items.map((_, index) => (
-							<button
-								aria-label={`Jump to slide ${
-									index + 1
-								}`}
-								// the dots are static and will never change order
-								// eslint-disable-next-line react/no-array-index-key
-								key={index}
-								className={`${styles.dot} ${
-									activeIndex === index
-										? styles.active
-										: ''
-								}`}
-								onClick={() => {
-									swiperRef?.current?.slideTo(
-										index + 1,
-									);
-									setActiveIndex(index);
-								}}
-							/>
-						))}
+						<Swiper
+							centeredSlides={centeredSlides}
+							onBeforeInit={(swiper) => {
+								swiperThumbnailRef.current = swiper;
+							}}
+							loop
+							allowTouchMove={false}
+							breakpoints={thumbnailBreakpoints}
+							slidesPerView={thumbnailSlidesToShow}
+							spaceBetween={spaceBetween}
+							onSwiper={setThumbsSwiper}
+							watchSlidesProgress
+							modules={modules}
+							style={{ marginTop: spaceBetween }}
+						>
+							{items.map((item) => {
+								return resolveSliderThumbnailComponent(
+									item,
+								);
+							})}
+						</Swiper>
 					</div>
 				)}
 			</div>
-			{thumbnails?.length && thumbnails.length > 0 && (
-				<div className={styles['slider-cont']} data-testid='thumbnail'>
-					<Swiper
-						centeredSlides={centeredSlides}
-						onBeforeInit={(swiper) => {
-							swiperThumbnailRef.current = swiper;
-						}}
-						loop
-						allowTouchMove={false}
-						breakpoints={thumbnailBreakpoints}
-						slidesPerView={thumbnailSlidesToShow}
-						spaceBetween={spaceBetween}
-						onSwiper={setThumbsSwiper}
-						watchSlidesProgress
-						modules={modules}
-						style={{ marginTop: spaceBetween }}
-					>
-						{items.map((item) => {
-							return resolveSliderThumbnailComponent(item);
-						}
-						)}
-					</Swiper>
-				</div>
-			)}
-		</div>
 		);
 	},
 );

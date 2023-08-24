@@ -9,7 +9,7 @@ import {
 	attraction,
 	video,
 	event,
-	tour
+	tour,
 } from '../../utils/test-data';
 import { DataType } from '../../types/data-types';
 
@@ -23,9 +23,7 @@ const Demo = ({ items, showDots = false, thumbnails }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	if (items === undefined) {
-		return (
-			<div>No items to show.</div>
-		);
+		return <div>No items to show.</div>;
 	}
 
 	return (
@@ -102,21 +100,23 @@ export const StandardWithVideoDotsThumbnails = Template.bind({});
 StandardWithVideoDotsThumbnails.args = {
 	items: [video, event, tour],
 	showDots: true,
-	thumbnails: [video, event, tour].map((item) =>
-		<div key={Math.random()}
+	thumbnails: [video, event, tour].map((item) => (
+		<div
+			key={Math.random()}
 			style={{
 				height: '100px',
 				width: '100%',
 			}}
 		>
 			<Image
-				sources={
-					[{
-						imageUrl: item.asset.videourl || item.asset.thumbnail,
+				sources={[
+					{
+						imageUrl:
+							item.asset.videourl || item.asset.thumbnail,
 						minScreenWidth: '1440px',
-						imageFormat: 'avif'
-					}]
-				}
+						imageFormat: 'avif',
+					},
+				]}
 				defaultSource={{
 					imageUrl: item.asset.thumbnail,
 					width: 640,
@@ -124,5 +124,5 @@ StandardWithVideoDotsThumbnails.args = {
 				}}
 			/>
 		</div>
-	),
+	)),
 };

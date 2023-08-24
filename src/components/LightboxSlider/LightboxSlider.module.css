@@ -8,14 +8,14 @@
 			--swiper-pagination-bullet-size: 10px;
 			--swiper-pagination-bullet-width: var(
 				--swiper-pagination-bullet-size
-				);
-				--swiper-pagination-bullet-height: var(
+			);
+			--swiper-pagination-bullet-height: var(
 				--swiper-pagination-bullet-size
-				);
-				--swiper-pagination-bullet-inactive-color: var(
+			);
+			--swiper-pagination-bullet-inactive-color: var(
 				--swiper-pagination-color
-				);
-				--swiper-pagination-bullet-opacity: 1;
+			);
+			--swiper-pagination-bullet-opacity: 1;
 			--swiper-pagination-bullet-inactive-opacity: 0.2;
 			--swiper-pagination-bullet-vertical-gap: 6px;
 			--swiper-pagination-bullet-horizontal-gap: 4px;
@@ -34,7 +34,9 @@
 		}
 
 		:where(
-				.lightbox-slider [class~='swiper-thumbs'] [class~='swiper-slide']
+				.lightbox-slider
+					[class~='swiper-thumbs']
+					[class~='swiper-slide']
 			) {
 			cursor: pointer;
 		}
@@ -122,7 +124,10 @@
 		:where(.video-cont .play-button-icon) {
 			position: absolute;
 			--bg-color: var(--thumbnail-video-icon-bg);
-			--bg-color-hover: var(--thumbnail-video-icon-bg-hover, var(--thumbnail-video-icon-bg));
+			--bg-color-hover: var(
+				--thumbnail-video-icon-bg-hover,
+				var(--thumbnail-video-icon-bg)
+			);
 			top: 50%;
 			left: 50%;
 			transform: translate(-50%, -50%);

@@ -1,4 +1,9 @@
-import React, { useEffect, useRef, forwardRef, useCallback } from 'react';
+import React, {
+	useEffect,
+	useRef,
+	forwardRef,
+	useCallback,
+} from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -27,7 +32,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 					setIsOpen(false);
 				}
 			},
-			[isOpen, setIsOpen]
+			[isOpen, setIsOpen],
 		);
 
 		useEffect(() => {
@@ -38,7 +43,10 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 					document.addEventListener('keydown', handleKeyDown);
 				} else {
 					instanceRef.current?.close();
-					document.removeEventListener('keydown', handleKeyDown);
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
 				}
 			}
 			toggleModal();
