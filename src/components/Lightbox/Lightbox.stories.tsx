@@ -34,6 +34,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 						height: '100%',
 					}}
 					onClick={() => setLightBoxOpen(true)}
+					onKeyDown={() => setLightBoxOpen(true)}
 				/>
 				<Image
 					defaultSource={{

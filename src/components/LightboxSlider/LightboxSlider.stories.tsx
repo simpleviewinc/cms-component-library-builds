@@ -15,9 +15,11 @@ import { DataType } from '../../types/data-types';
 
 export type DemoProps = {
 	items?: DataType[];
+	showDots?: boolean;
+	thumbnails?: React.ReactElement[];
 };
 
-const Demo = ({ items }: DemoProps) => {
+const Demo = ({ items, showDots = false, thumbnails }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	if (items === undefined) {
@@ -39,6 +41,8 @@ const Demo = ({ items }: DemoProps) => {
 				<h5>{`Click me, I'm a LightboxSlider`}</h5>
 				<Image
 					onClick={() => setLightBoxOpen(true)}
+					tabIndex={0}
+					onKeyDown={() => setLightBoxOpen(true)}
 					defaultSource={{
 						imageUrl: items[0].asset.thumbnail,
 					}}
@@ -50,11 +54,14 @@ const Demo = ({ items }: DemoProps) => {
 				setIsOpen={setLightBoxOpen}
 			>
 				<LightboxSlider
+					thumbnails={thumbnails}
+					showDots={showDots}
 					items={items.map((item) => ({
 						_id: item._id,
 						source:
 							item.asset.videourl || item.asset.thumbnail,
 						type: item.asset.type,
+						defaultImage: item.asset.thumbnail,
 						caption:
 							'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 					}))}
@@ -88,4 +95,34 @@ StandardWithImages.args = {
 export const StandardWithVideo = Template.bind({});
 StandardWithVideo.args = {
 	items: [video, event, tour],
+};
+
+export const StandardWithVideoDotsThumbnails = Template.bind({});
+
+StandardWithVideoDotsThumbnails.args = {
+	items: [video, event, tour],
+	showDots: true,
+	thumbnails: [video, event, tour].map((item) =>
+		<div key={Math.random()}
+			style={{
+				height: '100px',
+				width: '100%',
+			}}
+		>
+			<Image
+				sources={
+					[{
+						imageUrl: item.asset.videourl || item.asset.thumbnail,
+						minScreenWidth: '1440px',
+						imageFormat: 'avif'
+					}]
+				}
+				defaultSource={{
+					imageUrl: item.asset.thumbnail,
+					width: 640,
+					height: 996,
+				}}
+			/>
+		</div>
+	),
 };
