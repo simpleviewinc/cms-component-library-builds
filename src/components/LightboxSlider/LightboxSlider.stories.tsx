@@ -17,9 +17,10 @@ export type DemoProps = {
 	items?: DataType[];
 	showDots?: boolean;
 	thumbnails?: React.ReactElement[];
+	thumbnailSlidesPerView?: number;
 };
 
-const Demo = ({ items, showDots = false, thumbnails }: DemoProps) => {
+const Demo = ({ items, showDots = false, thumbnails, thumbnailSlidesPerView = 3 }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	if (items === undefined) {
@@ -53,6 +54,7 @@ const Demo = ({ items, showDots = false, thumbnails }: DemoProps) => {
 			>
 				<LightboxSlider
 					thumbnails={thumbnails}
+					thumbnailSlidesPerView={thumbnailSlidesPerView}
 					showDots={showDots}
 					items={items.map((item) => ({
 						_id: item._id,
@@ -100,6 +102,7 @@ export const StandardWithVideoDotsThumbnails = Template.bind({});
 StandardWithVideoDotsThumbnails.args = {
 	items: [video, event, tour],
 	showDots: true,
+	thumbnailSlidesPerView: 3,
 	thumbnails: [video, event, tour].map((item) => (
 		<div
 			key={Math.random()}
