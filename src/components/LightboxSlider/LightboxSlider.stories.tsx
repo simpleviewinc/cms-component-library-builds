@@ -20,7 +20,12 @@ export type DemoProps = {
 	thumbnailSlidesPerView?: number;
 };
 
-const Demo = ({ items, showDots = false, thumbnails, thumbnailSlidesPerView = 3 }: DemoProps) => {
+const Demo = ({
+	items,
+	showDots = false,
+	thumbnails,
+	thumbnailSlidesPerView = 3,
+}: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	if (items === undefined) {
