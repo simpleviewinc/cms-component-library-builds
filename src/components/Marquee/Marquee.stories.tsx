@@ -30,7 +30,7 @@ function handleMarqueeItems(num: number) {
 		'teal',
 		'pink',
 		'magenta',
-		'navy'
+		'navy',
 	];
 	for (let i = 0; i < num; i++) {
 		const obj = {
