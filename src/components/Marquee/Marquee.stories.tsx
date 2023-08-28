@@ -7,6 +7,17 @@ export default {
 	component: Marquee,
 } as ComponentMeta<typeof Marquee>;
 
+const slideCountMap = {
+	variant1: 8,
+	variant2: 8,
+	variant3: 8,
+	variant4: 8,
+	variant5: 9,
+	variant6: 10,
+	variant7: 6,
+	variant8: 10,
+};
+
 function handleMarqueeItems(num: number) {
 	const marqueeItemStyles = [];
 	const marqueeBgColor = [
@@ -19,6 +30,7 @@ function handleMarqueeItems(num: number) {
 		'teal',
 		'pink',
 		'magenta',
+		'navy'
 	];
 	for (let i = 0; i < num; i++) {
 		const obj = {
@@ -32,9 +44,11 @@ function handleMarqueeItems(num: number) {
 const Template: ComponentStory<typeof Marquee> = (
 	args: MarqueeProps,
 ) => {
+	const { variant } = args;
+	const slideCount = variant ? slideCountMap[variant] : 0;
 	return (
 		<Marquee {...args}>
-			{handleMarqueeItems(9).map((obj) => {
+			{handleMarqueeItems(slideCount).map((obj) => {
 				return (
 					<div
 						style={obj}
