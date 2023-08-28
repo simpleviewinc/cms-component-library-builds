@@ -17,6 +17,7 @@ const slideCountMap = {
 	variant7: 6,
 	variant8: 10,
 };
+const defaultVariant = 'variant1';
 
 function handleMarqueeItems(num: number) {
 	const marqueeItemStyles = [];
@@ -44,8 +45,8 @@ function handleMarqueeItems(num: number) {
 const Template: ComponentStory<typeof Marquee> = (
 	args: MarqueeProps,
 ) => {
-	const { variant } = args;
-	const slideCount = variant ? slideCountMap[variant] : 0;
+	const { variant = defaultVariant } = args;
+	const slideCount = variant && slideCountMap[variant];
 	return (
 		<Marquee {...args}>
 			{handleMarqueeItems(slideCount).map((obj) => {
