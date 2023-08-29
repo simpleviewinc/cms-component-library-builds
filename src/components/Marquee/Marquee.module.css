@@ -12,6 +12,7 @@
 			position: relative;
 			display: grid;
 			gap: 4px;
+			overflow: hidden;
 		}
 
 		/*----- variant 1 -----*/
@@ -20,7 +21,7 @@
 		}
 
 		:where(.variant1 > *) {
-			aspect-ratio: 478/264;
+			aspect-ratio: 48000/26666;
 			max-width: 100%;
 		}
 
@@ -28,13 +29,22 @@
 				.variant1 > :nth-child(1),
 				.variant1 > :nth-child(4n + 1)
 			) {
-			aspect-ratio: 957/800;
+			aspect-ratio: 960/800;
 		}
 
 		@container (min-width: 50em) {
+			:where(.variant1 > *) {
+				aspect-ratio: unset;
+			}
 			:where(.variant1) {
 				grid-template-columns: 2fr 1fr;
 				grid-template-rows: auto;
+			}
+			:where(
+				.variant1 > :nth-child(1),
+				.variant1 > :nth-child(4n + 1)
+			) {
+				aspect-ratio: 960/800;
 			}
 
 			:where(
@@ -51,19 +61,19 @@
 		}
 
 		:where(.variant2 > *) {
-			aspect-ratio: 357/396;
+			aspect-ratio: 354/396;
 			max-width: 100%;
 		}
 
 		:where(.variant2 > :nth-child(4n)) {
-			aspect-ratio: 718/396;
+			aspect-ratio: 716/396;
 		}
 
 		:where(
 				.variant2 > :nth-child(1),
 				.variant2 > :nth-child(4n + 1)
 			) {
-			aspect-ratio: 718/800;
+			aspect-ratio: 716/800;
 		}
 
 		@container (min-width: 50em) {
@@ -92,7 +102,7 @@
 		}
 
 		:where(.variant3 > *) {
-			aspect-ratio: 357/396;
+			aspect-ratio: 354/396;
 			max-width: 100%;
 		}
 
@@ -100,14 +110,14 @@
 				.variant3 > :nth-child(1),
 				.variant3 > :nth-child(4n + 1)
 			) {
-			aspect-ratio: 718/800;
+			aspect-ratio: 716/800;
 		}
 
 		:where(
 				.variant3 > :nth-child(2),
 				.variant3 > :nth-child(4n + 2)
 			) {
-			aspect-ratio: 718/396;
+			aspect-ratio: 716/396;
 		}
 
 		@container (min-width: 50em) {
@@ -169,7 +179,7 @@
 		}
 
 		:where(.variant5 > *) {
-			aspect-ratio: 478/398;
+			aspect-ratio: 480/396;
 			max-width: 100%;
 		}
 
@@ -177,7 +187,7 @@
 				.variant5 > :nth-child(1),
 				.variant5 > :nth-child(3n + 1)
 			) {
-			aspect-ratio: 957/800;
+			aspect-ratio: 960/800;
 		}
 
 		@container (min-width: 50em) {
@@ -200,7 +210,7 @@
 		}
 
 		:where(.variant6 > *) {
-			aspect-ratio: 358/398;
+			aspect-ratio: 354/396;
 			max-width: 100%;
 		}
 
@@ -248,7 +258,7 @@
 		}
 
 		:where(.variant8 > *) {
-			aspect-ratio: 357/396;
+			aspect-ratio: 354/396;
 			max-width: 100%;
 		}
 
@@ -256,7 +266,7 @@
 				.variant8 > :nth-child(1),
 				.variant8 > :nth-child(5n + 1)
 			) {
-			aspect-ratio: 718/800;
+			aspect-ratio: 716/800;
 		}
 
 		@container (min-width: 50em) {
