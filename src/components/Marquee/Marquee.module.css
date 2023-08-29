@@ -41,9 +41,9 @@
 				grid-template-rows: auto;
 			}
 			:where(
-				.variant1 > :nth-child(1),
-				.variant1 > :nth-child(4n + 1)
-			) {
+					.variant1 > :nth-child(1),
+					.variant1 > :nth-child(4n + 1)
+				) {
 				aspect-ratio: 960/800;
 			}
 
