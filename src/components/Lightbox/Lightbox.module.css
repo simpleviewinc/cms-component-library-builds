@@ -28,7 +28,7 @@
 			container-type: inline-size;
 		}
 
-		:where(.modal[open] .inner-inner button) {
+		:where(.modal[open] .inner-inner .inner-button-wrapper) {
 			position: relative;
 			height: fit-content;
 			margin: 5% auto auto auto !important;
@@ -38,14 +38,14 @@
 		}
 
 		@container (min-width: 1100px) {
-			:where(.modal[open] .inner-inner button) {
+			:where(.modal[open] .inner-inner .inner-button-wrapper) {
 				margin: auto !important;
 				max-width: 60% !important;
 			}
 		}
 
 		@container (min-width: 1700px) {
-			:where(.modal[open] .inner-inner button) {
+			:where(.modal[open] .inner-inner .inner-button-wrapper) {
 				max-width: 1100px !important;
 			}
 		}

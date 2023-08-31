@@ -1,4 +1,9 @@
-import React, { useEffect, useRef, forwardRef } from 'react';
+import React, {
+	useEffect,
+	useRef,
+	forwardRef,
+	useCallback,
+} from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -20,17 +25,32 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
+		const handleKeyDown = useCallback(
+			(event: KeyboardEvent) => {
+				if (isOpen && event.key === 'Escape') {
+					event.preventDefault();
+					setIsOpen(false);
+				}
+			},
+			[isOpen, setIsOpen],
+		);
+
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
 				if (isOpen) {
 					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
 				} else {
 					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
 				}
 			}
 			toggleModal();
-		}, [instanceRef, isOpen]);
+		}, [instanceRef, isOpen, handleKeyDown]);
 
 		const classes = getClasses({
 			classes: [
@@ -62,14 +82,15 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 						</Button>
 					</form>
 					<div className={styles['inner-inner']}>
-						<Button
-							variant='inherit'
-							onClick={(event) => event.stopPropagation()}
-							aria-label='Content Button Wrapper'
+						<div
+							className={styles['inner-button-wrapper']}
+							aria-label='Content Wrapper'
 							aria-hidden
+							role='button'
+							onClick={(event) => event.stopPropagation()}
 						>
 							{children}
-						</Button>
+						</div>
 					</div>
 				</div>
 			</dialog>
