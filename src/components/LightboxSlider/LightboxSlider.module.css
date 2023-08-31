@@ -161,7 +161,7 @@
 	}
 
 	@container (min-width: 50em) {
-		:where(.lightbox-slider){
+		:where(.lightbox-slider) {
 			--swiper-navigation-size: 44px;
 		}
 
@@ -179,10 +179,10 @@
 		}
 
 		:where(
-			.lightbox-slider
-				.thumbnail-slider-cont
-				.nav-button[data-nav-direction='prev']
-		) {
+				.lightbox-slider
+					.thumbnail-slider-cont
+					.nav-button[data-nav-direction='prev']
+			) {
 			left: calc(var(--swiper-navigation-size) * -1);
 		}
 
