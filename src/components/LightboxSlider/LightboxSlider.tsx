@@ -105,22 +105,18 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			breakpoints = slidesPerView.breakpoints;
 		}
 
-		let thumbnailSlidesToShow: number | undefined;
+		let thumbnailSlidesToShow = 3;
 		let thumbnailBreakpoints:
 			| SwiperOptions['breakpoints']
 			| undefined;
 
 		if (typeof thumbnailSlidesPerView === 'object') {
-			thumbnailSlidesToShow = thumbnailSlidesPerView.default || 1;
+			thumbnailSlidesToShow = thumbnailSlidesPerView.default || 3;
 			thumbnailBreakpoints = thumbnailSlidesPerView.breakpoints;
-		} else {
-			thumbnailSlidesToShow = thumbnailSlidesPerView;
 		}
 
 		useEffect(() => {
 			// -> swiperRef.current.realIndex inits to 1, which is a bug
-			// -> potentially related issue below, even though it's for
-			//    react-native-swiper, since we're using loop
 			//    https://github.com/leecade/react-native-swiper/issues/527
 			// -> this forces index to 0 only on component mount, which is correct behavior
 			setActiveIndex(0);
@@ -211,7 +207,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 				<div className={styles['slider-cont']}>
 					<Swiper
 						centeredSlides={
-							thumbnails?.length ? false : centeredSlides
+							thumbnails?.length ? true : centeredSlides
 						}
 						onBeforeInit={(swiper) => {
 							swiperRef.current = swiper;
@@ -313,15 +309,33 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 				</div>
 				{thumbnails?.length && thumbnails.length > 0 && (
 					<div
-						className={styles['slider-cont']}
+						className={styles['thumbnail-slider-cont']}
 						data-testid='thumbnail'
 					>
+						{thumbnailSlidesToShow < items.length && (
+							<button
+								data-nav-direction='prev'
+								aria-label='Previous Slide'
+								className={styles['nav-button']}
+								onClick={() =>
+									swiperThumbnailRef.current?.slidePrev()
+								}
+							>
+								<i
+									aria-hidden='true'
+									className={styles['nav-button-icon']}
+								>
+									prev
+								</i>
+							</button>
+						)}
 						<Swiper
 							centeredSlides={centeredSlides}
 							onBeforeInit={(swiper) => {
 								swiperThumbnailRef.current = swiper;
 							}}
-							loop
+							initialSlide={0}
+							loop={(thumbnailSlidesToShow < items.length) && true}
 							allowTouchMove={false}
 							breakpoints={thumbnailBreakpoints}
 							slidesPerView={thumbnailSlidesToShow}
@@ -337,6 +351,23 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								);
 							})}
 						</Swiper>
+						{thumbnailSlidesToShow < items.length && (
+							<button
+								data-nav-direction='next'
+								aria-label='Next Slide'
+								className={styles['nav-button']}
+								onClick={() =>
+									swiperThumbnailRef.current?.slideNext()
+								}
+							>
+								<i
+									aria-hidden='true'
+									className={styles['nav-button-icon']}
+								>
+									next
+								</i>
+							</button>
+						)}
 					</div>
 				)}
 			</div>

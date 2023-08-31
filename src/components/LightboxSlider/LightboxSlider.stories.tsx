@@ -105,6 +105,38 @@ StandardWithVideo.args = {
 export const StandardWithVideoDotsThumbnails = Template.bind({});
 
 StandardWithVideoDotsThumbnails.args = {
+	items: [video, accommodation, restaurant, event, tour],
+	showDots: true,
+	thumbnailSlidesPerView: 3,
+	thumbnails: [video, accommodation, restaurant, event, tour].map((item) => (
+		<div
+			key={Math.random()}
+			style={{
+				height: '100px',
+				width: '100%',
+			}}
+		>
+			<Image
+				sources={[
+					{
+						imageUrl:
+							item.asset.videourl || item.asset.thumbnail,
+						minScreenWidth: '1440px',
+						imageFormat: 'avif',
+					},
+				]}
+				defaultSource={{
+					imageUrl: item.asset.thumbnail,
+					width: 640,
+					height: 996,
+				}}
+			/>
+		</div>
+	)),
+};
+export const StandardWithVideoDotsThumbnailsAndLessThanThreeSlides = Template.bind({});
+
+StandardWithVideoDotsThumbnailsAndLessThanThreeSlides.args = {
 	items: [video, event, tour],
 	showDots: true,
 	thumbnailSlidesPerView: 3,
