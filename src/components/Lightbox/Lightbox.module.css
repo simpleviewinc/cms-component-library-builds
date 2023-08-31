@@ -28,11 +28,13 @@
 
 		:where(.modal[open] .inner) {
 			display: grid;
+			padding: 0;
 			grid-template-rows: auto 1fr auto;
 			inline-size: 100%;
 			max-inline-size: 100%;
 			block-size: 100%;
 			max-block-size: 100%;
+			pointer-events: none;
 		}
 
 		:where(.modal[open] .inner-inner) {
@@ -48,6 +50,7 @@
 			width: 90%;
 			max-width: 90% !important;
 			cursor: default;
+			pointer-events: all;
 		}
 
 		@container (min-width: 1100px) {
@@ -74,6 +77,7 @@
 			border-radius: 50%;
 			color: var(--stone-0);
 			background-color: var(--stone-12);
+			pointer-events: all;
 		}
 	}
 }

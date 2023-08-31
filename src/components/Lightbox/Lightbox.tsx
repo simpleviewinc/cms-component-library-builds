@@ -21,6 +21,8 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		{ isOpen, setIsOpen, className = '', children, ...args },
 		ref,
 	) {
+		const pointer = useRef({ x: 0, y: 0 });
+
 		const dialogRef = useRef<HTMLDialogElement>(null);
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
@@ -65,9 +67,24 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			<dialog
 				className={classes}
 				ref={instanceRef}
-				onClick={() => setIsOpen(false)}
 				{...args}
 				role='presentation'
+				onMouseDown={(e) => {
+					pointer.current = {
+						x: e.clientX,
+						y: e.clientY,
+					};
+				}}
+				onMouseUp={(e) => {
+					const { x, y } = pointer.current;
+					if (
+						Math.abs(e.clientX - x) < 10 &&
+						Math.abs(e.clientY - y) < 10 &&
+						e.target === e?.currentTarget
+					) {
+						setIsOpen(false);
+					}
+				}}
 			>
 				<div className={styles.inner}>
 					<form method='dialog'>
