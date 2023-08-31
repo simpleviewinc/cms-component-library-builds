@@ -56,7 +56,11 @@
 			right: calc(var(--swiper-navigation-size) * -1);
 		}
 
-		:where(.lightbox-slider .thumbnail-slider-cont i.nav-button-icon) {
+		:where(
+				.lightbox-slider
+					.thumbnail-slider-cont
+					i.nav-button-icon
+			) {
 			font-family: swiper-icons;
 			font-size: var(--swiper-navigation-size);
 			color: var(--swiper-navigation-color);

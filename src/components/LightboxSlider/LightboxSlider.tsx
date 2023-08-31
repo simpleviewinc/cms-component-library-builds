@@ -323,7 +323,9 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							>
 								<i
 									aria-hidden='true'
-									className={styles['nav-button-icon']}
+									className={
+										styles['nav-button-icon']
+									}
 								>
 									prev
 								</i>
@@ -335,7 +337,10 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								swiperThumbnailRef.current = swiper;
 							}}
 							initialSlide={0}
-							loop={(thumbnailSlidesToShow < items.length) && true}
+							loop={
+								thumbnailSlidesToShow < items.length &&
+								true
+							}
 							allowTouchMove={false}
 							breakpoints={thumbnailBreakpoints}
 							slidesPerView={thumbnailSlidesToShow}
@@ -362,7 +367,9 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							>
 								<i
 									aria-hidden='true'
-									className={styles['nav-button-icon']}
+									className={
+										styles['nav-button-icon']
+									}
 								>
 									next
 								</i>
