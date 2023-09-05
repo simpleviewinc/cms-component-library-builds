@@ -37,6 +37,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			[isOpen, setIsOpen],
 		);
 
+		const wasOpen = useRef(false);
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
@@ -52,6 +53,31 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				}
 			}
 			toggleModal();
+
+			function handleFullscreenChange() {
+				if (document.fullscreenElement && isOpen) {
+					setIsOpen(false);
+					wasOpen.current = true;
+				} else if (
+					!document.fullscreenElement &&
+					wasOpen.current
+				) {
+					setIsOpen(true);
+					wasOpen.current = false;
+				}
+			}
+			document.addEventListener(
+				'fullscreenchange',
+				handleFullscreenChange,
+			);
+
+			return () => {
+				document.removeEventListener('keydown', handleKeyDown);
+				document.removeEventListener(
+					'fullscreenchange',
+					handleFullscreenChange,
+				);
+			};
 		}, [instanceRef, isOpen, handleKeyDown]);
 
 		const classes = getClasses({
