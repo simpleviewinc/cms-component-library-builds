@@ -1,4 +1,9 @@
-import React, { useEffect, useRef, forwardRef } from 'react';
+import React, {
+	useEffect,
+	useRef,
+	forwardRef,
+	useCallback,
+} from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -16,21 +21,38 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		{ isOpen, setIsOpen, className = '', children, ...args },
 		ref,
 	) {
+		const pointer = useRef({ x: 0, y: 0 });
+
 		const dialogRef = useRef<HTMLDialogElement>(null);
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
+
+		const handleKeyDown = useCallback(
+			(event: KeyboardEvent) => {
+				if (isOpen && event.key === 'Escape') {
+					event.preventDefault();
+					setIsOpen(false);
+				}
+			},
+			[isOpen, setIsOpen],
+		);
 
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
 				if (isOpen) {
 					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
 				} else {
 					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
 				}
 			}
 			toggleModal();
-		}, [instanceRef, isOpen]);
+		}, [instanceRef, isOpen, handleKeyDown]);
 
 		const classes = getClasses({
 			classes: [
@@ -45,9 +67,24 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			<dialog
 				className={classes}
 				ref={instanceRef}
-				onClick={() => setIsOpen(false)}
 				{...args}
 				role='presentation'
+				onMouseDown={(e) => {
+					pointer.current = {
+						x: e.clientX,
+						y: e.clientY,
+					};
+				}}
+				onMouseUp={(e) => {
+					const { x, y } = pointer.current;
+					if (
+						Math.abs(e.clientX - x) < 10 &&
+						Math.abs(e.clientY - y) < 10 &&
+						e.target === e?.currentTarget
+					) {
+						setIsOpen(false);
+					}
+				}}
 			>
 				<div className={styles.inner}>
 					<form method='dialog'>
@@ -62,14 +99,15 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 						</Button>
 					</form>
 					<div className={styles['inner-inner']}>
-						<Button
-							variant='inherit'
-							onClick={(event) => event.stopPropagation()}
-							aria-label='Content Button Wrapper'
+						<div
+							className={styles['inner-button-wrapper']}
+							aria-label='Content Wrapper'
 							aria-hidden
+							role='button'
+							onClick={(event) => event.stopPropagation()}
 						>
 							{children}
-						</Button>
+						</div>
 					</div>
 				</div>
 			</dialog>

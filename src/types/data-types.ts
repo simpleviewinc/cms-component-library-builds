@@ -84,4 +84,5 @@ export type DataType = {
 	credit?: string;
 	hasTripBuilder?: boolean;
 	isDTN?: boolean;
+	_id: string;
 };

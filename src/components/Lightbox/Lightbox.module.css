@@ -13,13 +13,28 @@
 			cursor: pointer;
 		}
 
+		:where(dialog.modal) {
+			display: block !important;
+			height: 0;
+			opacity: 0;
+			pointer-events: none;
+		}
+
+		:where(dialog.modal[open]) {
+			height: unset;
+			opacity: 1;
+			pointer-events: all;
+		}
+
 		:where(.modal[open] .inner) {
 			display: grid;
+			padding: 0;
 			grid-template-rows: auto 1fr auto;
 			inline-size: 100%;
 			max-inline-size: 100%;
 			block-size: 100%;
 			max-block-size: 100%;
+			pointer-events: none;
 		}
 
 		:where(.modal[open] .inner-inner) {
@@ -28,24 +43,25 @@
 			container-type: inline-size;
 		}
 
-		:where(.modal[open] .inner-inner button) {
+		:where(.modal[open] .inner-inner .inner-button-wrapper) {
 			position: relative;
 			height: fit-content;
 			margin: 5% auto auto auto !important;
 			width: 90%;
 			max-width: 90% !important;
 			cursor: default;
+			pointer-events: all;
 		}
 
 		@container (min-width: 1100px) {
-			:where(.modal[open] .inner-inner button) {
+			:where(.modal[open] .inner-inner .inner-button-wrapper) {
 				margin: auto !important;
 				max-width: 60% !important;
 			}
 		}
 
 		@container (min-width: 1700px) {
-			:where(.modal[open] .inner-inner button) {
+			:where(.modal[open] .inner-inner .inner-button-wrapper) {
 				max-width: 1100px !important;
 			}
 		}
@@ -61,6 +77,7 @@
 			border-radius: 50%;
 			color: var(--stone-0);
 			background-color: var(--stone-12);
+			pointer-events: all;
 		}
 	}
 }
