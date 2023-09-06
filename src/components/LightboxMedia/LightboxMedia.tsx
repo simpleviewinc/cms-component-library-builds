@@ -18,11 +18,11 @@ export type LightboxMediaProps = {
 	/**
 	 * Sets the media type to display.
 	 */
-  type: 'slider' | 'video' | 'image';
+	type: 'slider' | 'video' | 'image';
 	/**
 	 * The media object to display.
 	 */
-  media:
+	media:
 		| LightboxSliderProps
 		| LightboxVideoProps
 		| LightboxImageProps;
@@ -35,7 +35,7 @@ export type LightboxMediaProps = {
 	 */
 	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 } & SVComponent &
-React.HTMLAttributes<HTMLDivElement>;
+	React.HTMLAttributes<HTMLDivElement>;
 
 const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 	function LightboxMedia(
@@ -51,48 +51,57 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 			switch (type) {
 				case 'slider':
 					return (
-						<LightboxSlider {...media as LightboxSliderProps} />
+						<LightboxSlider
+							{...(media as LightboxSliderProps)}
+						/>
 					);
 				case 'video':
 					return (
-						<LightboxVideo {...media as LightboxVideoProps}/>
+						<LightboxVideo
+							{...(media as LightboxVideoProps)}
+						/>
 					);
 				case 'image':
 					if ('caption' in media && 'credit' in media) {
 						return (
 							<div>
-								<Image {...media as LightboxImageProps} />
+								<Image
+									{...(media as LightboxImageProps)}
+								/>
 								<Text variant='lightBoxCaption'>
 									{media.caption && media.caption}
 								</Text>
 								<Text variant='lightBoxCaption'>
-										<Icon
-											name='camera-retro'
-											appearance='regular'
-											style={{ marginRight: '5px' }}
-										/>
+									<Icon
+										name='camera-retro'
+										appearance='regular'
+										style={{ marginRight: '5px' }}
+									/>
 									{media.credit && media.credit}
 								</Text>
 							</div>
 						);
 					}
-					return (<Image {...media as LightboxImageProps} />);
+					return <Image {...(media as LightboxImageProps)} />;
 				default:
-					return (
-						<div>
-							{/** No type found for item */}
-						</div>
-					);
+					return <div>{/** No type found for item */}</div>;
 			}
 		}, [type, media]);
 
 		return (
-			<div className={classes} ref={ref} {...args}>
-				<Lightbox isOpen={isOpen} setIsOpen={setIsOpen}>
+			<div
+				className={classes}
+				ref={ref}
+				{...args}
+			>
+				<Lightbox
+					isOpen={isOpen}
+					setIsOpen={setIsOpen}
+				>
 					{resolveMediaType}
 				</Lightbox>
 			</div>
 		);
-	}
+	},
 );
 export default LightboxMedia;

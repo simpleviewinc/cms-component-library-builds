@@ -16,12 +16,15 @@ import {
 export type DemoProps = {
 	type: 'slider' | 'video' | 'image';
 	media:
-	| LightboxSliderProps
-	| LightboxVideoProps
-	| LightboxImageProps;
+		| LightboxSliderProps
+		| LightboxVideoProps
+		| LightboxImageProps;
 };
 
-const Demo = ({ type = 'image', media = { defaultSource: { imageUrl: '' } } }: DemoProps) => {
+const Demo = ({
+	type = 'image',
+	media = { defaultSource: { imageUrl: '' } },
+}: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	return (
@@ -38,7 +41,11 @@ const Demo = ({ type = 'image', media = { defaultSource: { imageUrl: '' } } }: D
 				<Image
 					onClick={() => setLightBoxOpen(true)}
 					tabIndex={0}
-					onKeyDown={(event) => (event.key === 'Enter' || event.key === 'Space') && setLightBoxOpen(true)}
+					onKeyDown={(event) =>
+						(event.key === 'Enter' ||
+							event.key === 'Space') &&
+						setLightBoxOpen(true)
+					}
 					defaultSource={{
 						imageUrl: mediaGallery.asset.thumbnail,
 					}}
@@ -74,7 +81,11 @@ const Template: Story<DemoProps> = (args) => <Demo {...args} />;
 export const WithSingleImage = Template.bind({});
 WithSingleImage.args = {
 	type: 'image',
-	media: { defaultSource: { imageUrl: mediaGallery.asset.thumbnail }, credit: mediaGallery.credit, caption: 'Test caption' }
+	media: {
+		defaultSource: { imageUrl: mediaGallery.asset.thumbnail },
+		credit: mediaGallery.credit,
+		caption: 'Test caption',
+	},
 };
 
 export const WithSingleVideo = Template.bind({});
@@ -82,25 +93,31 @@ WithSingleVideo.args = {
 	type: 'video',
 	media: {
 		source: 'https://youtu.be/UYvYYGDJ8Ko',
-		caption: 'Test caption' }
+		caption: 'Test caption',
+	},
 };
 
 export const WithSlider = Template.bind({});
-const sliderItems = [accommodation, restaurant, attraction, video, tour, mediaGallery];
+const sliderItems = [
+	accommodation,
+	restaurant,
+	attraction,
+	video,
+	tour,
+	mediaGallery,
+];
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
-	source:
-		item.asset.videourl || item.asset.thumbnail,
+	source: item.asset.videourl || item.asset.thumbnail,
 	type: item.asset.type,
 	defaultImage: item.asset.thumbnail,
-	caption:
-		'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 }));
 
 WithSlider.args = {
 	type: 'slider',
 	media: {
 		items: mappedSliderItems,
-		showDots: true
-	}
+		showDots: true,
+	},
 };

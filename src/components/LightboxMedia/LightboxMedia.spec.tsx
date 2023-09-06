@@ -5,7 +5,11 @@ import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
 import Image from '../Image';
-import { mediaGallery, accommodation, restaurant } from '../../utils/test-data';
+import {
+	mediaGallery,
+	accommodation,
+	restaurant,
+} from '../../utils/test-data';
 
 jest.mock('react', () => ({
 	...jest.requireActual('react'),
@@ -15,34 +19,41 @@ jest.mock('react', () => ({
 export type DemoProps = {
 	type: 'slider' | 'video' | 'image';
 	media?:
-	| LightboxSliderProps
-	| LightboxVideoProps
-	| LightboxImageProps;
+		| LightboxSliderProps
+		| LightboxVideoProps
+		| LightboxImageProps;
 };
 
 describe('LightboxMedia', () => {
-	const Demo = ({ type = 'image', media = { defaultSource: { imageUrl: '' } } }: DemoProps) => {
+	const Demo = ({
+		type = 'image',
+		media = { defaultSource: { imageUrl: '' } },
+	}: DemoProps) => {
 		const [lightBoxOpen, setLightBoxOpen] = useState(false);
 		return (
 			<>
-			<div
-				style={{
-					position: 'relative',
-					width: '50%',
-					height: '50%',
-					margin: '5%',
-				}}
-			>
-				<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
-				<Image
-					onClick={() => setLightBoxOpen(true)}
-					tabIndex={0}
-					onKeyDown={(event) => (event.key === 'Enter' || event.key === 'Space') && setLightBoxOpen(true)}
-					defaultSource={{
-						imageUrl: mediaGallery.asset.thumbnail,
+				<div
+					style={{
+						position: 'relative',
+						width: '50%',
+						height: '50%',
+						margin: '5%',
 					}}
-				/>
-			</div>
+				>
+					<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
+					<Image
+						onClick={() => setLightBoxOpen(true)}
+						tabIndex={0}
+						onKeyDown={(event) =>
+							(event.key === 'Enter' ||
+								event.key === 'Space') &&
+							setLightBoxOpen(true)
+						}
+						defaultSource={{
+							imageUrl: mediaGallery.asset.thumbnail,
+						}}
+					/>
+				</div>
 				<LightboxMedia
 					isOpen={lightBoxOpen}
 					setIsOpen={setLightBoxOpen}
@@ -58,7 +69,7 @@ describe('LightboxMedia', () => {
 		render(
 			<Demo
 				type='image'
-				media= {{
+				media={{
 					defaultSource: { imageUrl: '' },
 				}}
 			/>,
@@ -73,9 +84,9 @@ describe('LightboxMedia', () => {
 		render(
 			<Demo
 				type='video'
-				media= {{
+				media={{
 					source: testSource,
-					caption: testCaption
+					caption: testCaption,
 				}}
 			/>,
 		);
@@ -95,10 +106,10 @@ describe('LightboxMedia', () => {
 		render(
 			<Demo
 				type='image'
-				media= {{
+				media={{
 					defaultSource: { imageUrl: testUrl },
 					credit: testCredit,
-					caption: testCaption
+					caption: testCaption,
 				}}
 			/>,
 		);
@@ -117,8 +128,7 @@ describe('LightboxMedia', () => {
 		const testItems = [mediaGallery, accommodation, restaurant];
 		const mappedTestSliderItems = testItems.map((item) => ({
 			_id: item._id,
-			source:
-				item.asset.videourl || item.asset.thumbnail,
+			source: item.asset.videourl || item.asset.thumbnail,
 			type: item.asset.type,
 			defaultImage: item.asset.thumbnail,
 			caption:
@@ -127,20 +137,25 @@ describe('LightboxMedia', () => {
 		render(
 			<Demo
 				type='slider'
-				media= {{
+				media={{
 					items: mappedTestSliderItems,
-					showDots: true
+					showDots: true,
 				}}
 			/>,
 		);
 		const sliderComponent = screen.getByTestId('lightbox-media');
-		const mediaSources = sliderComponent.querySelectorAll('img, video');
+		const mediaSources =
+			sliderComponent.querySelectorAll('img, video');
 		mediaSources.forEach((source, i) => {
 			expect(source).toHaveAttribute('src', testItems[i]?.source);
 		});
-		const mediaSlides = sliderComponent.querySelectorAll('.swiper-slide > p');
+		const mediaSlides = sliderComponent.querySelectorAll(
+			'.swiper-slide > p',
+		);
 		mediaSlides.forEach((slide) => {
-			expect(slide).toHaveTextContent('Lorem ipsum dolor sit amet, consectetur adipiscing elit');
+			expect(slide).toHaveTextContent(
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			);
 		});
 	});
 });
