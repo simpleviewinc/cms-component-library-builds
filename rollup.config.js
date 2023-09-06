@@ -17,12 +17,14 @@ export default [
 				format: "cjs",
 				sourcemap: true,
 				exports: "named",
+				inlineDynamicImports: true,
 			},
 			{
 				file: "dist/esm/index.js",
 				format: "esm",
 				sourcemap: true,
 				exports: "named",
+				inlineDynamicImports: true,
 			},
 		],
 		plugins: [
