@@ -1,0 +1,146 @@
+/* eslint-disable testing-library/no-node-access */
+import React, { useState } from 'react';
+import { render, screen } from '@testing-library/react';
+import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
+import { LightboxSliderProps } from '../LightboxSlider';
+import { LightboxVideoProps } from '../LightboxVideo';
+import Image from '../Image';
+import { mediaGallery, accommodation, restaurant } from '../../utils/test-data';
+
+jest.mock('react', () => ({
+	...jest.requireActual('react'),
+	useEffect: jest.fn(),
+}));
+
+export type DemoProps = {
+	type: 'slider' | 'video' | 'image';
+	media?:
+	| LightboxSliderProps
+	| LightboxVideoProps
+	| LightboxImageProps;
+};
+
+describe('LightboxMedia', () => {
+	const Demo = ({ type = 'image', media = { defaultSource: { imageUrl: '' } } }: DemoProps) => {
+		const [lightBoxOpen, setLightBoxOpen] = useState(false);
+		return (
+			<>
+			<div
+				style={{
+					position: 'relative',
+					width: '50%',
+					height: '50%',
+					margin: '5%',
+				}}
+			>
+				<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
+				<Image
+					onClick={() => setLightBoxOpen(true)}
+					tabIndex={0}
+					onKeyDown={(event) => (event.key === 'Enter' || event.key === 'Space') && setLightBoxOpen(true)}
+					defaultSource={{
+						imageUrl: mediaGallery.asset.thumbnail,
+					}}
+				/>
+			</div>
+				<LightboxMedia
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
+					type={type}
+					media={media}
+					data-testid='lightbox-media'
+				/>
+			</>
+		);
+	};
+
+	it('renders the lightbox media component', () => {
+		render(
+			<Demo
+				type='image'
+				media= {{
+					defaultSource: { imageUrl: '' },
+				}}
+			/>,
+		);
+		const component = screen.getByTestId('lightbox-media');
+		expect(component).toBeInTheDocument();
+	});
+
+	it('renders video element and caption', () => {
+		const testSource = 'https://youtu.be/UYvYYGDJ8Ko';
+		const testCaption = 'Test caption';
+		render(
+			<Demo
+				type='video'
+				media= {{
+					source: testSource,
+					caption: testCaption
+				}}
+			/>,
+		);
+		const videoComponent = screen.getByTestId('lightbox-media');
+
+		const videoElement = videoComponent.querySelector('.video');
+		expect(videoElement).toBeInTheDocument();
+
+		const renderedCaption = screen.getByText(testCaption);
+		expect(renderedCaption).toBeDefined();
+	});
+
+	it('renders slider source, credit, and caption', () => {
+		const testUrl = mediaGallery.asset.thumbnail;
+		const testCredit = 'Test credit';
+		const testCaption = 'Test caption';
+		render(
+			<Demo
+				type='image'
+				media= {{
+					defaultSource: { imageUrl: testUrl },
+					credit: testCredit,
+					caption: testCaption
+				}}
+			/>,
+		);
+		const imageComponent = screen.getByTestId('lightbox-media');
+		const imageSource = imageComponent.querySelector('img');
+		expect(imageSource).toHaveAttribute('src', testUrl);
+
+		const renderedCredit = screen.getByText(testCredit);
+		expect(renderedCredit).toBeDefined();
+
+		const renderedCaption = screen.getByText(testCaption);
+		expect(renderedCaption).toBeDefined();
+	});
+
+	it('renders slider sources and captions', () => {
+		const testItems = [mediaGallery, accommodation, restaurant];
+		const mappedTestSliderItems = testItems.map((item) => ({
+			_id: item._id,
+			source:
+				item.asset.videourl || item.asset.thumbnail,
+			type: item.asset.type,
+			defaultImage: item.asset.thumbnail,
+			caption:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+		}));
+		render(
+			<Demo
+				type='slider'
+				media= {{
+					items: mappedTestSliderItems,
+					showDots: true
+				}}
+			/>,
+		);
+		const sliderComponent = screen.getByTestId('lightbox-media');
+		const mediaSources = sliderComponent.querySelectorAll('img, video');
+		mediaSources.forEach((source, i) => {
+			expect(source).toHaveAttribute('src', testItems[i]?.source);
+		});
+		const mediaSlides = sliderComponent.querySelectorAll('.swiper-slide > p');
+		mediaSlides.forEach((slide) => {
+			expect(slide).toHaveTextContent('Lorem ipsum dolor sit amet, consectetur adipiscing elit');
+		});
+	});
+});
