@@ -13,6 +13,10 @@
 			cursor: pointer;
 		}
 
+		:where(.modal *:fullscreen) {
+			pointer-events: all;
+		}
+
 		:where(dialog.modal) {
 			display: block !important;
 			height: 0;
