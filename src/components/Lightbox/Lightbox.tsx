@@ -37,7 +37,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			[isOpen, setIsOpen],
 		);
 
-		const wasOpen = useRef(false);
 		useEffect(() => {
 			function toggleModal() {
 				if (!instanceRef.current) return;
@@ -54,22 +53,25 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 			}
 			toggleModal();
 
+			// NOTE: Workaround for Chrome bug -----------------------------------------
+			// Bug report: https://bugs.chromium.org/p/chromium/issues/detail?id=1479494
 			function handleFullscreenChange() {
 				if (document.fullscreenElement && isOpen) {
-					setIsOpen(false);
-					wasOpen.current = true;
-				} else if (
-					!document.fullscreenElement &&
-					wasOpen.current
-				) {
-					setIsOpen(true);
-					wasOpen.current = false;
+					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
+				} else if (!document.fullscreenElement && isOpen) {
+					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
 				}
 			}
 			document.addEventListener(
 				'fullscreenchange',
 				handleFullscreenChange,
 			);
+			// --------------------------------------------------------------------------
 
 			return () => {
 				document.removeEventListener('keydown', handleKeyDown);
