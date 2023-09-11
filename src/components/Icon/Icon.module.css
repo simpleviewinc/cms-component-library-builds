@@ -1,12 +1,8 @@
-@layer ui.elements.icons {
-	@layer base {
-		:where(.icon) {
-			inline-size: auto;
-			font-size: inherit;
-			font-style: normal;
-			line-height: inherit;
-			color: inherit;
-			text-decoration: none;
-		}
-	}
+:where(.icon) {
+	inline-size: auto;
+	font-size: inherit;
+	font-style: normal;
+	line-height: inherit;
+	color: inherit;
+	text-decoration: none;
 }

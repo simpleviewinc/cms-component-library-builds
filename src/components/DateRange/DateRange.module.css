@@ -1,9 +1,5 @@
-@layer ui.patterns.date-range {
-	@layer base {
-		:where(.date-range) {
-			display: inline-flex;
-			align-items: baseline;
-			gap: 4px;
-		}
-	}
+:where(.date-range) {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 4px;
 }
