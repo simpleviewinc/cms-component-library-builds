@@ -2,11 +2,11 @@
 	"name": "@simpleview/cms-component-library",
 	"version": "0.0.1",
 	"description": "Simpleview CMS Component Library",
-	"main": "dist/cjs/index.js",
-	"module": "dist/esm/index.js",
+	"module": "dist/index.jsx",
 	"types": "dist/types.d.ts",
 	"files": [
-		"dist"
+		"dist",
+		"src"
 	],
 	"scripts": {
 		"storybook": "start-storybook -p 6006",
@@ -17,8 +17,11 @@
 		"test:ci": "jest --ci",
 		"lint": "eslint --ignore-path .gitignore --fix . --ext ts --ext tsx",
 		"prettier": "prettier --write src",
-		"prebuild": "rimraf dist && npx update-browserslist-db@latest",
-		"build": "rollup -c --bundleConfigAsCjs"
+		"copyCssModules": "copyfiles -u 1 src/**/*.module.css dist/",
+		"clean": "rimraf dist/* tsconfig.dist.tsbuildinfo",
+		"prebuild": "npm run clean",
+		"build": "tsc --build tsconfig.dist.json",
+		"postbuild": "npm run copyCssModules"
 	},
 	"repository": {
 		"type": "git",
@@ -62,6 +65,7 @@
 		"@typescript-eslint/eslint-plugin": "^5.43.0",
 		"@typescript-eslint/parser": "^5.43.0",
 		"babel-loader": "^8.3.0",
+		"copyfiles": "^2.4.1",
 		"eslint": "^8.27.0",
 		"eslint-config-airbnb": "^19.0.4",
 		"eslint-config-airbnb-typescript": "^17.0.0",
@@ -86,6 +90,7 @@
 		"rollup-plugin-peer-deps-external": "^2.2.4",
 		"rollup-plugin-postcss": "^4.0.2",
 		"rollup-plugin-scss": "^4.0.0",
+		"rollup-plugin-styles": "^4.0.0",
 		"ts-node": "^10.9.1",
 		"typescript": ">=3.3.1 <4.9.0"
 	},
