@@ -2,8 +2,21 @@
 	"name": "@simpleview/cms-component-library",
 	"version": "0.0.1",
 	"description": "Simpleview CMS Component Library",
-	"module": "dist/index.jsx",
 	"types": "dist/types.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/types.d.ts",
+			"import": "./dist/index.jsx"
+		},
+		"./components/*": {
+			"types": "./dist/components/*/index.d.ts",
+			"import": "./dist/components/*/index.js"
+		},
+		"./hooks/*": {
+			"types": "./dist/hooks/*/index.d.ts",
+			"import": "./dist/hooks/*/index.js"
+		}
+	},
 	"files": [
 		"dist",
 		"src"
