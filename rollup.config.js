@@ -47,7 +47,7 @@ export default [
 			commonjs(),
 			terser(),
 		],
-		external: ["react", "react-dom", "next", "@fortawesome/fontawesome-svg-core", "swiper"],
+		external: ["react", "react-dom"],
 	},
 	{
 		input: "src/index.tsx",

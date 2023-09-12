@@ -17,7 +17,7 @@
 		"test:ci": "jest --ci",
 		"lint": "eslint --ignore-path .gitignore --fix . --ext ts --ext tsx",
 		"prettier": "prettier --write src",
-		"prebuild": "npx update-browserslist-db@latest",
+		"prebuild": "rimraf dist && npx update-browserslist-db@latest",
 		"build": "rollup -c --bundleConfigAsCjs"
 	},
 	"repository": {
@@ -31,21 +31,8 @@
 	},
 	"homepage": "https://github.com/simpleviewinc/cms-component-library#readme",
 	"peerDependencies": {
-		"@fortawesome/fontawesome-pro": "^6.2.1",
-		"@fortawesome/fontawesome-svg-core": "^6.2.1",
-		"@fortawesome/free-brands-svg-icons": "^6.2.1",
-		"@fortawesome/pro-duotone-svg-icons": "^6.2.1",
-		"@fortawesome/pro-light-svg-icons": "^6.2.1",
-		"@fortawesome/pro-regular-svg-icons": "^6.2.1",
-		"@fortawesome/pro-solid-svg-icons": "^6.2.1",
-		"@fortawesome/pro-thin-svg-icons": "^6.2.1",
-		"@fortawesome/react-fontawesome": "^0.2.0",
-		"@fortawesome/sharp-solid-svg-icons": "^6.2.1",
-		"date-fns": "^2.29.3",
-		"next": "^12",
 		"react": "^18.2.0",
-		"react-dom": "^18.2.0",
-		"swiper": "8.4.6"
+		"react-dom": "^18.2.0"
 	},
 	"devDependencies": {
 		"@babel/core": "^7.20.2",
@@ -93,6 +80,7 @@
 		"next-router-mock": "^0.9.1-beta.0",
 		"postcss": "^8.4.29",
 		"prettier": "^2.7.1",
+		"rimraf": "^5.0.1",
 		"rollup": "^3.28.0",
 		"rollup-plugin-dts": "^6.0.0",
 		"rollup-plugin-peer-deps-external": "^2.2.4",
@@ -119,7 +107,7 @@
 		"react": "^18.2.0",
 		"react-dom": "^18.2.0",
 		"react-player": "^2.12.0",
-		"swiper": "8.4.6",
+		"swiper": "^8.4.6",
 		"use-resize-observer": "^9.1.0"
 	}
 }
