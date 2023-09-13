@@ -69,18 +69,25 @@
 - `lint`: Lint all code, fix anything that can be fixed by `eslint` in the process
 - `prettier`: Format all code, overwrite files
 - `test`: Run all tests
+- `build`: Build NPM Package to `dist` folder
 
 ## Structure
 
 - `.storybook`: Configuration for Storybook
 - `__MOCKS__`: Jest mocks, used to stub out API or filesystem calls - [Learn More](https://jestjs.io/docs/manual-mocks)
 - `src`: Main source code path
+  - `index.tsx`: Main export for NPM package, if a component is not exported here, it won't be in the NPM package (More on NPM below)
   - `components`: React components and their corresponding CSS files
-    - `ComponentName/__TESTS__/*.spec.tsx`: Tests for `ComponentName` component (More on tests below)
-  - `stories`: Storybook components (More on stories below)
+    - `ComponentName/ComponetName.spec.tsx`: Tests for `ComponentName` component (More on tests below)
+    - `ComponentName/ComponentName.stories.tsx`: Stories for `ComponentName` componet. (More on stories below)
+    - `ComponentName.module.css`: CSS styles for `ComponentName`
   - `styles`: Global CSS files
     - `reboot.css`: Cross-browser default styles reboot
     - `swatches.css`: Global CSS variables (formerly `variables.css`)
+  - `hooks`: Path for all custom hooks
+  - `types`: Path for all shared types
+  - `lib`: Old SV libraries converted to TypeScript
+  - `utils`: Generic re-usable utilities
 - `.eslintrc.yml`: ESLint configuration
 - `.prettierrc`: Prettier configuration
 - `jest.config.ts`: Jest configuration
@@ -181,6 +188,11 @@ Primary.args = {
 	},
 };
 ```
+
+## NPM Package
+
+TODO:
+
 ## Refernces
 
 - [Jest](https://jestjs.io/docs/getting-started)
