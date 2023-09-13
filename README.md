@@ -70,6 +70,7 @@
 - `prettier`: Format all code, overwrite files
 - `test`: Run all tests
 - `build`: Build NPM Package to `dist` folder
+- `publish`: Publish NPM release
 
 ## Structure
 
@@ -191,7 +192,12 @@ Primary.args = {
 
 ## NPM Package
 
-TODO:
+To publish a release to NPM, use the following steps.
+
+1. Read the [SV Documentation](https://simpleviewtools.atlassian.net/wiki/spaces/ENG/pages/32079922/Publishing+packages+on+NPM) about publishing NPM packages
+2. Make sure your changes are exported from `src/index.tsx`, otherwise they won't be included in the NPM package.
+3. Log in to NPM with `npm login`
+4. Run `npm run publish x.x.x` where `x.x.x` is a semantic vesion number appropriate based on the previous vesion number (which you can find in `package.json`)
 
 ## Refernces
 

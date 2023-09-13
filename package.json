@@ -1,6 +1,6 @@
 {
+	"version": "0.0.0",
 	"name": "@simpleview/cms-component-library",
-	"version": "0.0.1",
 	"description": "Simpleview CMS Component Library",
 	"module": "dist/index.js",
 	"types": "dist/index.d.ts",
@@ -35,18 +35,21 @@
 		"clean": "rimraf dist/* tsconfig.dist.tsbuildinfo",
 		"prebuild": "npm run clean",
 		"build": "tsc --build tsconfig.dist.json",
-		"postbuild": "npm run copyCssModules"
+		"postbuild": "npm run copyCssModules",
+		"publish": "./scripts/publish"
 	},
 	"repository": {
 		"type": "git",
 		"url": "git+https://github.com/simpleviewinc/cms-component-library.git"
 	},
-	"author": "",
+	"author": "Simpleview Inc.",
 	"license": "ISC",
 	"bugs": {
 		"url": "https://github.com/simpleviewinc/cms-component-library/issues"
 	},
 	"homepage": "https://github.com/simpleviewinc/cms-component-library#readme",
+	"sideEffects": false,
+	"packageManager": "npm@9.8.1",
 	"peerDependencies": {
 		"react": "^18.2.0",
 		"react-dom": "^18.2.0"
