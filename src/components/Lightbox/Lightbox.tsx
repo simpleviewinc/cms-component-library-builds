@@ -118,6 +118,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 					<form method='dialog'>
 						<Button
 							aria-label='Close Modal Button'
+							tabIndex={0}
 							onClick={() => setIsOpen(false)}
 						>
 							<Icon

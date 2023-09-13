@@ -36,6 +36,7 @@ const LightboxButton = forwardRef<HTMLButtonElement, LightboxButtonProps>(
 				{...args}
 				aria-label='Open Lightbox Popup'
 				onClick={() => setIsOpen(true)}
+				tabIndex={0}
 				onKeyDown={(event) =>
 					(event.key === 'Enter' ||
 						event.key === 'Space') &&
