@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Story, Meta } from '@storybook/react';
 import Lightbox from '../Lightbox';
+import LightboxButton from '../LightboxButton';
 import LightboxSlider from './LightboxSlider';
 import Image from '../Image';
 import {
@@ -42,16 +43,17 @@ const Demo = ({
 					margin: '5%',
 				}}
 			>
-				<h5>{`Click me, I'm a LightboxSlider`}</h5>
-				<Image
-					onClick={() => setLightBoxOpen(true)}
-					tabIndex={0}
-					onKeyDown={() => setLightBoxOpen(true)}
-					defaultSource={{
-						imageUrl: items[0].asset.thumbnail,
-					}}
-					style={{ cursor: 'pointer' }}
-				/>
+				<LightboxButton
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
+				>
+					<h5>{`Click me, I'm a LightboxSlider`}</h5>
+					<Image
+						defaultSource={{
+							imageUrl: items[0].asset.thumbnail,
+						}}
+					/>
+				</LightboxButton>
 			</div>
 			<Lightbox
 				isOpen={lightBoxOpen}

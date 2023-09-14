@@ -118,7 +118,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 					<form method='dialog'>
 						<Button
 							aria-label='Close Modal Button'
-							tabIndex={0}
+							autoFocus
 							onClick={() => setIsOpen(false)}
 						>
 							<Icon
@@ -132,7 +132,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 							className={styles['inner-button-wrapper']}
 							aria-label='Content Wrapper'
 							aria-hidden
-							role='button'
 							onClick={(event) => event.stopPropagation()}
 						>
 							{children}
