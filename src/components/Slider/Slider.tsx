@@ -2,8 +2,8 @@ import React, { Children, forwardRef, useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
+import 'swiper/swiper.min.css';
 
-import './Slider.reset.css';
 import type { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';

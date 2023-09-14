@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+
+if [ -z "$1" ]; then
+	echo "Must pass version"
+	exit 1
+fi
+
+npm run build
+
+npm version $1
+npm publish --access public

@@ -2,7 +2,7 @@ import React, { forwardRef, useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
-import './LightboxSlider.reset.css';
+import 'swiper/swiper.min.css';
 
 import { getClasses } from '../../lib/componentLib';
 import { AssetType } from '../../types/data-types';

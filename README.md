@@ -69,18 +69,26 @@
 - `lint`: Lint all code, fix anything that can be fixed by `eslint` in the process
 - `prettier`: Format all code, overwrite files
 - `test`: Run all tests
+- `build`: Build NPM Package to `dist` folder
+- `publish`: Publish NPM release
 
 ## Structure
 
 - `.storybook`: Configuration for Storybook
 - `__MOCKS__`: Jest mocks, used to stub out API or filesystem calls - [Learn More](https://jestjs.io/docs/manual-mocks)
 - `src`: Main source code path
+  - `index.tsx`: Main export for NPM package, if a component is not exported here, it won't be in the NPM package (More on NPM below)
   - `components`: React components and their corresponding CSS files
-    - `ComponentName/__TESTS__/*.spec.tsx`: Tests for `ComponentName` component (More on tests below)
-  - `stories`: Storybook components (More on stories below)
+    - `ComponentName/ComponetName.spec.tsx`: Tests for `ComponentName` component (More on tests below)
+    - `ComponentName/ComponentName.stories.tsx`: Stories for `ComponentName` componet. (More on stories below)
+    - `ComponentName.module.css`: CSS styles for `ComponentName`
   - `styles`: Global CSS files
     - `reboot.css`: Cross-browser default styles reboot
     - `swatches.css`: Global CSS variables (formerly `variables.css`)
+  - `hooks`: Path for all custom hooks
+  - `types`: Path for all shared types
+  - `lib`: Old SV libraries converted to TypeScript
+  - `utils`: Generic re-usable utilities
 - `.eslintrc.yml`: ESLint configuration
 - `.prettierrc`: Prettier configuration
 - `jest.config.ts`: Jest configuration
@@ -182,9 +190,16 @@ Primary.args = {
 };
 ```
 
-## Dependency Notes
+## NPM Package
 
-1. `swiper` has been version locked in `package.json`, future updates will require replacing the CSS in the file `src/components/Slider/Slider.reset.css`. If at a later date CSS Cascade Layer imports are supported we can use that instead of manually copying the CSS to its appropriate layer.
+To publish a release to NPM, use the following steps.
+
+1. Read the [SV Documentation](https://simpleviewtools.atlassian.net/wiki/spaces/ENG/pages/32079922/Publishing+packages+on+NPM) about publishing NPM packages
+2. Make sure your changes are exported from `src/index.tsx`, otherwise they won't be included in the NPM package.
+3. Make sure there is no sensitive information in the `src` directory, because it will be made public.
+4. Log in to NPM with `npm login`
+5. Run `npm run publish x.x.x` where `x.x.x` is a semantic version number appropriate based on the previous version number (which you can find in `package.json`)
+6. Make sure to push the version number change *and* the tag that NPM created up to GitHub (`git push origin <tag_name>`, where `<tag_name>` is the version name)
 
 ## Refernces
 

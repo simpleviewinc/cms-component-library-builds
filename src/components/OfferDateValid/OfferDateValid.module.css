@@ -1,9 +1,5 @@
-@layer ui.patterns.offer-date-valid {
-	@layer base {
-		:where(.offer-date-valid) {
-			display: inline-flex;
-			align-items: baseline;
-			gap: 6px;
-		}
-	}
+:where(.offer-date-valid) {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 6px;
 }

@@ -3,5 +3,7 @@ node_modules
 storybook-static
 docs-build
 docs
-tsconfig.tsbuildinfo
+*.tsbuildinfo
 .DS_Store
+dist/
+!dist/.gitkeep

@@ -1,79 +1,58 @@
-@layer ui.patterns.taglist {
-	@layer base, states;
+:where(.taglist) {
+	--gap: 4px;
+}
 
-	@layer base {
-		:where(.taglist) {
-			--gap: 4px;
-		}
+:where(.taglist, .dropdown-menu) {
+	display: flex;
+	gap: var(--taglist-gap-override, var(--gap));
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
 
-		:where(.taglist, .dropdown-menu) {
-			display: flex;
-			gap: var(--taglist-gap-override, var(--gap));
-			align-items: center;
-			margin: 0;
-			padding: 0;
-			list-style: none;
-		}
+:where(.taglist li) {
+	margin: 0;
+	padding: 0;
+}
 
-		:where(.taglist li) {
-			margin: 0;
-			padding: 0;
-		}
+:where(.dropdown) {
+	position: relative;
+	font-size: 0;
+}
 
-		:where(.dropdown) {
-			position: relative;
-			font-size: 0;
-		}
+:where(.dropdown-toggle) {
+	aspect-ratio: auto;
+}
 
-		:where(.dropdown-toggle) {
-			aspect-ratio: auto;
-		}
+:where(.dropdown-toggle :is(a, span)) {
+	font-size: 11px;
+	line-height: 1;
+}
 
-		:where(.dropdown-toggle :is(a, span)) {
-			font-size: 11px;
-			line-height: 1;
-		}
+:where(.dropdown-menu) {
+	--gap: 4px;
+	flex-wrap: wrap;
+	padding-block: var(--taglist-dropdown-padding-block-override, 8px);
+	padding-inline: var(
+		--taglist-dropdown-padding-inline-override,
+		8px
+	);
+	inline-size: var(--taglist-dropdown-inline-size-override, 180px);
+	border-radius: var(--taglist-dropdown-border-radius-override, 4px);
+	border: var(--taglist-dropdown-border-size-override, 1px) solid
+		var(--taglist-dropdown-border-color, var(--color-slide-border));
+	background: var(
+		--taglist-dropdown-bg-color-override,
+		var(--color-white)
+	);
+}
 
-		:where(.dropdown-menu) {
-			--gap: 4px;
-			flex-wrap: wrap;
-			padding-block: var(
-				--taglist-dropdown-padding-block-override,
-				8px
-			);
-			padding-inline: var(
-				--taglist-dropdown-padding-inline-override,
-				8px
-			);
-			inline-size: var(
-				--taglist-dropdown-inline-size-override,
-				180px
-			);
-			border-radius: var(
-				--taglist-dropdown-border-radius-override,
-				4px
-			);
-			border: var(--taglist-dropdown-border-size-override, 1px)
-				solid
-				var(
-					--taglist-dropdown-border-color,
-					var(--color-slide-border)
-				);
-			background: var(
-				--taglist-dropdown-bg-color-override,
-				var(--color-white)
-			);
-		}
+:where(.dropdown-menu li) {
+	margin: 0;
+	padding: 0;
+}
 
-		:where(.dropdown-menu li) {
-			margin: 0;
-			padding: 0;
-		}
-	}
-
-	@layer states {
-		:where(.dropdown-menu[data-dropdown-expanded='false']) {
-			display: none;
-		}
-	}
+:where(.dropdown-menu[data-dropdown-expanded='false']) {
+	display: none;
 }
