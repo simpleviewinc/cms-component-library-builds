@@ -9,7 +9,7 @@ export type LightboxButtonProps = {
 	 */
 	isOpen: boolean;
 	/**
-	 * A function that changes the state of isOpen based on a user event like a click..
+	 * A function that changes the state of isOpen based on a user event like a click.
 	 */
 	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 } & SVComponentWithChildren;
