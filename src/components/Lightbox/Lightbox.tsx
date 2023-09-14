@@ -52,6 +52,34 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				}
 			}
 			toggleModal();
+
+			// NOTE: Workaround for Chrome bug -----------------------------------------
+			// Bug report: https://bugs.chromium.org/p/chromium/issues/detail?id=1479494
+			function handleFullscreenChange() {
+				if (document.fullscreenElement && isOpen) {
+					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
+				} else if (!document.fullscreenElement && isOpen) {
+					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
+				}
+			}
+			document.addEventListener(
+				'fullscreenchange',
+				handleFullscreenChange,
+			);
+			// --------------------------------------------------------------------------
+
+			return () => {
+				document.removeEventListener('keydown', handleKeyDown);
+				document.removeEventListener(
+					'fullscreenchange',
+					handleFullscreenChange,
+				);
+			};
 		}, [instanceRef, isOpen, handleKeyDown]);
 
 		const classes = getClasses({
