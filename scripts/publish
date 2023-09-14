@@ -6,4 +6,7 @@ if [ -z "$1" ]; then
 	exit 1
 fi
 
-npm run build && npm version $1 && npm publish --access public && exit 0
+npm run build
+
+npm version
+npm publish --access public
