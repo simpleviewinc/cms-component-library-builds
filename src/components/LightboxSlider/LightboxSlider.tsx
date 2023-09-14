@@ -251,7 +251,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								prev
 							</i>
 						</button>
-						{swiperRef && swiperRef.current && (
+						{swiperRef && (
 							<Text
 								className={
 									styles['lightbox-button-text']
