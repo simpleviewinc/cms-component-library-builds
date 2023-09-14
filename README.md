@@ -196,9 +196,10 @@ To publish a release to NPM, use the following steps.
 
 1. Read the [SV Documentation](https://simpleviewtools.atlassian.net/wiki/spaces/ENG/pages/32079922/Publishing+packages+on+NPM) about publishing NPM packages
 2. Make sure your changes are exported from `src/index.tsx`, otherwise they won't be included in the NPM package.
-3. Log in to NPM with `npm login`
-4. Run `npm run publish x.x.x` where `x.x.x` is a semantic vesion number appropriate based on the previous vesion number (which you can find in `package.json`)
-5. Make sure to push the version number change *and* the tag that NPM created up to GitHub (`git push origin <tag_name>`, where `<tag_name>` is the vesion name)
+3. Make sure there is no sensitive information in the `src` directory, because it will be made public.
+4. Log in to NPM with `npm login`
+5. Run `npm run publish x.x.x` where `x.x.x` is a semantic vesion number appropriate based on the previous vesion number (which you can find in `package.json`)
+6. Make sure to push the version number change *and* the tag that NPM created up to GitHub (`git push origin <tag_name>`, where `<tag_name>` is the vesion name)
 
 ## Refernces
 
