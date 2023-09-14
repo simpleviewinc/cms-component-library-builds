@@ -16,6 +16,9 @@
 		"./hooks/*": {
 			"types": "./dist/hooks/*/index.d.ts",
 			"import": "./dist/hooks/*/index.js"
+		},
+		"./styles/*": {
+			"import": "./dist/styles/*"
 		}
 	},
 	"files": [
