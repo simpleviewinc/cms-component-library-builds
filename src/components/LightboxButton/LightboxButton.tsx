@@ -30,7 +30,9 @@ const LightboxButton = forwardRef<
 		cssModules: [styles],
 	});
 
-	function handlePopup(event:React.KeyboardEvent<HTMLButtonElement>) {
+	function handlePopup(
+		event: React.KeyboardEvent<HTMLButtonElement>,
+	) {
 		event.preventDefault();
 		setIsOpen(true);
 	}
