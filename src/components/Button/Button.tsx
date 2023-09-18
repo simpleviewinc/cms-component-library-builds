@@ -67,11 +67,17 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				{...props}
 			>
 				{startIcon && (
-					<Icon name={startIcon.name} appearance={startIcon.appearance} />
+					<Icon
+						name={startIcon.name}
+						appearance={startIcon.appearance}
+					/>
 				)}
 				<span>{children}</span>
 				{endIcon && (
-					<Icon name={endIcon.name} appearance={endIcon.appearance} />
+					<Icon
+						name={endIcon.name}
+						appearance={endIcon.appearance}
+					/>
 				)}
 			</button>
 		);
