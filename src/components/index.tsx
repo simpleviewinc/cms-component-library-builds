@@ -49,6 +49,9 @@ export * from './Intro';
 export { default as Lightbox } from './Lightbox';
 export * from './Lightbox';
 
+export { default as LightboxButton } from './LightboxButton';
+export * from './LightboxButton';
+
 export { default as LightboxSlider } from './LightboxSlider';
 export * from './LightboxSlider';
 
