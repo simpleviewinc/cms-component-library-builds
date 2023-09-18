@@ -1,0 +1,22 @@
+:where(.error) {
+	text-align: center;
+	padding: 1rem;
+	margin: 1rem;
+	border: 1px solid red;
+	border-radius: 4px;
+	background-color: #f8d7da;
+}
+
+:where(.error .title) {
+	color: #721c24;
+	font-size: 1.75rem;
+	font-weight: 700;
+	text-align: center;
+}
+
+:where(.error .description) {
+	font-size: 1.25rem;
+	font-weight: 400;
+	text-align: center;
+	color: #721c24;
+}
