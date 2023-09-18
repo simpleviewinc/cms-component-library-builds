@@ -8,43 +8,52 @@ import LightboxButton from './LightboxButton';
 
 describe('LightboxButton', () => {
 	it('should open the lightbox when clicked', () => {
-    const setIsOpen = jest.fn();
-    render(
-      <LightboxButton isOpen={false} setIsOpen={setIsOpen}>
-        Open Lightbox
-      </LightboxButton>
-    );
-    const button = screen.getByText('Open Lightbox');
-    fireEvent.click(button);
+		const setIsOpen = jest.fn();
+		render(
+			<LightboxButton
+				isOpen={false}
+				setIsOpen={setIsOpen}
+			>
+				Open Lightbox
+			</LightboxButton>,
+		);
+		const button = screen.getByText('Open Lightbox');
+		fireEvent.click(button);
 
-    expect(setIsOpen).toHaveBeenCalledWith(true);
-  });
+		expect(setIsOpen).toHaveBeenCalledWith(true);
+	});
 
 	it('should open the lightbox when Enter key is pressed', () => {
-    const setIsOpen = jest.fn();
-    render(
-      <LightboxButton isOpen={false} setIsOpen={setIsOpen}>
-        Open Lightbox
-      </LightboxButton>
-    );
+		const setIsOpen = jest.fn();
+		render(
+			<LightboxButton
+				isOpen={false}
+				setIsOpen={setIsOpen}
+			>
+				Open Lightbox
+			</LightboxButton>,
+		);
 
-    const button = screen.getByText('Open Lightbox');
-    fireEvent.keyDown(button, { key: 'Enter' });
+		const button = screen.getByText('Open Lightbox');
+		fireEvent.keyDown(button, { key: 'Enter' });
 
-    expect(setIsOpen).toHaveBeenCalledWith(true);
-  });
+		expect(setIsOpen).toHaveBeenCalledWith(true);
+	});
 
 	it('should open the lightbox when Space key is pressed', () => {
-    const setIsOpen = jest.fn();
-    render(
-      <LightboxButton isOpen={false} setIsOpen={setIsOpen}>
-        Open Lightbox
-      </LightboxButton>
-    );
+		const setIsOpen = jest.fn();
+		render(
+			<LightboxButton
+				isOpen={false}
+				setIsOpen={setIsOpen}
+			>
+				Open Lightbox
+			</LightboxButton>,
+		);
 
-    const button = screen.getByText('Open Lightbox');
-    fireEvent.keyDown(button, { key: 'Space' });
+		const button = screen.getByText('Open Lightbox');
+		fireEvent.keyDown(button, { key: 'Space' });
 
-    expect(setIsOpen).toHaveBeenCalledWith(true);
-  });
+		expect(setIsOpen).toHaveBeenCalledWith(true);
+	});
 });

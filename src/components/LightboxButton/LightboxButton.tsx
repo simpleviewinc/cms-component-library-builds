@@ -14,39 +14,38 @@ export type LightboxButtonProps = {
 	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
 } & SVComponentWithChildren;
 
-const LightboxButton = forwardRef<HTMLButtonElement, LightboxButtonProps>(
-	function LightboxButton(
-		{ isOpen, setIsOpen, className = '', children, ...args },
-		ref,
-	) {
+const LightboxButton = forwardRef<
+	HTMLButtonElement,
+	LightboxButtonProps
+>(function LightboxButton(
+	{ isOpen, setIsOpen, className = '', children, ...args },
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'lightbox-button',
+			isOpen ? 'open' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const classes = getClasses({
-			classes: [
-				'lightbox-button',
-				isOpen ? 'open' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		return (
-			<button
-				ref={ref}
-				className={classes}
-				{...args}
-				aria-label='Open Lightbox Popup'
-				onClick={() => setIsOpen(true)}
-				tabIndex={0}
-				onKeyDown={(event) =>
-					(event.key === 'Enter' ||
-						event.key === 'Space') &&
-					setIsOpen(true)
-				}
-			>
-				{children}
-			</button>
-		);
-	},
-);
+	return (
+		<button
+			ref={ref}
+			className={classes}
+			{...args}
+			aria-label='Open Lightbox Popup'
+			onClick={() => setIsOpen(true)}
+			tabIndex={0}
+			onKeyDown={(event) =>
+				(event.key === 'Enter' || event.key === 'Space') &&
+				setIsOpen(true)
+			}
+		>
+			{children}
+		</button>
+	);
+});
 
 export default LightboxButton;

@@ -68,7 +68,5 @@ ImageAsButton.args = {
 
 export const TextAsButton = Template.bind({});
 TextAsButton.args = {
-	children: (
-		<h5>Click the text to open popup.</h5>
-	),
+	children: <h5>Click the text to open popup.</h5>,
 };
