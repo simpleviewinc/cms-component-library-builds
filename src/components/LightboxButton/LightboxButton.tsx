@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import styles from './LightboxButton.module.css';
@@ -30,6 +30,11 @@ const LightboxButton = forwardRef<
 		cssModules: [styles],
 	});
 
+	function handlePopup(event:React.KeyboardEvent<HTMLButtonElement>) {
+		event.preventDefault();
+		setIsOpen(true);
+	}
+
 	return (
 		<button
 			ref={ref}
@@ -40,7 +45,7 @@ const LightboxButton = forwardRef<
 			tabIndex={0}
 			onKeyDown={(event) =>
 				(event.key === 'Enter' || event.key === 'Space') &&
-				setIsOpen(true)
+				handlePopup(event)
 			}
 		>
 			{children}
