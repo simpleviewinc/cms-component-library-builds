@@ -26,7 +26,7 @@ export const Standard: ComponentStory<typeof ErrorBoundary> = () => {
 			<p style={{ marginBottom: '0.5rem' }}>
 				This text should still be visible if an error is thrown.
 			</p>
-			<ErrorBoundary name="My cool component">
+			<ErrorBoundary name='My cool component'>
 				<Button onClick={toggleError}>Throw an error</Button>
 				<ErrorComponent throwError={throwError} />
 			</ErrorBoundary>
@@ -34,7 +34,9 @@ export const Standard: ComponentStory<typeof ErrorBoundary> = () => {
 	);
 };
 
-export const WithFallback: ComponentStory<typeof ErrorBoundary> = () => {
+export const WithFallback: ComponentStory<
+	typeof ErrorBoundary
+> = () => {
 	const [throwError, toggleError] = useToggle(false);
 
 	return (

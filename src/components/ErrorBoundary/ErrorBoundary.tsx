@@ -1,7 +1,7 @@
-import React, { Component, ReactNode } from "react";
+import React, { Component, ReactNode } from 'react';
 
-import { SVComponentWithChildren } from "../../types/shared";
-import styles from "./ErrorBoundary.module.css";
+import { SVComponentWithChildren } from '../../types/shared';
+import styles from './ErrorBoundary.module.css';
 
 export type ErrorBoundaryProps = {
 	/**
@@ -15,8 +15,8 @@ export type ErrorBoundaryProps = {
 } & SVComponentWithChildren;
 
 type State = {
-  hasError: boolean;
-}
+	hasError: boolean;
+};
 
 class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 	constructor(props: ErrorBoundaryProps) {
@@ -24,25 +24,27 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		this.state = { hasError: false };
 	}
 
-  public static getDerivedStateFromError(_: Error): State {
-    return { hasError: true };
-  }
+	public static getDerivedStateFromError(_: Error): State {
+		return { hasError: true };
+	}
 
-  public render() {
+	public render() {
 		const { hasError } = this.state;
-		const { children, name = "Unknown", fallback } = this.props;
-    if (hasError) {
+		const { children, name = 'Unknown', fallback } = this.props;
+		if (hasError) {
 			if (fallback) return fallback;
-      return (
+			return (
 				<article className={styles.error}>
 					<h1 className={styles.title}>Uh-Oh...</h1>
-					<p className={styles.description}>The component &quot;{name}&quot; has failed.</p>
+					<p className={styles.description}>
+						The component &quot;{name}&quot; has failed.
+					</p>
 				</article>
 			);
-    }
+		}
 
-    return children;
-  }
+		return children;
+	}
 }
 
 export default ErrorBoundary;

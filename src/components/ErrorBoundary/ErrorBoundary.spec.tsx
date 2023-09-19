@@ -12,19 +12,25 @@ describe('ErrorBoundary', () => {
 
 	it('should show the default error message with a component name', () => {
 		render(
-			<ErrorBoundary name="componentNameProp">
+			<ErrorBoundary name='componentNameProp'>
 				<ErrorComponent />
-			</ErrorBoundary>
+			</ErrorBoundary>,
 		);
-		expect(screen.getByText('The component "componentNameProp" has failed.')).toBeInTheDocument();
+		expect(
+			screen.getByText(
+				'The component "componentNameProp" has failed.',
+			),
+		).toBeInTheDocument();
 	});
 
 	it('should show the provided fallback component', () => {
 		render(
 			<ErrorBoundary fallback={<p>fallbackComponent</p>}>
 				<ErrorComponent />
-			</ErrorBoundary>
+			</ErrorBoundary>,
 		);
-		expect(screen.getByText('fallbackComponent')).toBeInTheDocument();
+		expect(
+			screen.getByText('fallbackComponent'),
+		).toBeInTheDocument();
 	});
 });
