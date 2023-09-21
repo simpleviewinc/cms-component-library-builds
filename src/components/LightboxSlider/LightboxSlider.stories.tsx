@@ -58,6 +58,7 @@ const Demo = ({
 				setIsOpen={setLightBoxOpen}
 			>
 				<LightboxSlider
+					isOpen={lightBoxOpen}
 					thumbnails={thumbnails}
 					thumbnailSlidesPerView={thumbnailSlidesPerView}
 					showDots={showDots}

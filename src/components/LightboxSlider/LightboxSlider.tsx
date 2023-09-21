@@ -57,6 +57,10 @@ export type LightboxSliderProps = {
 				breakpoints?: SwiperOptions['breakpoints'];
 		  };
 	/**
+	 * The status of the Lightbox popup.
+	 */
+	isOpen: boolean;
+	/**
 	 * The items to render in the slider.
 	 */
 	items: LightboxSliderItemType[];
@@ -73,6 +77,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			className = '',
 			thumbnails,
 			items,
+			isOpen,
 		}: LightboxSliderProps,
 		forwardedRef,
 	) {
@@ -129,6 +134,12 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			setIsPlaying(false);
 		}, [activeIndex]);
 
+		useEffect(()=> {
+			if (!isOpen) {
+				setResetVideo(true);
+			}
+		}, [isOpen]);
+
 		function handleUpdateReset(bool:boolean) {
 			setResetVideo(bool);
 		}
@@ -145,7 +156,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 				}
 			}
 
-			if (activeElement && id === activeElement.dataset.key) {
+			if (isOpen && activeElement && id === activeElement.dataset.key) {
 				return isPlaying;
 			}
 			return false;

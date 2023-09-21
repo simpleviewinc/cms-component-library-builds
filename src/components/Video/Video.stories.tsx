@@ -1,6 +1,7 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
-import Video, { VideoProps } from './Video';
+import Video from './Video';
+import { VideoProps } from './VideoPlayer';
 
 export default {
 	title: 'Components/UI/Patterns/Video',
