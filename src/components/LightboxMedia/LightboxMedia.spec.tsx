@@ -16,6 +16,11 @@ jest.mock('react', () => ({
 	useEffect: jest.fn(),
 }));
 
+jest.mock('next/dynamic', () => () => {
+	const DynamicComponent = () => <div data-testid='test-video'>Mocked Dynamic Component</div>;
+  return DynamicComponent;
+});
+
 export type DemoProps = {
 	type: 'slider' | 'video' | 'image';
 	media?:
@@ -90,9 +95,8 @@ describe('LightboxMedia', () => {
 				}}
 			/>,
 		);
-		const videoComponent = screen.getByTestId('lightbox-media');
 
-		const videoElement = videoComponent.querySelector('.video');
+		const videoElement = screen.getByTestId('test-video');
 		expect(videoElement).toBeInTheDocument();
 
 		const renderedCaption = screen.getByText(testCaption);

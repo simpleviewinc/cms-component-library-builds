@@ -3,7 +3,8 @@
 // import ReactPlayer from 'react-player';
 import React from 'react';
 import { render } from '@testing-library/react';
-import Video, { VideoProps } from '../Video';
+import Video from '../Video';
+import { VideoProps } from '../VideoPlayer';
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -133,6 +134,22 @@ describe('Mock Video', () => {
 			expect.objectContaining({
 				source: videos.loop,
 				thumbnail,
+			}),
+		);
+	});
+
+	it('will reset the video to the beginning', () => {
+		render(
+			<Video
+				source={videos.loop}
+				reset
+			/>,
+		);
+
+		expect(mockComponent).toHaveBeenCalledWith(
+			expect.objectContaining({
+				source: videos.loop,
+				reset: true
 			}),
 		);
 	});

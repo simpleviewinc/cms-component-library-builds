@@ -1,4 +1,4 @@
 import Video from './Video';
 
-export type { VideoProps } from './Video';
+export type { VideoProps } from './VideoPlayer';
 export default Video;

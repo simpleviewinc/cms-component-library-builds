@@ -8,9 +8,10 @@ import { mediaGallery } from '../../utils/test-data';
 export type DemoProps = {
 	source: string;
 	caption?: string;
+	isPlaying?: boolean;
 };
 
-const Demo = ({ source, caption = '' }: DemoProps) => {
+const Demo = ({ source, caption = '', isPlaying = false }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	return (
@@ -51,6 +52,7 @@ const Demo = ({ source, caption = '' }: DemoProps) => {
 				<LightboxVideo
 					source={source}
 					caption={caption}
+					isPlaying={isPlaying}
 				/>
 			</Lightbox>
 		</>

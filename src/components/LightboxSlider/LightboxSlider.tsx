@@ -80,6 +80,8 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			SwiperType | undefined
 		>(undefined);
 		const [activeIndex, setActiveIndex] = useState(0);
+		const [isPlaying, setIsPlaying] = useState(false);
+		const [resetVideo, setResetVideo] = useState(false);
 
 		const swiperRef = useRef<SwiperType>();
 		const swiperThumbnailRef = useRef<SwiperType>();
@@ -120,10 +122,37 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			//    https://github.com/leecade/react-native-swiper/issues/527
 			// -> this forces index to 0 only on component mount, which is correct behavior
 			setActiveIndex(0);
+			setResetVideo(false);
 		}, []);
 
+		useEffect(() => {
+			setIsPlaying(false);
+		}, [activeIndex]);
+
+		function handleUpdateReset(bool:boolean) {
+			setResetVideo(bool);
+		}
+
+		function checkIfPlaying(id:string) {
+			const sliderElements = swiperRef.current?.wrapperEl.children as HTMLCollectionOf<HTMLDivElement>;
+			let activeElement: HTMLDivElement | undefined;
+
+			for (let i = 0; i < sliderElements?.length; i++) {
+				const el = sliderElements[i];
+				if (el.classList.contains('swiper-slide-active') && !el.classList.contains('swiper-slide-duplicate')) {
+					activeElement = el;
+					break;
+				}
+			}
+
+			if (activeElement && id === activeElement.dataset.key) {
+				return isPlaying;
+			}
+			return false;
+		}
+
 		function resolveSliderItemComponent(
-			item: LightboxSliderItemType,
+			item: LightboxSliderItemType
 		) {
 			switch (item.type) {
 				case 'image':
@@ -141,11 +170,16 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					);
 				case 'video':
 					return (
-						<SwiperSlide key={item._id}>
+						<SwiperSlide key={item._id} data-key={item._id}>
 							<LightboxVideo
 								key={item._id}
 								source={item.source}
 								caption={item.caption}
+								isPlaying={checkIfPlaying(item._id)}
+								onPlay={() => setIsPlaying(true)}
+								onPause={() => setIsPlaying(false)}
+								reset={resetVideo}
+								handleReset={(bool)=>handleUpdateReset(bool)}
 							/>
 						</SwiperSlide>
 					);
@@ -215,6 +249,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 						onActiveIndexChange={(swiper) => {
 							setActiveIndex(swiper.realIndex);
 						}}
+						onSlideChange={() => {setResetVideo(true);}}
 						loop
 						slidesPerView={
 							thumbnails?.length ? 1 : slidesToShow
