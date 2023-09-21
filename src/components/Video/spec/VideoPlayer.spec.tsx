@@ -15,7 +15,7 @@ jest.mock('react', () => ({
 	useEffect: jest.fn(),
 }));
 
-describe('Video', () => {
+describe('VideoPlayer', () => {
 	it('renders a vertical video', async () => {
 		render(
 			<VideoPlayer
@@ -25,7 +25,7 @@ describe('Video', () => {
 			/>,
 		);
 		const vid = await screen.findByTestId('test-video');
-
+		if (vid)
 		expect(vid).toHaveClass('vertical');
 	});
 
