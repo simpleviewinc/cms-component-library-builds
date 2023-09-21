@@ -31,12 +31,22 @@ export type LightboxVideoProps = {
 	/**
 	 * Calls a function to change the value of reset.
 	 */
-	handleReset?: (bool:boolean) => void;
+	handleReset?: (bool: boolean) => void;
 } & SVComponent;
 
 const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 	function LightboxVideo(
-		{ source, caption = '', isPlaying = false, onPlay, onPause, reset, handleReset, className = '', ...props },
+		{
+			source,
+			caption = '',
+			isPlaying = false,
+			onPlay,
+			onPause,
+			reset,
+			handleReset,
+			className = '',
+			...props
+		},
 		ref,
 	) {
 		return (

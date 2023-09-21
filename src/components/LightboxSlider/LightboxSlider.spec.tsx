@@ -25,7 +25,12 @@ const numberOfSlides = mappedLightboxSliderItems.length;
 
 describe('LightboxSlider', () => {
 	it('should render all children', () => {
-		render(<LightboxSlider isOpen items={mappedLightboxSliderItems} />);
+		render(
+			<LightboxSlider
+				isOpen
+				items={mappedLightboxSliderItems}
+			/>,
+		);
 		// using caption to count
 		const expectedContents = mappedLightboxSliderItems.map(
 			(item) => item.caption,
@@ -38,7 +43,12 @@ describe('LightboxSlider', () => {
 	});
 
 	it('should not show dots if disabled', () => {
-		render(<LightboxSlider isOpen items={mappedLightboxSliderItems} />);
+		render(
+			<LightboxSlider
+				isOpen
+				items={mappedLightboxSliderItems}
+			/>,
+		);
 
 		const buttons = screen.queryAllByRole('button', {
 			name: /Jump to slide \d/i,
@@ -82,7 +92,12 @@ describe('LightboxSlider', () => {
 	});
 
 	it('should not render thumbnails if none provided', () => {
-		render(<LightboxSlider isOpen items={mappedLightboxSliderItems} />);
+		render(
+			<LightboxSlider
+				isOpen
+				items={mappedLightboxSliderItems}
+			/>,
+		);
 
 		expect(screen.queryByTestId('thumbnail')).toBeNull();
 	});

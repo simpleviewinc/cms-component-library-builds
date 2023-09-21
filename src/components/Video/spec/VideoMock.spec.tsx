@@ -149,7 +149,7 @@ describe('Mock Video', () => {
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({
 				source: videos.loop,
-				reset: true
+				reset: true,
 			}),
 		);
 	});

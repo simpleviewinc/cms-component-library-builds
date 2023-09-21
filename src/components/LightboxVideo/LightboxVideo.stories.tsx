@@ -11,7 +11,11 @@ export type DemoProps = {
 	isPlaying?: boolean;
 };
 
-const Demo = ({ source, caption = '', isPlaying = false }: DemoProps) => {
+const Demo = ({
+	source,
+	caption = '',
+	isPlaying = false,
+}: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState(false);
 
 	return (

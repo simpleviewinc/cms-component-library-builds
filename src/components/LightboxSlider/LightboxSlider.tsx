@@ -134,36 +134,44 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			setIsPlaying(false);
 		}, [activeIndex]);
 
-		useEffect(()=> {
+		useEffect(() => {
 			if (!isOpen) {
 				setResetVideo(true);
 			}
 		}, [isOpen]);
 
-		function handleUpdateReset(bool:boolean) {
+		function handleUpdateReset(bool: boolean) {
 			setResetVideo(bool);
 		}
 
-		function checkIfPlaying(id:string) {
-			const sliderElements = swiperRef.current?.wrapperEl.children as HTMLCollectionOf<HTMLDivElement>;
+		function checkIfPlaying(id: string) {
+			const sliderElements = swiperRef.current?.wrapperEl
+				.children as HTMLCollectionOf<HTMLDivElement>;
 			let activeElement: HTMLDivElement | undefined;
 
 			for (let i = 0; i < sliderElements?.length; i++) {
 				const el = sliderElements[i];
-				if (el.classList.contains('swiper-slide-active') && !el.classList.contains('swiper-slide-duplicate')) {
+				if (
+					el.classList.contains('swiper-slide-active') &&
+					!el.classList.contains('swiper-slide-duplicate')
+				) {
 					activeElement = el;
 					break;
 				}
 			}
 
-			if (isOpen && activeElement && id === activeElement.dataset.key) {
+			if (
+				isOpen &&
+				activeElement &&
+				id === activeElement.dataset.key
+			) {
 				return isPlaying;
 			}
 			return false;
 		}
 
 		function resolveSliderItemComponent(
-			item: LightboxSliderItemType
+			item: LightboxSliderItemType,
 		) {
 			switch (item.type) {
 				case 'image':
@@ -181,7 +189,10 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					);
 				case 'video':
 					return (
-						<SwiperSlide key={item._id} data-key={item._id}>
+						<SwiperSlide
+							key={item._id}
+							data-key={item._id}
+						>
 							<LightboxVideo
 								key={item._id}
 								source={item.source}
@@ -190,7 +201,9 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								onPlay={() => setIsPlaying(true)}
 								onPause={() => setIsPlaying(false)}
 								reset={resetVideo}
-								handleReset={(bool)=>handleUpdateReset(bool)}
+								handleReset={(bool) =>
+									handleUpdateReset(bool)
+								}
 							/>
 						</SwiperSlide>
 					);
@@ -260,7 +273,9 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 						onActiveIndexChange={(swiper) => {
 							setActiveIndex(swiper.realIndex);
 						}}
-						onSlideChange={() => {setResetVideo(true);}}
+						onSlideChange={() => {
+							setResetVideo(true);
+						}}
 						loop
 						slidesPerView={
 							thumbnails?.length ? 1 : slidesToShow

@@ -17,8 +17,10 @@ jest.mock('react', () => ({
 }));
 
 jest.mock('next/dynamic', () => () => {
-	const DynamicComponent = () => <div data-testid='test-video'>Mocked Dynamic Component</div>;
-  return DynamicComponent;
+	const DynamicComponent = () => (
+		<div data-testid='test-video'>Mocked Dynamic Component</div>
+	);
+	return DynamicComponent;
 });
 
 export type DemoProps = {
@@ -144,7 +146,7 @@ describe('LightboxMedia', () => {
 				media={{
 					items: mappedTestSliderItems,
 					showDots: true,
-					isOpen: true
+					isOpen: true,
 				}}
 			/>,
 		);

@@ -10,15 +10,15 @@ const videos = {
 };
 
 jest.mock('next/dynamic', () => () => {
-	const DynamicComponent = () => <div data-testid='test-video'>Mocked Dynamic Component</div>;
-  return DynamicComponent;
+	const DynamicComponent = () => (
+		<div data-testid='test-video'>Mocked Dynamic Component</div>
+	);
+	return DynamicComponent;
 });
 
 describe('Video', () => {
 	it('renders a dynamically loaded video', () => {
-		render(
-			<Video source={videos.loop}/>
-		);
+		render(<Video source={videos.loop} />);
 		const vid = screen.getByTestId('test-video');
 
 		expect(vid).toBeInTheDocument();

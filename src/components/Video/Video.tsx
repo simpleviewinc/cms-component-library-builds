@@ -8,25 +8,24 @@ const VideoPlayer = dynamic(() => import('./VideoPlayer'), {
 	ssr: false,
 });
 
-const Video = forwardRef<HTMLDivElement, VideoProps>(function DynamicVideo(
-	{
-		vertical,
-		className = '',
-		...props
+const Video = forwardRef<HTMLDivElement, VideoProps>(
+	function DynamicVideo({ vertical, className = '', ...props }, ref) {
+		const classes = getClasses({
+			classes: [
+				'video',
+				vertical ? 'vertical' : '',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
+		return (
+			<VideoPlayer
+				className={classes}
+				ref={ref}
+				{...props}
+			/>
+		);
 	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'video',
-			vertical ? 'vertical' : '',
-			...className.trim().split(' '),
-		],
-		cssModules: [styles],
-	});
-	return (
-		<VideoPlayer className={classes} ref={ref} {...props} />
-	);
-});
+);
 
 export default Video;
