@@ -144,6 +144,7 @@ describe('LightboxMedia', () => {
 				media={{
 					items: mappedTestSliderItems,
 					showDots: true,
+					isOpen: true
 				}}
 			/>,
 		);
