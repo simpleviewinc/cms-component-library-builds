@@ -82,7 +82,7 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 	) {
 		const classes = getClasses({
 			classes: [
-				'video',
+				'video-player',
 				vertical ? 'vertical' : '',
 				...className.trim().split(' '),
 			],
