@@ -25,7 +25,7 @@ const Demo = ({
 	type = 'image',
 	media = { defaultSource: { imageUrl: '' } },
 }: DemoProps) => {
-	const [lightBoxOpen, setLightBoxOpen] = useState(false);
+	const [lightBoxOpen, setLightBoxOpen] = useState<boolean | boolean[]>(false);
 
 	return (
 		<>

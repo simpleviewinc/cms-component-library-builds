@@ -29,11 +29,11 @@ export type LightboxMediaProps = {
 	/**
 	 * A variable to track if the Lightbox is open.
 	 */
-	isOpen: boolean;
+	isOpen: boolean | boolean[];
 	/**
 	 * A function that changes the state of isOpen based on a user event like a click..
 	 */
-	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+	setIsOpen: React.Dispatch<React.SetStateAction<boolean | boolean[]>>;
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 

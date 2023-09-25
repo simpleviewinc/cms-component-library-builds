@@ -11,8 +11,8 @@ import Button from '../Button';
 import styles from './Lightbox.module.css';
 
 export type LightboxProps = {
-	isOpen: boolean;
-	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+	isOpen: boolean | boolean[];
+	setIsOpen: React.Dispatch<React.SetStateAction<boolean | boolean[]>>;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDialogElement>;
 
@@ -43,6 +43,14 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				if (isOpen) {
 					instanceRef.current?.showModal();
 					document.addEventListener('keydown', handleKeyDown);
+
+					if (Array.isArray(isOpen)) {
+						// Focus the close button when the dialog is opened
+						const closeButton = instanceRef.current?.querySelector('button[aria-label="Close Modal Button"]');
+						if (closeButton instanceof HTMLElement && closeButton.focus) {
+							closeButton.focus();
+						}
+					};
 				} else {
 					instanceRef.current?.close();
 					document.removeEventListener(

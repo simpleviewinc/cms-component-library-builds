@@ -7,7 +7,7 @@ import { mediaGallery } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
 
 const Demo = ({ children }: SVComponentWithChildren) => {
-	const [isOpen, setIsOpen] = useState(false);
+	const [isOpen, setIsOpen] = useState<boolean  | boolean[]>(false);
 
 	return (
 		<>
