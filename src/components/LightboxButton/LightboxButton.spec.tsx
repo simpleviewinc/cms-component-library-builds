@@ -1,10 +1,7 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen, fireEvent } from '@testing-library/react';
-// import userEvent from '@testing-library/user-event';
-// import { SVComponentWithChildren } from '../../types/shared';
 import LightboxButton from './LightboxButton';
-// import Lightbox from '../Lightbox';
 
 describe('LightboxButton', () => {
 	it('should open the lightbox when clicked', () => {
@@ -37,7 +34,7 @@ describe('LightboxButton', () => {
 		const button = screen.getByText('Open Lightbox');
 		fireEvent.keyDown(button, { key: 'Enter' });
 
-		expect(setIsOpen).toHaveBeenCalledWith(true);
+		expect(setIsOpen).toHaveBeenCalledWith([true, true]);
 	});
 
 	it('should open the lightbox when Space key is pressed', () => {
@@ -54,6 +51,6 @@ describe('LightboxButton', () => {
 		const button = screen.getByText('Open Lightbox');
 		fireEvent.keyDown(button, { key: 'Space' });
 
-		expect(setIsOpen).toHaveBeenCalledWith(true);
+		expect(setIsOpen).toHaveBeenCalledWith([true, true]);
 	});
 });

@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
+import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import {
 	mediaGallery,
@@ -40,19 +41,17 @@ describe('LightboxMedia', () => {
 						margin: '5%',
 					}}
 				>
-					<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
-					<Image
-						onClick={() => setLightBoxOpen(true)}
-						tabIndex={0}
-						onKeyDown={(event) =>
-							(event.key === 'Enter' ||
-								event.key === 'Space') &&
-							setLightBoxOpen(true)
-						}
-						defaultSource={{
-							imageUrl: mediaGallery.asset.thumbnail,
-						}}
-					/>
+					<LightboxButton
+						isOpen={lightBoxOpen}
+						setIsOpen={setLightBoxOpen}
+					>
+						<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
+						<Image
+							defaultSource={{
+								imageUrl: mediaGallery.asset.thumbnail,
+							}}
+						/>
+					</LightboxButton>
 				</div>
 				<LightboxMedia
 					isOpen={lightBoxOpen}
