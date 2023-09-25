@@ -19,7 +19,7 @@ jest.mock('react', () => ({
 // Fix Segmentation Fault when using 'react-player/lazy' in tests
 // Learn more: https://github.com/cookpete/react-player/issues/1391
 jest.mock('react-player/lazy', () => {
-  return jest.requireActual('react-player');
+	return jest.requireActual('react-player');
 });
 
 describe('VideoPlayer', () => {
@@ -32,8 +32,7 @@ describe('VideoPlayer', () => {
 			/>,
 		);
 		const vid = await screen.findByTestId('test-video');
-		if (vid)
-		expect(vid).toHaveClass('vertical');
+		if (vid) expect(vid).toHaveClass('vertical');
 	});
 
 	it('can play a YouTube video', () => {
