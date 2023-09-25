@@ -8,7 +8,6 @@
 	border: none;
 	background-color: var(--stone-11);
 	border-radius: 0;
-	cursor: pointer;
 }
 
 :where(.modal *:fullscreen) {
@@ -23,6 +22,7 @@
 }
 
 :where(dialog.modal[open]) {
+	cursor: pointer;
 	height: unset;
 	opacity: 1;
 	pointer-events: all;
