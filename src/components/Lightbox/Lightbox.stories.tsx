@@ -9,7 +9,9 @@ import { mediaGallery } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
 
 const Demo = ({ children }: SVComponentWithChildren) => {
-	const [lightBoxOpen, setLightBoxOpen] = useState<boolean | boolean[]>(false);
+	const [lightBoxOpen, setLightBoxOpen] = useState<
+		boolean | boolean[]
+	>(false);
 
 	return (
 		<>

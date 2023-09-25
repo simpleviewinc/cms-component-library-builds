@@ -30,7 +30,9 @@ describe('LightboxMedia', () => {
 		type = 'image',
 		media = { defaultSource: { imageUrl: '' } },
 	}: DemoProps) => {
-		const [lightBoxOpen, setLightBoxOpen] = useState<boolean | boolean[]>(false);
+		const [lightBoxOpen, setLightBoxOpen] = useState<
+			boolean | boolean[]
+		>(false);
 		return (
 			<>
 				<div

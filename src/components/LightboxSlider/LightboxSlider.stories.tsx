@@ -27,7 +27,9 @@ const Demo = ({
 	thumbnails,
 	thumbnailSlidesPerView = 3,
 }: DemoProps) => {
-	const [lightBoxOpen, setLightBoxOpen] = useState<boolean | boolean[]>(false);
+	const [lightBoxOpen, setLightBoxOpen] = useState<
+		boolean | boolean[]
+	>(false);
 
 	if (items === undefined) {
 		return <div>No items to show.</div>;

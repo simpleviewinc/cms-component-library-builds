@@ -12,7 +12,9 @@ export type DemoProps = {
 };
 
 const Demo = ({ source, caption = '' }: DemoProps) => {
-	const [lightBoxOpen, setLightBoxOpen] = useState<boolean | boolean[]>(false);
+	const [lightBoxOpen, setLightBoxOpen] = useState<
+		boolean | boolean[]
+	>(false);
 
 	return (
 		<>
