@@ -99,6 +99,7 @@ export const WithIcons: ComponentStory<typeof Button> = (args) => {
 		<div
 			style={{
 				display: 'flex',
+				flexWrap: 'wrap',
 				gap: '20px',
 				alignItems: 'center',
 			}}
