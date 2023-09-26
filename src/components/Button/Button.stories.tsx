@@ -123,6 +123,20 @@ export const WithIcons: ComponentStory<typeof Button> = (args) => {
 			>
 				Start & End
 			</Button>
+			<Button
+				{...args}
+				startIcon={{ appearance: 'thin', name: 'caret-left' }}
+				endIcon={{ appearance: 'thin', name: 'caret-right' }}
+			>
+				Starting & Ending
+			</Button>
+			<Button
+				{...args}
+				startIcon={{ appearance: 'thin', name: 'caret-left' }}
+				endIcon={{ appearance: 'thin', name: 'caret-right' }}
+			>
+				VeryLongButtonTitle
+			</Button>
 		</div>
 	);
 };

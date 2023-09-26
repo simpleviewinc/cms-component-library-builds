@@ -87,6 +87,14 @@
 }
 
 :where(
+		.btn:not(.btn-link, .btn-inherit).btn-small span,
+		.link:not(.btn-link, .btn-inherit).btn-small span
+	) {
+	/* tbd - added to prevent buttons with longer text from wrapping */
+	white-space: nowrap;
+}
+
+:where(
 		.btn:not(.btn-link, .btn-inherit).btn-medium,
 		.link:not(.btn-link, .btn-inherit).btn-medium
 	) {
