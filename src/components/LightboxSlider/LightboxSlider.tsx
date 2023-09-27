@@ -60,6 +60,10 @@ export type LightboxSliderProps = {
 	 * The items to render in the slider.
 	 */
 	items: LightboxSliderItemType[];
+	/**
+	 * A variable to track if the Lightbox is open.
+	 */
+	isOpen: boolean | boolean [];
 } & SVComponentWithChildren;
 
 const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
@@ -73,6 +77,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			className = '',
 			thumbnails,
 			items,
+			isOpen,
 		}: LightboxSliderProps,
 		forwardedRef,
 	) {
@@ -121,6 +126,13 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			// -> this forces index to 0 only on component mount, which is correct behavior
 			setActiveIndex(0);
 		}, []);
+
+		useEffect(() => {
+			if (!isOpen) {
+				swiperRef?.current?.slideTo(1);
+				swiperThumbnailRef?.current?.slideTo(1);
+			}
+		}, [isOpen, swiperRef, swiperThumbnailRef]);
 
 		function resolveSliderItemComponent(
 			item: LightboxSliderItemType,

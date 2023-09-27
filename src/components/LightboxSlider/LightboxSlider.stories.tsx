@@ -65,6 +65,7 @@ const Demo = ({
 					thumbnails={thumbnails}
 					thumbnailSlidesPerView={thumbnailSlidesPerView}
 					showDots={showDots}
+					isOpen={lightBoxOpen}
 					items={items.map((item) => ({
 						_id: item._id,
 						source:

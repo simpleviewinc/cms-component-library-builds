@@ -121,5 +121,6 @@ WithSlider.args = {
 	media: {
 		items: mappedSliderItems,
 		showDots: true,
+		isOpen: true
 	},
 };
