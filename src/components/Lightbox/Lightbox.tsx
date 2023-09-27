@@ -3,7 +3,7 @@ import React, {
 	useRef,
 	forwardRef,
 	useCallback,
-	ReactElement
+	ReactElement,
 } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
@@ -31,14 +31,14 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
-			let LightboxSliderChildProps: { isOpen: boolean | boolean[] };
+		let LightboxSliderChildProps: { isOpen: boolean | boolean[] };
 
-			// Determine if the specific child component is present
-			React.Children.forEach(children, (child) => {
-				if ((child as ReactElement).type === LightboxSlider) {
-					LightboxSliderChildProps = { isOpen };
-				}
-			});
+		// Determine if the specific child component is present
+		React.Children.forEach(children, (child) => {
+			if ((child as ReactElement).type === LightboxSlider) {
+				LightboxSliderChildProps = { isOpen };
+			}
+		});
 
 		const handleKeyDown = useCallback(
 			(event: KeyboardEvent) => {
@@ -162,8 +162,14 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 							onClick={(event) => event.stopPropagation()}
 						>
 							{React.Children.map(children, (child) => {
-								if ((child as ReactElement).type === LightboxSlider) {
-									return React.cloneElement(child as ReactElement, LightboxSliderChildProps);
+								if (
+									(child as ReactElement).type ===
+									LightboxSlider
+								) {
+									return React.cloneElement(
+										child as ReactElement,
+										LightboxSliderChildProps,
+									);
 								}
 								return child;
 							})}

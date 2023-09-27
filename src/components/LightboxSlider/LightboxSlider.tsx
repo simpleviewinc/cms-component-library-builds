@@ -63,7 +63,7 @@ export type LightboxSliderProps = {
 	/**
 	 * A variable to track if the Lightbox is open.
 	 */
-	isOpen: boolean | boolean [];
+	isOpen: boolean | boolean[];
 } & SVComponentWithChildren;
 
 const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
