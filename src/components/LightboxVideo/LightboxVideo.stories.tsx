@@ -57,6 +57,7 @@ const Demo = ({
 					source={source}
 					caption={caption}
 					isPlaying={isPlaying}
+					isOpen={lightBoxOpen}
 				/>
 			</Lightbox>
 		</>
