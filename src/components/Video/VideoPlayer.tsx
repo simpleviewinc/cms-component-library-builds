@@ -95,7 +95,8 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 				iconAppearance='solid'
 			/>
 		);
-
+		const defaultVideoSource = source;
+		const [videoUrl, setVideoUrl] = useState(source);
 		const [playingStatus, setPlayingStatus] = useState(false);
 		const playerRef = useRef<ReactPlayer>(null);
 
@@ -112,12 +113,15 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 		useEffect(() => {
 			if (playerRef.current && reset === true) {
 				playerRef.current.seekTo(0);
-
+				setVideoUrl('');
 				if (handleReset) {
 					handleReset(false);
 				}
 			}
-		}, [reset, playerRef, handleReset]);
+			if (playerRef.current && reset === false) {
+				setVideoUrl(defaultVideoSource);
+			}
+		}, [reset, playerRef, handleReset, defaultVideoSource]);
 
 		return (
 			<div
@@ -128,7 +132,7 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 				<ReactPlayer
 					ref={playerRef}
 					className={styles['video-player']}
-					url={source}
+					url={videoUrl}
 					controls={controls}
 					muted={autoplay ? true : muted}
 					volume={1}

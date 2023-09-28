@@ -204,6 +204,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								handleReset={(bool) =>
 									handleUpdateReset(bool)
 								}
+								isOpen={isOpen}
 							/>
 						</SwiperSlide>
 					);
