@@ -94,6 +94,7 @@ describe('LightboxMedia', () => {
 				media={{
 					source: testSource,
 					caption: testCaption,
+					isOpen: true
 				}}
 			/>,
 		);

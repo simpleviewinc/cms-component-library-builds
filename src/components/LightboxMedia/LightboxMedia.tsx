@@ -58,7 +58,7 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 				case 'video':
 					return (
 						<LightboxVideo
-							{...(media as LightboxVideoProps)} isOpen
+							{...(media as LightboxVideoProps)}
 						/>
 					);
 				case 'image':
