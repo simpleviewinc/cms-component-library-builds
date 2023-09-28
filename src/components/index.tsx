@@ -105,3 +105,6 @@ export * from './Tile';
 
 export { default as Video } from './Video';
 export * from './Video';
+
+export { default as ErrorBoundary } from './ErrorBoundary';
+export * from './ErrorBoundary';
