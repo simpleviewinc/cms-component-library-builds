@@ -12,7 +12,9 @@ jest.mock('react', () => ({
 
 describe('Lightbox', () => {
 	const Demo = ({ children }: SVComponentWithChildren) => {
-		const [lightBoxOpen, setLightBoxOpen] = useState(false);
+		const [lightBoxOpen, setLightBoxOpen] = useState<
+			boolean | boolean[]
+		>(false);
 		return (
 			<>
 				<div
