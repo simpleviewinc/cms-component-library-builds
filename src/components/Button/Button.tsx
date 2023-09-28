@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-
+import Icon, { IconProps } from '../Icon';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Button.module.css';
@@ -24,11 +24,11 @@ export type ButtonProps = {
 	/**
 	 * Takes an HTML element or React Element that renders out an icon and prepends it to the `children`.
 	 */
-	startIcon?: React.ReactElement;
+	startIcon?: IconProps;
 	/**
 	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
 	 */
-	endIcon?: React.ReactElement;
+	endIcon?: IconProps;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -66,9 +66,19 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				className={classes}
 				{...props}
 			>
-				{startIcon}
+				{startIcon && (
+					<Icon
+						name={startIcon.name}
+						appearance={startIcon.appearance}
+					/>
+				)}
 				<span>{children}</span>
-				{endIcon}
+				{endIcon && (
+					<Icon
+						name={endIcon.name}
+						appearance={endIcon.appearance}
+					/>
+				)}
 			</button>
 		);
 	},
