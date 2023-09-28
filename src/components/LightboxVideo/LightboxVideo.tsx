@@ -61,19 +61,19 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 
 		function defaultOnPause() {
 			setIsVideoPlaying(false);
-		};
+		}
 
 		const onPauseFunction = onPause || defaultOnPause;
 
 		function defaultOnPlay() {
 			setIsVideoPlaying(true);
-		};
+		}
 
 		const onPlayFunction = onPlay || defaultOnPlay;
 
-		function defaultReset(bool:boolean) {
+		function defaultReset(bool: boolean) {
 			setResetVideo(bool);
-		};
+		}
 
 		const onResetFunction = handleReset || defaultReset;
 
@@ -90,7 +90,7 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 			}
 		}, [isVideoPlaying, isOpen]);
 
-		useEffect(()=> {
+		useEffect(() => {
 			if (!isOpen && hasBeenPlayed) {
 				onPauseFunction();
 				onResetFunction(true);

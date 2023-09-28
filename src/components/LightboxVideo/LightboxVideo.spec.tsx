@@ -23,7 +23,8 @@ describe('LightboxVideo', () => {
 		render(
 			<LightboxVideo
 				source=''
-				caption={testCaption}isOpen
+				caption={testCaption}
+				isOpen
 			/>,
 		);
 
@@ -38,7 +39,8 @@ describe('LightboxVideo', () => {
 		render(
 			<LightboxVideo
 				source=''
-				className={testClassName}isOpen
+				className={testClassName}
+				isOpen
 				data-testid={testId}
 			/>,
 		);
@@ -49,7 +51,12 @@ describe('LightboxVideo', () => {
 
 	it('passes the source prop to the Video component', () => {
 		const testSource = 'https://youtu.be/UYvYYGDJ8Ko';
-		render(<LightboxVideo source={testSource} isOpen/>);
+		render(
+			<LightboxVideo
+				source={testSource}
+				isOpen
+			/>,
+		);
 
 		expect(mockComponent).toHaveBeenCalledWith(
 			expect.objectContaining({

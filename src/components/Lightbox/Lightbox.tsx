@@ -3,7 +3,7 @@ import React, {
 	useRef,
 	forwardRef,
 	useCallback,
-	ReactElement
+	ReactElement,
 } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
@@ -34,7 +34,10 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 
 		// Determine if the specific child component is present
 		React.Children.forEach(children, (child) => {
-			if ((child as ReactElement).type === LightboxSlider || (child as ReactElement).type === LightboxVideo) {
+			if (
+				(child as ReactElement).type === LightboxSlider ||
+				(child as ReactElement).type === LightboxVideo
+			) {
 				LightboxIsOpenProps = { isOpen };
 			}
 		});
@@ -149,8 +152,9 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 							{React.Children.map(children, (child) => {
 								if (
 									(child as ReactElement).type ===
-									LightboxSlider || (child as ReactElement).type ===
-									LightboxVideo
+										LightboxSlider ||
+									(child as ReactElement).type ===
+										LightboxVideo
 								) {
 									return React.cloneElement(
 										child as ReactElement,
