@@ -131,13 +131,13 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}, []);
 
 		useEffect(() => {
-      if (!isOpen) {
+			if (!isOpen) {
 				swiperRef?.current?.slideTo(1);
 				swiperThumbnailRef?.current?.slideTo(1);
 			}
 		}, [isOpen, swiperRef, swiperThumbnailRef]);
 
-    useEffect(() => {
+		useEffect(() => {
 			setIsPlaying(false);
 		}, [activeIndex]);
 
