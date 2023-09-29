@@ -35,7 +35,7 @@ export type LightboxVideoProps = {
 	/**
 	 * The status of the Lightbox popup.
 	 */
-	isOpen: boolean;
+	isOpen: boolean | boolean[];
 } & SVComponent;
 
 const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(

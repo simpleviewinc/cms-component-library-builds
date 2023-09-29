@@ -62,7 +62,6 @@ describe('LightboxSlider', () => {
 				isOpen
 				items={mappedLightboxSliderItems}
 				showDots
-				isOpen
 			/>,
 		);
 
@@ -86,7 +85,6 @@ describe('LightboxSlider', () => {
 				isOpen
 				items={mappedLightboxSliderItems}
 				thumbnails={thumbnails}
-				isOpen
 			/>,
 		);
 
