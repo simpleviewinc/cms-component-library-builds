@@ -96,6 +96,7 @@ WithSingleVideo.args = {
 	media: {
 		source: 'https://youtu.be/UYvYYGDJ8Ko',
 		caption: 'Test caption',
+		isOpen: true,
 	},
 };
 

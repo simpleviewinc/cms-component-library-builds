@@ -57,13 +57,13 @@ export type LightboxSliderProps = {
 				breakpoints?: SwiperOptions['breakpoints'];
 		  };
 	/**
+	 * The status of the Lightbox popup.
+	 */
+	isOpen: boolean | boolean[];
+	/**
 	 * The items to render in the slider.
 	 */
 	items: LightboxSliderItemType[];
-	/**
-	 * A variable to track if the Lightbox is open.
-	 */
-	isOpen: boolean | boolean[];
 } & SVComponentWithChildren;
 
 const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
@@ -85,6 +85,8 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			SwiperType | undefined
 		>(undefined);
 		const [activeIndex, setActiveIndex] = useState(0);
+		const [isPlaying, setIsPlaying] = useState(false);
+		const [resetVideo, setResetVideo] = useState(false);
 
 		const swiperRef = useRef<SwiperType>();
 		const swiperThumbnailRef = useRef<SwiperType>();
@@ -125,6 +127,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			//    https://github.com/leecade/react-native-swiper/issues/527
 			// -> this forces index to 0 only on component mount, which is correct behavior
 			setActiveIndex(0);
+			setResetVideo(false);
 		}, []);
 
 		useEffect(() => {
@@ -133,6 +136,46 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 				swiperThumbnailRef?.current?.slideTo(1);
 			}
 		}, [isOpen, swiperRef, swiperThumbnailRef]);
+
+		useEffect(() => {
+			setIsPlaying(false);
+		}, [activeIndex]);
+
+		useEffect(() => {
+			if (!isOpen) {
+				setResetVideo(true);
+			}
+		}, [isOpen]);
+
+		function handleUpdateReset(bool: boolean) {
+			setResetVideo(bool);
+		}
+
+		function checkIfPlaying(id: string) {
+			const sliderElements = swiperRef.current?.wrapperEl
+				.children as HTMLCollectionOf<HTMLDivElement>;
+			let activeElement: HTMLDivElement | undefined;
+
+			for (let i = 0; i < sliderElements?.length; i++) {
+				const el = sliderElements[i];
+				if (
+					el.classList.contains('swiper-slide-active') &&
+					!el.classList.contains('swiper-slide-duplicate')
+				) {
+					activeElement = el;
+					break;
+				}
+			}
+
+			if (
+				isOpen &&
+				activeElement &&
+				id === activeElement.dataset.key
+			) {
+				return isPlaying;
+			}
+			return false;
+		}
 
 		function resolveSliderItemComponent(
 			item: LightboxSliderItemType,
@@ -153,11 +196,22 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					);
 				case 'video':
 					return (
-						<SwiperSlide key={item._id}>
+						<SwiperSlide
+							key={item._id}
+							data-key={item._id}
+						>
 							<LightboxVideo
 								key={item._id}
 								source={item.source}
 								caption={item.caption}
+								isPlaying={checkIfPlaying(item._id)}
+								onPlay={() => setIsPlaying(true)}
+								onPause={() => setIsPlaying(false)}
+								reset={resetVideo}
+								handleReset={(bool) =>
+									handleUpdateReset(bool)
+								}
+								isOpen={isOpen}
 							/>
 						</SwiperSlide>
 					);
@@ -226,6 +280,9 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 						}}
 						onActiveIndexChange={(swiper) => {
 							setActiveIndex(swiper.realIndex);
+						}}
+						onSlideChange={() => {
+							setResetVideo(true);
 						}}
 						loop
 						slidesPerView={

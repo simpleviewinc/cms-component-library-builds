@@ -59,9 +59,9 @@ describe('LightboxSlider', () => {
 	it('should show dots if enabled', async () => {
 		render(
 			<LightboxSlider
+				isOpen
 				items={mappedLightboxSliderItems}
 				showDots
-				isOpen
 			/>,
 		);
 
@@ -82,9 +82,9 @@ describe('LightboxSlider', () => {
 
 		render(
 			<LightboxSlider
+				isOpen
 				items={mappedLightboxSliderItems}
 				thumbnails={thumbnails}
-				isOpen
 			/>,
 		);
 

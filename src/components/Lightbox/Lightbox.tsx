@@ -10,6 +10,7 @@ import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
 import Button from '../Button';
 import LightboxSlider from '../LightboxSlider';
+import LightboxVideo from '../LightboxVideo';
 import styles from './Lightbox.module.css';
 
 export type LightboxProps = {
@@ -31,12 +32,15 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
-		let LightboxSliderChildProps: { isOpen: boolean | boolean[] };
+		let LightboxIsOpenProps: { isOpen: boolean | boolean[] };
 
 		// Determine if the specific child component is present
 		React.Children.forEach(children, (child) => {
-			if ((child as ReactElement).type === LightboxSlider) {
-				LightboxSliderChildProps = { isOpen };
+			if (
+				(child as ReactElement).type === LightboxSlider ||
+				(child as ReactElement).type === LightboxVideo
+			) {
+				LightboxIsOpenProps = { isOpen };
 			}
 		});
 
@@ -164,11 +168,13 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 							{React.Children.map(children, (child) => {
 								if (
 									(child as ReactElement).type ===
-									LightboxSlider
+										LightboxSlider ||
+									(child as ReactElement).type ===
+										LightboxVideo
 								) {
 									return React.cloneElement(
 										child as ReactElement,
-										LightboxSliderChildProps,
+										LightboxIsOpenProps,
 									);
 								}
 								return child;
