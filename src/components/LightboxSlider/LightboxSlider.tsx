@@ -64,6 +64,10 @@ export type LightboxSliderProps = {
 	 * The items to render in the slider.
 	 */
 	items: LightboxSliderItemType[];
+	/**
+	 * A variable to track if the Lightbox is open.
+	 */
+	isOpen: boolean | boolean[];
 } & SVComponentWithChildren;
 
 const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
@@ -131,6 +135,13 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}, []);
 
 		useEffect(() => {
+      if (!isOpen) {
+				swiperRef?.current?.slideTo(1);
+				swiperThumbnailRef?.current?.slideTo(1);
+			}
+		}, [isOpen, swiperRef, swiperThumbnailRef]);
+      
+    useEffect(() => {
 			setIsPlaying(false);
 		}, [activeIndex]);
 

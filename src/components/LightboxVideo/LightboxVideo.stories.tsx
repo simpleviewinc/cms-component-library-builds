@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ComponentStory, ComponentMeta } from '@storybook/react';
 import LightboxVideo from './LightboxVideo';
 import Lightbox from '../Lightbox';
+import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import { mediaGallery } from '../../utils/test-data';
 
@@ -16,7 +17,9 @@ const Demo = ({
 	caption = '',
 	isPlaying = false,
 }: DemoProps) => {
-	const [lightBoxOpen, setLightBoxOpen] = useState(false);
+	const [lightBoxOpen, setLightBoxOpen] = useState<
+		boolean | boolean[]
+	>(false);
 
 	return (
 		<>
@@ -28,26 +31,17 @@ const Demo = ({
 					margin: '5%',
 				}}
 			>
-				<h5>{`Click me, I'm a LightboxVideo`}</h5>
-				<button
-					style={{
-						background: 'none',
-						position: 'absolute',
-						top: '0',
-						bottom: '0',
-						left: '0',
-						right: '0',
-						zIndex: '5',
-						width: '100%',
-						height: '100%',
-					}}
-					onClick={() => setLightBoxOpen(true)}
-				/>
-				<Image
-					defaultSource={{
-						imageUrl: mediaGallery.asset.thumbnail,
-					}}
-				/>
+				<LightboxButton
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
+				>
+					<h5>{`Click me, I'm a LightboxVideo`}</h5>
+					<Image
+						defaultSource={{
+							imageUrl: mediaGallery.asset.thumbnail,
+						}}
+					/>
+				</LightboxButton>
 			</div>
 			<Lightbox
 				isOpen={lightBoxOpen}

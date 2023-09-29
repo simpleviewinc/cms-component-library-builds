@@ -99,28 +99,43 @@ export const WithIcons: ComponentStory<typeof Button> = (args) => {
 		<div
 			style={{
 				display: 'flex',
+				flexWrap: 'wrap',
 				gap: '20px',
 				alignItems: 'center',
 			}}
 		>
 			<Button
 				{...args}
-				startIcon={<b>&larr;</b>}
+				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
 			>
-				Small
+				Start
 			</Button>
 			<Button
 				{...args}
-				endIcon={<b>&rarr;</b>}
+				endIcon={{ appearance: 'duotone', name: 'arrow-right' }}
 			>
-				Medium
+				End
 			</Button>
 			<Button
 				{...args}
-				startIcon={<b>&larr;</b>}
-				endIcon={<b>&rarr;</b>}
+				startIcon={{ appearance: 'thin', name: 'caret-left' }}
+				endIcon={{ appearance: 'thin', name: 'caret-right' }}
 			>
-				Large
+				Start & End
+			</Button>
+			<Button
+				{...args}
+				startIcon={{ appearance: 'thin', name: 'caret-left' }}
+				endIcon={{ appearance: 'thin', name: 'caret-right' }}
+			>
+				Starting & Ending
+			</Button>
+			<Button
+				{...args}
+				startIcon={{ appearance: 'thin', name: 'caret-left' }}
+				endIcon={{ appearance: 'thin', name: 'caret-right' }}
+			>
+				VeryLongButtonTitle
 			</Button>
 		</div>
 	);

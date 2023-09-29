@@ -49,6 +49,9 @@ export * from './Intro';
 export { default as Lightbox } from './Lightbox';
 export * from './Lightbox';
 
+export { default as LightboxButton } from './LightboxButton';
+export * from './LightboxButton';
+
 export { default as LightboxSlider } from './LightboxSlider';
 export * from './LightboxSlider';
 
@@ -102,3 +105,6 @@ export * from './Tile';
 
 export { default as Video } from './Video';
 export * from './Video';
+
+export { default as ErrorBoundary } from './ErrorBoundary';
+export * from './ErrorBoundary';

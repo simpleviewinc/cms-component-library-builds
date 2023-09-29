@@ -1,0 +1,77 @@
+import React, { forwardRef } from 'react';
+import { getClasses } from '../../lib/componentLib';
+import { SVComponentWithChildren } from '../../types/shared';
+import styles from './LightboxButton.module.css';
+
+export type LightboxButtonProps = {
+	/**
+	 * A variable to track if the Lightbox is open.
+	 */
+	isOpen: boolean | boolean[];
+	/**
+	 * A function that changes the state of isOpen based on a user event like a click.
+	 */
+	setIsOpen: React.Dispatch<
+		React.SetStateAction<boolean | boolean[]>
+	>;
+} & SVComponentWithChildren;
+
+const LightboxButton = forwardRef<
+	HTMLButtonElement,
+	LightboxButtonProps
+>(function LightboxButton(
+	{ isOpen, setIsOpen, className = '', children, ...args },
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'lightbox-button',
+			isOpen ? 'open' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	function handlePopup(
+		event: React.SyntheticEvent,
+		usedKeyboard?: boolean,
+	) {
+		event.preventDefault();
+		if (usedKeyboard) {
+			setIsOpen([true, usedKeyboard]);
+		} else {
+			setIsOpen(true);
+		}
+	}
+
+	function handlePopupWithKeyboard(event: React.SyntheticEvent) {
+		event.preventDefault();
+		const usedKeyboard = true;
+		handlePopup(event, usedKeyboard);
+	}
+
+	return (
+		<button
+			ref={ref}
+			className={classes}
+			{...args}
+			aria-label='Open Lightbox Popup'
+			onClickCapture={(event) => handlePopup(event)}
+			tabIndex={0}
+			onKeyDown={(event) => {
+				if (
+					event.key === 'Enter' ||
+					event.key === 'Space' ||
+					event.code === 'Enter' ||
+					event.code === 'Space'
+				) {
+					handlePopupWithKeyboard(event);
+				}
+			}}
+		>
+			{children}
+		</button>
+	);
+});
+
+export default LightboxButton;

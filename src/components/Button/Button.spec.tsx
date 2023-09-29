@@ -96,24 +96,30 @@ describe('Button', () => {
 
 	// test that checks that the startIcon prop is applied
 	it('should apply the startIcon prop', () => {
-		// Arrange
-		const startIcon = <b data-testid='icon'>startIcon</b>;
 		// Act
-		render(<Button startIcon={startIcon}>test</Button>);
-		const icon = screen.getByTestId('icon');
+		render(
+			<Button
+				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
+			>
+				test
+			</Button>,
+		);
 		// Assert
-		expect(screen.getByRole('button')).toContainElement(icon);
+		expect(screen.getByRole('button')).toContainHTML('svg');
 	});
 
-	// test that checks that the endIcon prop is applied
+	// test that checks that the endIcon prop is applied and an svg is displaying
 	it('should apply the endIcon prop', () => {
-		// Arrange
-		const endIcon = <b data-testid='icon'>endIcon</b>;
 		// Act
-		render(<Button endIcon={endIcon}>test</Button>);
-		const icon = screen.getByTestId('icon');
+		render(
+			<Button
+				endIcon={{ appearance: 'solid', name: 'arrow-right' }}
+			>
+				test
+			</Button>,
+		);
 		// Assert
-		expect(screen.getByRole('button')).toContainElement(icon);
+		expect(screen.getByRole('button')).toContainHTML('svg');
 	});
 
 	// test that adds a couple classes and checks that they are applied

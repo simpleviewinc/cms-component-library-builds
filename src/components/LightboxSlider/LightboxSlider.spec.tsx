@@ -27,8 +27,8 @@ describe('LightboxSlider', () => {
 	it('should render all children', () => {
 		render(
 			<LightboxSlider
-				isOpen
 				items={mappedLightboxSliderItems}
+				isOpen
 			/>,
 		);
 		// using caption to count
@@ -45,8 +45,8 @@ describe('LightboxSlider', () => {
 	it('should not show dots if disabled', () => {
 		render(
 			<LightboxSlider
-				isOpen
 				items={mappedLightboxSliderItems}
+				isOpen
 			/>,
 		);
 
@@ -62,6 +62,7 @@ describe('LightboxSlider', () => {
 				isOpen
 				items={mappedLightboxSliderItems}
 				showDots
+				isOpen
 			/>,
 		);
 
@@ -85,6 +86,7 @@ describe('LightboxSlider', () => {
 				isOpen
 				items={mappedLightboxSliderItems}
 				thumbnails={thumbnails}
+				isOpen
 			/>,
 		);
 
@@ -94,8 +96,8 @@ describe('LightboxSlider', () => {
 	it('should not render thumbnails if none provided', () => {
 		render(
 			<LightboxSlider
-				isOpen
 				items={mappedLightboxSliderItems}
+				isOpen
 			/>,
 		);
 

@@ -14,8 +14,10 @@ import LightboxVideo from '../LightboxVideo';
 import styles from './Lightbox.module.css';
 
 export type LightboxProps = {
-	isOpen: boolean;
-	setIsOpen: React.Dispatch<React.SetStateAction<boolean>>;
+	isOpen: boolean | boolean[];
+	setIsOpen: React.Dispatch<
+		React.SetStateAction<boolean | boolean[]>
+	>;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDialogElement>;
 
@@ -58,6 +60,20 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				if (isOpen) {
 					instanceRef.current?.showModal();
 					document.addEventListener('keydown', handleKeyDown);
+
+					if (Array.isArray(isOpen)) {
+						// Focus the close button when the dialog is opened
+						const closeButton =
+							instanceRef.current?.querySelector(
+								'button[aria-label="Close Modal Button"]',
+							);
+						if (
+							closeButton instanceof HTMLElement &&
+							closeButton.focus
+						) {
+							closeButton.focus();
+						}
+					}
 				} else {
 					instanceRef.current?.close();
 					document.removeEventListener(
@@ -133,6 +149,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 					<form method='dialog'>
 						<Button
 							aria-label='Close Modal Button'
+							autoFocus
 							onClick={() => setIsOpen(false)}
 						>
 							<Icon
@@ -146,7 +163,6 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 							className={styles['inner-button-wrapper']}
 							aria-label='Content Wrapper'
 							aria-hidden
-							role='button'
 							onClick={(event) => event.stopPropagation()}
 						>
 							{React.Children.map(children, (child) => {
