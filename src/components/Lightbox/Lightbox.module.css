@@ -48,7 +48,7 @@
 :where(.modal[open] .inner-inner .inner-button-wrapper) {
 	position: relative;
 	height: fit-content;
-	margin: 5% auto auto auto !important;
+	margin: 5% auto 3rem auto !important;
 	width: 90%;
 	max-width: 90% !important;
 	cursor: default;
@@ -57,7 +57,7 @@
 
 @container (min-width: 1100px) {
 	:where(.modal[open] .inner-inner .inner-button-wrapper) {
-		margin: auto !important;
+		margin: auto auto 3rem !important;
 		max-width: 60% !important;
 	}
 }
