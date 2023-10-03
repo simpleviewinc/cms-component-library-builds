@@ -49,7 +49,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},
-							altText: data.asset.altText
+							altText: data.asset.altText,
 						}}
 						type={data.asset.type}
 						link={data.link}

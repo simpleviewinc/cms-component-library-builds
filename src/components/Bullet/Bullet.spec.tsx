@@ -49,7 +49,7 @@ describe('Bullet', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<Bullet marker='3'/>);
+		const { container } = render(<Bullet marker='3' />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

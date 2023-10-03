@@ -76,7 +76,7 @@ describe('Grid', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<Grid/>);
+		const { container } = render(<Grid />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

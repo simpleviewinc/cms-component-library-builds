@@ -113,7 +113,7 @@ describe('DateRange', () => {
 			<DateRange
 				startDate={startDate}
 				endDate={endDate}
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

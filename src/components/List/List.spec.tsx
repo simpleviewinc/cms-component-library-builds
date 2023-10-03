@@ -114,7 +114,7 @@ describe('List', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<List/>);
+		const { container } = render(<List />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

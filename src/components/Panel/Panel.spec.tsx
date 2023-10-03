@@ -215,7 +215,7 @@ describe('Panel', () => {
 						tourists.
 					</p>
 				</PanelColumn>
-			</Panel>
+			</Panel>,
 		);
 		const results = await axe(container);
 

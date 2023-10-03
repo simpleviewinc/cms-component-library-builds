@@ -434,14 +434,16 @@ describe('Card', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<Card
-			data={{
-				...testData.restaurant,
-				hasTripBuilder: true,
-			}}
-			listingsCategoryMap={testData.listingsCategoryMap}
-			data-testid='test-card'
-		/>,);
+		const { container } = render(
+			<Card
+				data={{
+					...testData.restaurant,
+					hasTripBuilder: true,
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				data-testid='test-card'
+			/>,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

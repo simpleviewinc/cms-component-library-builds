@@ -87,11 +87,11 @@ describe('Slider', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-		<Slider>
-			{[...Array(8)].map(() => (
-				<div key={Math.random()} />
-			))}
-		</Slider>
+			<Slider>
+				{[...Array(8)].map(() => (
+					<div key={Math.random()} />
+				))}
+			</Slider>,
 		);
 		const results = await axe(container);
 

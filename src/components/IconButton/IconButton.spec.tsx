@@ -96,7 +96,7 @@ describe('Icon Button', () => {
 				iconName={icon}
 				label={label}
 				data-testid='test-icon-button'
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

@@ -49,7 +49,7 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},
-							altText: data.asset.altText
+							altText: data.asset.altText,
 						}}
 						type={data.asset.type}
 						hasTripBuilder={data.hasTripBuilder}
