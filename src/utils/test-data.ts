@@ -16,6 +16,7 @@ export const accommodation: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	asset: {
 		type: 'image',
+		altText: 'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
 		thumbnail:
 			'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
 	},

@@ -1,7 +1,10 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { Panel, PanelColumn } from './Panel';
+
+expect.extend(toHaveNoViolations);
 
 // Arrange
 const dummyData = {
@@ -188,5 +191,34 @@ describe('Panel', () => {
 			panel.classList.contains('custom-panel-class') &&
 				column.classList.contains('custom-column-class'),
 		).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Panel
+				className='custom-panel-class'
+				data-testid='test-panel'
+			>
+				<PanelColumn
+					size={12}
+					className='custom-column-class'
+					data-testid='test-column'
+				>
+					<h2>This is a size 12 column</h2>
+					<p>
+						They&apos;re using our own satellites against
+						us. And the clock is ticking. God creates
+						dinosaurs. God destroys dinosaurs. God creates
+						Man. Man destroys God. Man creates Dinosaurs.
+						Yeah, but John, if The Pirates of the Caribbean
+						breaks down, the pirates don&apos;t eat the
+						tourists.
+					</p>
+				</PanelColumn>
+			</Panel>
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -1,9 +1,12 @@
 /* eslint-disable testing-library/no-node-access */
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import React from 'react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { IconName } from '@fortawesome/fontawesome-svg-core';
 import IconButton from './IconButton';
+
+expect.extend(toHaveNoViolations);
 
 // Arrange
 const icon: IconName = 'gamepad-modern';
@@ -85,5 +88,18 @@ describe('Icon Button', () => {
 
 		// Assert
 		expect(onClick).toHaveBeenCalled();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<IconButton
+				iconName={icon}
+				label={label}
+				data-testid='test-icon-button'
+			/>
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

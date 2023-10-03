@@ -47,6 +47,17 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+						}}
+						type={data.asset.type}
+						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
@@ -94,17 +105,6 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 							</>
 						)}
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);

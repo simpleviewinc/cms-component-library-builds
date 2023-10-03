@@ -93,6 +93,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 				<button
 					data-nav-direction='prev'
 					aria-label='Previous Slide'
+					type='button'
 					className={styles['nav-button']}
 					onClick={() => swiperRef.current?.slidePrev()}
 				>
@@ -135,6 +136,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 				<button
 					data-nav-direction='next'
 					aria-label='Next Slide'
+					type='button'
 					className={styles['nav-button']}
 					onClick={() => swiperRef.current?.slideNext()}
 				>
@@ -152,6 +154,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					>
 						{children.map((_, index) => (
 							<button
+								type='button'
 								aria-label={`Jump to slide ${
 									index + 1
 								}`}
@@ -179,6 +182,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					<button
 						data-nav-direction='prev'
 						aria-label='Previous Slide'
+						type='button'
 						className={styles['nav-button']}
 						onClick={() =>
 							swiperThumbnailRef.current?.slidePrev()
@@ -213,6 +217,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 					<button
 						data-nav-direction='next'
 						aria-label='Next Slide'
+						type='button'
 						className={styles['nav-button']}
 						onClick={() =>
 							swiperThumbnailRef.current?.slideNext()

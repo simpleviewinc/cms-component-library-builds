@@ -2,9 +2,12 @@
 import React, { Fragment } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { Text } from '../Text';
 import { Accordion, AccordionTab } from './Accordion';
 import styles from './Accordion.module.css';
+
+expect.extend(toHaveNoViolations);
 
 const content = (
 	<Text>
@@ -19,7 +22,7 @@ const accordionChildren = (
 	<>
 		<AccordionTab
 			id={`${idPrefix}-1`}
-			label='So you two dig up, dig up dinosaurs?'
+			label='So you dig up, dig up dinosaurs?'
 			data-testid='test-accordion-tab-1'
 		>
 			{content}
@@ -33,7 +36,7 @@ const accordionChildren = (
 		</AccordionTab>
 		<AccordionTab
 			id={`${idPrefix}-3`}
-			label='So you two dig up, dig up dinosaurs?'
+			label='So you three dig up, dig up dinosaurs?'
 			data-testid='test-accordion-tab-3'
 		>
 			{content}
@@ -156,5 +159,16 @@ describe('Accordion', () => {
 			openIcon?.getAttribute('data-icon') === iconName;
 
 		expect(openIconIsGameBoy).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Accordion data-testid='test-accordion'>
+				{accordionChildren}
+			</Accordion>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

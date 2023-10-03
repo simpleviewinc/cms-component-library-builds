@@ -19,6 +19,7 @@
 	inset: 0;
 	background: var(--slide-media-bg-override, transparent);
 	pointer-events: none;
+	border-radius: var(--slide-media-border-radius-override, 0);
 }
 
 :where(.img-cont :global(.link)) {
@@ -32,6 +33,8 @@
 :where(.img-cont .slide-image) {
 	height: 100%;
 	object-fit: cover;
+	border-radius: var(--slide-media-border-radius-override, 0);
+	overflow: var(--slide-media-overflow-override, inherit);
 }
 
 :where(.img-cont .play-button) {
@@ -65,7 +68,7 @@
 
 @media (hover: hover) {
 	:where(.img-cont):hover :where(.play-button),
-	:where(.img-cont):hover :where(.tb-button) {
+	:where(.img-cont):hover :where(.tb-button):hover {
 		background-color: rgba(0, 0, 0, 0.85);
 	}
 }

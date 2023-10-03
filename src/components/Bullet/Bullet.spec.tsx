@@ -1,6 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Bullet, { BulletProps } from './Bullet';
+
+expect.extend(toHaveNoViolations);
 
 describe('Bullet', () => {
 	it('renders a bullet with icon marker', () => {
@@ -43,5 +46,12 @@ describe('Bullet', () => {
 		expect(screen.getByTestId('bullet-text')).toHaveTextContent(
 			'3',
 		);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<Bullet marker='3'/>);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -41,11 +41,12 @@
 		rgba(0, 0, 0, 0) 50%,
 		rgba(0, 0, 0, 0.55) 100%
 	);
+	--slide-media-border-radius-override: var(--border-radius);
+	--slide-media-overflow-override: hidden;
 
 	grid-area: 1 / 1 / 1 / 1;
 	border-radius: var(--border-radius);
 	background: white;
-	overflow: hidden;
 }
 
 /*=============================*/
@@ -82,6 +83,7 @@
 
 :where(.cover .details :global(.text)) {
 	--text-base-color-override: #fff;
+	--text-meta-color-override: #fff;
 }
 
 :where(.cover .details :global(.text-slide-title)) {
