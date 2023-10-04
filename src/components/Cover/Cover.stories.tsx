@@ -16,6 +16,17 @@ const Template: ComponentStory<typeof Cover> = (args: CoverProps) => {
 	);
 };
 
+export const Multi: ComponentStory<typeof Cover> = (args: CoverProps) => {
+	return (
+		<div style={{ maxWidth: '500px' }}>
+			<Cover {...args} data={{ ...testData.accommodation, hasTripBuilder: true, }} listingsCategoryMap={testData.listingsCategoryMap} />
+			<Cover {...args} data={{ ...testData.restaurant, hasTripBuilder: true, }} listingsCategoryMap={testData.listingsCategoryMap} />
+			<Cover {...args} data={{ ...testData.trail, hasTripBuilder: true, }} listingsCategoryMap={testData.listingsCategoryMap} />
+			<Cover {...args} data={{ ...testData.tour, hasTripBuilder: true, }} listingsCategoryMap={testData.listingsCategoryMap} />
+		</div>
+	);
+};
+
 export const Accommodation = Template.bind({});
 Accommodation.args = {
 	data: {
@@ -108,3 +119,15 @@ Video.args = {
 	data: testData.video,
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
+
+// export const Multi = Template.bind({});
+// Multi.args = {
+// 	data: {
+// 		...testData.restaurant,
+// 		...testData.trail,
+// 		...testData.tour,
+// 		...testData.accommodation,
+// 		hasTripBuilder: true,
+// 	},
+// 	listingsCategoryMap: testData.listingsCategoryMap,
+// };

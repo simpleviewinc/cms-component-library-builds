@@ -40,6 +40,17 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						<header className={styles['cover-header']}>
 							{!!data.cats?.length && (
@@ -60,17 +71,6 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 							</Text>
 						</header>
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);

@@ -39,6 +39,17 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
@@ -57,17 +68,6 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 							</Text>
 						)}
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);
