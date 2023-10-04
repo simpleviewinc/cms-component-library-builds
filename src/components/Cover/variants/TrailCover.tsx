@@ -31,6 +31,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -65,6 +66,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>

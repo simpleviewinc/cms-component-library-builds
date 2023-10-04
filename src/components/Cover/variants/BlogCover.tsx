@@ -27,6 +27,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -64,6 +65,7 @@ const BlogCard = forwardRef<HTMLElement, BlogCardProps>(
 
 							<Text
 								className={styles['cover-title']}
+								id={`${data._id}_title`}
 								as={`h${heading}`}
 								variant='slideTitle'
 							>

@@ -33,6 +33,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -61,6 +62,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>

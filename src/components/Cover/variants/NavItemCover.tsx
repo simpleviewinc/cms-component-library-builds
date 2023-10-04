@@ -26,6 +26,7 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -53,6 +54,7 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
