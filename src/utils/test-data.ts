@@ -151,8 +151,7 @@ export const tour: DataType = {
 	link: { url: '/listing/mexican-food-tour/4' },
 	asset: {
 		type: 'image',
-		altText:
-			'Mexican Food Tour',
+		altText: 'Mexican Food Tour',
 		thumbnail:
 			'https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
@@ -256,8 +255,7 @@ export const trail: DataType = {
 	link: { url: '/trails/romero-pools/1' },
 	asset: {
 		type: 'image',
-		altText:
-			'Romero Pools Tour',
+		altText: 'Romero Pools Tour',
 		thumbnail:
 			'https://images.unsplash.com/photo-1580802524170-eea4c13b6c5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},

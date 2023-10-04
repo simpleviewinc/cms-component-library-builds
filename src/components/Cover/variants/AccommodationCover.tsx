@@ -95,7 +95,6 @@ const AccommodationCard = forwardRef<
 						</>
 					)}
 				</div>
-
 			</div>
 		</article>
 	);
