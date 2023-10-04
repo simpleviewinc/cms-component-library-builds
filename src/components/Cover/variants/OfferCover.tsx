@@ -44,18 +44,6 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						link={data.link}
-					/>
-
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
@@ -97,6 +85,18 @@ const OfferCard = forwardRef<HTMLElement, OfferCardProps>(
 							</>
 						)}
 					</div>
+
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
+					/>
 				</div>
 			</article>
 		);

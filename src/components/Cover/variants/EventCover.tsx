@@ -44,18 +44,6 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						link={data.link}
-					/>
-
 					<div className={styles.details}>
 						{!!data.nextDate && (
 							<SVDate
@@ -105,6 +93,18 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 							</>
 						)}
 					</div>
+
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
+					/>
 				</div>
 			</article>
 		);

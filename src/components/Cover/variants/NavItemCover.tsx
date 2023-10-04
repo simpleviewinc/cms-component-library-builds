@@ -39,6 +39,16 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<div className={styles.details}>
+						<Text
+							className={styles['cover-title']}
+							as={`h${heading}`}
+							variant='slideTitle'
+						>
+							{data.title}
+						</Text>
+					</div>
+
 					<SlideMedia
 						asset={{
 							defaultSource: {
@@ -49,16 +59,6 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 						type={data.asset.type}
 						link={data.link}
 					/>
-
-					<div className={styles.details}>
-						<Text
-							className={styles['cover-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							{data.title}
-						</Text>
-					</div>
 				</div>
 			</article>
 		);

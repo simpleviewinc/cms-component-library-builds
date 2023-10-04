@@ -44,17 +44,6 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
-
 					<div className={styles.details}>
 						{!!data.difficulty && (
 							<Difficulty
@@ -99,6 +88,17 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 							</>
 						)}
 					</div>
+
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
 				</div>
 			</article>
 		);
