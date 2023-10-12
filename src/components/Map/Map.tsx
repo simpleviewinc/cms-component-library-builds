@@ -1,19 +1,10 @@
 import React from 'react';
 import { SVComponent } from '../../types/shared';
-import { LinkAsset } from '../Link';
+import Icon from '../Icon';
 
-export type Coordinates = {
-	lat: number;
-	long: number;
-};
+import type { POI, Coordinates } from './types';
 
-export type POI = {
-	id: string;
-	loc: Coordinates;
-	title: string;
-	description?: string;
-	link?: LinkAsset;
-};
+import GoogleMapProvider from './GoogleMapProvider';
 
 export enum MapProviders {
 	google = 'map-provider-google',
@@ -49,6 +40,10 @@ export type MapProps = {
 	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
 	 */
 	defaultSelectedPOI?: POI['id'];
+	/**
+	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
+	 */
+	markerIcon?: React.ReactNode;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -62,36 +57,35 @@ const Map: React.FC<MapProps> = ({
 	onPanHandler = () => {},
 	onPOISelectHandler = (_id: string) => {},
 	defaultSelectedPOI = '',
+	markerIcon = (
+		<Icon
+			name='map-marker-alt'
+			appearance='solid'
+		/>
+	),
 }) => {
 	let MapProvider: React.ReactNode;
 
 	switch (provider) {
-		case MapProviders.google:
-			// MapProvider = GoogleMapProvider;
-			break;
+		// case MapProviders.somethingElse:
+		// 	// Manipulate props to fit the provider if needed
+		// 	MapProvider = <SomethingElseMapProvider />;
+		// 	break;
 		default:
-			break;
-	}
-
-	if (!MapProvider) {
-		return <p>This is the Simpleview Map component.</p>;
-	}
-
-	return (
-		<div>
-			{/* TODO: Remove this useless div when we have a map provider */}
-			{/*
-				<MapProvider
+			MapProvider = (
+				<GoogleMapProvider
 					pois={pois}
 					centerPoint={centerPoint}
 					zoom={zoom}
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
 					defaultSelectedPOI={defaultSelectedPOI}
+					markerIcon={markerIcon}
 				/>
-			*/}
-		</div>
-	);
+			);
+	}
+
+	return MapProvider;
 };
 
 export default Map;

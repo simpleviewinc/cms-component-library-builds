@@ -22,5 +22,5 @@ const Template: ComponentStory<typeof Map> = (args: MapProps) => {
 	);
 };
 
-export const WithoutProvider = Template.bind({});
-WithoutProvider.args = {};
+export const GoogleMaps = Template.bind({});
+GoogleMaps.args = {};
