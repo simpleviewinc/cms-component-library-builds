@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
-
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Grid from './Grid';
+
+expect.extend(toHaveNoViolations);
 
 describe('Grid', () => {
 	it('should render w/ children', () => {
@@ -71,5 +73,12 @@ describe('Grid', () => {
 		expect(grid2).toHaveStyle('--md-cols:3');
 		expect(grid2).toHaveStyle('--lg-cols:4');
 		expect(grid2).toHaveStyle('--xl-cols:5');
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<Grid />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

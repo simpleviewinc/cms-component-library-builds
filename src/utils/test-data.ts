@@ -16,6 +16,8 @@ export const accommodation: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	asset: {
 		type: 'image',
+		altText:
+			'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
 		thumbnail:
 			'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
 	},
@@ -53,6 +55,8 @@ export const restaurant: DataType = {
 	link: { url: '/listing/contigo-latin-kitchen/2' },
 	asset: {
 		type: 'image',
+		altText:
+			'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
 		thumbnail:
 			'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
@@ -147,6 +151,7 @@ export const tour: DataType = {
 	link: { url: '/listing/mexican-food-tour/4' },
 	asset: {
 		type: 'image',
+		altText: 'Mexican Food Tour',
 		thumbnail:
 			'https://images.unsplash.com/photo-1528605248644-14dd04022da1?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
@@ -250,6 +255,7 @@ export const trail: DataType = {
 	link: { url: '/trails/romero-pools/1' },
 	asset: {
 		type: 'image',
+		altText: 'Romero Pools Tour',
 		thumbnail:
 			'https://images.unsplash.com/photo-1580802524170-eea4c13b6c5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},

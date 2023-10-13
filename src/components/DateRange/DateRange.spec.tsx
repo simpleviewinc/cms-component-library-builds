@@ -1,6 +1,9 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import DateRange from './DateRange';
+
+expect.extend(toHaveNoViolations);
 
 describe('DateRange', () => {
 	it('should render the start date and end date', () => {
@@ -100,5 +103,20 @@ describe('DateRange', () => {
 		const endPrefix = screen.getByText(endDatePrefix);
 		expect(startPrefix).toBeInTheDocument();
 		expect(endPrefix).toBeInTheDocument();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const startDate = new Date('2023-02-01T21:00:41.525Z');
+		const endDate = new Date('2023-02-01T21:00:41.525Z');
+
+		const { container } = render(
+			<DateRange
+				startDate={startDate}
+				endDate={endDate}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

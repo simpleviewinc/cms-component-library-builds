@@ -1,7 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Slider from './Slider';
+
+expect.extend(toHaveNoViolations);
 
 describe('Slider', () => {
 	it('should render all children', () => {
@@ -81,5 +83,18 @@ describe('Slider', () => {
 				screen.getAllByTestId(`thumbnail-slide-${i}`)[0],
 			).toBeInTheDocument();
 		}
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Slider>
+				{[...Array(8)].map(() => (
+					<div key={Math.random()} />
+				))}
+			</Slider>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

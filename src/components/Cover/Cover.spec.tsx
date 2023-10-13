@@ -2,10 +2,13 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Cover from './Cover';
 import * as testData from '../../utils/test-data';
 import styles from './Cover.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
+
+expect.extend(toHaveNoViolations);
 
 describe('Cover', () => {
 	it('renders hotel data', () => {
@@ -394,5 +397,18 @@ describe('Cover', () => {
 		expect(
 			tbIcon?.getAttribute('data-prefix') === 'fas',
 		).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Cover
+				data={{ ...testData.accommodation }}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				data-testid='test-cover'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

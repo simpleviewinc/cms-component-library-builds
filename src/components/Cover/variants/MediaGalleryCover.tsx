@@ -29,6 +29,7 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -42,9 +43,21 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
@@ -57,16 +70,6 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 							</Text>
 						)}
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);

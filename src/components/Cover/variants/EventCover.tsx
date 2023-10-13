@@ -31,6 +31,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -44,6 +45,18 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						hasTripBuilder={data.hasTripBuilder}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						{!!data.nextDate && (
 							<SVDate
@@ -55,6 +68,7 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
@@ -93,17 +107,6 @@ const EventCard = forwardRef<HTMLElement, EventCardProps>(
 							</>
 						)}
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);

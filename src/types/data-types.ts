@@ -43,6 +43,7 @@ export type AssetType = {
 	type: 'image' | 'video';
 	thumbnail: string;
 	videourl?: string;
+	altText?: string;
 };
 
 export type IconType = {

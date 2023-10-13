@@ -31,6 +31,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 			<article
 				className={classes}
 				ref={ref}
+				aria-labelledby={`${data._id}_title`}
 				{...otherProps}
 			>
 				{!!data.isDTN && (
@@ -44,6 +45,17 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 				)}
 
 				<div className={styles['cover-inner']}>
+					<SlideMedia
+						asset={{
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
+
 					<div className={styles.details}>
 						{!!data.difficulty && (
 							<Difficulty
@@ -54,6 +66,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 						<Text
 							className={styles['cover-title']}
+							id={`${data._id}_title`}
 							as={`h${heading}`}
 							variant='slideTitle'
 						>
@@ -88,16 +101,6 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 							</>
 						)}
 					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
 				</div>
 			</article>
 		);
