@@ -13,12 +13,16 @@
 	padding-inline: var(--inline-padding);
 	padding-block: var(--block-padding);
 	font-size: var(--font-size);
-	color: var(--text-color);
 	text-decoration: none;
 	border: none;
 	border-radius: var(--border-radius);
 	background-color: var(--bg-color);
 	cursor: pointer;
+}
+
+:where(.btn, .link),
+:where(.link):visited {
+	color: var(--text-color);
 }
 
 :where(.btn.btn-primary, .link.btn-primary) {
