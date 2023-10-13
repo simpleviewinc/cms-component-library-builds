@@ -35,6 +35,10 @@ export type GoogleMapProps = {
 	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
 	 */
 	markerIcon?: React.ReactNode;
+	/**
+	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
+	 */
+	apiKey?: string;
 } & React.HTMLAttributes<HTMLElement>;
 
 export type MarkerProps = {
@@ -49,17 +53,19 @@ const Marker = ({ description }: MarkerProps) => (
 	<p>{description}</p>
 );
 
-const GoogleMap: React.FC<GoogleMapProps> = () => {
+const GoogleMap: React.FC<GoogleMapProps> = ({
+	apiKey = '',
+}) => {
 	return (
 		<div className={styles.container}>
 			<GoogleMapReact
-				bootstrapURLKeys={{ key: '' }}
-				defaultCenter={{ lat: 32.2540, lng: 110.9742 }}
+				bootstrapURLKeys={{ key: apiKey }}
+				defaultCenter={{ lat: 32.2540, lng: -110.9742 }}
 				defaultZoom={11}
 			>
 				<Marker
 					lat={32.2540}
-					lng={110.9742}
+					lng={-110.9742}
 					description='My Marker'
 				/>
 			</GoogleMapReact>

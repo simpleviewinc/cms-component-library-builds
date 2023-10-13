@@ -44,6 +44,10 @@ export type MapProps = {
 	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
 	 */
 	markerIcon?: React.ReactNode;
+	/**
+	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
+	 */
+	apiKey?: string;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -57,6 +61,7 @@ const Map: React.FC<MapProps> = ({
 	onPanHandler = () => {},
 	onPOISelectHandler = (_id: string) => {},
 	defaultSelectedPOI = '',
+	apiKey = '',
 	markerIcon = (
 		<Icon
 			name='map-marker-alt'
@@ -81,6 +86,7 @@ const Map: React.FC<MapProps> = ({
 					onPOISelectHandler={onPOISelectHandler}
 					defaultSelectedPOI={defaultSelectedPOI}
 					markerIcon={markerIcon}
+					apiKey={apiKey}
 				/>
 			);
 	}
