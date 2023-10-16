@@ -28,7 +28,7 @@ describe('Lightbox', () => {
 				>
 					Open Lightbox
 				</LightboxButton>
-					{children}
+				{children}
 				<Lightbox
 					isOpen={lightBoxOpen}
 					setIsOpen={setLightBoxOpen}

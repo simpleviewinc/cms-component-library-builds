@@ -73,7 +73,7 @@ describe('LightboxVideo', () => {
 			<LightboxVideo
 				source=''
 				isOpen
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

@@ -62,7 +62,7 @@ describe('Intro', () => {
 				body={body}
 				heading={2}
 				data-testid='test-intro'
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

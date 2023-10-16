@@ -451,7 +451,6 @@ describe('Postcard', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-
 		const { container } = render(
 			<Postcard
 				data={testData.accommodation}

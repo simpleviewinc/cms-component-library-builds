@@ -48,7 +48,7 @@ describe('Marquee', () => {
 		const { container } = render(
 			<Marquee>
 				<div data-testid='marquee-item'>Lorem ipsum</div>
-			</Marquee>
+			</Marquee>,
 		);
 		const results = await axe(container);
 

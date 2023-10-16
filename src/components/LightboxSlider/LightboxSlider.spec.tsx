@@ -110,7 +110,7 @@ describe('LightboxSlider', () => {
 			<LightboxSlider
 				items={mappedLightboxSliderItems}
 				isOpen
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

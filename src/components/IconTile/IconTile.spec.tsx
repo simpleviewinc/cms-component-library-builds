@@ -39,7 +39,9 @@ describe('Icon Tile', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<IconTile data={testData.navItem} />);
+		const { container } = render(
+			<IconTile data={testData.navItem} />,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
