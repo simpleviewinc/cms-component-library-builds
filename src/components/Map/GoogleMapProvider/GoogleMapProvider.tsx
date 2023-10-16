@@ -46,7 +46,7 @@ export type MarkerProps = {
 	lat: number;
 	// eslint-disable-next-line react/no-unused-prop-types
 	lng: number;
-	description: string;
+	description: React.ReactNode | string;
 } & React.HTMLAttributes<HTMLElement>;
 
 const Marker = ({ description }: MarkerProps) => (
@@ -55,19 +55,25 @@ const Marker = ({ description }: MarkerProps) => (
 
 const GoogleMap: React.FC<GoogleMapProps> = ({
 	apiKey = '',
+	centerPoint,
+	zoom,
+	pois = [],
 }) => {
 	return (
 		<div className={styles.container}>
 			<GoogleMapReact
 				bootstrapURLKeys={{ key: apiKey }}
-				defaultCenter={{ lat: 32.2540, lng: -110.9742 }}
-				defaultZoom={11}
+				defaultCenter={{ lat: centerPoint?.lat || 0, lng: centerPoint?.long || 0 }}
+				defaultZoom={zoom}
 			>
-				<Marker
-					lat={32.2540}
-					lng={-110.9742}
-					description='My Marker'
-				/>
+				{pois.map((poi) => (
+					<Marker
+						key={poi.id}
+						lat={poi.loc.lat}
+						lng={poi.loc.long}
+						description={poi.description || ''}
+					/>
+				))}
 			</GoogleMapReact>
 		</div>
 	);

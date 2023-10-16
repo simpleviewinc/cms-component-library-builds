@@ -1,3 +1,4 @@
+import React from 'react';
 import { LinkAsset } from '../Link';
 
 export type Coordinates = {
@@ -8,6 +9,6 @@ export type Coordinates = {
 export type POI = {
 	id: string;
 	loc: Coordinates;
-	description?: string;
+	description?: React.ReactNode | string;
 	link?: LinkAsset;
 };
