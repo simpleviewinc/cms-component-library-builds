@@ -92,6 +92,7 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},
+							altText: data.asset.altText || data.title
 						}}
 						type={data.asset.type}
 						link={data.link}

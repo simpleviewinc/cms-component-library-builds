@@ -1,9 +1,13 @@
 /* eslint-disable testing-library/no-node-access */
 import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import { SVComponentWithChildren } from '../../types/shared';
 import Lightbox from './Lightbox';
+import LightboxButton from '../LightboxButton';
+
+expect.extend(toHaveNoViolations);
 
 jest.mock('react', () => ({
 	...jest.requireActual('react'),
@@ -17,29 +21,14 @@ describe('Lightbox', () => {
 		>(false);
 		return (
 			<>
-				<div
-					style={{
-						width: '50%',
-						height: '50%',
-						margin: '5%',
-					}}
+				<LightboxButton
+					data-testid='lightbox-btn'
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
 				>
-					<h5>{`Click me, I'm a Lightbox`}</h5>
-					<button
-						style={{
-							background: 'none',
-							position: 'absolute',
-							top: '0',
-							bottom: '0',
-							left: '0',
-							right: '0',
-							zIndex: '5',
-						}}
-						data-testid='lightbox-btn'
-						onClick={() => setLightBoxOpen(true)}
-					/>
+					Open Lightbox
+				</LightboxButton>
 					{children}
-				</div>
 				<Lightbox
 					isOpen={lightBoxOpen}
 					setIsOpen={setLightBoxOpen}
@@ -70,5 +59,15 @@ describe('Lightbox', () => {
 		);
 		await user.click(screen.getByTestId('lightbox-btn'));
 		expect(screen.getByTestId('lightbox')).toHaveClass('open');
+	});
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Demo>
+				<p>I should be rendered in a Lightbox</p>
+			</Demo>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

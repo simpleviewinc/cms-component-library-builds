@@ -1,8 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import * as testData from '../../utils/test-data';
 import IconTile from './IconTile';
+
+expect.extend(toHaveNoViolations);
 
 describe('Icon Tile', () => {
 	it('should render the icon and title', () => {
@@ -33,5 +36,12 @@ describe('Icon Tile', () => {
 			'href',
 			testData.navItem.link?.url,
 		);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<IconTile data={testData.navItem} />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

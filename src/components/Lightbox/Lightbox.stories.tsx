@@ -69,6 +69,7 @@ WithSingleImage.args = {
 				defaultSource={{
 					imageUrl: mediaGallery.asset.thumbnail,
 				}}
+				altText={mediaGallery.asset.altText}
 			/>
 			<Text variant='lightBoxCaption'>
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit

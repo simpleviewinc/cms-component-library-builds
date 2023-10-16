@@ -1,6 +1,9 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import OfferDateValid from './OfferDateValid';
+
+expect.extend(toHaveNoViolations);
 
 describe('OfferDateValid', () => {
 	const validAllOver = 'Valid Everywhere All at Once';
@@ -65,5 +68,24 @@ describe('OfferDateValid', () => {
 
 		const dates = screen.queryAllByText('Feb 1, 2023');
 		expect(dates).toHaveLength(0);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const startDate = new Date('2023-02-01T21:00:41.525Z');
+		const endDate = new Date('2023-02-01T21:00:41.525Z');
+
+		const { container } = render(
+			<OfferDateValid
+				startDate={startDate}
+				endDate={endDate}
+				validRangePrefix={validAllOver}
+				validStartDatePrefix={validStarting}
+				validEndDatePrefix={validEnding}
+				data-testid='test-offer-date'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -1,6 +1,7 @@
 /* eslint-disable testing-library/no-node-access */
 import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
@@ -11,6 +12,8 @@ import {
 	accommodation,
 	restaurant,
 } from '../../utils/test-data';
+
+expect.extend(toHaveNoViolations);
 
 jest.mock('react', () => ({
 	...jest.requireActual('react'),
@@ -166,5 +169,19 @@ describe('LightboxMedia', () => {
 				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 			);
 		});
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Demo
+				type='image'
+				media={{
+					defaultSource: { imageUrl: '' },
+				}}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });
