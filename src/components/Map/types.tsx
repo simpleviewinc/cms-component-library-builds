@@ -9,6 +9,7 @@ export type Coordinates = {
 export type POI = {
 	id: string;
 	loc: Coordinates;
-	description?: React.ReactNode | string;
+	title?: string;
+	description?: string;
 	link?: LinkAsset;
 };

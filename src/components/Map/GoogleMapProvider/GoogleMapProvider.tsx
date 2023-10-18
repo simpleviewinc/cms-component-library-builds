@@ -47,14 +47,27 @@ export type MarkerProps = {
 	lat: number;
 	// eslint-disable-next-line react/no-unused-prop-types
 	lng: number;
-	description: React.ReactNode | string;
+	id: string;
+	title: string;
+	description: string;
 	icon: React.ReactNode;
+	handler: (_id: string) => void;
 } & React.HTMLAttributes<HTMLElement>;
 
-const Marker = ({ icon }: MarkerProps) => (
-	<div className={styles.marker}>
+const Marker = ({
+	id,
+	title,
+	description,
+	icon,
+	handler,
+}: MarkerProps) => (
+	<button
+		aria-label={`${title}: ${description}`}
+		className={styles.marker}
+		onClick={() => handler(id)}
+	>
 		{icon}
-	</div>
+	</button>
 );
 
 const GoogleMapProvider: React.FC<GoogleMapProps> = ({
@@ -64,28 +77,26 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	onPanHandler = () => {},
 	pois = [],
 	markerIcon,
+	onPOISelectHandler = () => {},
 }) => {
 	// Return map bounds based on list of places
-	function getMapBounds (map: any, maps: any) {
+	function getMapBounds(map: any, maps: any) {
 		const bounds = new maps.LatLngBounds();
 
 		pois.forEach((poi) => {
-			bounds.extend(new maps.LatLng(
-				poi.loc.lat,
-				poi.loc.long,
-			));
+			bounds.extend(new maps.LatLng(poi.loc.lat, poi.loc.long));
 		});
 		return bounds;
-	};
+	}
 
 	// Re-center map when resizing the window
-	function bindResizeListener (map: any, maps: any, bounds: any) {
+	function bindResizeListener(map: any, maps: any, bounds: any) {
 		maps.event.addDomListenerOnce(map, 'idle', () => {
 			maps.event.addDomListener(window, 'resize', () => {
 				map.fitBounds(bounds);
 			});
 		});
-	};
+	}
 
 	function apiIsLoaded(map: any, maps: any) {
 		if (!centerPoint && !!pois.length) {
@@ -94,26 +105,33 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 			bindResizeListener(map, maps, bounds);
 		}
 
-		// maps?.event?.addListener('center_changed', () => onPanHandler);
-		// console.log(maps.event.addListener)
+		map.addListener('center_changed', onPanHandler);
 	}
 
 	return (
 		<div className={styles.container}>
 			<GoogleMap
 				bootstrapURLKeys={{ key: apiKey }}
-				defaultCenter={{ lat: centerPoint?.lat || 0, lng: centerPoint?.long || 0 }}
+				defaultCenter={{
+					lat: centerPoint?.lat || 0,
+					lng: centerPoint?.long || 0,
+				}}
 				defaultZoom={zoom || 10}
 				yesIWantToUseGoogleMapApiInternals
-				onGoogleApiLoaded={({ map, maps }) => apiIsLoaded(map, maps)}
+				onGoogleApiLoaded={({ map, maps }) =>
+					apiIsLoaded(map, maps)
+				}
 			>
 				{pois.map((poi) => (
 					<Marker
 						key={poi.id}
+						id={poi.id}
 						lat={poi.loc.lat}
 						lng={poi.loc.long}
+						title={poi.title || ''}
 						description={poi.description || ''}
 						icon={markerIcon}
+						handler={onPOISelectHandler}
 					/>
 				))}
 			</GoogleMap>

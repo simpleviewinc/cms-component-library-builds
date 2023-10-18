@@ -64,6 +64,7 @@ const Map: React.FC<MapProps> = ({
 	apiKey = '',
 	markerIcon = (
 		<Icon
+			aria-hidden='true'
 			name='map-marker-alt'
 			appearance='solid'
 		/>
