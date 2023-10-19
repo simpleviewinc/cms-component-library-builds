@@ -39,7 +39,7 @@ export const accommodation: DataType = {
 	rating: {
 		link: 'https://www.tripadvisor.com/Hotel_Review-g60950-d74588-Reviews-El_Conquistador_Tucson_A_Hilton_Resort-Tucson_Arizona.html',
 		rating: 4.5,
-		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
 	},
 	isDTN: true,
 	icon: 'game-console-handheld',
@@ -77,7 +77,7 @@ export const restaurant: DataType = {
 	rating: {
 		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
 		rating: 3.5,
-		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
 	},
 	price: {
 		value: 3,
@@ -132,7 +132,7 @@ export const attraction: DataType = {
 	rating: {
 		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
 		rating: 3.5,
-		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
 	},
 	price: {
 		value: 3,
@@ -180,7 +180,7 @@ export const tour: DataType = {
 	rating: {
 		link: 'https://www.tripadvisor.com/Restaurant_Review-g31352-d10000000-Reviews-Contigo_Latin_Kitchen_at_La_Paloma_Golf_Resort_and_Spa-Tucson_Arizona.html',
 		rating: 3.5,
-		image: 'http://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/3.5-12345-4.gif',
 	},
 	time_range: '3 Hours and 30 Mins.',
 	icon: 'cowbell-more',
