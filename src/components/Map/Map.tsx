@@ -25,7 +25,7 @@ export type MapProps = {
 	 */
 	centerPoint?: Coordinates;
 	/**
-	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map.
+	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map. (Ignored if `centerPoint` is not set)
 	 */
 	zoom?: number;
 	/**
@@ -56,7 +56,7 @@ const Map: React.FC<MapProps> = ({
 	/* TODO: Delete this eslint override when we have a map provider */
 	/* eslint-disable @typescript-eslint/no-unused-vars */
 	pois = [],
-	centerPoint = { lat: 0, long: 0 },
+	centerPoint,
 	zoom,
 	onPanHandler = () => {},
 	onPOISelectHandler = (_id: string) => {},

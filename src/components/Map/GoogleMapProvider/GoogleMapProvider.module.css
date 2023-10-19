@@ -2,13 +2,3 @@
 	width: 100%;
 	height: 100vh;
 }
-
-:where(.marker) {
-	background-color: transparent;
-}
-
-:where(.marker [data-icon="location-dot"]) {
-	font-size: 35px;
-	max-inline-size: none;
-	color: var(--color-brand-primary);
-}

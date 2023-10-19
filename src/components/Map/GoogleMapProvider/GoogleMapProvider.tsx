@@ -3,9 +3,9 @@
 import React from 'react';
 import GoogleMap from 'google-map-react';
 
+import Marker from './GoogleMapMarker';
 import type { POI, Coordinates } from '../types';
 import styles from './GoogleMapProvider.module.css';
-import Icon from '../../Icon';
 
 export type GoogleMapProps = {
 	/**
@@ -41,34 +41,6 @@ export type GoogleMapProps = {
 	 */
 	apiKey?: string;
 } & React.HTMLAttributes<HTMLElement>;
-
-export type MarkerProps = {
-	// eslint-disable-next-line react/no-unused-prop-types
-	lat: number;
-	// eslint-disable-next-line react/no-unused-prop-types
-	lng: number;
-	id: string;
-	title: string;
-	description: string;
-	icon: React.ReactNode;
-	handler: (_id: string) => void;
-} & React.HTMLAttributes<HTMLElement>;
-
-const Marker = ({
-	id,
-	title,
-	description,
-	icon,
-	handler,
-}: MarkerProps) => (
-	<button
-		aria-label={`${title}: ${description}`}
-		className={styles.marker}
-		onClick={() => handler(id)}
-	>
-		{icon}
-	</button>
-);
 
 const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	apiKey = '',
@@ -116,7 +88,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 					lat: centerPoint?.lat || 0,
 					lng: centerPoint?.long || 0,
 				}}
-				defaultZoom={zoom || 10}
+				defaultZoom={zoom || 1}
 				yesIWantToUseGoogleMapApiInternals
 				onGoogleApiLoaded={({ map, maps }) =>
 					apiIsLoaded(map, maps)

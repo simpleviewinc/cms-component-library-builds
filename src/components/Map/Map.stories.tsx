@@ -14,8 +14,6 @@ const Template: ComponentStory<typeof Map> = (args: MapProps) => {
 export const GoogleMaps = Template.bind({});
 GoogleMaps.args = {
 	provider: MapProviders.google,
-	centerPoint: { lat: 32.2540, long: -110.9742 },
-	zoom: 10,
 	pois: [
 		{
 			id: '1',
