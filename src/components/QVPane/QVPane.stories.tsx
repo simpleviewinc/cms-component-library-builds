@@ -30,7 +30,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 					onKeyDown={(event) =>
 						(event.key === 'Enter' ||
 							event.key === 'Space') &&
-							setQuickviewPaneOpen(true)
+						setQuickviewPaneOpen(true)
 					}
 				>
 					<h5>Click me, I open a QV Pane</h5>
@@ -75,14 +75,14 @@ AccommodationShort.args = {
 				<h3>{accommodation.title}</h3>
 			</WrapLink>
 			{!!accommodation.region && (
-			<Text style={{ marginBottom: '10px' }}>
-				<Icon
-					name='location-dot'
-					appearance='regular'
-					style={{ marginRight: '5px' }}
-				/>
-				{accommodation.region.title}
-			</Text>
+				<Text style={{ marginBottom: '10px' }}>
+					<Icon
+						name='location-dot'
+						appearance='regular'
+						style={{ marginRight: '5px' }}
+					/>
+					{accommodation.region.title}
+				</Text>
 			)}
 			{!!accommodation.rating && (
 				<WrapLink
@@ -100,9 +100,7 @@ AccommodationShort.args = {
 					/>
 				</WrapLink>
 			)}
-			<Text>
-				{accommodation.description}
-			</Text>
+			<Text>{accommodation.description}</Text>
 		</div>
 	),
 };
@@ -119,14 +117,14 @@ AccommodationLong.args = {
 				<h3>{accommodation.title}</h3>
 			</WrapLink>
 			{!!accommodation.region && (
-			<Text style={{ marginBottom: '10px' }}>
-				<Icon
-					name='location-dot'
-					appearance='regular'
-					style={{ marginRight: '5px' }}
-				/>
-				{accommodation.region.title}
-			</Text>
+				<Text style={{ marginBottom: '10px' }}>
+					<Icon
+						name='location-dot'
+						appearance='regular'
+						style={{ marginRight: '5px' }}
+					/>
+					{accommodation.region.title}
+				</Text>
 			)}
 			{!!accommodation.rating && (
 				<WrapLink
@@ -144,21 +142,11 @@ AccommodationLong.args = {
 					/>
 				</WrapLink>
 			)}
-			<Text>
-				{accommodation.description}
-			</Text>
-			<Text>
-				{accommodation.description}
-			</Text>
-			<Text>
-				{accommodation.description}
-			</Text>
-			<Text>
-				{accommodation.description}
-			</Text>
-			<Text>
-				{accommodation.description}
-			</Text>
+			<Text>{accommodation.description}</Text>
+			<Text>{accommodation.description}</Text>
+			<Text>{accommodation.description}</Text>
+			<Text>{accommodation.description}</Text>
+			<Text>{accommodation.description}</Text>
 		</div>
 	),
 };

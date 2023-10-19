@@ -1,64 +1,76 @@
 :where(.qv-wrapper) {
-  position: fixed;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+	position: fixed;
+	top: 0;
+	right: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
 }
 
 :where(dialog.qv-modal) {
-  --qv-pane-width: 90%;
-  --qv-pane-height: 100vh;
-  --qv-pane-margin: auto 0 auto auto;
-  --qv-pane-border-radius: 4px 0 0 4px;
+	--qv-pane-width: 90%;
+	--qv-pane-height: 100vh;
+	--qv-pane-margin: auto 0 auto auto;
+	--qv-pane-border-radius: 4px 0 0 4px;
 
-  scrollbar-gutter: stable;
-  width: var(--qv-pane-width-override, var(--qv-pane-width));
-  max-width: 100%;
-  max-height: var(--qv-pane-height-override, var(--qv-pane-height));
-  height: 100%;
-  margin: var(--qv-pane-margin-override, var(--qv-pane-margin));
-  border-radius: var(--qv-pane-border-radius-override, var(--qv-pane-border-radius, 0));
-  display: block;
-  transform: translateX(100%);
-  box-shadow: none;
-  transition: transform 400ms ease, visibility 400ms ease, box-shadow 600ms ease;
+	scrollbar-gutter: stable;
+	width: var(--qv-pane-width-override, var(--qv-pane-width));
+	max-width: 100%;
+	max-height: var(--qv-pane-height-override, var(--qv-pane-height));
+	height: 100%;
+	margin: var(--qv-pane-margin-override, var(--qv-pane-margin));
+	border-radius: var(
+		--qv-pane-border-radius-override,
+		var(--qv-pane-border-radius, 0)
+	);
+	display: block;
+	transform: translateX(100%);
+	box-shadow: none;
+	transition: transform 400ms ease, visibility 400ms ease,
+		box-shadow 600ms ease;
 }
 
 :where(dialog.qv-modal[open]) {
-  transform: translateX(0);
-  box-shadow: var(--shadow-6);
-  visibility: visible;
-  pointer-events: all;
+	transform: translateX(0);
+	box-shadow: var(--shadow-6);
+	visibility: visible;
+	pointer-events: all;
 }
 
 :where(dialog.qv-modal:not([open])) {
-  transform: translateX(100%);
-  display: block;
-  box-shadow: none;
-  visibility: hidden;
-  pointer-events: none;
+	transform: translateX(100%);
+	display: block;
+	box-shadow: none;
+	visibility: hidden;
+	pointer-events: none;
 }
 
 :where(dialog.qv-modal)::backdrop {
-  --qv-pane-bg-transparency: 3px;
-  --qv-pane-bg-color: rgba(0,0,0,0.25);
+	--qv-pane-bg-transparency: 3px;
+	--qv-pane-bg-color: rgba(0, 0, 0, 0.25);
 
-  backdrop-filter: blur(var(--qv-pane-bg-transparency-override, var(--qv-pane-bg-transparency)));
-  background-color: var(--qv-pane-bg-color-override, var(--qv-pane-bg-color, rgba(0,0,0,0.1)));
+	backdrop-filter: blur(
+		var(
+			--qv-pane-bg-transparency-override,
+			var(--qv-pane-bg-transparency)
+		)
+	);
+	background-color: var(
+		--qv-pane-bg-color-override,
+		var(--qv-pane-bg-color, rgba(0, 0, 0, 0.1))
+	);
 }
 
 :where(.qv-modal form) {
-  text-align: end;
-  margin-bottom: 0.5rem;
+	text-align: end;
+	margin-bottom: 0.5rem;
 }
 
 :where(.qv-modal form button) {
-  --text-color: #141416;
-  --bg-color: #fff;
-  --text-color-hover: #fff;
-  --bg-color-hover: #14141680;
+	--text-color: #141416;
+	--bg-color: #fff;
+	--text-color-hover: #fff;
+	--bg-color-hover: #14141680;
 
 	width: 50px;
 	height: 50px;
@@ -69,29 +81,29 @@
 }
 
 :where(.qv-modal .content-inner) {
-  overflow: auto;
-  padding: 0 10px;
+	overflow: auto;
+	padding: 0 10px;
 }
 
 :where(.qv-modal a) {
-  display: inline-block;
+	display: inline-block;
 }
 
 @media (hover: hover) {
-  :where(.qv-modal[open] form button:hover) {
-    background-color: var(--bg-color-hover);
-    color: var(--text-color-hover);
-  }
+	:where(.qv-modal[open] form button:hover) {
+		background-color: var(--bg-color-hover);
+		color: var(--text-color-hover);
+	}
 }
 
 @container (min-width: 640px) {
-  :where(dialog.qv-modal) {
-    --qv-pane-width: 50%;
-  }
+	:where(dialog.qv-modal) {
+		--qv-pane-width: 50%;
+	}
 }
 
 @container (min-width: 1100px) {
-  :where(dialog.qv-modal) {
-    --qv-pane-width: 36%;
-  }
+	:where(dialog.qv-modal) {
+		--qv-pane-width: 36%;
+	}
 }
