@@ -1,5 +1,3 @@
-// TODO: Update Map tests/stories
-
 import React from 'react';
 import GoogleMap from 'google-map-react';
 
@@ -50,8 +48,9 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	pois = [],
 	markerIcon,
 	onPOISelectHandler = () => {},
+	defaultSelectedPOI,
 }) => {
-	// Return map bounds based on list of places
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 	function getMapBounds(map: any, maps: any) {
 		const bounds = new maps.LatLngBounds();
 
@@ -61,7 +60,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 		return bounds;
 	}
 
-	// Re-center map when resizing the window
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 	function bindResizeListener(map: any, maps: any, bounds: any) {
 		maps.event.addDomListenerOnce(map, 'idle', () => {
 			maps.event.addDomListener(window, 'resize', () => {
@@ -70,6 +69,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 		});
 	}
 
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 	function apiIsLoaded(map: any, maps: any) {
 		if (!centerPoint && !!pois.length) {
 			const bounds = getMapBounds(map, maps);
@@ -90,6 +90,9 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 				}}
 				defaultZoom={zoom || 1}
 				yesIWantToUseGoogleMapApiInternals
+				options={{
+					clickableIcons: false,
+				}}
 				onGoogleApiLoaded={({ map, maps }) =>
 					apiIsLoaded(map, maps)
 				}
@@ -102,8 +105,10 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 						lng={poi.loc.long}
 						title={poi.title || ''}
 						description={poi.description || ''}
+						link={poi.link}
 						icon={markerIcon}
 						handler={onPOISelectHandler}
+						defaultSelectedPOI={defaultSelectedPOI}
 					/>
 				))}
 			</GoogleMap>

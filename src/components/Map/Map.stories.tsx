@@ -14,11 +14,16 @@ const Template: ComponentStory<typeof Map> = (args: MapProps) => {
 export const GoogleMaps = Template.bind({});
 GoogleMaps.args = {
 	provider: MapProviders.google,
+	defaultSelectedPOI: '1',
 	pois: [
 		{
 			id: '1',
 			title: 'Simpleview',
 			description: 'Simpleview HQ',
+			link: {
+				url: 'https://simpleviewinc.com',
+				target: '_blank',
+			},
 			loc: {
 				lat: 32.369251,
 				long: -110.967392,
@@ -28,6 +33,10 @@ GoogleMaps.args = {
 			id: '2',
 			title: 'Visit Tucson',
 			description: 'Visit Tucson Administation Office',
+			link: {
+				url: 'https://www.visittucson.org',
+				target: '_blank',
+			},
 			loc: {
 				lat: 32.222760,
 				long: -110.972970,

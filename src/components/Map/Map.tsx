@@ -53,8 +53,6 @@ export type MapProps = {
 
 const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
-	/* TODO: Delete this eslint override when we have a map provider */
-	/* eslint-disable @typescript-eslint/no-unused-vars */
 	pois = [],
 	centerPoint,
 	zoom,
@@ -64,7 +62,6 @@ const Map: React.FC<MapProps> = ({
 	apiKey = '',
 	markerIcon = (
 		<Icon
-			aria-hidden='true'
 			name='map-marker-alt'
 			appearance='solid'
 		/>

@@ -1,9 +1,67 @@
 :where(.marker) {
-	background-color: transparent;
+	position: relative;
+	--icon-size: 45px;
+	--info-window-pointer-size: 10px;
 }
 
-:where(.marker [data-icon="location-dot"]) {
-	font-size: 35px;
-	max-inline-size: none;
+:where(.btn) {
+	background-color: transparent;
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+}
+
+:where(.marker [data-icon='location-dot']) {
+	font-size: var(--icon-size);
+	max-width: var(--icon-size);
+	max-height: var(--icon-size);
+	max-inline-size: unset;
 	color: var(--color-brand-primary);
+}
+
+:where(.info) {
+	display: block;
+	width: max-content;
+	max-width: 300px;
+	background-color: white;
+	padding: 12px 14px;
+	border-radius: 12px;
+	position: absolute;
+	top: calc((var(--icon-size) / 2) + var(--info-window-pointer-size));
+	right: 50%;
+	transform: translateX(50%);
+	filter: drop-shadow(0px 2px 4px 0px #00000026);
+	filter: drop-shadow(-1px 2px 4px rgba(50, 50, 0, 0.5));
+}
+
+:where(.info .close) {
+	position: absolute;
+	top: 0;
+	right: 0;
+	background: transparent;
+}
+
+:where(.info .arrow) {
+	display: block;
+	width: 0;
+	height: 0;
+	border-left: 20px solid transparent;
+	border-right: 20px solid transparent;
+	border-bottom: 20px solid #fff;
+	position: absolute;
+	top: calc(var(--info-window-pointer-size) * -1);
+	right: 50%;
+	transform: translateX(50%);
+	z-index: -1;
+}
+
+:where(.info .title) {
+	font-size: 0.875rem;
+	font-weight: 700;
+}
+
+:where(.info .description) {
+	font-size: 0.75rem;
+	padding: 4px 0;
 }

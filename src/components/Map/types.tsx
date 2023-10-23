@@ -1,4 +1,3 @@
-import React from 'react';
 import { LinkAsset } from '../Link';
 
 export type Coordinates = {
