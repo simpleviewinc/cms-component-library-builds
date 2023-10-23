@@ -7,7 +7,7 @@
 	overflow: hidden;
 }
 
-:where(dialog.qv-modal) {
+:where(.fade-out dialog.qv-modal, .fade-in dialog.qv-modal) {
 	--qv-pane-width: 90%;
 	--qv-pane-height: 100vh;
 	--qv-pane-margin: auto 0 auto auto;
@@ -37,8 +37,15 @@
 	pointer-events: all;
 }
 
-:where(.fade-out dialog.qv-modal),
 :where(dialog.qv-modal:not([open])) {
+	transform: translateX(100%);
+	display: block;
+	box-shadow: none;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+:where(.fade-out dialog.qv-modal) {
 	transform: translateX(100%);
 	display: block;
 	box-shadow: none;

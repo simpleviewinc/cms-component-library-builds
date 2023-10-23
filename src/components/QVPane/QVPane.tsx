@@ -55,7 +55,11 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 			(event: KeyboardEvent) => {
 				if (isOpen && event.key === 'Escape') {
 					event.preventDefault();
-					setIsOpen(false);
+					setFadeTransitionClassName(styles['fade-out']);
+					setTimeout(() => {
+						setIsOpen(false);
+						setFadeTransitionClassName(styles['fade-in']);
+					}, 300);
 				}
 			},
 			[isOpen, setIsOpen],
