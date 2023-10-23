@@ -3,6 +3,7 @@ import React, {
 	forwardRef,
 	useCallback,
 	useEffect,
+	useState
 } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
@@ -38,6 +39,16 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 			],
 			cssModules: [styles],
 		});
+		const [fadeTransitionClassName, setFadeTransitionClassName] = useState(styles['fade-in']);
+
+		const handleCloseQV = (e:React.MouseEvent) => {
+			e.preventDefault();
+			setFadeTransitionClassName(styles['fade-out']);
+			setTimeout(()=>{
+				setIsOpen(false);
+				setFadeTransitionClassName(styles['fade-in']);
+			}, 300);
+		};
 
 		const handleKeyDown = useCallback(
 			(event: KeyboardEvent) => {
@@ -131,7 +142,7 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 
 		return (
 			<div
-				className={styles['qv-wrapper']}
+				className={`${styles['qv-wrapper']} ${fadeTransitionClassName}`}
 				style={
 					isOpen
 						? { pointerEvents: 'all' }
@@ -157,7 +168,7 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 								ref={closeBtnRef}
 								aria-label='Close Quickview Modal Button'
 								autoFocus
-								onClick={() => setIsOpen(false)}
+								onClick={(e) => handleCloseQV(e)}
 							>
 								<Icon
 									name='xmark-large'

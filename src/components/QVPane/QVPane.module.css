@@ -26,7 +26,7 @@
 	display: block;
 	transform: translateX(100%);
 	box-shadow: none;
-	transition: transform 400ms ease, visibility 400ms ease,
+	transition: transform 300ms ease, visibility 300ms ease,
 		box-shadow 600ms ease;
 }
 
@@ -37,6 +37,7 @@
 	pointer-events: all;
 }
 
+:where(.fade-out dialog.qv-modal),
 :where(dialog.qv-modal:not([open])) {
 	transform: translateX(100%);
 	display: block;
@@ -59,6 +60,32 @@
 		--qv-pane-bg-color-override,
 		var(--qv-pane-bg-color, rgba(0, 0, 0, 0.1))
 	);
+}
+
+:where(.fade-in dialog.qv-modal)::backdrop {
+	animation: backdropFadeIn 300ms ease forwards;
+}
+
+:where(.fade-out dialog.qv-modal)::backdrop {
+	animation: backdropFadeOut 300ms ease forwards;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes backdropFadeOut {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
 }
 
 :where(.qv-modal form) {
