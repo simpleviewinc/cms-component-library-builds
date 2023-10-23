@@ -3,7 +3,7 @@ import React, {
 	forwardRef,
 	useCallback,
 	useEffect,
-	useState
+	useState,
 } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
@@ -39,12 +39,13 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 			],
 			cssModules: [styles],
 		});
-		const [fadeTransitionClassName, setFadeTransitionClassName] = useState(styles['fade-in']);
+		const [fadeTransitionClassName, setFadeTransitionClassName] =
+			useState(styles['fade-in']);
 
-		const handleCloseQV = (e:React.MouseEvent) => {
+		const handleCloseQV = (e: React.MouseEvent) => {
 			e.preventDefault();
 			setFadeTransitionClassName(styles['fade-out']);
-			setTimeout(()=>{
+			setTimeout(() => {
 				setIsOpen(false);
 				setFadeTransitionClassName(styles['fade-in']);
 			}, 300);
