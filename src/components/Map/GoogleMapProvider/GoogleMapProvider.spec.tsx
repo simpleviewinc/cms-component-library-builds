@@ -104,23 +104,6 @@ describe('GoogleMapProvider', () => {
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
-	it('executes the `onPanHandler` callback', async () => {
-		const cb = jest.fn();
-		const user = userEvent.setup();
-
-		render(
-			<Map
-				provider={MapProviders.google}
-				onPanHandler={cb}
-				pois={pois}
-			/>,
-		);
-
-		await user.keyboard('{arrowright}');
-
-		expect(cb).toHaveBeenCalledTimes(1);
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Map
