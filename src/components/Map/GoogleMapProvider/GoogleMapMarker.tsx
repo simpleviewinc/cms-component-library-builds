@@ -15,7 +15,10 @@ export type MarkerProps = {
 	title?: string;
 	description?: string;
 	link?: LinkAsset;
-	defaultSelectedPOI?: POI['id'];
+	selectedPOI: POI['id'] | undefined;
+	setSelectedPOI: React.Dispatch<
+		React.SetStateAction<POI['id'] | undefined>
+	>;
 	handler: (_id: string) => void;
 } & React.HTMLAttributes<HTMLElement>;
 
@@ -26,21 +29,21 @@ const Marker = ({
 	icon,
 	handler,
 	link,
-	defaultSelectedPOI,
+	selectedPOI,
+	setSelectedPOI,
 }: MarkerProps) => {
-	const [isOpen, setIsOpen] = React.useState(
-		defaultSelectedPOI === id,
-	);
-
 	const markerRef = React.useRef<HTMLDivElement>(null);
 	const btnRef = React.useRef<HTMLButtonElement>(null);
 
 	function handleClick() {
-		handler(id);
-		if (isOpen) {
+		if (selectedPOI === id) {
+			setSelectedPOI(undefined);
 			btnRef.current?.focus();
+			return;
 		}
-		setIsOpen((prev) => !prev);
+
+		setSelectedPOI(id);
+		handler(id);
 	}
 
 	React.useEffect(() => {
@@ -50,18 +53,18 @@ const Marker = ({
 				(markerRef.current?.contains(document.activeElement) ||
 					btnRef.current === document.activeElement)
 			) {
-				setIsOpen(false);
+				setSelectedPOI(undefined);
 				btnRef.current?.focus();
 			}
 		}
 
-		if (isOpen) {
+		if (selectedPOI === id) {
 			document.addEventListener('keydown', handleEscape);
 		}
 
 		return () =>
 			document.removeEventListener('keydown', handleEscape);
-	}, [isOpen, btnRef, markerRef]);
+	}, [id, btnRef, markerRef, selectedPOI, setSelectedPOI]);
 
 	return (
 		<div
@@ -76,7 +79,7 @@ const Marker = ({
 			>
 				<span aria-hidden='true'>{icon}</span>
 			</button>
-			{!!isOpen && (
+			{selectedPOI === id ? (
 				<article className={styles.info}>
 					<button
 						aria-label={`Hide information about ${title}`}
@@ -102,7 +105,7 @@ const Marker = ({
 						aria-hidden='true'
 					/>
 				</article>
-			)}
+			) : null}
 		</div>
 	);
 };

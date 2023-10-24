@@ -50,6 +50,10 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	onPOISelectHandler = () => {},
 	defaultSelectedPOI,
 }) => {
+	const [selectedPOI, setSelectedPOI] = React.useState<
+		POI['id'] | undefined
+	>(defaultSelectedPOI);
+
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 	function getMapBounds(map: any, maps: any) {
 		const bounds = new maps.LatLngBounds();
@@ -108,7 +112,8 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 						link={poi.link}
 						icon={markerIcon}
 						handler={onPOISelectHandler}
-						defaultSelectedPOI={defaultSelectedPOI}
+						selectedPOI={selectedPOI}
+						setSelectedPOI={setSelectedPOI}
 					/>
 				))}
 			</GoogleMap>
