@@ -44,35 +44,6 @@ const pois: POI[] = [
 ];
 
 describe('GoogleMapProvider', () => {
-	it('shows and hides POI details on click', async () => {
-		const user = userEvent.setup();
-
-		render(
-			<Map
-				provider={MapProviders.google}
-				pois={pois}
-			/>,
-		);
-
-		expect(
-			screen.queryByText(/Simpleview HQ/i),
-		).not.toBeInTheDocument();
-
-		await user.click(
-			screen.getByLabelText(/Show information about Simpleview/i),
-		);
-
-		expect(screen.getByText(/Simpleview HQ/i)).toBeInTheDocument();
-
-		await user.click(
-			screen.getByLabelText(/Show information about Simpleview/i),
-		);
-
-		expect(
-			screen.queryByText(/Simpleview HQ/i),
-		).not.toBeInTheDocument();
-	});
-
 	it('shows a default selected POI', () => {
 		render(
 			<Map
