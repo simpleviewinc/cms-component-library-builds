@@ -5,6 +5,7 @@ import Icon from '../Icon';
 import type { POI, Coordinates } from './types';
 
 import GoogleMapProvider from './GoogleMapProvider';
+import ErrorBoundary from '../ErrorBoundary';
 
 export enum MapProviders {
 	google = 'map-provider-google',
@@ -89,7 +90,7 @@ const Map: React.FC<MapProps> = ({
 			);
 	}
 
-	return MapProvider;
+	return <ErrorBoundary name='Map'>{MapProvider}</ErrorBoundary>;
 };
 
 export default Map;

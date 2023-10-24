@@ -27,7 +27,7 @@ GoogleMaps.args = {
 			loc: {
 				lat: 32.369251,
 				long: -110.967392,
-			}
+			},
 		},
 		{
 			id: '2',
@@ -38,11 +38,11 @@ GoogleMaps.args = {
 				target: '_blank',
 			},
 			loc: {
-				lat: 32.222760,
-				long: -110.972970,
-			}
+				lat: 32.22276,
+				long: -110.97297,
+			},
 		},
-	]
+	],
 };
 GoogleMaps.parameters = {
 	layout: 'fullscreen',
