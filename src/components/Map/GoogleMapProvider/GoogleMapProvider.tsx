@@ -55,7 +55,14 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	>(defaultSelectedPOI);
 
 	const validatedPOIs = pois.filter((poi) => {
-		if (!!poi.loc && (poi.loc.lat >= -90 && poi.loc.lat <= 90) && (poi.loc.long >= -180 && poi.loc.long <= 180)) { // has a location and valid lat & long
+		if (
+			!!poi.loc &&
+			poi.loc.lat >= -90 &&
+			poi.loc.lat <= 90 &&
+			poi.loc.long >= -180 &&
+			poi.loc.long <= 180
+		) {
+			// has a location and valid lat & long
 			return true;
 		}
 		return false;
