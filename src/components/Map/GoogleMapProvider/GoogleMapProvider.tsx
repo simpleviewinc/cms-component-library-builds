@@ -54,11 +54,18 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 		POI['id'] | undefined
 	>(defaultSelectedPOI);
 
+	const validatedPOIs = pois.filter((poi) => {
+		if (!!poi.loc && (poi.loc.lat >= -90 && poi.loc.lat <= 90) && (poi.loc.long >= -180 && poi.loc.long <= 180)) { // has a location and valid lat & long
+			return true;
+		}
+		return false;
+	});
+
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 	function getMapBounds(map: any, maps: any) {
 		const bounds = new maps.LatLngBounds();
 
-		pois.forEach((poi) => {
+		validatedPOIs.forEach((poi: POI) => {
 			bounds.extend(new maps.LatLng(poi.loc.lat, poi.loc.long));
 		});
 		return bounds;
@@ -101,7 +108,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 					apiIsLoaded(map, maps)
 				}
 			>
-				{pois.map((poi) => (
+				{validatedPOIs.map((poi) => (
 					<Marker
 						key={poi.id}
 						id={poi.id}
