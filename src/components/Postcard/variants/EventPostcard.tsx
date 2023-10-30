@@ -99,6 +99,8 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 								defaultSource: {
 									imageUrl: data.asset.thumbnail,
 								},
+								altText:
+									data.asset.altText || data.title,
 							}}
 							type={data.asset.type}
 							link={data.link}

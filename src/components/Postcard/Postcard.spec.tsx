@@ -1,11 +1,14 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Postcard from './Postcard';
 import * as testData from '../../utils/test-data';
 import styles from './Postcard.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
+
+expect.extend(toHaveNoViolations);
 
 jest.mock('use-resize-observer', () => ({
 	__esModule: true,
@@ -445,5 +448,18 @@ describe('Postcard', () => {
 		expect(
 			tbIcon?.getAttribute('data-prefix') === 'fas',
 		).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Postcard
+				data={testData.accommodation}
+				listingsCategoryMap={listingsCategoryMap}
+				data-testid='test-postcard'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

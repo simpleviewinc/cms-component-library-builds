@@ -1,12 +1,15 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import {
 	accommodation,
 	restaurant,
 	attraction,
 } from '../../utils/test-data';
 import LightboxSlider from './LightboxSlider';
+
+expect.extend(toHaveNoViolations);
 
 jest.mock('swiper/react', () => ({
 	Swiper: jest.fn(({ children }) => <div>{children}</div>),
@@ -100,5 +103,17 @@ describe('LightboxSlider', () => {
 		);
 
 		expect(screen.queryByTestId('thumbnail')).toBeNull();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<LightboxSlider
+				items={mappedLightboxSliderItems}
+				isOpen
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

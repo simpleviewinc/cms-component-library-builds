@@ -308,6 +308,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 						<button
 							data-nav-direction='prev'
 							aria-label='Previous Slide'
+							type='button'
 							className={styles['nav-button']}
 							onClick={() =>
 								swiperRef.current?.slidePrev()
@@ -334,6 +335,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 						<button
 							data-nav-direction='next'
 							aria-label='Next Slide'
+							type='button'
 							className={styles['nav-button']}
 							onClick={() =>
 								swiperRef.current?.slideNext()
@@ -360,6 +362,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 									// the dots are static and will never change order
 									// eslint-disable-next-line react/no-array-index-key
 									key={index}
+									type='button'
 									className={`${styles.dot} ${
 										activeIndex === index
 											? styles.active
@@ -385,6 +388,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							<button
 								data-nav-direction='prev'
 								aria-label='Previous Slide'
+								type='button'
 								className={styles['nav-button']}
 								onClick={() =>
 									swiperThumbnailRef.current?.slidePrev()
@@ -429,6 +433,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							<button
 								data-nav-direction='next'
 								aria-label='Next Slide'
+								type='button'
 								className={styles['nav-button']}
 								onClick={() =>
 									swiperThumbnailRef.current?.slideNext()

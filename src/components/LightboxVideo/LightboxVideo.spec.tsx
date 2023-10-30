@@ -1,9 +1,12 @@
 /* eslint-disable react/function-component-definition */
 /* eslint-disable react/display-name */
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import LightboxVideo from './LightboxVideo';
 import { VideoProps } from '../Video';
+
+expect.extend(toHaveNoViolations);
 
 const mockComponent = jest.fn();
 
@@ -63,5 +66,17 @@ describe('LightboxVideo', () => {
 				source: testSource,
 			}),
 		);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<LightboxVideo
+				source=''
+				isOpen
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });
