@@ -5,6 +5,7 @@ import {
 	SVComponentWithChildren,
 } from '../../types/shared';
 import styles from './Panel.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type PanelColumnProps = {
 	/**
@@ -28,19 +29,21 @@ export const PanelColumn = forwardRef<HTMLDivElement, PanelColumnProps>(
 		});
 
 		return (
-			<div
-				className={classes}
-				ref={ref}
-				style={
-					{
-						'--col-size': size,
-						...style,
-					} as React.CSSProperties
-				}
-				{...props}
-			>
-				{children}
-			</div>
+			<ErrorBoundary name='Panel Column'>
+				<div
+					className={classes}
+					ref={ref}
+					style={
+						{
+							'--col-size': size,
+							...style,
+						} as React.CSSProperties
+					}
+					{...props}
+				>
+					{children}
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );
@@ -73,14 +76,16 @@ export const Panel = forwardRef<HTMLElement, PanelProps>(function Panel(
 	const Tag = as as React.ElementType;
 
 	return (
-		<div className={styles['panel-container']}>
-			<Tag
-				ref={ref}
-				className={classes}
-				{...props}
-			>
-				{children}
-			</Tag>
-		</div>
+		<ErrorBoundary name='Panel'>
+			<div className={styles['panel-container']}>
+				<Tag
+					ref={ref}
+					className={classes}
+					{...props}
+				>
+					{children}
+				</Tag>
+			</div>
+		</ErrorBoundary>
 	);
 });

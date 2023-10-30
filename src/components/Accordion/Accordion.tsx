@@ -10,6 +10,7 @@ import { useExpander } from '../../hooks/useExpander';
 import { Text } from '../Text';
 import Icon from '../Icon';
 import styles from './Accordion.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 type AccordionContextType = {
 	defaultOpen: AccordionProps['defaultOpen'];
@@ -30,9 +31,11 @@ const AccordionContextProvider = ({
 	}, [defaultOpen]);
 
 	return (
-		<AccordionContext.Provider value={defaultContext}>
-			{children}
-		</AccordionContext.Provider>
+		<ErrorBoundary name='Accordion Context'>
+			<AccordionContext.Provider value={defaultContext}>
+				{children}
+			</AccordionContext.Provider>
+		</ErrorBoundary>
 	);
 };
 
@@ -98,67 +101,69 @@ export const AccordionTab = ({
 	});
 
 	return (
-		<div
-			className={classes}
-			id={id}
-			{...otherProps}
-		>
-			<Text
-				as={`h${heading}`}
-				variant={`heading${heading}`}
-				className={styles['accordion-heading']}
-			>
-				<button
-					className={styles['accordion-trigger']}
-					aria-expanded={open}
-					aria-controls={`${id}_content`}
-					id={`${id}_tab`}
-					type='button'
-					onClick={() => toggleOpen()}
-				>
-					<Text
-						as='span'
-						className={styles['accordion-title']}
-					>
-						{label}
-						<span
-							className={styles['expander-icon']}
-							aria-hidden='true'
-						>
-							<Icon
-								className={styles['open-icon']}
-								name={openIcon.name}
-								appearance={openIcon.appearance}
-							/>
-							<Icon
-								className={styles['closed-icon']}
-								name={closedIcon.name}
-								appearance={closedIcon.appearance}
-							/>
-						</span>
-					</Text>
-				</button>
-			</Text>
-
+		<ErrorBoundary name='Accordion Tab'>
 			<div
-				className={styles['accordion-inner']}
-				id={`${id}_content`}
-				role='region'
-				style={{
-					height: open ? `${height}px` : 0,
-					...style,
-				}}
-				aria-labelledby={`${id}_tab`}
+				className={classes}
+				id={id}
+				{...otherProps}
 			>
-				<div
-					className={styles['accordion-content']}
-					aria-hidden={!open}
-					ref={ref}
+				<Text
+					as={`h${heading}`}
+					variant={`heading${heading}`}
+					className={styles['accordion-heading']}
 				>
-					{children}
+					<button
+						className={styles['accordion-trigger']}
+						aria-expanded={open}
+						aria-controls={`${id}_content`}
+						id={`${id}_tab`}
+						type='button'
+						onClick={() => toggleOpen()}
+					>
+						<Text
+							as='span'
+							className={styles['accordion-title']}
+						>
+							{label}
+							<span
+								className={styles['expander-icon']}
+								aria-hidden='true'
+							>
+								<Icon
+									className={styles['open-icon']}
+									name={openIcon.name}
+									appearance={openIcon.appearance}
+								/>
+								<Icon
+									className={styles['closed-icon']}
+									name={closedIcon.name}
+									appearance={closedIcon.appearance}
+								/>
+							</span>
+						</Text>
+					</button>
+				</Text>
+
+				<div
+					className={styles['accordion-inner']}
+					id={`${id}_content`}
+					role='region'
+					style={{
+						height: open ? `${height}px` : 0,
+						...style,
+					}}
+					aria-labelledby={`${id}_tab`}
+				>
+					<div
+						className={styles['accordion-content']}
+						aria-hidden={!open}
+						ref={ref}
+					>
+						{children}
+					</div>
 				</div>
 			</div>
-		</div>
+		</ErrorBoundary>
 	);
 };
 
