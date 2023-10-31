@@ -2,7 +2,6 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import { Accordion, AccordionTab, AccordionProps } from './Accordion';
 import { Text } from '../Text';
-import ErrorTestComponent from '../../lib/ErrorTestComponent';
 
 const content = (
 	<Text>
@@ -157,18 +156,5 @@ FunIcons.args = {
 				{content}
 			</AccordionTab>
 		</>
-	),
-};
-
-export const ErrorBoundary = Template.bind({});
-ErrorBoundary.args = {
-	defaultOpen: 'all',
-	children: (
-		<AccordionTab
-			id={`${idPrefix}-1`}
-			label='Accordion to Jeff'
-		>
-			<ErrorTestComponent />
-		</AccordionTab>
 	),
 };

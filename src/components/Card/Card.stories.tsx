@@ -2,7 +2,6 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 import Card, { CardProps } from './Card';
 import * as testData from '../../utils/test-data';
-import { throwTestError } from '../../lib/ErrorTestComponent';
 
 export default {
 	title: 'Components/UI/Patterns/Card',
@@ -117,18 +116,5 @@ Slide.args = {
 export const Video = Template.bind({});
 Video.args = {
 	data: testData.video,
-	listingsCategoryMap: testData.listingsCategoryMap,
-};
-
-export const ErrorBoundary: ComponentStory<typeof Card> = (args) => {
-	return (
-		<div style={{ maxWidth: '345px' }}>
-			<Card {...args} onClick={throwTestError} />
-			<p style={{ padding: '1rem 0' }}>Click the Card above to throw an error.</p>
-		</div>
-	);
-};
-ErrorBoundary.args = {
-	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
 };

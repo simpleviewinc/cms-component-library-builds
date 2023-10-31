@@ -1,6 +1,6 @@
 import React from 'react';
-import { Button } from '../components';
-import { useToggle } from '../hooks';
+import { Button } from '..';
+import { useToggle } from '../../hooks';
 
 export function throwTestError() {
 	throw new Error('Ooops, I broke it... on purpose! XD');

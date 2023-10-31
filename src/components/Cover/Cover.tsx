@@ -15,6 +15,7 @@ import TourCover from './variants/TourCover';
 import TrailCover from './variants/TrailCover';
 import { getVariantType } from '../../utils/utils';
 import styles from './Cover.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type CoverProps = {
 	/**
@@ -55,113 +56,135 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	switch (dataType) {
 		case 'accommodation':
 			return (
-				<AccommodationCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Accommodation Cover'>
+					<AccommodationCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
-				<RestaurantCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Restaurant Cover'>
+					<RestaurantCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
-				<AttractionCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Attraction Cover'>
+					<AttractionCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
-				<TourCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Tour Cover'>
+					<TourCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
-				<TrailCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Trail Cover'>
+					<TrailCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'event':
 			return (
-				<EventCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Event Cover'>
+					<EventCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
-				<BlogCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Blog Cover'>
+					<BlogCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
-				<OfferCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Offer Cover'>
+					<OfferCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'mediagallery':
 			return (
-				<MediaGalleryCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Media Gallery Cover'>
+					<MediaGalleryCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'navItem':
 			return (
-				<NavItemCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Nav Item Cover'>
+					<NavItemCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		default:
 			return (
-				<SlideCover
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Slide Cover'>
+					<SlideCover
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 	}
 });

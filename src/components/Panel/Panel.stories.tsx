@@ -1,7 +1,6 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import { Panel, PanelColumn, PanelProps } from './Panel';
-import ErrorTestComponent from '../../lib/ErrorTestComponent';
 
 const dummyData = {
 	evenCol: (
@@ -95,15 +94,4 @@ ThreeColumns.args = {
 		dummyData.smallCol,
 		dummyData.smallCol,
 	],
-};
-
-export const ErrorBoundary = Template.bind({});
-ErrorBoundary.args = {
-	children: (
-		<>
-			<ErrorTestComponent />
-			{dummyData.smallCol}
-			{dummyData.smallCol}
-		</>
-	),
 };

@@ -2,7 +2,7 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
 import ErrorBoundary from './ErrorBoundary';
-import ErrorTestComponent from '../../lib/ErrorTestComponent';
+import ErrorTestComponent from './ErrorTestComponent';
 
 export default {
 	title: 'Components/Utilities/ErrorBoundary',
