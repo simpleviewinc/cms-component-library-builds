@@ -67,6 +67,10 @@ const argTypes = {
 		description:
 			'The active locale is automatically prepended. locale allows for providing a different locale.',
 	},
+	ariaLabel: {
+		description:
+			'A label associated with the link for accessibility purposes',
+	},
 };
 
 export const Standard = Template.bind({});
@@ -79,6 +83,7 @@ Standard.args = {
 	target: '_self',
 	variant: 'link',
 	children: 'I am a link',
+	ariaLabel: 'I am an aria-label'
 };
 Standard.parameters = {
 	controls: {
@@ -105,6 +110,7 @@ InternalLink.args = {
 	target: '_self',
 	variant: 'link',
 	children: 'Next.js Link',
+	ariaLabel: 'I am an aria-label',
 };
 InternalLink.parameters = {
 	controls: {
@@ -126,6 +132,7 @@ ExternalLink.args = {
 	target: '_blank',
 	variant: 'link',
 	children: 'Anchor Tag',
+	ariaLabel: 'I am an aria-label',
 };
 ExternalLink.parameters = {
 	controls: {
@@ -193,6 +200,7 @@ Variants.args = {
 		target: '_self',
 	},
 	target: '_self',
+	ariaLabel: 'I am an aria-label',
 };
 Variants.parameters = {
 	controls: {
@@ -240,6 +248,7 @@ Sizes.args = {
 		target: '_self',
 	},
 	target: '_self',
+	ariaLabel: 'I am an aria-label'
 };
 Sizes.parameters = {
 	controls: {
@@ -405,6 +414,7 @@ States.args = {
 		target: '_self',
 	},
 	target: '_self',
+	ariaLabel: 'I am an aria-label',
 };
 States.parameters = {
 	controls: {

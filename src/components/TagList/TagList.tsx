@@ -80,21 +80,8 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					</li>
 				))}
 				{overflowTags.length > 0 && (
-					<>
-						{overflowTags.map((tag) => (
-							<li
-								key={tag.title}
-								className='sr-only'
-							>
-								<Tag
-									title={tag.title}
-									link={tag.link}
-								/>
-							</li>
-						))}
 						<li
 							className={styles.dropdown}
-							aria-hidden='true'
 						>
 							<IconButton
 								ref={toggleRef}
@@ -127,7 +114,6 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 								</ul>,
 							)}
 						</li>
-					</>
 				)}
 			</ul>
 		);

@@ -1,6 +1,9 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import TagList from './TagList';
+
+expect.extend(toHaveNoViolations);
 
 describe('TagList', () => {
 	it('should show up to 3 tags', () => {
@@ -97,5 +100,31 @@ describe('TagList', () => {
 		);
 		expect(shownListItems).toHaveLength(0);
 		expect(hiddenListItems).toHaveLength(tags.length);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+			const tags = [
+			{
+				title: 'Hello World 1',
+			},
+			{
+				title: 'Hello World 2',
+			},
+			{
+				title: 'Hello World 3',
+			},
+			{
+				title: 'Hello World 4',
+			},
+		];
+		const { container } = render(
+			<TagList
+				tags={tags}
+				itemsToShow={Infinity}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -1,12 +1,14 @@
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import React from 'react';
-
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Button from './Button';
 import {
 	LinkButtonSizes,
 	LinkButtonStyleVariants,
 } from '../../types/link-button';
+
+expect.extend(toHaveNoViolations);
 
 // This is a test for the Button component
 describe('Button', () => {
@@ -142,5 +144,12 @@ describe('Button', () => {
 		render(<Button className={className}>test</Button>);
 		// Assert
 		expect(screen.getByRole('button')).not.toHaveClass('undefined');
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<Button>test</Button>);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

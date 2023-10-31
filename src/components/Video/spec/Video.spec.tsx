@@ -1,6 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Video from '../Video';
+
+expect.extend(toHaveNoViolations);
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -22,5 +25,12 @@ describe('Video', () => {
 		const vid = screen.getByTestId('test-video');
 
 		expect(vid).toBeInTheDocument();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<Video source={videos.loop} />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -1,7 +1,9 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
-
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import SVDate, { DateStyleVariants } from './Date';
+
+expect.extend(toHaveNoViolations);
 
 describe('Date', () => {
 	it('should apply the variant prop', () => {
@@ -54,5 +56,17 @@ describe('Date', () => {
 		);
 		const svDate = screen.getByTestId(id);
 		expect(svDate).toHaveAttribute('dateTime', '2023-02-01');
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const date = new Date('2023-02-01T21:00:41.525Z');
+		const { container } = render(
+			<SVDate
+				date={date}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

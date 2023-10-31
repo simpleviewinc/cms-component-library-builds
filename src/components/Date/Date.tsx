@@ -65,6 +65,7 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 			ref={ref}
 			className={classes}
 			dateTime={dateTimeFormat}
+			aria-label={`Date: ${formatDate(date, 'MMMM d, yyyy')}`}
 			{...extraProps}
 		>
 			{isMini ? (
