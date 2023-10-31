@@ -103,7 +103,7 @@ describe('TagList', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-			const tags = [
+		const tags = [
 			{
 				title: 'Hello World 1',
 			},

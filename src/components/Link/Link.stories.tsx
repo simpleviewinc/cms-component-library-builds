@@ -83,7 +83,7 @@ Standard.args = {
 	target: '_self',
 	variant: 'link',
 	children: 'I am a link',
-	ariaLabel: 'I am an aria-label'
+	ariaLabel: 'I am an aria-label',
 };
 Standard.parameters = {
 	controls: {
@@ -248,7 +248,7 @@ Sizes.args = {
 		target: '_self',
 	},
 	target: '_self',
-	ariaLabel: 'I am an aria-label'
+	ariaLabel: 'I am an aria-label',
 };
 Sizes.parameters = {
 	controls: {

@@ -36,7 +36,7 @@ export const Default = Template.bind({});
 Default.args = {
 	asset,
 	link,
-	ariaLabel
+	ariaLabel,
 };
 
 export const WithTripBuilder = Template.bind({});
@@ -44,7 +44,7 @@ WithTripBuilder.args = {
 	asset,
 	link,
 	hasTripBuilder: true,
-	ariaLabel
+	ariaLabel,
 };
 
 export const Video = Template.bind({});
@@ -52,5 +52,5 @@ Video.args = {
 	asset,
 	type: 'video',
 	link,
-	ariaLabel
+	ariaLabel,
 };

@@ -44,7 +44,6 @@
 	color: inherit;
 	border-radius: 16px;
 	overflow: hidden;
-
 }
 
 @container (min-width: 375px) {

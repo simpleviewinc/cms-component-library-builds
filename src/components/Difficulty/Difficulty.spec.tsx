@@ -33,7 +33,7 @@ describe('Difficulty', () => {
 			<Difficulty
 				level='easy'
 				key='easy'
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

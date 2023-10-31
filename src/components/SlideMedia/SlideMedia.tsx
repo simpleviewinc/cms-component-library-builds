@@ -68,7 +68,10 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<WrapLink link={link} ariaLabel={ariaLabel || asset.altText}>
+				<WrapLink
+					link={link}
+					ariaLabel={ariaLabel || asset.altText}
+				>
 					<Image
 						className={styles['slide-image']}
 						sources={asset.sources}

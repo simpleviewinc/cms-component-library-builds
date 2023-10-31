@@ -60,11 +60,7 @@ describe('Date', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const date = new Date('2023-02-01T21:00:41.525Z');
-		const { container } = render(
-			<SVDate
-				date={date}
-			/>,
-		);
+		const { container } = render(<SVDate date={date} />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

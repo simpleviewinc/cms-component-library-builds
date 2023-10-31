@@ -22,7 +22,7 @@ const asset = {
 	],
 	defaultSource: {
 		imageUrl:
-		'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
+			'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
 	},
 };
 
