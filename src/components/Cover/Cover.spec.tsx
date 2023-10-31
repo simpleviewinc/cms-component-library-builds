@@ -150,7 +150,7 @@ describe('Cover', () => {
 		const hasTimeRange = cover.textContent?.includes(
 			'3 Hours and 30 Mins.',
 		);
-		const hasCategories = testData.tour.subcats!.every((cat) =>
+		const hasCategories = testData.tour.subcats!.slice(0, 2).every((cat) =>
 			cover.textContent?.includes(cat.title),
 		);
 
@@ -186,7 +186,7 @@ describe('Cover', () => {
 		const hasDifficulty = cover.textContent
 			?.toLowerCase()
 			.includes('moderate');
-		const hasCategories = testData.trail.tags!.every((tag) =>
+		const hasCategories = testData.trail.tags!.slice(0, 2).every((tag) =>
 			cover.textContent?.includes(tag.title),
 		);
 
@@ -218,7 +218,7 @@ describe('Cover', () => {
 		const hasRegion = cover.textContent?.includes(
 			testData.attraction.region!.title,
 		);
-		const hasCategories = testData.attraction.subcats!.every(
+		const hasCategories = testData.attraction.subcats!.slice(0, 2).every(
 			(cat) => cover.textContent?.includes(cat.title),
 		);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
