@@ -29,21 +29,19 @@ export const PanelColumn = forwardRef<HTMLDivElement, PanelColumnProps>(
 		});
 
 		return (
-			<ErrorBoundary name='Panel Column'>
-				<div
-					className={classes}
-					ref={ref}
-					style={
-						{
-							'--col-size': size,
-							...style,
-						} as React.CSSProperties
-					}
-					{...props}
-				>
-					{children}
-				</div>
-			</ErrorBoundary>
+			<div
+				className={classes}
+				ref={ref}
+				style={
+					{
+						'--col-size': size,
+						...style,
+					} as React.CSSProperties
+				}
+				{...props}
+			>
+				{children}
+			</div>
 		);
 	},
 );

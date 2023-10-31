@@ -164,25 +164,11 @@ export const ErrorBoundary = Template.bind({});
 ErrorBoundary.args = {
 	defaultOpen: 'all',
 	children: (
-		<>
-			<AccordionTab
-				id={`${idPrefix}-1`}
-				label='Accordion to Jeff'
-			>
-				<ErrorTestComponent />
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-2`}
-				label='Accordion to Jeff'
-			>
-				<ErrorTestComponent />
-			</AccordionTab>
-			<AccordionTab
-				id={`${idPrefix}-3`}
-				label='Accordion to Jeff'
-			>
-				<ErrorTestComponent />
-			</AccordionTab>
-		</>
+		<AccordionTab
+			id={`${idPrefix}-1`}
+			label='Accordion to Jeff'
+		>
+			<ErrorTestComponent />
+		</AccordionTab>
 	),
 };

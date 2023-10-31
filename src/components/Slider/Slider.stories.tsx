@@ -2,6 +2,7 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
 import Slider from './Slider';
+import ErrorTestComponent from '../../lib/ErrorTestComponent';
 
 export default {
 	title: 'Components/Structure/Layouts/Slider',
@@ -218,4 +219,41 @@ Thumbnails.args = {
 			}}
 		/>
 	)),
+};
+
+export const ErrorBoundary: ComponentStory<typeof Slider> = (args) => {
+	return (
+		<Slider {...args}>
+			{[...Array(numSlides)].map((_, i) => (
+				<div
+					key={Math.random()}
+					style={{
+						height: '400px',
+						backgroundColor: colors[i],
+						color: '#fff',
+						textShadow: '0 0 2px #000',
+						display: 'flex',
+						justifyContent: 'center',
+						alignItems: 'center',
+					}}
+				>
+					<ErrorTestComponent />
+				</div>
+			))}
+		</Slider>
+	);
+};
+ErrorBoundary.args = {
+	spaceBetween: 8,
+	slidesPerView: {
+		default: 1,
+		breakpoints: {
+			600: {
+				slidesPerView: 2,
+			},
+			900: {
+				slidesPerView: 3,
+			},
+		},
+	},
 };

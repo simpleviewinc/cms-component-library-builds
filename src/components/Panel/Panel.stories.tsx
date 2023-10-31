@@ -99,5 +99,11 @@ ThreeColumns.args = {
 
 export const ErrorBoundary = Template.bind({});
 ErrorBoundary.args = {
-	children: <ErrorTestComponent />,
+	children: (
+		<>
+			<ErrorTestComponent />
+			{dummyData.smallCol}
+			{dummyData.smallCol}
+		</>
+	),
 };

@@ -1,6 +1,7 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import { List, ListItem } from './List';
+import ErrorTestComponent from '../../lib/ErrorTestComponent';
 
 const dummyData = [
 	{
@@ -167,4 +168,20 @@ OrderedListWithSublists.args = {
 			</ListItem>
 		);
 	}),
+};
+
+export const ErrorBoundary = Template.bind({});
+ErrorBoundary.args = {
+	type: 'ordered',
+	showListMarkers: false,
+	children: (
+		<>
+		<ListItem>
+			<ErrorTestComponent />
+			</ListItem>
+			{dummyData.map((item) => (
+				<ListItem key={item.id}>{item.text}</ListItem>
+			))}
+		</>
+	),
 };

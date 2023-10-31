@@ -2,6 +2,7 @@ import { ComponentMeta, ComponentStory } from '@storybook/react';
 import React from 'react';
 
 import Grid from './Grid';
+import ErrorTestComponent from '../../lib/ErrorTestComponent';
 
 export default {
 	title: 'Components/Structure/Layouts/Grid',
@@ -59,4 +60,20 @@ Auto.args = {
 		maxWidth: '70%',
 		margin: '0 auto',
 	},
+};
+
+export const ErrorBoundary: ComponentStory<typeof Grid> = () => {
+	return (
+		<Grid>
+			<ErrorTestComponent />
+			{handleGridItems(11).map((obj) => {
+				return (
+					<div
+						style={obj}
+						key={Math.random()}
+					/>
+				);
+			})}
+		</Grid>
+	);
 };
