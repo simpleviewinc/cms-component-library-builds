@@ -61,26 +61,29 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 	const dateTimeFormat = formatISO(date, { representation: 'date' });
 
 	return (
-		<time
-			ref={ref}
-			className={classes}
-			dateTime={dateTimeFormat}
-			aria-label={`Date: ${formatDate(date, 'MMMM d, yyyy')}`}
-			{...extraProps}
-		>
-			{isMini ? (
-				<>
-					<span className={dateMonth}>
-						{formatDate(date, 'MMM')}
-					</span>
-					<span className={dateDay}>
-						{formatDate(date, 'd')}
-					</span>
-				</>
-			) : (
-				dateString
-			)}
-		</time>
+		<>
+			<span className='sr-only'>{isMini ? `Date: ${formatDate(date, 'MMMM d, yyyy')}` : formatDate(date, 'MMMM d, yyyy') } </span>
+			<time
+				ref={ref}
+				className={classes}
+				dateTime={dateTimeFormat}
+				aria-hidden
+				{...extraProps}
+			>
+				{isMini ? (
+					<>
+						<span className={dateMonth}>
+							{formatDate(date, 'MMM')}
+						</span>
+						<span className={dateDay}>
+							{formatDate(date, 'd')}
+						</span>
+					</>
+				) : (
+					dateString
+				)}
+			</time>
+		</>
 	);
 });
 
