@@ -52,6 +52,13 @@ export type MapProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+const defaultMarkerIcon = (
+	<Icon
+		name='map-marker-alt'
+		appearance='solid'
+	/>
+);
+
 const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
 	pois = [],
@@ -84,7 +91,7 @@ const Map: React.FC<MapProps> = ({
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
 					defaultSelectedPOI={defaultSelectedPOI}
-					markerIcon={markerIcon}
+					markerIcon={React.isValidElement(markerIcon) ? markerIcon : defaultMarkerIcon}
 					apiKey={apiKey}
 				/>
 			);
