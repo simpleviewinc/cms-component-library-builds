@@ -100,7 +100,9 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 						format={format}
 						variant='inherit'
 					/>
-					{separator === '-' && (<span className='sr-only'>through</span>)}
+					{separator === '-' && (
+						<span className='sr-only'>through</span>
+					)}
 					<span className='separator'>{separator}</span>
 					<Date
 						date={endDate}

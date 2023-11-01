@@ -62,7 +62,11 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 
 	return (
 		<>
-			<span className='sr-only'>{isMini ? `Date: ${formatDate(date, 'MMMM d, yyyy')}` : formatDate(date, 'MMMM d, yyyy') } </span>
+			<span className='sr-only'>
+				{isMini
+					? `Date: ${formatDate(date, 'MMMM d, yyyy')}`
+					: formatDate(date, 'MMMM d, yyyy')}{' '}
+			</span>
 			<time
 				ref={ref}
 				className={classes}
