@@ -86,13 +86,26 @@ const Map: React.FC<MapProps> = ({
 			MapProvider = (
 				<GoogleMapProvider
 					pois={pois}
-					centerPoint={centerPoint}
-					zoom={zoom}
+					centerPoint={
+						typeof centerPoint?.lat === 'number' &&
+						typeof centerPoint?.long === 'number'
+							? centerPoint
+							: undefined
+					}
+					zoom={typeof zoom === 'number' ? zoom : undefined}
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
-					defaultSelectedPOI={defaultSelectedPOI}
-					markerIcon={React.isValidElement(markerIcon) ? markerIcon : defaultMarkerIcon}
-					apiKey={apiKey}
+					defaultSelectedPOI={
+						typeof defaultSelectedPOI === 'string'
+							? defaultSelectedPOI
+							: undefined
+					}
+					markerIcon={
+						React.isValidElement(markerIcon)
+							? markerIcon
+							: defaultMarkerIcon
+					}
+					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 				/>
 			);
 	}
