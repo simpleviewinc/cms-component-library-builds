@@ -1,0 +1,138 @@
+import React from 'react';
+import GoogleMap from 'google-map-react';
+
+import Marker from './GoogleMapMarker';
+import type { POI, Coordinates } from '../types';
+import styles from './GoogleMapProvider.module.css';
+
+export type GoogleMapProps = {
+	/**
+	 * Defaults to `[]`. An array of points of interest to be rendered on the map.
+	 */
+	pois?: POI[];
+	/**
+	 * Defaults to `MapProvider` determined center post scaling to fit pois. Sets the center point of the rendered map.
+	 */
+	centerPoint?: Coordinates;
+	/**
+	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map.
+	 */
+	zoom?: number;
+	/**
+	 * Defaults to `() => {}`. This function runs whenever the map is panned. Ideal for performing a new search within the new bounds of the panned map.
+	 */
+	onPanHandler?: () => void;
+	/**
+	 * Defaults to `(id) => {}`. This function runs whenever a POI is selected on the map. The id of the POI should be passed to this function in the arguments.
+	 */
+	onPOISelectHandler?: (_id: string) => void;
+	/**
+	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
+	 */
+	defaultSelectedPOI?: POI['id'];
+	/**
+	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
+	 */
+	markerIcon: React.ReactNode;
+	/**
+	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
+	 */
+	apiKey?: string;
+} & React.HTMLAttributes<HTMLElement>;
+
+const GoogleMapProvider: React.FC<GoogleMapProps> = ({
+	apiKey = '',
+	centerPoint,
+	zoom,
+	onPanHandler = () => {},
+	pois = [],
+	markerIcon,
+	onPOISelectHandler = () => {},
+	defaultSelectedPOI,
+}) => {
+	const [selectedPOI, setSelectedPOI] = React.useState<
+		POI['id'] | undefined
+	>(defaultSelectedPOI);
+
+	const validatedPOIs = pois.filter((poi) => {
+		if (
+			!!poi.loc &&
+			poi.loc.lat >= -90 &&
+			poi.loc.lat <= 90 &&
+			poi.loc.long >= -180 &&
+			poi.loc.long <= 180
+		) {
+			// has a location and valid lat & long
+			return true;
+		}
+		return false;
+	});
+
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+	function getMapBounds(map: any, maps: any) {
+		const bounds = new maps.LatLngBounds();
+
+		validatedPOIs.forEach((poi: POI) => {
+			bounds.extend(new maps.LatLng(poi.loc.lat, poi.loc.long));
+		});
+		return bounds;
+	}
+
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+	function bindResizeListener(map: any, maps: any, bounds: any) {
+		maps.event.addDomListenerOnce(map, 'idle', () => {
+			maps.event.addDomListener(window, 'resize', () => {
+				map.fitBounds(bounds);
+			});
+		});
+	}
+
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+	function apiIsLoaded(map: any, maps: any) {
+		if (!centerPoint && !!pois.length) {
+			const bounds = getMapBounds(map, maps);
+			map.fitBounds(bounds);
+			bindResizeListener(map, maps, bounds);
+		}
+
+		map.addListener('center_changed', onPanHandler);
+	}
+
+	return (
+		<div className={styles.container}>
+			<GoogleMap
+				bootstrapURLKeys={{ key: apiKey }}
+				defaultCenter={{
+					lat: centerPoint?.lat || 0,
+					lng: centerPoint?.long || 0,
+				}}
+				defaultZoom={zoom || 1}
+				yesIWantToUseGoogleMapApiInternals
+				options={{
+					clickableIcons: false,
+				}}
+				onGoogleApiLoaded={({ map, maps }) =>
+					apiIsLoaded(map, maps)
+				}
+			>
+				{validatedPOIs.map((poi) => (
+					<Marker
+						key={poi.id}
+						id={poi.id}
+						lat={poi.loc.lat}
+						lng={poi.loc.long}
+						title={poi.title || ''}
+						description={poi.description || ''}
+						link={poi.link}
+						icon={markerIcon}
+						handler={onPOISelectHandler}
+						selectedPOI={selectedPOI}
+						setSelectedPOI={setSelectedPOI}
+					/>
+				))}
+			</GoogleMap>
+		</div>
+	);
+};
+
+export default GoogleMapProvider;
