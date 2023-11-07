@@ -1,8 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Tidbit from './Tidbit';
 import * as testData from '../../utils/test-data';
+
+expect.extend(toHaveNoViolations);
 
 describe('Tidbit', () => {
 	it('renders hotel data', () => {
@@ -228,5 +231,20 @@ describe('Tidbit', () => {
 			.includes('sponsored');
 
 		expect(hasSponsoredText).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Tidbit
+				data={{
+					...testData.restaurant,
+					isDTN: true,
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -1,7 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import ReactPlayer from 'react-player/lazy';
 import VideoPlayer from '../VideoPlayer';
+
+expect.extend(toHaveNoViolations);
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -45,5 +48,18 @@ describe('VideoPlayer', () => {
 
 	it('can play an MP4', () => {
 		expect(ReactPlayer.canPlay(videos.mp4)).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<VideoPlayer
+				source={videos.loop}
+				vertical
+				data-testid='test-video'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

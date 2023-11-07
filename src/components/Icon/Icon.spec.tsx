@@ -1,6 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Icon, { IconPrefixes, IconProps } from './Icon';
+
+expect.extend(toHaveNoViolations);
 
 describe('Icon', () => {
 	it('renders a solid icon', () => {
@@ -147,5 +150,17 @@ describe('Icon', () => {
 				.getByTestId('icon-thin')
 				.getAttribute('data-prefix') === IconPrefixes.thin,
 		).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'light',
+		};
+
+		const { container } = render(<Icon {...options} />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

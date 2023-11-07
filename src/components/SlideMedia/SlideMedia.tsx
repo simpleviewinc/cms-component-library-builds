@@ -27,6 +27,10 @@ export type SlideMediaProps = {
 	 * Adds a link to wrap the image
 	 */
 	link?: LinkAsset;
+	/**
+	 * A label associated with the link for accessibility purposes
+	 */
+	ariaLabel?: string;
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -40,6 +44,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			type,
 			aspectRatio = [3, 2],
 			hasTripBuilder = false,
+			ariaLabel,
 			link = undefined,
 			className = '',
 			...otherProps
@@ -63,7 +68,10 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<WrapLink link={link}>
+				<WrapLink
+					link={link}
+					ariaLabel={ariaLabel || asset.altText}
+				>
 					<Image
 						className={styles['slide-image']}
 						sources={asset.sources}

@@ -32,6 +32,7 @@ export type AnchorProps = {
 	size?: keyof typeof LinkButtonSizes;
 	variant?: keyof typeof LinkButtonStyleVariants;
 	target?: '_self' | '_blank' | '_parent' | '_top';
+	ariaLabel?: string;
 	as?: never;
 	replace?: never;
 	scroll?: never;
@@ -46,6 +47,7 @@ export type CustomNextLinkProps = {
 	size?: keyof typeof LinkButtonSizes;
 	variant?: keyof typeof LinkButtonStyleVariants;
 	target?: '_self';
+	ariaLabel?: string;
 } & Omit<NextLinkProps, 'href' | 'legacyBehavior'>;
 
 export type LinkProps = NonNullable<CustomNextLinkProps | AnchorProps> &
@@ -57,6 +59,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 		to,
 		size = 'medium',
 		variant = 'link',
+		ariaLabel,
 		className = '',
 		...props
 	},
@@ -84,6 +87,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 				ref={ref}
 				className={classes}
 				href={url}
+				aria-label={ariaLabel}
 				target={target}
 				{...props}
 			>
@@ -97,6 +101,8 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 			ref={ref}
 			className={classes}
 			href={url}
+			role='link'
+			aria-label={ariaLabel}
 			legacyBehavior={false}
 			{...props}
 		>

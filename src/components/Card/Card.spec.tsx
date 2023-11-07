@@ -154,9 +154,9 @@ describe('Card', () => {
 		const hasRegion = card.textContent?.includes(
 			testData.tour.region!.title,
 		);
-		const hasCategories = testData.tour.subcats!.every((cat) =>
-			card.textContent?.includes(cat.title),
-		);
+		const hasCategories = testData.tour
+			.subcats!.slice(0, 2)
+			.every((cat) => card.textContent?.includes(cat.title));
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -190,9 +190,9 @@ describe('Card', () => {
 		const hasDifficulty = card.textContent
 			?.toLowerCase()
 			.includes('moderate');
-		const hasCategories = testData.trail.tags!.every((tag) =>
-			card.textContent?.includes(tag.title),
-		);
+		const hasCategories = testData.trail
+			.tags!.slice(0, 2)
+			.every((tag) => card.textContent?.includes(tag.title));
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
@@ -222,9 +222,9 @@ describe('Card', () => {
 		const hasRegion = card.textContent?.includes(
 			testData.attraction.region!.title,
 		);
-		const hasCategories = testData.attraction.subcats!.every(
-			(cat) => card.textContent?.includes(cat.title),
-		);
+		const hasCategories = testData.attraction
+			.subcats!.slice(0, 2)
+			.every((cat) => card.textContent?.includes(cat.title));
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 
 		expect(hasImage).toBeTruthy();

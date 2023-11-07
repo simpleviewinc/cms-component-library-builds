@@ -35,6 +35,7 @@ const Difficulty = forwardRef<HTMLSpanElement, DifficultyProps>(
 			<span
 				ref={ref}
 				className={classes}
+				aria-label={`${level} difficulty`}
 				{...props}
 			>
 				{label[level]}

@@ -2,13 +2,17 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import { LinkAsset } from '../Link';
 import SlideMedia from './SlideMedia';
 import styles from './SlideMedia.module.css';
 
+expect.extend(toHaveNoViolations);
+
 const link: LinkAsset = {
 	url: 'https://kylejorve.com',
 };
+const ariaLabelContent = 'This is an aria-label';
 const asset = {
 	sources: [
 		{
@@ -115,5 +119,19 @@ describe('SlideMedia', () => {
 		expect(
 			tbIcon?.getAttribute('data-prefix') === 'fas',
 		).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<SlideMedia
+				asset={asset}
+				type='image'
+				ariaLabel={ariaLabelContent}
+				hasTripBuilder
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

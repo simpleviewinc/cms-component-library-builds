@@ -7,6 +7,7 @@ export type WrapLinkProps = {
 	 * A `link` object. See the `Link` component for more details.
 	 */
 	link?: LinkAsset | null;
+	ariaLabel?: string;
 } & SVComponentWithChildren;
 
 /**
@@ -15,6 +16,7 @@ export type WrapLinkProps = {
 const WrapLink = ({
 	children,
 	link = undefined,
+	ariaLabel,
 	className = '',
 	...otherProps
 }: WrapLinkProps) => {
@@ -24,6 +26,7 @@ const WrapLink = ({
 				className={className}
 				variant='inherit'
 				to={link}
+				ariaLabel={ariaLabel}
 				{...otherProps}
 			>
 				{children}

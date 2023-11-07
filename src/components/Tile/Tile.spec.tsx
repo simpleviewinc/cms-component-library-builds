@@ -1,10 +1,13 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Tile from './Tile';
 import { slide, video } from '../../utils/test-data';
 import styles from './Tile.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
+
+expect.extend(toHaveNoViolations);
 
 describe('Tile', () => {
 	it('renders an image', () => {
@@ -65,5 +68,18 @@ describe('Tile', () => {
 			'H3';
 
 		expect(titleIsH3).toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Tile
+				data={slide}
+				heading={3}
+				data-testid='test-tile'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

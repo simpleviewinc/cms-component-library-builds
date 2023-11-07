@@ -1,7 +1,10 @@
 /* eslint-disable testing-library/no-node-access */
-import { render, screen } from '@testing-library/react';
 import React from 'react';
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import SkipLink from './SkipLink';
+
+expect.extend(toHaveNoViolations);
 
 // Arrange
 const text = 'Skip to main content';
@@ -32,5 +35,17 @@ describe('Skip Link', () => {
 		// Assert
 		const linkElement = screen.getByRole('link');
 		expect(linkElement).toHaveAttribute('href', `/${url}`);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<SkipLink
+				anchor={url}
+				text={text}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

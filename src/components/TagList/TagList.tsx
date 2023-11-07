@@ -80,54 +80,38 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					</li>
 				))}
 				{overflowTags.length > 0 && (
-					<>
-						{overflowTags.map((tag) => (
-							<li
-								key={tag.title}
-								className='sr-only'
+					<li className={styles.dropdown}>
+						<IconButton
+							ref={toggleRef}
+							className={dropdownToggleClasses}
+							iconName='ellipsis'
+							variant='inherit'
+							label={`${
+								expanded ? 'hide' : 'show'
+							} more tags`}
+							aria-expanded={expanded}
+							onClick={toggleExpanded}
+						/>
+						{popover(
+							<ul
+								ref={overflowRef}
+								className={styles['dropdown-menu']}
+								data-dropdown-expanded={expanded}
 							>
-								<Tag
-									title={tag.title}
-									link={tag.link}
-								/>
-							</li>
-						))}
-						<li
-							className={styles.dropdown}
-							aria-hidden='true'
-						>
-							<IconButton
-								ref={toggleRef}
-								className={dropdownToggleClasses}
-								iconName='ellipsis'
-								variant='inherit'
-								label={`${
-									expanded ? 'hide' : 'show'
-								} more tags`}
-								aria-expanded={expanded}
-								onClick={toggleExpanded}
-							/>
-							{popover(
-								<ul
-									ref={overflowRef}
-									className={styles['dropdown-menu']}
-									data-dropdown-expanded={expanded}
-								>
-									{overflowTags.map((tag) => (
-										<li
-											key={tag.title}
-											data-placement='overflow'
-										>
-											<Tag
-												title={tag.title}
-												link={tag.link}
-											/>
-										</li>
-									))}
-								</ul>,
-							)}
-						</li>
-					</>
+								{overflowTags.map((tag) => (
+									<li
+										key={tag.title}
+										data-placement='overflow'
+									>
+										<Tag
+											title={tag.title}
+											link={tag.link}
+										/>
+									</li>
+								))}
+							</ul>,
+						)}
+					</li>
 				)}
 			</ul>
 		);

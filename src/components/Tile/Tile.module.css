@@ -10,8 +10,6 @@
 	width: 100%;
 	padding: 20px;
 	color: white;
-	border-radius: 16px;
-	overflow: hidden;
 }
 
 :where(.tile :global(.img-cont), .tile :global(.image)) {
@@ -41,8 +39,11 @@
 }
 
 :where(.tile :global(.link)) {
+	position: relative;
 	text-decoration: none;
 	color: inherit;
+	border-radius: 16px;
+	overflow: hidden;
 }
 
 @container (min-width: 375px) {
