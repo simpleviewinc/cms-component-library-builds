@@ -3,6 +3,7 @@ import React, { CSSProperties, forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Grid.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type AvailableGridBreakpoints = {
 	xs?: number;
@@ -72,14 +73,16 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 		? handleCols({ lg: cols, xl: cols })
 		: (handleCols(cols) as CSSProperties);
 	return (
-		<Component
-			ref={ref}
-			className={classes}
-			style={{ ...style, ...colStyles }}
-			{...props}
-		>
-			<div className={styles.inner}>{children}</div>
-		</Component>
+		<ErrorBoundary name='Grid'>
+			<Component
+				ref={ref}
+				className={classes}
+				style={{ ...style, ...colStyles }}
+				{...props}
+			>
+				<div className={styles.inner}>{children}</div>
+			</Component>
+		</ErrorBoundary>
 	);
 });
 

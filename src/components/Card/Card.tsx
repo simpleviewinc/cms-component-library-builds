@@ -15,6 +15,7 @@ import TourCard from './variants/TourCard';
 import TrailCard from './variants/TrailCard';
 import { getVariantType } from '../../utils/utils';
 import styles from './Card.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type CardProps = {
 	/**
@@ -55,113 +56,135 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	switch (dataType) {
 		case 'accommodation':
 			return (
-				<AccommodationCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Accommodation Card'>
+					<AccommodationCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
-				<RestaurantCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Restaurant Card'>
+					<RestaurantCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
-				<AttractionCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Attraction Card'>
+					<AttractionCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
-				<TourCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Tour Card'>
+					<TourCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
-				<TrailCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Trail Card'>
+					<TrailCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'event':
 			return (
-				<EventCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Event Card'>
+					<EventCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
-				<BlogCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Blog Card'>
+					<BlogCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
-				<OfferCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Offer Card'>
+					<OfferCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'mediagallery':
 			return (
-				<MediaGalleryCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Media Gallery Card'>
+					<MediaGalleryCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		case 'navItem':
 			return (
-				<NavItemCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Nav Item Card'>
+					<NavItemCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 		default:
 			return (
-				<SlideCard
-					data={data}
-					heading={heading}
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				/>
+				<ErrorBoundary name='Slide Card'>
+					<SlideCard
+						data={data}
+						heading={heading}
+						className={classes}
+						ref={ref}
+						{...otherProps}
+					/>
+				</ErrorBoundary>
 			);
 	}
 });

@@ -1,5 +1,5 @@
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import React, { Fragment } from 'react';
+import React from 'react';
 import { Accordion, AccordionTab, AccordionProps } from './Accordion';
 import { Text } from '../Text';
 

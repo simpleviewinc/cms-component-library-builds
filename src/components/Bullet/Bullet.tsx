@@ -4,6 +4,7 @@ import { Text } from '../Text';
 import styles from './Bullet.module.css';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type BulletProps = {
 	marker: string | IconProps;
@@ -26,29 +27,33 @@ const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
 
 	if (typeof marker === 'string') {
 		return (
+			<ErrorBoundary name='Bullet'>
+				<div
+					className={classes}
+					ref={ref}
+				>
+					<Text
+						variant='bulletText'
+						{...otherProps}
+					>
+						{marker}
+					</Text>
+				</div>
+			</ErrorBoundary>
+		);
+	}
+	return (
+		<ErrorBoundary name='Bullet'>
 			<div
 				className={classes}
 				ref={ref}
 			>
-				<Text
-					variant='bulletText'
-					{...otherProps}
-				>
-					{marker}
-				</Text>
+				<Icon
+					className={bulletIconClass}
+					{...marker}
+				/>
 			</div>
-		);
-	}
-	return (
-		<div
-			className={classes}
-			ref={ref}
-		>
-			<Icon
-				className={bulletIconClass}
-				{...marker}
-			/>
-		</div>
+		</ErrorBoundary>
 	);
 });
 

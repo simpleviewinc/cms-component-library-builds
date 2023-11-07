@@ -8,6 +8,7 @@ import Button, {
 } from '../Button';
 import { SVComponent } from '../../types/shared';
 import styles from './IconButton.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type IconButtonProps = {
 	/**
@@ -57,19 +58,21 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 		});
 
 		return (
-			<Button
-				ref={ref}
-				className={classes}
-				size={size}
-				variant={variant}
-				aria-label={label}
-				{...props}
-			>
-				<Icon
-					name={iconName}
-					appearance={iconAppearance}
-				/>
-			</Button>
+			<ErrorBoundary name='Icon Button'>
+				<Button
+					ref={ref}
+					className={classes}
+					size={size}
+					variant={variant}
+					aria-label={label}
+					{...props}
+				>
+					<Icon
+						name={iconName}
+						appearance={iconAppearance}
+					/>
+				</Button>
+			</ErrorBoundary>
 		);
 	},
 );
