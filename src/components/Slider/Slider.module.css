@@ -23,6 +23,13 @@
 	max-width: var(--width-base, 1200px);
 }
 
+:where(.slider *) {
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+}
+
 :where(.slider .slider-cont) {
 	position: relative;
 }
