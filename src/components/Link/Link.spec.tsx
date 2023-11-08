@@ -1,10 +1,12 @@
+import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import React from 'react';
-
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Link from './Link';
 import WrapLink from './WrapLink';
 import { LinkButtonStyleVariants } from '../../types/link-button';
+
+expect.extend(toHaveNoViolations);
 
 describe('Link', () => {
 	it('should render w/ children', () => {
@@ -131,6 +133,20 @@ describe('Link', () => {
 
 		expect(screen.getByRole('link')).not.toHaveClass('undefined');
 	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Link
+				target='_blank'
+				to={{ url: '/', target: '_self' }}
+			>
+				Test Link
+			</Link>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
+	});
 });
 
 describe('WrapLink', () => {
@@ -153,5 +169,21 @@ describe('WrapLink', () => {
 		render(<WrapLink data-testid='wrap-link-test'>stuff</WrapLink>);
 		const link = screen.getByTestId('wrap-link-test');
 		expect(link.tagName === 'SPAN').toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<WrapLink
+				link={{
+					url: '/',
+				}}
+				data-testid='wrap-link-test'
+			>
+				stuff
+			</WrapLink>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });
