@@ -16,6 +16,7 @@ const asset = {
 	},
 	credits: 'Kyle Jorve',
 };
+const ariaLabel = 'This is an aria-label';
 const link: LinkAsset = {
 	url: 'https://kylejorve.com',
 };
@@ -35,6 +36,7 @@ export const Default = Template.bind({});
 Default.args = {
 	asset,
 	link,
+	ariaLabel,
 };
 
 export const WithTripBuilder = Template.bind({});
@@ -42,6 +44,7 @@ WithTripBuilder.args = {
 	asset,
 	link,
 	hasTripBuilder: true,
+	ariaLabel,
 };
 
 export const Video = Template.bind({});
@@ -49,4 +52,5 @@ Video.args = {
 	asset,
 	type: 'video',
 	link,
+	ariaLabel,
 };

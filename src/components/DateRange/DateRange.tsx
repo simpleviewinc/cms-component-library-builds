@@ -3,6 +3,7 @@ import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import styles from './DateRange.module.css';
 import Date from '../Date';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type DateRangeProps = {
 	/**
@@ -100,6 +101,9 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 						format={format}
 						variant='inherit'
 					/>
+					{separator === '-' && (
+						<span className='sr-only'>through</span>
+					)}
 					<span className='separator'>{separator}</span>
 					<Date
 						date={endDate}
@@ -112,13 +116,15 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 
 		// if we have both a startDate and endDate, then render a range
 		return (
-			<span
-				ref={ref}
-				className={classes}
-				{...props}
-			>
-				{children}
-			</span>
+			<ErrorBoundary name='DateRange'>
+				<span
+					ref={ref}
+					className={classes}
+					{...props}
+				>
+					{children}
+				</span>
+			</ErrorBoundary>
 		);
 	},
 );

@@ -1,19 +1,11 @@
 import React from 'react';
 import { SVComponent } from '../../types/shared';
-import { LinkAsset } from '../Link';
+import Icon from '../Icon';
 
-export type Coordinates = {
-	lat: number;
-	long: number;
-};
+import type { POI, Coordinates } from './types';
 
-export type POI = {
-	id: string;
-	loc: Coordinates;
-	title: string;
-	description?: string;
-	link?: LinkAsset;
-};
+import GoogleMapProvider from './GoogleMapProvider';
+import ErrorBoundary from '../ErrorBoundary';
 
 export enum MapProviders {
 	google = 'map-provider-google',
@@ -34,7 +26,7 @@ export type MapProps = {
 	 */
 	centerPoint?: Coordinates;
 	/**
-	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map.
+	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map. (Ignored if `centerPoint` is not set)
 	 */
 	zoom?: number;
 	/**
@@ -49,49 +41,76 @@ export type MapProps = {
 	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
 	 */
 	defaultSelectedPOI?: POI['id'];
+	/**
+	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
+	 */
+	markerIcon?: React.ReactNode;
+	/**
+	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
+	 */
+	apiKey?: string;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+const defaultMarkerIcon = (
+	<Icon
+		name='map-marker-alt'
+		appearance='solid'
+	/>
+);
+
 const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
-	/* TODO: Delete this eslint override when we have a map provider */
-	/* eslint-disable @typescript-eslint/no-unused-vars */
 	pois = [],
-	centerPoint = { lat: 0, long: 0 },
+	centerPoint,
 	zoom,
 	onPanHandler = () => {},
 	onPOISelectHandler = (_id: string) => {},
 	defaultSelectedPOI = '',
+	apiKey = '',
+	markerIcon = (
+		<Icon
+			name='map-marker-alt'
+			appearance='solid'
+		/>
+	),
 }) => {
 	let MapProvider: React.ReactNode;
 
 	switch (provider) {
-		case MapProviders.google:
-			// MapProvider = GoogleMapProvider;
-			break;
+		// case MapProviders.somethingElse:
+		// 	// Manipulate props to fit the provider if needed
+		// 	MapProvider = <SomethingElseMapProvider />;
+		// 	break;
 		default:
-			break;
-	}
-
-	if (!MapProvider) {
-		return <p>This is the Simpleview Map component.</p>;
-	}
-
-	return (
-		<div>
-			{/* TODO: Remove this useless div when we have a map provider */}
-			{/*
-				<MapProvider
+			MapProvider = (
+				<GoogleMapProvider
 					pois={pois}
-					centerPoint={centerPoint}
-					zoom={zoom}
+					centerPoint={
+						typeof centerPoint?.lat === 'number' &&
+						typeof centerPoint?.long === 'number'
+							? centerPoint
+							: undefined
+					}
+					zoom={typeof zoom === 'number' ? zoom : undefined}
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
-					defaultSelectedPOI={defaultSelectedPOI}
+					defaultSelectedPOI={
+						typeof defaultSelectedPOI === 'string'
+							? defaultSelectedPOI
+							: undefined
+					}
+					markerIcon={
+						React.isValidElement(markerIcon)
+							? markerIcon
+							: defaultMarkerIcon
+					}
+					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 				/>
-			*/}
-		</div>
-	);
+			);
+	}
+
+	return <ErrorBoundary name='Map'>{MapProvider}</ErrorBoundary>;
 };
 
 export default Map;

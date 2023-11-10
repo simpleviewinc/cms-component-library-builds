@@ -10,6 +10,13 @@
 	border-radius: 0;
 }
 
+:where(.modal *) {
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+}
+
 :where(.modal *:fullscreen) {
 	pointer-events: all;
 }

@@ -51,6 +51,7 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 				}}
 				type={data.asset.type}
 				link={data.link}
+				ariaLabel={data.title}
 			/>
 		</article>
 	);

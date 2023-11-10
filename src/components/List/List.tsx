@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './List.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 // List
 export type ListProps = {
@@ -46,14 +47,16 @@ export const List = forwardRef<
 	});
 
 	return (
-		<Component
-			ref={ref}
-			className={classes}
-			data-show-markers={showListMarkers}
-			{...props}
-		>
-			{children}
-		</Component>
+		<ErrorBoundary name='List'>
+			<Component
+				ref={ref}
+				className={classes}
+				data-show-markers={showListMarkers}
+				{...props}
+			>
+				{children}
+			</Component>
+		</ErrorBoundary>
 	);
 });
 
