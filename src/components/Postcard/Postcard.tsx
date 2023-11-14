@@ -15,6 +15,7 @@ import TourPostcard from './variants/TourPostcard';
 import TrailPostcard from './variants/TrailPostcard';
 import { getVariantType } from '../../utils/utils';
 import styles from './Postcard.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type PostcardProps = {
 	/**
@@ -60,113 +61,135 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 		switch (dataType) {
 			case 'accommodation':
 				return (
-					<AccommodationPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Accommodation Postcard'>
+						<AccommodationPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'restaurant':
 				return (
-					<RestaurantPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Restaurant Postcard'>
+						<RestaurantPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'attraction':
 				return (
-					<AttractionPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Attraction Postcard'>
+						<AttractionPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'tour':
 				return (
-					<TourPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Tour Postcard'>
+						<TourPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'trail':
 				return (
-					<TrailPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Trail Postcard'>
+						<TrailPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'event':
 				return (
-					<EventPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Event Postcard'>
+						<EventPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'blog':
 				return (
-					<BlogPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Blog Postcard'>
+						<BlogPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'offer':
 				return (
-					<OfferPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Offer Postcard'>
+						<OfferPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'mediagallery':
 				return (
-					<MediaGalleryPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Media Gallery Postcard'>
+						<MediaGalleryPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			case 'navItem':
 				return (
-					<NavItemPostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Nav Item Postcard'>
+						<NavItemPostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 			default:
 				return (
-					<SlidePostcard
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<ErrorBoundary name='Slide Postcard'>
+						<SlidePostcard
+							data={data}
+							heading={heading}
+							className={classes}
+							ref={ref}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
 				);
 		}
 	},

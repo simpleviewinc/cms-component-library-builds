@@ -12,6 +12,7 @@ import Button from '../Button';
 import LightboxSlider from '../LightboxSlider';
 import LightboxVideo from '../LightboxVideo';
 import styles from './Lightbox.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type LightboxProps = {
 	isOpen: boolean | boolean[];
@@ -123,66 +124,76 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 		});
 
 		return (
-			<dialog
-				className={classes}
-				ref={instanceRef}
-				{...args}
-				role='presentation'
-				onMouseDown={(e) => {
-					pointer.current = {
-						x: e.clientX,
-						y: e.clientY,
-					};
-				}}
-				onMouseUp={(e) => {
-					const { x, y } = pointer.current;
-					if (
-						Math.abs(e.clientX - x) < 10 &&
-						Math.abs(e.clientY - y) < 10 &&
-						e.target === e?.currentTarget
-					) {
-						setIsOpen(false);
-					}
-				}}
-			>
-				<div className={styles.inner}>
-					<form method='dialog'>
-						<Button
-							aria-label='Close Modal Button'
-							autoFocus
-							onClick={() => setIsOpen(false)}
-						>
-							<Icon
-								name='xmark-large'
-								appearance='solid'
-							/>
-						</Button>
-					</form>
-					<div className={styles['inner-inner']}>
-						<div
-							className={styles['inner-button-wrapper']}
-							aria-label='Content Wrapper'
-							aria-hidden
-							onClick={(event) => event.stopPropagation()}
-						>
-							{React.Children.map(children, (child) => {
-								if (
-									(child as ReactElement).type ===
-										LightboxSlider ||
-									(child as ReactElement).type ===
-										LightboxVideo
-								) {
-									return React.cloneElement(
-										child as ReactElement,
-										LightboxIsOpenProps,
-									);
+			<ErrorBoundary name='Lightbox'>
+				<dialog
+					className={classes}
+					ref={instanceRef}
+					{...args}
+					role='presentation'
+					onMouseDown={(e) => {
+						pointer.current = {
+							x: e.clientX,
+							y: e.clientY,
+						};
+					}}
+					onMouseUp={(e) => {
+						const { x, y } = pointer.current;
+						if (
+							Math.abs(e.clientX - x) < 10 &&
+							Math.abs(e.clientY - y) < 10 &&
+							e.target === e?.currentTarget
+						) {
+							setIsOpen(false);
+						}
+					}}
+				>
+					<div className={styles.inner}>
+						<form method='dialog'>
+							<Button
+								aria-label='Close Modal Button'
+								autoFocus
+								onClick={() => setIsOpen(false)}
+							>
+								<Icon
+									name='xmark-large'
+									appearance='solid'
+								/>
+							</Button>
+						</form>
+						<div className={styles['inner-inner']}>
+							<div
+								className={
+									styles['inner-button-wrapper']
 								}
-								return child;
-							})}
+								aria-label='Content Wrapper'
+								aria-hidden
+								onClick={(event) =>
+									event.stopPropagation()
+								}
+							>
+								{React.Children.map(
+									children,
+									(child) => {
+										if (
+											(child as ReactElement)
+												.type ===
+												LightboxSlider ||
+											(child as ReactElement)
+												.type === LightboxVideo
+										) {
+											return React.cloneElement(
+												child as ReactElement,
+												LightboxIsOpenProps,
+											);
+										}
+										return child;
+									},
+								)}
+							</div>
 						</div>
 					</div>
-				</div>
-			</dialog>
+				</dialog>
+			</ErrorBoundary>
 		);
 	},
 );

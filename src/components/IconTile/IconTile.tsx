@@ -6,6 +6,7 @@ import Icon, { IconPrefixes } from '../Icon/Icon';
 import { WrapLink } from '../Link';
 import { Text } from '../Text';
 import styles from './IconTile.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type IconTileProps = {
 	/**
@@ -30,20 +31,22 @@ const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 		});
 
 		return (
-			<div
-				ref={ref}
-				className={classes}
-				aria-label={data.title}
-				{...props}
-			>
-				<WrapLink link={data.link}>
-					<Icon
-						name={data.icon}
-						appearance={iconAppearance}
-					/>
-					<Text>{data.title}</Text>
-				</WrapLink>
-			</div>
+			<ErrorBoundary name='Icon Tile'>
+				<div
+					ref={ref}
+					className={classes}
+					aria-label={data.title}
+					{...props}
+				>
+					<WrapLink link={data.link}>
+						<Icon
+							name={data.icon}
+							appearance={iconAppearance}
+						/>
+						<Text>{data.title}</Text>
+					</WrapLink>
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );

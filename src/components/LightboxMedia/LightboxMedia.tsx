@@ -8,6 +8,7 @@ import Image, { ImageProps } from '../Image';
 import { Text } from '../Text';
 import Icon from '../Icon';
 import styles from './LightboxMedia.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type LightboxImageProps = {
 	caption?: string;
@@ -92,18 +93,20 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 		}, [type, media]);
 
 		return (
-			<div
-				className={classes}
-				ref={ref}
-				{...args}
-			>
-				<Lightbox
-					isOpen={isOpen}
-					setIsOpen={setIsOpen}
+			<ErrorBoundary name='Lightbox Media'>
+				<div
+					className={classes}
+					ref={ref}
+					{...args}
 				>
-					{resolveMediaType}
-				</Lightbox>
-			</div>
+					<Lightbox
+						isOpen={isOpen}
+						setIsOpen={setIsOpen}
+					>
+						{resolveMediaType}
+					</Lightbox>
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );

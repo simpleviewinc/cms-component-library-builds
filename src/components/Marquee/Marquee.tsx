@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Marquee.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 enum MarqueeStyleVariants {
 	variant1 = 'marquee-variant1',
@@ -46,14 +47,16 @@ const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 	});
 
 	return (
-		<Component
-			ref={ref}
-			variant={variant}
-			className={classes}
-			{...otherProps}
-		>
-			{children}
-		</Component>
+		<ErrorBoundary name='Marquee'>
+			<Component
+				ref={ref}
+				variant={variant}
+				className={classes}
+				{...otherProps}
+			>
+				{children}
+			</Component>
+		</ErrorBoundary>
 	);
 });
 
