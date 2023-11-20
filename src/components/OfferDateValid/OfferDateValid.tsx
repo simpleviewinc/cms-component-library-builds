@@ -3,6 +3,7 @@ import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import DateRange from '../DateRange';
 import styles from './OfferDateValid.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type OfferDateValidProps = {
 	/**
@@ -71,25 +72,27 @@ const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
 		}
 
 		return (
-			<span
-				className={classes}
-				ref={ref}
-				{...remainingProps}
-			>
-				{!!startDate && !!endDate && (
-					<span className={styles['valid-prefix']}>
-						{validPrefix}:
-					</span>
-				)}
+			<ErrorBoundary name='Offer Date Valid'>
+				<span
+					className={classes}
+					ref={ref}
+					{...remainingProps}
+				>
+					{!!startDate && !!endDate && (
+						<span className={styles['valid-prefix']}>
+							{validPrefix}:
+						</span>
+					)}
 
-				<DateRange
-					startDatePrefix={`${validPrefix}:`}
-					endDatePrefix={`${validPrefix}:`}
-					startDate={startDate}
-					endDate={endDate}
-					format={format}
-				/>
-			</span>
+					<DateRange
+						startDatePrefix={`${validPrefix}:`}
+						endDatePrefix={`${validPrefix}:`}
+						startDate={startDate}
+						endDate={endDate}
+						format={format}
+					/>
+				</span>
+			</ErrorBoundary>
 		);
 	},
 );

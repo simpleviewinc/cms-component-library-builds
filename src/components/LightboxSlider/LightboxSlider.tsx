@@ -12,6 +12,7 @@ import LightboxVideo from '../LightboxVideo';
 import IconButton from '../IconButton';
 import { Text } from '../Text';
 import styles from './LightboxSlider.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type LightboxSliderItemType = {
 	_id: string;
@@ -266,132 +267,57 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}
 
 		return (
-			<div
-				ref={forwardedRef}
-				className={classes}
-			>
-				<div className={styles['slider-cont']}>
-					<Swiper
-						centeredSlides={
-							thumbnails?.length ? true : centeredSlides
-						}
-						onBeforeInit={(swiper) => {
-							swiperRef.current = swiper;
-						}}
-						onActiveIndexChange={(swiper) => {
-							setActiveIndex(swiper.realIndex);
-						}}
-						onSlideChange={() => {
-							setResetVideo(true);
-						}}
-						loop
-						slidesPerView={
-							thumbnails?.length ? 1 : slidesToShow
-						}
-						spaceBetween={spaceBetween}
-						breakpoints={
-							thumbnails?.length ? undefined : breakpoints
-						}
-						thumbs={
-							thumbnails?.length &&
-							!thumbsSwiper?.destroyed
-								? { swiper: thumbsSwiper }
-								: undefined
-						}
-						modules={modules}
-					>
-						{items.map((item) => {
-							return resolveSliderItemComponent(item);
-						})}
-					</Swiper>
-					<div className={styles['lightbox-button-cont']}>
-						<button
-							data-nav-direction='prev'
-							aria-label='Previous Slide'
-							type='button'
-							className={styles['nav-button']}
-							onClick={() =>
-								swiperRef.current?.slidePrev()
+			<ErrorBoundary name='Lightbox Slider'>
+				<div
+					ref={forwardedRef}
+					className={classes}
+				>
+					<div className={styles['slider-cont']}>
+						<Swiper
+							centeredSlides={
+								thumbnails?.length
+									? true
+									: centeredSlides
 							}
-						>
-							<i
-								aria-hidden='true'
-								className={styles['nav-button-icon']}
-							>
-								prev
-							</i>
-						</button>
-						{swiperRef && (
-							<Text
-								className={
-									styles['lightbox-button-text']
-								}
-							>
-								{`${activeIndex + 1} of ${
-									items.length
-								}`}
-							</Text>
-						)}
-						<button
-							data-nav-direction='next'
-							aria-label='Next Slide'
-							type='button'
-							className={styles['nav-button']}
-							onClick={() =>
-								swiperRef.current?.slideNext()
+							onBeforeInit={(swiper) => {
+								swiperRef.current = swiper;
+							}}
+							onActiveIndexChange={(swiper) => {
+								setActiveIndex(swiper.realIndex);
+							}}
+							onSlideChange={() => {
+								setResetVideo(true);
+							}}
+							loop
+							slidesPerView={
+								thumbnails?.length ? 1 : slidesToShow
 							}
+							spaceBetween={spaceBetween}
+							breakpoints={
+								thumbnails?.length
+									? undefined
+									: breakpoints
+							}
+							thumbs={
+								thumbnails?.length &&
+								!thumbsSwiper?.destroyed
+									? { swiper: thumbsSwiper }
+									: undefined
+							}
+							modules={modules}
 						>
-							<i
-								aria-hidden='true'
-								className={styles['nav-button-icon']}
-							>
-								next
-							</i>
-						</button>
-					</div>
-					{showDots && (
-						<div
-							style={{ margin: `${spaceBetween}px 0` }}
-							className={styles['dots-cont']}
-						>
-							{items.map((_, index) => (
-								<button
-									aria-label={`Jump to slide ${
-										index + 1
-									}`}
-									// the dots are static and will never change order
-									// eslint-disable-next-line react/no-array-index-key
-									key={index}
-									type='button'
-									className={`${styles.dot} ${
-										activeIndex === index
-											? styles.active
-											: ''
-									}`}
-									onClick={() => {
-										swiperRef?.current?.slideTo(
-											index + 1,
-										);
-										setActiveIndex(index);
-									}}
-								/>
-							))}
-						</div>
-					)}
-				</div>
-				{thumbnails?.length && thumbnails.length > 0 && (
-					<div
-						className={styles['thumbnail-slider-cont']}
-						data-testid='thumbnail'
-					>
-						{thumbnailSlidesToShow < items.length && (
+							{items.map((item) => {
+								return resolveSliderItemComponent(item);
+							})}
+						</Swiper>
+						<div className={styles['lightbox-button-cont']}>
 							<button
 								data-nav-direction='prev'
 								aria-label='Previous Slide'
 								type='button'
 								className={styles['nav-button']}
 								onClick={() =>
-									swiperThumbnailRef.current?.slidePrev()
+									swiperRef.current?.slidePrev()
 								}
 							>
 								<i
@@ -403,40 +329,24 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 									prev
 								</i>
 							</button>
-						)}
-						<Swiper
-							centeredSlides={centeredSlides}
-							onBeforeInit={(swiper) => {
-								swiperThumbnailRef.current = swiper;
-							}}
-							initialSlide={0}
-							loop={
-								thumbnailSlidesToShow < items.length &&
-								true
-							}
-							allowTouchMove={false}
-							breakpoints={thumbnailBreakpoints}
-							slidesPerView={thumbnailSlidesToShow}
-							spaceBetween={spaceBetween}
-							onSwiper={setThumbsSwiper}
-							watchSlidesProgress
-							modules={modules}
-							style={{ marginTop: spaceBetween }}
-						>
-							{items.map((item) => {
-								return resolveSliderThumbnailComponent(
-									item,
-								);
-							})}
-						</Swiper>
-						{thumbnailSlidesToShow < items.length && (
+							{swiperRef && (
+								<Text
+									className={
+										styles['lightbox-button-text']
+									}
+								>
+									{`${activeIndex + 1} of ${
+										items.length
+									}`}
+								</Text>
+							)}
 							<button
 								data-nav-direction='next'
 								aria-label='Next Slide'
 								type='button'
 								className={styles['nav-button']}
 								onClick={() =>
-									swiperThumbnailRef.current?.slideNext()
+									swiperRef.current?.slideNext()
 								}
 							>
 								<i
@@ -448,10 +358,113 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 									next
 								</i>
 							</button>
+						</div>
+						{showDots && (
+							<div
+								style={{
+									margin: `${spaceBetween}px 0`,
+								}}
+								className={styles['dots-cont']}
+							>
+								{items.map((_, index) => (
+									<button
+										aria-label={`Jump to slide ${
+											index + 1
+										}`}
+										// the dots are static and will never change order
+										// eslint-disable-next-line react/no-array-index-key
+										key={index}
+										type='button'
+										className={`${styles.dot} ${
+											activeIndex === index
+												? styles.active
+												: ''
+										}`}
+										onClick={() => {
+											swiperRef?.current?.slideTo(
+												index + 1,
+											);
+											setActiveIndex(index);
+										}}
+									/>
+								))}
+							</div>
 						)}
 					</div>
-				)}
-			</div>
+					{thumbnails?.length && thumbnails.length > 0 && (
+						<div
+							className={styles['thumbnail-slider-cont']}
+							data-testid='thumbnail'
+						>
+							{thumbnailSlidesToShow < items.length && (
+								<button
+									data-nav-direction='prev'
+									aria-label='Previous Slide'
+									type='button'
+									className={styles['nav-button']}
+									onClick={() =>
+										swiperThumbnailRef.current?.slidePrev()
+									}
+								>
+									<i
+										aria-hidden='true'
+										className={
+											styles['nav-button-icon']
+										}
+									>
+										prev
+									</i>
+								</button>
+							)}
+							<Swiper
+								centeredSlides={centeredSlides}
+								onBeforeInit={(swiper) => {
+									swiperThumbnailRef.current = swiper;
+								}}
+								initialSlide={0}
+								loop={
+									thumbnailSlidesToShow <
+										items.length && true
+								}
+								allowTouchMove={false}
+								breakpoints={thumbnailBreakpoints}
+								slidesPerView={thumbnailSlidesToShow}
+								spaceBetween={spaceBetween}
+								onSwiper={setThumbsSwiper}
+								watchSlidesProgress
+								modules={modules}
+								style={{ marginTop: spaceBetween }}
+							>
+								{items.map((item) => {
+									return resolveSliderThumbnailComponent(
+										item,
+									);
+								})}
+							</Swiper>
+							{thumbnailSlidesToShow < items.length && (
+								<button
+									data-nav-direction='next'
+									aria-label='Next Slide'
+									type='button'
+									className={styles['nav-button']}
+									onClick={() =>
+										swiperThumbnailRef.current?.slideNext()
+									}
+								>
+									<i
+										aria-hidden='true'
+										className={
+											styles['nav-button-icon']
+										}
+									>
+										next
+									</i>
+								</button>
+							)}
+						</div>
+					)}
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );
