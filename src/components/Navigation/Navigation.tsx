@@ -35,7 +35,7 @@ export type NavigationProps = {
 
 const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 	function Navigation(
-		{ type, logo, showSecondaryNav, children, className = '', ...args },
+		{ type = NavigationVariants.dropDownNav, logo, showSecondaryNav = true, children, className = '', ...args },
 		ref,
 	) {
 		const classes = getClasses({
@@ -43,6 +43,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			cssModules: [styles],
 		});
 		const [isMobile, setIsMobile] = useState<boolean>(false);
+		const mobileLogoMaxWidth = '100px';
 
 		// a resize listener for handling whether or not we are currently in mobile
 		useEffect(() => {
@@ -102,7 +103,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 					{logo &&
 					<div className={`${styles['logo-container']}`}>
 						<Link to={{ url: '/' }} ariaLabel='Go to homepage'>
-							<Image style={isMobile ? { maxWidth: '100px' } : { maxWidth: '' }} defaultSource={{ imageUrl: logo.defaultSource.imageUrl }}/> {/* placeholder for logo component */}
+							<Image style={isMobile ? { maxWidth: `${mobileLogoMaxWidth}` } : { maxWidth: '' }} defaultSource={{ imageUrl: logo.defaultSource.imageUrl }}/> {/* placeholder for logo component */}
 						</Link>
 					</div>
 					}
