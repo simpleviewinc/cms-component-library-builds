@@ -1,21 +1,21 @@
 @layer ui.patterns.navigation {
 	@layer base {
-		:where(.navigation){
+		:where(.navigation) {
 			display: flex;
 			align-items: center;
 			gap: 1rem;
 		}
 
-		:where(.logo-container){
+		:where(.logo-container) {
 			max-width: 10rem;
 		}
 
-		:where(.navigation nav){
+		:where(.navigation nav) {
 			display: flex;
 			flex-grow: 1;
 		}
 
-		:where(.navigation .nav-wrapper){
+		:where(.navigation .nav-wrapper) {
 			display: flex;
 			flex-direction: column-reverse;
 			flex-grow: 1;

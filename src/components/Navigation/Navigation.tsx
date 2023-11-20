@@ -35,11 +35,22 @@ export type NavigationProps = {
 
 const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 	function Navigation(
-		{ type = NavigationVariants.dropDownNav, logo, showSecondaryNav = true, children, className = '', ...args },
+		{
+			type = NavigationVariants.dropDownNav,
+			logo,
+			showSecondaryNav = true,
+			children,
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['navigation', type, ...className.trim().split(' ')],
+			classes: [
+				'navigation',
+				type,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		const [isMobile, setIsMobile] = useState<boolean>(false);
@@ -57,7 +68,10 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			window.addEventListener('resize', handleWindowResize);
 
 			return () => {
-				window.removeEventListener('resize', handleWindowResize);
+				window.removeEventListener(
+					'resize',
+					handleWindowResize,
+				);
 			};
 		}, [setIsMobile]);
 
@@ -66,13 +80,32 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 				case NavigationVariants.dropDownNav:
 					return (
 						<div className={styles['nav-wrapper']}>
-							<div id='primary-nav-dropdown' style={children ? { display: 'flex', justifyContent: 'space-between' } : { display: '', justifyContent: '' }}>Drop Down Nav Component {/* placeholder for actual drop down nav component */}
+							<div
+								id='primary-nav-dropdown'
+								style={
+									children
+										? {
+												display: 'flex',
+												justifyContent:
+													'space-between',
+										  }
+										: {
+												display: '',
+												justifyContent: '',
+										  }
+								}
+							>
+								Drop Down Nav Component{' '}
+								{/* placeholder for actual drop down nav component */}
 								<span>
-									{children} {/* this may need to move elsewhere, but is to make room for CTA button, social media, etc */}
+									{children}{' '}
+									{/* this may need to move elsewhere, but is to make room for CTA button, social media, etc */}
 								</span>
 							</div>
 							{showSecondaryNav && (
-								<div id='secondary-nav-dropdown'>SecondaryNav</div>
+								<div id='secondary-nav-dropdown'>
+									SecondaryNav
+								</div>
 							)}
 						</div>
 					);
@@ -100,13 +133,29 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 					ref={ref}
 					{...args}
 				>
-					{logo &&
-					<div className={`${styles['logo-container']}`}>
-						<Link to={{ url: '/' }} ariaLabel='Go to homepage'>
-							<Image style={isMobile ? { maxWidth: `${mobileLogoMaxWidth}` } : { maxWidth: '' }} defaultSource={{ imageUrl: logo.defaultSource.imageUrl }}/> {/* placeholder for logo component */}
-						</Link>
-					</div>
-					}
+					{logo && (
+						<div className={`${styles['logo-container']}`}>
+							<Link
+								to={{ url: '/' }}
+								ariaLabel='Go to homepage'
+							>
+								<Image
+									style={
+										isMobile
+											? {
+													maxWidth: `${mobileLogoMaxWidth}`,
+											  }
+											: { maxWidth: '' }
+									}
+									defaultSource={{
+										imageUrl:
+											logo.defaultSource.imageUrl,
+									}}
+								/>{' '}
+								{/* placeholder for logo component */}
+							</Link>
+						</div>
+					)}
 					{resolveNavType}
 				</nav>
 			</ErrorBoundary>

@@ -1,6 +1,9 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
-import Navigation, { NavigationProps, NavigationVariants } from './Navigation';
+import Navigation, {
+	NavigationProps,
+	NavigationVariants,
+} from './Navigation';
 import Button from '../Button';
 
 export default {
@@ -8,11 +11,16 @@ export default {
 	component: Navigation,
 } as ComponentMeta<typeof Navigation>;
 
-const Template: ComponentStory<typeof Navigation> = (args: NavigationProps) => {
+const Template: ComponentStory<typeof Navigation> = (
+	args: NavigationProps,
+) => {
 	return <Navigation {...args} />;
 };
 
-const TemplateWithChildren: ComponentStory<typeof Navigation> = ({ children, ...args }: NavigationProps) => {
+const TemplateWithChildren: ComponentStory<typeof Navigation> = ({
+	children,
+	...args
+}: NavigationProps) => {
 	return <Navigation {...args}>{children}</Navigation>;
 };
 
@@ -25,19 +33,19 @@ DropDown.args = {
 export const ThreeColumn = Template.bind({});
 ThreeColumn.args = {
 	type: NavigationVariants.threeColumn,
-	showSecondaryNav: true
+	showSecondaryNav: true,
 };
 
 export const Simple = Template.bind({});
 Simple.args = {
 	type: NavigationVariants.simple,
-	showSecondaryNav: true
+	showSecondaryNav: true,
 };
 
 export const Combo = Template.bind({});
 Combo.args = {
 	type: NavigationVariants.combo,
-	showSecondaryNav: true
+	showSecondaryNav: true,
 };
 
 export const SecondaryNav = Template.bind({});
@@ -53,8 +61,8 @@ WithLogo.args = {
 	logo: {
 		defaultSource: {
 			imageUrl:
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
-		}
+				'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
+		},
 	},
 };
 
@@ -65,10 +73,8 @@ WithChildren.args = {
 	logo: {
 		defaultSource: {
 			imageUrl:
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
-		}
+				'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
+		},
 	},
-	children: (
-    <Button size='small'>Click me</Button>
-  ),
+	children: <Button size='small'>Click me</Button>,
 };
