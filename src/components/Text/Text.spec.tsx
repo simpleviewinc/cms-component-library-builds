@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react';
 import React from 'react';
-
+import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Text from './Text';
 import TextStyleVariants from './TextStyleVariants';
+
+expect.extend(toHaveNoViolations);
 
 describe('Text', () => {
 	it('should render children', () => {
@@ -60,5 +62,14 @@ describe('Text', () => {
 				screen.getByTestId(tag).tagName.toLowerCase() === tag;
 			expect(exists).toBeTruthy();
 		});
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const children = 'Lorem ipsum';
+
+		const { container } = render(<Text>{children}</Text>);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });
