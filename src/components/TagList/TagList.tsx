@@ -9,6 +9,7 @@ import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
 import usePopover from '../../hooks/usePopover';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type TagListProps = {
 	/**
@@ -63,57 +64,59 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		});
 
 		return (
-			<ul
-				ref={ref}
-				className={classes}
-				{...props}
-			>
-				{showableTags.map((tag) => (
-					<li
-						key={tag.title}
-						data-placement='shown'
-					>
-						<Tag
-							title={tag.title}
-							link={tag.link}
-						/>
-					</li>
-				))}
-				{overflowTags.length > 0 && (
-					<li className={styles.dropdown}>
-						<IconButton
-							ref={toggleRef}
-							className={dropdownToggleClasses}
-							iconName='ellipsis'
-							variant='inherit'
-							label={`${
-								expanded ? 'hide' : 'show'
-							} more tags`}
-							aria-expanded={expanded}
-							onClick={toggleExpanded}
-						/>
-						{popover(
-							<ul
-								ref={overflowRef}
-								className={styles['dropdown-menu']}
-								data-dropdown-expanded={expanded}
-							>
-								{overflowTags.map((tag) => (
-									<li
-										key={tag.title}
-										data-placement='overflow'
-									>
-										<Tag
-											title={tag.title}
-											link={tag.link}
-										/>
-									</li>
-								))}
-							</ul>,
-						)}
-					</li>
-				)}
-			</ul>
+			<ErrorBoundary name='Tag List'>
+				<ul
+					ref={ref}
+					className={classes}
+					{...props}
+				>
+					{showableTags.map((tag) => (
+						<li
+							key={tag.title}
+							data-placement='shown'
+						>
+							<Tag
+								title={tag.title}
+								link={tag.link}
+							/>
+						</li>
+					))}
+					{overflowTags.length > 0 && (
+						<li className={styles.dropdown}>
+							<IconButton
+								ref={toggleRef}
+								className={dropdownToggleClasses}
+								iconName='ellipsis'
+								variant='inherit'
+								label={`${
+									expanded ? 'hide' : 'show'
+								} more tags`}
+								aria-expanded={expanded}
+								onClick={toggleExpanded}
+							/>
+							{popover(
+								<ul
+									ref={overflowRef}
+									className={styles['dropdown-menu']}
+									data-dropdown-expanded={expanded}
+								>
+									{overflowTags.map((tag) => (
+										<li
+											key={tag.title}
+											data-placement='overflow'
+										>
+											<Tag
+												title={tag.title}
+												link={tag.link}
+											/>
+										</li>
+									))}
+								</ul>,
+							)}
+						</li>
+					)}
+				</ul>
+			</ErrorBoundary>
 		);
 	},
 );

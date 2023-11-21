@@ -5,6 +5,7 @@ import Image, { ImageType } from '../Image';
 import IconButton from '../IconButton';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './SlideMedia.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type SlideMediaProps = {
 	/**
@@ -58,6 +59,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		});
 
 		return (
+			<ErrorBoundary name='Slide Media'>
 			<div
 				className={classes}
 				style={
@@ -104,6 +106,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 					/>
 				)}
 			</div>
+			</ErrorBoundary>
 		);
 	},
 );
