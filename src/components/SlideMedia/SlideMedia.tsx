@@ -60,52 +60,54 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 
 		return (
 			<ErrorBoundary name='Slide Media'>
-			<div
-				className={classes}
-				style={
-					{
-						'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
-					} as React.CSSProperties
-				}
-				ref={ref}
-				{...otherProps}
-			>
-				<WrapLink
-					link={link}
-					ariaLabel={ariaLabel || asset.altText}
+				<div
+					className={classes}
+					style={
+						{
+							'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
+						} as React.CSSProperties
+					}
+					ref={ref}
+					{...otherProps}
 				>
-					<Image
-						className={styles['slide-image']}
-						sources={asset.sources}
-						defaultSource={asset.defaultSource}
-						altText={asset.altText}
-						loading={asset.loading}
-					/>
-				</WrapLink>
+					<WrapLink
+						link={link}
+						ariaLabel={ariaLabel || asset.altText}
+					>
+						<Image
+							className={styles['slide-image']}
+							sources={asset.sources}
+							defaultSource={asset.defaultSource}
+							altText={asset.altText}
+							loading={asset.loading}
+						/>
+					</WrapLink>
 
-				{type === 'video' && (
-					<IconButton
-						className={styles['play-button']}
-						iconName='play'
-						iconAppearance='solid'
-						label='play video'
-					/>
-				)}
+					{type === 'video' && (
+						<IconButton
+							className={styles['play-button']}
+							iconName='play'
+							iconAppearance='solid'
+							label='play video'
+						/>
+					)}
 
-				{!!hasTripBuilder && (
-					<IconButton
-						className={styles['tb-button']}
-						iconName='heart'
-						label={`${
-							addedToTrip ? 'remove from' : 'add to'
-						} your trip`}
-						iconAppearance={
-							addedToTrip ? 'solid' : 'regular'
-						}
-						onClick={() => setAddedToTrip((prev) => !prev)}
-					/>
-				)}
-			</div>
+					{!!hasTripBuilder && (
+						<IconButton
+							className={styles['tb-button']}
+							iconName='heart'
+							label={`${
+								addedToTrip ? 'remove from' : 'add to'
+							} your trip`}
+							iconAppearance={
+								addedToTrip ? 'solid' : 'regular'
+							}
+							onClick={() =>
+								setAddedToTrip((prev) => !prev)
+							}
+						/>
+					)}
+				</div>
 			</ErrorBoundary>
 		);
 	},
