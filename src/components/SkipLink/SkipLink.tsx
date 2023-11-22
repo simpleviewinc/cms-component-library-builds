@@ -4,6 +4,7 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './SkipLink.module.css';
 import { Text } from '../Text';
 import Link, { LinkAsset } from '../Link';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type SkipLinkProps = {
 	/**
@@ -25,14 +26,16 @@ const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(
 		});
 
 		return (
-			<Link
-				ref={ref}
-				to={{ url: anchor }}
-				className={classes}
-				{...props}
-			>
-				<Text>{text}</Text>
-			</Link>
+			<ErrorBoundary name='Skip Link'>
+				<Link
+					ref={ref}
+					to={{ url: anchor }}
+					className={classes}
+					{...props}
+				>
+					<Text>{text}</Text>
+				</Link>
+			</ErrorBoundary>
 		);
 	},
 );

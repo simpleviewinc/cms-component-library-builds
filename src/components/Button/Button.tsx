@@ -7,6 +7,7 @@ import {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
 } from '../../types/link-button';
+import ErrorBoundary from '../ErrorBoundary';
 
 // TODO: Add support for tracking events
 
@@ -61,25 +62,27 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		});
 
 		return (
-			<button
-				ref={ref}
-				className={classes}
-				{...props}
-			>
-				{startIcon && (
-					<Icon
-						name={startIcon.name}
-						appearance={startIcon.appearance}
-					/>
-				)}
-				<span>{children}</span>
-				{endIcon && (
-					<Icon
-						name={endIcon.name}
-						appearance={endIcon.appearance}
-					/>
-				)}
-			</button>
+			<ErrorBoundary name='Button'>
+				<button
+					ref={ref}
+					className={classes}
+					{...props}
+				>
+					{startIcon && (
+						<Icon
+							name={startIcon.name}
+							appearance={startIcon.appearance}
+						/>
+					)}
+					<span>{children}</span>
+					{endIcon && (
+						<Icon
+							name={endIcon.name}
+							appearance={endIcon.appearance}
+						/>
+					)}
+				</button>
+			</ErrorBoundary>
 		);
 	},
 );

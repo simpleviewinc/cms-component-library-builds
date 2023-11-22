@@ -4,6 +4,7 @@ import IconButton from '../IconButton';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Video.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type VideoProps = {
 	/**
@@ -124,29 +125,31 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 		}, [reset, playerRef, handleReset, defaultVideoSource]);
 
 		return (
-			<div
-				className={classes}
-				ref={ref}
-				{...otherProps}
-			>
-				<ReactPlayer
-					ref={playerRef}
-					className={styles['video-player']}
-					url={videoUrl}
-					controls={controls}
-					muted={autoplay ? true : muted}
-					volume={1}
-					loop={loop}
-					playing={playingStatus}
-					playsinline={autoplay}
-					playIcon={playIcon}
-					light={thumbnail || false}
-					onPlay={onPlay}
-					onPause={onPause}
-					width='auto'
-					height='auto'
-				/>
-			</div>
+			<ErrorBoundary name='Video Player'>
+				<div
+					className={classes}
+					ref={ref}
+					{...otherProps}
+				>
+					<ReactPlayer
+						ref={playerRef}
+						className={styles['video-player']}
+						url={videoUrl}
+						controls={controls}
+						muted={autoplay ? true : muted}
+						volume={1}
+						loop={loop}
+						playing={playingStatus}
+						playsinline={autoplay}
+						playIcon={playIcon}
+						light={thumbnail || false}
+						onPlay={onPlay}
+						onPause={onPause}
+						width='auto'
+						height='auto'
+					/>
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );
