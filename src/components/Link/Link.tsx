@@ -9,6 +9,7 @@ import {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
 } from '../../types/link-button';
+import ErrorBoundary from '../ErrorBoundary';
 
 // TODO: Add support for tracking events
 
@@ -83,16 +84,18 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 
 	if (target !== '_self' || isExternal) {
 		return (
-			<a
-				ref={ref}
-				className={classes}
-				href={url}
-				aria-label={ariaLabel}
-				target={target}
-				{...props}
-			>
-				{children}
-			</a>
+			<ErrorBoundary name='Link'>
+				<a
+					ref={ref}
+					className={classes}
+					href={url}
+					aria-label={ariaLabel}
+					target={target}
+					{...props}
+				>
+					{children}
+				</a>
+			</ErrorBoundary>
 		);
 	}
 
