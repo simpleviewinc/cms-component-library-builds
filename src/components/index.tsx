@@ -114,3 +114,6 @@ export * from './Video';
 
 export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './ErrorBoundary';
+
+export { default as NavLogo } from './NavLogo';
+export * from './NavLogo';
