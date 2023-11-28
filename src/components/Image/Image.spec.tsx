@@ -1,7 +1,10 @@
 /* eslint-disable testing-library/no-node-access */
-import { render } from '@testing-library/react';
 import React from 'react';
+import { render } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import Image, { ImageProps } from './Image';
+
+expect.extend(toHaveNoViolations);
 
 // Arrange
 const dummyData: ImageProps = {
@@ -122,5 +125,18 @@ describe('Image', () => {
 		// Assert
 		const img = document.querySelector('img');
 		expect(img?.getAttribute('alt') === 'SC Pride').toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<Image
+				sources={dummyData.sources}
+				defaultSource={dummyData.defaultSource}
+				altText={dummyData.altText}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

@@ -5,6 +5,7 @@ import * as DataTypes from '../../types/data-types';
 import SlideMedia from '../SlideMedia';
 import { Text } from '../Text';
 import styles from './Tile.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type TileProps = {
 	/**
@@ -28,32 +29,34 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 	});
 
 	return (
-		<article
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			{data.asset.type !== 'video' && (
-				<Text
-					className={styles['tile-title']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					{data.title}
-				</Text>
-			)}
+		<ErrorBoundary name='Tile'>
+			<article
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				{data.asset.type !== 'video' && (
+					<Text
+						className={styles['tile-title']}
+						as={`h${heading}`}
+						variant={`heading${heading}`}
+					>
+						{data.title}
+					</Text>
+				)}
 
-			<SlideMedia
-				asset={{
-					defaultSource: {
-						imageUrl: data.asset.thumbnail,
-					},
-				}}
-				type={data.asset.type}
-				link={data.link}
-				ariaLabel={data.title}
-			/>
-		</article>
+				<SlideMedia
+					asset={{
+						defaultSource: {
+							imageUrl: data.asset.thumbnail,
+						},
+					}}
+					type={data.asset.type}
+					link={data.link}
+					ariaLabel={data.title}
+				/>
+			</article>
+		</ErrorBoundary>
 	);
 });
 

@@ -4,6 +4,7 @@ import { format as formatDate, formatISO } from 'date-fns';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Date.module.css';
 import { SVComponentWithChildren } from '../../types/shared';
+import ErrorBoundary from '../ErrorBoundary';
 
 export enum DateStyleVariants {
 	sticker = 'date-sticker',
@@ -61,7 +62,7 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 	const dateTimeFormat = formatISO(date, { representation: 'date' });
 
 	return (
-		<>
+		<ErrorBoundary name='Date'>
 			<span className='sr-only'>
 				{isMini
 					? `Date: ${formatDate(date, 'MMMM d, yyyy')}`
@@ -87,7 +88,7 @@ const SVDate = forwardRef<HTMLTimeElement, DateProps>(function SVDate(
 					dateString
 				)}
 			</time>
-		</>
+		</ErrorBoundary>
 	);
 });
 

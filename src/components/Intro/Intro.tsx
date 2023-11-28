@@ -4,6 +4,7 @@ import { getClasses } from '../../lib/componentLib';
 import Link, { LinkAsset } from '../Link';
 import { Text } from '../Text';
 import styles from './Intro.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type IntroProps = {
 	title: string;
@@ -32,35 +33,39 @@ const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
 	});
 
 	return (
-		<div
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			<div className={styles['intro-content']}>
-				<Text
-					className={styles['intro-title']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					{title}
-				</Text>
-
-				{!!body && !!body.length && (
-					<Text className={styles['intro-body']}>{body}</Text>
-				)}
-
-				{!!ctaLink && !!ctaText && (
-					<Link
-						className={styles['intro-cta']}
-						to={ctaLink}
-						variant='tertiary'
+		<ErrorBoundary name='Intro'>
+			<div
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				<div className={styles['intro-content']}>
+					<Text
+						className={styles['intro-title']}
+						as={`h${heading}`}
+						variant={`heading${heading}`}
 					>
-						{ctaText}
-					</Link>
-				)}
+						{title}
+					</Text>
+
+					{!!body && !!body.length && (
+						<Text className={styles['intro-body']}>
+							{body}
+						</Text>
+					)}
+
+					{!!ctaLink && !!ctaText && (
+						<Link
+							className={styles['intro-cta']}
+							to={ctaLink}
+							variant='tertiary'
+						>
+							{ctaText}
+						</Link>
+					)}
+				</div>
 			</div>
-		</div>
+		</ErrorBoundary>
 	);
 });
 

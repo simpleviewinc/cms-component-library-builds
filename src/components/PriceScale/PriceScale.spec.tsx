@@ -1,8 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
+import { axe, toHaveNoViolations } from 'jest-axe';
 import PriceScale from './PriceScale';
 import styles from './PriceScale.module.css';
+
+expect.extend(toHaveNoViolations);
 
 describe('Price Scale', () => {
 	it('renders a level-1 price scale', () => {
@@ -91,5 +94,18 @@ describe('Price Scale', () => {
 
 		const scale = screen.getByTestId('test-price-scale');
 		expect(scale.textContent === '€€€€€').toBeTruthy();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<PriceScale
+				level={5}
+				sign='€'
+				data-testid='test-price-scale'
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
 	});
 });

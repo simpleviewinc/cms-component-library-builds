@@ -2,6 +2,7 @@ import React, { useState, useEffect, forwardRef } from 'react';
 import Video from '../Video';
 import { Text } from '../Text';
 import { SVComponent } from '../../types/shared';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type LightboxVideoProps = {
 	/**
@@ -98,21 +99,23 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 		}, [isOpen, onResetFunction, onPauseFunction, hasBeenPlayed]);
 
 		return (
-			<div
-				ref={ref}
-				className={className}
-				{...props}
-			>
-				<Video
-					source={source}
-					playing={isVideoPlaying}
-					onPlay={onPlayFunction}
-					onPause={onPauseFunction}
-					reset={defaultResetState}
-					handleReset={onResetFunction}
-				/>
-				<Text variant='lightBoxCaption'>{caption}</Text>
-			</div>
+			<ErrorBoundary name='Lightbox Video'>
+				<div
+					ref={ref}
+					className={className}
+					{...props}
+				>
+					<Video
+						source={source}
+						playing={isVideoPlaying}
+						onPlay={onPlayFunction}
+						onPause={onPauseFunction}
+						reset={defaultResetState}
+						handleReset={onResetFunction}
+					/>
+					<Text variant='lightBoxCaption'>{caption}</Text>
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );

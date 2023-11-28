@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Difficulty.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export enum DifficultyLevel {
 	easy = 'difficulty-easy',
@@ -32,14 +33,16 @@ const Difficulty = forwardRef<HTMLSpanElement, DifficultyProps>(
 		};
 
 		return (
-			<span
-				ref={ref}
-				className={classes}
-				aria-label={`${level} difficulty`}
-				{...props}
-			>
-				{label[level]}
-			</span>
+			<ErrorBoundary name='Difficulty'>
+				<span
+					ref={ref}
+					className={classes}
+					aria-label={`${level} difficulty`}
+					{...props}
+				>
+					{label[level]}
+				</span>
+			</ErrorBoundary>
 		);
 	},
 );

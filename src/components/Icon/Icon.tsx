@@ -22,6 +22,7 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import styles from './Icon.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 config.autoAddCss = false;
 library.add(fas, far, fab, fad, fal, fat, fass);
@@ -68,12 +69,14 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	const iconDef: IconDefinition = findIconDefinition(iconLook);
 
 	return (
-		<FontAwesomeIcon
-			ref={ref}
-			icon={iconDef}
-			className={classes}
-			{...props}
-		/>
+		<ErrorBoundary name='Icon'>
+			<FontAwesomeIcon
+				ref={ref}
+				icon={iconDef}
+				className={classes}
+				{...props}
+			/>
+		</ErrorBoundary>
 	);
 });
 

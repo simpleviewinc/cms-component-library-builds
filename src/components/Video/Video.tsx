@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 import { VideoProps } from './VideoPlayer';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Video.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 const VideoPlayer = dynamic(() => import('./VideoPlayer'), {
 	ssr: false,
@@ -19,11 +20,13 @@ const Video = forwardRef<HTMLDivElement, VideoProps>(
 			cssModules: [styles],
 		});
 		return (
-			<VideoPlayer
-				className={classes}
-				ref={ref}
-				{...props}
-			/>
+			<ErrorBoundary name='Video'>
+				<VideoPlayer
+					className={classes}
+					ref={ref}
+					{...props}
+				/>
+			</ErrorBoundary>
 		);
 	},
 );
