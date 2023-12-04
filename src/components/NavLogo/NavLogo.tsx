@@ -2,8 +2,8 @@ import React from 'react';
 import { SVComponent } from '../../types/shared';
 
 import styles from './NavLogo.module.css';
-import { LinkAsset } from '../Link';
-import { ImageType } from '../Image';
+import Link, { LinkAsset } from '../Link';
+import Image, { ImageProps } from '../Image';
 
 export type NavLogoProps = {
 	/**
@@ -11,17 +11,68 @@ export type NavLogoProps = {
 	 */
 	link?: LinkAsset;
 	/**
-	 * Sets the logo image
+	 * Defaults to "Go to homepage", the label for the logo image link
 	 */
-	asset: ImageType;
+	label?: string;
+	/**
+	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
+	 */
+	asset: ImageProps | React.ReactNode;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const NavLogo: React.FC<NavLogoProps> = ({
+const LogoLink = ({
 	link,
+	label,
+	children,
+}: {
+	link: LinkAsset;
+	label: string;
+	children: React.ReactNode;
+}) => {
+	return (
+		<Link
+			className={styles['nav-logo']}
+			aria-label={label}
+			to={link}
+		>
+			{children}
+		</Link>
+	);
+};
+
+const NavLogo: React.FC<NavLogoProps> = ({
+	link = { url: '/', target: '_self' },
+	label = 'Go to homepage',
 	asset,
 }) => {
-	return <p className={styles['nav-logo']}>NavLogoStub</p>;
+	if (React.isValidElement(asset)) {
+		return (
+			<LogoLink
+				link={link}
+				label={label}
+			>
+				{asset}
+			</LogoLink>
+		);
+	}
+
+	const img = asset as ImageProps;
+	return (
+		<LogoLink
+			link={link}
+			label={label}
+		>
+			<Image
+				alt={img?.altText}
+				aria-hidden='true'
+				sources={img?.sources}
+				defaultSource={img?.defaultSource}
+				altText={img?.altText}
+				loading={img?.loading}
+			/>
+		</LogoLink>
+	);
 };
 
 export default NavLogo;

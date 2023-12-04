@@ -1,1 +1,19 @@
-.nav-logo {}
+:where(.nav-logo) {
+	display: inline-block;
+	width: 148px;
+	margin: 24px;
+}
+
+:where(.nav-logo img),
+:where(.nav-logo svg) {
+	background: none;
+	width: 100%;
+	height: auto;
+}
+
+@media (min-width: 64em) {
+	:where(.nav-logo) {
+		width: 184px;
+		margin: 40px;
+	}
+}
