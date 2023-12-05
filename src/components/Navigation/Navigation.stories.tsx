@@ -1,5 +1,6 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
+import NavLogo from '../NavLogo';
 import Navigation, {
 	NavigationProps,
 	NavigationVariants,
@@ -54,27 +55,32 @@ SecondaryNav.args = {
 	showSecondaryNav: true,
 };
 
+const Logo = () => {
+	return (
+		<NavLogo
+			asset={{
+				defaultSource: {
+					imageUrl:
+						'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
+				},
+				altText: 'Simpleview Logo',
+				loading: 'eager',
+			}}
+		/>
+	);
+};
+
 export const WithLogo = Template.bind({});
 WithLogo.args = {
 	type: NavigationVariants.dropDownNav,
 	showSecondaryNav: true,
-	logo: {
-		defaultSource: {
-			imageUrl:
-				'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
-		},
-	},
+	logo: <Logo />,
 };
 
 export const WithChildren = TemplateWithChildren.bind({});
 WithChildren.args = {
 	type: NavigationVariants.dropDownNav,
 	showSecondaryNav: true,
-	logo: {
-		defaultSource: {
-			imageUrl:
-				'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png',
-		},
-	},
+	logo: <Logo />,
 	children: <Button size='small'>Click me</Button>,
 };
