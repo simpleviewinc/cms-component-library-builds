@@ -100,17 +100,19 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 	}
 
 	return (
-		<NextLink
-			ref={ref}
-			className={classes}
-			href={url}
-			role='link'
-			aria-label={ariaLabel}
-			legacyBehavior={false}
-			{...props}
-		>
-			{children}
-		</NextLink>
+		<ErrorBoundary name='Link'>
+			<NextLink
+				ref={ref}
+				className={classes}
+				href={url}
+				role='link'
+				aria-label={ariaLabel}
+				legacyBehavior={false}
+				{...props}
+			>
+				{children}
+			</NextLink>
+		</ErrorBoundary>
 	);
 });
 
