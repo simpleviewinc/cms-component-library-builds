@@ -6,6 +6,7 @@ import Navigation, {
 	NavigationProps,
 	NavigationVariants,
 } from './Navigation';
+import NavLogo from '../NavLogo';
 
 expect.extend(toHaveNoViolations);
 
@@ -13,6 +14,23 @@ jest.mock('react', () => ({
 	...jest.requireActual('react'),
 	useEffect: jest.fn(),
 }));
+
+const logoUrl =
+	'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg';
+
+const Logo = () => {
+	return (
+		<NavLogo
+			asset={{
+				defaultSource: {
+					imageUrl: logoUrl,
+				},
+				altText: 'Simpleview Logo',
+				loading: 'eager',
+			}}
+		/>
+	);
+};
 
 describe('Navigation', () => {
 	it('renders a Drop Down Navigation component', () => {
@@ -83,44 +101,26 @@ describe('Navigation', () => {
 		expect(screen.getByTestId('combo')).toBeInTheDocument();
 	});
 
-	it('renders a logo image', () => {
+	it('renders the logo component', () => {
 		// Arrange
-		const logoUrl =
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png';
 		const options: NavigationProps = {
 			type: NavigationVariants.combo,
 			showSecondaryNav: true,
-			logo: {
-				defaultSource: {
-					imageUrl: logoUrl,
-				},
-			},
+			logo: <Logo />,
 		};
 		// Act
-		render(
-			<Navigation
-				{...options}
-				data-testid='image'
-			/>,
-		);
+		render(<Navigation {...options} />);
 		// Assert
-		const navComponent = screen.getByTestId('image');
-		const logoImage = navComponent.querySelector('img');
+		const logoImage = screen.getByAltText('Simpleview Logo');
 		expect(logoImage).toHaveAttribute('src', logoUrl);
 	});
 
 	it('renders children correctly', () => {
 		// Arrange
-		const logoUrl =
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png';
 		const options: NavigationProps = {
 			type: NavigationVariants.dropDownNav,
 			showSecondaryNav: true,
-			logo: {
-				defaultSource: {
-					imageUrl: logoUrl,
-				},
-			},
+			logo: <Logo />,
 		};
 		// Act
 		render(
@@ -134,16 +134,10 @@ describe('Navigation', () => {
 
 	it('renders the primary nav only', () => {
 		// Arrange
-		const logoUrl =
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png';
 		const options: NavigationProps = {
 			type: NavigationVariants.dropDownNav,
 			showSecondaryNav: false,
-			logo: {
-				defaultSource: {
-					imageUrl: logoUrl,
-				},
-			},
+			logo: <Logo />,
 		};
 		// Act
 		render(
@@ -162,16 +156,10 @@ describe('Navigation', () => {
 
 	it('renders the primary and secondary nav', () => {
 		// Arrange
-		const logoUrl =
-			'https://res.cloudinary.com/simpleview/image/upload/v1479294427/crm/tasmaniaau/simpleview0-4029f1a85056a36_4029f38c-5056-a36a-0cf6231230353b32.png';
 		const options: NavigationProps = {
 			type: NavigationVariants.dropDownNav,
 			showSecondaryNav: true,
-			logo: {
-				defaultSource: {
-					imageUrl: logoUrl,
-				},
-			},
+			logo: <Logo />,
 		};
 		// Act
 		render(
