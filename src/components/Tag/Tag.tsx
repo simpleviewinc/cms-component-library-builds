@@ -3,6 +3,7 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './Tag.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export enum TagStyleVariants {
 	sticker = 'tag-sticker',
@@ -36,13 +37,15 @@ const Tag = forwardRef<HTMLDivElement, TagProps>(function Tag(
 	});
 
 	return (
-		<div
-			ref={ref}
-			className={classes}
-			{...props}
-		>
-			<WrapLink link={link}>{title}</WrapLink>
-		</div>
+		<ErrorBoundary name='Tag'>
+			<div
+				ref={ref}
+				className={classes}
+				{...props}
+			>
+				<WrapLink link={link}>{title}</WrapLink>
+			</div>
+		</ErrorBoundary>
 	);
 });
 export default Tag;

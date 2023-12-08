@@ -4,6 +4,7 @@ import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import TextStyleVariants from './TextStyleVariants';
 import styles from './Text.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type TextProps = {
 	/**
@@ -38,13 +39,15 @@ const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	});
 
 	return (
-		<Component
-			ref={ref}
-			className={classes}
-			{...extraProps}
-		>
-			{children}
-		</Component>
+		<ErrorBoundary name='Text'>
+			<Component
+				ref={ref}
+				className={classes}
+				{...extraProps}
+			>
+				{children}
+			</Component>
+		</ErrorBoundary>
 	);
 });
 

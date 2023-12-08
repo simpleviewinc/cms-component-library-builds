@@ -1,10 +1,8 @@
-import React, { forwardRef, useMemo, useEffect, useState } from 'react';
+import React, { forwardRef, useMemo } from 'react';
 import { getClasses } from '../../lib/componentLib';
-import Image, { ImageProps } from '../Image';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponentWithChildren } from '../../types/shared';
 import styles from './Navigation.module.css';
-import Link from '../Link';
 
 export enum NavigationVariants {
 	dropDownNav = 'drop-down',
@@ -27,9 +25,9 @@ export type NavigationProps = {
 	 */
 	showSecondaryNav: boolean;
 	/**
-	 * The image used for the logo.
+	 * Pass in the NavLogo component
 	 */
-	logo?: ImageProps;
+	logo?: React.ReactNode;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -53,27 +51,6 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			],
 			cssModules: [styles],
 		});
-		const [isMobile, setIsMobile] = useState<boolean>(false);
-		const mobileLogoMaxWidth = '100px';
-
-		// a resize listener for handling whether or not we are currently in mobile
-		useEffect(() => {
-			const handleWindowResize = () => {
-				if (window.innerWidth < 1024) {
-					setIsMobile(true);
-				} else {
-					setIsMobile(false);
-				}
-			};
-			window.addEventListener('resize', handleWindowResize);
-
-			return () => {
-				window.removeEventListener(
-					'resize',
-					handleWindowResize,
-				);
-			};
-		}, [setIsMobile]);
 
 		const resolveNavType = useMemo(() => {
 			switch (type) {
@@ -133,29 +110,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 					ref={ref}
 					{...args}
 				>
-					{logo && (
-						<div className={`${styles['logo-container']}`}>
-							<Link
-								to={{ url: '/' }}
-								ariaLabel='Go to homepage'
-							>
-								<Image
-									style={
-										isMobile
-											? {
-													maxWidth: `${mobileLogoMaxWidth}`,
-											  }
-											: { maxWidth: '' }
-									}
-									defaultSource={{
-										imageUrl:
-											logo.defaultSource.imageUrl,
-									}}
-								/>{' '}
-								{/* placeholder for logo component */}
-							</Link>
-						</div>
-					)}
+					{!!logo && logo}
 					{resolveNavType}
 				</nav>
 			</ErrorBoundary>

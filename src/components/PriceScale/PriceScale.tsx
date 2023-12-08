@@ -3,6 +3,7 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { Text } from '../Text';
 import styles from './PriceScale.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type PriceRatingType = 1 | 2 | 3 | 4 | 5;
 
@@ -34,38 +35,40 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 		let iterator = 0;
 
 		return (
-			<Text
-				as='span'
-				className={classes}
-				variant='slideMeta'
-				ref={ref}
-				{...props}
-			>
-				{[...new Array(level)].map((_) => {
-					iterator++;
+			<ErrorBoundary name='PriceScale'>
+				<Text
+					as='span'
+					className={classes}
+					variant='slideMeta'
+					ref={ref}
+					{...props}
+				>
+					{[...new Array(level)].map((_) => {
+						iterator++;
 
-					return (
-						<span
-							key={`${guid}-${iterator}`}
-							className={styles['sign-full']}
-						>
-							{sign}
-						</span>
-					);
-				})}
-				{[...new Array(5 - level)].map((_) => {
-					iterator++;
+						return (
+							<span
+								key={`${guid}-${iterator}`}
+								className={styles['sign-full']}
+							>
+								{sign}
+							</span>
+						);
+					})}
+					{[...new Array(5 - level)].map((_) => {
+						iterator++;
 
-					return (
-						<span
-							key={`${guid}-${iterator}`}
-							className={styles['sign-empty']}
-						>
-							{sign}
-						</span>
-					);
-				})}
-			</Text>
+						return (
+							<span
+								key={`${guid}-${iterator}`}
+								className={styles['sign-empty']}
+							>
+								{sign}
+							</span>
+						);
+					})}
+				</Text>
+			</ErrorBoundary>
 		);
 	},
 );

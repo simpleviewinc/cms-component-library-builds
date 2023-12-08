@@ -2,6 +2,7 @@ import React, { ImgHTMLAttributes, forwardRef, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import styles from './Image.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type ImageType = {
 	/**
@@ -70,36 +71,38 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	>;
 
 	return (
-		<picture ref={ref}>
-			{!!sources &&
-				!!sources.length &&
-				sources.map((source) => {
-					return (
-						<source
-							key={source.imageUrl}
-							srcSet={source.imageUrl}
-							media={
-								source.minScreenWidth
-									? `screen and (min-width: ${source.minScreenWidth})`
-									: undefined
-							}
-							type={`image/${source.imageFormat}`}
-						/>
-					);
-				})}
+		<ErrorBoundary name='Image'>
+			<picture ref={ref}>
+				{!!sources &&
+					!!sources.length &&
+					sources.map((source) => {
+						return (
+							<source
+								key={source.imageUrl}
+								srcSet={source.imageUrl}
+								media={
+									source.minScreenWidth
+										? `screen and (min-width: ${source.minScreenWidth})`
+										: undefined
+								}
+								type={`image/${source.imageFormat}`}
+							/>
+						);
+					})}
 
-			<Img
-				className={classes}
-				src={defaultSource.imageUrl}
-				alt={altText}
-				loading={loading}
-				fetchpriority={loading === 'lazy' ? 'low' : 'high'}
-				width={defaultSource.width || undefined}
-				height={defaultSource.height || undefined}
-				onLoad={() => setImageLoaded(true)}
-				{...props}
-			/>
-		</picture>
+				<Img
+					className={classes}
+					src={defaultSource.imageUrl}
+					alt={altText}
+					loading={loading}
+					fetchpriority={loading === 'lazy' ? 'low' : 'high'}
+					width={defaultSource.width || undefined}
+					height={defaultSource.height || undefined}
+					onLoad={() => setImageLoaded(true)}
+					{...props}
+				/>
+			</picture>
+		</ErrorBoundary>
 	);
 });
 
