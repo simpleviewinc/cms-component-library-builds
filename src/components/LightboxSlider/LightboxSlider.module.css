@@ -151,11 +151,11 @@
 	display: none;
 }
 
-:where(.lightbox-slider .slider-cont img:global(.image)){
+:where(.lightbox-slider .slider-cont img:global(.image)) {
 	min-height: 50vw;
 }
 
-:where(.lightbox-slider .slider-cont img:global(.loaded)){
+:where(.lightbox-slider .slider-cont img:global(.loaded)) {
 	min-height: 100%;
 }
 
