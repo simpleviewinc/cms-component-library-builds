@@ -131,11 +131,13 @@
   --font-weight-black: 900;
 
 /* FONT SIZE */
+  --font-size-text-tiny: 0.625rem;
   --font-size-text-xs: 0.75rem;
   --font-size-text-sm: 0.875rem;
   --font-size-text-md: 1rem;
   --font-size-text-lg: 1.125rem;
   --font-size-text-xl: 1.25rem;
+
   --font-size-display-xs: 1.5rem;
   --font-size-display-sm: 1.875rem;
   --font-size-display-md: 2.25rem;
@@ -143,12 +145,21 @@
   --font-size-display-xl: 3.75rem;
   --font-size-display-2xl: 4.5rem;
 
+  --font-size-body-tiny: 0.625rem;
+  --font-size-body-xs: 0.75rem;
+  --font-size-body-sm: 0.875rem;
+  --font-size-body-md: 1rem;
+  --font-size-body-lg: 1.125rem;
+  --font-size-body-xl: 1.25rem;
+
 /* LINE HEIGHT */
-  --font-lineheight-text-xs: 1.125rem;
-  --font-lineheight-text-sm: 1.25rem;
-  --font-lineheight-text-md: 1.5rem;
-  --font-lineheight-text-lg: 1.75rem;
-  --font-lineheight-text-xl: 1.875rem;
+  --font-lineheight-text-tiny: 0.875rem;
+  --font-lineheight-text-xs: 1rem;
+  --font-lineheight-text-sm: 1.215rem;
+  --font-lineheight-text-md: 1.25rem;
+  --font-lineheight-text-lg: 1.375rem;
+  --font-lineheight-text-xl: 1.625rem;
+
   --font-lineheight-display-xs: 2rem;
   --font-lineheight-display-sm: 2.375rem;
   --font-lineheight-display-md: 2.75rem;
@@ -156,22 +167,40 @@
   --font-lineheight-display-xl: 4.5rem;
   --font-lineheight-display-2xl: 5.625rem;
 
+  --font-lineheight-body-tiny: 1.125rem;
+  --font-lineheight-body-xs: 1.125rem;
+  --font-lineheight-body-sm: 1.25rem;
+  --font-lineheight-body-md: 1.5rem;
+  --font-lineheight-body-lg: 1.75rem;
+  --font-lineheight-body-xl: 1.875rem;
+
 /* LETTER SPACING */
   --font-letterspacing-text: 0%;
-  --font-letterspacing-display: -2%;
+  --font-letterspacing-body: 0%;
+  --font-letterspacing-display: -2%; /* only used for display sizes lg - 2xl*/
 
 /* TYPOGRAPHY */
+  --text-tiny: var(--font-size-text-tiny)/ var(--font-lineheight-text-tiny) var(--font-brand-body);
   --text-xs: var(--font-size-text-xs)/ var(--font-lineheight-text-xs) var(--font-brand-body);
   --text-sm: var(--font-size-text-sm)/ var(--font-lineheight-text-sm) var(--font-brand-body);
   --text-md: var(--font-size-text-md)/ var(--font-lineheight-text-md) var(--font-brand-body);
   --text-lg: var(--font-size-text-lg)/ var(--font-lineheight-text-lg) var(--font-brand-body);
   --text-xl: var(--font-size-text-xl)/ var(--font-lineheight-text-xl) var(--font-brand-body);
+
   --display-xs: var(--font-size-display-xs)/ var(--font-lineheight-display-xs) var(--font-brand-heading);
   --display-sm: var(--font-size-display-sm)/ var(--font-lineheight-display-sm) var(--font-brand-heading);
   --display-md: var(--font-size-display-md)/ var(--font-lineheight-display-md) var(--font-brand-heading);
   --display-lg: var(--font-size-display-lg)/ var(--font-lineheight-display-lg) var(--font-brand-heading);
   --display-xl: var(--font-size-display-xl)/ var(--font-lineheight-display-xl) var(--font-brand-heading);
   --display-2xl: var(--font-size-display-2xl)/ var(--font-lineheight-display-2xl) var(--font-brand-heading);
+
+  --body-tiny: var(--font-size-body-tiny)/ var(--font-lineheight-body-tiny) var(--font-brand-body);
+  --body-xs: var(--font-size-body-xs)/ var(--font-lineheight-body-xs) var(--font-brand-body);
+  --body-sm: var(--font-size-body-sm)/ var(--font-lineheight-body-sm) var(--font-brand-body);
+  --body-md: var(--font-size-body-md)/ var(--font-lineheight-body-md) var(--font-brand-body);
+  --body-lg: var(--font-size-body-lg)/ var(--font-lineheight-body-lg) var(--font-brand-body);
+  --body-xl: var(--font-size-body-xl)/ var(--font-lineheight-body-xl) var(--font-brand-body);
+  --body-2xl: var(--font-size-body-2xl)/ var(--font-lineheight-body-2xl) var(--font-brand-body);
 
 /* BORDER RADIUS */
   --radius-none: 0;
