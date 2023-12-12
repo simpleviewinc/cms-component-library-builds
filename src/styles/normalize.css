@@ -85,8 +85,6 @@
 }
 
 :focus-visible {
-	/* outline-color: var(--brand, var(--link)); */
-
 	outline: var(--ring-brand);
 	outline-offset: 0;
 }
@@ -115,18 +113,10 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	/* :where(:focus-visible) {
-		transition: outline-offset 145ms var(--ease-2);
-	} */
-
 	:where(:not(:active):focus-visible) {
 		transition-duration: 0.25s;
 	}
 }
-
-/* :where(:not(:active):focus-visible) {
-	outline-offset: 5px;
-} */
 
 :where(body) {
 	min-block-size: 100%;
