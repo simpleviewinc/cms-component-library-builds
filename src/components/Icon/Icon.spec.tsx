@@ -157,7 +157,7 @@ describe('Icon', () => {
 		const options: IconProps = {
 			name: 'game-console-handheld',
 			appearance: 'thin',
-			widthType: 'fixed'
+			widthType: 'fixed',
 		};
 		// Act
 		render(
@@ -174,7 +174,7 @@ describe('Icon', () => {
 		const options: IconProps = {
 			name: 'game-console-handheld',
 			appearance: 'thin',
-			widthType: 'inherit'
+			widthType: 'inherit',
 		};
 		// Act
 		render(
@@ -183,7 +183,9 @@ describe('Icon', () => {
 				data-testid='icon-inherit'
 			/>,
 		);
-		expect(screen.getByTestId('icon-inherit')).not.toHaveClass('fa-fw');
+		expect(screen.getByTestId('icon-inherit')).not.toHaveClass(
+			'fa-fw',
+		);
 	});
 
 	it('should not have any testable a11y violations', async () => {

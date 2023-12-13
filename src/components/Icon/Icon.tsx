@@ -61,9 +61,9 @@ export type IconProps = {
 	 */
 	iconSize?: IconSizeOption;
 	/**
-   * If `iconSize` is set to 'custom', sets the custom size of the icon as a number in 'rem' units
-   */
-  customSize?: number;
+	 * If `iconSize` is set to 'custom', sets the custom size of the icon as a number in 'rem' units
+	 */
+	customSize?: number;
 	/**
 	 * Sets the width of the icon
 	 */
@@ -76,7 +76,15 @@ export type IconProps = {
  * The Icon component is a wrapper for `<FontAwesomeIcon>`. It automatically looks up the requested icon by name and appearance and returns an SVG icon.
  */
 const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-	{ name, appearance = 'solid', widthType = 'fixed', iconSize = 'md', customSize, className = '', ...props },
+	{
+		name,
+		appearance = 'solid',
+		widthType = 'fixed',
+		iconSize = 'md',
+		customSize,
+		className = '',
+		...props
+	},
 	ref,
 ) {
 	const classes = getClasses({
@@ -90,7 +98,8 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	};
 	const iconDef: IconDefinition = findIconDefinition(iconLook);
 
-	const size = iconSize === 'custom' ? `${customSize}rem` : IconSize[iconSize];
+	const size =
+		iconSize === 'custom' ? `${customSize}rem` : IconSize[iconSize];
 	const widthStyle = widthType === 'fixed';
 
 	return (
