@@ -152,6 +152,40 @@ describe('Icon', () => {
 		).toBeTruthy();
 	});
 
+	it('should apply the fa-fw className when width is fixed', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'thin',
+			widthType: 'fixed'
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-fixed'
+			/>,
+		);
+		expect(screen.getByTestId('icon-fixed')).toHaveClass('fa-fw');
+	});
+
+	it('should not contain the fa-fw className when width is inherit', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'thin',
+			widthType: 'inherit'
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-inherit'
+			/>,
+		);
+		expect(screen.getByTestId('icon-inherit')).not.toHaveClass('fa-fw');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const options: IconProps = {
 			name: 'game-console-handheld',
