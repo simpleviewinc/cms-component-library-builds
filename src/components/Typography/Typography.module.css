@@ -1,0 +1,65 @@
+:where(.typography) {
+	color: var(--gray-900);
+	font-weight: var(--font-weight-regular);
+	font-style: normal;
+	line-height: normal;
+	margin: 0 auto 1rem;
+	padding: 0 1rem;
+	width: 2240px;
+	max-width: 100%;
+}
+
+:where(.top) {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2rem;
+	justify-content: space-between;
+	align-items: center;
+	margin-bottom: 200px;
+}
+
+:where(.fontname) {
+	font-size: var(--font-size-display-lg)
+}
+
+:where(.sample) {
+	font-size: 7rem;
+	margin-bottom: 64px;
+}
+
+:where(.specimen) {
+	font-size: var(--font-size-display-lg);
+	word-break: break-all;
+}
+
+:where(.weight) {
+	display: flex;
+	gap: 16px;
+	align-items: center;
+	margin-bottom: 24px;
+}
+
+:where(.weight:last-of-type) {
+	margin-bottom: 0;
+}
+
+:where(.weight .specimen) {
+	font-size: var(--font-size-display-xl);
+}
+
+:where(.weight .name) {
+	font-size: var(--font-size-text-xl);
+	font-weight: var(--font-weight-semibold);
+}
+
+:where(.weight .value) {
+	color: var(--gray-600);
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-regular);
+}
+
+:where(.heading) {
+	font-size: var(--font-size-display-xl);
+	font-weight: var(--font-weight-bold);
+	margin-bottom: 64px;
+}
