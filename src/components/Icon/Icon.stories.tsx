@@ -25,7 +25,14 @@ export const Icons = FoundationsTemplate.bind({});
 Icons.args = {
 	name: 'chevron-right',
 	appearance: 'sharp',
-	iconSize: 'xs'
+	iconSize: 'md'
+};
+Icons.argTypes = {
+	widthType: {
+		table: {
+			disable: true
+		}
+	}
 };
 
 const Template: ComponentStory<typeof Icon> = (args) => (
