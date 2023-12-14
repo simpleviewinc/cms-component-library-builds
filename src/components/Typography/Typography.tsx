@@ -3,6 +3,7 @@ import React from 'react';
 import styles from './Typography.module.css';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
+import ErrorBoundary from '../ErrorBoundary';
 
 export type TypographyProps = {
 	/**
@@ -31,7 +32,7 @@ export type TypographyProps = {
 	 */
 	sizes?: {
 		[key: string]: string[];
-	}
+	};
 } & SVComponent;
 
 const Typography: React.FC<TypographyProps> = ({
@@ -44,30 +45,9 @@ const Typography: React.FC<TypographyProps> = ({
 		{ name: 'bold', value: 700 },
 	],
 	sizes = {
-		display: [
-			'2xl',
-			'xl',
-			'lg',
-			'md',
-			'sm',
-			'xs',
-		],
-		text: [
-			'xl',
-			'lg',
-			'md',
-			'sm',
-			'xs',
-			'tiny',
-		],
-		body: [
-			'xl',
-			'lg',
-			'md',
-			'sm',
-			'xs',
-			'tiny',
-		],
+		display: ['2xl', 'xl', 'lg', 'md', 'sm', 'xs'],
+		text: ['xl', 'lg', 'md', 'sm', 'xs', 'tiny'],
+		body: ['xl', 'lg', 'md', 'sm', 'xs', 'tiny'],
 	},
 	...otherProps
 }) => {
@@ -76,75 +56,135 @@ const Typography: React.FC<TypographyProps> = ({
 		cssModules: [styles],
 	});
 
+	const [fontName, setFontName] = React.useState('');
+
 	const titleRef = React.useRef<HTMLHeadingElement>(null);
 
 	React.useEffect(() => {
 		if (typeof window === 'undefined') return;
 
 		if (titleRef.current) {
-			const fontName = window
-				.getComputedStyle(titleRef.current)
-				.getPropertyValue('font-family')
-				.split(',')[0];
-			titleRef.current.innerText = fontName;
+			setFontName(
+				window
+					.getComputedStyle(titleRef.current)
+					.getPropertyValue('font-family')
+					.split(',')[0],
+			);
 		}
-	}, [titleRef]);
+	}, [titleRef, font, setFontName]);
 
 	return (
-		<section
-			className={`${classes}`}
-			{...otherProps}
-			style={{ fontFamily: `var(--${font})` }}
-		>
-			<div className={styles.top}>
-				<div>
-					{/* eslint-disable-next-line jsx-a11y/heading-has-content */}
-					<h2
-						className={styles.fontname}
-						ref={titleRef}
-					/>
-					<p className={styles.sample}>Ag</p>
-					<p className={styles.specimen}>
-						ABCDEFGHIJKLMNOPQRSTUVWXYZ
-						<br />
-						abcdefghijklmnopqrstuvwxyz
-						<br />
-						0123456789 !@#$%^&*()
-					</p>
-				</div>
-				<div>
-					{weights.map((weight) => (
-						<div
-							key={weight.name}
-							className={styles.weight}
+		<ErrorBoundary name='Typography'>
+			<section
+				className={`${classes}`}
+				{...otherProps}
+				style={{ fontFamily: `var(--${font})` }}
+			>
+				<div className={styles.top}>
+					<div>
+						<h2
+							className={styles.fontname}
+							ref={titleRef}
 						>
-							<p
-								style={{
-									fontWeight: `var(--font-weight-${weight.name})`,
-								}}
-								className={styles.specimen}
-							>
-								Aa
-							</p>
-							<div>
-								<p className={styles.name}>
-									{weight.name.charAt(0).toUpperCase() + weight.name.slice(1)}
-								</p>
-								<p className={styles.value}>
-									Font weight: {weight.value}
-								</p>
-							</div>
-						</div>
-					))}
+							Typography: {fontName}
+						</h2>
+						<p className={styles.sample}>Ag</p>
+						<p className={styles.specimen}>
+							ABCDEFGHIJKLMNOPQRSTUVWXYZ
+							<br />
+							abcdefghijklmnopqrstuvwxyz
+							<br />
+							0123456789 !@#$%^&*()
+						</p>
+					</div>
+					<div>
+						{(Array.isArray(weights) ? weights : []).map(
+							(weight) => (
+								<div
+									key={weight.name}
+									className={styles.weight}
+								>
+									<p
+										style={{
+											fontWeight: `var(--font-weight-${weight.name})`,
+										}}
+										className={styles.specimen}
+									>
+										Aa
+									</p>
+									<div>
+										<p className={styles.name}>
+											{weight.name
+												.charAt(0)
+												.toUpperCase() +
+												weight.name.slice(1)}
+										</p>
+										<p className={styles.value}>
+											Font weight: {weight.value}
+										</p>
+									</div>
+								</div>
+							),
+						)}
+					</div>
 				</div>
-			</div>
-			{Object.keys(sizes).map((group) => (
-				<article key={group}>
-					<h3 className={styles.heading}>{group.charAt(0).toUpperCase() + group.slice(1)}</h3>
-					{/* {group}: {sizes[group].toString()} */}
-				</article>
-			))}
-		</section>
+				{(Array.isArray(Object.keys(sizes))
+					? Object.keys(sizes)
+					: []
+				).map((group) => (
+					<article
+						className={styles.table}
+						key={group}
+					>
+						<h3 className={styles.heading}>
+							{group.charAt(0).toUpperCase() +
+								group.slice(1)}
+						</h3>
+						{(Array.isArray(sizes[group])
+							? sizes[group]
+							: []
+						).map((size) => (
+							<>
+								<p
+									className={styles['row-label']}
+									key={size}
+								>
+									{group.charAt(0).toUpperCase() +
+										group.slice(1)}{' '}
+									{size}
+								</p>
+								<div className={styles.row}>
+									{(Array.isArray(weights)
+										? weights
+										: []
+									).map((weight) => (
+										<p
+											style={{
+												fontWeight: `var(--font-weight-${weight.name})`,
+												fontSize: `var(--font-size-${group}-${size})`,
+											}}
+											key={weight.name}
+										>
+											{group
+												.charAt(0)
+												.toUpperCase() +
+												group.slice(1)}{' '}
+											{size}
+											<br />
+											<br />
+											{weight.name
+												.charAt(0)
+												.toUpperCase() +
+												weight.name.slice(1)}
+										</p>
+									))}
+								</div>
+							</>
+						))}
+					</article>
+				))}
+			</section>
+		</ErrorBoundary>
 	);
 };
 

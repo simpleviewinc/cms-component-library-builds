@@ -3,7 +3,7 @@ import React from 'react';
 import Typography, { TypographyProps } from './Typography';
 
 export default {
-	title: 'Foundations/Typography',
+	title: 'Universal Styles/Typography',
 	component: Typography,
 } as ComponentMeta<typeof Typography>;
 
@@ -14,4 +14,49 @@ const Template: ComponentStory<typeof Typography> = (
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	font: 'font-brand-body',
+	weights: [
+		{
+			name: 'regular',
+			value: 400,
+		},
+		{
+			name: 'medium',
+			value: 500,
+		},
+		{
+			name: 'semibold',
+			value: 600,
+		},
+		{
+			name: 'bold',
+			value: 700,
+		},
+	],
+	sizes: {
+		display: ['2xl', 'xl', 'lg', 'md', 'sm', 'xs'],
+		text: ['xl', 'lg', 'md', 'sm', 'xs', 'tiny'],
+		body: ['xl', 'lg', 'md', 'sm', 'xs', 'tiny'],
+	},
+};
+
+export const CustomParameters = Template.bind({});
+CustomParameters.args = {
+	font: 'font-brand-accent',
+	weights: [
+		{
+			name: 'regular',
+			value: 400,
+		},
+		{
+			name: 'bold',
+			value: 700,
+		},
+	],
+	sizes: {
+		display: ['lg', 'md', 'sm'],
+		text: ['lg', 'md', 'sm'],
+		body: ['lg', 'md', 'sm'],
+	},
+};

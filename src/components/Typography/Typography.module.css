@@ -63,3 +63,31 @@
 	font-weight: var(--font-weight-bold);
 	margin-bottom: 64px;
 }
+
+:where(.table) {
+	margin-bottom: 200px;
+}
+
+:where(.row-label) {
+	color: var(--gray-600);
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-medium);
+	line-height: 20px;
+	margin: 48px 0;
+	border-bottom: 1px solid var(--Gray-300, #D0D5DD);
+}
+
+:where(.row) {
+	width: 100%;
+	display: flex;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+@media (min-width: 90em) {
+	:where(.row) {
+		display: grid;
+		grid-template-columns: repeat(4, 1fr);
+	}
+}
