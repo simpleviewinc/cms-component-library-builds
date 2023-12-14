@@ -19,7 +19,7 @@
 }
 
 :where(.fontname) {
-	font-size: var(--font-size-display-lg)
+	font-size: var(--font-size-display-lg);
 }
 
 :where(.sample) {
@@ -74,7 +74,7 @@
 	font-weight: var(--font-weight-medium);
 	line-height: 20px;
 	margin: 48px 0;
-	border-bottom: 1px solid var(--Gray-300, #D0D5DD);
+	border-bottom: 1px solid var(--Gray-300, #d0d5dd);
 }
 
 :where(.row) {
