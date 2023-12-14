@@ -117,3 +117,6 @@ export * from './ErrorBoundary';
 
 export { default as NavLogo } from './NavLogo';
 export * from './NavLogo';
+
+export { default as Typography } from './Typography';
+export * from './Typography';
