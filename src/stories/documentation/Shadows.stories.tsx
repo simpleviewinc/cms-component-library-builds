@@ -20,39 +20,39 @@ export const Shadows = () => {
 	];
 
 	return (
-    <div
-      style={{
-        display: 'flex',
-        gap: 'var(--space-2)',
-        rowGap: 'var(--space-6)',
-        columnGap: 'var(--space-6)',
-        flexWrap: 'wrap',
-      }}
-    >
-      {shadowData.map((shadow: Shadow) => (
-        <div
-          key={shadow.name}
-          style={{
-            display: 'flex',
-            flexDirection: 'column',
-            boxShadow: `var(--${shadow.name})`,
-            borderRadius: 'var(--radius-xl)',
-            width: '150px',
-            height: '150px',
-            padding: 'var(--space-4)',
-          }}
-        >
-          <p
-            style={{
-              fontSize: 'var(--font-size-body-md)',
-              marginBottom: 'var(--space-4)',
-            }}
-          >
-            --{shadow.name}
-          </p>
-        </div>
-      ))}
-    </div>
+		<div
+			style={{
+				display: 'flex',
+				gap: 'var(--space-2)',
+				rowGap: 'var(--space-6)',
+				columnGap: 'var(--space-6)',
+				flexWrap: 'wrap',
+			}}
+		>
+			{shadowData.map((shadow: Shadow) => (
+				<div
+					key={shadow.name}
+					style={{
+						display: 'flex',
+						flexDirection: 'column',
+						boxShadow: `var(--${shadow.name})`,
+						borderRadius: 'var(--radius-xl)',
+						width: '150px',
+						height: '150px',
+						padding: 'var(--space-4)',
+					}}
+				>
+					<p
+						style={{
+							fontSize: 'var(--font-size-body-md)',
+							marginBottom: 'var(--space-4)',
+						}}
+					>
+						--{shadow.name}
+					</p>
+				</div>
+			))}
+		</div>
 	);
 };
 
