@@ -101,3 +101,9 @@ export const Spacing = () => {
 		</div>
 	);
 };
+
+Spacing.parameters = {
+  controls: {
+    hideNoControlsWarning: true
+  }
+};
