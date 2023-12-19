@@ -1,9 +1,9 @@
 import React from 'react';
 
 import styles from './Typography.module.css';
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
-import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
+import ErrorBoundary from '../../../components/ErrorBoundary';
 
 export type TypographyProps = {
 	/**
