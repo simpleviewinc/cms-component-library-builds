@@ -103,7 +103,7 @@ export const Spacing = () => {
 };
 
 Spacing.parameters = {
-  controls: {
-    hideNoControlsWarning: true
-  }
+	controls: {
+		hideNoControlsWarning: true,
+	},
 };
