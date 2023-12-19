@@ -10,7 +10,7 @@
 	flex-direction: column;
 	width: 160px;
 	border-radius: var(--radius-xl);
-	border: 1px solid rgba(0, 0, 0, 0.10);
+	border: 1px solid rgba(0, 0, 0, 0.1);
 	box-shadow: var(--shadow-lg);
 	font-family: var(--font-brand-body);
 }

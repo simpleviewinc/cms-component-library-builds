@@ -21,7 +21,7 @@ export type ColorsProps = {
 	 * Sets the color group to display
 	 */
 	group: string;
-}
+};
 
 const Swatch = ({ name, group }: { name: string; group: string }) => {
 	const [colorValue, setColorValue] = React.useState('');
@@ -60,13 +60,13 @@ const ColorsComponent: React.FC<ColorsProps> = ({ group = 'base' }) => {
 	const scale = colors.find((c) => c.group === group)?.scale || [];
 	return (
 		<div className={styles.root}>
-					{scale.map((name) => (
-						<Swatch
-							key={name}
-							name={String(name)}
-							group={String(group)}
-						/>
-					))}
+			{scale.map((name) => (
+				<Swatch
+					key={name}
+					name={String(name)}
+					group={String(group)}
+				/>
+			))}
 		</div>
 	);
 };
@@ -89,6 +89,6 @@ Colors.argTypes = {
 		control: {
 			type: 'select',
 			options: colors.map((c) => c.group),
-		}
-	}
+		},
+	},
 };
