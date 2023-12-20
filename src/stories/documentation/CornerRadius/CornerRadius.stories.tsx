@@ -47,7 +47,10 @@ export const CornerRadius = () => {
 
 	return (
 		<div className={styles.root}>
-			<div className={styles.boxes} style={{ display: 'flex', flexWrap: 'wrap', gap: 32 }}>
+			<div
+				className={styles.boxes}
+				style={{ display: 'flex', flexWrap: 'wrap', gap: 32 }}
+			>
 				{radii.map((radius) => (
 					<div
 						key={radius}
