@@ -175,9 +175,26 @@
 	--font-lineheight-body-xl: 1.875rem;
 
 	/* LETTER SPACING */
-	--font-letterspacing-text: 0%;
-	--font-letterspacing-body: 0%;
-	--font-letterspacing-display: -2%; /* only used for display sizes lg - 2xl*/
+	--font-letterspacing-text-tiny: 0;
+	--font-letterspacing-text-xs: 0;
+	--font-letterspacing-text-sm: 0;
+	--font-letterspacing-text-md: 0;
+	--font-letterspacing-text-lg: 0;
+	--font-letterspacing-text-xl: 0;
+
+	--font-letterspacing-body-tiny: 0;
+	--font-letterspacing-body-xs: 0;
+	--font-letterspacing-body-sm: 0;
+	--font-letterspacing-body-md: 0;
+	--font-letterspacing-body-lg: 0;
+	--font-letterspacing-body-xl: 0;
+
+	--font-letterspacing-display-xs: 0;
+	--font-letterspacing-display-sm: 0;
+	--font-letterspacing-display-md: 0;
+	--font-letterspacing-display-lg: calc(var(--font-size-display-lg) * -0.02);
+	--font-letterspacing-display-xl: calc(var(--font-size-display-xl) * -0.02);
+	--font-letterspacing-display-2xl: calc(var(--font-size-display-2xl) * -0.02);
 
 	/* TYPOGRAPHY */
 	--text-tiny: var(--font-size-text-tiny) /
