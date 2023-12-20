@@ -163,6 +163,7 @@ const Typography: React.FC<TypographyProps> = ({
 												fontWeight: `var(--font-weight-${weight.name})`,
 												fontSize: `var(--font-size-${group}-${size})`,
 												letterSpacing: `var(--font-letterspacing-${group}-${size})`,
+												lineHeight: `var(--font-lineheight-${group}-${size})`,
 											}}
 											key={weight.name}
 										>
