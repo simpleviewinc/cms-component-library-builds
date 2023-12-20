@@ -8,34 +8,37 @@ export default {
 	title: 'Universal Styles/Backdrop Blurs',
 };
 
-const blurs = [
-	'sm',
-	'md',
-	'lg',
-	'xl',
-];
+const blurs = ['sm', 'md', 'lg', 'xl'];
 
-const themes = [
-	'light',
-	'dark',
-];
+const themes = ['light', 'dark'];
 
 export const BackdropBlurs = () => {
 	return (
 		<div className={styles.root}>
 			<img
 				className={styles.image}
-				src="https://images.unsplash.com/photo-1525498128493-380d1990a112?q=80&auto=format&fit=crop"
-				alt="A green plant with a white background"
+				src='https://images.unsplash.com/photo-1525498128493-380d1990a112?q=80&auto=format&fit=crop'
+				alt='A green plant with a white background'
 			/>
 			<div className={styles.content}>
 				{themes.map((theme) => (
-					<div key={theme} className={styles.col}>
+					<div
+						key={theme}
+						className={styles.col}
+					>
 						{blurs.map((blur) => (
-							<div key={blur} className={styles.cell}
+							<div
+								key={blur}
+								className={styles.cell}
 								style={{
-									background: theme === 'dark' ? 'rgba(0, 0, 0, 0.5)' : 'rgba(255, 255, 255, 0.6)',
-									color: theme === 'dark' ? 'white' : 'black',
+									background:
+										theme === 'dark'
+											? 'rgba(0, 0, 0, 0.5)'
+											: 'rgba(255, 255, 255, 0.6)',
+									color:
+										theme === 'dark'
+											? 'white'
+											: 'black',
 									backdropFilter: `var(--backdrop-blur-${blur})`,
 								}}
 							>
