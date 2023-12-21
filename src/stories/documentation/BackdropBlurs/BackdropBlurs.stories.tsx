@@ -40,6 +40,7 @@ export const BackdropBlurs = () => {
 											? 'white'
 											: 'black',
 									backdropFilter: `var(--backdrop-blur-${blur})`,
+									WebkitBackdropFilter: `var(--backdrop-blur-${blur})`,
 								}}
 							>
 								<span>backdrop-blur-{blur}</span>
