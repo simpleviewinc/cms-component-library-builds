@@ -30,6 +30,14 @@ export type ButtonProps = {
 	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
 	 */
 	endIcon?: IconProps;
+	/**
+	 * Sets the button type. Default is `button`.
+	 */
+	buttonType?: 'submit' | 'button' | 'reset';
+	/**
+	 * Sets the aria-label if there is no children content and only an icon in the button.
+	 */
+	label?: string;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -43,6 +51,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			className = '',
 			size = 'medium',
 			variant = 'primary',
+			label,
+			buttonType = 'button',
 			startIcon,
 			endIcon,
 			...props
@@ -50,11 +60,13 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		ref,
 	) {
 		const variantClass = LinkButtonStyleVariants[variant];
+		const isGray = variant === 'linkGray' ? 'gray' : '';
 		const sizeClass = LinkButtonSizes[size];
 		const classes = getClasses({
 			classes: [
 				'btn',
 				variantClass,
+				isGray,
 				sizeClass,
 				...className.trim().split(' '),
 			],
@@ -66,6 +78,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				<button
 					ref={ref}
 					className={classes}
+					type={buttonType}
+					aria-label={label && label}
 					{...props}
 				>
 					{startIcon && (
@@ -75,7 +89,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 							widthType='inherit'
 						/>
 					)}
-					<span>{children}</span>
+					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
 							name={endIcon.name}
