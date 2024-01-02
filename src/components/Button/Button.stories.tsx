@@ -33,13 +33,13 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 				{...args}
 				variant='primary'
 			>
-				Primary
+				Button Primary
 			</Button>
 			<Button
 				{...args}
 				variant='secondary'
 			>
-				Secondary
+				Button Secondary
 			</Button>
 			<Button
 				{...args}
@@ -51,13 +51,13 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 				{...args}
 				variant='link'
 			>
-				Link
+				Button Link
 			</Button>
 			<Button
 				{...args}
 				variant='inherit'
 			>
-				Inherit
+				Button Inherit
 			</Button>
 		</div>
 	);
@@ -70,25 +70,38 @@ export const Sizes: ComponentStory<typeof Button> = (args) => {
 				display: 'flex',
 				gap: '20px',
 				alignItems: 'center',
+				flexWrap: 'wrap',
 			}}
 		>
 			<Button
 				{...args}
 				size='small'
 			>
-				Small
+				Button Small
 			</Button>
 			<Button
 				{...args}
 				size='medium'
 			>
-				Medium
+				Button Medium
 			</Button>
 			<Button
 				{...args}
 				size='large'
 			>
-				Large
+				Button Large
+			</Button>
+			<Button
+				{...args}
+				size='xlarge'
+			>
+				Button X Large
+			</Button>
+			<Button
+				{...args}
+				size='xxlarge'
+			>
+				Button 2X Large
 			</Button>
 		</div>
 	);
@@ -153,27 +166,75 @@ export const States: ComponentStory<typeof Button> = (args) => {
 			>
 				<Button
 					{...args}
-					disabled
 				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					className='btn-focus-visible'
-				>
-					Focused
+					Button Default
 				</Button>
 				<Button
 					{...args}
 					className='btn-hover'
 				>
-					Hovered
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					aria-pressed='true'
+				>
+					Button Active
+				</Button>
+			</div>
+
+			<div
+				style={{
+					display: 'flex',
+					gap: '20px',
+					alignItems: 'center',
+				}}
+			>
+				<Button
+					{...args}
+					variant='secondaryGray'
+				>
+					Button Default
+				</Button>
+				<Button
+					{...args}
+					variant='secondaryGray'
+					className='btn-hover'
+				>
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='secondaryGray'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='secondaryGray'
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					variant='secondaryGray'
+					aria-pressed='true'
+				>
+					Button Active
 				</Button>
 			</div>
 
@@ -187,30 +248,79 @@ export const States: ComponentStory<typeof Button> = (args) => {
 				<Button
 					{...args}
 					variant='secondary'
-					disabled
 				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='secondary'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='secondary'
-					className='btn-focus-visible'
-				>
-					Focused
+					Button Default
 				</Button>
 				<Button
 					{...args}
 					variant='secondary'
 					className='btn-hover'
 				>
-					Hovered
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='secondary'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='secondary'
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					variant='secondary'
+					aria-pressed='true'
+				>
+					Button Active
+				</Button>
+			</div>
+
+			<div
+				style={{
+					display: 'flex',
+					gap: '20px',
+					alignItems: 'center',
+				}}
+			>
+				<Button
+					{...args}
+					variant='tertiaryGray'
+				>
+					Button Default
+				</Button>
+				<Button
+					{...args}
+					variant='tertiaryGray'
+					className='btn-hover'
+				>
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='tertiaryGray'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='tertiaryGray'
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					variant='tertiaryGray'
+					aria-pressed='true'
+				>
+					Button Active
 				</Button>
 			</div>
 
@@ -224,30 +334,36 @@ export const States: ComponentStory<typeof Button> = (args) => {
 				<Button
 					{...args}
 					variant='tertiary'
-					disabled
 				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='tertiary'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='tertiary'
-					className='btn-focus-visible'
-				>
-					Focused
+					Button Default
 				</Button>
 				<Button
 					{...args}
 					variant='tertiary'
 					className='btn-hover'
 				>
-					Hovered
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='tertiary'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='tertiary'
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					variant='tertiary'
+					aria-pressed='true'
+				>
+					Button Active
 				</Button>
 			</div>
 
@@ -260,31 +376,37 @@ export const States: ComponentStory<typeof Button> = (args) => {
 			>
 				<Button
 					{...args}
-					variant='link'
-					disabled
+					variant='linkGray'
 				>
-					Disabled
+					Button Default
 				</Button>
 				<Button
 					{...args}
-					variant='link'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='link'
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					variant='link'
+					variant='linkGray'
 					className='btn-hover'
 				>
-					Hovered
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='linkGray'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='linkGray'
+					disabled
+				>
+					Button Disabled
+				</Button>
+				<Button
+					{...args}
+					variant='linkGray'
+					aria-pressed='true'
+				>
+					Button Active
 				</Button>
 			</div>
 
@@ -297,33 +419,136 @@ export const States: ComponentStory<typeof Button> = (args) => {
 			>
 				<Button
 					{...args}
-					variant='inherit'
+					startIcon={{ appearance: 'thin', name: 'caret-left' }}
+					endIcon={{ appearance: 'thin', name: 'caret-right' }}
+					variant='link'
+				>
+					Button Default
+				</Button>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'thin', name: 'caret-left' }}
+					endIcon={{ appearance: 'thin', name: 'caret-right' }}
+					variant='link'
+					className='btn-hover'
+				>
+					Button Hovered
+				</Button>
+				<Button
+					{...args}
+					variant='link'
+					className='btn-focus-visible'
+				>
+					Button Focused
+				</Button>
+				<Button
+					{...args}
+					variant='link'
 					disabled
 				>
-					Disabled
+					Button Disabled
 				</Button>
 				<Button
 					{...args}
-					variant='inherit'
+					variant='link'
 					aria-pressed='true'
 				>
-					Active
+					Button Active
+				</Button>
+			</div>
+
+		</div>
+	);
+};
+
+const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
+	return (
+		<div style={{ display: 'grid', gap: '20px' }}>
+			<div
+				style={{
+					display: 'flex',
+					gap: '20px',
+					alignItems: 'center',
+				}}
+			>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+				>
+					Default
 				</Button>
 				<Button
 					{...args}
-					variant='inherit'
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					className='btn-hover'
+				>
+					Hovered
+				</Button>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
 					className='btn-focus-visible'
 				>
 					Focused
 				</Button>
 				<Button
 					{...args}
-					variant='inherit'
-					className='btn-hover'
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					disabled
 				>
-					Hovered
+					Disabled
 				</Button>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					aria-pressed='true'
+				>
+					Active
+				</Button>
+			</div>
+			<div
+				style={{
+					display: 'flex',
+					gap: '20px',
+					alignItems: 'center',
+				}}
+			>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+				/>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					className='btn-hover'
+				/>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					className='btn-focus-visible'
+				/>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					disabled
+				/>
+				<Button
+					{...args}
+					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					aria-pressed='true'
+				/>
 			</div>
 		</div>
 	);
+};
+
+export const Buttons = ButtonsTemplate.bind({});
+Buttons.args = {
+	variant: 'primary',
+	size: 'small',
 };
