@@ -72,6 +72,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 						<Icon
 							name={startIcon.name}
 							appearance={startIcon.appearance}
+							widthType='inherit'
 						/>
 					)}
 					<span>{children}</span>
@@ -79,6 +80,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 						<Icon
 							name={endIcon.name}
 							appearance={endIcon.appearance}
+							widthType='inherit'
 						/>
 					)}
 				</button>
