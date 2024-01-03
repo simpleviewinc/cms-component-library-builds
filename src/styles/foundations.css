@@ -275,10 +275,12 @@
 	--shadow-3xl: 0px 32px 64px -12px rgba(var(--boxshadow-color), 0.14);
 
 	/* TEXT SHADOWS */
-	--text-shadow-sm: 0px 2px 20px rgba(var(--base-black), 0.4),
-		0.5px 0.5px 0px rgba(var(--base-black), 0.05);
-	--text-shadow-md: 0px 2px 10px rgba(var(--base-black), 0.4),
-		1px 1px 0px rgba(var(--base-black), 0.05);
+	--textshadow-color: 0, 0, 0;
+
+	--text-shadow-sm: 0px 2px 20px rgba(var(--textshadow-color), 0.4),
+		0.5px 0.5px 0px rgba(var(--textshadow-color), 0.05);
+	--text-shadow-md: 0px 2px 10px rgba(var(--textshadow-color), 0.4),
+		1px 1px 0px rgba(var(--textshadow-color), 0.05);
 
 	/* FOCUS */
 	--ring-brand: 4px solid var(--brand-500-opacity-24);
