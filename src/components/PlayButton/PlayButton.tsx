@@ -4,6 +4,8 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './PlayButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import PlayButtonIconOutline from './PlayButtonIconOutline';
+import PlayButtonIconSolid from './PlayButtonIconSolid';
 
 export type PlayButtonProps = {
 	/**
@@ -47,6 +49,16 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 			cssModules: [styles],
 		});
 
+		let Icon: () => React.ReactNode;
+		switch (style) {
+			case 'outline':
+				Icon = PlayButtonIconOutline;
+				break;
+			default:
+				Icon = PlayButtonIconSolid;
+				break;
+		}
+
 		return (
 			<ErrorBoundary name='PlayButton'>
 				<div
@@ -54,7 +66,7 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 					className={classes}
 					{...args}
 				>
-					<p>hi</p>
+					<Icon />
 				</div>
 			</ErrorBoundary>
 		);
