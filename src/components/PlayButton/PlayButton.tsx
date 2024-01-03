@@ -11,7 +11,7 @@ export type PlayButtonProps = {
 	/**
 	 * Sets the button's style, defaults to `solid`.
 	 */
-	style?: 'solid' | 'outline';
+	variant?: 'solid' | 'outline';
 	/**
 	 * Sets the button's size, defaults to `large`.
 	 */
@@ -21,12 +21,39 @@ export type PlayButtonProps = {
 
 const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 	function PlayButton(
-		{ style = 'solid', size = 'large', className = '', ...args },
+		{ variant = 'solid', size = 'large', className = '', ...args },
 		ref,
 	) {
+		let styleActual = variant;
 		let sizeActual = size;
 
-		if (style === 'outline' && size === 'medium') {
+		if (variant !== 'solid' && variant !== 'outline') {
+			styleActual = 'solid';
+			if (
+				typeof process !== 'undefined' &&
+				process.env?.NODE_ENV === 'development'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					'PlayButton: Style must be either "solid" or "outline", using "solid" instead.',
+				);
+			}
+		}
+
+		if (size !== 'medium' && size !== 'large') {
+			sizeActual = 'large';
+			if (
+				typeof process !== 'undefined' &&
+				process.env?.NODE_ENV === 'development'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					'PlayButton: Size must be either "medium" or "large", using "large" instead.',
+				);
+			}
+		}
+
+		if (variant === 'outline' && size === 'medium') {
 			sizeActual = 'large';
 			if (
 				typeof process !== 'undefined' &&
@@ -42,7 +69,7 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 		const classes = getClasses({
 			classes: [
 				'play-button',
-				style,
+				styleActual,
 				sizeActual,
 				...className.trim().split(' '),
 			],
@@ -50,7 +77,7 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 		});
 
 		let Icon: () => React.ReactNode;
-		switch (style) {
+		switch (variant) {
 			case 'outline':
 				Icon = PlayButtonIconOutline;
 				break;
