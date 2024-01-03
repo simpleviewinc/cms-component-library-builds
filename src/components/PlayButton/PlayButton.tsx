@@ -24,7 +24,7 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 	) {
 		let sizeActual = size;
 
-		if (style === 'outline') {
+		if (style === 'outline' && size === 'medium') {
 			sizeActual = 'large';
 			if (
 				typeof process !== 'undefined' &&
