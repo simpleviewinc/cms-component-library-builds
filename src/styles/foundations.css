@@ -1,0 +1,269 @@
+:where(html) {
+	--font-brand-heading: 'Inter', Arial, Helvetica, var(--font-sans);
+	--font-brand-body: 'Inter', Arial, Helvetica, var(--font-sans);
+	--font-brand-accent: var(--font-serif);
+}
+
+:where(html) {
+	/* FONT FAMILIES */
+	--font-sans: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+		Cantarell, Noto Sans, sans-serif;
+	--font-serif: ui-serif, serif;
+	--font-mono: Dank Mono, Operator Mono, Inconsolata, Fira Mono,
+		ui-monospace, SF Mono, Monaco, Droid Sans Mono, Source Code Pro,
+		monospace;
+
+	/* COLORS */
+	--base-white: #fff;
+	--base-black: #000;
+
+	--gray-25: #fcfcfd;
+	--gray-50: #f9fafb;
+	--gray-100: #f2f4f7;
+	--gray-200: #eaecf0;
+	--gray-300: #d0d5dd;
+	--gray-400: #98a2b3;
+	--gray-500: #667085;
+	--gray-600: #475467;
+	--gray-700: #344054;
+	--gray-800: #182230;
+	--gray-900: #101818;
+	--gray-950: #0c111d;
+	--gray-400-opacity-14: #98a2b324;
+	--gray-400-opacity-20: #99a2b333;
+
+	--brand-25: #fcfaff;
+	--brand-50: #f9f5ff;
+	--brand-100: #f4ebff;
+	--brand-200: #e9d7fe;
+	--brand-300: #d6bbfb;
+	--brand-400: #b692f6;
+	--brand-500: #9e77ed;
+	--brand-600: #7f56d9;
+	--brand-700: #6941c6;
+	--brand-800: #53389e;
+	--brand-900: #42307d;
+	--brand-950: #2c1c5f;
+	--brand-500-opacity-24: #9e77ed3d;
+
+	--error-25: #fffbfa;
+	--error-50: #fef3f2;
+	--error-100: #fee4e2;
+	--error-200: #fecdca;
+	--error-300: #fda29b;
+	--error-400: #f97066;
+	--error-500: #f04438;
+	--error-600: #d92d20;
+	--error-700: #b42318;
+	--error-800: #912018;
+	--error-900: #7a271a;
+	--error-950: #55160c;
+	--error-500-opacity-24: #f044383d;
+
+	--warning-25: #fffcf5;
+	--warning-50: #fffaeb;
+	--warning-100: #fef0c7;
+	--warning-200: #fedf89;
+	--warning-300: #fec84b;
+	--warning-400: #fdb022;
+	--warning-500: #f79009;
+	--warning-600: #dc6803;
+	--warning-700: #b54708;
+	--warning-800: #93370d;
+	--warning-900: #7a2e0e;
+	--warning-950: #4e1d09;
+
+	--success-25: #f6fef9;
+	--success-50: #ecfdf3;
+	--success-100: #dcfae6;
+	--success-200: #abefc6;
+	--success-300: #75e0a7;
+	--success-400: #47cd89;
+	--success-500: #17b26a;
+	--success-600: #079455;
+	--success-700: #067647;
+	--success-800: #085d3a;
+	--success-900: #074d31;
+	--success-950: #053321;
+
+	/* SPACING */
+	--space-0: 0rem;
+	--space-05: 0.125rem;
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.25rem;
+	--space-6: 1.5rem;
+	--space-8: 2rem;
+	--space-10: 2.5rem;
+	--space-12: 3rem;
+	--space-16: 4rem;
+	--space-20: 5rem;
+	--space-24: 6rem;
+	--space-32: 8rem;
+	--space-40: 10rem;
+	--space-48: 12rem;
+	--space-56: 14rem;
+	--space-64: 16rem;
+	--space-80: 20rem;
+	--space-96: 24rem;
+	--space-120: 30rem;
+	--space-140: 35rem;
+	--space-160: 40rem;
+	--space-180: 45rem;
+	--space-192: 48rem;
+	--space-256: 64rem;
+	--space-320: 80rem;
+	--space-360: 90rem;
+	--space-400: 100rem;
+	--space-480: 120rem;
+
+	/* FONT WEIGHT */
+	--font-weight-thin: 100;
+	--font-weight-extralight: 200;
+	--font-weight-light: 300;
+	--font-weight-regular: 400;
+	--font-weight-medium: 500;
+	--font-weight-semibold: 600;
+	--font-weight-bold: 700;
+	--font-weight-extrabold: 800;
+	--font-weight-black: 900;
+
+	/* FONT SIZE */
+	--font-size-text-tiny: 0.625rem;
+	--font-size-text-xs: 0.75rem;
+	--font-size-text-sm: 0.875rem;
+	--font-size-text-md: 1rem;
+	--font-size-text-lg: 1.125rem;
+	--font-size-text-xl: 1.25rem;
+
+	--font-size-display-xs: 1.5rem;
+	--font-size-display-sm: 1.875rem;
+	--font-size-display-md: 2.25rem;
+	--font-size-display-lg: 3rem;
+	--font-size-display-xl: 3.75rem;
+	--font-size-display-2xl: 4.5rem;
+
+	--font-size-body-tiny: 0.625rem;
+	--font-size-body-xs: 0.75rem;
+	--font-size-body-sm: 0.875rem;
+	--font-size-body-md: 1rem;
+	--font-size-body-lg: 1.125rem;
+	--font-size-body-xl: 1.25rem;
+
+	/* LINE HEIGHT */
+	--font-lineheight-text-tiny: 0.875rem;
+	--font-lineheight-text-xs: 1rem;
+	--font-lineheight-text-sm: 1.215rem;
+	--font-lineheight-text-md: 1.25rem;
+	--font-lineheight-text-lg: 1.375rem;
+	--font-lineheight-text-xl: 1.625rem;
+
+	--font-lineheight-display-xs: 2rem;
+	--font-lineheight-display-sm: 2.375rem;
+	--font-lineheight-display-md: 2.75rem;
+	--font-lineheight-display-lg: 3.75rem;
+	--font-lineheight-display-xl: 4.5rem;
+	--font-lineheight-display-2xl: 5.625rem;
+
+	--font-lineheight-body-tiny: 1.125rem;
+	--font-lineheight-body-xs: 1.125rem;
+	--font-lineheight-body-sm: 1.25rem;
+	--font-lineheight-body-md: 1.5rem;
+	--font-lineheight-body-lg: 1.75rem;
+	--font-lineheight-body-xl: 1.875rem;
+
+	/* LETTER SPACING */
+	--font-letterspacing-text: 0%;
+	--font-letterspacing-body: 0%;
+	--font-letterspacing-display: -2%; /* only used for display sizes lg - 2xl*/
+
+	/* TYPOGRAPHY */
+	--text-tiny: var(--font-size-text-tiny) /
+		var(--font-lineheight-text-tiny) var(--font-brand-body);
+	--text-xs: var(--font-size-text-xs) / var(--font-lineheight-text-xs)
+		var(--font-brand-body);
+	--text-sm: var(--font-size-text-sm) / var(--font-lineheight-text-sm)
+		var(--font-brand-body);
+	--text-md: var(--font-size-text-md) / var(--font-lineheight-text-md)
+		var(--font-brand-body);
+	--text-lg: var(--font-size-text-lg) / var(--font-lineheight-text-lg)
+		var(--font-brand-body);
+	--text-xl: var(--font-size-text-xl) / var(--font-lineheight-text-xl)
+		var(--font-brand-body);
+
+	--display-xs: var(--font-size-display-xs) /
+		var(--font-lineheight-display-xs) var(--font-brand-heading);
+	--display-sm: var(--font-size-display-sm) /
+		var(--font-lineheight-display-sm) var(--font-brand-heading);
+	--display-md: var(--font-size-display-md) /
+		var(--font-lineheight-display-md) var(--font-brand-heading);
+	--display-lg: var(--font-size-display-lg) /
+		var(--font-lineheight-display-lg) var(--font-brand-heading);
+	--display-xl: var(--font-size-display-xl) /
+		var(--font-lineheight-display-xl) var(--font-brand-heading);
+	--display-2xl: var(--font-size-display-2xl) /
+		var(--font-lineheight-display-2xl) var(--font-brand-heading);
+
+	--body-tiny: var(--font-size-body-tiny) /
+		var(--font-lineheight-body-tiny) var(--font-brand-body);
+	--body-xs: var(--font-size-body-xs) / var(--font-lineheight-body-xs)
+		var(--font-brand-body);
+	--body-sm: var(--font-size-body-sm) / var(--font-lineheight-body-sm)
+		var(--font-brand-body);
+	--body-md: var(--font-size-body-md) / var(--font-lineheight-body-md)
+		var(--font-brand-body);
+	--body-lg: var(--font-size-body-lg) / var(--font-lineheight-body-lg)
+		var(--font-brand-body);
+	--body-xl: var(--font-size-body-xl) / var(--font-lineheight-body-xl)
+		var(--font-brand-body);
+	--body-2xl: var(--font-size-body-2xl) /
+		var(--font-lineheight-body-2xl) var(--font-brand-body);
+
+	/* BORDER RADIUS */
+	--radius-none: 0;
+	--radius-xxs: 0.125rem;
+	--radius-xs: 0.25rem;
+	--radius-sm: 0.375rem;
+	--radius-md: 0.5rem;
+	--radius-lg: 0.625rem;
+	--radius-xl: 0.75rem;
+	--radius-2xl: 1rem;
+	--radius-3xl: 1.25rem;
+	--radius-4xl: 1.5rem;
+	--radius-full: 9999px;
+
+	/* BOX SHADOWS */
+	--boxshadow-color: 16, 24, 40;
+
+	--shadow-xs: 0px 1px 2px 0px rgba(var(--boxshadow-color), 0.05);
+	--shadow-sm: 0px 1px 2px 0px rgba(var(--boxshadow-color), 0.06),
+		0px 1px 3px 0px rgba(var(--boxshadow-color), 0.1);
+	--shadow-md: 0px 2px 4px -2px rgba(var(--boxshadow-color), 0.06),
+		0px 4px 8px -2px rgba(var(--boxshadow-color), 0.1);
+	--shadow-lg: 0px 4px 6px -2px rgba(var(--boxshadow-color), 0.03),
+		0px 12px 16px -4px rgba(var(--boxshadow-color), 0.08);
+	--shadow-xl: 0px 8px 8px -4px rgba(var(--boxshadow-color), 0.03),
+		0px 20px 24px -4px rgba(var(--boxshadow-color), 0.08);
+	--shadow-2xl: 0px 24px 48px -12px rgba(var(--boxshadow-color), 0.18);
+	--shadow-3xl: 0px 32px 64px -12px rgba(var(--boxshadow-color), 0.14);
+
+	/* TEXT SHADOWS */
+	--text-shadow-sm: 0px 2px 20px rgba(var(--base-black), 0.4),
+		0.5px 0.5px 0px rgba(var(--base-black), 0.05);
+	--text-shadow-md: 0px 2px 10px rgba(var(--base-black), 0.4),
+		1px 1px 0px rgba(var(--base-black), 0.05);
+
+	/* FOCUS */
+	--ring-brand: 4px solid var(--brand-500-opacity-24);
+	--ring-gray: 4px solid var(--gray-400-opacity-14);
+	--ring-gray-secondary: 4px solid var(--gray-400-opacity-20);
+	--ring-error: 4px solid var(--error-500-opacity-24);
+
+	/* BLUR */
+	--backdrop-blur-sm: blur(4px);
+	--backdrop-blur-md: blur(8px);
+	--backdrop-blur-lg: blur(12px);
+	--backdrop-blur-xl: blur(20px);
+}

@@ -1,5 +1,6 @@
 @import url('./normalize.css');
 @import url('./swatches.css');
+@import url('./foundations.css');
 
 :where(body) {
 	container-type: inline-size;
