@@ -61,12 +61,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	) {
 		const variantClass = LinkButtonStyleVariants[variant];
 		const isGray = variant === 'linkGray' ? 'gray' : '';
+		const isIconOnlyButton = children === undefined ? 'icon-btn' : '';
 		const sizeClass = LinkButtonSizes[size];
 		const classes = getClasses({
 			classes: [
 				'btn',
 				variantClass,
 				isGray,
+				isIconOnlyButton,
 				sizeClass,
 				...className.trim().split(' '),
 			],
