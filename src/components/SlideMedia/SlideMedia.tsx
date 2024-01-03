@@ -102,6 +102,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 							iconAppearance={
 								addedToTrip ? 'solid' : 'regular'
 							}
+							iconSize='sm'
 							onClick={() =>
 								setAddedToTrip((prev) => !prev)
 							}

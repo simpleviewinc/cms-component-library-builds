@@ -1,0 +1,64 @@
+.root {
+	font-family: var(--font-brand-body);
+}
+
+.boxes {
+	margin-bottom: 64px;
+}
+
+.box {
+	width: 200px;
+	height: 200px;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border: 1px solid var(--gray-300);
+	box-shadow: var(--shadow-xs);
+	font-size: var(--font-size-text-lg);
+	font-weight: var(--font-weight-medium);
+}
+
+.table {
+	width: 100%;
+	text-align: left;
+	border-collapse: collapse;
+}
+
+.table,
+.table th,
+.table td {
+	border: 1px solid var(--gray-900);
+}
+
+.table th {
+	color: var(--gray-600);
+	font-size: var(--font-size-text-xs);
+	font-weight: var(--font-weight-medium);
+}
+
+.table td {
+	color: var(--gray-600);
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-regular);
+}
+
+.table td:first-of-type {
+	color: var(--gray-900);
+	font-weight: var(--font-weight-semibold);
+}
+
+.table th,
+.table td {
+	padding: 8px;
+}
+
+.rad {
+	width: 128px;
+	height: 40px;
+	background-color: var(--brand-50);
+	border-color: var(--brand-600);
+	border-top-width: 2px;
+	border-top-style: solid;
+	border-right-width: 2px;
+	border-right-style: solid;
+}
