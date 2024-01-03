@@ -3,23 +3,60 @@ import React, { forwardRef } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './PlayButton.module.css';
+import ErrorBoundary from '../ErrorBoundary';
 
-export type PlayButtonProps = SVComponent &
+export type PlayButtonProps = {
+	/**
+	 * Sets the button's style, defaults to `solid`.
+	 */
+	style?: 'solid' | 'outline';
+	/**
+	 * Sets the button's size, defaults to `large`.
+	 */
+	size?: 'medium' | 'large';
+} & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
-	function PlayButton({ className = '', ...args }, ref) {
+	function PlayButton(
+		{ style = 'solid', size = 'large', className = '', ...args },
+		ref,
+	) {
+		let sizeActual = size;
+
+		if (style === 'outline') {
+			sizeActual = 'large';
+			if (
+				typeof process !== 'undefined' &&
+				process.env?.NODE_ENV === 'development'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					'PlayButton: Style "outline" is not supported for size "medium", using "large" instead.',
+				);
+			}
+		}
+
 		const classes = getClasses({
-			classes: ['play-button', ...className.trim().split(' ')],
+			classes: [
+				'play-button',
+				style,
+				sizeActual,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
 		return (
-			<div
-				ref={ref}
-				className={classes}
-				{...args}
-			/>
+			<ErrorBoundary name='PlayButton'>
+				<div
+					ref={ref}
+					className={classes}
+					{...args}
+				>
+					<p>hi</p>
+				</div>
+			</ErrorBoundary>
 		);
 	},
 );
