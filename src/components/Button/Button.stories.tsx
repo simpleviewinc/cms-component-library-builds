@@ -520,26 +520,26 @@ const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
 			>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					startIcon={{ appearance: 'regular', name: 'bars' }}
 				/>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					startIcon={{ appearance: 'regular', name: 'bars' }}
 					className='btn-hover'
 				/>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					startIcon={{ appearance: 'regular', name: 'bars' }}
 					className='btn-focus-visible'
 				/>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					startIcon={{ appearance: 'regular', name: 'bars' }}
 					disabled
 				/>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
+					startIcon={{ appearance: 'regular', name: 'bars' }}
 					aria-pressed='true'
 				/>
 			</div>
