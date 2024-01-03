@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { IconName } from '@fortawesome/fontawesome-svg-core';
 import { getClasses } from '../../lib/componentLib';
-import Icon, { IconPrefixes } from '../Icon/Icon';
+import Icon, { IconPrefixes, IconSizeOption } from '../Icon/Icon';
 import Button, {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
@@ -24,6 +24,10 @@ export type IconButtonProps = {
 	 */
 	iconAppearance?: keyof typeof IconPrefixes;
 	/**
+	 * Sets the size of the icon
+	 */
+	iconSize?: IconSizeOption;
+	/**
 	 * Sets the visual style of the button; these variants are shared with the `Link` component.
 	 *
 	 * `inherit` - This variant will inherit all the styles of its parent.
@@ -45,6 +49,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 			iconName,
 			label,
 			iconAppearance = 'regular',
+			iconSize = 'md',
 			variant = 'primary',
 			size = 'medium',
 			className = '',
@@ -70,6 +75,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 					<Icon
 						name={iconName}
 						appearance={iconAppearance}
+						iconSize={iconSize}
 					/>
 				</Button>
 			</ErrorBoundary>
