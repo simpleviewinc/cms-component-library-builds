@@ -151,6 +151,14 @@
 	display: none;
 }
 
+:where(.lightbox-slider .slider-cont img:global(.image)) {
+	min-height: 50vw;
+}
+
+:where(.lightbox-slider .slider-cont img:global(.loaded)) {
+	min-height: 100%;
+}
+
 @container (min-width: 50em) {
 	:where(.lightbox-slider) {
 		--swiper-navigation-size: 44px;
