@@ -22,6 +22,7 @@
 	color: var(--text-color);
 	cursor: pointer;
 	box-shadow: var(--box-shadow, none);
+	transition: color 200ms linear, background-color 200ms linear;
 }
 
 :where(.btn, .link) span {
