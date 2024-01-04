@@ -12,7 +12,7 @@ const flexStyle: React.CSSProperties = {
 	display: 'flex',
 	gap: '20px',
 	alignItems: 'center',
-	flexWrap: 'wrap'
+	flexWrap: 'wrap',
 };
 
 const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
@@ -22,73 +22,118 @@ const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
 			<div style={flexStyle}>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
-					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
 				>
 					Default
 				</Button>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
-					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
 					className='btn-hover'
 				>
 					Hovered
 				</Button>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
-					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
 					className='btn-focus-visible'
 				>
 					Focused
 				</Button>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
-					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
 					disabled
 				>
 					Disabled
 				</Button>
 				<Button
 					{...args}
-					startIcon={{ appearance: 'regular', name: 'chevron-left' }}
-					endIcon={{ appearance: 'regular', name: 'chevron-right' }}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
 					aria-pressed='true'
 				>
 					Active
 				</Button>
 			</div>
-			{(variant !== 'linkGray' && variant !== 'link') && (
+			{variant !== 'linkGray' && variant !== 'link' && (
 				<div style={flexStyle}>
 					<Button
 						{...args}
 						label={label || 'Menu Button'}
-						startIcon={{ appearance: 'regular', name: 'bars' }}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
 					/>
 					<Button
 						{...args}
 						label={label || 'Menu Button'}
-						startIcon={{ appearance: 'regular', name: 'bars' }}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
 						className='btn-hover'
 					/>
 					<Button
 						{...args}
 						label={label || 'Menu Button'}
-						startIcon={{ appearance: 'regular', name: 'bars' }}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
 						className='btn-focus-visible'
 					/>
 					<Button
 						{...args}
 						label={label || 'Menu Button'}
-						startIcon={{ appearance: 'regular', name: 'bars' }}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
 						disabled
 					/>
 					<Button
 						{...args}
 						label={label || 'Menu Button'}
-						startIcon={{ appearance: 'regular', name: 'bars' }}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
 						aria-pressed='true'
 					/>
 				</div>
