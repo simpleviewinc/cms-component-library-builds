@@ -5,7 +5,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import PlayButton, { type PlayButtonProps } from './PlayButton';
 
 export default {
-	title: 'System Assests/Play Button',
+	title: 'System Assets/Play Button',
 	component: PlayButton,
 } as Meta<typeof PlayButton>;
 
