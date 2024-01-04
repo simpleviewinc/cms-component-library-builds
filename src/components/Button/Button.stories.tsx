@@ -16,7 +16,7 @@ const flexStyle: React.CSSProperties = {
 };
 
 const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
-	const { variant } = args;
+	const { variant, label } = args;
 	return (
 		<div style={{ display: 'grid', gap: '20px' }}>
 			<div style={flexStyle}>
@@ -64,25 +64,30 @@ const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
 				<div style={flexStyle}>
 					<Button
 						{...args}
+						label={label || 'Menu Button'}
 						startIcon={{ appearance: 'regular', name: 'bars' }}
 					/>
 					<Button
 						{...args}
+						label={label || 'Menu Button'}
 						startIcon={{ appearance: 'regular', name: 'bars' }}
 						className='btn-hover'
 					/>
 					<Button
 						{...args}
+						label={label || 'Menu Button'}
 						startIcon={{ appearance: 'regular', name: 'bars' }}
 						className='btn-focus-visible'
 					/>
 					<Button
 						{...args}
+						label={label || 'Menu Button'}
 						startIcon={{ appearance: 'regular', name: 'bars' }}
 						disabled
 					/>
 					<Button
 						{...args}
+						label={label || 'Menu Button'}
 						startIcon={{ appearance: 'regular', name: 'bars' }}
 						aria-pressed='true'
 					/>
