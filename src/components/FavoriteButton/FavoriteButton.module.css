@@ -1,0 +1,8 @@
+:where(.favorite-button) {
+	border: 0;
+	border-radius: var(--radius-full);
+	padding: 6.5px 6px;
+	margin: 0;
+	width: 2rem;
+	height: 2rem;
+}
