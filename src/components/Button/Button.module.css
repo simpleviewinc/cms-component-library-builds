@@ -4,7 +4,6 @@
 	--border-radius: 8px;
 	--text-decoration: none;
 	--text-decoration-link: none;
-	--box-shadow-default: var(--shadow-xs);
 
 	display: inline-flex;
 	gap: var(--icon-gap);
@@ -22,7 +21,7 @@
 	background-color: var(--bg-color);
 	color: var(--text-color);
 	cursor: pointer;
-	box-shadow: var(--box-shadow-default);
+	box-shadow: var(--box-shadow, none);
 }
 
 :where(.btn, .link) span {
@@ -45,6 +44,7 @@
 	--border-disabled: 1px solid var(--gray-200);
 	--border-active: 1px solid var(--brand-700);
 	--focus: var(--ring-brand);
+	--box-shadow: var(--shadow-xs);
 }
 
 :where(.btn.btn-secondary-gray, .link.btn-secondary-gray) {
@@ -61,6 +61,7 @@
 	--border-disabled: 1px solid var(--gray-200);
 	--border-active: 1px solid var(--brand-400);
 	--focus: var(--ring-gray);
+	--box-shadow: var(--shadow-xs);
 }
 
 :where(.btn.btn-secondary, .link.btn-secondary) {
@@ -77,6 +78,7 @@
 	--border-disabled: 1px solid var(--gray-200);
 	--border-active: 1px solid var(--brand-400);
 	--focus: var(--ring-brand);
+	--box-shadow: var(--shadow-xs);
 }
 
 :where(.btn.btn-tertiary-gray, .link.btn-tertiary-gray) {
