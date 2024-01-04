@@ -86,17 +86,21 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				>
 					{startIcon && (
 						<Icon
+							className={styles.icon}
 							name={startIcon.name}
 							appearance={startIcon.appearance}
-							widthType='inherit'
+							widthType={children !== undefined ? 'inherit' : 'fixed'}
+							iconSize='custom'
 						/>
 					)}
 					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
+							className={styles.icon}
 							name={endIcon.name}
 							appearance={endIcon.appearance}
-							widthType='inherit'
+							widthType={children !== undefined ? 'inherit' : 'fixed'}
+							iconSize='custom'
 						/>
 					)}
 				</button>
