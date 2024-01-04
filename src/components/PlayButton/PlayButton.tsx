@@ -22,7 +22,12 @@ export type PlayButtonProps = {
 
 const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 	function PlayButton(
-		{ variant = 'glassmorphism', label = 'Play Video', className = '', ...args },
+		{
+			variant = 'glassmorphism',
+			label = 'Play Video',
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		let variantActual = variant;

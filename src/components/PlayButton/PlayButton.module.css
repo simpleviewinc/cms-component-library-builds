@@ -7,7 +7,7 @@
 }
 
 :where(.play-button svg [data-sv-play-button-fill-path]) {
-	fill: rgba(255, 255, 255, 0.5)
+	fill: rgba(255, 255, 255, 0.5);
 }
 
 :where(.play-button svg),
