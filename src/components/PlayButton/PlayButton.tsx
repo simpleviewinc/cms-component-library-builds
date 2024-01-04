@@ -5,63 +5,38 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './PlayButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 import PlayButtonIconOutline from './PlayButtonIconOutline';
-import PlayButtonIconSolid from './PlayButtonIconSolid';
+import PlayButtonIconOpaque from './PlayButtonIconOpaque';
+import PlayButtonIconGlassmorphism from './PlayButtonIconGlassmorphism';
 
 export type PlayButtonProps = {
 	/**
-	 * Sets the button's style, defaults to `solid`.
+	 * Sets the button's style, defaults to `glassmorphism`.
 	 */
-	variant?: 'solid' | 'outline';
+	variant?: 'glassmorphism' | 'light-opaque' | 'outline';
 	/**
-	 * Sets the button's size, defaults to `large`.
+	 * Sets the `aria-label` of the button, defaults to `Play Video`.
 	 */
-	size?: 'medium' | 'large';
+	label?: string;
 } & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
-const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
+const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 	function PlayButton(
-		{ variant = 'solid', size = 'large', className = '', ...args },
+		{ variant = 'glassmorphism', label = 'Play Video', className = '', ...args },
 		ref,
 	) {
-		let styleActual = variant;
-		let sizeActual = size;
+		let variantActual = variant;
 
-		if (variant !== 'solid' && variant !== 'outline') {
-			styleActual = 'solid';
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV === 'development'
-			) {
+		if (
+			variant !== 'glassmorphism' &&
+			variant !== 'light-opaque' &&
+			variant !== 'outline'
+		) {
+			variantActual = 'glassmorphism';
+			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
-				console.warn(
-					'PlayButton: Style must be either "solid" or "outline", using "solid" instead.',
-				);
-			}
-		}
-
-		if (size !== 'medium' && size !== 'large') {
-			sizeActual = 'large';
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV === 'development'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					'PlayButton: Size must be either "medium" or "large", using "large" instead.',
-				);
-			}
-		}
-
-		if (variant === 'outline' && size === 'medium') {
-			sizeActual = 'large';
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV === 'development'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					'PlayButton: Style "outline" is not supported for size "medium", using "large" instead.',
+				console.error(
+					`Invalid "variant" prop ("${variant}") supplied to "PlayButton". Must be one of "glassmorphism", "light-opaque", or "outline". Using "glassmorphism" instead.`,
 				);
 			}
 		}
@@ -69,32 +44,34 @@ const PlayButton = forwardRef<HTMLDivElement, PlayButtonProps>(
 		const classes = getClasses({
 			classes: [
 				'play-button',
-				styleActual,
-				sizeActual,
+				variantActual,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
 
-		let Icon: () => React.ReactNode;
-		switch (variant) {
+		let Icon = PlayButtonIconGlassmorphism;
+		switch (variantActual) {
 			case 'outline':
 				Icon = PlayButtonIconOutline;
 				break;
+			case 'light-opaque':
+				Icon = PlayButtonIconOpaque;
+				break;
 			default:
-				Icon = PlayButtonIconSolid;
 				break;
 		}
 
 		return (
 			<ErrorBoundary name='PlayButton'>
-				<div
+				<button
+					aria-label={label}
 					ref={ref}
 					className={classes}
 					{...args}
 				>
 					<Icon />
-				</div>
+				</button>
 			</ErrorBoundary>
 		);
 	},

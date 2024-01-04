@@ -1,1 +1,43 @@
-.play-button {}
+:where(.play-button) {
+	border: 0;
+	border-radius: var(--radius-full);
+	background: none;
+	margin: 0;
+	padding: 0;
+}
+
+:where(.play-button svg [data-sv-play-button-fill-path]) {
+	fill: rgba(255, 255, 255, 0.5)
+}
+
+:where(.play-button svg),
+:where(.play-button svg [data-sv-play-button-fill-path]) {
+	transition: fill 0.3s ease-out;
+}
+
+:where(.play-button.glassmorphism) {
+	backdrop-filter: var(--backdrop-blur-md);
+	-webkit-backdrop-filter: var(--backdrop-blur-md);
+}
+
+:where(.play-button.outline svg) {
+	fill: rgba(255, 255, 255, 0);
+}
+
+:where(.play-button:focus-visible svg [data-sv-play-button-fill-path]) {
+	fill: rgba(255, 255, 255, 0.7);
+}
+
+:where(.play-button.outline:focus-visible svg) {
+	fill: rgba(255, 255, 255, 0.1);
+}
+
+@media (hover: hover) {
+	:where(.play-button:hover svg [data-sv-play-button-fill-path]) {
+		fill: rgba(255, 255, 255, 0.7);
+	}
+
+	:where(.play-button.outline:hover svg) {
+		fill: rgba(255, 255, 255, 0.1);
+	}
+}
