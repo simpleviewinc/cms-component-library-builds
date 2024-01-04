@@ -4,36 +4,9 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import PlayButton, { type PlayButtonProps } from './PlayButton';
 
-const description = `
-The \`PlayButton\` component is a button that displays a play
-icon. It is used to indicate that a video can be played.
-
-It is a wrapper around the \`<button>\` element, so it accepts
-all of the same native props as a button. This means that props
-like \`onClick\` are handled natively and without intervention,
-with the exception of \`aria-label\` which is passed in as
-\`label\` to ensure a sane default.
-
-If a \`variant\` prop is not provided, or an invalid value is
-passed in, it will default to \`glassmorphism\`. If the value
-is invalid a warning will be logged to the console when
-running in development mode.
-
-The examples here show the \`PlayButton\` component over a
-random image with a semi-opaque black overlay to
-demonstrate how it looks in different scenarios.
-`;
-
 export default {
 	title: 'System Assests/Play Button',
 	component: PlayButton,
-	parameters: {
-		docs: {
-			description: {
-				component: description,
-			},
-		},
-	},
 } as Meta<typeof PlayButton>;
 
 const width = 500;
