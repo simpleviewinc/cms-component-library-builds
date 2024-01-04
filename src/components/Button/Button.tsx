@@ -31,7 +31,7 @@ export type ButtonProps = {
 	 */
 	endIcon?: IconProps;
 	/**
-	 * Sets the button type. Default is `button`.
+	 * Sets the button type.
 	 */
 	buttonType?: 'submit' | 'button' | 'reset';
 	/**
