@@ -61,7 +61,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	) {
 		const variantClass = LinkButtonStyleVariants[variant];
 		const isGray = variant === 'linkGray' ? 'gray' : '';
-		const isIconOnlyButton = children === undefined ? 'icon-btn' : '';
+		const isIconOnlyButton =
+			children === undefined ? 'icon-btn' : '';
 		const sizeClass = LinkButtonSizes[size];
 		const classes = getClasses({
 			classes: [
@@ -89,7 +90,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 							className={styles.icon}
 							name={startIcon.name}
 							appearance={startIcon.appearance}
-							widthType={children !== undefined ? 'inherit' : 'fixed'}
+							widthType={
+								children !== undefined
+									? 'inherit'
+									: 'fixed'
+							}
 							iconSize='custom'
 						/>
 					)}
@@ -99,7 +104,11 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 							className={styles.icon}
 							name={endIcon.name}
 							appearance={endIcon.appearance}
-							widthType={children !== undefined ? 'inherit' : 'fixed'}
+							widthType={
+								children !== undefined
+									? 'inherit'
+									: 'fixed'
+							}
 							iconSize='custom'
 						/>
 					)}
