@@ -345,6 +345,7 @@
 		.btn:not(.btn-inherit).btn-2xlarge.btn-link,
 		.link:not(.btn-inherit).btn-2xlarge.btn-tertiary,
 		.link:not(.btn-inherit).btn-2xlarge.btn-link,
+
 	) {
 	--font-size: var(--font-size-text-lg);
 	--line-height: var(--font-lineheight-text-lg);
