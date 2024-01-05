@@ -20,6 +20,12 @@ export type FavoriteButtonProps = {
 
 /**
  * The `FavoriteButton` component is a button that can be used to toggle a "favorited" state.
+ *
+ * It is a wrapper around the `<button>` element, so it accepts
+ * all of the same native props as a button. This means that props
+ * like `onClick` are handled natively and without intervention,
+ * with the exception of `aria-label` which is passed in as
+ * `label` to ensure a sane default.
  */
 const FavoriteButton = forwardRef<
 	HTMLButtonElement,
