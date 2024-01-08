@@ -50,10 +50,7 @@ const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 	) {
 		let sizeActual = size;
 
-		if (
-			size !== 'large' &&
-			size !== 'medium'
-		) {
+		if (size !== 'large' && size !== 'medium') {
 			sizeActual = 'large';
 			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
