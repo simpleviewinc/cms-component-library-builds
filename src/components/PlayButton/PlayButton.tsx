@@ -4,15 +4,14 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './PlayButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
-import PlayButtonIconOutline from './PlayButtonIconOutline';
-import PlayButtonIconOpaque from './PlayButtonIconOpaque';
-import PlayButtonIconGlassmorphism from './PlayButtonIconGlassmorphism';
+import PlayButtonIconLarge from './PlayButtonIconLarge';
+import PlayButtonIconMedium from './PlayButtonIconMedium';
 
 export type PlayButtonProps = {
 	/**
-	 * Sets the button's style, defaults to `glassmorphism`.
+	 * Sets the button's size, defaults to `large`.
 	 */
-	variant?: 'glassmorphism' | 'light-opaque' | 'outline';
+	size?: 'medium' | 'large';
 	/**
 	 * Sets the `aria-label` of the button, defaults to `Play Video`.
 	 */
@@ -30,8 +29,8 @@ export type PlayButtonProps = {
  * with the exception of `aria-label` which is passed in as
  * `label` to ensure a sane default.
  *
- * If a `variant` prop is not provided, or an invalid value is
- * passed in, it will default to `glassmorphism`. If the value
+ * If a `size` prop is not provided, or an invalid value is
+ * passed in, it will default to `large`. If the value
  * is invalid a warning will be logged to the console when
  * running in development mode.
  *
@@ -42,25 +41,24 @@ export type PlayButtonProps = {
 const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 	function PlayButton(
 		{
-			variant = 'glassmorphism',
+			size = 'large',
 			label = 'Play Video',
 			className = '',
 			...args
 		},
 		ref,
 	) {
-		let variantActual = variant;
+		let sizeActual = size;
 
 		if (
-			variant !== 'glassmorphism' &&
-			variant !== 'light-opaque' &&
-			variant !== 'outline'
+			size !== 'large' &&
+			size !== 'medium'
 		) {
-			variantActual = 'glassmorphism';
+			sizeActual = 'large';
 			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
 				console.error(
-					`Invalid "variant" prop ("${variant}") supplied to "PlayButton". Must be one of "glassmorphism", "light-opaque", or "outline". Using "glassmorphism" instead.`,
+					`Invalid "size" prop ("${size}") supplied to "PlayButton". Must be one of "medium", or "large". Using "large" instead.`,
 				);
 			}
 		}
@@ -68,19 +66,16 @@ const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 		const classes = getClasses({
 			classes: [
 				'play-button',
-				variantActual,
+				sizeActual,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
 
-		let Icon = PlayButtonIconGlassmorphism;
-		switch (variantActual) {
-			case 'outline':
-				Icon = PlayButtonIconOutline;
-				break;
-			case 'light-opaque':
-				Icon = PlayButtonIconOpaque;
+		let Icon = PlayButtonIconLarge;
+		switch (sizeActual) {
+			case 'medium':
+				Icon = PlayButtonIconMedium;
 				break;
 			default:
 				break;

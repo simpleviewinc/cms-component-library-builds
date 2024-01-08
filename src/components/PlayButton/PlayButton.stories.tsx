@@ -15,6 +15,8 @@ const height = 300;
 const Template: StoryFn<typeof PlayButton> = (
 	args: PlayButtonProps,
 ) => {
+	const { size } = args;
+
 	return (
 		<div style={{ position: 'relative', width, height }}>
 			<div
@@ -33,7 +35,7 @@ const Template: StoryFn<typeof PlayButton> = (
 				width={width}
 				height={height}
 				alt='Random'
-				src={`https://picsum.photos/seed/${Math.random()}/${width}/${height}`}
+				src={`https://picsum.photos/seed/${size}/${width}/${height}`}
 			/>
 			<div
 				style={{
@@ -49,20 +51,14 @@ const Template: StoryFn<typeof PlayButton> = (
 	);
 };
 
-export const Glassmorphism = Template.bind({});
-Glassmorphism.args = {
-	variant: 'glassmorphism',
+export const Large = Template.bind({});
+Large.args = {
+	size: 'large',
 	label: 'Play Video',
 };
 
-export const LightOpaque = Template.bind({});
-LightOpaque.args = {
-	variant: 'light-opaque',
-	label: 'Play Video',
-};
-
-export const Outline = Template.bind({});
-Outline.args = {
-	variant: 'outline',
+export const Medium = Template.bind({});
+Medium.args = {
+	size: 'medium',
 	label: 'Play Video',
 };
