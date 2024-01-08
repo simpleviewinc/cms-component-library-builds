@@ -6,7 +6,6 @@ import Sticker from './Sticker';
 expect.extend(toHaveNoViolations);
 
 describe('Sticker', () => {
-
 	it('should render title', () => {
 		const title = 'Hello World';
 		render(<Sticker title={title} />);
@@ -19,15 +18,17 @@ describe('Sticker', () => {
 			<Sticker
 				data-testid='icon-only'
 				title={title}
-			/>
+			/>,
 		);
-		expect(screen.getByTestId('icon-only')).toHaveClass('icon-sticker');
+		expect(screen.getByTestId('icon-only')).toHaveClass(
+			'icon-sticker',
+		);
 	});
 
 	// test that checks that the size prop is applied
 	it('should apply the size prop', () => {
 		type AllSizes = 'small' | 'medium' | 'large';
-		const sizes:AllSizes[]  = ['small', 'medium', 'large'];
+		const sizes: AllSizes[] = ['small', 'medium', 'large'];
 		// Act
 		render(
 			<>
@@ -55,7 +56,7 @@ describe('Sticker', () => {
 		render(
 			<Sticker
 				title={title}
-				data-testid = 'start-icon'
+				data-testid='start-icon'
 				startIcon={{ appearance: 'solid', name: startIconName }}
 			/>,
 		);
@@ -77,7 +78,7 @@ describe('Sticker', () => {
 		render(
 			<Sticker
 				title={title}
-				data-testid = 'end-icon'
+				data-testid='end-icon'
 				endIcon={{ appearance: 'solid', name: endIconName }}
 			/>,
 		);
@@ -100,7 +101,7 @@ describe('Sticker', () => {
 		render(
 			<Sticker
 				title={title}
-				data-testid = 'both-icons'
+				data-testid='both-icons'
 				startIcon={{ appearance: 'solid', name: startIconName }}
 				endIcon={{ appearance: 'solid', name: endIconName }}
 			/>,
@@ -112,7 +113,10 @@ describe('Sticker', () => {
 		// Asset that the icon has the correct data-icon attribute
 		// eslint-disable-next-line
 		const startSvgElement = stickerSpan.querySelectorAll('svg')[0];
-		expect(startSvgElement).toHaveAttribute('data-icon', startIconName);
+		expect(startSvgElement).toHaveAttribute(
+			'data-icon',
+			startIconName,
+		);
 
 		// eslint-disable-next-line
 		const endSvgElement = stickerSpan.querySelectorAll('svg')[1];
@@ -126,12 +130,14 @@ describe('Sticker', () => {
 		render(
 			<Sticker
 				title={title}
-				data-testid = 'start-icon-no-title'
+				data-testid='start-icon-no-title'
 				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
 			/>,
 		);
 		// Assert
-		expect(screen.getByTestId('start-icon-no-title')).not.toContainHTML('svg');
+		expect(
+			screen.getByTestId('start-icon-no-title'),
+		).not.toContainHTML('svg');
 	});
 
 	it('should not have any testable a11y violations', async () => {
