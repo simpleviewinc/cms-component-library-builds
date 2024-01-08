@@ -36,9 +36,7 @@ describe('FavoriteButton', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(
-			<FavoriteButton />,
-		);
+		const { container } = render(<FavoriteButton />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

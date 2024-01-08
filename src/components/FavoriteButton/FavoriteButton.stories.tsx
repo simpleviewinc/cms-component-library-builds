@@ -1,6 +1,8 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import FavoriteButton, { type FavoriteButtonProps } from './FavoriteButton';
+import FavoriteButton, {
+	type FavoriteButtonProps,
+} from './FavoriteButton';
 
 export default {
 	title: 'System Assets/Favorite Button',
