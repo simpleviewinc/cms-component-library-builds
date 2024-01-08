@@ -63,6 +63,9 @@ export * from './Link';
 
 export * from './List';
 
+export { default as FavoriteButton } from './FavoriteButton';
+export * from './FavoriteButton';
+
 export { default as Map } from './Map';
 export * from './Map';
 
