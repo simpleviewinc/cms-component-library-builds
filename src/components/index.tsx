@@ -7,6 +7,9 @@
 
 export * from './Accordion';
 
+export { default as ActiveSlideIndicator } from './Pagination/ActiveSlideIndicator';
+export * from './Pagination/ActiveSlideIndicator';
+
 export { default as Bullet } from './Bullet';
 export * from './Bullet';
 
@@ -15,6 +18,9 @@ export * from './Button';
 
 export { default as Card } from './Card';
 export * from './Card';
+
+export { default as CarouselArrows } from './Pagination/CarouselArrows';
+export * from './Pagination/CarouselArrows';
 
 export { default as Cover } from './Cover';
 export * from './Cover';

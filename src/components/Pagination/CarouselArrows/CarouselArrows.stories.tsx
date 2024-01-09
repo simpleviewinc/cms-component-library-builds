@@ -1,0 +1,89 @@
+import { Meta, StoryFn } from '@storybook/react';
+import React, { useState } from 'react';
+
+import CarouselArrows from './CarouselArrows';
+import ActiveSlideIndicator from '../ActiveSlideIndicator';
+
+export default {
+	title: 'System Assets/Pagination/Carousel Arrows',
+	component: CarouselArrows,
+} as Meta<typeof CarouselArrows>;
+
+const Template: StoryFn<typeof CarouselArrows> = (args) => {
+	const { size, prevIcon, nextIcon } = args;
+
+	const handleButtonClick = (dir:string) => {console.log({ dir });};
+
+	return (
+		<div style={{ height: '12rem', padding: '1rem', backgroundColor: '#f4f5f7' }}>
+			<div style={{ width: '6rem' }}>
+				<CarouselArrows
+					size={size}
+					prevIcon={prevIcon}
+					nextIcon={nextIcon}
+					onButtonClick={handleButtonClick}
+				/>
+			</div>
+		</div>
+	);
+};
+
+export const StandardButtons = Template.bind({});
+StandardButtons.args = {
+	size: 'small',
+};
+
+const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
+	const { size, prevIcon, nextIcon } = args;
+	const backgroundColors = ['#e9d7fe', '#d6bbfb', '#b692f6', '#9e77ed', '#7f56d9', '#6941c6', '#53389e', '#42307d', '#2c1c5f'];
+
+	const [activeSlide, setActiveSlide] = useState(0);
+	const [prevDisabled, setPrevDisabled] = useState(true);
+	const [nextDisabled, setNextDisabled] = useState(false);
+
+	const handleButtonClick = (dir:string) => {
+		if (dir === 'prev') {
+			if (activeSlide - 1 === 0) {
+				setPrevDisabled(true);
+				setNextDisabled(false);
+			} else {
+				setPrevDisabled(false);
+				setNextDisabled(false);
+			}
+			setActiveSlide((prev) => prev - 1);
+		};
+		if (dir === 'next') {
+			if (activeSlide + 1 === backgroundColors.length - 1) {
+				setNextDisabled(true);
+				setPrevDisabled(false);
+			} else {
+				setNextDisabled(false);
+				setPrevDisabled(false);
+			}
+			setActiveSlide((prev) => prev + 1);
+		}
+	};
+
+	return (
+		<div style={{ maxHeight: '300px', aspectRatio: 5 / 3, padding: '1rem', height: '100%', backgroundColor: backgroundColors[activeSlide] }}>
+			<div
+				style={{ display: 'flex', height: '100%' }}
+			>
+				<CarouselArrows
+					size={size}
+					prevIcon={prevIcon}
+					nextIcon={nextIcon}
+					isPrevDisabled={prevDisabled}
+					isNextDisabled={nextDisabled}
+					onButtonClick={handleButtonClick}
+				/>
+			</div>
+			<ActiveSlideIndicator size={size} activeSlide={activeSlide} totalSlides={backgroundColors.length}/>
+		</div>
+	);
+};
+
+export const FunctioningWithDots = FunctionalTemplate.bind({});
+FunctioningWithDots.args = {
+	size: 'small',
+};

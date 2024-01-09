@@ -1,0 +1,53 @@
+:where(.carousel-arrows) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+:where(.carousel-arrows button){
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-full);
+  background-color: rgba(255, 255, 255, 0.85);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: var(--backdrop-blur-md);
+  color: var(--gray-950);
+}
+
+:where(.carousel-arrows button svg){
+  width: var(--space-4);
+  pointer-events: none;
+}
+
+:where(.carousel-arrows.small button){
+  padding: var(--space-2);
+  max-width: 32px;
+}
+
+:where(.carousel-arrows.large button){
+  padding: 14px;
+  max-width: 44px;
+}
+
+:where(
+		.carousel-arrows button[disabled],
+		.carousel-arrows button[aria-disabled='true']
+	) {
+    background-color: var(--base-white);
+    opacity: 40%;
+    pointer-events: none;
+}
+
+:where(
+		.carousel-arrows button[disabled] svg,
+		.carousel-arrows button[aria-disabled='true'] svg
+	) {
+    color: var(--base-white);
+}
+
+@media (hover: hover) {
+	:where(.carousel-arrows button:hover){
+    background-color: var(--base-white);
+	}
+}
