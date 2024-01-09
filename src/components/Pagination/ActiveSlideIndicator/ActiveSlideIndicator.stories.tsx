@@ -10,8 +10,16 @@ export default {
 
 const Template: StoryFn<typeof ActiveSlideIndicator> = (args) => {
 	return (
-		<div style={{ backgroundColor: '#53389e', width: '12rem', height: '3rem', display: 'flex', alignItems: 'center' }}>
-			<ActiveSlideIndicator {...args}/>
+		<div
+			style={{
+				backgroundColor: '#53389e',
+				width: '12rem',
+				height: '3rem',
+				display: 'flex',
+				alignItems: 'center',
+			}}
+		>
+			<ActiveSlideIndicator {...args} />
 		</div>
 	);
 };
@@ -19,5 +27,5 @@ export const IndicatorDots = Template.bind({});
 IndicatorDots.args = {
 	size: 'small',
 	activeSlide: 0,
-	totalSlides: 5
+	totalSlides: 5,
 };

@@ -16,10 +16,10 @@ describe('CarouselArrows', () => {
 			<>
 				{sizes.map((size) => (
 					<CarouselArrows
-						size={size  as 'small' | 'large'}
+						size={size as 'small' | 'large'}
 						data-testid={size}
 						key={size}
-						onButtonClick={()=>{}}
+						onButtonClick={() => {}}
 					/>
 				))}
 			</>,
@@ -37,7 +37,12 @@ describe('CarouselArrows', () => {
 		const disabled = true;
 		const buttonFn = () => {};
 		// Act
-		render(<CarouselArrows isPrevDisabled={disabled} onButtonClick={buttonFn}/>);
+		render(
+			<CarouselArrows
+				isPrevDisabled={disabled}
+				onButtonClick={buttonFn}
+			/>,
+		);
 		// Assert
 		expect(screen.getAllByRole('button')[0]).toBeDisabled();
 	});
@@ -47,7 +52,12 @@ describe('CarouselArrows', () => {
 		const disabled = true;
 		const buttonFn = () => {};
 		// Act
-		render(<CarouselArrows isNextDisabled={disabled} onButtonClick={buttonFn}/>);
+		render(
+			<CarouselArrows
+				isNextDisabled={disabled}
+				onButtonClick={buttonFn}
+			/>,
+		);
 		// Assert
 		expect(screen.getAllByRole('button')[1]).toBeDisabled();
 	});
@@ -58,7 +68,7 @@ describe('CarouselArrows', () => {
 		const onClick = jest.fn();
 		const user = userEvent.setup();
 		// Act
-		render(<CarouselArrows onButtonClick={onClick}/>);
+		render(<CarouselArrows onButtonClick={onClick} />);
 		await user.click(screen.getAllByRole('button')[0]);
 		// Assert
 		expect(onClick).toHaveBeenCalled();
@@ -68,7 +78,9 @@ describe('CarouselArrows', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<CarouselArrows onButtonClick={()=>{}}/>);
+		const { container } = render(
+			<CarouselArrows onButtonClick={() => {}} />,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

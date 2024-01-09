@@ -19,17 +19,17 @@ export type CarouselArrowsProps = {
 	 */
 	nextIcon?: IconProps;
 	/**
-   * Indicates whether the previous button should be disabled.
-   */
+	 * Indicates whether the previous button should be disabled.
+	 */
 	isPrevDisabled?: boolean;
 	/**
 	 * Indicates whether the next button should be disabled.
 	 */
 	isNextDisabled?: boolean;
 	/**
-   * Function to be called when the previous/next buttons are clicked.
-   */
-	onButtonClick: (dir:string) => void;
+	 * Function to be called when the previous/next buttons are clicked.
+	 */
+	onButtonClick: (dir: string) => void;
 } & SVComponent;
 
 /**
@@ -41,8 +41,18 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 		{
 			className = '',
 			size = 'small',
-			prevIcon = { name: 'angle-left', appearance: 'solid', widthType: 'inherit', iconSize: 'sm' },
-			nextIcon = { name: 'angle-right', appearance: 'solid', widthType: 'inherit', iconSize: 'sm' },
+			prevIcon = {
+				name: 'angle-left',
+				appearance: 'solid',
+				widthType: 'inherit',
+				iconSize: 'sm',
+			},
+			nextIcon = {
+				name: 'angle-right',
+				appearance: 'solid',
+				widthType: 'inherit',
+				iconSize: 'sm',
+			},
 			isPrevDisabled,
 			isNextDisabled,
 			onButtonClick,
@@ -59,9 +69,14 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			cssModules: [styles],
 		});
 
-		const handleButtonClick = (e:React.MouseEvent<HTMLButtonElement>) => {
+		const handleButtonClick = (
+			e: React.MouseEvent<HTMLButtonElement>,
+		) => {
 			const buttonTarget = e.target as HTMLButtonElement;
-			if (buttonTarget.dataset.btnDirection === 'next' || buttonTarget.dataset.btnDirection === 'prev') {
+			if (
+				buttonTarget.dataset.btnDirection === 'next' ||
+				buttonTarget.dataset.btnDirection === 'prev'
+			) {
 				onButtonClick(buttonTarget.dataset.btnDirection);
 			}
 		};
@@ -77,7 +92,7 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						aria-label='Previous Slide'
 						data-btn-direction='prev'
 						disabled={isPrevDisabled}
-						onClick={(e)=>handleButtonClick(e)}
+						onClick={(e) => handleButtonClick(e)}
 					>
 						<Icon
 							className={styles['previous-icon']}
@@ -92,7 +107,7 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						aria-label='Next Slide'
 						data-btn-direction='next'
 						disabled={isNextDisabled}
-						onClick={(e)=>handleButtonClick(e)}
+						onClick={(e) => handleButtonClick(e)}
 					>
 						<Icon
 							className={styles['next-icon']}
