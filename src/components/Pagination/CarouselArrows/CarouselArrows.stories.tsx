@@ -12,7 +12,10 @@ export default {
 const Template: StoryFn<typeof CarouselArrows> = (args) => {
 	const { size, prevIcon, nextIcon } = args;
 
-	const handleButtonClick = (dir:string) => {console.log({ dir });};
+	const handleButtonClick = (dir:string) => {
+		// eslint-disable-next-line no-console
+		console.log({ dir });
+	};
 
 	return (
 		<div style={{ height: '12rem', padding: '1rem', backgroundColor: '#f4f5f7' }}>
