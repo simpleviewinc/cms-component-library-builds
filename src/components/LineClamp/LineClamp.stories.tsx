@@ -56,30 +56,33 @@ Standard.argTypes = {
 			max: 20,
 			step: 1,
 		},
-		description: 'The number of lines to display.'
+		description: 'The number of lines to display.',
 	},
 	basedOn: {
-		description: 'The method to determine to clamp the line by letter or word.'
+		description:
+			'The method to determine to clamp the line by letter or word.',
 	},
 	ellipsis: {
-		description: 'The string to insert at the end of the clamped line, such as `...`. The default is `...`'
+		description:
+			'The string to insert at the end of the clamped line, such as `...`. The default is `...`',
 	},
 	trimRight: {
-		description: 'Boolean to trim the right of the clamped text to avoid putting the ellipsis on an empty line.'
+		description:
+			'Boolean to trim the right of the clamped text to avoid putting the ellipsis on an empty line.',
 	},
 	component: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 	text: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 	winWidth: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 };

@@ -1,5 +1,7 @@
 import React, { useState, forwardRef, useEffect } from 'react';
-import LinesEllipsis, { ReactLinesEllipsisProps } from 'react-lines-ellipsis';
+import LinesEllipsis, {
+	ReactLinesEllipsisProps,
+} from 'react-lines-ellipsis';
 import responsiveHOC from 'react-lines-ellipsis/lib/responsiveHOC';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -7,13 +9,13 @@ import styles from './LineClamp.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type LineClampProps = {
-/**
- * The string to apply the line clamp to.
- */
-children: string;
-} &	SVComponent
-  & Omit<ReactLinesEllipsisProps, 'onReflow'>
-  &	React.HTMLAttributes<HTMLDivElement>;
+	/**
+	 * The string to apply the line clamp to.
+	 */
+	children: string;
+} & SVComponent &
+	Omit<ReactLinesEllipsisProps, 'onReflow'> &
+	React.HTMLAttributes<HTMLDivElement>;
 
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 	function LineClamp(
