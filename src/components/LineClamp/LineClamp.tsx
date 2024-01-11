@@ -1,5 +1,5 @@
 import React, { useState, forwardRef, useEffect } from 'react';
-import LinesEllipsis from 'react-lines-ellipsis';
+import LinesEllipsis, { ReactLinesEllipsisProps } from 'react-lines-ellipsis';
 import responsiveHOC from 'react-lines-ellipsis/lib/responsiveHOC';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -7,33 +7,23 @@ import styles from './LineClamp.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type LineClampProps = {
-	/**
-	 * The number of lines to display.
-	 */
-	numLines?: number;
-	/**
-	 * The method to determine to clamp the line by letter or word.
-	 */
-	basedOn?: 'letters' | 'words';
-	/**
-	 * The string to insert at the end of the clamped line, such as `...`. THe default is `...`
-	 */
-	trailingSymbol?: string;
-	/**
-	 * The string to apply the line clamp to.
-	 */
-	children: string;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+/**
+ * The string to apply the line clamp to.
+ */
+children: string;
+} &	SVComponent
+  & Omit<ReactLinesEllipsisProps, 'onReflow'>
+  &	React.HTMLAttributes<HTMLDivElement>;
 
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 	function LineClamp(
 		{
 			children,
-			numLines = 1,
+			maxLine = 1,
 			basedOn = 'words',
-			trailingSymbol = '...',
+			ellipsis = '...',
 			className = '',
+			trimRight = true,
 			...props
 		},
 		ref,
@@ -60,7 +50,7 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 					};
 				}
 			}
-		}, [children, numLines, isLoaded]);
+		}, [children, maxLine, isLoaded]);
 
 		return (
 			<ErrorBoundary name='LineClamp'>
@@ -71,9 +61,9 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 				>
 					<ResponsiveEllipsis
 						text={children}
-						maxLine={numLines}
-						ellipsis={trailingSymbol}
-						trimRight
+						maxLine={maxLine}
+						ellipsis={ellipsis}
+						trimRight={trimRight}
 						basedOn={basedOn}
 					/>
 				</div>

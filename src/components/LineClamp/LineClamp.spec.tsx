@@ -26,9 +26,9 @@ describe('LineClamp', () => {
 		render(
 			<LineClamp
 				data-testid='line-clamp-custom-props'
-				numLines={2}
+				maxLine={2}
 				basedOn='letters'
-				trailingSymbol='...Read More'
+				ellipsis='...Read More'
 			>
 				{children}
 			</LineClamp>,
