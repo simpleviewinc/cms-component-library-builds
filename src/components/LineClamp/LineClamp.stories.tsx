@@ -3,22 +3,28 @@ import { Meta, StoryFn } from '@storybook/react';
 
 import LineClamp from './LineClamp';
 
-type LineClampPropsAndCustomArg = ComponentProps<typeof LineClamp> & {width: number};
+type LineClampPropsAndCustomArg = ComponentProps<typeof LineClamp> & {
+	width: number;
+};
 export default {
 	title: 'Utilities/LineClamp',
 	component: LineClamp,
 } as Meta<LineClampPropsAndCustomArg>;
 
-const Template: StoryFn<LineClampPropsAndCustomArg>  = (
-  args: LineClampPropsAndCustomArg
+const Template: StoryFn<LineClampPropsAndCustomArg> = (
+	args: LineClampPropsAndCustomArg,
 ) => {
-  const { width, children, ...rest } = args;
+	const { width, children, ...rest } = args;
 
 	return (
-		<div style={{ maxWidth: width, height: 'auto', border: '1px solid black' }}>
-			<LineClamp {...rest}>
-				{children}
-			</LineClamp>
+		<div
+			style={{
+				maxWidth: width,
+				height: 'auto',
+				border: '1px solid black',
+			}}
+		>
+			<LineClamp {...rest}>{children}</LineClamp>
 		</div>
 	);
 };
@@ -38,6 +44,7 @@ Standard.argTypes = {
 			max: 2000,
 			step: 100,
 		},
-		description: 'For Storybook testing only and is not a part of the line clamp compponent. Sets the max-width (px) of the parent container.',
-	}
+		description:
+			'For Storybook testing only and is not a part of the line clamp compponent. Sets the max-width (px) of the parent container.',
+	},
 };

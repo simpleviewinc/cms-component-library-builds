@@ -11,34 +11,43 @@ jest.mock('react', () => ({
 }));
 
 describe('LineClamp', () => {
-  test('should render with default props', () => {
-    const children = 'Lorem ipsum';
-    render(<LineClamp data-testid='line-clamp'>{children}</LineClamp>);
+	test('should render with default props', () => {
+		const children = 'Lorem ipsum';
+		render(
+			<LineClamp data-testid='line-clamp'>{children}</LineClamp>,
+		);
 
-    const lineClampElement = screen.getByTestId('line-clamp');
-    expect(lineClampElement).toBeInTheDocument();
-  });
+		const lineClampElement = screen.getByTestId('line-clamp');
+		expect(lineClampElement).toBeInTheDocument();
+	});
 
-  test('renders correct with custom props', () => {
-    const children = 'Lorem ipsum';
-    render(
-      <LineClamp data-testid='line-clamp-custom-props' numLines={2} basedOn="letters" trailingSymbol="...Read More">
-        {children}
-      </LineClamp>
-    );
+	test('renders correct with custom props', () => {
+		const children = 'Lorem ipsum';
+		render(
+			<LineClamp
+				data-testid='line-clamp-custom-props'
+				numLines={2}
+				basedOn='letters'
+				trailingSymbol='...Read More'
+			>
+				{children}
+			</LineClamp>,
+		);
 
-    const lineClampElement = screen.getByTestId('line-clamp-custom-props');
-    expect(lineClampElement).toBeInTheDocument();
-  });
+		const lineClampElement = screen.getByTestId(
+			'line-clamp-custom-props',
+		);
+		expect(lineClampElement).toBeInTheDocument();
+	});
 
-    it('should render children', () => {
-      const children = 'Lorem ipsum';
-      render(<LineClamp>{children}</LineClamp>);
+	it('should render children', () => {
+		const children = 'Lorem ipsum';
+		render(<LineClamp>{children}</LineClamp>);
 
-      expect(screen.getByText(children)).toBeInTheDocument();
-    });
+		expect(screen.getByText(children)).toBeInTheDocument();
+	});
 
-  it('should not have any testable a11y violations', async () => {
+	it('should not have any testable a11y violations', async () => {
 		const children = 'Lorem ipsum';
 
 		const { container } = render(<LineClamp>{children}</LineClamp>);
