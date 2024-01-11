@@ -99,7 +99,9 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	const iconDef: IconDefinition = findIconDefinition(iconLook);
 
 	const size =
-		iconSize === 'custom' ? `${customSize}rem` : IconSizes[iconSize];
+		iconSize === 'custom'
+			? `${customSize}rem`
+			: IconSizes[iconSize];
 	const isFixedWidth = widthType === 'fixed';
 
 	const fixedSize = `calc(${size} + 2px)`;

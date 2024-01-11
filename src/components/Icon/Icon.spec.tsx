@@ -169,8 +169,12 @@ describe('Icon', () => {
 
 		const icon = screen.getByTestId('icon-fixed');
 		/* eslint-disable testing-library/no-node-access */
-		expect(icon?.parentElement).toHaveStyle('width: calc(1.125rem + 2px)');
-		expect(icon?.parentElement).toHaveStyle('height: calc(1.125rem + 2px)');
+		expect(icon?.parentElement).toHaveStyle(
+			'width: calc(1.125rem + 2px)',
+		);
+		expect(icon?.parentElement).toHaveStyle(
+			'height: calc(1.125rem + 2px)',
+		);
 		/* eslint-enable testing-library/no-node-access */
 	});
 
@@ -191,8 +195,12 @@ describe('Icon', () => {
 
 		const icon = screen.getByTestId('icon-fixed');
 		/* eslint-disable testing-library/no-node-access */
-		expect(icon?.parentElement).not.toHaveStyle('width: calc(1.125rem + 2px)');
-		expect(icon?.parentElement).not.toHaveStyle('height: calc(1.125rem + 2px)');
+		expect(icon?.parentElement).not.toHaveStyle(
+			'width: calc(1.125rem + 2px)',
+		);
+		expect(icon?.parentElement).not.toHaveStyle(
+			'height: calc(1.125rem + 2px)',
+		);
 		/* eslint-enable testing-library/no-node-access */
 	});
 
