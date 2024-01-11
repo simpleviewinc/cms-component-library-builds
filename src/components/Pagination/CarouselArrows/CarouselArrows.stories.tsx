@@ -10,7 +10,8 @@ export default {
 } as Meta<typeof CarouselArrows>;
 
 const Template: StoryFn<typeof CarouselArrows> = (args) => {
-	const { size, prevIcon, nextIcon, isNextDisabled, isPrevDisabled } = args;
+	const { size, prevIcon, nextIcon, isNextDisabled, isPrevDisabled } =
+		args;
 
 	const handleButtonClick = (dir: string) => {
 		// eslint-disable-next-line no-console
