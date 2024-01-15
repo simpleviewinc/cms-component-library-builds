@@ -1,20 +1,15 @@
 import React, { useState, forwardRef, useEffect } from 'react';
-import LinesEllipsis, {
-	ReactLinesEllipsisProps,
-} from 'react-lines-ellipsis';
-import responsiveHOC from 'react-lines-ellipsis/lib/responsiveHOC';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './LineClamp.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type LineClampProps = {
 	/**
-	 * The string to apply the line clamp to.
+	 * The number of lines to display.
 	 */
-	children: string;
-} & SVComponent &
-	Omit<ReactLinesEllipsisProps, 'onReflow'> &
+	maxLine?: number;
+} & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
@@ -22,10 +17,7 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 		{
 			children,
 			maxLine = 1,
-			basedOn = 'words',
-			ellipsis = '...',
 			className = '',
-			trimRight = true,
 			...props
 		},
 		ref,
@@ -35,7 +27,6 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 			cssModules: [styles],
 		});
 
-		const ResponsiveEllipsis = responsiveHOC()(LinesEllipsis);
 		const [isLoaded, setIsLoaded] = useState(false);
 
 		useEffect(() => {
@@ -59,15 +50,10 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 				<div
 					ref={ref}
 					className={classes}
+					style={{ WebkitLineClamp: maxLine }}
 					{...props}
 				>
-					<ResponsiveEllipsis
-						text={children}
-						maxLine={maxLine}
-						ellipsis={ellipsis}
-						trimRight={trimRight}
-						basedOn={basedOn}
-					/>
+					{children}
 				</div>
 			</ErrorBoundary>
 		);

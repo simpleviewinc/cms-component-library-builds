@@ -27,8 +27,6 @@ describe('LineClamp', () => {
 			<LineClamp
 				data-testid='line-clamp-custom-props'
 				maxLine={2}
-				basedOn='letters'
-				ellipsis='...Read More'
 			>
 				{children}
 			</LineClamp>,
@@ -38,6 +36,25 @@ describe('LineClamp', () => {
 			'line-clamp-custom-props',
 		);
 		expect(lineClampElement).toBeInTheDocument();
+	});
+
+	test('renders correct -webkit-line-clamp number', () => {
+		const children = "Extraordinary claims require extraordinary evidence vastness is bearable only through love quasar rich in mystery Vangelis dream of the mind's eye. Concept of the number one shores of the cosmic ocean the sky calls to us white dwarf Rig Veda hundreds of thousands";
+		const numLines = 2;
+		render(
+			<LineClamp
+				data-testid='line-clamp-num-lines'
+				maxLine={numLines}
+			>
+				{children}
+			</LineClamp>,
+		);
+
+		const lineClampElement = screen.getByTestId(
+			'line-clamp-num-lines',
+		);
+
+		expect(lineClampElement.style.WebkitLineClamp).toEqual(numLines.toString());
 	});
 
 	it('should render children', () => {
