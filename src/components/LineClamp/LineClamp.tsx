@@ -1,4 +1,4 @@
-import React, { useState, forwardRef, useEffect } from 'react';
+import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './LineClamp.module.css';
@@ -21,24 +21,6 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 			classes: ['line-clamp', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-
-		const [isLoaded, setIsLoaded] = useState(false);
-
-		useEffect(() => {
-			if (!children) return;
-			if (!isLoaded) {
-				if (
-					!document?.fonts ||
-					document?.fonts?.status === 'loaded'
-				) {
-					setIsLoaded(true);
-				} else {
-					document.fonts.onloadingdone = () => {
-						setIsLoaded(true);
-					};
-				}
-			}
-		}, [children, maxLine, isLoaded]);
 
 		return (
 			<ErrorBoundary name='LineClamp'>
