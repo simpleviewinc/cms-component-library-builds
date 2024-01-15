@@ -14,12 +14,7 @@ export type LineClampProps = {
 
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 	function LineClamp(
-		{
-			children,
-			maxLine = 1,
-			className = '',
-			...props
-		},
+		{ children, maxLine = 1, className = '', ...props },
 		ref,
 	) {
 		const classes = getClasses({

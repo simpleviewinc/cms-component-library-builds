@@ -39,7 +39,8 @@ describe('LineClamp', () => {
 	});
 
 	test('renders correct -webkit-line-clamp number', () => {
-		const children = "Extraordinary claims require extraordinary evidence vastness is bearable only through love quasar rich in mystery Vangelis dream of the mind's eye. Concept of the number one shores of the cosmic ocean the sky calls to us white dwarf Rig Veda hundreds of thousands";
+		const children =
+			"Extraordinary claims require extraordinary evidence vastness is bearable only through love quasar rich in mystery Vangelis dream of the mind's eye. Concept of the number one shores of the cosmic ocean the sky calls to us white dwarf Rig Veda hundreds of thousands";
 		const numLines = 2;
 		render(
 			<LineClamp
@@ -56,7 +57,9 @@ describe('LineClamp', () => {
 		// TS doesn't recognize WebkitLineClamp and believes it should be webkitLineClamp, but that is not what is present in the CSSStyleDeclaration
 		// eslint-disable-next-line
 		// @ts-ignore
-		expect(lineClampElement.style.WebkitLineClamp).toEqual(numLines.toString());
+		expect(lineClampElement.style.WebkitLineClamp).toEqual(
+			numLines.toString(),
+		);
 	});
 
 	it('should render children', () => {
