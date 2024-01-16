@@ -11,11 +11,11 @@
 	text-align: center;
 }
 
-.sizes > tr > td > div {
+.sizes > tbody > tr > td > div {
 	outline: 1.5px solid var(--error-500);
 }
 
-.sizes > tr > td > div > svg {
+.sizes > tbody > tr > td > div > svg {
 	outline: 1.5px solid var(--success-500);
 }
 
