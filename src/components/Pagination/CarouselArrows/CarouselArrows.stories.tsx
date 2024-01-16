@@ -91,12 +91,12 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 			style={{
 				maxHeight: '300px',
 				aspectRatio: 5 / 3,
-				padding: '1rem',
+				padding: '0 1rem',
 				height: '100%',
 				backgroundColor: backgroundColors[activeSlide],
 			}}
 		>
-			<div style={{ display: 'flex', height: '100%' }}>
+			<div style={{ display: 'flex', height: '95%' }}>
 				<CarouselArrows
 					size={size}
 					prevIcon={prevIcon}
