@@ -41,24 +41,26 @@ export const Sizes: StoryFn<typeof IconComponent> = () => (
 					))}
 				</tr>
 			</thead>
-			{widthTypeOptions.map((widthType) => (
-				<tr key={widthType}>
-					<td>
-						{widthType.charAt(0).toUpperCase() +
-							widthType.slice(1)}
-					</td>
-					{sizeOptions.map((size) => (
-						<td key={size}>
-							<IconComponent
-								widthType={widthType}
-								iconSize={size}
-								name='caret-right'
-								appearance='regular'
-							/>
+			<tbody>
+				{widthTypeOptions.map((widthType) => (
+					<tr key={widthType}>
+						<td>
+							{widthType.charAt(0).toUpperCase() +
+								widthType.slice(1)}
 						</td>
-					))}
-				</tr>
-			))}
+						{sizeOptions.map((size) => (
+							<td key={size}>
+								<IconComponent
+									widthType={widthType}
+									iconSize={size}
+									name='caret-right'
+									appearance='regular'
+								/>
+							</td>
+						))}
+					</tr>
+				))}
+			</tbody>
 		</table>
 		<p>
 			<span className={styles['legend-box']} />: Container Size
