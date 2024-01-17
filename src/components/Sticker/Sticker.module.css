@@ -32,7 +32,7 @@
 :where(.sticker.small) {
 	--sticker-font-size: var(--font-size-body-xs);
 	--sticker-line-height: var(--font-lineheight-body-xs);
-	--sticker-font-weight: var(--font-weight-medium);
+	--sticker-font-weight: var(--font-weight-semibold);
 	--sticker-padding-inline: var(--space-2);
 	--sticker-padding-block: var(--space-05);
 	--sticker-gap: var(--space-1);

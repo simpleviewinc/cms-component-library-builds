@@ -6,7 +6,7 @@ import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import TagList from '../../TagList';
-import Difficulty from '../../Difficulty';
+import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
 import styles from '../Postcard.module.css';
 
@@ -47,7 +47,7 @@ const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 				<div className={styles['postcard-inner']}>
 					<div className={styles.details}>
 						{!!data.difficulty && (
-							<Difficulty
+							<DifficultySticker
 								className={
 									styles['postcard-difficulty']
 								}
