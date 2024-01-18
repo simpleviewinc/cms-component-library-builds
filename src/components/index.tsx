@@ -61,6 +61,9 @@ export * from './LightboxSlider';
 export { default as LightboxVideo } from './LightboxVideo';
 export * from './LightboxVideo';
 
+export { default as LineClamp } from './LineClamp';
+export * from './LineClamp';
+
 export { default as Link } from './Link';
 export * from './Link';
 
