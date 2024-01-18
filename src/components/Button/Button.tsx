@@ -8,8 +8,21 @@ import {
 	LinkButtonSizes,
 } from '../../types/link-button';
 import ErrorBoundary from '../ErrorBoundary';
+import { IconSizeOption } from '../Icon/Icon';
 
 // TODO: Add support for tracking events
+
+type ButtonIconSizeMap = {
+	[key in keyof typeof LinkButtonSizes]: IconSizeOption;
+};
+
+const buttonIconSizeMap: ButtonIconSizeMap = {
+	small: 'sm',
+	medium: 'sm',
+	large: 'md',
+	xlarge: 'md',
+	xxlarge: 'lg',
+};
 
 export type ButtonProps = {
 	/**
@@ -76,6 +89,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			cssModules: [styles],
 		});
 
+		const iconSize: IconSizeOption =
+			buttonIconSizeMap?.[size] || 'md';
+
 		return (
 			<ErrorBoundary name='Button'>
 				<button
@@ -95,7 +111,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 									? 'inherit'
 									: 'fixed'
 							}
-							iconSize='custom'
+							iconSize={iconSize}
 						/>
 					)}
 					{children && <span>{children}</span>}
@@ -109,7 +125,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 									? 'inherit'
 									: 'fixed'
 							}
-							iconSize='custom'
+							iconSize={iconSize}
 						/>
 					)}
 				</button>

@@ -175,10 +175,6 @@
 	border: none;
 }
 
-:where(.btn svg.icon, .link svg.icon) {
-	font-size: inherit;
-}
-
 :where(
 		.btn:not(.btn-link, .btn-inherit).btn-small,
 		.link:not(.btn-link, .btn-inherit).btn-small
