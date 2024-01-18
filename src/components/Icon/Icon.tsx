@@ -37,15 +37,15 @@ export enum IconPrefixes {
 	'sharp' = 'fass',
 }
 
-export enum IconSize {
-	'xs' = '0.75rem',
-	'sm' = '1rem',
-	'md' = '1.25rem',
-	'lg' = '1.5rem',
-	'xl' = '1.75rem',
-	'2xl' = '2.25rem',
+export enum IconSizes {
+	'xs' = '0.625rem',
+	'sm' = '0.875rem',
+	'md' = '1.125rem',
+	'lg' = '1.375rem',
+	'xl' = '1.625rem',
+	'2xl' = '2.125rem',
 }
-export type IconSizeOption = keyof typeof IconSize | 'custom';
+export type IconSizeOption = keyof typeof IconSizes | 'custom';
 
 export type IconProps = {
 	/**
@@ -99,19 +99,31 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	const iconDef: IconDefinition = findIconDefinition(iconLook);
 
 	const size =
-		iconSize === 'custom' ? `${customSize}rem` : IconSize[iconSize];
-	const widthStyle = widthType === 'fixed';
+		iconSize === 'custom'
+			? `${customSize}rem`
+			: IconSizes[iconSize];
+	const isFixedWidth = widthType === 'fixed';
+
+	const fixedSize = `calc(${size} + 2px)`;
+	const wrapperStyles = {
+		width: isFixedWidth ? fixedSize : 'inherit',
+		height: isFixedWidth ? fixedSize : 'inherit',
+	};
 
 	return (
 		<ErrorBoundary name='Icon'>
-			<FontAwesomeIcon
-				ref={ref}
-				icon={iconDef}
-				style={{ fontSize: size }}
-				fixedWidth={widthStyle}
+			<div
 				className={classes}
-				{...props}
-			/>
+				style={wrapperStyles}
+			>
+				<FontAwesomeIcon
+					ref={ref}
+					icon={iconDef}
+					style={{ fontSize: size }}
+					fixedWidth={false}
+					{...props}
+				/>
+			</div>
 		</ErrorBoundary>
 	);
 });

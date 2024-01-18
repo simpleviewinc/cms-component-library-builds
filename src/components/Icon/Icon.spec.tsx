@@ -152,7 +152,7 @@ describe('Icon', () => {
 		).toBeTruthy();
 	});
 
-	it('should apply the fa-fw className when width is fixed', () => {
+	it('should render fixed width icons at fixed widths', () => {
 		// Arrange
 		const options: IconProps = {
 			name: 'game-console-handheld',
@@ -166,7 +166,42 @@ describe('Icon', () => {
 				data-testid='icon-fixed'
 			/>,
 		);
-		expect(screen.getByTestId('icon-fixed')).toHaveClass('fa-fw');
+
+		const icon = screen.getByTestId('icon-fixed');
+		/* eslint-disable testing-library/no-node-access */
+		expect(icon?.parentElement).toHaveStyle(
+			'width: calc(1.125rem + 2px)',
+		);
+		expect(icon?.parentElement).toHaveStyle(
+			'height: calc(1.125rem + 2px)',
+		);
+		/* eslint-enable testing-library/no-node-access */
+	});
+
+	it('should render inherit width icons at inherit widths', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'thin',
+			widthType: 'inherit',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-fixed'
+			/>,
+		);
+
+		const icon = screen.getByTestId('icon-fixed');
+		/* eslint-disable testing-library/no-node-access */
+		expect(icon?.parentElement).not.toHaveStyle(
+			'width: calc(1.125rem + 2px)',
+		);
+		expect(icon?.parentElement).not.toHaveStyle(
+			'height: calc(1.125rem + 2px)',
+		);
+		/* eslint-enable testing-library/no-node-access */
 	});
 
 	it('should not contain the fa-fw className when width is inherit', () => {
