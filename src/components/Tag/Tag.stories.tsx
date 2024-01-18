@@ -27,8 +27,8 @@ TagWithLink.args = {
 	variant: 'tag',
 };
 
-export const Sticker = Template.bind({});
-Sticker.args = {
+export const StickerTag = Template.bind({});
+StickerTag.args = {
 	title: 'Sticker w/o link',
 	variant: 'sticker',
 };

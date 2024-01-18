@@ -101,6 +101,9 @@ export * from './SlideMedia';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
+export { default as Sticker } from './Sticker';
+export * from './Sticker';
+
 export { default as Tag } from './Tag';
 export * from './Tag';
 
