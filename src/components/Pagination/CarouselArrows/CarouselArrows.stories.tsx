@@ -119,3 +119,21 @@ export const FunctioningWithDots = FunctionalTemplate.bind({});
 FunctioningWithDots.args = {
 	size: 'small',
 };
+
+FunctioningWithDots.argTypes = {
+	isNextDisabled: {
+		table: {
+			disable: true
+		}
+	},
+	isPrevDisabled: {
+		table: {
+			disable: true
+		}
+	},
+	onButtonClick: {
+		table: {
+			disable: true
+		}
+	},
+};
