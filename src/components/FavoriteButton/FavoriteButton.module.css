@@ -1,0 +1,22 @@
+:where(.favorite-button) {
+	border: 0;
+	border-radius: var(--radius-full);
+	padding: 6.5px 6px;
+	margin: 0;
+	width: 2rem;
+	height: 2rem;
+	color: var(--base-white);
+	background: rgba(0, 0, 0, 0.5);
+	backdrop-filter: var(--backdrop-blur-sm);
+	-webkit-backdrop-filter: var(--backdrop-blur-sm);
+}
+
+:where(.favorite-button.favorite) {
+	color: var(--error-500);
+}
+
+@media (hover: hover) {
+	:where(.favorite-button:hover) {
+		background: rgba(0, 0, 0, 0.7);
+	}
+}
