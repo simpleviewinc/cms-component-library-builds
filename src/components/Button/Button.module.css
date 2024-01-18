@@ -1,68 +1,163 @@
 :where(.btn, .link) {
-	/* tbd */
-	--inline-padding-default: 20px;
-	--block-padding-default: 12px;
-	--font-size-default: 1rem;
-	--icon-gap: 16px;
-	--border-radius: 4px;
+	--font-family: var(--font-brand-body);
+	--icon-gap: var(--space-1);
+	--border-radius: 8px;
+	--text-decoration: none;
+	--text-decoration-link: none;
+	--border-width: 1px;
 
 	display: inline-flex;
 	gap: var(--icon-gap);
 	align-items: center;
 	margin: 0;
 	padding-inline: var(--inline-padding);
-	padding-block: var(--block-padding);
+	padding-block: calc(var(--block-padding) - var(--border-width));
+	font-family: var(--font-family);
 	font-size: var(--font-size);
-	text-decoration: none;
-	border: none;
+	line-height: var(--line-height);
+	font-weight: var(--font-weight);
+	text-decoration: var(--text-decoration);
+	border: var(--border-width) solid var(--border-color);
 	border-radius: var(--border-radius);
 	background-color: var(--bg-color);
+	color: var(--text-color);
 	cursor: pointer;
+	box-shadow: var(--box-shadow, none);
+	transition: color 200ms linear, background-color 200ms linear;
 }
 
-:where(.btn, .link),
-:where(.link):visited {
-	color: var(--text-color);
+:where(.btn.icon-btn, .link.icon-btn) {
+	padding-block: var(--block-padding);
+}
+
+:where(.btn, .link) span {
+	text-decoration: var(--text-decoration-link, inherit);
+	line-height: inherit;
+	font-size: inherit;
 }
 
 :where(.btn.btn-primary, .link.btn-primary) {
-	/* tbd */
-	--text-color: white;
-	--text-color-hover: white;
-	--bg-color: blue;
-	--bg-color-hover: darkblue;
+	--text-color: var(--base-white);
+	--text-color-hover: var(--base-white);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--base-white);
+	--bg-color: var(--brand-600);
+	--bg-color-hover: var(--brand-700);
+	--bg-color-disabled: var(--gray-100);
+	--bg-color-active: var(--brand-800);
+	--border-color: var(--brand-600);
+	--border-focus: var(--brand-600);
+	--border-hover: var(--brand-700);
+	--border-disabled: var(--gray-200);
+	--border-active: var(--brand-700);
+	--focus: var(--ring-brand);
+	--box-shadow: var(--shadow-xs);
+}
+
+:where(.btn.btn-secondary-gray, .link.btn-secondary-gray) {
+	--text-color: var(--gray-700);
+	--text-color-hover: var(--gray-800);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--brand-700);
+	--bg-color: var(--base-white);
+	--bg-color-hover: var(--gray-100);
+	--bg-color-disabled: var(--base-white);
+	--bg-color-active: var(--brand-50);
+	--border-color: var(--gray-300);
+	--border-focus: var(--gray-300);
+	--border-hover: var(--gray-300);
+	--border-disabled: var(--gray-200);
+	--border-active: var(--brand-400);
+	--focus: var(--ring-gray);
+	--box-shadow: var(--shadow-xs);
 }
 
 :where(.btn.btn-secondary, .link.btn-secondary) {
-	/* tbd */
-	--text-color: white;
-	--text-color-hover: white;
-	--bg-color: red;
-	--bg-color-hover: darkred;
+	--text-color: var(--brand-700);
+	--text-color-hover: var(--brand-800);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--brand-800);
+	--bg-color: var(--base-white);
+	--bg-color-hover: var(--brand-50);
+	--bg-color-disabled: var(--base-white);
+	--bg-color-active: var(--brand-100);
+	--border-color: var(--brand-400);
+	--border-focus: var(--brand-400);
+	--border-hover: var(--brand-400);
+	--border-disabled: var(--gray-200);
+	--border-active: var(--brand-400);
+	--focus: var(--ring-brand);
+	--box-shadow: var(--shadow-xs);
+}
+
+:where(.btn.btn-tertiary-gray, .link.btn-tertiary-gray) {
+	--text-color: var(--gray-600);
+	--text-color-hover: var(--gray-700);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--gray-700);
+	--bg-color: transparent;
+	--bg-color-hover: var(--base-white);
+	--bg-color-disabled: transparent;
+	--bg-color-active: var(--gray-50);
+	--border-color: transparent;
+	--border-focus: var(--gray-300);
+	--border-hover: var(--gray-300);
+	--border-disabled: transparent;
+	--border-active: var(--gray-300);
+	--focus: var(--ring-gray);
 }
 
 :where(.btn.btn-tertiary, .link.btn-tertiary) {
-	/* tbd */
-	--text-color: black;
-	--text-color-hover: black;
+	--text-color: var(--brand-700);
+	--text-color-hover: var(--brand-800);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--brand-800);
 	--bg-color: transparent;
-	--bg-color-hover: rgb(0 0 0 / 10%);
+	--bg-color-hover: var(--brand-50);
+	--bg-color-focus: var(--brand-50);
+	--bg-color-disabled: transparent;
+	--bg-color-active: var(--brand-100);
+	--border-color: transparent;
+	--border-focus: transparent;
+	--border-hover: transparent;
+	--border-disabled: transparent;
+	--border-active: transparent;
+	--focus: var(--ring-brand);
 }
 
 :where(.btn.btn-link, .link.btn-link) {
-	/* tbd */
-	--text-color: black;
-	--text-color-hover: blue;
+	--text-color: var(--brand-700);
+	--text-color-hover: var(--brand-800);
+	--text-color-focus: var(--brand-800);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--brand-900);
 	--bg-color: transparent;
 	--bg-color-hover: transparent;
+	--bg-color-active: transparent;
+	--bg-color-focus: var(--base-white);
+	--border-color: transparent;
+	--border-focus: var(--brand-400);
+	--border-hover: transparent;
+	--border-disabled: transparent;
+	--border-active: transparent;
+	--focus: var(--ring-brand);
+	--icon-gap: 0.375rem;
 
-	display: inline;
-	text-decoration: underline;
+	padding-inline: 0;
+	padding-block: 0;
 	border: none;
 }
 
+:where(.btn.btn-link.gray, .link.btn-link.gray) {
+	--text-color: var(--gray-600);
+	--text-color-hover: var(--gray-700);
+	--text-color-focus: var(--gray-700);
+	--text-color-active: var(--gray-900);
+	--border-focus: var(--gray-300);
+	--focus: var(--ring-gray);
+}
+
 :where(.btn.btn-inherit, .link.btn-inherit) {
-	/* tbd */
 	--bg-color: inherit;
 
 	display: inline;
@@ -80,14 +175,41 @@
 	border: none;
 }
 
+:where(.btn svg.icon, .link svg.icon) {
+	font-size: inherit;
+}
+
 :where(
 		.btn:not(.btn-link, .btn-inherit).btn-small,
 		.link:not(.btn-link, .btn-inherit).btn-small
 	) {
-	/* tbd */
-	--inline-padding: calc(var(--inline-padding-default) / 2);
-	--block-padding: calc(var(--block-padding-default) / 2);
-	--font-size: calc(var(--font-size-default) * 0.8);
+	--inline-padding: var(--space-3);
+	--block-padding: var(--space-2);
+	--icon-gap: var(--space-1);
+	--font-size: var(--font-size-text-sm);
+	--line-height: var(--font-lineheight-text-sm);
+	--font-weight: var(--font-weight-semibold);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-small.icon-btn,
+		.link:not(.btn-link, .btn-inherit).btn-small.icon-btn
+	) {
+	--inline-padding: var(--space-2);
+	--block-padding: var(--space-2);
+	--icon-gap: var(--space-0);
+}
+
+:where(
+		.btn:not(.btn-inherit).btn-small.btn-tertiary,
+		.btn:not(.btn-inherit).btn-small.btn-link,
+		.link:not(.btn-inherit).btn-small.btn-tertiary,
+		.link:not(.btn-inherit).btn-small.btn-link,
+
+	) {
+	--font-size: var(--font-size-text-sm);
+	--line-height: var(--font-lineheight-text-sm);
+	--font-weight: var(--font-weight-medium);
 }
 
 :where(
@@ -102,20 +224,132 @@
 		.btn:not(.btn-link, .btn-inherit).btn-medium,
 		.link:not(.btn-link, .btn-inherit).btn-medium
 	) {
-	/* tbd */
-	--inline-padding: var(--inline-padding-default);
-	--block-padding: var(--block-padding-default);
-	--font-size: var(--font-size-default);
+	--inline-padding: 0.875rem;
+	--block-padding: 0.625rem;
+	--icon-gap: var(--space-1);
+	--font-size: var(--font-size-text-sm);
+	--line-height: var(--font-lineheight-text-sm);
+	--font-weight: var(--font-weight-semibold);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-medium.icon-btn,
+		.link:not(.btn-link, .btn-inherit).btn-medium.icon-btn
+	) {
+	--inline-padding: 0.625rem;
+	--block-padding: 0.625rem;
+	--icon-gap: var(--space-0);
+}
+
+:where(
+		.btn:not(.btn-inherit).btn-medium.btn-tertiary,
+		.btn:not(.btn-inherit).btn-medium.btn-link,
+		.link:not(.btn-inherit).btn-medium.btn-tertiary,
+		.link:not(.btn-inherit).btn-medium.btn-link,
+
+	) {
+	--font-size: var(--font-size-text-sm);
+	--line-height: var(--font-lineheight-text-sm);
+	--font-weight: var(--font-weight-semibold);
 }
 
 :where(
 		.btn:not(.btn-link, .btn-inherit).btn-large,
 		.link:not(.btn-link, .btn-inherit).btn-large
 	) {
-	/* tbd */
-	--inline-padding: calc(var(--inline-padding-default) * 2);
-	--block-padding: calc(var(--block-padding-default) * 2);
-	--font-size: calc(var(--font-size-default) * 1.2);
+	--inline-padding: 1rem;
+	--block-padding: 0.625rem;
+	--icon-gap: 0.375rem;
+	--font-size: var(--font-size-text-md);
+	--line-height: var(--font-lineheight-text-md);
+	--font-weight: var(--font-weight-medium);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-large.icon-btn,
+		.link:not(.btn-link, .btn-inherit).btn-large.icon-btn
+	) {
+	--inline-padding: var(--space-3);
+	--block-padding: var(--space-3);
+	--icon-gap: var(--space-0);
+}
+
+:where(
+		.btn:not(.btn-inherit).btn-large.btn-tertiary,
+		.btn:not(.btn-inherit).btn-large.btn-link,
+		.link:not(.btn-inherit).btn-large.btn-tertiary,
+		.link:not(.btn-inherit).btn-large.btn-link,
+
+	) {
+	--font-size: var(--font-size-text-md);
+	--line-height: var(--font-lineheight-text-md);
+	--font-weight: var(--font-weight-semibold);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-xlarge,
+		.link:not(.btn-link, .btn-inherit).btn-xlarge
+	) {
+	--inline-padding: 1.125rem;
+	--block-padding: var(--space-3);
+	--icon-gap: 0.375rem;
+	--font-size: var(--font-size-text-md);
+	--line-height: var(--font-lineheight-text-md);
+	--font-weight: var(--font-weight-medium);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-xlarge.icon-btn,
+		.link:not(.btn-link, .btn-inherit).btn-xlarge.icon-btn
+	) {
+	--inline-padding: 0.875rem;
+	--block-padding: 0.875rem;
+	--icon-gap: var(--space-0);
+}
+
+:where(
+		.btn:not(.btn-inherit).btn-xlarge.btn-tertiary,
+		.btn:not(.btn-inherit).btn-xlarge.btn-link,
+		.link:not(.btn-inherit).btn-xlarge.btn-tertiary,
+		.link:not(.btn-inherit).btn-xlarge.btn-link,
+
+	) {
+	--font-size: var(--font-size-text-md);
+	--line-height: var(--font-lineheight-text-md);
+	--font-weight: var(--font-weight-semibold);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-2xlarge,
+		.link:not(.btn-link, .btn-inherit).btn-2xlarge
+	) {
+	--inline-padding: 1.375rem;
+	--block-padding: var(--space-4);
+	--icon-gap: var(--space-2);
+	--font-size: var(--font-size-text-lg);
+	--line-height: var(--font-lineheight-text-lg);
+	--font-weight: var(--font-weight-medium);
+}
+
+:where(
+		.btn:not(.btn-link, .btn-inherit).btn-2xlarge.icon-btn,
+		.link:not(.btn-link, .btn-inherit).btn-2xlarge.icon-btn
+	) {
+	--inline-padding: var(--space-4);
+	--block-padding: var(--space-4);
+	--icon-gap: var(--space-0);
+}
+
+:where(
+		.btn:not(.btn-inherit).btn-2xlarge.btn-tertiary,
+		.btn:not(.btn-inherit).btn-2xlarge.btn-link,
+		.link:not(.btn-inherit).btn-2xlarge.btn-tertiary,
+		.link:not(.btn-inherit).btn-2xlarge.btn-link,
+
+	) {
+	--font-size: var(--font-size-text-lg);
+	--line-height: var(--font-lineheight-text-lg);
+	--font-weight: var(--font-weight-semibold);
 }
 
 :where(
@@ -124,9 +358,10 @@
 		.link[disabled],
 		.link[aria-disabled='true']
 	) {
-	/* tbd */
-	opacity: 50%;
 	cursor: not-allowed;
+	--bg-color: var(--bg-color-disabled);
+	--text-color: var(--text-color-disabled);
+	--border-color: var(--border-disabled);
 }
 
 :where(
@@ -141,9 +376,26 @@
 				[aria-disabled='true']
 			)[aria-pressed='true']
 	) {
-	/* tbd */
-	--bg-color: var(--bg-color-hover);
-	--text-color: var(--text-color-hover);
+	--bg-color: var(--bg-color-active);
+	--text-color: var(--text-color-active);
+	--border-color: var(--border-active);
+}
+
+:where(
+		.btn-link:not([disabled], [aria-disabled='true']):active span,
+		.btn-link:not(
+				[disabled],
+				[aria-disabled='true']
+			)[aria-pressed='true']
+			span,
+		.link:not([disabled], [aria-disabled='true']):active span,
+		.link:not(
+				[disabled],
+				[aria-disabled='true']
+			)[aria-pressed='true']
+			span
+	) {
+	--text-decoration-link: underline;
 }
 
 :where(
@@ -152,9 +404,10 @@
 		.link:focus-visible,
 		.link.btn-focus-visible
 	) {
-	/* tbd */
-	outline-offset: 2px;
-	outline: 2px solid black;
+	outline: var(--focus);
+	background-color: var(--bg-color-focus, var(--bg-color, inherit));
+	color: var(--text-color-focus, var(--text-color, inherit));
+	border-color: var(--border-focus, var(--border, inherit));
 }
 
 @media (hover: hover) {
@@ -164,8 +417,27 @@
 			.link:not([disabled], [aria-disabled='true']):hover,
 			.link:not([disabled], [aria-disabled='true']).btn-hover
 		) {
-		/* tbd */
 		--bg-color: var(--bg-color-hover);
 		--text-color: var(--text-color-hover);
+		--border-color: var(--border-hover);
+	}
+
+	:where(
+			.btn:not([disabled], [aria-disabled='true']).btn-link:hover
+				span,
+			.btn:not(
+					[disabled],
+					[aria-disabled='true']
+				).btn-link.btn-hover
+				span,
+			.link:not([disabled], [aria-disabled='true']).btn-link:hover
+				span,
+			.link:not(
+					[disabled],
+					[aria-disabled='true']
+				).btn-link.btn-hover
+				span
+		) {
+		--text-decoration-link: underline;
 	}
 }
