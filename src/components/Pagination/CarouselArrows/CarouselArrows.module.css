@@ -15,9 +15,12 @@
 	color: var(--gray-950);
 }
 
+:where(.carousel-arrows button svg, .carousel-arrows button div) {
+	pointer-events: none;
+}
+
 :where(.carousel-arrows button svg) {
 	width: var(--space-4);
-	pointer-events: none;
 }
 
 :where(.carousel-arrows.small button) {
