@@ -153,12 +153,10 @@ describe('Accordion', () => {
 		);
 		const tab = screen.getByTestId('test-accordion-tab-1');
 		const openIcon = tab.querySelector(
-			`.${styles['open-icon']}`,
+			`.${styles['open-icon']} svg`,
 		) as HTMLElement;
-		const openIconIsGameBoy =
-			openIcon?.getAttribute('data-icon') === iconName;
 
-		expect(openIconIsGameBoy).toBeTruthy();
+		expect(openIcon?.getAttribute('data-icon')).toBe(iconName);
 	});
 
 	it('should not have any testable a11y violations', async () => {

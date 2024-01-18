@@ -35,7 +35,7 @@
 		"lint": "eslint --ignore-path .gitignore --fix . --ext ts --ext tsx",
 		"prettier": "prettier --write src",
 		"copyCssModules": "copyfiles -u 1 src/**/*.module.css dist/ && copyfiles -u 1 src/styles/*.css dist/",
-		"clean": "rimraf dist/* tsconfig.dist.tsbuildinfo",
+		"clean": "rimraf --glob dist/* tsconfig.dist.tsbuildinfo",
 		"prebuild": "npm run clean",
 		"build": "tsc --build tsconfig.dist.json",
 		"postbuild": "npm run copyCssModules",
