@@ -123,17 +123,17 @@ FunctioningWithDots.args = {
 FunctioningWithDots.argTypes = {
 	isNextDisabled: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 	isPrevDisabled: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 	onButtonClick: {
 		table: {
-			disable: true
-		}
+			disable: true,
+		},
 	},
 };
