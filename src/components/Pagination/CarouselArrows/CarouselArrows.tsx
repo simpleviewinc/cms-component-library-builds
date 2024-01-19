@@ -1,0 +1,126 @@
+import React, { forwardRef } from 'react';
+import Icon, { IconProps } from '../../Icon';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
+import styles from './CarouselArrows.module.css';
+import ErrorBoundary from '../../ErrorBoundary';
+
+export type CarouselArrowsProps = {
+	/**
+	 * Sets the visual size of the button.
+	 */
+	size?: 'small' | 'large';
+	/**
+	 * Takes an HTML element or React Element that renders out an icon in the `previous` button.
+	 */
+	prevIcon?: IconProps;
+	/**
+	 * Takes an HTML element or React Element that renders out an icon in the `next` button.
+	 */
+	nextIcon?: IconProps;
+	/**
+	 * Indicates whether the previous button should be disabled.
+	 */
+	isPrevDisabled?: boolean;
+	/**
+	 * Indicates whether the next button should be disabled.
+	 */
+	isNextDisabled?: boolean;
+	/**
+	 * Function to be called when the previous/next buttons are clicked.
+	 */
+	onButtonClick: (dir: string) => void;
+} & SVComponent;
+
+/**
+ * The slide pagination component is used to add previous and next buttons to an array of viewable data such as slides.
+ * This component does not house logic and is just a navigaton piece with a function that will return either a `prev` or `next` string depending on the button clicked.
+ */
+const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
+	function CarouselArrows(
+		{
+			className = '',
+			size = 'small',
+			prevIcon = {
+				name: 'angle-left',
+				appearance: 'solid',
+				widthType: 'inherit',
+				iconSize: 'sm',
+			},
+			nextIcon = {
+				name: 'angle-right',
+				appearance: 'solid',
+				widthType: 'inherit',
+				iconSize: 'sm',
+			},
+			isPrevDisabled,
+			isNextDisabled,
+			onButtonClick,
+			...props
+		},
+		forwardedRef,
+	) {
+		const classes = getClasses({
+			classes: [
+				'carousel-arrows',
+				size,
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
+
+		const handleButtonClick = (
+			e: React.MouseEvent<HTMLButtonElement>,
+		) => {
+			const buttonTarget = e.target as HTMLButtonElement;
+			if (
+				buttonTarget.dataset.btnDirection === 'next' ||
+				buttonTarget.dataset.btnDirection === 'prev'
+			) {
+				onButtonClick(buttonTarget.dataset.btnDirection);
+			}
+		};
+		return (
+			<ErrorBoundary name='CarouselArrows'>
+				<div
+					ref={forwardedRef}
+					className={classes}
+					{...props}
+				>
+					<button
+						className={styles['previous-button']}
+						aria-label='Previous Slide'
+						data-btn-direction='prev'
+						disabled={isPrevDisabled}
+						onClick={(e) => handleButtonClick(e)}
+					>
+						<Icon
+							className={styles['previous-icon']}
+							name={prevIcon.name}
+							appearance={prevIcon.appearance}
+							widthType={prevIcon.widthType}
+							iconSize={prevIcon.iconSize}
+						/>
+					</button>
+					<button
+						className={styles['next-button']}
+						aria-label='Next Slide'
+						data-btn-direction='next'
+						disabled={isNextDisabled}
+						onClick={(e) => handleButtonClick(e)}
+					>
+						<Icon
+							className={styles['next-icon']}
+							name={nextIcon.name}
+							appearance={nextIcon.appearance}
+							widthType={nextIcon.widthType}
+							iconSize={nextIcon.iconSize}
+						/>
+					</button>
+				</div>
+			</ErrorBoundary>
+		);
+	},
+);
+
+export default CarouselArrows;

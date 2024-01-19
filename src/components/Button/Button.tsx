@@ -8,8 +8,21 @@ import {
 	LinkButtonSizes,
 } from '../../types/link-button';
 import ErrorBoundary from '../ErrorBoundary';
+import { IconSizeOption } from '../Icon/Icon';
 
 // TODO: Add support for tracking events
+
+type ButtonIconSizeMap = {
+	[key in keyof typeof LinkButtonSizes]: IconSizeOption;
+};
+
+const buttonIconSizeMap: ButtonIconSizeMap = {
+	small: 'sm',
+	medium: 'sm',
+	large: 'md',
+	xlarge: 'md',
+	xxlarge: 'lg',
+};
 
 export type ButtonProps = {
 	/**
@@ -30,6 +43,14 @@ export type ButtonProps = {
 	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
 	 */
 	endIcon?: IconProps;
+	/**
+	 * Sets the button type.
+	 */
+	buttonType?: 'submit' | 'button' | 'reset';
+	/**
+	 * Sets the aria-label if there is no children content and only an icon in the button.
+	 */
+	label?: string;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -43,6 +64,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			className = '',
 			size = 'medium',
 			variant = 'primary',
+			label,
+			buttonType = 'button',
 			startIcon,
 			endIcon,
 			...props
@@ -50,37 +73,59 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		ref,
 	) {
 		const variantClass = LinkButtonStyleVariants[variant];
+		const isGray = variant === 'linkGray' ? 'gray' : '';
+		const isIconOnlyButton =
+			children === undefined ? 'icon-btn' : '';
 		const sizeClass = LinkButtonSizes[size];
 		const classes = getClasses({
 			classes: [
 				'btn',
 				variantClass,
+				isGray,
+				isIconOnlyButton,
 				sizeClass,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
 
+		const iconSize: IconSizeOption =
+			buttonIconSizeMap?.[size] || 'md';
+
 		return (
 			<ErrorBoundary name='Button'>
 				<button
 					ref={ref}
 					className={classes}
+					type={buttonType}
+					aria-label={label && label}
 					{...props}
 				>
 					{startIcon && (
 						<Icon
+							className={styles.icon}
 							name={startIcon.name}
 							appearance={startIcon.appearance}
-							widthType='inherit'
+							widthType={
+								children !== undefined
+									? 'inherit'
+									: 'fixed'
+							}
+							iconSize={iconSize}
 						/>
 					)}
-					<span>{children}</span>
+					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
+							className={styles.icon}
 							name={endIcon.name}
 							appearance={endIcon.appearance}
-							widthType='inherit'
+							widthType={
+								children !== undefined
+									? 'inherit'
+									: 'fixed'
+							}
+							iconSize={iconSize}
 						/>
 					)}
 				</button>

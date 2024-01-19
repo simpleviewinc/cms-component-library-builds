@@ -7,6 +7,12 @@
 
 export * from './Accordion';
 
+export { default as ActiveSlideIndicator } from './Pagination/ActiveSlideIndicator';
+export * from './Pagination/ActiveSlideIndicator';
+
+export { default as PlayButton } from './PlayButton';
+export * from './PlayButton';
+
 export { default as Bullet } from './Bullet';
 export * from './Bullet';
 
@@ -15,6 +21,9 @@ export * from './Button';
 
 export { default as Card } from './Card';
 export * from './Card';
+
+export { default as CarouselArrows } from './Pagination/CarouselArrows';
+export * from './Pagination/CarouselArrows';
 
 export { default as Cover } from './Cover';
 export * from './Cover';
@@ -58,10 +67,16 @@ export * from './LightboxSlider';
 export { default as LightboxVideo } from './LightboxVideo';
 export * from './LightboxVideo';
 
+export { default as LineClamp } from './LineClamp';
+export * from './LineClamp';
+
 export { default as Link } from './Link';
 export * from './Link';
 
 export * from './List';
+
+export { default as FavoriteButton } from './FavoriteButton';
+export * from './FavoriteButton';
 
 export { default as Map } from './Map';
 export * from './Map';
@@ -94,6 +109,9 @@ export * from './SlideMedia';
 
 export { default as Slider } from './Slider';
 export * from './Slider';
+
+export { default as Sticker } from './Sticker';
+export * from './Sticker';
 
 export { default as Tag } from './Tag';
 export * from './Tag';

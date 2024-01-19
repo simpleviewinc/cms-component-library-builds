@@ -1,58 +1,19 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
-import Icon from './Icon';
+import { Meta, StoryFn } from '@storybook/react';
+import IconComponent, { IconSizes } from './Icon';
 import Button from '../Button';
+
+import styles from './Icon.stories.module.css';
 
 export default {
 	title: 'Universal Styles/Icon',
-	component: Icon,
-} as ComponentMeta<typeof Icon>;
+	component: IconComponent,
+} as Meta<typeof IconComponent>;
 
-const FoundationsTemplate: ComponentStory<typeof Icon> = (args) => (
-	<div
-		style={{
-			display: 'grid',
-			gridTemplateColumns: '100px 1fr',
-			rowGap: '8px',
-		}}
-	>
-		<span>Fixed</span>
-		<div>
-			<Icon
-				widthType='fixed'
-				{...args}
-			/>
-		</div>
-		<span>Inherit</span>
-		<div>
-			<Icon
-				widthType='inherit'
-				{...args}
-			/>
-		</div>
-	</div>
+export const Icon: StoryFn<typeof IconComponent> = (args) => (
+	<IconComponent {...args} />
 );
-
-export const Icons = FoundationsTemplate.bind({});
-Icons.args = {
-	name: 'chevron-right',
-	appearance: 'sharp',
-	iconSize: 'md',
-};
-Icons.argTypes = {
-	widthType: {
-		table: {
-			disable: true,
-		},
-	},
-};
-
-const Template: ComponentStory<typeof Icon> = (args) => (
-	<Icon {...args} />
-);
-
-export const SingleIcon = Template.bind({});
-SingleIcon.args = {
+Icon.args = {
 	name: 'playstation',
 	appearance: 'brands',
 	iconSize: 'custom',
@@ -60,30 +21,66 @@ SingleIcon.args = {
 	widthType: 'fixed',
 };
 
-export const FixedAndInheritVariantUseCases: ComponentStory<
-	typeof Icon
+const sizeOptions: (keyof typeof IconSizes)[] = [
+	'xs',
+	'sm',
+	'md',
+	'lg',
+	'xl',
+	'2xl',
+];
+const widthTypeOptions: ('inherit' | 'fixed')[] = ['inherit', 'fixed'];
+export const Sizes: StoryFn<typeof IconComponent> = () => (
+	<>
+		<table className={styles.sizes}>
+			<thead>
+				<tr>
+					<th>Width Type</th>
+					{sizeOptions.map((size) => (
+						<th key={size}>{size.toUpperCase()}</th>
+					))}
+				</tr>
+			</thead>
+			<tbody>
+				{widthTypeOptions.map((widthType) => (
+					<tr key={widthType}>
+						<td>
+							{widthType.charAt(0).toUpperCase() +
+								widthType.slice(1)}
+						</td>
+						{sizeOptions.map((size) => (
+							<td key={size}>
+								<IconComponent
+									widthType={widthType}
+									iconSize={size}
+									name='caret-right'
+									appearance='regular'
+								/>
+							</td>
+						))}
+					</tr>
+				))}
+			</tbody>
+		</table>
+		<p>
+			<span className={styles['legend-box']} />: Container Size
+		</p>
+		<p>
+			<span className={styles['legend-icon']} />: Icon Size
+		</p>
+	</>
+);
+
+export const FixedAndInheritVariantUseCases: StoryFn<
+	typeof IconComponent
 > = () => (
-	<div>
+	<div className={styles.uses}>
 		<h6>Inherit (preferred) for buttons</h6>
-		<div
-			style={{
-				display: 'flex',
-				flexWrap: 'wrap',
-				gap: '8px',
-				marginBottom: '16px',
-			}}
-		>
+		<div className={styles['button-group']}>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					xsmall
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='inherit'
 						iconSize='xs'
@@ -91,16 +88,9 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 				</span>
 			</Button>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					small
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='inherit'
 						iconSize='sm'
@@ -108,16 +98,9 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 				</span>
 			</Button>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					medium
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='inherit'
 						iconSize='md'
@@ -126,25 +109,11 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 			</Button>
 		</div>
 		<h6>Fixed</h6>
-		<div
-			style={{
-				display: 'flex',
-				flexWrap: 'wrap',
-				gap: '8px',
-				marginBottom: '16px',
-			}}
-		>
+		<div className={styles['button-group']}>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					xsmall
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='fixed'
 						iconSize='xs'
@@ -152,16 +121,9 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 				</span>
 			</Button>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					small
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='fixed'
 						iconSize='sm'
@@ -169,16 +131,9 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 				</span>
 			</Button>
 			<Button>
-				<span
-					style={{
-						display: 'flex',
-						alignItems: 'center',
-						justifyContent: 'center',
-						gap: '10px',
-					}}
-				>
+				<span>
 					medium
-					<Icon
+					<IconComponent
 						name='caret-right'
 						widthType='fixed'
 						iconSize='md'
@@ -187,33 +142,33 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 			</Button>
 		</div>
 		<h6>Inherit</h6>
-		<ul style={{ listStyle: 'none', marginBottom: '16px' }}>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+		<ul className={styles.list}>
+			<li>
+				<IconComponent
 					name='caret-right'
 					widthType='inherit'
 					iconSize='md'
 				/>
 				Inherit Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='arrow-right'
 					widthType='inherit'
 					iconSize='md'
 				/>
 				Inherit Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='chevron-right'
 					widthType='inherit'
 					iconSize='md'
 				/>
 				Inherit Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='right'
 					widthType='inherit'
 					iconSize='md'
@@ -222,33 +177,33 @@ export const FixedAndInheritVariantUseCases: ComponentStory<
 			</li>
 		</ul>
 		<h6>Fixed (preferred) for lists</h6>
-		<ul style={{ listStyle: 'none', marginBottom: '16px' }}>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+		<ul className={styles.list}>
+			<li>
+				<IconComponent
 					name='caret-right'
 					widthType='fixed'
 					iconSize='md'
 				/>
 				Fixed Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='arrow-right'
 					widthType='fixed'
 					iconSize='md'
 				/>
 				Fixed Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='chevron-right'
 					widthType='fixed'
 					iconSize='md'
 				/>
 				Fixed Medium
 			</li>
-			<li style={{ display: 'flex', gap: '4px' }}>
-				<Icon
+			<li>
+				<IconComponent
 					name='right'
 					widthType='fixed'
 					iconSize='md'

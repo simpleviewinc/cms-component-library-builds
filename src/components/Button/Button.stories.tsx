@@ -8,6 +8,146 @@ export default {
 	component: Button,
 } as ComponentMeta<typeof Button>;
 
+const flexStyle: React.CSSProperties = {
+	display: 'flex',
+	gap: '20px',
+	alignItems: 'center',
+	flexWrap: 'wrap',
+};
+
+const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
+	const { variant, label } = args;
+	return (
+		<div style={{ display: 'grid', gap: '20px' }}>
+			<div style={flexStyle}>
+				<Button
+					{...args}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
+				>
+					Default
+				</Button>
+				<Button
+					{...args}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
+					className='btn-hover'
+				>
+					Hovered
+				</Button>
+				<Button
+					{...args}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
+					className='btn-focus-visible'
+				>
+					Focused
+				</Button>
+				<Button
+					{...args}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
+					disabled
+				>
+					Disabled
+				</Button>
+				<Button
+					{...args}
+					startIcon={{
+						appearance: 'regular',
+						name: 'chevron-left',
+					}}
+					endIcon={{
+						appearance: 'regular',
+						name: 'chevron-right',
+					}}
+					aria-pressed='true'
+				>
+					Active
+				</Button>
+			</div>
+			{variant !== 'linkGray' && variant !== 'link' && (
+				<div style={flexStyle}>
+					<Button
+						{...args}
+						label={label || 'Menu Button'}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
+					/>
+					<Button
+						{...args}
+						label={label || 'Menu Button'}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
+						className='btn-hover'
+					/>
+					<Button
+						{...args}
+						label={label || 'Menu Button'}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
+						className='btn-focus-visible'
+					/>
+					<Button
+						{...args}
+						label={label || 'Menu Button'}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
+						disabled
+					/>
+					<Button
+						{...args}
+						label={label || 'Menu Button'}
+						startIcon={{
+							appearance: 'regular',
+							name: 'bars',
+						}}
+						aria-pressed='true'
+					/>
+				</div>
+			)}
+		</div>
+	);
+};
+
+export const Buttons = ButtonsTemplate.bind({});
+Buttons.args = {
+	variant: 'primary',
+	size: 'small',
+};
+
 const Template: ComponentStory<typeof Button> = (args) => {
 	const { children } = args;
 	return <Button {...args}>{children}</Button>;
@@ -22,24 +162,24 @@ Standard.args = {
 
 export const Variants: ComponentStory<typeof Button> = (args) => {
 	return (
-		<div
-			style={{
-				display: 'flex',
-				gap: '20px',
-				alignItems: 'center',
-			}}
-		>
+		<div style={flexStyle}>
 			<Button
 				{...args}
 				variant='primary'
 			>
-				Primary
+				Button Primary
 			</Button>
 			<Button
 				{...args}
 				variant='secondary'
 			>
-				Secondary
+				Button Secondary
+			</Button>
+			<Button
+				{...args}
+				variant='secondaryGray'
+			>
+				Button Secondary Gray
 			</Button>
 			<Button
 				{...args}
@@ -49,15 +189,27 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 			</Button>
 			<Button
 				{...args}
+				variant='tertiaryGray'
+			>
+				Tertiary Gray
+			</Button>
+			<Button
+				{...args}
 				variant='link'
 			>
-				Link
+				Button Link
+			</Button>
+			<Button
+				{...args}
+				variant='linkGray'
+			>
+				Button Link Gray
 			</Button>
 			<Button
 				{...args}
 				variant='inherit'
 			>
-				Inherit
+				Button Inherit
 			</Button>
 		</div>
 	);
@@ -65,265 +217,37 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 
 export const Sizes: ComponentStory<typeof Button> = (args) => {
 	return (
-		<div
-			style={{
-				display: 'flex',
-				gap: '20px',
-				alignItems: 'center',
-			}}
-		>
+		<div style={flexStyle}>
 			<Button
 				{...args}
 				size='small'
 			>
-				Small
+				Button Small
 			</Button>
 			<Button
 				{...args}
 				size='medium'
 			>
-				Medium
+				Button Medium
 			</Button>
 			<Button
 				{...args}
 				size='large'
 			>
-				Large
-			</Button>
-		</div>
-	);
-};
-
-export const WithIcons: ComponentStory<typeof Button> = (args) => {
-	return (
-		<div
-			style={{
-				display: 'flex',
-				flexWrap: 'wrap',
-				gap: '20px',
-				alignItems: 'center',
-			}}
-		>
-			<Button
-				{...args}
-				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
-			>
-				Start
+				Button Large
 			</Button>
 			<Button
 				{...args}
-				endIcon={{ appearance: 'duotone', name: 'arrow-right' }}
+				size='xlarge'
 			>
-				End
+				Button X Large
 			</Button>
 			<Button
 				{...args}
-				startIcon={{ appearance: 'thin', name: 'caret-left' }}
-				endIcon={{ appearance: 'thin', name: 'caret-right' }}
+				size='xxlarge'
 			>
-				Start & End
+				Button 2X Large
 			</Button>
-			<Button
-				{...args}
-				startIcon={{ appearance: 'thin', name: 'caret-left' }}
-				endIcon={{ appearance: 'thin', name: 'caret-right' }}
-			>
-				Starting & Ending
-			</Button>
-			<Button
-				{...args}
-				startIcon={{ appearance: 'thin', name: 'caret-left' }}
-				endIcon={{ appearance: 'thin', name: 'caret-right' }}
-			>
-				VeryLongButtonTitle
-			</Button>
-		</div>
-	);
-};
-
-export const States: ComponentStory<typeof Button> = (args) => {
-	return (
-		<div style={{ display: 'grid', gap: '20px' }}>
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Button
-					{...args}
-					disabled
-				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					className='btn-hover'
-				>
-					Hovered
-				</Button>
-			</div>
-
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Button
-					{...args}
-					variant='secondary'
-					disabled
-				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='secondary'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='secondary'
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					variant='secondary'
-					className='btn-hover'
-				>
-					Hovered
-				</Button>
-			</div>
-
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Button
-					{...args}
-					variant='tertiary'
-					disabled
-				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='tertiary'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='tertiary'
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					variant='tertiary'
-					className='btn-hover'
-				>
-					Hovered
-				</Button>
-			</div>
-
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Button
-					{...args}
-					variant='link'
-					disabled
-				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='link'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='link'
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					variant='link'
-					className='btn-hover'
-				>
-					Hovered
-				</Button>
-			</div>
-
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Button
-					{...args}
-					variant='inherit'
-					disabled
-				>
-					Disabled
-				</Button>
-				<Button
-					{...args}
-					variant='inherit'
-					aria-pressed='true'
-				>
-					Active
-				</Button>
-				<Button
-					{...args}
-					variant='inherit'
-					className='btn-focus-visible'
-				>
-					Focused
-				</Button>
-				<Button
-					{...args}
-					variant='inherit'
-					className='btn-hover'
-				>
-					Hovered
-				</Button>
-			</div>
 		</div>
 	);
 };
