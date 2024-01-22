@@ -63,7 +63,6 @@ const DifficultySticker = forwardRef<HTMLSpanElement, DifficultyStickerProps>(
 						startIcon={{
 							appearance,
 							name: startIconName,
-							iconSize: 'xs'
 						}}
 					/>
 				</span>
