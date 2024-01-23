@@ -11,7 +11,7 @@ export type TextInputProps = {
 	/**
 	 * The size of the text input, does not apply to textarea or search, defaults to `sm`
 	 */
-	inputSize?: TextInputSizes;
+	variant?: TextInputSizes;
 	/**
 	 * Label for the input field, **required**
 	 */
@@ -44,7 +44,7 @@ export type TextInputProps = {
 const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 	function TextInput(
 		{
-			inputSize = 'sm',
+			variant = 'sm',
 			name = `input-${Math.random()}`,
 			label = '',
 			hint,
@@ -57,7 +57,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 		const classes = getClasses({
 			classes: [
 				'text-input',
-				inputSize,
+				variant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],

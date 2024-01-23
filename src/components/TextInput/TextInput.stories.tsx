@@ -19,6 +19,6 @@ Text.args = {
 	name: 'text-input-example',
 	hint: 'This is a hint.',
 	placeholder: 'This is placeholder text',
-	inputSize: 'sm',
+	variant: 'sm',
 	disabled: false,
 };
