@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import TextInput, { type TextInputProps } from './TextInput';
 
 export default {
-	title: 'StoryPath',
+	title: 'System Assets/Inputs/Text',
 	component: TextInput,
 } as Meta<typeof TextInput>;
 
