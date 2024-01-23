@@ -1,7 +1,3 @@
-:where(.text-input) {
-	max-width: 320px;
-}
-
 :where(.text-input),
 :where(.text-input label) {
 	display: flex;
