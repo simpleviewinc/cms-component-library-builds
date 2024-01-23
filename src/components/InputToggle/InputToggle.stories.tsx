@@ -8,24 +8,24 @@ export default {
 } as Meta<typeof InputToggle>;
 
 const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
-  // Allows initialState to update state when UI controls used in Storybook purposes
-  const { initialState } = { ...args };
-  const [count, setCount] = useState(0);
-  useEffect(()=>{
-    setCount(prev => prev + 1);
-  }, [initialState]);
+	// Allows initialState to update state when UI controls used in Storybook purposes
+	const { initialState } = { ...args };
+	const [count, setCount] = useState(0);
+	useEffect(() => {
+		setCount((prev) => prev + 1);
+	}, [initialState]);
 
-  return (
-    <InputToggle
-      key={count}
-      {...args}
-    />
-  );
+	return (
+		<InputToggle
+			key={count}
+			{...args}
+		/>
+	);
 };
 
 export const Standard = FoundationsTemplate.bind({});
 Standard.args = {
-  idName: 'test',
-  labelTitle: 'Remember me',
-  labelBody: 'Save my login details for next time.',
+	idName: 'test',
+	labelTitle: 'Remember me',
+	labelBody: 'Save my login details for next time.',
 };

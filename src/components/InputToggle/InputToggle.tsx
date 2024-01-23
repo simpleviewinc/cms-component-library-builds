@@ -35,28 +35,39 @@ export type InputToggleProps = {
 
 const InputToggle = forwardRef<HTMLDivElement, InputToggleProps>(
 	function InputToggle(
-		{ size = 'small', idName, labelTitle, labelBody, initialState = false, disabled = false, className = '', ...props },
+		{
+			size = 'small',
+			idName,
+			labelTitle,
+			labelBody,
+			initialState = false,
+			disabled = false,
+			className = '',
+			...props
+		},
 		ref,
 	) {
 		const classes = getClasses({
 			classes: ['toggle', size, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-    const [toggleState, toggle] = useToggle(initialState);
+		const [toggleState, toggle] = useToggle(initialState);
 
-    const handleToggle = () => {
-      toggle();
-    };
+		const handleToggle = () => {
+			toggle();
+		};
 
 		return (
 			<ErrorBoundary name='Input Toggle'>
 				<div
 					ref={ref}
 					className={classes}
-					aria-label={`${labelTitle || labelBody || idName} toggle button`}
+					aria-label={`${
+						labelTitle || labelBody || idName
+					} toggle button`}
 					{...props}
 				>
-          <button
+					<button
 						type='button'
 						role='switch'
 						id={idName}
@@ -67,11 +78,18 @@ const InputToggle = forwardRef<HTMLDivElement, InputToggleProps>(
 						aria-label={toggleState ? 'on' : 'off'}
 						disabled={disabled}
 					>
-						<span className={styles['toggle-thumb']} data-state={toggleState ? 'on' : 'off'} />
+						<span
+							className={styles['toggle-thumb']}
+							data-state={toggleState ? 'on' : 'off'}
+						/>
 					</button>
-          <label htmlFor={idName}>
-						<span className={styles['label-title']}>{labelTitle}</span>
-						<span className={styles['label-body']}>{labelBody}</span>
+					<label htmlFor={idName}>
+						<span className={styles['label-title']}>
+							{labelTitle}
+						</span>
+						<span className={styles['label-body']}>
+							{labelBody}
+						</span>
 					</label>
 					<input
 						type='checkbox'
@@ -80,7 +98,13 @@ const InputToggle = forwardRef<HTMLDivElement, InputToggleProps>(
 						checked={toggleState}
 						onChange={handleToggle}
 						name={idName}
-						style={{ position: 'absolute', pointerEvents: 'none', opacity: '0', margin: '0px', width: '0' }}
+						style={{
+							position: 'absolute',
+							pointerEvents: 'none',
+							opacity: '0',
+							margin: '0px',
+							width: '0',
+						}}
 					/>
 				</div>
 			</ErrorBoundary>

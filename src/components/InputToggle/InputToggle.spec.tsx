@@ -9,7 +9,7 @@ expect.extend(toHaveNoViolations);
 const idName = 'save-login';
 const title = 'Remember me';
 const body = 'Save my login details for next time.';
-const sizes:('small' | 'large')[] = ['small', 'large'];
+const sizes: ('small' | 'large')[] = ['small', 'large'];
 
 describe('InputToggle', () => {
 	it('renders a toggle', () => {
@@ -102,7 +102,8 @@ describe('InputToggle', () => {
 
 		await user.click(toggle);
 		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
+			const postClickDataState =
+				toggle.getAttribute('data-state');
 			expect(postClickDataState).toBe('on');
 		});
 	});
@@ -125,7 +126,8 @@ describe('InputToggle', () => {
 
 		await user.click(toggle);
 		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
+			const postClickDataState =
+				toggle.getAttribute('data-state');
 			expect(postClickDataState).toBe('off');
 		});
 	});
