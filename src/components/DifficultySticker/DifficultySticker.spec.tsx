@@ -1,7 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import DifficultySticker, { DifficultyLevel } from './DifficultySticker';
+import DifficultySticker, {
+	DifficultyLevel,
+} from './DifficultySticker';
 
 expect.extend(toHaveNoViolations);
 
@@ -22,7 +24,9 @@ describe('Difficulty', () => {
 
 		levels.forEach((level) => {
 			const difficulty = screen.getByTestId(level);
-			expect(difficulty).toHaveClass(DifficultyLevel[level as keyof typeof DifficultyLevel]);
+			expect(difficulty).toHaveClass(
+				DifficultyLevel[level as keyof typeof DifficultyLevel],
+			);
 		});
 	});
 

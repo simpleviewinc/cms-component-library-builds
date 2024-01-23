@@ -3,7 +3,7 @@
 	--sticker-padding-inline: var(--space-3);
 	--sticker-padding-block: 0.188rem var(--space-05);
 	--sticker-gap: 0.375rem;
-	height: var(--space-6)
+	height: var(--space-6);
 }
 
 :where(.difficulty-sticker.difficulty-easy :global(.sticker)) {
@@ -12,7 +12,7 @@
 }
 
 :where(.difficulty-sticker.difficulty-easy :global(.sticker svg)) {
-	color: var(--success-500)
+	color: var(--success-500);
 }
 
 :where(.difficulty-sticker.difficulty-moderate :global(.sticker)) {
@@ -21,7 +21,7 @@
 }
 
 :where(.difficulty-sticker.difficulty-moderate :global(.sticker svg)) {
-	color: var(--warning-300)
+	color: var(--warning-300);
 }
 
 :where(.difficulty-sticker.difficulty-hard :global(.sticker)) {
@@ -30,5 +30,5 @@
 }
 
 :where(.difficulty-sticker.difficulty-hard :global(.sticker svg)) {
-	color: var(--error-600)
+	color: var(--error-600);
 }

@@ -33,41 +33,52 @@ export type DifficultyStickerProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLSpanElement>;
 
-const DifficultySticker = forwardRef<HTMLSpanElement, DifficultyStickerProps>(
-	function Difficulty({ className = '', level, label, startIconName = 'circle', appearance = 'solid', ...props }, ref) {
-		const classes = getClasses({
-			classes: [
-				'difficulty-sticker',
-				DifficultyLevel[level],
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		const defaultLabel = {
-			easy: 'Easy',
-			moderate: 'Moderate',
-			hard: 'Hard',
-		};
-
-		return (
-			<ErrorBoundary name='Difficulty Sticker'>
-				<span
-					ref={ref}
-					className={classes}
-					aria-label={`${level} difficulty`}
-					{...props}
-				>
-					<Sticker
-						title={label || defaultLabel[level]}
-						startIcon={{
-							appearance,
-							name: startIconName,
-						}}
-					/>
-				</span>
-			</ErrorBoundary>
-		);
+const DifficultySticker = forwardRef<
+	HTMLSpanElement,
+	DifficultyStickerProps
+>(function Difficulty(
+	{
+		className = '',
+		level,
+		label,
+		startIconName = 'circle',
+		appearance = 'solid',
+		...props
 	},
-);
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'difficulty-sticker',
+			DifficultyLevel[level],
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	const defaultLabel = {
+		easy: 'Easy',
+		moderate: 'Moderate',
+		hard: 'Hard',
+	};
+
+	return (
+		<ErrorBoundary name='Difficulty Sticker'>
+			<span
+				ref={ref}
+				className={classes}
+				aria-label={`${level} difficulty`}
+				{...props}
+			>
+				<Sticker
+					title={label || defaultLabel[level]}
+					startIcon={{
+						appearance,
+						name: startIconName,
+					}}
+				/>
+			</span>
+		</ErrorBoundary>
+	);
+});
 export default DifficultySticker;

@@ -71,11 +71,15 @@ const Sticker = forwardRef<HTMLDivElement, StickerProps>(
 							name={startIcon.name}
 							appearance={startIcon.appearance}
 							widthType={
-								(title === undefined || title === '')
+								title === undefined || title === ''
 									? 'fixed'
 									: 'inherit'
 							}
-							iconSize={(size === 'large' && !isIconOnly) ? 'sm' : 'xs'}
+							iconSize={
+								size === 'large' && !isIconOnly
+									? 'sm'
+									: 'xs'
+							}
 						/>
 					)}
 					{title && <span>{title}</span>}
@@ -85,11 +89,15 @@ const Sticker = forwardRef<HTMLDivElement, StickerProps>(
 							name={endIcon.name}
 							appearance={endIcon.appearance}
 							widthType={
-								(title === undefined || title === '')
+								title === undefined || title === ''
 									? 'fixed'
 									: 'inherit'
 							}
-							iconSize={(size === 'large' && !isIconOnly) ? 'sm' : 'xs'}
+							iconSize={
+								size === 'large' && !isIconOnly
+									? 'sm'
+									: 'xs'
+							}
 						/>
 					)}
 				</span>
