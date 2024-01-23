@@ -13,5 +13,12 @@ const Template: StoryFn<typeof TextInput> = (
 	return <TextInput {...args} />;
 };
 
-export const Default = Template.bind({});
-Default.args = {};
+export const Text = Template.bind({});
+Text.args = {
+	label: 'This is a label',
+	name: 'text-input-example',
+	hint: 'This is a hint.',
+	placeholder: 'This is placeholder text',
+	inputSize: 'sm',
+	disabled: false,
+};

@@ -5,41 +5,90 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './TextInput.module.css';
 
-export type TextInputVariants = 'text' | 'textarea' | 'search';
+export type TextInputSizes = 'sm' | 'md';
 
 export type TextInputProps = {
 	/**
-	 * Label for the input field
+	 * The size of the text input, does not apply to textarea or search, defaults to `sm`
+	 */
+	inputSize?: TextInputSizes;
+	/**
+	 * Label for the input field, **required**
 	 */
 	label: string;
 	/**
-	 * The variant/type of the text input, defaults to `text`
+	 * Programmatic name of the input field, **required**
 	 */
-	variant?: TextInputVariants;
+	name: string;
+	/**
+	 * Placeholder text for the input field
+	 */
+	placeholder?: string;
 	/**
 	 * The hint text displayed below the input field
 	 */
 	hint?: string;
-} & SVComponent & // or SVComponentWithChildren
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponent &
+	React.InputHTMLAttributes<HTMLInputElement>;
 
 /**
  * the text input component is a component that allows the user to enter text
+ *
+ * The accessibility of this component depends on the use of
+ * unique `name` props, and the use of a `label` prop. Using the same
+ * `name` prop for multiple inputs will cause the labels and
+ * hint text to be read incorrectly by screen readers
+ *
+ * All native `input` props passed in will be applied to the input element
  */
-const TextInput = forwardRef<HTMLDivElement, TextInputProps>(
-	function TextInput({ className = '', ...args }, ref) {
+const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
+	function TextInput(
+		{
+			inputSize = 'sm',
+			name = `input-${Math.random()}`,
+			label = '',
+			hint,
+			placeholder,
+			className = '',
+			...args
+		},
+		ref,
+	) {
 		const classes = getClasses({
-			classes: ['text-input', ...className.trim().split(' ')],
+			classes: [
+				'text-input',
+				inputSize,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
 		return (
 			<ErrorBoundary name='TextInput'>
-				<div
-					ref={ref}
-					className={classes}
-					{...args}
-				/>
+				<div className={classes}>
+					<label htmlFor={`${name}-input`}>
+						{label}
+						<input
+							ref={ref}
+							type='text'
+							aria-describedby={
+								hint ? `${name}-hinttext` : undefined
+							}
+							placeholder={placeholder}
+							id={`${name}-input`}
+							name={name}
+							{...args}
+						/>
+					</label>
+					{!!hint && (
+						<span
+							id={`${name}-hinttext`}
+							className={styles.hint}
+						>
+							{hint}
+						</span>
+					)}
+				</div>
 			</ErrorBoundary>
 		);
 	},

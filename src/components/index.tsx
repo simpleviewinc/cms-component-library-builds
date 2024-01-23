@@ -121,6 +121,9 @@ export * from './TagList';
 
 export * from './Text';
 
+export { default as TextInput } from './TextInput';
+export * from './TextInput';
+
 export { default as Tidbit } from './Tidbit';
 export * from './Tidbit';
 
