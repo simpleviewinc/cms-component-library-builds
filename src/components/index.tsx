@@ -121,6 +121,9 @@ export * from './TagList';
 
 export * from './Text';
 
+export { default as TextareaInput } from './TextareaInput';
+export * from './TextareaInput';
+
 export { default as TextInput } from './TextInput';
 export * from './TextInput';
 

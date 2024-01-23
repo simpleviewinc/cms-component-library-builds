@@ -1,0 +1,24 @@
+import React from 'react';
+import { Meta, StoryFn } from '@storybook/react';
+import TextareaInput, { type TextareaInputProps } from './TextareaInput';
+
+export default {
+	title: 'System Assets/Inputs/Textarea',
+	component: TextareaInput,
+} as Meta<typeof TextareaInput>;
+
+const Template: StoryFn<typeof TextareaInput> = (
+	args: TextareaInputProps,
+) => {
+	return <TextareaInput {...args} />;
+};
+
+export const Default = Template.bind({});
+Default.args = {
+	label: 'This is a label',
+	name: 'example-textarea-input',
+	hint: 'This is a hint',
+	placeholder: 'This is a placeholder',
+	rows: 5,
+	disabled: false,
+};
