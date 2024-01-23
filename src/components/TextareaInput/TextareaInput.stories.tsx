@@ -13,8 +13,8 @@ const Template: StoryFn<typeof TextareaInput> = (
 	return <TextareaInput {...args} />;
 };
 
-export const Default = Template.bind({});
-Default.args = {
+export const Textarea = Template.bind({});
+Textarea.args = {
 	label: 'This is a label',
 	name: 'example-textarea-input',
 	hint: 'This is a hint',
