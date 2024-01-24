@@ -8,28 +8,51 @@ expect.extend(toHaveNoViolations);
 
 describe('TextareaInput', () => {
 	it('should apply the label and name props correctly', () => {
-		render(<TextareaInput label='Test Input' name='test-input' />);
+		render(
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+			/>,
+		);
 		const input = screen.getByLabelText('Test Input');
 
 		expect(input).toHaveAttribute('name', 'test-input');
 	});
 
 	it('should apply the hint prop correctly', () => {
-		render(<TextareaInput label='Test Input' name='test-input' hint='Test Hint' />);
+		render(
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+				hint='Test Hint'
+			/>,
+		);
 		const hint = screen.getByText('Test Hint');
 
 		expect(hint).toBeInTheDocument();
 	});
 
 	it('should apply the placeholder prop correctly', () => {
-		render(<TextareaInput label='Test Input' name='test-input' placeholder='Test Placeholder' />);
+		render(
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+				placeholder='Test Placeholder'
+			/>,
+		);
 		const input = screen.getByPlaceholderText('Test Placeholder');
 
 		expect(input).toBeInTheDocument();
 	});
 
 	it('should apply native props passed in', () => {
-		render(<TextareaInput label='Test Input' name='test-input' disabled />);
+		render(
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+				disabled
+			/>,
+		);
 		const input = screen.getByLabelText('Test Input');
 
 		expect(input).toBeDisabled();
@@ -37,7 +60,10 @@ describe('TextareaInput', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<TextareaInput label='Test Input' name='test-input' />,
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+			/>,
 		);
 		const results = await axe(container);
 

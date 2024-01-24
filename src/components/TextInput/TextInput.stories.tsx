@@ -7,9 +7,7 @@ export default {
 	component: TextInput,
 } as Meta<typeof TextInput>;
 
-const Template: StoryFn<typeof TextInput> = (
-	args: TextInputProps,
-) => {
+const Template: StoryFn<typeof TextInput> = (args: TextInputProps) => {
 	return <TextInput {...args} />;
 };
 

@@ -4,6 +4,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './SearchInput.module.css';
+import Icon from '../Icon';
 
 export type SearchInputProps = {
 	/**
@@ -37,15 +38,7 @@ export type SearchInputProps = {
  */
 const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 	function SearchInput(
-		{
-			id,
-			name = `input-${Math.random()}`,
-			label = '',
-			hint,
-			placeholder,
-			className = '',
-			...args
-		},
+		{ id, name, label, hint, placeholder, className = '', ...args },
 		ref,
 	) {
 		const classes = getClasses({
@@ -53,28 +46,39 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			cssModules: [styles],
 		});
 
-		const inputId = id || `${name}-input`;
+		const NAME = name || `input-${Math.random()}`;
+		const ID = id || NAME;
 
 		return (
 			<ErrorBoundary name='SearchInput'>
 				<div className={classes}>
-					<label htmlFor={inputId}>
+					<label htmlFor={ID}>
 						{label}
-						<input
-							ref={ref}
-							type='text'
-							aria-describedby={
-								hint ? `${inputId}-hinttext` : undefined
-							}
-							placeholder={placeholder}
-							id={inputId}
-							name={name}
-							{...args}
-						/>
+						<div className={styles['icon-wrapper']}>
+							<Icon
+								name='search'
+								appearance='regular'
+								iconSize='md'
+								widthType='fixed'
+								className={styles.icon}
+								aria-hidden='true'
+							/>
+							<input
+								ref={ref}
+								type='text'
+								aria-describedby={
+									hint ? `${ID}-hinttext` : undefined
+								}
+								placeholder={placeholder}
+								id={ID}
+								name={NAME}
+								{...args}
+							/>
+						</div>
 					</label>
 					{!!hint && (
 						<span
-							id={`${inputId}-hinttext`}
+							id={`${ID}-hinttext`}
 							className={styles.hint}
 						>
 							{hint}

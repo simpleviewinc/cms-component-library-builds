@@ -1,3 +1,15 @@
+:where(.search-input .icon-wrapper) {
+	position: relative;
+}
+
+:where(.search-input .icon) {
+	position: absolute;
+	top: 50%;
+	left: 13.334px;
+	transform: translateY(-50%);
+	color: var(--gray-500);
+}
+
 :where(.search-input),
 :where(.search-input label) {
 	display: flex;
@@ -13,10 +25,12 @@
 }
 
 :where(.search-input input) {
+	width: 100%;
 	background-color: var(--base-white);
 	border: 1px solid var(--gray-300);
 	border-radius: var(--radius-md);
 	padding: 9.334px 13.334px;
+	padding-left: 41.334px;
 	color: var(--gray-900);
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-size-text-md);

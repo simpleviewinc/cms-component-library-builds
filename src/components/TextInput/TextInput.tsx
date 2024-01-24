@@ -46,8 +46,8 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 		{
 			id,
 			variant = 'sm',
-			name = `input-${Math.random()}`,
-			label = '',
+			name,
+			label,
 			hint,
 			placeholder,
 			className = '',
@@ -64,28 +64,29 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 			cssModules: [styles],
 		});
 
-		const inputId = id || `${name}-input`;
+		const NAME = name || `input-${Math.random()}`;
+		const ID = id || NAME;
 
 		return (
 			<ErrorBoundary name='TextInput'>
 				<div className={classes}>
-					<label htmlFor={inputId}>
+					<label htmlFor={ID}>
 						{label}
 						<input
 							ref={ref}
 							type='text'
 							aria-describedby={
-								hint ? `${inputId}-hinttext` : undefined
+								hint ? `${ID}-hinttext` : undefined
 							}
 							placeholder={placeholder}
-							id={inputId}
-							name={name}
+							id={ID}
+							name={NAME}
 							{...args}
 						/>
 					</label>
 					{!!hint && (
 						<span
-							id={`${inputId}-hinttext`}
+							id={`${ID}-hinttext`}
 							className={styles.hint}
 						>
 							{hint}
