@@ -22,3 +22,11 @@ Textarea.args = {
 	rows: 5,
 	disabled: false,
 };
+Textarea.argTypes = {
+	name: {
+		type: { name: 'string', required: true },
+	},
+	label: {
+		type: { name: 'string', required: true },
+	},
+};

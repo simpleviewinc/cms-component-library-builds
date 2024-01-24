@@ -7,11 +7,11 @@ import styles from './TextareaInput.module.css';
 
 export type TextareaInputProps = {
 	/**
-	 * Label for the input field, **required**
+	 * Label for the input field
 	 */
 	label: string;
 	/**
-	 * Programmatic name of the input field, **required**
+	 * Programmatic name of the input field
 	 */
 	name: string;
 	/**

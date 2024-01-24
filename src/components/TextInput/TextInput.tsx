@@ -13,11 +13,11 @@ export type TextInputProps = {
 	 */
 	variant?: TextInputSizes;
 	/**
-	 * Label for the input field, **required**
+	 * Label for the input field
 	 */
 	label: string;
 	/**
-	 * Programmatic name of the input field, **required**
+	 * Programmatic name of the input field
 	 */
 	name: string;
 	/**

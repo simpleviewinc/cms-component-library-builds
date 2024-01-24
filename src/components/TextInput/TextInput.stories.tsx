@@ -22,3 +22,11 @@ Text.args = {
 	variant: 'sm',
 	disabled: false,
 };
+Text.argTypes = {
+	name: {
+		type: { name: 'string', required: true },
+	},
+	label: {
+		type: { name: 'string', required: true },
+	},
+};
