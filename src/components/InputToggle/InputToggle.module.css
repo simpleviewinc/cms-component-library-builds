@@ -52,8 +52,8 @@
 }
 
 :where(.toggle .toggle-thumb) {
-  position: absolute;
-  top: 18px;
+	position: absolute;
+	top: 18px;
 	display: block;
 	background-color: var(--base-white);
 	border-radius: var(--radius-full);
@@ -62,7 +62,7 @@
 	transition: transform 200ms ease 50ms,
 		background-color 200ms ease 0s;
 	will-change: transform;
-  pointer-events: none;
+	pointer-events: none;
 }
 
 :where(.toggle.small .toggle-thumb[data-state='on']) {

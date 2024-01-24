@@ -84,10 +84,16 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						data-state={toggleState ? 'on' : 'off'}
 					/>
 					<span className={styles.label}>
-						<label htmlFor={toggleId} id={`${toggleName}-label`}>
+						<label
+							htmlFor={toggleId}
+							id={`${toggleName}-label`}
+						>
 							{label}
 						</label>
-						<span className={styles['help-text']} id={`${toggleName}-helptext`}>
+						<span
+							className={styles['help-text']}
+							id={`${toggleName}-helptext`}
+						>
 							{helpText}
 						</span>
 					</span>
