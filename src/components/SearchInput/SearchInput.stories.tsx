@@ -28,4 +28,12 @@ Search.argTypes = {
 	label: {
 		type: { name: 'string', required: true },
 	},
+	id: {
+		description: 'The ID attribute of the input element',
+		table: {
+			type: {
+				summary: 'string',
+			},
+		},
+	},
 };

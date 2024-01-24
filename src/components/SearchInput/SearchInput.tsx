@@ -46,6 +46,21 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			cssModules: [styles],
 		});
 
+		if (process.env.NODE_ENV !== 'production') {
+			if (!label) {
+				// eslint-disable-next-line no-console
+				console.error(
+					'You must provide a `label` prop to the SearchInput component.',
+				);
+			}
+			if (!name) {
+				// eslint-disable-next-line no-console
+				console.error(
+					'You must provide a `name` prop to the SearchInput component.',
+				);
+			}
+		}
+
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
 

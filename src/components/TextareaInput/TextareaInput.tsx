@@ -47,6 +47,21 @@ const TextareaInput = forwardRef<
 		cssModules: [styles],
 	});
 
+	if (process.env.NODE_ENV !== 'production') {
+		if (!label) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'You must provide a `label` prop to the TextareaInput component.',
+			);
+		}
+		if (!name) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'You must provide a `name` prop to the TextareaInput component.',
+			);
+		}
+	}
+
 	const NAME = name || `input-${Math.random()}`;
 	const ID = id || NAME;
 

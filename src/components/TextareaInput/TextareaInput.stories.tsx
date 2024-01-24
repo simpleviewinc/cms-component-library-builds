@@ -32,4 +32,28 @@ Textarea.argTypes = {
 	label: {
 		type: { name: 'string', required: true },
 	},
+	id: {
+		description: 'The ID attribute of the input element',
+		table: {
+			type: {
+				summary: 'string',
+			},
+		},
+	},
+	rows: {
+		description: 'Sets the height of the textarea in rows of text',
+		table: {
+			type: {
+				summary: 'number',
+			},
+		},
+	},
+	disabled: {
+		description: 'Disables the input',
+		table: {
+			type: {
+				summary: 'boolean',
+			},
+		},
+	},
 };
