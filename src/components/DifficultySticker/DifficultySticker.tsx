@@ -10,7 +10,7 @@ import ErrorBoundary from '../ErrorBoundary';
 export enum DifficultyLevel {
 	easy = 'difficulty-easy',
 	moderate = 'difficulty-moderate',
-	hard = 'difficulty-hard',
+	difficult = 'difficulty-difficult',
 }
 
 export type DifficultyStickerProps = {
@@ -59,7 +59,7 @@ const DifficultySticker = forwardRef<
 	const defaultLabel = {
 		easy: 'Easy',
 		moderate: 'Moderate',
-		hard: 'Hard',
+		difficult: 'Difficult',
 	};
 
 	return (

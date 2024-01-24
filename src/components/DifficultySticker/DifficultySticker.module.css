@@ -24,11 +24,11 @@
 	color: var(--warning-300);
 }
 
-:where(.difficulty-sticker.difficulty-hard :global(.sticker)) {
+:where(.difficulty-sticker.difficulty-difficult :global(.sticker)) {
 	--sticker-background-color: var(--error-200);
 	--sticker-color: var(--error-950);
 }
 
-:where(.difficulty-sticker.difficulty-hard :global(.sticker svg)) {
+:where(.difficulty-sticker.difficulty-difficult :global(.sticker svg)) {
 	color: var(--error-600);
 }
