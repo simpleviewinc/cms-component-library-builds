@@ -64,10 +64,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 
 		return (
 			<ErrorBoundary name='Input Toggle'>
-				<div
-					className={classes}
-					aria-label={label}
-				>
+				<div className={classes}>
 					<input
 						ref={ref}
 						type='checkbox'
@@ -86,7 +83,6 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						className={styles['toggle-thumb']}
 						data-state={toggleState ? 'on' : 'off'}
 					/>
-
 					<span className={styles.label}>
 						<label htmlFor={toggleId} id={`${toggleName}-label`}>
 							{label}
