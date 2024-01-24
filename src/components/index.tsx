@@ -101,6 +101,9 @@ export * from './PriceScale';
 export { default as QVPane } from './QVPane';
 export * from './QVPane';
 
+export { default as SearchInput } from './SearchInput';
+export * from './SearchInput';
+
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';
 

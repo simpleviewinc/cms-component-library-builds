@@ -44,6 +44,7 @@ export type TextInputProps = {
 const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 	function TextInput(
 		{
+			id,
 			variant = 'sm',
 			name = `input-${Math.random()}`,
 			label = '',
@@ -63,26 +64,28 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 			cssModules: [styles],
 		});
 
+		const inputId = id || `${name}-input`;
+
 		return (
 			<ErrorBoundary name='TextInput'>
 				<div className={classes}>
-					<label htmlFor={`${name}-input`}>
+					<label htmlFor={inputId}>
 						{label}
 						<input
 							ref={ref}
 							type='text'
 							aria-describedby={
-								hint ? `${name}-hinttext` : undefined
+								hint ? `${inputId}-hinttext` : undefined
 							}
 							placeholder={placeholder}
-							id={`${name}-input`}
+							id={inputId}
 							name={name}
 							{...args}
 						/>
 					</label>
 					{!!hint && (
 						<span
-							id={`${name}-hinttext`}
+							id={`${inputId}-hinttext`}
 							className={styles.hint}
 						>
 							{hint}

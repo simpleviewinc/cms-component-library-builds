@@ -40,6 +40,7 @@ const TextareaInput = forwardRef<
 	TextareaInputProps
 >(function TextareaInput(
 	{
+		id,
 		name = `input-${Math.random()}`,
 		label = '',
 		hint,
@@ -54,18 +55,20 @@ const TextareaInput = forwardRef<
 		cssModules: [styles],
 	});
 
+	const inputId = id || `${name}-input`;
+
 	return (
 		<ErrorBoundary name='TextareaInput'>
 			<div className={classes}>
-				<label htmlFor={`${name}-input`}>
+				<label htmlFor={inputId}>
 					{label}
 					<textarea
 						ref={ref}
 						aria-describedby={
-							hint ? `${name}-hinttext` : undefined
+							hint ? `${inputId}-hinttext` : undefined
 						}
 						placeholder={placeholder}
-						id={`${name}-input`}
+						id={inputId}
 						name={name}
 						rows={args.rows || 5}
 						{...args}
@@ -73,7 +76,7 @@ const TextareaInput = forwardRef<
 				</label>
 				{!!hint && (
 					<span
-						id={`${name}-hinttext`}
+						id={`${inputId}-hinttext`}
 						className={styles.hint}
 					>
 						{hint}

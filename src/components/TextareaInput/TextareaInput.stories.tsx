@@ -17,6 +17,7 @@ export const Textarea = Template.bind({});
 Textarea.args = {
 	label: 'This is a label',
 	name: 'example-textarea-input',
+	id: 'example-textarea-input',
 	hint: 'This is a hint',
 	placeholder: 'This is a placeholder',
 	rows: 5,

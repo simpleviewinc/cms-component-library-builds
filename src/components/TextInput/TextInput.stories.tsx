@@ -17,6 +17,7 @@ export const Text = Template.bind({});
 Text.args = {
 	label: 'This is a label',
 	name: 'text-input-example',
+	id: 'text-input-example',
 	hint: 'This is a hint.',
 	placeholder: 'This is placeholder text',
 	variant: 'sm',
