@@ -25,7 +25,8 @@ const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
 
 export const Standard = FoundationsTemplate.bind({});
 Standard.args = {
-	idName: 'test',
-	labelTitle: 'Remember me',
-	labelBody: 'Save my login details for next time.',
+	toggleId: 'test',
+	toggleName: 'remember-user',
+	label: 'Remember me',
+	helpText: 'Save my login details for next time.',
 };

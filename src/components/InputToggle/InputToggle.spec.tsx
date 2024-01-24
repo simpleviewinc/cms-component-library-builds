@@ -6,18 +6,20 @@ import InputToggle from './InputToggle';
 
 expect.extend(toHaveNoViolations);
 
-const idName = 'save-login';
-const title = 'Remember me';
-const body = 'Save my login details for next time.';
+const toggleId = 'save-login';
+const toggleName = 'save-login';
+const label = 'Remember me';
+const helpText = 'Save my login details for next time.';
 const sizes: ('small' | 'large')[] = ['small', 'large'];
 
 describe('InputToggle', () => {
 	it('renders a toggle', () => {
 		render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
@@ -26,28 +28,30 @@ describe('InputToggle', () => {
 		expect(toggle).toBeInTheDocument();
 	});
 
-	it('should render the label title and label body', () => {
+	it('should render the label help text', () => {
 		render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
-		expect(screen.getByText(title)).toBeInTheDocument();
-		expect(screen.getByText(body)).toBeInTheDocument();
+		expect(screen.getByText(label)).toBeInTheDocument();
+		expect(screen.getByText(helpText)).toBeInTheDocument();
 	});
 
-	it('should not render the label title or label body', () => {
+	it('should not render help text', () => {
 		render(
 			<InputToggle
-				idName={idName}
+				label={label}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
-		expect(screen.queryByText(title)).not.toBeInTheDocument();
-		expect(screen.queryByText(body)).not.toBeInTheDocument();
+		expect(screen.queryByText(helpText)).not.toBeInTheDocument();
 	});
 
 	it('should apply the size prop', () => {
@@ -55,7 +59,9 @@ describe('InputToggle', () => {
 			<>
 				{sizes.map((size) => (
 					<InputToggle
-						idName={idName}
+						label={label}
+						toggleId={toggleId}
+						toggleName={toggleName}
 						size={size}
 						data-testid={size}
 						key={size}
@@ -66,7 +72,7 @@ describe('InputToggle', () => {
 
 		sizes.forEach((size) => {
 			const toggle = screen.getByTestId(size);
-			expect(toggle).toHaveClass(size);
+			expect(toggle.parentElement).toHaveClass(size);
 		});
 	});
 
@@ -74,9 +80,10 @@ describe('InputToggle', () => {
 		const disabled = true;
 		render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				disabled={disabled}
 				data-testid='input-toggle'
 			/>,
@@ -88,9 +95,10 @@ describe('InputToggle', () => {
 		const user = userEvent.setup();
 		render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				initialState={false}
 				data-testid='input-toggle'
 			/>,
@@ -112,9 +120,10 @@ describe('InputToggle', () => {
 		const user = userEvent.setup();
 		render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				initialState
 				data-testid='input-toggle'
 			/>,
@@ -135,9 +144,10 @@ describe('InputToggle', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<InputToggle
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				helpText={helpText}
+				toggleId={toggleId}
+				toggleName={toggleName}
 				data-testid='input-toggle-a11y'
 			/>,
 		);
