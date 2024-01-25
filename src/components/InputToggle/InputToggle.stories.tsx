@@ -17,7 +17,6 @@ const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
 
 	return (
 		<InputToggle
-			checked
 			key={count}
 			{...args}
 		/>
@@ -38,7 +37,6 @@ Standard.args = {
 Standard.argTypes = {
 	id: {
 		description: 'Sets the unique id of the toggle.',
-		type: { name: 'string', required: true },
 		table: {
 			type: {
 				summary: 'string',

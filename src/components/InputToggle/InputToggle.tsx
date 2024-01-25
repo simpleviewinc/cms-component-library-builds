@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
@@ -29,7 +29,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 			name,
 			label,
 			hint,
-			defaultChecked,
+			defaultChecked = false,
 			disabled = false,
 			className = '',
 			...props
@@ -56,17 +56,19 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 					`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
 				);
 			}
-			if (!id) {
+			if (!label) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
+					`You must provide a 'label' prop to the InputToggle component.`,
 				);
 			}
 		}
 
 		const [toggleState, toggle] = useToggle(defaultChecked);
+		const [keyName, setKey] = useState(`${toggleId} on`);
 		const handleToggle = () => {
 			toggle();
+			setKey(toggleState ? `${toggleId} on` : `${toggleId} off`)
 		};
 
 		return (
@@ -74,6 +76,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 				<div className={classes}>
 					<input
 						ref={ref}
+						key={keyName}
 						type='checkbox'
 						role='switch'
 						id={toggleId}
