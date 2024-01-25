@@ -9,11 +9,11 @@ export default {
 
 const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
 	// Allows initialState to update state when UI controls used in Storybook purposes
-	const { initialState } = { ...args };
+	const { defaultChecked } = { ...args };
 	const [count, setCount] = useState(0);
 	useEffect(() => {
 		setCount((prev) => prev + 1);
-	}, [initialState]);
+	}, [defaultChecked]);
 
 	return (
 		<InputToggle checked

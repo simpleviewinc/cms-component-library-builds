@@ -110,11 +110,8 @@
 }
 
 :where(
-		.toggle .toggle-root[disabled] .toggle-thumb,
-		.toggle .toggle-root[aria-disabled='true'] .toggle-thumb,
-		.toggle .toggle-root[disabled] .toggle-thumb,
-		.toggle .toggle-root[aria-disabled='true'] .toggle-thumb,
-
+		.toggle .toggle-root[disabled] + .toggle-thumb,
+		.toggle .toggle-root[aria-disabled='true'] + .toggle-thumb
 	) {
 	background-color: var(--gray-50);
 }
