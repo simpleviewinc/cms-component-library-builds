@@ -50,11 +50,13 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const toggleId = id || toggleName;
 
 		if(!name){
+			// eslint-disable-next-line no-console
 			console.warn(
 				`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
 			);
 		}
 		if(!id){
+			// eslint-disable-next-line no-console
 			console.warn(
 				`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
 			);
