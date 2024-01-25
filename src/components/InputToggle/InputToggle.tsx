@@ -41,7 +41,11 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['toggle', toggleSize, ...className.trim().split(' ')],
+			classes: [
+				'toggle',
+				toggleSize,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -49,13 +53,13 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const toggleName = name || `toggle-input-${Math.random()}`;
 		const toggleId = id || toggleName;
 
-		if(!name){
+		if (!name) {
 			// eslint-disable-next-line no-console
 			console.warn(
 				`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
 			);
 		}
-		if(!id){
+		if (!id) {
 			// eslint-disable-next-line no-console
 			console.warn(
 				`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
