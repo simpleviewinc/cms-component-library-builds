@@ -25,8 +25,41 @@ const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
 
 export const Standard = FoundationsTemplate.bind({});
 Standard.args = {
-	toggleId: 'test',
-	toggleName: 'remember-user',
+	id: 'test',
+	name: 'remember-user',
 	label: 'Remember me',
 	helpText: 'Save my login details for next time.',
+  toggleSize: 'small',
+  disabled: false,
+  initialState: false,
+};
+
+Standard.argTypes = {
+	id: {
+    description: "Sets the unique id of the toggle.",
+    table: {
+      type: {
+        summary: 'string',
+      },
+      required: true
+    },
+  },
+	name: {
+    description: "Sets the name of the toggle.",
+    table: {
+      type: {
+        summary: 'string',
+      },
+      required: true
+    },
+  },
+	disabled: {
+    description: "Boolean to disable the user interacting with the toggle.",
+    table: {
+      type: {
+        summary: 'boolean',
+      },
+      required: false
+    },
+  },
 };

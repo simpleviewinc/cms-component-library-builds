@@ -1,5 +1,6 @@
 :where(.toggle) {
 	display: inline-flex;
+  position: relative;
 }
 
 :where(.toggle .toggle-root:focus-visible) {
@@ -52,8 +53,8 @@
 }
 
 :where(.toggle .toggle-thumb) {
-	position: absolute;
-	top: 18px;
+  position: absolute;
+  top: 2px;
 	display: block;
 	background-color: var(--base-white);
 	border-radius: var(--radius-full);

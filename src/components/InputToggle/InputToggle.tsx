@@ -11,17 +11,9 @@ export type InputToggleProps = {
 	 */
 	label: string;
 	/**
-	 * Sets the unique id of the toggle.
-	 */
-	toggleId: string;
-	/**
-	 * Sets the name of the toggle.
-	 */
-	toggleName: string;
-	/**
 	 * Sets the size of the toggle.
 	 */
-	size?: 'small' | 'large';
+	toggleSize?: 'small' | 'large';
 	/**
 	 * Sets the label body text.
 	 */
@@ -30,19 +22,15 @@ export type InputToggleProps = {
 	 * Sets the initial state of the toggle.
 	 */
 	initialState?: boolean;
-	/**
-	 * Boolean to disable the user interacting with the toggle.
-	 */
-	disabled?: boolean;
 } & SVComponent &
-	React.HTMLAttributes<HTMLInputElement>;
+	React.InputHTMLAttributes<HTMLInputElement>;
 
 const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 	function InputToggle(
 		{
-			size = 'small',
-			toggleId,
-			toggleName,
+			toggleSize = 'small',
+			id,
+			name,
 			label,
 			helpText,
 			initialState = false,
@@ -53,11 +41,26 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['toggle', size, ...className.trim().split(' ')],
+			classes: ['toggle', toggleSize, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const [toggleState, toggle] = useToggle(initialState);
 
+		// handle possible bad data
+		const toggleName = name || `toggle-input-${Math.random()}`;
+		const toggleId = id || toggleName;
+
+		if(!name){
+			console.warn(
+				`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
+			);
+		}
+		if(!id){
+			console.warn(
+				`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
+			);
+		}
+
+		const [toggleState, toggle] = useToggle(initialState);
 		const handleToggle = () => {
 			toggle();
 		};

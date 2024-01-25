@@ -19,8 +19,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
@@ -34,8 +34,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
@@ -47,8 +47,8 @@ describe('InputToggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
@@ -61,9 +61,9 @@ describe('InputToggle', () => {
 				{sizes.map((size) => (
 					<InputToggle
 						label={label}
-						toggleId={toggleId}
-						toggleName={toggleName}
-						size={size}
+						id={toggleId}
+						name={toggleName}
+						toggleSize={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -83,8 +83,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				disabled={disabled}
 				data-testid='input-toggle'
 			/>,
@@ -98,8 +98,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				initialState={false}
 				data-testid='input-toggle'
 			/>,
@@ -123,8 +123,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				initialState
 				data-testid='input-toggle'
 			/>,
@@ -147,8 +147,8 @@ describe('InputToggle', () => {
 			<InputToggle
 				label={label}
 				helpText={helpText}
-				toggleId={toggleId}
-				toggleName={toggleName}
+				id={toggleId}
+				name={toggleName}
 				data-testid='input-toggle-a11y'
 			/>,
 		);
