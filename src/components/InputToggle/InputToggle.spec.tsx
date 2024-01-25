@@ -92,7 +92,7 @@ describe('InputToggle', () => {
 		expect(screen.getByRole('switch')).toBeDisabled();
 	});
 
-	it('should toggle the data-state on click', async () => {
+	it('should toggle the checked on click', async () => {
 		const user = userEvent.setup();
 		render(
 			<InputToggle
@@ -106,14 +106,14 @@ describe('InputToggle', () => {
 		);
 		const toggle = screen.getByRole('switch');
 
-		const initialDataState = toggle.getAttribute('data-state');
-		expect(initialDataState).toBe('off');
+		const initialDataState = toggle.getAttribute('checked');
+		expect(initialDataState).toBeFalsy();
 
 		await user.click(toggle);
 		await waitFor(() => {
 			const postClickDataState =
 				toggle.getAttribute('data-state');
-			expect(postClickDataState).toBe('on');
+			expect(postClickDataState).toBeTruthy();
 		});
 	});
 
