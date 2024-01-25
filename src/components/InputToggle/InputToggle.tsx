@@ -68,7 +68,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const [keyName, setKey] = useState(`${toggleId} on`);
 		const handleToggle = () => {
 			toggle();
-			setKey(toggleState ? `${toggleId} on` : `${toggleId} off`)
+			setKey(toggleState ? `${toggleId} on` : `${toggleId} off`);
 		};
 
 		return (
