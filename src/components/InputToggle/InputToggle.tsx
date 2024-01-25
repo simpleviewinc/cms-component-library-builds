@@ -49,7 +49,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const toggleName = name || `toggle-input-${Math.random()}`;
 		const toggleId = id || toggleName;
 
-		if (process.env.NODE_ENV !== 'production'){
+		if (process.env.NODE_ENV !== 'production') {
 			if (!name) {
 				// eslint-disable-next-line no-console
 				console.warn(
@@ -83,7 +83,9 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						name={toggleName}
 						data-state={toggleState ? 'on' : 'off'}
 						aria-labelledby={`${toggleName}-label`}
-						aria-describedby={hint ? `${toggleName}-hinttext` : undefined}
+						aria-describedby={
+							hint ? `${toggleName}-hinttext` : undefined
+						}
 						disabled={disabled}
 						{...props}
 					/>

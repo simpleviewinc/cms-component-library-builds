@@ -16,7 +16,8 @@ const FoundationsTemplate: StoryFn<typeof InputToggle> = (args) => {
 	}, [defaultChecked]);
 
 	return (
-		<InputToggle checked
+		<InputToggle
+			checked
 			key={count}
 			{...args}
 		/>
@@ -31,13 +32,13 @@ Standard.args = {
 	hint: 'Save my login details for next time.',
 	variant: 'sm',
 	disabled: false,
-  defaultChecked: false
+	defaultChecked: false,
 };
 
 Standard.argTypes = {
 	id: {
 		description: 'Sets the unique id of the toggle.',
-    type: { name: 'string', required: true },
+		type: { name: 'string', required: true },
 		table: {
 			type: {
 				summary: 'string',
@@ -46,7 +47,7 @@ Standard.argTypes = {
 	},
 	name: {
 		description: 'Sets the name of the toggle.',
-    type: { name: 'string', required: true },
+		type: { name: 'string', required: true },
 		table: {
 			type: {
 				summary: 'string',
