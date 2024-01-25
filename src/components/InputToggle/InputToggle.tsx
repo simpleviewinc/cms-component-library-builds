@@ -13,27 +13,23 @@ export type InputToggleProps = {
 	/**
 	 * Sets the size of the toggle.
 	 */
-	toggleSize?: 'small' | 'large';
+	variant?: 'sm' | 'lg';
 	/**
 	 * Sets the label body text.
 	 */
-	helpText?: string;
-	/**
-	 * Sets the initial state of the toggle.
-	 */
-	initialState?: boolean;
+	hint?: string;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
 const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 	function InputToggle(
 		{
-			toggleSize = 'small',
+			variant = 'sm',
 			id,
 			name,
 			label,
-			helpText,
-			initialState = false,
+			hint,
+			defaultChecked,
 			disabled = false,
 			className = '',
 			...props
@@ -43,7 +39,7 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const classes = getClasses({
 			classes: [
 				'toggle',
-				toggleSize,
+				variant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -53,20 +49,22 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		const toggleName = name || `toggle-input-${Math.random()}`;
 		const toggleId = id || toggleName;
 
-		if (!name) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
-			);
-		}
-		if (!id) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
-			);
+		if (process.env.NODE_ENV !== 'production'){
+			if (!name) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`The InputToggle component requires a name prop and was not provided one. The following name has been provided: ${toggleName}.`,
+				);
+			}
+			if (!id) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`The InputToggle component requires an id prop and was not provided one. The following id has been provided: ${toggleId}.`,
+				);
+			}
 		}
 
-		const [toggleState, toggle] = useToggle(initialState);
+		const [toggleState, toggle] = useToggle(defaultChecked);
 		const handleToggle = () => {
 			toggle();
 		};
@@ -82,9 +80,10 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						className={styles['toggle-root']}
 						checked={toggleState}
 						onChange={handleToggle}
+						name={toggleName}
 						data-state={toggleState ? 'on' : 'off'}
 						aria-labelledby={`${toggleName}-label`}
-						aria-describedby={`${toggleName}-helptext`}
+						aria-describedby={hint ? `${toggleName}-hinttext` : undefined}
 						disabled={disabled}
 						{...props}
 					/>
@@ -99,12 +98,14 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						>
 							{label}
 						</label>
-						<span
-							className={styles['help-text']}
-							id={`${toggleName}-helptext`}
-						>
-							{helpText}
-						</span>
+						{hint && (
+							<span
+								className={styles['hint-text']}
+								id={`${toggleName}-hinttext`}
+							>
+								{hint}
+							</span>
+						)}
 					</span>
 				</div>
 			</ErrorBoundary>

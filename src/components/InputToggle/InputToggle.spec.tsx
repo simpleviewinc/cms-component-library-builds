@@ -10,15 +10,15 @@ expect.extend(toHaveNoViolations);
 const toggleId = 'save-login';
 const toggleName = 'save-login';
 const label = 'Remember me';
-const helpText = 'Save my login details for next time.';
-const sizes: ('small' | 'large')[] = ['small', 'large'];
+const hint = 'Save my login details for next time.';
+const sizes: ('sm' | 'lg')[] = ['sm', 'lg'];
 
 describe('InputToggle', () => {
 	it('renders a toggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
 				data-testid='input-toggle'
@@ -33,14 +33,14 @@ describe('InputToggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
 				data-testid='input-toggle'
 			/>,
 		);
 		expect(screen.getByText(label)).toBeInTheDocument();
-		expect(screen.getByText(helpText)).toBeInTheDocument();
+		expect(screen.getByText(hint)).toBeInTheDocument();
 	});
 
 	it('should not render help text', () => {
@@ -52,7 +52,7 @@ describe('InputToggle', () => {
 				data-testid='input-toggle'
 			/>,
 		);
-		expect(screen.queryByText(helpText)).not.toBeInTheDocument();
+		expect(screen.queryByText(hint)).not.toBeInTheDocument();
 	});
 
 	it('should apply the size prop', () => {
@@ -63,7 +63,7 @@ describe('InputToggle', () => {
 						label={label}
 						id={toggleId}
 						name={toggleName}
-						toggleSize={size}
+						variant={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -82,7 +82,7 @@ describe('InputToggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
 				disabled={disabled}
@@ -97,10 +97,10 @@ describe('InputToggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
-				initialState={false}
+				defaultChecked={false}
 				data-testid='input-toggle'
 			/>,
 		);
@@ -122,10 +122,10 @@ describe('InputToggle', () => {
 		render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
-				initialState
+				defaultChecked
 				data-testid='input-toggle'
 			/>,
 		);
@@ -146,7 +146,7 @@ describe('InputToggle', () => {
 		const { container } = render(
 			<InputToggle
 				label={label}
-				helpText={helpText}
+				hint={hint}
 				id={toggleId}
 				name={toggleName}
 				data-testid='input-toggle-a11y'
