@@ -4,6 +4,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './DropdownInput.module.css';
+import { useToggle } from '../../hooks';
 
 export type DropdownOption = {
 	/**
@@ -67,16 +68,26 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
 
+		const [isOpen, toggleIsOpen] = useToggle(false);
+		const [selectedOption, setSelectedOption] = React.useState<
+			string | undefined
+		>();
+
 		return (
 			<ErrorBoundary name='DropdownInput'>
 				<div className={classes}>
 					<label htmlFor={ID}>
 						{label}
 						<input
-							type='select'
+							type='text'
 							id={ID}
 							name={NAME}
+							role='combobox'
 							list={`${ID}-options`}
+							aria-controls={`${ID}-options`}
+							aria-owns={`${ID}-options`}
+							aria-expanded={isOpen}
+							aria-autocomplete='list'
 							ref={ref}
 							aria-describedby={
 								hint ? `${ID}-hinttext` : undefined
@@ -92,16 +103,21 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 							{hint}
 						</span>
 					)}
-						<datalist id={`${ID}-options`}>
-							{options.map((option) => (
-								<option
-									key={option.value}
-									value={option.value}
-								>
-									{option.label}
-								</option>
-							))}
-						</datalist>
+					<div id={`${ID}-options`}>
+						{options.map((option) => (
+							<div
+								id={`${ID}-option-${option.value}`}
+								data-value={option.value}
+								key={option.value}
+								role='option'
+								aria-selected={
+									selectedOption === option.value
+								}
+							>
+								{option.label}
+							</div>
+						))}
+					</div>
 				</div>
 			</ErrorBoundary>
 		);
