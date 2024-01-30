@@ -78,21 +78,17 @@ describe('RadioGroup', () => {
 	});
 
 	it('should apply the correct props to children', async () => {
-		const ChildComponent = jest.fn((props) => (
-		<RadioButton
-			id= 'test1'
-			value= 'test1-value'
-			label= 'Remember me'
-			hint= 'The value is "test1-value"'
-			{...props}
-		/>));
-
 		render(
 			<RadioGroup
 				groupName='test-form'
 				variant='sm'
 			>
-				<ChildComponent />
+			<RadioButton
+				id= 'test1'
+				value= 'test1-value'
+				label= 'Remember me'
+				hint= 'The value is "test1-value"'
+			/>
 			</RadioGroup>
 		);
 
