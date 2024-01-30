@@ -3,7 +3,7 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
 import styles from './Checkbox.module.css';
-import { CheckBoxCheckedIcon } from './CheckboxIcon';
+import { CheckBoxCheckedIcon, CheckBoxIndeterminateIcon } from './CheckboxIcon';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type CheckboxProps = {
@@ -23,6 +23,10 @@ export type CheckboxProps = {
 		 * Sets the value.
 		 */
 		value: string;
+		/**
+		 * Sets the checkbox as indeterminate.
+		 */
+		indeterminate?: boolean;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -36,6 +40,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			hint,
 			defaultChecked = false,
 			disabled = false,
+			indeterminate = false,
 			className = '',
 			...props
 		},
@@ -45,6 +50,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			classes: [
 				'checkbox',
 				variant,
+				indeterminate ? 'indeterminate' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -68,32 +74,48 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			toggle();
 		};
 
+		const renderCheckboxIcon = () => {
+			if (indeterminate === true) {
+				return (
+					<CheckBoxIndeterminateIcon  size={variant} disabled={disabled} />
+				);
+			};
+			if (toggleState === true) {
+				return (
+					<CheckBoxCheckedIcon size={variant} disabled={disabled} />
+				);
+			};
+				return null;
+		};
+
 		return (
 			<ErrorBoundary name='Checkbox'>
 				<div className={classes}>
 					<span className={styles['checkbox-wrapper']}>
-					<input
-						ref={ref}
-						type='checkbox'
-						id={checkboxId}
-						className={styles['checkbox-root']}
-						aria-checked={toggleState}
-						checked={toggleState}
-						onChange={handleToggle}
-						name={name}
-						data-state={toggleState ? 'on' : 'off'}
-						aria-labelledby={`${name}-label`}
-						aria-describedby={
-							hint ? `${name}-hinttext` : undefined
-						}
-						disabled={disabled}
-						{...props}
-					/>
-					<span
-						className={styles['checkbox-thumb']}
-						data-state={toggleState ? 'on' : 'off'}
-						style={{}}
-					>{toggleState ? <CheckBoxCheckedIcon size={variant}/> : null}</span>
+						<input
+							ref={ref}
+							type='checkbox'
+							id={checkboxId}
+							className={styles['checkbox-root']}
+							aria-checked={indeterminate ? 'mixed' : toggleState}
+							checked={toggleState}
+							onChange={handleToggle}
+							name={name}
+							data-state={toggleState ? 'on' : 'off'}
+							aria-labelledby={`${name}-label`}
+							aria-describedby={
+								hint ? `${name}-hinttext` : undefined
+							}
+							disabled={disabled}
+							{...props}
+						/>
+						<span
+							className={styles['checkbox-thumb']}
+							data-state={toggleState || indeterminate ? 'on' : 'off'}
+							style={{}}
+						>
+							{renderCheckboxIcon()}
+						</span>
 					</span>
 					<span className={styles.label}>
 						<label

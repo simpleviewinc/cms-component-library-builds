@@ -37,6 +37,7 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 			label,
 			hint,
 			checked,
+			value,
 			disabled = false,
 			className = '',
 			...props
@@ -54,26 +55,24 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 
 		// handle possible bad data
 		const radioId = id || name;
-		let isDisabled = disabled;
 
 		if (process.env.NODE_ENV !== 'production') {
 			if (checked === true && disabled === true) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`Button ${id} is set as disable and as the defaultValue and is therefore not keyboard accessible. Button has been enabled to maintain accessibility.`,
+					`Button ${id} is set as disable and as the defaultValue and may not be keyboard accessible.`,
 				);
-				isDisabled = false;
 			}
 			if (!label) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`You must provide a 'label' prop to the RadioInput component.`,
+					`You must provide a 'label' prop to the RadioButton component.`,
 				);
 			}
 		}
 
 		return (
-			<ErrorBoundary name='Radio Input'>
+			<ErrorBoundary name='Radio Button'>
 				<div className={classes}>
 					<span className={styles['radio-wrapper']}>
 					<input
@@ -84,12 +83,13 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 						aria-checked={checked}
 						checked={checked}
 						name={name}
+						value={value}
 						data-state={checked ? 'on' : 'off'}
-						aria-labelledby={`${name}-label`}
+						aria-labelledby={`${radioId}-label`}
 						aria-describedby={
-							hint ? `${name}-hinttext` : undefined
+							hint ? `${value}-hinttext` : undefined
 						}
-						disabled={isDisabled}
+						disabled={disabled}
 						{...props}
 					/>
 					<span
@@ -100,14 +100,14 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 					<span className={styles.label}>
 						<label
 							htmlFor={radioId}
-							id={`${name}-label`}
+							id={`${radioId}-label`}
 						>
 							{label}
 						</label>
 						{hint && (
 							<span
 								className={styles['hint-text']}
-								id={`${name}-hinttext`}
+								id={`${radioId}-hinttext`}
 							>
 								{hint}
 							</span>

@@ -51,7 +51,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 			if (!groupName) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`The RadioInput component requires a name prop and was not provided one. The following name has been provided: ${radioName}.`,
+					`The RadioGroup component requires a name prop and was not provided one. The following name has been provided: ${radioName}.`,
 				);
 			}
 		}

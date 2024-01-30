@@ -1,6 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import Radio from '../RadioButton';
+import RadioButton from '../RadioButton';
 import RadioGroup, { RadioGroupProps } from './RadioGroup';
 
 export default {
@@ -29,32 +29,32 @@ Standard.args = {
 	variant: 'lg',
 	children: (
 		<>
-			<Radio
+			<RadioButton
 				id= 'test1'
 				value= 'test1-value'
 				label= 'Remember me'
 				hint= 'The value is "test1-value"'
 			/>
-			<Radio
+			<RadioButton
 				id= 'test2'
 				value= 'test2-value'
 				label= 'Remember me'
 				hint= 'The value is "test2-value" and is the default value'
 			/>
-			<Radio
+			<RadioButton
 				id= 'test3'
 				value= 'test3-value'
 				label= 'Remember me'
 				hint= 'The value is "test3-value"'
 			/>
-			<Radio
+			<RadioButton
 				id= 'test4'
 				value= 'test4-value'
 				label= 'Remember me'
 				hint= 'The value is "test4-value" is disabled'
 				disabled
 			/>
-			<Radio
+			<RadioButton
 				id= 'test5'
 				value= 'test5-value'
 				label= 'Remember me'

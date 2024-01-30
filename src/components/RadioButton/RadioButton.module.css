@@ -2,9 +2,11 @@
 	display: inline-flex;
 	position: relative;
 	height: fit-content;
+	align-items: start;
 }
 
 :where(.radio .radio-root) {
+	box-sizing: border-box !important;
 	all: unset;
 	background-color: transparent;
   border: 1px solid var(--gray-300);
@@ -83,7 +85,6 @@
 	font-weight: var(--font-weight-regular);
 	color: var(--gray-600);
 }
-
 
 @media (hover: hover) {
 	:where(.radio .radio-root[data-state='on']:hover) {

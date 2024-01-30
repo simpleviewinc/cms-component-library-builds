@@ -1,3 +1,4 @@
+/* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -6,48 +7,39 @@ import Checkbox from './Checkbox';
 
 expect.extend(toHaveNoViolations);
 
-const idName = 'save-login';
-const title = 'Remember me';
-const body = 'Save my login details for next time.';
-const sizes:('small' | 'large')[] = ['small', 'large'];
+const id = 'save-login';
+const label = 'Remember me';
+const hint = 'Save my login details for next time.';
+const sizes:('sm' | 'lg')[] = ['sm', 'lg'];
 
 describe('Checkbox', () => {
-	it('renders a toggle', () => {
+	it('renders a checkbox', () => {
 		render(
 			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle'
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
 			/>,
 		);
-		const toggle = screen.getByTestId('input-toggle');
+		const checkbox = screen.getByTestId('checkbox');
 
-		expect(toggle).toBeInTheDocument();
+		expect(checkbox).toBeInTheDocument();
 	});
 
-	it('should render the label title and label body', () => {
+	it('should render the label and hint', () => {
 		render(
 			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle'
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
 			/>,
 		);
-		expect(screen.getByText(title)).toBeInTheDocument();
-		expect(screen.getByText(body)).toBeInTheDocument();
-	});
-
-	it('should not render the label title or label body', () => {
-		render(
-			<Checkbox
-				idName={idName}
-				data-testid='input-toggle'
-			/>,
-		);
-		expect(screen.queryByText(title)).not.toBeInTheDocument();
-		expect(screen.queryByText(body)).not.toBeInTheDocument();
+		expect(screen.getByText(label)).toBeInTheDocument();
+		expect(screen.getByText(hint)).toBeInTheDocument();
 	});
 
 	it('should apply the size prop', () => {
@@ -55,8 +47,11 @@ describe('Checkbox', () => {
 			<>
 				{sizes.map((size) => (
 					<Checkbox
-						idName={idName}
-						size={size}
+						label={label}
+						hint={hint}
+						id={id}
+						value={id}
+						variant={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -65,8 +60,8 @@ describe('Checkbox', () => {
 		);
 
 		sizes.forEach((size) => {
-			const toggle = screen.getByTestId(size);
-			expect(toggle).toHaveClass(size);
+			const checkbox = screen.getByTestId(size);
+			expect((checkbox.parentElement)?.parentElement).toHaveClass(size);
 		});
 	});
 
@@ -74,69 +69,63 @@ describe('Checkbox', () => {
 		const disabled = true;
 		render(
 			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
 				disabled={disabled}
-				data-testid='input-toggle'
 			/>,
 		);
-		expect(screen.getByRole('switch')).toBeDisabled();
+		expect(screen.getByRole('checkbox')).toBeDisabled();
+	});
+
+	it('should apply the indeterminate prop', () => {
+		const indeterminate = true;
+		render(
+			<Checkbox
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
+				indeterminate={indeterminate}
+			/>,
+		);
+		const checkbox = screen.getByTestId('checkbox').getAttribute('aria-checked');
+		expect(checkbox).toBe('mixed');
 	});
 
 	it('should toggle the data-state on click', async () => {
 		const user = userEvent.setup();
 		render(
 			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				initialState={false}
-				data-testid='input-toggle'
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
 			/>,
 		);
-		const toggle = screen.getByRole('switch');
+		const checkbox = screen.getByRole('checkbox');
 
-		const initialDataState = toggle.getAttribute('data-state');
+		const initialDataState = checkbox.getAttribute('data-state');
 		expect(initialDataState).toBe('off');
 
-		await user.click(toggle);
+		await user.click(checkbox);
 		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
+			const postClickDataState = checkbox.getAttribute('data-state');
 			expect(postClickDataState).toBe('on');
-		});
-	});
-
-	it('should apply the initialState prop', async () => {
-		const user = userEvent.setup();
-		render(
-			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				initialState
-				data-testid='input-toggle'
-			/>,
-		);
-		const toggle = screen.getByRole('switch');
-
-		const initialDataState = toggle.getAttribute('data-state');
-		expect(initialDataState).toBe('on');
-
-		await user.click(toggle);
-		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
-			expect(postClickDataState).toBe('off');
 		});
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Checkbox
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle-a11y'
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
 			/>,
 		);
 		const results = await axe(container);

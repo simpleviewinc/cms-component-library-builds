@@ -25,6 +25,9 @@ export * from './Card';
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 
+export { default as Checkbox } from './Checkbox';
+export * from './Checkbox';
+
 export { default as Cover } from './Cover';
 export * from './Cover';
 
@@ -100,6 +103,12 @@ export * from './PriceScale';
 
 export { default as QVPane } from './QVPane';
 export * from './QVPane';
+
+export { default as RadioButton } from './RadioButton';
+export * from './RadioButton';
+
+export { default as RadioGroup } from './RadioGroup';
+export * from './RadioGroup';
 
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';

@@ -1,62 +1,56 @@
+/* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
+import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import Radio from './Radio';
+import RadioButton from './RadioButton';
 
 expect.extend(toHaveNoViolations);
 
-const idName = 'save-login';
-const title = 'Remember me';
-const body = 'Save my login details for next time.';
-const sizes:('small' | 'large')[] = ['small', 'large'];
+const name = 'save-login';
+const label = 'Remember me';
+const hint = 'Save my login details for next time.';
+const sizes:('sm' | 'lg')[] = ['sm', 'lg'];
 
-describe('Radio', () => {
-	it('renders a toggle', () => {
+describe('RadioButton', () => {
+	it('renders a radio button', () => {
 		render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle'
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				value={name}
+				data-testid='radio-button'
 			/>,
 		);
-		const toggle = screen.getByTestId('input-toggle');
+		const radioBtn = screen.getByTestId('radio-button');
 
-		expect(toggle).toBeInTheDocument();
+		expect(radioBtn).toBeInTheDocument();
 	});
 
 	it('should render the label title and label body', () => {
 		render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle'
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				value={name}
+				data-testid='radio-button'
 			/>,
 		);
-		expect(screen.getByText(title)).toBeInTheDocument();
-		expect(screen.getByText(body)).toBeInTheDocument();
-	});
-
-	it('should not render the label title or label body', () => {
-		render(
-			<Radio
-				idName={idName}
-				data-testid='input-toggle'
-			/>,
-		);
-		expect(screen.queryByText(title)).not.toBeInTheDocument();
-		expect(screen.queryByText(body)).not.toBeInTheDocument();
+		expect(screen.getByText(label)).toBeInTheDocument();
+		expect(screen.getByText(hint)).toBeInTheDocument();
 	});
 
 	it('should apply the size prop', () => {
 		render(
 			<>
 				{sizes.map((size) => (
-					<Radio
-						idName={idName}
-						size={size}
+					<RadioButton
+						label={label}
+						hint={hint}
+						name={name}
+						value={name}
+						variant={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -65,78 +59,48 @@ describe('Radio', () => {
 		);
 
 		sizes.forEach((size) => {
-			const toggle = screen.getByTestId(size);
-			expect(toggle).toHaveClass(size);
+			const radio = screen.getByTestId(size).parentElement;
+			expect(radio?.parentElement).toHaveClass(size);
 		});
 	});
 
 	it('should apply the disabled prop', () => {
 		const disabled = true;
 		render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				value={name}
 				disabled={disabled}
-				data-testid='input-toggle'
 			/>,
 		);
-		expect(screen.getByRole('switch')).toBeDisabled();
+		expect(screen.getByRole('radio')).toBeDisabled();
 	});
 
-	it('should toggle the data-state on click', async () => {
-		const user = userEvent.setup();
+	it('should apply the checked prop', () => {
 		render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				initialState={false}
-				data-testid='input-toggle'
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				checked
+				readOnly
+				value={name}
+				data-testid='checked-radio-button'
 			/>,
 		);
-		const toggle = screen.getByRole('switch');
-
-		const initialDataState = toggle.getAttribute('data-state');
-		expect(initialDataState).toBe('off');
-
-		await user.click(toggle);
-		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
-			expect(postClickDataState).toBe('on');
-		});
-	});
-
-	it('should apply the initialState prop', async () => {
-		const user = userEvent.setup();
-		render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				initialState
-				data-testid='input-toggle'
-			/>,
-		);
-		const toggle = screen.getByRole('switch');
-
-		const initialDataState = toggle.getAttribute('data-state');
-		expect(initialDataState).toBe('on');
-
-		await user.click(toggle);
-		await waitFor(() => {
-			const postClickDataState = toggle.getAttribute('data-state');
-			expect(postClickDataState).toBe('off');
-		});
+		const radio = screen.getByTestId('checked-radio-button');
+		expect(radio.getAttribute('data-state')).toBe('on');
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<Radio
-				labelTitle={title}
-				labelBody={body}
-				idName={idName}
-				data-testid='input-toggle-a11y'
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				value={name}
 			/>,
 		);
 		const results = await axe(container);
