@@ -1,0 +1,114 @@
+:where(.checkbox, .checkbox-wrapper) {
+	display: inline-flex;
+	position: relative;
+	height: fit-content;
+}
+
+:where(.checkbox .checkbox-root) {
+	all: unset;
+	background-color: transparent;
+  border: 1px solid var(--gray-300);
+	position: relative;
+	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+	flex-shrink: 0;
+	cursor: pointer;
+	transition: background-color 200ms ease 0s;
+}
+
+:where(.checkbox .checkbox-root[data-state='on']) {
+	background-color: var(--brand-600);
+	border: 1px solid var(--brand-600);
+}
+
+:where(.checkbox.sm .checkbox-root) {
+	border-radius: var(--radius-xs);
+	width: var(--space-4);
+	height: var(--space-4);
+}
+
+:where(.checkbox.lg .checkbox-root) {
+	border-radius: var(--radius-sm);
+	width: var(--space-5);
+	height: var(--space-5);
+}
+
+:where(.checkbox .checkbox-thumb) {
+  content: '';
+	position: absolute;
+	top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+	background: transparent;
+	transition: background-color 200ms ease 0s;
+	will-change: transform;
+	pointer-events: none;
+}
+
+:where(.checkbox.sm .checkbox-thumb) {
+	height: 12px;
+	width: 12px;
+}
+
+:where(.checkbox.lg .checkbox-thumb) {
+	height: 14px;
+	width: 14px;
+}
+
+:where(.checkbox .label) {
+	padding-left: var(--space-2);
+	display: inline-flex;
+	flex-direction: column;
+}
+
+:where(.checkbox.sm label, .checkbox.sm .hint-text) {
+	font-size: var(--font-size-text-sm);
+	line-height: var(--font-lineheight-text-md);
+}
+
+:where(.checkbox.lg label, .checkbox.lg .hint-text) {
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-body-md);
+}
+
+:where(.checkbox label) {
+	font-weight: var(--font-weight-medium);
+	color: var(--gray-700);
+}
+
+:where(.checkbox .hint-text) {
+	font-weight: var(--font-weight-regular);
+	color: var(--gray-600);
+}
+
+
+@media (hover: hover) {
+	:where(.checkbox .checkbox-root[data-state='on']:hover) {
+		background-color: var(--brand-700);
+		transition: background-color 200ms ease 0s;
+	}
+}
+
+:where(.checkbox .checkbox-root:focus-visible) {
+	outline: var(--ring-gray-secondary) !important;
+}
+
+:where(.checkbox .checkbox-root[data-state='on']:focus-visible) {
+	outline: var(--ring-brand) !important;
+}
+
+:where(
+		.checkbox .checkbox-root[disabled],
+		.checkbox .checkbox-root[aria-disabled='true'],
+
+	) {
+	background-color: var(--gray-50);
+	border: 1px solid var(--gray-300);
+	cursor: not-allowed;
+}
+
+:where(
+		.checkbox .checkbox-root[disabled][data-state='on'] + .checkbox-thumb,
+		.checkbox .checkbox-root[aria-disabled='true'][data-state='on'] + .checkbox-thumb
+	) {
+	background-color: var(--gray-300);
+}
