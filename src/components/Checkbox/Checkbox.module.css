@@ -23,7 +23,7 @@
 	box-sizing: border-box;
 	all: unset;
 	background-color: transparent;
-  border: 1px solid var(--gray-300);
+	border: 1px solid var(--gray-300);
 	position: relative;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	flex-shrink: 0;
@@ -51,8 +51,8 @@
 :where(.checkbox .checkbox-thumb) {
 	position: absolute;
 	top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+	left: 50%;
+	transform: translate(-50%, -50%);
 	background: transparent;
 	transition: background-color 200ms ease 0s;
 	will-change: transform;
@@ -95,7 +95,6 @@
 	color: var(--gray-600);
 }
 
-
 @media (hover: hover) {
 	:where(.checkbox .checkbox-root[data-state='on']:hover) {
 		background-color: var(--brand-700);
@@ -114,6 +113,7 @@
 :where(
 		.checkbox .checkbox-root[disabled],
 		.checkbox .checkbox-root[aria-disabled='true'],
+
 	) {
 	background-color: var(--gray-50);
 	border: 1px solid var(--gray-300);
@@ -121,15 +121,23 @@
 }
 
 :where(
-		.checkbox .checkbox-root[disabled][data-state='on'] ,
+		.checkbox .checkbox-root[disabled][data-state='on'],
 		.checkbox .checkbox-root[aria-disabled='true'][data-state='on']
 	) {
 	color: var(--gray-300);
 }
 
 :where(
-		.checkbox .checkbox-root[disabled][data-state='on'] + span svg path,
-		.checkbox .checkbox-root[aria-disabled='true'][data-state='on'] + span svg path
+		.checkbox
+			.checkbox-root[disabled][data-state='on']
+			+ span
+			svg
+			path,
+		.checkbox
+			.checkbox-root[aria-disabled='true'][data-state='on']
+			+ span
+			svg
+			path
 	) {
 	stroke: var(--gray-300);
 }

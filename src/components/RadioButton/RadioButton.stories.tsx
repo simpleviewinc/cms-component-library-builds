@@ -8,20 +8,20 @@ export default {
 } as Meta<typeof RadioButton>;
 
 const FoundationsTemplate: StoryFn<typeof RadioButton> = (args) => {
-  // Allows checked to toggle via UI Story controls
-  const [isChecked, setisChecked] = useState(false);
+	// Allows checked to toggle via UI Story controls
+	const [isChecked, setisChecked] = useState(false);
 
 	const handleChange = () => {
-		setisChecked(prev => !prev);
+		setisChecked((prev) => !prev);
 	};
 
-  return (
-    <RadioButton
+	return (
+		<RadioButton
 			onChange={handleChange}
 			checked={isChecked}
-      {...args}
-    />
-  );
+			{...args}
+		/>
+	);
 };
 
 export const Standard = FoundationsTemplate.bind({});

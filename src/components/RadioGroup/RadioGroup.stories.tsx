@@ -8,10 +8,12 @@ export default {
 	component: RadioGroup,
 } as Meta<typeof RadioGroup>;
 
-const GroupTemplate: StoryFn<typeof RadioGroup> = (args: RadioGroupProps) => {
+const GroupTemplate: StoryFn<typeof RadioGroup> = (
+	args: RadioGroupProps,
+) => {
 	const { groupName, variant, defaultValue, children } = args;
 
-  return (
+	return (
 		<RadioGroup
 			groupName={groupName}
 			variant={variant}
@@ -19,7 +21,7 @@ const GroupTemplate: StoryFn<typeof RadioGroup> = (args: RadioGroupProps) => {
 		>
 			{children}
 		</RadioGroup>
-  );
+	);
 };
 
 export const Standard = GroupTemplate.bind({});
@@ -30,44 +32,45 @@ Standard.args = {
 	children: (
 		<>
 			<RadioButton
-				id= 'test1'
-				value= 'test1-value'
-				label= 'Remember me'
-				hint= 'The value is "test1-value"'
+				id='test1'
+				value='test1-value'
+				label='Remember me'
+				hint='The value is "test1-value"'
 			/>
 			<RadioButton
-				id= 'test2'
-				value= 'test2-value'
-				label= 'Remember me'
-				hint= 'The value is "test2-value" and is the default value'
+				id='test2'
+				value='test2-value'
+				label='Remember me'
+				hint='The value is "test2-value" and is the default value'
 			/>
 			<RadioButton
-				id= 'test3'
-				value= 'test3-value'
-				label= 'Remember me'
-				hint= 'The value is "test3-value"'
+				id='test3'
+				value='test3-value'
+				label='Remember me'
+				hint='The value is "test3-value"'
 			/>
 			<RadioButton
-				id= 'test4'
-				value= 'test4-value'
-				label= 'Remember me'
-				hint= 'The value is "test4-value" is disabled'
+				id='test4'
+				value='test4-value'
+				label='Remember me'
+				hint='The value is "test4-value" is disabled'
 				disabled
 			/>
 			<RadioButton
-				id= 'test5'
-				value= 'test5-value'
-				label= 'Remember me'
-				hint= 'The value is "test5-value"'
+				id='test5'
+				value='test5-value'
+				label='Remember me'
+				hint='The value is "test5-value"'
 			/>
 		</>
-	)
+	),
 };
 
 Standard.argTypes = {
 	children: {
 		type: { name: 'string', required: true },
 		control: 'object',
-		description: 'The Storybook example uses a Fragment as a child, but the child does not need to be a single fragment. You can also use the Radio Buttons directly as children.'
-	}
+		description:
+			'The Storybook example uses a Fragment as a child, but the child does not need to be a single fragment. You can also use the Radio Buttons directly as children.',
+	},
 };

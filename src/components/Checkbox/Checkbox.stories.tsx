@@ -8,12 +8,7 @@ export default {
 } as Meta<typeof Checkbox>;
 
 const FoundationsTemplate: StoryFn<typeof Checkbox> = (args) => {
-
-  return (
-    <Checkbox
-      {...args}
-    />
-  );
+	return <Checkbox {...args} />;
 };
 
 export const Standard = FoundationsTemplate.bind({});

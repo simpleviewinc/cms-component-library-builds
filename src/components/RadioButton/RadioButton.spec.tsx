@@ -9,7 +9,7 @@ expect.extend(toHaveNoViolations);
 const name = 'save-login';
 const label = 'Remember me';
 const hint = 'Save my login details for next time.';
-const sizes:('sm' | 'lg')[] = ['sm', 'lg'];
+const sizes: ('sm' | 'lg')[] = ['sm', 'lg'];
 
 describe('RadioButton', () => {
 	it('renders a radio button', () => {

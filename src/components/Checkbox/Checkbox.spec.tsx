@@ -10,7 +10,7 @@ expect.extend(toHaveNoViolations);
 const id = 'save-login';
 const label = 'Remember me';
 const hint = 'Save my login details for next time.';
-const sizes:('sm' | 'lg')[] = ['sm', 'lg'];
+const sizes: ('sm' | 'lg')[] = ['sm', 'lg'];
 
 describe('Checkbox', () => {
 	it('renders a checkbox', () => {
@@ -61,7 +61,9 @@ describe('Checkbox', () => {
 
 		sizes.forEach((size) => {
 			const checkbox = screen.getByTestId(size);
-			expect((checkbox.parentElement)?.parentElement).toHaveClass(size);
+			expect(checkbox.parentElement?.parentElement).toHaveClass(
+				size,
+			);
 		});
 	});
 
@@ -92,7 +94,9 @@ describe('Checkbox', () => {
 				indeterminate={indeterminate}
 			/>,
 		);
-		const checkbox = screen.getByTestId('checkbox').getAttribute('aria-checked');
+		const checkbox = screen
+			.getByTestId('checkbox')
+			.getAttribute('aria-checked');
 		expect(checkbox).toBe('mixed');
 	});
 
@@ -114,7 +118,8 @@ describe('Checkbox', () => {
 
 		await user.click(checkbox);
 		await waitFor(() => {
-			const postClickDataState = checkbox.getAttribute('data-state');
+			const postClickDataState =
+				checkbox.getAttribute('data-state');
 			expect(postClickDataState).toBe('on');
 		});
 	});

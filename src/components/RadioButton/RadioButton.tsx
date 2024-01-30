@@ -5,22 +5,22 @@ import styles from './RadioButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type RadioButtonProps = {
-		/**
-		 * Sets the aria-label text.
-		 */
-		label: string;
-		/**
-		 * Sets the size of the toggle.
-		 */
-		variant?: 'sm' | 'lg';
-		/**
-		 * Sets the label body text.
-		 */
-		hint?: string;
-		/**
-		 * Sets the value.
-		 */
-		value: string;
+	/**
+	 * Sets the aria-label text.
+	 */
+	label: string;
+	/**
+	 * Sets the size of the toggle.
+	 */
+	variant?: 'sm' | 'lg';
+	/**
+	 * Sets the label body text.
+	 */
+	hint?: string;
+	/**
+	 * Sets the value.
+	 */
+	value: string;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -45,11 +45,7 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'radio',
-				variant,
-				...className.trim().split(' '),
-			],
+			classes: ['radio', variant, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -75,27 +71,27 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 			<ErrorBoundary name='Radio Button'>
 				<div className={classes}>
 					<span className={styles['radio-wrapper']}>
-					<input
-						ref={ref}
-						type='radio'
-						id={radioId}
-						className={styles['radio-root']}
-						aria-checked={checked}
-						checked={checked}
-						name={name}
-						value={value}
-						data-state={checked ? 'on' : 'off'}
-						aria-labelledby={`${radioId}-label`}
-						aria-describedby={
-							hint ? `${value}-hinttext` : undefined
-						}
-						disabled={disabled}
-						{...props}
-					/>
-					<span
-						className={styles['radio-thumb']}
-						data-state={checked ? 'on' : 'off'}
-					/>
+						<input
+							ref={ref}
+							type='radio'
+							id={radioId}
+							className={styles['radio-root']}
+							aria-checked={checked}
+							checked={checked}
+							name={name}
+							value={value}
+							data-state={checked ? 'on' : 'off'}
+							aria-labelledby={`${radioId}-label`}
+							aria-describedby={
+								hint ? `${value}-hinttext` : undefined
+							}
+							disabled={disabled}
+							{...props}
+						/>
+						<span
+							className={styles['radio-thumb']}
+							data-state={checked ? 'on' : 'off'}
+						/>
 					</span>
 					<span className={styles.label}>
 						<label

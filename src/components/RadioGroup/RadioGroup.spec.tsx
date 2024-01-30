@@ -9,13 +9,13 @@ expect.extend(toHaveNoViolations);
 
 const name = 'test-form';
 const defaultValue = 'test1-value';
-const sizes:('sm' | 'lg')[] = ['sm', 'lg'];
+const sizes: ('sm' | 'lg')[] = ['sm', 'lg'];
 const testChildren = (
 	<RadioButton
-		id= 'test1'
-		value= 'test1-value'
-		label= 'Remember me'
-		hint= 'The value is "test1-value"'
+		id='test1'
+		value='test1-value'
+		label='Remember me'
+		hint='The value is "test1-value"'
 	/>
 );
 
@@ -28,7 +28,7 @@ describe('RadioGroup', () => {
 				data-testid='radio-button'
 			>
 				{testChildren}
-			</RadioGroup>
+			</RadioGroup>,
 		);
 		const radioBtn = screen.getByTestId('radio-button');
 
@@ -63,13 +63,13 @@ describe('RadioGroup', () => {
 				data-testid='radio-button'
 			>
 				<RadioButton
-					id= 'test1'
-					value= 'test1-value'
-					label= 'Remember me'
-					hint= 'The value is "test1-value"'
+					id='test1'
+					value='test1-value'
+					label='Remember me'
+					hint='The value is "test1-value"'
 					data-testid='button-default'
 				/>
-			</RadioGroup>
+			</RadioGroup>,
 		);
 		const radioBtn = screen.getByTestId('button-default');
 
@@ -83,30 +83,26 @@ describe('RadioGroup', () => {
 				groupName='test-form'
 				variant='sm'
 			>
-			<RadioButton
-				id= 'test1'
-				value= 'test1-value'
-				label= 'Remember me'
-				hint= 'The value is "test1-value"'
-			/>
-			</RadioGroup>
+				<RadioButton
+					id='test1'
+					value='test1-value'
+					label='Remember me'
+					hint='The value is "test1-value"'
+				/>
+			</RadioGroup>,
 		);
 
 		const radioButton = screen.getByLabelText('Remember me');
 
-    expect(radioButton).toHaveAttribute('id', 'test1');
-    expect(radioButton).toHaveAttribute('value', 'test1-value');
-    expect(radioButton).toHaveAttribute('aria-checked', 'false');
-    expect(radioButton).toHaveAttribute('name', 'test-form');
+		expect(radioButton).toHaveAttribute('id', 'test1');
+		expect(radioButton).toHaveAttribute('value', 'test1-value');
+		expect(radioButton).toHaveAttribute('aria-checked', 'false');
+		expect(radioButton).toHaveAttribute('name', 'test-form');
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<RadioGroup
-				groupName={name}
-				>
-				{testChildren}
-			</RadioGroup>,
+			<RadioGroup groupName={name}>{testChildren}</RadioGroup>,
 		);
 		const results = await axe(container);
 

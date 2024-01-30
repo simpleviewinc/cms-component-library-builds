@@ -9,7 +9,7 @@
 	box-sizing: border-box !important;
 	all: unset;
 	background-color: transparent;
-  border: 1px solid var(--gray-300);
+	border: 1px solid var(--gray-300);
 	position: relative;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	border-radius: var(--radius-full);
@@ -34,11 +34,11 @@
 }
 
 :where(.radio .radio-thumb) {
-  content: '';
+	content: '';
 	position: absolute;
 	top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
+	left: 50%;
+	transform: translate(-50%, -50%);
 	background-color: transparent;
 	border-radius: var(--radius-full);
 	transition: background-color 200ms ease 0s;
@@ -51,8 +51,8 @@
 }
 
 :where(.radio.sm .radio-thumb) {
-  height: 6px;
-  width: 6px;
+	height: 6px;
+	width: 6px;
 }
 
 :where(.radio.lg .radio-thumb) {
@@ -113,7 +113,9 @@
 
 :where(
 		.radio .radio-root[disabled][data-state='on'] + .radio-thumb,
-		.radio .radio-root[aria-disabled='true'][data-state='on'] + .radio-thumb
+		.radio
+			.radio-root[aria-disabled='true'][data-state='on']
+			+ .radio-thumb
 	) {
 	background-color: var(--gray-300);
 }

@@ -3,30 +3,33 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
 import styles from './Checkbox.module.css';
-import { CheckBoxCheckedIcon, CheckBoxIndeterminateIcon } from './CheckboxIcon';
+import {
+	CheckBoxCheckedIcon,
+	CheckBoxIndeterminateIcon,
+} from './CheckboxIcon';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type CheckboxProps = {
-		/**
-		 * Sets the aria-label text.
-		 */
-		label: string;
-		/**
-		 * Sets the size of the toggle.
-		 */
-		variant?: 'sm' | 'lg';
-		/**
-		 * Sets the label body text.
-		 */
-		hint?: string;
-		/**
-		 * Sets the value.
-		 */
-		value: string;
-		/**
-		 * Sets the checkbox as indeterminate.
-		 */
-		indeterminate?: boolean;
+	/**
+	 * Sets the aria-label text.
+	 */
+	label: string;
+	/**
+	 * Sets the size of the toggle.
+	 */
+	variant?: 'sm' | 'lg';
+	/**
+	 * Sets the label body text.
+	 */
+	hint?: string;
+	/**
+	 * Sets the value.
+	 */
+	value: string;
+	/**
+	 * Sets the checkbox as indeterminate.
+	 */
+	indeterminate?: boolean;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -77,15 +80,21 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 		const renderCheckboxIcon = () => {
 			if (indeterminate === true) {
 				return (
-					<CheckBoxIndeterminateIcon  size={variant} disabled={disabled} />
+					<CheckBoxIndeterminateIcon
+						size={variant}
+						disabled={disabled}
+					/>
 				);
-			};
+			}
 			if (toggleState === true) {
 				return (
-					<CheckBoxCheckedIcon size={variant} disabled={disabled} />
+					<CheckBoxCheckedIcon
+						size={variant}
+						disabled={disabled}
+					/>
 				);
-			};
-				return null;
+			}
+			return null;
 		};
 
 		return (
@@ -97,7 +106,9 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 							type='checkbox'
 							id={checkboxId}
 							className={styles['checkbox-root']}
-							aria-checked={indeterminate ? 'mixed' : toggleState}
+							aria-checked={
+								indeterminate ? 'mixed' : toggleState
+							}
 							checked={toggleState}
 							onChange={handleToggle}
 							name={name}
@@ -111,7 +122,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 						/>
 						<span
 							className={styles['checkbox-thumb']}
-							data-state={toggleState || indeterminate ? 'on' : 'off'}
+							data-state={
+								toggleState || indeterminate
+									? 'on'
+									: 'off'
+							}
 							style={{}}
 						>
 							{renderCheckboxIcon()}
