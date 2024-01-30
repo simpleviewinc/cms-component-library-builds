@@ -17,10 +17,6 @@ export type RadioButtonProps = {
 	 * Sets the label body text.
 	 */
 	hint?: string;
-	/**
-	 * Sets the value.
-	 */
-	value: string;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 

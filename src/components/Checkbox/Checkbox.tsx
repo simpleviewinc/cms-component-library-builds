@@ -23,10 +23,6 @@ export type CheckboxProps = {
 	 */
 	hint?: string;
 	/**
-	 * Sets the value.
-	 */
-	value: string;
-	/**
 	 * Sets the checkbox as indeterminate.
 	 */
 	indeterminate?: boolean;
