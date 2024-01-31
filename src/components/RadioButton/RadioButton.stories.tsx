@@ -63,9 +63,8 @@ Standard.argTypes = {
 		},
 	},
 	value: {
-		description:
-			'Sets the value.',
-			type: { name: 'string' },
+		description: 'Sets the value.',
+		type: { name: 'string' },
 		table: {
 			type: {
 				summary: 'string',
