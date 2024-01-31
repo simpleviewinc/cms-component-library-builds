@@ -72,36 +72,38 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		return (
 			<ErrorBoundary name='Input Toggle'>
 				<div className={classes}>
-					<input
-						ref={ref}
-						type='checkbox'
-						role='switch'
-						id={toggleId}
-						className={styles['toggle-root']}
-						checked={toggleState}
-						aria-checked={toggleState}
-						onChange={handleToggle}
-						onKeyDown={(event) => {
-							if (
-								event.key === 'Enter' ||
-								event.code === 'Enter'
-							) {
-								handleToggle();
+					<span className={styles['toggle-wrapper']}>
+						<input
+							ref={ref}
+							type='checkbox'
+							role='switch'
+							id={toggleId}
+							className={styles['toggle-root']}
+							checked={toggleState}
+							aria-checked={toggleState}
+							onChange={handleToggle}
+							onKeyDown={(event) => {
+								if (
+									event.key === 'Enter' ||
+									event.code === 'Enter'
+								) {
+									handleToggle();
+								}
+							}}
+							name={toggleName}
+							data-state={toggleState ? 'on' : 'off'}
+							aria-labelledby={`${toggleName}-label`}
+							aria-describedby={
+								hint ? `${toggleName}-hinttext` : undefined
 							}
-						}}
-						name={toggleName}
-						data-state={toggleState ? 'on' : 'off'}
-						aria-labelledby={`${toggleName}-label`}
-						aria-describedby={
-							hint ? `${toggleName}-hinttext` : undefined
-						}
-						disabled={disabled}
-						{...props}
-					/>
-					<span
-						className={styles['toggle-thumb']}
-						data-state={toggleState ? 'on' : 'off'}
-					/>
+							disabled={disabled}
+							{...props}
+						/>
+						<span
+							className={styles['toggle-thumb']}
+							data-state={toggleState ? 'on' : 'off'}
+						/>
+					</span>
 					<span className={styles.label}>
 						<label
 							htmlFor={toggleId}

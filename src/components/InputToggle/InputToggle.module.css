@@ -1,6 +1,14 @@
-:where(.toggle) {
+:where(.toggle, .toggle .toggle-wrapper) {
 	display: inline-flex;
 	position: relative;
+}
+
+:where(.toggle.sm .toggle-wrapper) {
+	height: 20px;
+}
+
+:where(.toggle.lg .toggle-wrapper) {
+	height: 24px;
 }
 
 :where(.toggle .toggle-root:focus-visible) {
@@ -54,12 +62,12 @@
 
 :where(.toggle .toggle-thumb) {
 	position: absolute;
-	top: 2px;
+	top: 50%;
 	display: block;
 	background-color: var(--base-white);
 	border-radius: var(--radius-full);
 	box-shadow: var(--shadow-sm);
-	transform: translateX(2px);
+	transform: translateX(2px) translateY(-50%);
 	transition: transform 200ms ease 50ms,
 		background-color 200ms ease 0s;
 	will-change: transform;
@@ -67,11 +75,11 @@
 }
 
 :where(.toggle.sm .toggle-thumb[data-state='on']) {
-	transform: translateX(18px);
+	transform: translateX(18px) translateY(-50%);
 }
 
 :where(.toggle.lg .toggle-thumb[data-state='on']) {
-	transform: translateX(22px);
+	transform: translateX(22px) translateY(-50%);
 }
 
 :where(.toggle .label) {
