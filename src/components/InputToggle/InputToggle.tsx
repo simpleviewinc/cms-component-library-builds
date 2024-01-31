@@ -81,8 +81,11 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 						checked={toggleState}
 						aria-checked={toggleState}
 						onChange={handleToggle}
-						onKeyDown={(event)=>{
-							if (event.key === 'Enter' || event.code === 'Enter') {
+						onKeyDown={(event) => {
+							if (
+								event.key === 'Enter' ||
+								event.code === 'Enter'
+							) {
 								handleToggle();
 							}
 						}}
