@@ -9,7 +9,7 @@ export type TextInputSizes = 'sm' | 'md';
 
 export type TextInputProps = {
 	/**
-	 * The size of the text input, does not apply to textarea or search, defaults to `sm`
+	 * The size of the text input field (not the font size, just the input field itself), defaults to `sm`
 	 */
 	variant?: TextInputSizes;
 	/**

@@ -42,7 +42,15 @@ Textarea.argTypes = {
 	},
 	rows: {
 		description: 'Sets the height of the textarea in rows of text',
+		control: {
+			type: 'range',
+			min: 1,
+			step: 1,
+		},
 		table: {
+			defaultValue: {
+				summary: 5,
+			},
 			type: {
 				summary: 'number',
 			},
