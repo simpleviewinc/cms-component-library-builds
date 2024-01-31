@@ -6,7 +6,8 @@
 }
 /* scrollbar styles don't work with :where() */
 .textarea-input textarea {
-	scrollbar-color: var(--scrollbar-thumb-color) var(--scrollbar-track-color);
+	scrollbar-color: var(--scrollbar-thumb-color)
+		var(--scrollbar-track-color);
 	scrollbar-width: thin;
 }
 .textarea-input textarea::-webkit-scrollbar {
