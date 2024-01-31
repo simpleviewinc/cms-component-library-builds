@@ -1,28 +1,3 @@
-:where(.textarea-input) {
-	--scrollbar-track-color: transparent;
-	--scrollbar-thumb-color: var(--gray-200);
-	--scrollbar-size: 16px;
-	--scrollbar-radius: 8px;
-}
-/* scrollbar styles don't work with :where() */
-.textarea-input textarea {
-	scrollbar-color: var(--scrollbar-thumb-color)
-		var(--scrollbar-track-color);
-	scrollbar-width: thin;
-}
-.textarea-input textarea::-webkit-scrollbar {
-	width: var(--scrollbar-size);
-}
-.textarea-input textarea::-webkit-scrollbar-track {
-	background: var(--scrollbar-track-color);
-}
-.textarea-input textarea::-webkit-scrollbar-thumb {
-	background: var(--scrollbar-thumb-color);
-	border-radius: var(--scrollbar-radius);
-	background-clip: padding-box;
-	border: calc(var(--scrollbar-size) / 4) solid rgba(0, 0, 0, 0);
-}
-
 :where(.textarea-input),
 :where(.textarea-input label) {
 	display: flex;
