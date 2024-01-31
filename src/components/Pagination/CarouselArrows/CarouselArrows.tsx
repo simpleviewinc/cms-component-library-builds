@@ -43,15 +43,11 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			size = 'small',
 			prevIcon = {
 				name: 'angle-left',
-				appearance: 'solid',
-				widthType: 'inherit',
-				iconSize: 'sm',
+				appearance: 'solid'
 			},
 			nextIcon = {
 				name: 'angle-right',
-				appearance: 'solid',
-				widthType: 'inherit',
-				iconSize: 'sm',
+				appearance: 'solid'
 			},
 			isPrevDisabled,
 			isNextDisabled,
@@ -80,6 +76,7 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 				onButtonClick(buttonTarget.dataset.btnDirection);
 			}
 		};
+
 		return (
 			<ErrorBoundary name='CarouselArrows'>
 				<div
@@ -98,8 +95,8 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 							className={styles['previous-icon']}
 							name={prevIcon.name}
 							appearance={prevIcon.appearance}
-							widthType={prevIcon.widthType}
-							iconSize={prevIcon.iconSize}
+							widthType='fixed'
+							iconSize='sm'
 						/>
 					</button>
 					<button
@@ -113,8 +110,8 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 							className={styles['next-icon']}
 							name={nextIcon.name}
 							appearance={nextIcon.appearance}
-							widthType={nextIcon.widthType}
-							iconSize={nextIcon.iconSize}
+							widthType='fixed'
+							iconSize='sm'
 						/>
 					</button>
 				</div>

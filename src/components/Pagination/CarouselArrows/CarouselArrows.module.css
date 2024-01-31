@@ -8,6 +8,8 @@
 :where(.carousel-arrows button) {
 	display: inline-flex;
 	align-items: center;
+	justify-content: center;
+	padding: 0;
 	border-radius: var(--radius-full);
 	background-color: rgba(255, 255, 255, 0.85);
 	box-shadow: var(--shadow-xs);
@@ -24,21 +26,20 @@
 }
 
 :where(.carousel-arrows.small button) {
-	padding: var(--space-2);
-	max-width: 32px;
+	width: 32px;
+	height: 32px;
 }
 
 :where(.carousel-arrows.large button) {
-	padding: 14px;
-	max-width: 44px;
+	width: 44px;
+	height: 44px;
 }
 
 :where(
 		.carousel-arrows button[disabled],
 		.carousel-arrows button[aria-disabled='true']
 	) {
-	background-color: var(--base-white);
-	opacity: 40%;
+	background-color: rgba(255,255,255, 0.4);
 	pointer-events: none;
 }
 
@@ -46,7 +47,7 @@
 		.carousel-arrows button[disabled] svg,
 		.carousel-arrows button[aria-disabled='true'] svg
 	) {
-	color: var(--base-white);
+	color: rgba(255,255,255, 0.4);
 }
 
 @media (hover: hover) {
