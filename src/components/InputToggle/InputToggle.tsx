@@ -65,10 +65,8 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 		}
 
 		const [toggleState, toggle] = useToggle(defaultChecked);
-		const [keyName, setKey] = useState(`${toggleId} on`);
 		const handleToggle = () => {
 			toggle();
-			setKey(toggleState ? `${toggleId} on` : `${toggleId} off`);
 		};
 
 		return (
@@ -76,13 +74,18 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 				<div className={classes}>
 					<input
 						ref={ref}
-						key={keyName}
 						type='checkbox'
 						role='switch'
 						id={toggleId}
 						className={styles['toggle-root']}
 						checked={toggleState}
+						aria-checked={toggleState}
 						onChange={handleToggle}
+						onKeyDown={(event)=>{
+							if (event.key === 'Enter' || event.code === 'Enter') {
+								handleToggle();
+							}
+						}}
 						name={toggleName}
 						data-state={toggleState ? 'on' : 'off'}
 						aria-labelledby={`${toggleName}-label`}
