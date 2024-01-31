@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
