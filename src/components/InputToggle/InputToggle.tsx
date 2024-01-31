@@ -94,7 +94,9 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 							data-state={toggleState ? 'on' : 'off'}
 							aria-labelledby={`${toggleName}-label`}
 							aria-describedby={
-								hint ? `${toggleName}-hinttext` : undefined
+								hint
+									? `${toggleName}-hinttext`
+									: undefined
 							}
 							disabled={disabled}
 							{...props}
