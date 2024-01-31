@@ -72,8 +72,8 @@ describe('InputToggle', () => {
 		);
 
 		sizes.forEach((size) => {
-			const toggle = screen.getByTestId(size);
-			expect(toggle.parentElement).toHaveClass(size);
+			const toggle = screen.getByTestId(size).parentElement;
+			expect(toggle?.parentElement).toHaveClass(size);
 		});
 	});
 
