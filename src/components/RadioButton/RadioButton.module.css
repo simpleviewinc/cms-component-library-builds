@@ -1,8 +1,22 @@
-:where(.radio, .radio-wrapper) {
+:where(.radio) {
 	display: inline-flex;
 	position: relative;
 	height: fit-content;
 	align-items: start;
+}
+
+:where(.radio .radio-wrapper) {
+	display: inline-flex;
+	position: relative;
+	align-items: center;
+}
+
+:where(.radio.sm .radio-wrapper) {
+	height: var(--space-5);
+}
+
+:where(.radio.lg .radio-wrapper) {
+	height: var(--space-6);
 }
 
 :where(.radio .radio-root) {

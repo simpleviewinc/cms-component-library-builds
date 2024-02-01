@@ -11,12 +11,12 @@
 
 :where(.checkbox.sm .checkbox-wrapper) {
 	width: var(--space-4);
-	height: var(--space-4);
+	height: var(--space-5);
 }
 
 :where(.checkbox.lg .checkbox-wrapper) {
 	width: var(--space-5);
-	height: var(--space-5);
+	height: var(--space-6);
 }
 
 :where(.checkbox .checkbox-root) {
