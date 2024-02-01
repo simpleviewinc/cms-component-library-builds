@@ -104,6 +104,9 @@ export * from './PriceScale';
 export { default as QVPane } from './QVPane';
 export * from './QVPane';
 
+export { default as SearchInput } from './SearchInput';
+export * from './SearchInput';
+
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';
 
@@ -123,6 +126,12 @@ export { default as TagList } from './TagList';
 export * from './TagList';
 
 export * from './Text';
+
+export { default as TextareaInput } from './TextareaInput';
+export * from './TextareaInput';
+
+export { default as TextInput } from './TextInput';
+export * from './TextInput';
 
 export { default as Tidbit } from './Tidbit';
 export * from './Tidbit';

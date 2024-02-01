@@ -31,3 +31,29 @@
 	position: absolute;
 	width: 1px;
 }
+
+@supports (selector(scrollbar-width)) {
+	:where(body *) {
+		scrollbar-color: var(--scrollbar-thumb-color)
+			var(--scrollbar-track-color);
+		scrollbar-width: thin;
+	}
+}
+
+/* webkit selectors don't work with :where() */
+@supports (selector(::-webkit-scrollbar)) {
+	body *::-webkit-scrollbar {
+		width: var(--scrollbar-size);
+	}
+
+	body *::-webkit-scrollbar-track {
+		background: var(--scrollbar-track-color);
+	}
+
+	body *::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb-color);
+		border-radius: var(--scrollbar-radius);
+		background-clip: padding-box;
+		border: calc(var(--scrollbar-size) / 4) solid rgba(0, 0, 0, 0);
+	}
+}
