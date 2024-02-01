@@ -1,0 +1,23 @@
+.dropdown-input .options {
+	display: none;
+	position: absolute;
+	background-color: #f9f9f9;
+	width: 100%;
+	border: 1px solid #ccc;
+	border-top: none;
+	z-index: 1;
+}
+
+.dropdown-input .options.open {
+	display: block;
+}
+
+.dropdown-input .options .option {
+	background-color: #fff;
+	padding: 0.5rem 1rem;
+	cursor: pointer;
+}
+
+.dropdown-input .options .option[aria-selected='true'] {
+	background-color: var(--gray-50);
+}
