@@ -43,11 +43,9 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			size = 'small',
 			prevIcon = {
 				name: 'angle-left',
-				appearance: 'solid'
 			},
 			nextIcon = {
 				name: 'angle-right',
-				appearance: 'solid'
 			},
 			isPrevDisabled,
 			isNextDisabled,
@@ -94,9 +92,9 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						<Icon
 							className={styles['previous-icon']}
 							name={prevIcon.name}
-							appearance={prevIcon.appearance}
+							appearance={size === 'small' ? 'regular' : 'solid'}
 							widthType='fixed'
-							iconSize='sm'
+							iconSize='md'
 						/>
 					</button>
 					<button
@@ -109,9 +107,9 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						<Icon
 							className={styles['next-icon']}
 							name={nextIcon.name}
-							appearance={nextIcon.appearance}
+							appearance={size === 'small' ? 'regular' : 'solid'}
 							widthType='fixed'
-							iconSize='sm'
+							iconSize='md'
 						/>
 					</button>
 				</div>
