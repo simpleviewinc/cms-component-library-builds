@@ -1,7 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import Difficulty, { DifficultyLevel } from './Difficulty';
+import DifficultySticker, {
+	DifficultyLevel,
+} from './DifficultySticker';
 
 expect.extend(toHaveNoViolations);
 
@@ -11,7 +13,7 @@ describe('Difficulty', () => {
 		render(
 			<>
 				{levels.map((level) => (
-					<Difficulty
+					<DifficultySticker
 						level={level as keyof typeof DifficultyLevel}
 						key={level}
 						data-testid={level}
@@ -30,7 +32,7 @@ describe('Difficulty', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<Difficulty
+			<DifficultySticker
 				level='easy'
 				key='easy'
 			/>,

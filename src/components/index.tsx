@@ -34,8 +34,8 @@ export * from './Date';
 export { default as DateRange } from './DateRange';
 export * from './DateRange';
 
-export { default as Difficulty } from './Difficulty';
-export * from './Difficulty';
+export { default as DifficultySticker } from './DifficultySticker';
+export * from './DifficultySticker';
 
 export { default as Grid } from './Grid';
 export * from './Grid';

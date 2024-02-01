@@ -5,7 +5,7 @@ import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
 import SlideMedia from '../../SlideMedia';
 import TagList from '../../TagList';
-import Difficulty from '../../Difficulty';
+import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
 
@@ -58,7 +58,7 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 
 					<div className={styles.details}>
 						{!!data.difficulty && (
-							<Difficulty
+							<DifficultySticker
 								className={styles['cover-difficulty']}
 								level={data.difficulty}
 							/>
