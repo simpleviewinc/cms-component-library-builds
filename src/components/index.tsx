@@ -52,6 +52,9 @@ export * from './IconTile';
 export { default as Image } from './Image';
 export * from './Image';
 
+export { default as InputToggle } from './InputToggle';
+export * from './InputToggle';
+
 export { default as Intro } from './Intro';
 export * from './Intro';
 
