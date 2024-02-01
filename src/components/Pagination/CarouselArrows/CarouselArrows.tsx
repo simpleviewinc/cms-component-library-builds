@@ -92,7 +92,9 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						<Icon
 							className={styles['previous-icon']}
 							name={prevIcon.name}
-							appearance={size === 'small' ? 'regular' : 'solid'}
+							appearance={
+								size === 'small' ? 'regular' : 'solid'
+							}
 							widthType='fixed'
 							iconSize='md'
 						/>
@@ -107,7 +109,9 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						<Icon
 							className={styles['next-icon']}
 							name={nextIcon.name}
-							appearance={size === 'small' ? 'regular' : 'solid'}
+							appearance={
+								size === 'small' ? 'regular' : 'solid'
+							}
 							widthType='fixed'
 							iconSize='md'
 						/>

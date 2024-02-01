@@ -57,7 +57,7 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 		'#53389e',
 		'#42307d',
 		'#2c1c5f',
-		'#000'
+		'#000',
 	];
 
 	const [activeSlide, setActiveSlide] = useState(0);

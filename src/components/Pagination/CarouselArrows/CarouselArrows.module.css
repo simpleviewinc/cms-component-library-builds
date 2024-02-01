@@ -39,7 +39,7 @@
 		.carousel-arrows button[disabled],
 		.carousel-arrows button[aria-disabled='true']
 	) {
-	background-color: rgba(255,255,255, 0.4);
+	background-color: rgba(255, 255, 255, 0.4);
 	pointer-events: none;
 }
 
@@ -47,7 +47,7 @@
 		.carousel-arrows button[disabled] svg,
 		.carousel-arrows button[aria-disabled='true'] svg
 	) {
-	color: rgba(255,255,255, 0.4);
+	color: rgba(255, 255, 255, 0.4);
 }
 
 @media (hover: hover) {
