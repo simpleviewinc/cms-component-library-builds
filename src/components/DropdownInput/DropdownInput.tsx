@@ -376,7 +376,14 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								aria-describedby={
 									hint ? `${ID}-hinttext` : undefined
 								}
-								onChange={handleSearch}
+								onChange={(e) => {
+									const val = e.target.value;
+									if (!isOpen) openOptionsMenu();
+									if (val && searchElRef.current) {
+										searchElRef.current.value = val;
+									}
+									handleSearch();
+								}}
 								onKeyDown={handleInputKeyDown}
 								onFocus={openOptionsMenu}
 							/>
