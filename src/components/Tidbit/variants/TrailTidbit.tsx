@@ -4,7 +4,7 @@ import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
-import Difficulty from '../../Difficulty';
+import DifficultySticker from '../../DifficultySticker';
 import styles from '../Tidbit.module.css';
 
 export type TrailTidbitProps = {
@@ -40,7 +40,7 @@ const TrailTidbit = forwardRef<HTMLElement, TrailTidbitProps>(
 				)}
 
 				{!!data.difficulty && (
-					<Difficulty
+					<DifficultySticker
 						className={styles['tidbit-difficulty']}
 						level={data.difficulty}
 					/>

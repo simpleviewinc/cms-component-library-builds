@@ -1,6 +1,6 @@
 import { IconName } from '@fortawesome/fontawesome-svg-core';
 import { ExternalLinkUrl, LinkAsset } from '../components/Link';
-import { DifficultyLevel } from '../components/Difficulty';
+import { DifficultyLevel } from '../components/DifficultySticker';
 import { PriceRatingType } from '../components/PriceScale';
 import { IconPrefixes } from '../components/Icon';
 

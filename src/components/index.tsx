@@ -37,8 +37,8 @@ export * from './Date';
 export { default as DateRange } from './DateRange';
 export * from './DateRange';
 
-export { default as Difficulty } from './Difficulty';
-export * from './Difficulty';
+export { default as DifficultySticker } from './DifficultySticker';
+export * from './DifficultySticker';
 
 export { default as Grid } from './Grid';
 export * from './Grid';
@@ -54,6 +54,9 @@ export * from './IconTile';
 
 export { default as Image } from './Image';
 export * from './Image';
+
+export { default as InputToggle } from './InputToggle';
+export * from './InputToggle';
 
 export { default as Intro } from './Intro';
 export * from './Intro';
@@ -110,6 +113,9 @@ export * from './RadioButton';
 export { default as RadioGroup } from './RadioGroup';
 export * from './RadioGroup';
 
+export { default as SearchInput } from './SearchInput';
+export * from './SearchInput';
+
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';
 
@@ -129,6 +135,12 @@ export { default as TagList } from './TagList';
 export * from './TagList';
 
 export * from './Text';
+
+export { default as TextareaInput } from './TextareaInput';
+export * from './TextareaInput';
+
+export { default as TextInput } from './TextInput';
+export * from './TextInput';
 
 export { default as Tidbit } from './Tidbit';
 export * from './Tidbit';

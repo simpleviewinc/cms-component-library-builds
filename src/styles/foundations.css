@@ -293,4 +293,10 @@
 	--backdrop-blur-md: blur(8px);
 	--backdrop-blur-lg: blur(12px);
 	--backdrop-blur-xl: blur(20px);
+
+	/* SCROLLBAR */
+	--scrollbar-track-color: transparent;
+	--scrollbar-thumb-color: var(--gray-200);
+	--scrollbar-size: 16px;
+	--scrollbar-radius: 8px;
 }

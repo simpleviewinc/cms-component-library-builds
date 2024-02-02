@@ -38,10 +38,10 @@ Stickers.args = {
 	title: 'Sticker',
 	startIcon: {
 		appearance: 'regular',
-		name: 'tree-palm',
+		name: 'circle',
 	},
 	endIcon: {
 		appearance: 'regular',
-		name: 'tree-palm',
+		name: 'circle',
 	},
 };
