@@ -37,7 +37,7 @@
 
 :where(.dropdown-input .options .option) {
 	margin: 0;
-	padding: 10px 8px;
+	padding: 11px 8px;
 	cursor: pointer;
 	color: var(--gray-900);
 	font-size: var(--font-size-text-md);
