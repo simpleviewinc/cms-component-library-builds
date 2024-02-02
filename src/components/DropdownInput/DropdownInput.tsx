@@ -4,6 +4,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './DropdownInput.module.css';
+import Icon from '../Icon';
 
 export type DropdownOption = {
 	/**
@@ -33,15 +34,30 @@ export type DropdownInputProps = {
 	 * The options to display in the dropdown input.
 	 */
 	options: DropdownOption[];
+	/**
+	 * The default selected value of the dropdown input. This should be the `value` of one of the supplied `options`.
+	 */
+	defaultValue?: string;
 } & SVComponent & // or SVComponentWithChildren
-	React.InputHTMLAttributes<HTMLSelectElement>;
+	React.InputHTMLAttributes<HTMLInputElement>;
 
 /**
  * The `DropdownInput` component allows users to select one option from a list.
  */
-const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
+const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 	function DropdownInput(
-		{ id, label, name, options, hint, className = '', ...args },
+		{
+			id,
+			label,
+			name,
+			options,
+			hint,
+			placeholder,
+			defaultValue,
+			disabled,
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -50,28 +66,34 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 		});
 
 		if (process.env.NODE_ENV !== 'production') {
+			/* eslint-disable no-console */
 			if (!label) {
-				// eslint-disable-next-line no-console
 				console.error(
 					'You must provide a `label` prop to the TextInput component.',
 				);
 			}
 			if (!name) {
-				// eslint-disable-next-line no-console
 				console.error(
 					'You must provide a `name` prop to the TextInput component.',
 				);
 			}
+			if (!options || !options.length) {
+				console.error(
+					'You must provide an `options` prop to the TextInput component.',
+				);
+			}
+			/* eslint-enable no-console */
 		}
 
 		const NAME = name || `input-${Math.random()}`;
-		const ID = id || NAME;
+		const ID = id || NAME.replaceAll(' ', '-').toLowerCase();
 
+		const optionsRef = React.useRef<HTMLUListElement>(null);
 		const searchElRef = React.useRef<HTMLInputElement>(null);
-		const selectElRef = React.useRef<HTMLSelectElement>(null);
+		const selectElRef = React.useRef<HTMLInputElement>(null);
 		React.useImperativeHandle(
 			ref,
-			() => selectElRef.current as HTMLSelectElement,
+			() => selectElRef.current as HTMLInputElement,
 		);
 
 		const [visible, setVisible] =
@@ -79,16 +101,56 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 		const [isOpen, setIsOpen] = React.useState<boolean>(false);
 		const [activeOption, setActive] = React.useState<
 			string | undefined
-		>();
+		>(undefined);
+
+		React.useEffect(() => {
+			if (
+				defaultValue &&
+				selectElRef.current &&
+				searchElRef.current
+			) {
+				const defaultOption = options.find(
+					(option) => option.value === defaultValue,
+				);
+
+				selectElRef.current.value = String(defaultValue);
+				searchElRef.current.value = defaultOption?.label || '';
+				setActive(defaultOption?.value || '');
+			}
+		}, [defaultValue, selectElRef, searchElRef, options]);
 
 		const openOptionsMenu = React.useCallback(() => {
+			if (disabled) return;
+			setTimeout(() => {
+				if (
+					optionsRef.current &&
+					typeof window !== 'undefined'
+				) {
+					optionsRef.current?.scrollTo(0, 0);
+					(
+						optionsRef.current?.firstChild as HTMLDivElement
+					)?.focus();
+				}
+			}, 5);
 			setIsOpen(true);
+			if (selectElRef.current && !activeOption) {
+				selectElRef.current.value = '';
+			}
 			if (searchElRef.current) {
 				searchElRef.current.value = '';
 			}
 			setVisible(options);
 			setActive(options[0].value);
-		}, [options]);
+		}, [
+			options,
+			activeOption,
+			optionsRef,
+			searchElRef,
+			selectElRef,
+			setVisible,
+			setActive,
+			disabled,
+		]);
 
 		const closeOptionsMenu = React.useCallback(() => {
 			setIsOpen(false);
@@ -118,7 +180,7 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 						.includes(query.toLowerCase()),
 				);
 				setVisible(filtered);
-				setActive(filtered[0].value);
+				setActive(filtered[0]?.value);
 			}
 		}, [searchElRef, options]);
 
@@ -137,6 +199,7 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 
 		const traverseOptions = React.useCallback(
 			(direction: 'up' | 'down') => {
+				let newActive = activeOption;
 				if (!visible.length) {
 					return;
 				}
@@ -144,30 +207,47 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 					(option) => option.value === activeOption,
 				);
 				if (index === -1) {
-					setActive(visible[0].value);
+					newActive = visible[0].value;
 				} else {
 					switch (direction) {
 						case 'up':
 							if (index > 0) {
-								setActive(visible[index - 1].value);
+								newActive = visible[index - 1].value;
 							}
 							break;
 						case 'down':
 							if (index < visible.length - 1) {
-								setActive(visible[index + 1].value);
+								newActive = visible[index + 1].value;
 							}
 							break;
 						default:
 							break;
 					}
 				}
+
+				if (
+					typeof window !== 'undefined' &&
+					optionsRef.current
+				) {
+					optionsRef.current
+						.querySelector(`#${ID}-option-${newActive}`)
+						?.scrollIntoView({
+							block: 'nearest',
+							behavior: 'smooth',
+						});
+				}
+
+				setActive(newActive);
 			},
-			[visible, activeOption, setActive],
+			[ID, visible, activeOption, setActive],
 		);
 
 		const handleInputKeyDown = React.useCallback(
 			(e: React.KeyboardEvent) => {
-				if (!/[a-zA-Z0-9 -,.!]/.test(e.key)) {
+				if (
+					(isOpen && !/[a-zA-Z0-9 -,.!]/.test(e.key)) ||
+					(!isOpen && e.key === 'ArrowDown')
+				) {
 					e.preventDefault();
 				}
 
@@ -213,52 +293,132 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 		return (
 			<ErrorBoundary name='DropdownInput'>
 				{/* Hidden select element */}
-				<select
+				<input
 					hidden
+					type='text'
 					aria-hidden='true'
+					data-testid='dropdown-input-selectfield'
 					id={ID}
 					name={NAME}
+					disabled={disabled}
 					ref={selectElRef}
 					{...args}
-				>
-					{options.map((option) => (
-						<option
-							key={option.value}
-							value={option.value}
-						>
-							{option.label}
-						</option>
-					))}
-				</select>
+				/>
 				{/* Visible search element */}
 				<div className={classes}>
-					<label htmlFor={ID}>
+					<label htmlFor={`${ID}-search`}>
 						{label}
-						<input
-							ref={searchElRef}
-							type='text'
-							id={`${ID}-search`}
-							name={`${NAME}-search`}
-							role='combobox'
-							list={`${ID}-options`}
-							aria-controls={`${ID}-options`}
-							aria-owns={`${ID}-options`}
-							aria-expanded={isOpen}
-							aria-autocomplete='list'
-							autoComplete='off'
-							aria-describedby={
-								hint ? `${ID}-hinttext` : undefined
-							}
-							onChange={handleSearch}
-							onClick={openOptionsMenu}
-							onKeyDown={handleInputKeyDown}
-							onBlur={() => {
-								setTimeout(() => {
-									closeOptionsMenu();
-								}, 100);
-							}}
-						/>
+						<div className={styles['search-wrapper']}>
+							<input
+								className={
+									isOpen ? styles.expanded : ''
+								}
+								ref={searchElRef}
+								type='text'
+								id={`${ID}-search`}
+								name={`${NAME}-search`}
+								placeholder={placeholder}
+								disabled={disabled}
+								role='combobox'
+								list={`${ID}-options`}
+								aria-controls={`${ID}-options`}
+								aria-owns={`${ID}-options`}
+								aria-expanded={isOpen}
+								aria-autocomplete='list'
+								aria-activedescendant={
+									activeOption
+										? `${ID}-option-${activeOption}`
+										: ''
+								}
+								autoComplete='off'
+								aria-describedby={
+									hint ? `${ID}-hinttext` : undefined
+								}
+								onChange={handleSearch}
+								onClick={openOptionsMenu}
+								onKeyDown={handleInputKeyDown}
+								onFocus={openOptionsMenu}
+								onBlur={() => {
+									setTimeout(() => {
+										closeOptionsMenu();
+									}, 100);
+								}}
+							/>
+							<div
+								className={styles['search-button']}
+								aria-hidden='true'
+								aria-disabled={disabled}
+								onClick={
+									isOpen
+										? closeOptionsMenu
+										: openOptionsMenu
+								}
+							>
+								<Icon
+									name={
+										isOpen
+											? 'chevron-up'
+											: 'chevron-down'
+									}
+									widthType='inherit'
+									iconSize='sm'
+								/>
+							</div>
+						</div>
 					</label>
+					<div className={styles['options-cont']}>
+						<ul
+							ref={optionsRef}
+							aria-hidden={isOpen}
+							className={`${styles.options} ${
+								isOpen ? styles.open : ''
+							}`}
+							role='listbox'
+							id={`${ID}-options`}
+						>
+							{/* eslint-disable jsx-a11y/click-events-have-key-events */}
+							{/* eslint-disable jsx-a11y/interactive-supports-focus */}
+							{/* The options don't need focus or key events as they
+									are controlled by the search input */}
+							{visible.map((option) => (
+								<li
+									className={`${styles.option} ${
+										activeOption === option.value
+											? styles.active
+											: ''
+									}`}
+									id={`${ID}-option-${option.value}`}
+									key={option.value}
+									role='option'
+									aria-selected={
+										selectElRef.current?.value ===
+										option.value
+									}
+									onMouseEnter={() =>
+										setActive(option.value)
+									}
+									onClick={() => {
+										setSelection(option);
+										closeOptionsMenu();
+									}}
+								>
+									{option.label}
+									{selectElRef.current?.value ===
+									option.value ? (
+										<span className={styles.check}>
+											<Icon
+												name='check'
+												widthType='fixed'
+												iconSize='sm'
+											/>
+										</span>
+									) : null}
+								</li>
+							))}
+							{/* eslint-enable jsx-a11y/click-events-have-key-events */}
+							{/* eslint-enable jsx-a11y/interactive-supports-focus */}
+						</ul>
+					</div>
 					{!!hint && (
 						<span
 							id={`${ID}-hinttext`}
@@ -267,32 +427,6 @@ const DropdownInput = forwardRef<HTMLSelectElement, DropdownInputProps>(
 							{hint}
 						</span>
 					)}
-					{/* Dropdown options */}
-					<div
-						aria-hidden={isOpen}
-						className={`${styles.options} ${
-							isOpen ? styles.open : ''
-						}`}
-						id={`${ID}-options`}
-					>
-						{visible.map((option) => (
-							<div
-								className={styles.option}
-								id={`${ID}-option-${option.value}`}
-								key={option.value}
-								role='option'
-								aria-selected={
-									activeOption === option.value
-								}
-								onClick={() => {
-									setSelection(option);
-									closeOptionsMenu();
-								}}
-							>
-								{option.label}
-							</div>
-						))}
-					</div>
 				</div>
 			</ErrorBoundary>
 		);
