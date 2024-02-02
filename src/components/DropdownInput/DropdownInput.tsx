@@ -156,10 +156,6 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		const closeOptionsMenu = React.useCallback(() => {
 			setIsOpen(false);
 			if (searchElRef.current && selectElRef.current) {
-				if (searchElRef.current.value === '') {
-					selectElRef.current.value = '';
-				}
-
 				const selectedLabel = options.find(
 					(option) =>
 						option.value === selectElRef.current?.value,
