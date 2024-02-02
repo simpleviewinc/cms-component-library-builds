@@ -407,7 +407,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					<div className={styles['options-cont']}>
 						<ul
 							ref={optionsRef}
-							aria-hidden={isOpen}
+							aria-hidden={!isOpen}
 							className={`${styles.options} ${
 								isOpen ? styles.open : ''
 							}`}
