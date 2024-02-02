@@ -76,9 +76,11 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
+	z-index: 1;
+	pointer-events: all;
 }
 
-:where(.dropdown-input .search-button[aria-disabled="true"]) {
+:where(.dropdown-input .search-button[disabled]) {
 	cursor: not-allowed;
 }
 

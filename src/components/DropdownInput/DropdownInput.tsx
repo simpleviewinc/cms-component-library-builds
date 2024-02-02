@@ -88,6 +88,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME.replaceAll(' ', '-').toLowerCase();
 
+		const optionsButtonRef = React.useRef<HTMLButtonElement>(null);
 		const optionsRef = React.useRef<HTMLUListElement>(null);
 		const searchElRef = React.useRef<HTMLInputElement>(null);
 		const selectElRef = React.useRef<HTMLInputElement>(null);
@@ -244,18 +245,16 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 
 		const handleInputKeyDown = React.useCallback(
 			(e: React.KeyboardEvent) => {
-				if (
-					(isOpen && !/[a-zA-Z0-9 -,.!]/.test(e.key)) ||
-					(!isOpen && e.key === 'ArrowDown')
-				) {
-					e.preventDefault();
-				}
-
 				switch (e.key) {
+					case 'Tab':
+						closeOptionsMenu();
+						break;
 					case 'Escape':
+						e.preventDefault();
 						closeOptionsMenu();
 						break;
 					case 'Enter':
+						e.preventDefault();
 						if (isOpen && activeOption) {
 							const opt = options.find(
 								(o) => o.value === activeOption,
@@ -264,6 +263,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						}
 						break;
 					case 'ArrowDown':
+						e.preventDefault();
 						if (!isOpen) {
 							openOptionsMenu();
 							return;
@@ -272,6 +272,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						break;
 					case 'ArrowUp':
 						if (isOpen) {
+							e.preventDefault();
 							traverseOptions('up');
 						}
 						break;
@@ -289,6 +290,51 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				closeOptionsMenu,
 			],
 		);
+
+		React.useEffect(() => {
+			const handleClickOutside = (e: MouseEvent) => {
+				if (
+					!searchElRef.current?.contains(e.target as Node) &&
+					!optionsRef.current?.contains(e.target as Node) &&
+					!optionsButtonRef.current?.contains(
+						e.target as Node,
+					)
+				) {
+					closeOptionsMenu();
+				}
+			};
+
+			const cleanup = () => {
+				document.removeEventListener(
+					'mousedown',
+					handleClickOutside,
+				);
+			};
+
+			if (
+				!searchElRef.current ||
+				!selectElRef.current ||
+				!optionsRef.current ||
+				!optionsButtonRef.current
+			)
+				return cleanup;
+
+			if (isOpen) {
+				document.addEventListener(
+					'mousedown',
+					handleClickOutside,
+				);
+			}
+
+			return cleanup;
+		}, [
+			isOpen,
+			searchElRef,
+			selectElRef,
+			optionsButtonRef,
+			optionsRef,
+			closeOptionsMenu,
+		]);
 
 		return (
 			<ErrorBoundary name='DropdownInput'>
@@ -335,19 +381,15 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									hint ? `${ID}-hinttext` : undefined
 								}
 								onChange={handleSearch}
-								onClick={openOptionsMenu}
 								onKeyDown={handleInputKeyDown}
 								onFocus={openOptionsMenu}
-								onBlur={() => {
-									setTimeout(() => {
-										closeOptionsMenu();
-									}, 100);
-								}}
 							/>
-							<div
+							<button
+								ref={optionsButtonRef}
 								className={styles['search-button']}
+								tabIndex={-1}
 								aria-hidden='true'
-								aria-disabled={disabled}
+								disabled={disabled}
 								onClick={
 									isOpen
 										? closeOptionsMenu
@@ -363,7 +405,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									widthType='inherit'
 									iconSize='sm'
 								/>
-							</div>
+							</button>
 						</div>
 					</label>
 					<div className={styles['options-cont']}>
