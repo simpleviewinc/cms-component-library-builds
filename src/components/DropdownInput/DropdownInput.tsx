@@ -122,17 +122,31 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 
 		const openOptionsMenu = React.useCallback(() => {
 			if (disabled) return;
-			setTimeout(() => {
-				if (
-					optionsRef.current &&
-					typeof window !== 'undefined'
-				) {
-					optionsRef.current?.scrollTo(0, 0);
-					(
-						optionsRef.current?.firstChild as HTMLDivElement
-					)?.focus();
+			if (optionsRef.current && typeof window !== 'undefined') {
+				if (selectElRef.current?.value) {
+					setTimeout(() => {
+						setActive(selectElRef.current?.value);
+						(
+							optionsRef.current?.querySelector(
+								`#${ID}-option-${selectElRef.current?.value}`,
+							) as HTMLDivElement
+						)?.scrollIntoView({
+							block: 'nearest',
+							behavior: 'smooth',
+						});
+					}, 5);
+				} else {
+					setTimeout(() => {
+						(
+							optionsRef.current
+								?.firstChild as HTMLDivElement
+						)?.scrollIntoView({
+							block: 'nearest',
+							behavior: 'smooth',
+						});
+					}, 5);
 				}
-			}, 5);
+			}
 			setIsOpen(true);
 			if (selectElRef.current && !activeOption) {
 				selectElRef.current.value = '';
@@ -143,6 +157,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			setVisible(options);
 			setActive(options[0].value);
 		}, [
+			ID,
 			options,
 			activeOption,
 			optionsRef,
