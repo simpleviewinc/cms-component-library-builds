@@ -15,7 +15,7 @@
 :where(.dropdown-input .options) {
 	display: none;
 	margin: 0;
-	margin-top: 4px;
+	margin-top: 2px;
 	padding: 0;
 	list-style-type: none;
 	position: absolute;
@@ -99,8 +99,9 @@
 	padding: 9.334px 13.334px;
 	color: var(--gray-900);
 	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-regular);
+	font-weight: var(--font-weight-medium);
 	line-height: var(--font-lineheight-text-md);
+	box-shadow: var(--shadow-xs);
 }
 
 /* ::placeholder does not work inside of :where */

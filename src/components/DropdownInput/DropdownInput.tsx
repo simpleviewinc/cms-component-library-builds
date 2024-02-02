@@ -395,8 +395,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								<Icon
 									name={
 										isOpen
-											? 'chevron-up'
-											: 'chevron-down'
+											? 'angle-up'
+											: 'angle-down'
 									}
 									widthType='inherit'
 									iconSize='sm'
