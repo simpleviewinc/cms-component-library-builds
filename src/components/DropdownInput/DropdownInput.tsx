@@ -326,7 +326,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								aria-expanded={isOpen}
 								aria-autocomplete='list'
 								aria-activedescendant={
-									activeOption
+									isOpen && activeOption
 										? `${ID}-option-${activeOption}`
 										: ''
 								}
