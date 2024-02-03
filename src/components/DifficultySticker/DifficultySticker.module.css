@@ -6,6 +6,10 @@
 	height: var(--space-6);
 }
 
+:where(.difficulty-sticker :global(.sticker span)) {
+	padding-top: 0.03125rem;
+}
+
 :where(.difficulty-sticker.difficulty-easy :global(.sticker)) {
 	--sticker-background-color: var(--success-100);
 	--sticker-color: var(--success-950);
