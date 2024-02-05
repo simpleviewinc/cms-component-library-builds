@@ -184,12 +184,6 @@ export const Variants: ComponentStory<typeof Link> = (args) => {
 			>
 				Secondary
 			</Link>
-			<Link
-				variant='tertiary'
-				{...args}
-			>
-				Tertiary
-			</Link>
 		</div>
 	);
 };
@@ -370,35 +364,6 @@ export const States: ComponentStory<typeof Link> = (args) => {
 				<Link
 					className='btn-hover'
 					variant='secondary'
-					{...args}
-				>
-					Hovered
-				</Link>
-			</div>
-			<div
-				style={{
-					display: 'flex',
-					gap: '20px',
-					alignItems: 'center',
-				}}
-			>
-				<Link
-					aria-pressed='true'
-					variant='tertiary'
-					{...args}
-				>
-					Active
-				</Link>
-				<Link
-					className='btn-focus-visible'
-					variant='tertiary'
-					{...args}
-				>
-					Focused
-				</Link>
-				<Link
-					className='btn-hover'
-					variant='tertiary'
 					{...args}
 				>
 					Hovered
