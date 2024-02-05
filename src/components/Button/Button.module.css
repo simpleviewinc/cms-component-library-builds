@@ -392,7 +392,10 @@
 					[aria-disabled='true']
 				).btn-link.btn-hover
 				span,
-			.link:not([disabled], [aria-disabled='true']).btn-link:hover,
+			.link:not(
+					[disabled],
+					[aria-disabled='true']
+				).btn-link:hover,
 			.link:not(
 					[disabled],
 					[aria-disabled='true']
