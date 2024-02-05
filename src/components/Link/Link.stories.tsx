@@ -167,6 +167,12 @@ export const Variants: ComponentStory<typeof Link> = (args) => {
 				Link
 			</Link>
 			<Link
+				variant='linkGray'
+				{...args}
+			>
+				Link Gray
+			</Link>
+			<Link
 				variant='inherit'
 				{...args}
 			>
@@ -183,6 +189,12 @@ export const Variants: ComponentStory<typeof Link> = (args) => {
 				{...args}
 			>
 				Secondary
+			</Link>
+			<Link
+				variant='secondaryGray'
+				{...args}
+			>
+				Secondary Gray
 			</Link>
 		</div>
 	);

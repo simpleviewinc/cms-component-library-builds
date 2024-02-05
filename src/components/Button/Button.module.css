@@ -36,6 +36,10 @@
 	font-size: inherit;
 }
 
+:where(a.btn, a.link) {
+	text-decoration: var(--text-decoration-link, inherit);
+}
+
 :where(.btn.btn-primary, .link.btn-primary) {
 	--text-color: var(--base-white);
 	--text-color-hover: var(--base-white);
@@ -387,7 +391,12 @@
 					[disabled],
 					[aria-disabled='true']
 				).btn-link.btn-hover
-				span
+				span,
+			.link:not([disabled], [aria-disabled='true']).btn-link:hover,
+			.link:not(
+					[disabled],
+					[aria-disabled='true']
+				).btn-link.btn-hover
 		) {
 		--text-decoration-link: underline;
 	}

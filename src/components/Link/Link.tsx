@@ -72,6 +72,7 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 		classes: [
 			'link',
 			variantClass,
+			variant === 'linkGray' ? 'gray' : '',
 			sizeClass,
 			...className.trim().split(' '),
 		],
