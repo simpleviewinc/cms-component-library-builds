@@ -2,8 +2,6 @@ export enum LinkButtonStyleVariants {
 	primary = 'btn-primary',
 	secondary = 'btn-secondary',
 	secondaryGray = 'btn-secondary-gray',
-	tertiary = 'btn-tertiary',
-	tertiaryGray = 'btn-tertiary-gray',
 	link = 'btn-link',
 	linkGray = 'btn-link',
 	inherit = 'btn-inherit',

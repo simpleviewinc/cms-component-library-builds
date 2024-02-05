@@ -183,18 +183,6 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 			</Button>
 			<Button
 				{...args}
-				variant='tertiary'
-			>
-				Tertiary
-			</Button>
-			<Button
-				{...args}
-				variant='tertiaryGray'
-			>
-				Tertiary Gray
-			</Button>
-			<Button
-				{...args}
 				variant='link'
 			>
 				Button Link

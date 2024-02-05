@@ -90,41 +90,6 @@
 	--box-shadow: var(--shadow-xs);
 }
 
-:where(.btn.btn-tertiary-gray, .link.btn-tertiary-gray) {
-	--text-color: var(--gray-600);
-	--text-color-hover: var(--gray-700);
-	--text-color-disabled: var(--gray-400);
-	--text-color-active: var(--gray-700);
-	--bg-color: transparent;
-	--bg-color-hover: var(--base-white);
-	--bg-color-disabled: transparent;
-	--bg-color-active: var(--gray-50);
-	--border-color: transparent;
-	--border-focus: var(--gray-300);
-	--border-hover: var(--gray-300);
-	--border-disabled: transparent;
-	--border-active: var(--gray-300);
-	--focus: var(--ring-gray);
-}
-
-:where(.btn.btn-tertiary, .link.btn-tertiary) {
-	--text-color: var(--brand-700);
-	--text-color-hover: var(--brand-800);
-	--text-color-disabled: var(--gray-400);
-	--text-color-active: var(--brand-800);
-	--bg-color: transparent;
-	--bg-color-hover: var(--brand-50);
-	--bg-color-focus: var(--brand-50);
-	--bg-color-disabled: transparent;
-	--bg-color-active: var(--brand-100);
-	--border-color: transparent;
-	--border-focus: transparent;
-	--border-hover: transparent;
-	--border-disabled: transparent;
-	--border-active: transparent;
-	--focus: var(--ring-brand);
-}
-
 :where(.btn.btn-link, .link.btn-link) {
 	--text-color: var(--brand-700);
 	--text-color-hover: var(--brand-800);
@@ -197,9 +162,7 @@
 }
 
 :where(
-		.btn:not(.btn-inherit).btn-small.btn-tertiary,
 		.btn:not(.btn-inherit).btn-small.btn-link,
-		.link:not(.btn-inherit).btn-small.btn-tertiary,
 		.link:not(.btn-inherit).btn-small.btn-link,
 
 	) {
@@ -238,9 +201,7 @@
 }
 
 :where(
-		.btn:not(.btn-inherit).btn-medium.btn-tertiary,
 		.btn:not(.btn-inherit).btn-medium.btn-link,
-		.link:not(.btn-inherit).btn-medium.btn-tertiary,
 		.link:not(.btn-inherit).btn-medium.btn-link,
 
 	) {
@@ -271,9 +232,7 @@
 }
 
 :where(
-		.btn:not(.btn-inherit).btn-large.btn-tertiary,
 		.btn:not(.btn-inherit).btn-large.btn-link,
-		.link:not(.btn-inherit).btn-large.btn-tertiary,
 		.link:not(.btn-inherit).btn-large.btn-link,
 
 	) {
@@ -304,9 +263,7 @@
 }
 
 :where(
-		.btn:not(.btn-inherit).btn-xlarge.btn-tertiary,
 		.btn:not(.btn-inherit).btn-xlarge.btn-link,
-		.link:not(.btn-inherit).btn-xlarge.btn-tertiary,
 		.link:not(.btn-inherit).btn-xlarge.btn-link,
 
 	) {
@@ -337,9 +294,7 @@
 }
 
 :where(
-		.btn:not(.btn-inherit).btn-2xlarge.btn-tertiary,
 		.btn:not(.btn-inherit).btn-2xlarge.btn-link,
-		.link:not(.btn-inherit).btn-2xlarge.btn-tertiary,
 		.link:not(.btn-inherit).btn-2xlarge.btn-link,
 
 	) {
