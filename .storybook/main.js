@@ -18,15 +18,6 @@ module.exports = {
 		options: {},
 	},
 
-	// Mock next/link
-	webpackFinal: async (config) => {
-		config.resolve.alias = {
-			...config.resolve.alias,
-			'next/router': 'next-router-mock',
-		};
-		return config;
-	},
-
 	docs: {
 		autodocs: true,
 	},
