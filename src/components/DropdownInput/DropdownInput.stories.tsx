@@ -82,7 +82,8 @@ Dropdown.argTypes = {
 		type: { name: 'string', required: true },
 	},
 	id: {
-		description: 'The ID attribute of the input element, using spaces in the ID will break some functionality',
+		description:
+			'The ID attribute of the input element, using spaces in the ID will break some functionality',
 		table: {
 			type: {
 				summary: 'string',
