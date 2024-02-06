@@ -1,16 +1,26 @@
 import React, { forwardRef } from 'react';
 
+import { IconName } from '@fortawesome/fontawesome-svg-core';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './PhotoCredit.module.css';
 import Sticker from '../Sticker';
+import { IconPrefixes } from '../Icon';
 
 export type PhotoCreditProps = {
 	/**
 	 * The photo credit text.
 	 */
 	title?: string;
+	/**
+	 * Sets the name of the icon as it appears in the Font Awesome library (https://fontawesome.com/icons/)
+	 */
+	icon?: IconName;
+	/**
+	 * Sets the weight or appearance of the icon
+	 */
+	appearance?: keyof typeof IconPrefixes;
 	/**
 	 * The style variant of the photo credit, defaults to `contained`.
 	 */
@@ -23,7 +33,14 @@ export type PhotoCreditProps = {
  */
 const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 	function PhotoCredit(
-		{ title, variant = 'contained', className = '', ...args },
+		{
+			title,
+			variant = 'contained',
+			icon = 'camera',
+			appearance = 'regular',
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -47,9 +64,9 @@ const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 						size='small'
 						colorVariant='gray'
 						startIcon={{
-							name: 'camera',
+							name: icon,
 							size: 'xs',
-							appearance: 'regular',
+							appearance,
 						}}
 					/>
 				</div>
