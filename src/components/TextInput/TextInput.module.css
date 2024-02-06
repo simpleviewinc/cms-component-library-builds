@@ -1,0 +1,51 @@
+:where(.text-input),
+:where(.text-input label) {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+:where(.text-input label) {
+	color: var(--gray-700);
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-medium);
+	line-height: var(--font-lineheight-text-sm);
+}
+
+:where(.text-input input) {
+	background-color: var(--base-white);
+	border: 1px solid var(--gray-300);
+	border-radius: var(--radius-md);
+	padding: 7.334px 11.334px;
+	color: var(--gray-900);
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--font-lineheight-text-md);
+}
+
+:where(.text-input.md input) {
+	padding: 9.334px 13.334px;
+}
+
+/* ::placeholder does not work inside of :where */
+.text-input input::placeholder {
+	color: var(--gray-500);
+	opacity: 1;
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--font-lineheight-text-md);
+}
+
+:where(.text-input input:disabled) {
+	background-color: var(--gray-50);
+	color: var(--gray-500);
+	cursor: not-allowed;
+}
+
+:where(.hint) {
+	align-self: stretch;
+	color: var(--gray-600);
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--font-lineheight-text-sm);
+}

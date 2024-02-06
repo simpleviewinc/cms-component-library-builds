@@ -1,7 +1,10 @@
 :where(.favorite-button) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
 	border: 0;
 	border-radius: var(--radius-full);
-	padding: 6.5px 6px;
+	padding: 6.5px 6px 5.5px;
 	margin: 0;
 	width: 2rem;
 	height: 2rem;
