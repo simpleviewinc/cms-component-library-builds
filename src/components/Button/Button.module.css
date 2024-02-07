@@ -404,3 +404,7 @@
 		--text-decoration-link: underline;
 	}
 }
+
+:where(.btn.btn-secondary-gray, .link.btn-secondary-gray) {
+	--font-weight: var(--font-weight-medium);
+}
