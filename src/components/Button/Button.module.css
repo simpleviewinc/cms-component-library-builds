@@ -1,4 +1,4 @@
-:where(.btn, .link) {
+:where(.btn, .link, .link[href]:visited) {
 	--font-family: var(--font-brand-body);
 	--icon-gap: var(--space-1);
 	--border-radius: 8px;

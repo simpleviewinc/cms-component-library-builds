@@ -26,7 +26,7 @@ const WrapLink = ({
 				className={className}
 				variant='inherit'
 				to={link}
-				ariaLabel={ariaLabel}
+				aria-label={ariaLabel}
 				{...otherProps}
 			>
 				{children}

@@ -20,13 +20,6 @@ jest.mock('react', () => ({
 	useEffect: jest.fn(),
 }));
 
-jest.mock('next/dynamic', () => () => {
-	const DynamicComponent = () => (
-		<div data-testid='test-video'>Mocked Dynamic Component</div>
-	);
-	return DynamicComponent;
-});
-
 export type DemoProps = {
 	type: 'slider' | 'video' | 'image';
 	media?:
