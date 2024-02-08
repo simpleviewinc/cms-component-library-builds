@@ -17,4 +17,6 @@ export const Default = Template.bind({});
 Default.args = {
 	title: 'Atiba Jefferson',
 	variant: 'contained',
+	icon: 'camera',
+	appearance: 'regular',
 };

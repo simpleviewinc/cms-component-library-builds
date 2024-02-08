@@ -1,23 +1,23 @@
-:where(.photo-credit :global(.sticker)) {
-	padding-inline: var(--space-2);
-	padding-block: var(--space-05);
-	font-size: var(--font-size-text-tiny);
+:where(.photo-credit .photo-credit-sticker) {
+	--sticker-padding-inline: var(--space-2);
+	--sticker-padding-block: var(--space-05);
+	--sticker-font-size: var(--font-size-text-tiny);
 	letter-spacing: var(--font-letterspacing-text-tiny);
-	line-height: var(--font-lineheight-text-tiny);
-	font-weight: var(--font-weight-medium);
+	--sticker-line-height: var(--font-lineheight-text-tiny);
+	--sticker-font-weight: var(--font-weight-medium);
 }
 
-:where(.photo-credit.contained :global(.sticker)) {
+:where(.photo-credit.contained .photo-credit-sticker) {
 	--sticker-background-color: rgba(0, 0, 0, 0.25);
 	--sticker-color: var(--base-white);
-	backdrop-filter: var(--backdrop-blur-sm);
+	--sticker-blur: var(--backdrop-blur-sm);
 }
 
-:where(.photo-credit.uncontained :global(.sticker)) {
+:where(.photo-credit.uncontained .photo-credit-sticker) {
 	--sticker-background-color: transparent;
 	--sticker-color: var(--gray-500);
 }
 
-:where(.photo-credit.uncontained :global(.sticker .icon)) {
+:where(.photo-credit.uncontained .photo-credit-sticker .icon) {
 	color: var(--gray-400);
 }

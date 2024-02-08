@@ -60,6 +60,7 @@ const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 					{...args}
 				>
 					<Sticker
+						className={styles['photo-credit-sticker']}
 						title={title}
 						size='small'
 						colorVariant='gray'
