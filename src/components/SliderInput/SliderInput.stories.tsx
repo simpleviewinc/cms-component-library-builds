@@ -14,14 +14,18 @@ const Template: StoryFn<typeof SliderInput> = (args: SliderInputProps) => {
 export const Standard = Template.bind({});
 Standard.args = {
 	label: 'This is a label',
-	id: 'text-input-example',
+	id: 'slider-input-example',
 	hint: 'This is a hint.',
   min: 0,
   max: 100,
 	variant: 'bottom',
-	disabled: false,
   suffix: '%',
-	step: 1,
+	prefix: '',
+	step: 5,
+	minGap: 20,
+	showLabel: true,
+	startingValue: 0,
+	endingValue: 100
 };
 Standard.argTypes = {
 	label: {
