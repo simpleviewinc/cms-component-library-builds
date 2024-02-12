@@ -180,13 +180,11 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
     };
 
     const styleBottomStart = {
-      // TODO: fix this calculation
-			left: `calc(${startTooltipPlacement}% + (${1 - startTooltipPlacement * 0.25}px))`,
+			left: `calc(${startTooltipPlacement}% + (${1  - startTooltipPlacement * 0.25}px))`,
     };
 
     const styleBottomEnd = {
-      // TODO: fix this calculation
-      right: `calc(${endTooltipPlacement}% + (${1 - endTooltipPlacement * 0.25}px))`
+			right: `calc(${endTooltipPlacement}% + (${1 - endTooltipPlacement * 0.25}px))`,
     };
 
 		return (
@@ -199,7 +197,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 						<div className={styles['slider-track']}/>
 						<div
 							className={styles['inactive-track1']}
-							style={{ width: `calc((${((Number(startValue) - MIN) / (MAX - MIN)) * 100}%) + 1px)` }}
+							style={{ width: `calc(${((Number(startValue) - MIN) / (MAX - MIN)) * 100}%)` }}
 						/>
 						<div
 							className={styles['inactive-track2']}

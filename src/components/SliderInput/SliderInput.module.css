@@ -148,10 +148,11 @@
 
 :where(.slider-input .inactive-track1){
   border-radius: var(--radius-xs) 0  0 var(--radius-xs);
+  left: -0.25px;
 }
 
 :where(.slider-input .inactive-track2){
-  right: 0;
+  right: -0.25px;
   border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
 }
 
