@@ -56,12 +56,12 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			id,
 			label,
 			variant = 'none',
-      min = '0',
-      max = '100',
-      startingValue = 0,
-      endingValue = 100,
-      prefix = '',
-      suffix = '',
+			min = '0',
+			max = '100',
+			startingValue = 0,
+			endingValue = 100,
+			prefix = '',
+			suffix = '',
 			hint,
 			className = '',
 			minGap = 20,
@@ -128,97 +128,157 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const bottomStartTooltipRef = useRef<HTMLDivElement>(null);
 		const bottomEndTooltipRef = useRef<HTMLDivElement>(null);
 
-    const [startValue, setStartValue] = useState(`${START}`);
-    const [endValue, setEndValue] = useState(`${END}`);
+		const [startValue, setStartValue] = useState(`${START}`);
+		const [endValue, setEndValue] = useState(`${END}`);
 		const [startTooltipWidth, setStartTooltipWidth] = useState(0);
 		const [endTooltipWidth, setEndTooltipWidth] = useState(0);
 
-    useEffect(() => {
-      const startTooltip = topStartTooltipRef.current || bottomStartTooltipRef.current;
-      const endTooltip = topEndTooltipRef.current || bottomEndTooltipRef.current;
-      if (startTooltip && endTooltip) {
-        setStartTooltipWidth(startTooltip.getBoundingClientRect().width);
-        setEndTooltipWidth(endTooltip.getBoundingClientRect().width);
-      }
-    }, [startValue, endValue]);
+		useEffect(() => {
+			const startTooltip =
+				topStartTooltipRef.current ||
+				bottomStartTooltipRef.current;
+			const endTooltip =
+				topEndTooltipRef.current || bottomEndTooltipRef.current;
+			if (startTooltip && endTooltip) {
+				setStartTooltipWidth(
+					startTooltip.getBoundingClientRect().width,
+				);
+				setEndTooltipWidth(
+					endTooltip.getBoundingClientRect().width,
+				);
+			}
+		}, [startValue, endValue]);
 
-		const handleStartChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const handleStartChange = (
+			e: React.ChangeEvent<HTMLInputElement>,
+		) => {
 			const newStartValue = e.target?.value;
 			const newEndValue = Number(newStartValue) + minGap;
 
 			if (newEndValue <= Number(endValue)) {
 				setStartValue(newStartValue);
 			} else {
-				const adjustedStartValue = (Number(endValue) - minGap).toString();
+				const adjustedStartValue = (
+					Number(endValue) - minGap
+				).toString();
 				setStartValue(adjustedStartValue);
 			}
 		};
 
-		const handleEndChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const handleEndChange = (
+			e: React.ChangeEvent<HTMLInputElement>,
+		) => {
 			const newEndValue = e.target?.value;
 			const newStartValue = Number(newEndValue) - minGap;
 
 			if (newStartValue >= Number(startValue)) {
 				setEndValue(newEndValue);
 			} else {
-				const adjustedEndValue = (Number(startValue) + minGap).toString();
+				const adjustedEndValue = (
+					Number(startValue) + minGap
+				).toString();
 				setEndValue(adjustedEndValue);
 			}
 		};
 
-		const startTooltipPlacement = (((Number(startValue) - MIN) * 100) / (MAX - MIN));
+		const startTooltipPlacement =
+			((Number(startValue) - MIN) * 100) / (MAX - MIN);
 		const thumbSize = 24;
-		const endTooltipPlacement = (((MAX - Number(endValue)) * 100) / (MAX - MIN));
+		const endTooltipPlacement =
+			((MAX - Number(endValue)) * 100) / (MAX - MIN);
 
 		// styling to correct tooltip and label positioning in relation to slider thumbs.
-    const styleTopStart = {
-      left: `calc(${startTooltipPlacement}% + (${(thumbSize / 2) - (startTooltipWidth / 2) - startTooltipPlacement * 0.25}px))`,
-    };
+		const styleTopStart = {
+			left: `calc(${startTooltipPlacement}% + (${
+				thumbSize / 2 -
+				startTooltipWidth / 2 -
+				startTooltipPlacement * 0.25
+			}px))`,
+		};
 
-    const styleTopEnd = {
-      right: `calc(${endTooltipPlacement}% + (${(thumbSize / 2) - (endTooltipWidth / 2) - endTooltipPlacement * 0.25}px))`,
-    };
+		const styleTopEnd = {
+			right: `calc(${endTooltipPlacement}% + (${
+				thumbSize / 2 -
+				endTooltipWidth / 2 -
+				endTooltipPlacement * 0.25
+			}px))`,
+		};
 
-    const styleBottomStart = {
-			left: `calc(${startTooltipPlacement}% + (${1  - startTooltipPlacement * 0.25}px))`,
-    };
+		const styleBottomStart = {
+			left: `calc(${startTooltipPlacement}% + (${
+				1 - startTooltipPlacement * 0.25
+			}px))`,
+		};
 
-    const styleBottomEnd = {
-			right: `calc(${endTooltipPlacement}% + (${1 - endTooltipPlacement * 0.25}px))`,
-    };
+		const styleBottomEnd = {
+			right: `calc(${endTooltipPlacement}% + (${
+				1 - endTooltipPlacement * 0.25
+			}px))`,
+		};
 
 		return (
 			<ErrorBoundary name='SliderInput'>
-				<div ref={ref} className={classes}>
-					<div id={ID} className={showLabel ? styles.label : 'sr-only' }>
+				<div
+					ref={ref}
+					className={classes}
+				>
+					<div
+						id={ID}
+						className={showLabel ? styles.label : 'sr-only'}
+					>
 						{label}
 					</div>
-					<div className={styles['slider-wrapper']} role='group' aria-labelledby={ID}>
-						<div className={styles['slider-track']}/>
+					<div
+						className={styles['slider-wrapper']}
+						role='group'
+						aria-labelledby={ID}
+					>
+						<div className={styles['slider-track']} />
 						<div
 							className={styles['inactive-track1']}
-							style={{ width: `calc(${((Number(startValue) - MIN) / (MAX - MIN)) * 100}%)` }}
+							style={{
+								width: `calc(${
+									((Number(startValue) - MIN) /
+										(MAX - MIN)) *
+									100
+								}%)`,
+							}}
 						/>
 						<div
 							className={styles['inactive-track2']}
-							style={{ width: `calc(${((MAX - Number(endValue)) / (MAX - MIN)) * 100}%)` }}
+							style={{
+								width: `calc(${
+									((MAX - Number(endValue)) /
+										(MAX - MIN)) *
+									100
+								}%)`,
+							}}
 						/>
 
-						<div className={styles['slider1-wrapper']} >
-							{variant === 'top-floating' &&
+						<div className={styles['slider1-wrapper']}>
+							{variant === 'top-floating' && (
 								<div
-									className={styles['tooltip-wrapper']}
+									className={
+										styles['tooltip-wrapper']
+									}
 									style={styleTopStart}
 								>
 									<span
 										ref={topStartTooltipRef}
-										className={styles['tooltip-label1']}
+										className={
+											styles['tooltip-label1']
+										}
 									>
-										{prefix}{startValue}{suffix}
+										{prefix}
+										{startValue}
+										{suffix}
 									</span>
 								</div>
-							}
-							<label htmlFor={`${ID}-1`} className='sr-only'>
+							)}
+							<label
+								htmlFor={`${ID}-1`}
+								className='sr-only'
+							>
 								{`${label} for the minimum`}
 							</label>
 							<input
@@ -236,31 +296,44 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								id={`${ID}-1`}
 								{...args}
 							/>
-							{variant === 'bottom' &&
+							{variant === 'bottom' && (
 								<span
 									ref={bottomStartTooltipRef}
-									className={styles['bottom-thumb-label1']}
+									className={
+										styles['bottom-thumb-label1']
+									}
 									style={styleBottomStart}
 								>
-									{prefix}{startValue}{suffix}
+									{prefix}
+									{startValue}
+									{suffix}
 								</span>
-							}
+							)}
 						</div>
 						<div className={styles['slider2-wrapper']}>
-							{variant === 'top-floating' &&
+							{variant === 'top-floating' && (
 								<div
-									className={styles['tooltip-wrapper']}
+									className={
+										styles['tooltip-wrapper']
+									}
 									style={styleTopEnd}
 								>
 									<span
 										ref={topEndTooltipRef}
-										className={styles['tooltip-label2']}
+										className={
+											styles['tooltip-label2']
+										}
 									>
-										{prefix}{endValue}{suffix}
+										{prefix}
+										{endValue}
+										{suffix}
 									</span>
 								</div>
-							}
-							<label htmlFor={`${ID}-2`} className='sr-only'>
+							)}
+							<label
+								htmlFor={`${ID}-2`}
+								className='sr-only'
+							>
 								{`${label} for the maximum`}
 							</label>
 							<input
@@ -278,21 +351,27 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								id={`${ID}-2`}
 								{...args}
 							/>
-							{variant === 'bottom' &&
+							{variant === 'bottom' && (
 								<span
 									ref={bottomEndTooltipRef}
-									className={styles['bottom-thumb-label2']}
+									className={
+										styles['bottom-thumb-label2']
+									}
 									style={styleBottomEnd}
 								>
-									{prefix}{endValue}{suffix}
+									{prefix}
+									{endValue}
+									{suffix}
 								</span>
-							}
+							)}
 						</div>
 					</div>
 					{!!hint && (
 						<span
 							id={`${ID}-hinttext`}
-							className={`${styles.hint} ${variant === 'bottom' && styles.bottom}`}
+							className={`${styles.hint} ${
+								variant === 'bottom' && styles.bottom
+							}`}
 						>
 							{hint}
 						</span>

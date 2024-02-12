@@ -7,7 +7,9 @@ export default {
 	component: SliderInput,
 } as Meta<typeof SliderInput>;
 
-const Template: StoryFn<typeof SliderInput> = (args: SliderInputProps) => {
+const Template: StoryFn<typeof SliderInput> = (
+	args: SliderInputProps,
+) => {
 	return <SliderInput {...args} />;
 };
 
@@ -16,16 +18,16 @@ Standard.args = {
 	label: 'This is a label',
 	id: 'slider-input-example',
 	hint: 'This is a hint.',
-  min: 0,
-  max: 100,
+	min: 0,
+	max: 100,
 	variant: 'bottom',
-  suffix: '%',
+	suffix: '%',
 	prefix: '',
 	step: 5,
 	minGap: 20,
 	showLabel: true,
 	startingValue: 0,
-	endingValue: 100
+	endingValue: 100,
 };
 Standard.argTypes = {
 	label: {
@@ -40,7 +42,8 @@ Standard.argTypes = {
 		},
 	},
 	step: {
-		description: 'The increment / decrement amount (or step size) between each selectable value on the slider',
+		description:
+			'The increment / decrement amount (or step size) between each selectable value on the slider',
 		table: {
 			type: {
 				summary: 'number',

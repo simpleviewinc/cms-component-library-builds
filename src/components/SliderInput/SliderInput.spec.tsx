@@ -25,7 +25,7 @@ describe('SliderInput', () => {
 		);
 
 		const slider = document.querySelector('.slider-input');
-    expect(slider).toBeInTheDocument();
+		expect(slider).toBeInTheDocument();
 	});
 
 	it('should render the label hint text and label', () => {
@@ -45,12 +45,12 @@ describe('SliderInput', () => {
 		render(
 			<SliderInput
 				label={label}
-        showLabel={false}
+				showLabel={false}
 				id={sliderId}
 				data-testid='input-slider'
 			/>,
 		);
-    expect(screen.getByText(label)).toHaveClass('sr-only');
+		expect(screen.getByText(label)).toHaveClass('sr-only');
 		expect(screen.queryByText(hint)).not.toBeInTheDocument();
 	});
 
@@ -59,52 +59,60 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
-        startingValue={start}
-        endingValue={end}
-        suffix={suffix}
-        variant='none'
+				startingValue={start}
+				endingValue={end}
+				suffix={suffix}
+				variant='none'
 				data-testid='input-slider'
 			/>,
 		);
 
-		expect(screen.queryByText(`${start}${suffix}`)).not.toBeInTheDocument();
-		expect(screen.queryByText(`${end}${suffix}`)).not.toBeInTheDocument();
+		expect(
+			screen.queryByText(`${start}${suffix}`),
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByText(`${end}${suffix}`),
+		).not.toBeInTheDocument();
 	});
 
 	it('should render floating tooltips', () => {
-    render(
+		render(
 			<SliderInput
 				label={label}
 				id={sliderId}
-        startingValue={start}
-        endingValue={end}
-        suffix={suffix}
-        variant='top-floating'
+				startingValue={start}
+				endingValue={end}
+				suffix={suffix}
+				variant='top-floating'
 				data-testid='input-slider'
 			/>,
 		);
-    const slider = document.querySelector('.slider-input');
-    expect(slider).toHaveClass('top-floating');
-		expect(screen.getByText(`${start}${suffix}`)).toBeInTheDocument();
+		const slider = document.querySelector('.slider-input');
+		expect(slider).toHaveClass('top-floating');
+		expect(
+			screen.getByText(`${start}${suffix}`),
+		).toBeInTheDocument();
 		expect(screen.getByText(`${end}${suffix}`)).toBeInTheDocument();
 	});
 
 	it('should render bottom labels', () => {
-    render(
+		render(
 			<SliderInput
 				label={label}
 				id={sliderId}
-        startingValue={start}
-        endingValue={end}
-        suffix={suffix}
-        variant='bottom'
+				startingValue={start}
+				endingValue={end}
+				suffix={suffix}
+				variant='bottom'
 				data-testid='input-slider'
 			/>,
 		);
 
-    const slider = document.querySelector('.slider-input');
-    expect(slider).toHaveClass('bottom');
-		expect(screen.getByText(`${start}${suffix}`)).toBeInTheDocument();
+		const slider = document.querySelector('.slider-input');
+		expect(slider).toHaveClass('bottom');
+		expect(
+			screen.getByText(`${start}${suffix}`),
+		).toBeInTheDocument();
 		expect(screen.getByText(`${end}${suffix}`)).toBeInTheDocument();
 	});
 
@@ -113,16 +121,20 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
-        startingValue={start}
-        endingValue={end}
-        suffix={suffix}
-        prefix={prefix}
-        variant='bottom'
+				startingValue={start}
+				endingValue={end}
+				suffix={suffix}
+				prefix={prefix}
+				variant='bottom'
 				data-testid='input-slider'
 			/>,
 		);
-    expect(screen.getByText(`${prefix}${start}${suffix}`)).toBeInTheDocument();
-		expect(screen.getByText(`${prefix}${end}${suffix}`)).toBeInTheDocument();
+		expect(
+			screen.getByText(`${prefix}${start}${suffix}`),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(`${prefix}${end}${suffix}`),
+		).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
