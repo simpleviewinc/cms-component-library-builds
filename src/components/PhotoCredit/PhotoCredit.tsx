@@ -4,9 +4,10 @@ import { IconName } from '@fortawesome/fontawesome-svg-core';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './PhotoCredit.module.css';
 import Sticker from '../Sticker';
 import { IconPrefixes } from '../Icon';
+
+import styles from './PhotoCredit.module.css';
 
 export type PhotoCreditProps = {
 	/**
