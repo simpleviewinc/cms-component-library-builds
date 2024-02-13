@@ -1,6 +1,5 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { useToggle } from '../../hooks';
 import Button from './Button';
 
 export default {
@@ -17,11 +16,8 @@ const flexStyle: React.CSSProperties = {
 
 const ButtonsTemplate: StoryFn<typeof Button> = (args) => {
 	const { variant, label } = args;
-	const [darkBgColor, toggleBgColor] = useToggle(false);
 	return (
-		<>
-		<Button onClick={toggleBgColor} style={{ marginBottom: '3rem' }} endIcon={{ name: darkBgColor ? 'sun' : 'moon' }}>Toggle Background</Button>
-		<div style={{ display: 'grid', gap: '20px', padding: '2rem', backgroundColor: `${darkBgColor ? '#000' : ''}` }}>
+		<div style={{ display: 'grid', gap: '20px' }}>
 			<div style={flexStyle}>
 				<Button
 					{...args}
@@ -142,7 +138,6 @@ const ButtonsTemplate: StoryFn<typeof Button> = (args) => {
 				</div>
 			)}
 		</div>
-		</>
 	);
 };
 
