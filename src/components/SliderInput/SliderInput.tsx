@@ -55,6 +55,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		{
 			id,
 			label,
+			name,
 			variant = 'none',
 			min = '0',
 			max = '100',
@@ -79,8 +80,8 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			],
 			cssModules: [styles],
 		});
-
-		const ID = id || `slider-input-${Math.random()}`;
+		const NAME = name || `slider-input-${Math.random()}`;
+		const ID = id || NAME;
 		const MAX = typeof max === 'number' ? max : Number(max);
 		const MIN = typeof min === 'number' ? min : Number(min);
 		let END = endingValue;
@@ -99,18 +100,24 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 					`An 'id' prop must be provided to the SliderInput component. id has been set to a generic ID: ${ID}.`,
 				);
 			}
+			if (!name) {
+				// eslint-disable-next-line no-console
+				console.error(
+					`You must provide a 'name' prop to the SliderInput component.id has been set to NAME: ${NAME}.`,
+				);
+			}
 			if (endingValue > MAX) {
 				END = MAX;
 				// eslint-disable-next-line no-console
 				console.error(
-					`The endingValue cannot be greater than the max value. endingValue has been set to ${END}`,
+					`The endingValue cannot be greater than the max value. endingValue has been set to ${END}.`,
 				);
 			}
 			if (startingValue < MIN) {
 				START = MIN;
 				// eslint-disable-next-line no-console
 				console.error(
-					`The startingValue cannot be less than the min value. startingValue has been set to ${START}`,
+					`The startingValue cannot be less than the min value. startingValue has been set to ${START}.`,
 				);
 			}
 			if (MAX < MIN) {
@@ -283,6 +290,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							</label>
 							<input
 								ref={slider1Ref}
+								name={NAME}
 								type='range'
 								step={step}
 								min={min}
@@ -294,6 +302,9 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								aria-valuemin={MIN}
 								aria-valuemax={MAX}
 								id={`${ID}-1`}
+								aria-describedby={
+									hint ? `${ID}-hinttext` : undefined
+								}
 								{...args}
 							/>
 							{variant === 'bottom' && (
@@ -338,6 +349,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							</label>
 							<input
 								ref={slider2Ref}
+								name={NAME}
 								type='range'
 								step={step}
 								min={min}
@@ -349,6 +361,9 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								aria-valuemin={MIN}
 								aria-valuemax={MAX}
 								id={`${ID}-2`}
+								aria-describedby={
+									hint ? `${ID}-hinttext` : undefined
+								}
 								{...args}
 							/>
 							{variant === 'bottom' && (

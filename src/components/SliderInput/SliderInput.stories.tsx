@@ -16,6 +16,7 @@ const Template: StoryFn<typeof SliderInput> = (
 export const Standard = Template.bind({});
 Standard.args = {
 	label: 'This is a label',
+	name: 'slider-input-name',
 	id: 'slider-input-example',
 	hint: 'This is a hint.',
 	min: 0,
@@ -35,6 +36,15 @@ Standard.argTypes = {
 	},
 	id: {
 		description: 'The ID attribute of the input element',
+		table: {
+			type: {
+				summary: 'string',
+			},
+		},
+	},
+	name: {
+		type: { name: 'string', required: true },
+		description: 'The name attribute of the input element',
 		table: {
 			type: {
 				summary: 'string',
