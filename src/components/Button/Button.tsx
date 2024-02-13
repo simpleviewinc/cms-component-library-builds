@@ -74,8 +74,12 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	) {
 		const variantClass = LinkButtonStyleVariants[variant];
 		let linkColor = '';
-		if (variant === 'linkGray') {linkColor = 'gray';}
-		if (variant === 'linkWhite') {linkColor = 'white';}
+		if (variant === 'linkGray') {
+			linkColor = 'gray';
+		}
+		if (variant === 'linkWhite') {
+			linkColor = 'white';
+		}
 
 		const isIconOnlyButton =
 			children === undefined ? 'icon-btn' : '';
