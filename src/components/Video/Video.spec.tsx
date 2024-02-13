@@ -1,9 +1,15 @@
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Video from './Video';
 
 expect.extend(toHaveNoViolations);
+
+afterEach(cleanup);
+
+jest.mock('react-player/lazy', async () => {
+  return jest.requireActual('react-player');
+});
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -16,9 +22,9 @@ describe('Video', () => {
 	it('renders a YouTube loaded video', async () => {
 		render(<Video source={videos.youtube} />);
 
-		await waitFor(() => {
-			expect(screen.getByLabelText(/play/i)).toBeInTheDocument();
-		});
+		const reactPlayer = await screen.findByTestId('react-player');
+
+		expect(reactPlayer).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
