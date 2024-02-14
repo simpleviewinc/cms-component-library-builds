@@ -36,7 +36,7 @@ export type LinkProps = {
 	 */
 	variant?: keyof typeof LinkButtonStyleVariants;
 	/**
-	 * The target attribute specifies where to open the linked document.
+	 * The target attribute specifies where to open the linked document, overriding the `target` key in the `to` object.
 	 */
 	target?: '_self' | '_blank' | '_parent' | '_top';
 } & Omit<
