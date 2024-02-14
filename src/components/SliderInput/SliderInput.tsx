@@ -14,6 +14,14 @@ export type SliderInputProps = {
 	 */
 	label: string;
 	/**
+	 * The name attribute of the starting input element
+	 */
+	startName: string;
+	/**
+	* The name attribute of the ending input element
+	*/
+	endName: string;
+	/**
 	 * Character to append to the beginning of the slider properties. i.e. $
 	 */
 	prefix?: string;
@@ -41,6 +49,18 @@ export type SliderInputProps = {
 	 * Sets the label to display or be screen reader only.
 	 */
 	showLabel?: boolean;
+	/**
+	 * Sets the starting value of the input in a controlled manner i.e. a stateful parent component.
+	 */
+	controlledStartingValue?: string;
+	/**
+	 * Sets the ending value of the input in a controlled manner i.e. a stateful parent component.
+	 */
+	controlledEndingValue?: string;
+	/**
+	 * A function that returns the current startValue and endValue of the slider for use in a stateful parent component.
+	 */
+	handleChangeValues?: (startValue: string, endValue: string) => void;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -55,7 +75,8 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		{
 			id,
 			label,
-			name,
+			startName,
+			endName,
 			variant = 'none',
 			min = '0',
 			max = '100',
@@ -68,6 +89,9 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			minGap = 20,
 			step = 1,
 			showLabel = true,
+			controlledStartingValue,
+			controlledEndingValue,
+			handleChangeValues,
 			...args
 		},
 		ref,
@@ -80,8 +104,9 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			],
 			cssModules: [styles],
 		});
-		const NAME = name || `slider-input-${Math.random()}`;
-		const ID = id || NAME;
+		const ID = id || `slider-input-${Math.random()}`;
+		const STARTNAME = startName || `${ID}-minimum`;
+		const ENDNAME = endName || `${ID}-maximum`;
 		const MAX = typeof max === 'number' ? max : Number(max);
 		const MIN = typeof min === 'number' ? min : Number(min);
 		let END = endingValue;
@@ -100,10 +125,16 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 					`An 'id' prop must be provided to the SliderInput component. id has been set to a generic ID: ${ID}.`,
 				);
 			}
-			if (!name) {
+			if (!startName) {
 				// eslint-disable-next-line no-console
 				console.error(
-					`You must provide a 'name' prop to the SliderInput component.id has been set to NAME: ${NAME}.`,
+					`You must provide a 'startName' prop to the SliderInput component. startName has been set to: ${STARTNAME}.`,
+				);
+			}
+			if (!endName) {
+				// eslint-disable-next-line no-console
+				console.error(
+					`You must provide a 'endName' prop to the SliderInput component. endName has been set to: ${ENDNAME}.`,
 				);
 			}
 			if (endingValue > MAX) {
@@ -135,10 +166,19 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const bottomStartTooltipRef = useRef<HTMLDivElement>(null);
 		const bottomEndTooltipRef = useRef<HTMLDivElement>(null);
 
-		const [startValue, setStartValue] = useState(`${START}`);
-		const [endValue, setEndValue] = useState(`${END}`);
+		const [startValue, setStartValue] = useState(`${controlledStartingValue || START}`);
+		const [endValue, setEndValue] = useState(`${controlledEndingValue || END}`);
 		const [startTooltipWidth, setStartTooltipWidth] = useState(0);
 		const [endTooltipWidth, setEndTooltipWidth] = useState(0);
+
+		useEffect(() => {
+      if (controlledStartingValue !== undefined) {
+        setStartValue(`${controlledStartingValue}`);
+      }
+      if (controlledEndingValue !== undefined) {
+        setEndValue(`${controlledEndingValue}`);
+      }
+    }, [controlledStartingValue, controlledEndingValue]);
 
 		useEffect(() => {
 			const startTooltip =
@@ -164,11 +204,17 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 
 			if (newEndValue <= Number(endValue)) {
 				setStartValue(newStartValue);
+				if (handleChangeValues) {
+					handleChangeValues(newStartValue, endValue);
+				}
 			} else {
 				const adjustedStartValue = (
 					Number(endValue) - minGap
 				).toString();
 				setStartValue(adjustedStartValue);
+				if (handleChangeValues) {
+					handleChangeValues(adjustedStartValue, endValue);
+				}
 			}
 		};
 
@@ -180,11 +226,17 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 
 			if (newStartValue >= Number(startValue)) {
 				setEndValue(newEndValue);
+				if (handleChangeValues) {
+					handleChangeValues(startValue, newEndValue);
+				}
 			} else {
 				const adjustedEndValue = (
 					Number(startValue) + minGap
 				).toString();
 				setEndValue(adjustedEndValue);
+				if (handleChangeValues) {
+					handleChangeValues(startValue, adjustedEndValue);
+				}
 			}
 		};
 
@@ -228,6 +280,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 				<div
 					ref={ref}
 					className={classes}
+					{...args}
 				>
 					<div
 						id={ID}
@@ -290,7 +343,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							</label>
 							<input
 								ref={slider1Ref}
-								name={NAME}
+								name={STARTNAME}
 								type='range'
 								step={step}
 								min={min}
@@ -305,7 +358,6 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								aria-describedby={
 									hint ? `${ID}-hinttext` : undefined
 								}
-								{...args}
 							/>
 							{variant === 'bottom' && (
 								<span
@@ -349,7 +401,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							</label>
 							<input
 								ref={slider2Ref}
-								name={NAME}
+								name={ENDNAME}
 								type='range'
 								step={step}
 								min={min}
@@ -364,7 +416,6 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								aria-describedby={
 									hint ? `${ID}-hinttext` : undefined
 								}
-								{...args}
 							/>
 							{variant === 'bottom' && (
 								<span

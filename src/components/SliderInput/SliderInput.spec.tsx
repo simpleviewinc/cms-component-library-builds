@@ -7,6 +7,8 @@ import SliderInput from './SliderInput';
 expect.extend(toHaveNoViolations);
 
 const sliderId = 'dual-slider';
+const startName = 'start-name';
+const endName = 'start-name';
 const label = 'Slider Label';
 const hint = 'Select a range';
 const start = 3;
@@ -20,6 +22,8 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				data-testid='input-slider'
 			/>,
 		);
@@ -34,6 +38,8 @@ describe('SliderInput', () => {
 				label={label}
 				hint={hint}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				data-testid='input-slider'
 			/>,
 		);
@@ -47,6 +53,8 @@ describe('SliderInput', () => {
 				label={label}
 				showLabel={false}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				data-testid='input-slider'
 			/>,
 		);
@@ -59,6 +67,8 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				startingValue={start}
 				endingValue={end}
 				suffix={suffix}
@@ -80,6 +90,8 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				startingValue={start}
 				endingValue={end}
 				suffix={suffix}
@@ -100,6 +112,8 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				startingValue={start}
 				endingValue={end}
 				suffix={suffix}
@@ -121,6 +135,8 @@ describe('SliderInput', () => {
 			<SliderInput
 				label={label}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				startingValue={start}
 				endingValue={end}
 				suffix={suffix}
@@ -143,6 +159,8 @@ describe('SliderInput', () => {
 				label={label}
 				hint={hint}
 				id={sliderId}
+				startName={startName}
+				endName={endName}
 				data-testid='input-slider-a11y'
 			/>,
 		);
