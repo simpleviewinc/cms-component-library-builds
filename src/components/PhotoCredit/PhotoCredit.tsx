@@ -55,9 +55,11 @@ const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 
 		return (
 			<ErrorBoundary name='PhotoCredit'>
+				<p className='sr-only'>Photo Credit: {title}</p>
 				<div
 					ref={ref}
 					className={classes}
+					aria-hidden='true'
 					{...args}
 				>
 					<Sticker
