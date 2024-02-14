@@ -18,8 +18,8 @@ export type SliderInputProps = {
 	 */
 	startName: string;
 	/**
-	* The name attribute of the ending input element
-	*/
+	 * The name attribute of the ending input element
+	 */
 	endName: string;
 	/**
 	 * Character to append to the beginning of the slider properties. i.e. $
@@ -166,19 +166,23 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const bottomStartTooltipRef = useRef<HTMLDivElement>(null);
 		const bottomEndTooltipRef = useRef<HTMLDivElement>(null);
 
-		const [startValue, setStartValue] = useState(`${controlledStartingValue || START}`);
-		const [endValue, setEndValue] = useState(`${controlledEndingValue || END}`);
+		const [startValue, setStartValue] = useState(
+			`${controlledStartingValue || START}`,
+		);
+		const [endValue, setEndValue] = useState(
+			`${controlledEndingValue || END}`,
+		);
 		const [startTooltipWidth, setStartTooltipWidth] = useState(0);
 		const [endTooltipWidth, setEndTooltipWidth] = useState(0);
 
 		useEffect(() => {
-      if (controlledStartingValue !== undefined) {
-        setStartValue(`${controlledStartingValue}`);
-      }
-      if (controlledEndingValue !== undefined) {
-        setEndValue(`${controlledEndingValue}`);
-      }
-    }, [controlledStartingValue, controlledEndingValue]);
+			if (controlledStartingValue !== undefined) {
+				setStartValue(`${controlledStartingValue}`);
+			}
+			if (controlledEndingValue !== undefined) {
+				setEndValue(`${controlledEndingValue}`);
+			}
+		}, [controlledStartingValue, controlledEndingValue]);
 
 		useEffect(() => {
 			const startTooltip =
