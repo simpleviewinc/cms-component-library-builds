@@ -18,6 +18,6 @@
 	--sticker-color: var(--gray-500);
 }
 
-:where(.photo-credit.uncontained .photo-credit-sticker .icon) {
+:where(.photo-credit.uncontained .photo-credit-sticker :global(.icon)) {
 	color: var(--gray-400);
 }
