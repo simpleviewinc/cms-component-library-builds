@@ -1,5 +1,5 @@
 import { IconName } from '@fortawesome/fontawesome-svg-core';
-import { ExternalLinkUrl, LinkAsset } from '../components/Link';
+import { LinkAsset } from '../components/Link';
 import { DifficultyLevel } from '../components/DifficultySticker';
 import { PriceRatingType } from '../components/PriceScale';
 import { IconPrefixes } from '../components/Icon';
@@ -34,7 +34,7 @@ export type FeedTypes =
 	| 'listings';
 
 export type RatingType = {
-	link: ExternalLinkUrl;
+	link: string;
 	rating: number;
 	image: string;
 };

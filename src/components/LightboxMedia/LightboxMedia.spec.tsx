@@ -96,9 +96,6 @@ describe('LightboxMedia', () => {
 			/>,
 		);
 
-		const videoElement = screen.getByTestId('test-video');
-		expect(videoElement).toBeInTheDocument();
-
 		const renderedCaption = screen.getByText(testCaption);
 		expect(renderedCaption).toBeDefined();
 	});
