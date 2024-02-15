@@ -58,7 +58,7 @@ const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
 						<Link
 							className={styles['intro-cta']}
 							to={ctaLink}
-							variant='tertiary'
+							variant='primary'
 						>
 							{ctaText}
 						</Link>
