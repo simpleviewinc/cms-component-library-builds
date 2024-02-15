@@ -101,6 +101,9 @@ export * from './OfferDateValid';
 
 export * from './Panel';
 
+export { default as PhotoCredit } from './PhotoCredit';
+export * from './PhotoCredit';
+
 export { default as Postcard } from './Postcard';
 export * from './Postcard';
 
