@@ -40,6 +40,9 @@ export * from './DateRange';
 export { default as DifficultySticker } from './DifficultySticker';
 export * from './DifficultySticker';
 
+export { default as DropdownInput } from './DropdownInput';
+export * from './DropdownInput';
+
 export { default as Grid } from './Grid';
 export * from './Grid';
 
