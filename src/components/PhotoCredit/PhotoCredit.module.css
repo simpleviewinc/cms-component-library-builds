@@ -14,6 +14,7 @@
 }
 
 :where(.photo-credit.uncontained .photo-credit-sticker) {
+	padding: 0;
 	--sticker-background-color: transparent;
 	--sticker-color: var(--gray-500);
 }

@@ -18,5 +18,6 @@ Default.args = {
 	title: 'Atiba Jefferson',
 	variant: 'contained',
 	icon: 'camera',
+	hideIcon: false,
 	appearance: 'regular',
 };

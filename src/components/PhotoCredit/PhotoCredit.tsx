@@ -19,6 +19,10 @@ export type PhotoCreditProps = {
 	 */
 	icon?: IconName;
 	/**
+	 * Hides the icon from view.
+	 */
+	hideIcon?: boolean;
+	/**
 	 * Sets the weight or appearance of the icon
 	 */
 	appearance?: keyof typeof IconPrefixes;
@@ -38,6 +42,7 @@ const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 			title,
 			variant = 'contained',
 			icon = 'camera',
+			hideIcon = false,
 			appearance = 'regular',
 			className = '',
 			...args
@@ -67,11 +72,15 @@ const PhotoCredit = forwardRef<HTMLDivElement, PhotoCreditProps>(
 						title={title}
 						size='small'
 						colorVariant='gray'
-						startIcon={{
-							name: icon,
-							size: 'xs',
-							appearance,
-						}}
+						startIcon={
+							hideIcon
+								? undefined
+								: {
+										name: icon,
+										size: 'xs',
+										appearance,
+								  }
+						}
 					/>
 				</div>
 			</ErrorBoundary>
