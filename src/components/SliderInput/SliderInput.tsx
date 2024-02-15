@@ -22,6 +22,18 @@ export type SliderInputProps = {
 	 */
 	endName: string;
 	/**
+	 * The minimum value on the slider
+	 */
+	min?: number;
+	/**
+	 * The maximum value on the slider
+	 */
+	max?: number;
+	/**
+	 * The increment / decrement amount (or step size) between each selectable value on the slider
+	 */
+	step?: number;
+	/**
 	 * Character to append to the beginning of the slider properties. i.e. $
 	 */
 	prefix?: string;
@@ -34,11 +46,11 @@ export type SliderInputProps = {
 	 */
 	hint?: string;
 	/**
-	 * The value of the first slider position
+	 * The initial value of the first slider position
 	 */
 	startingValue?: number;
 	/**
-	 * The value of the second slider position
+	 * The initial value of the second slider position
 	 */
 	endingValue?: number;
 	/**
@@ -50,19 +62,23 @@ export type SliderInputProps = {
 	 */
 	showLabel?: boolean;
 	/**
-	 * Sets the starting value of the input in a controlled manner i.e. a stateful parent component.
+	 * Sets the starting value of the input in a controlled manner i.e. a stateful parent component. This will override the 'startingValue' property.
 	 */
-	controlledStartingValue?: string;
+	controlledStartingValue?: number;
 	/**
-	 * Sets the ending value of the input in a controlled manner i.e. a stateful parent component.
+	 * Sets the ending value of the input in a controlled manner i.e. a stateful parent component This will override the 'endingValue' property.
 	 */
-	controlledEndingValue?: string;
+	controlledEndingValue?: number;
 	/**
-	 * A function that returns the current startValue and endValue of the slider for use in a stateful parent component.
+	 * A setState callback function to set the value of the first slider thumb.
 	 */
-	handleChangeValues?: (startValue: string, endValue: string) => void;
+	setStartingValue?: React.Dispatch<React.SetStateAction<number>>;
+		/**
+	 * A setState callback function to set the value of the second slider thumb.
+	 */
+	setEndingValue?: React.Dispatch<React.SetStateAction<number>>;
 } & SVComponent &
-	React.InputHTMLAttributes<HTMLInputElement>;
+	React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * Slider Inputs allow users to select a range of data points. They’re useful for dynamic filtering of data.
@@ -91,7 +107,8 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			showLabel = true,
 			controlledStartingValue,
 			controlledEndingValue,
-			handleChangeValues,
+			setStartingValue,
+			setEndingValue,
 			...args
 		},
 		ref,
@@ -167,20 +184,20 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const bottomEndTooltipRef = useRef<HTMLDivElement>(null);
 
 		const [startValue, setStartValue] = useState(
-			`${controlledStartingValue || START}`,
+			controlledStartingValue || START
 		);
 		const [endValue, setEndValue] = useState(
-			`${controlledEndingValue || END}`,
+			controlledEndingValue || END
 		);
 		const [startTooltipWidth, setStartTooltipWidth] = useState(0);
 		const [endTooltipWidth, setEndTooltipWidth] = useState(0);
 
 		useEffect(() => {
 			if (controlledStartingValue !== undefined) {
-				setStartValue(`${controlledStartingValue}`);
+				setStartValue(controlledStartingValue);
 			}
 			if (controlledEndingValue !== undefined) {
-				setEndValue(`${controlledEndingValue}`);
+				setEndValue(controlledEndingValue);
 			}
 		}, [controlledStartingValue, controlledEndingValue]);
 
@@ -203,21 +220,24 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const handleStartChange = (
 			e: React.ChangeEvent<HTMLInputElement>,
 		) => {
-			const newStartValue = e.target?.value;
-			const newEndValue = Number(newStartValue) + minGap;
+			const newStartValue = Number(e.target?.value);
+			const newEndValue = newStartValue + minGap;
 
-			if (newEndValue <= Number(endValue)) {
+			if (newEndValue <= endValue) {
 				setStartValue(newStartValue);
-				if (handleChangeValues) {
-					handleChangeValues(newStartValue, endValue);
+				if (setStartingValue) {
+					setStartingValue(newStartValue);
 				}
 			} else {
 				const adjustedStartValue = (
-					Number(endValue) - minGap
-				).toString();
+					endValue - minGap
+				);
 				setStartValue(adjustedStartValue);
-				if (handleChangeValues) {
-					handleChangeValues(adjustedStartValue, endValue);
+				if (setStartingValue) {
+					setStartingValue(adjustedStartValue);
+				}
+				if (setEndingValue) {
+					setEndingValue(endValue);
 				}
 			}
 		};
@@ -225,30 +245,30 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const handleEndChange = (
 			e: React.ChangeEvent<HTMLInputElement>,
 		) => {
-			const newEndValue = e.target?.value;
-			const newStartValue = Number(newEndValue) - minGap;
+			const newEndValue = Number(e.target?.value);
+			const newStartValue = newEndValue - minGap;
 
-			if (newStartValue >= Number(startValue)) {
+			if (newStartValue >= startValue) {
 				setEndValue(newEndValue);
-				if (handleChangeValues) {
-					handleChangeValues(startValue, newEndValue);
+				if (setEndingValue) {
+					setEndingValue(newEndValue);
 				}
 			} else {
 				const adjustedEndValue = (
-					Number(startValue) + minGap
-				).toString();
+					startValue + minGap
+				);
 				setEndValue(adjustedEndValue);
-				if (handleChangeValues) {
-					handleChangeValues(startValue, adjustedEndValue);
+				if (setEndingValue) {
+					setEndingValue(adjustedEndValue);
 				}
 			}
 		};
 
 		const startTooltipPlacement =
-			((Number(startValue) - MIN) * 100) / (MAX - MIN);
+			((startValue - MIN) * 100) / (MAX - MIN);
 		const thumbSize = 24;
 		const endTooltipPlacement =
-			((MAX - Number(endValue)) * 100) / (MAX - MIN);
+			((MAX - endValue) * 100) / (MAX - MIN);
 
 		// styling to correct tooltip and label positioning in relation to slider thumbs.
 		const styleTopStart = {
@@ -302,7 +322,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							className={styles['inactive-track1']}
 							style={{
 								width: `calc(${
-									((Number(startValue) - MIN) /
+									((startValue - MIN) /
 										(MAX - MIN)) *
 									100
 								}%)`,
@@ -312,7 +332,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							className={styles['inactive-track2']}
 							style={{
 								width: `calc(${
-									((MAX - Number(endValue)) /
+									((MAX - endValue) /
 										(MAX - MIN)) *
 									100
 								}%)`,
@@ -354,7 +374,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								max={max}
 								value={startValue}
 								onChange={handleStartChange}
-								aria-valuenow={Number(startValue)}
+								aria-valuenow={startValue}
 								aria-valuetext={`${prefix} ${startValue} ${suffix}`}
 								aria-valuemin={MIN}
 								aria-valuemax={MAX}
@@ -412,7 +432,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 								max={max}
 								value={endValue}
 								onChange={handleEndChange}
-								aria-valuenow={Number(endValue)}
+								aria-valuenow={endValue}
 								aria-valuetext={`${prefix} ${endValue} ${suffix}`}
 								aria-valuemin={MIN}
 								aria-valuemax={MAX}

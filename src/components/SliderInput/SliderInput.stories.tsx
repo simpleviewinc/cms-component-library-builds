@@ -43,29 +43,4 @@ Standard.argTypes = {
 			},
 		},
 	},
-	step: {
-		description:
-			'The increment / decrement amount (or step size) between each selectable value on the slider',
-		table: {
-			type: {
-				summary: 'number',
-			},
-		},
-	},
-	min: {
-		description: 'The minimum value on the slider',
-		table: {
-			type: {
-				summary: 'number',
-			},
-		},
-	},
-	max: {
-		description: 'The maximum value on the slider',
-		table: {
-			type: {
-				summary: 'number',
-			},
-		},
-	},
 };
