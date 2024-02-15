@@ -73,7 +73,7 @@ export type SliderInputProps = {
 	 * A setState callback function to set the value of the first slider thumb.
 	 */
 	setStartingValue?: React.Dispatch<React.SetStateAction<number>>;
-		/**
+	/**
 	 * A setState callback function to set the value of the second slider thumb.
 	 */
 	setEndingValue?: React.Dispatch<React.SetStateAction<number>>;
@@ -184,10 +184,10 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		const bottomEndTooltipRef = useRef<HTMLDivElement>(null);
 
 		const [startValue, setStartValue] = useState(
-			controlledStartingValue || START
+			controlledStartingValue || START,
 		);
 		const [endValue, setEndValue] = useState(
-			controlledEndingValue || END
+			controlledEndingValue || END,
 		);
 		const [startTooltipWidth, setStartTooltipWidth] = useState(0);
 		const [endTooltipWidth, setEndTooltipWidth] = useState(0);
@@ -229,9 +229,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 					setStartingValue(newStartValue);
 				}
 			} else {
-				const adjustedStartValue = (
-					endValue - minGap
-				);
+				const adjustedStartValue = endValue - minGap;
 				setStartValue(adjustedStartValue);
 				if (setStartingValue) {
 					setStartingValue(adjustedStartValue);
@@ -254,9 +252,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 					setEndingValue(newEndValue);
 				}
 			} else {
-				const adjustedEndValue = (
-					startValue + minGap
-				);
+				const adjustedEndValue = startValue + minGap;
 				setEndValue(adjustedEndValue);
 				if (setEndingValue) {
 					setEndingValue(adjustedEndValue);
@@ -322,8 +318,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							className={styles['inactive-track1']}
 							style={{
 								width: `calc(${
-									((startValue - MIN) /
-										(MAX - MIN)) *
+									((startValue - MIN) / (MAX - MIN)) *
 									100
 								}%)`,
 							}}
@@ -332,8 +327,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 							className={styles['inactive-track2']}
 							style={{
 								width: `calc(${
-									((MAX - endValue) /
-										(MAX - MIN)) *
+									((MAX - endValue) / (MAX - MIN)) *
 									100
 								}%)`,
 							}}
