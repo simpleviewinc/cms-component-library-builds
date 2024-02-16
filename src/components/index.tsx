@@ -40,6 +40,9 @@ export * from './DateRange';
 export { default as DifficultySticker } from './DifficultySticker';
 export * from './DifficultySticker';
 
+export { default as DropdownInput } from './DropdownInput';
+export * from './DropdownInput';
+
 export { default as Grid } from './Grid';
 export * from './Grid';
 
@@ -97,6 +100,9 @@ export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 
 export * from './Panel';
+
+export { default as PhotoCredit } from './PhotoCredit';
+export * from './PhotoCredit';
 
 export { default as Postcard } from './Postcard';
 export * from './Postcard';

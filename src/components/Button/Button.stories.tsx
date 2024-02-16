@@ -1,12 +1,11 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-
 import Button from './Button';
 
 export default {
 	title: 'Components/UI/Elements/Button',
 	component: Button,
-} as ComponentMeta<typeof Button>;
+} as Meta<typeof Button>;
 
 const flexStyle: React.CSSProperties = {
 	display: 'flex',
@@ -15,7 +14,7 @@ const flexStyle: React.CSSProperties = {
 	flexWrap: 'wrap',
 };
 
-const ButtonsTemplate: ComponentStory<typeof Button> = (args) => {
+const ButtonsTemplate: StoryFn<typeof Button> = (args) => {
 	const { variant, label } = args;
 	return (
 		<div style={{ display: 'grid', gap: '20px' }}>
@@ -148,7 +147,7 @@ Buttons.args = {
 	size: 'small',
 };
 
-const Template: ComponentStory<typeof Button> = (args) => {
+const Template: StoryFn<typeof Button> = (args) => {
 	const { children } = args;
 	return <Button {...args}>{children}</Button>;
 };
@@ -160,7 +159,7 @@ Standard.args = {
 	size: 'medium',
 };
 
-export const Variants: ComponentStory<typeof Button> = (args) => {
+export const Variants: StoryFn<typeof Button> = (args) => {
 	return (
 		<div style={flexStyle}>
 			<Button
@@ -168,6 +167,12 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 				variant='primary'
 			>
 				Button Primary
+			</Button>
+			<Button
+				{...args}
+				variant='primaryWhite'
+			>
+				Button Primary White
 			</Button>
 			<Button
 				{...args}
@@ -183,15 +188,9 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 			</Button>
 			<Button
 				{...args}
-				variant='tertiary'
+				variant='secondaryWhite'
 			>
-				Tertiary
-			</Button>
-			<Button
-				{...args}
-				variant='tertiaryGray'
-			>
-				Tertiary Gray
+				Button Secondary White
 			</Button>
 			<Button
 				{...args}
@@ -207,6 +206,12 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 			</Button>
 			<Button
 				{...args}
+				variant='linkWhite'
+			>
+				Button Link White
+			</Button>
+			<Button
+				{...args}
 				variant='inherit'
 			>
 				Button Inherit
@@ -215,7 +220,7 @@ export const Variants: ComponentStory<typeof Button> = (args) => {
 	);
 };
 
-export const Sizes: ComponentStory<typeof Button> = (args) => {
+export const Sizes: StoryFn<typeof Button> = (args) => {
 	return (
 		<div style={flexStyle}>
 			<Button

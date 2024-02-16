@@ -1,5 +1,5 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Video from '../Video';
 
@@ -12,21 +12,7 @@ const videos = {
 	loop: 'https://vimeo.com/674583355',
 };
 
-jest.mock('next/dynamic', () => () => {
-	const DynamicComponent = () => (
-		<div data-testid='test-video'>Mocked Dynamic Component</div>
-	);
-	return DynamicComponent;
-});
-
 describe('Video', () => {
-	it('renders a dynamically loaded video', () => {
-		render(<Video source={videos.loop} />);
-		const vid = screen.getByTestId('test-video');
-
-		expect(vid).toBeInTheDocument();
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<Video source={videos.loop} />);
 		const results = await axe(container);

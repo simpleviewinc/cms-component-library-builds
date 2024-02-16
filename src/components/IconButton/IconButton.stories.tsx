@@ -33,13 +33,6 @@ function markup(
 				{...args}
 				iconName='gamepad-modern'
 				label='Gamer guuuuuuuuuuurl'
-				variant='tertiary'
-				size={size}
-			/>
-			<IconButton
-				{...args}
-				iconName='gamepad-modern'
-				label='Gamer guuuuuuuuuuurl'
 				variant='link'
 				size={size}
 			/>
