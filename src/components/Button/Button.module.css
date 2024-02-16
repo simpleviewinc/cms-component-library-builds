@@ -58,6 +58,25 @@
 	--box-shadow: var(--shadow-xs);
 }
 
+:where(.btn.btn-primary-white, .link.btn-primary-white) {
+	--text-color: var(--gray-700);
+	--text-color-hover: var(--gray-700);
+	--text-color-disabled: var(--gray-400);
+	--text-color-active: var(--gray-700);
+	--bg-color: var(--base-white);
+	--bg-color-hover: var(--gray-100);
+	--bg-color-focus: var(--base-white);
+	--bg-color-disabled: var(--gray-100);
+	--bg-color-active: var(--base-white);
+	--border-color: var(--base-white);
+	--border-focus: var(--base-white);
+	--border-hover: var(--gray-100);
+	--border-disabled: var(--gray-200);
+	--border-active: var(--base-white);
+	--focus: var(--ring-brand);
+	--box-shadow: var(--shadow-xs);
+}
+
 :where(.btn.btn-secondary-gray, .link.btn-secondary-gray) {
 	--text-color: var(--gray-700);
 	--text-color-hover: var(--gray-800);
@@ -73,6 +92,25 @@
 	--border-disabled: var(--gray-200);
 	--border-active: var(--brand-400);
 	--focus: var(--ring-gray);
+	--box-shadow: var(--shadow-xs);
+}
+
+:where(.btn.btn-secondary-white, .link.btn-secondary-white) {
+	--text-color: var(--base-white);
+	--text-color-hover: var(--base-white);
+	--text-color-disabled: rgba(255, 255, 255, 0.5);
+	--text-color-active: var(--gray-700);
+	--bg-color: transparent;
+	--bg-color-hover: rgba(255, 255, 255, 0.25);
+	--bg-color-focus: rgba(255, 255, 255, 0.25);
+	--bg-color-disabled: transparent;
+	--bg-color-active: var(--base-white);
+	--border-color: var(--base-white);
+	--border-focus: var(--base-white);
+	--border-hover: var(--base-white);
+	--border-disabled: rgba(255, 255, 255, 0.5);
+	--border-active: var(--base-white);
+	--focus: var(--ring-brand);
 	--box-shadow: var(--shadow-xs);
 }
 
@@ -111,6 +149,7 @@
 	--border-active: transparent;
 	--focus: var(--ring-brand);
 	--icon-gap: 0.375rem;
+	--border-radius: 4px;
 
 	padding-inline: 0;
 	padding-block: 0;
@@ -124,6 +163,17 @@
 	--text-color-active: var(--gray-900);
 	--border-focus: var(--gray-300);
 	--focus: var(--ring-gray);
+}
+
+:where(.btn.btn-link.white, .link.btn-link.white) {
+	--text-color: var(--base-white);
+	--text-color-hover: var(--base-white);
+	--text-color-focus: var(--base-white);
+	--text-color-disabled: rgba(255, 255, 255, 0.5);
+	--text-color-active: var(--base-white);
+	--bg-color-focus: rgba(255, 255, 255, 0.1);
+	--border-focus: var(--brand-400);
+	--focus: var(--ring-brand);
 }
 
 :where(.btn.btn-inherit, .link.btn-inherit) {
@@ -362,7 +412,8 @@
 	outline: var(--focus);
 	background-color: var(--bg-color-focus, var(--bg-color, inherit));
 	color: var(--text-color-focus, var(--text-color, inherit));
-	border-color: var(--border-focus, var(--border, inherit));
+	--border-color: var(--border-focus, var(--border, inherit));
+	border: 1px solid var(--border-color);
 }
 
 @media (hover: hover) {
