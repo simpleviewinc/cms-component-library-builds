@@ -1,5 +1,4 @@
 {
-	"display": "Next.js",
 	"compilerOptions": {
 		"target": "es6",
 		"lib": [
@@ -20,11 +19,6 @@
 		"jsx": "preserve",
 		"incremental": true,
 		"tsBuildInfoFile": "tsconfig.tsbuildinfo",
-		"plugins": [
-			{
-				"name": "next"
-			}
-		]
 	},
 	"include": [
 		"src",
