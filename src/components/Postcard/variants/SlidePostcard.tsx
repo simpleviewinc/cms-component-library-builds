@@ -83,6 +83,8 @@ const SlidePostcard = forwardRef<HTMLElement, SlidePostcardProps>(
 								imageUrl: data.asset.thumbnail,
 							},
 							altText: data.asset.altText || data.title,
+							videoSource: data.asset.type === 'video' ? data.asset.videourl : undefined,
+							videoAltText: data.asset.type === 'video' ? data.asset.altText : undefined
 						}}
 						type={data.asset.type}
 						link={data.link}

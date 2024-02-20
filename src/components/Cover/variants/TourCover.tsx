@@ -91,6 +91,7 @@ const TourCard = forwardRef<HTMLElement, TourCardProps>(
 									<Text
 										className={styles['icon-item']}
 										variant='slideMeta'
+										as='div'
 									>
 										<Icon
 											name='clock'
