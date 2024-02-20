@@ -6,7 +6,7 @@
 
 	position: relative;
 	z-index: var(--layer-2);
-	width: 100%;
+	width: 345px;
 	container-type: inline-size;
 }
 
@@ -96,22 +96,11 @@
 	margin-block-start: calc((var(--content-padding) * -1) - 42px);
 }
 
-:where(.card .icon-item) {
+/* :where(.card .icon-item) {
 	display: flex;
 	align-items: center;
 	gap: var(--card-detail-icon-item-gap-override, 8px);
-}
-
-:where(.card :global(.taglist)) {
-	padding-block: var(
-		--card-detail-taglist-padding-block-override,
-		4px
-	);
-}
-
-:where(.card :global(.price-scale)) {
-	color: var(--color-primary-text);
-}
+} */
 
 :where(
 		.card .yelp-rating :global(.image),
@@ -130,4 +119,32 @@
 :where(.card .ta-rating :global(.image)),
 :where(.card .rating :global(.image)) {
 	max-height: 1rem;
+}
+
+:where(.card .listing-title),
+:where(.card .offer-valid-dates),
+:where(.card .venue),
+:where(.card .region),
+:where(.card .subcat),
+:where(.card .price-scale),
+:where(.card .date-range),
+:where(.card .time-range),
+:where(.card .distance),
+:where(.card .card-header-tag),
+:where(.card .description) {
+	color: var(--gray-600);
+}
+
+/* Variant Specific */
+:where(.card.card-trail .distance), 
+:where(.card.card-tour .time-range) {
+	display: flex;
+	align-items: center;
+	gap: 6px
+}
+
+@media only screen and (max-width: 375px) {
+	:where(.card) {
+		width: 100%;
+	}
 }

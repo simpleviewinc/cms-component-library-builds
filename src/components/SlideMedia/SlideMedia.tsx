@@ -2,7 +2,10 @@ import React, { forwardRef, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import Image, { ImageType } from '../Image';
-import IconButton from '../IconButton';
+import PlayButton from '../PlayButton';
+import FavoriteButton from '../FavoriteButton';
+import LightboxMedia from '../LightboxMedia';
+import LightboxButton from '../LightboxButton';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './SlideMedia.module.css';
 import ErrorBoundary from '../ErrorBoundary';
@@ -11,7 +14,10 @@ export type SlideMediaProps = {
 	/**
 	 * Sets the slide image
 	 */
-	asset: ImageType;
+	asset: ImageType & {
+		videoSource?: string,
+		videoAltText?: string
+	};
 	/**
 	 * Sets the asset type (image or video)
 	 */
@@ -32,6 +38,10 @@ export type SlideMediaProps = {
 	 * A label associated with the link for accessibility purposes
 	 */
 	ariaLabel?: string;
+	/**
+	 * Sets the size of the play button for videos
+	 */
+	playButtonSize?: 'medium' | 'large';
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -47,6 +57,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			hasTripBuilder = false,
 			ariaLabel,
 			link = undefined,
+			playButtonSize = 'large',
 			className = '',
 			...otherProps
 		},
@@ -57,6 +68,9 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			classes: ['img-cont', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const [lightBoxOpen, setLightBoxOpen] = useState<
+			boolean | boolean[]
+		>(false);
 
 		return (
 			<ErrorBoundary name='Slide Media'>
@@ -83,26 +97,35 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						/>
 					</WrapLink>
 
-					{type === 'video' && (
-						<IconButton
-							className={styles['play-button']}
-							iconName='play'
-							iconAppearance='solid'
-							label='play video'
-						/>
+					{type === 'video' && asset.videoSource && (
+						<>
+							<LightboxButton
+								isOpen={lightBoxOpen}
+								setIsOpen={setLightBoxOpen}
+								className={styles['play-button']}
+							>
+								<PlayButton
+									size={playButtonSize}
+									isButton={false}
+								/>
+							</LightboxButton>
+							<LightboxMedia
+								media={{
+									source: asset.videoSource,
+									caption: asset.videoAltText,
+									isOpen: lightBoxOpen
+								}}
+								type='video'
+								isOpen={lightBoxOpen}
+								setIsOpen={setLightBoxOpen}
+							/>
+						</>
 					)}
 
 					{!!hasTripBuilder && (
-						<IconButton
+						<FavoriteButton
 							className={styles['tb-button']}
-							iconName='heart'
-							label={`${
-								addedToTrip ? 'remove from' : 'add to'
-							} your trip`}
-							iconAppearance={
-								addedToTrip ? 'solid' : 'regular'
-							}
-							iconSize='sm'
+							isFavorite={addedToTrip}
 							onClick={() =>
 								setAddedToTrip((prev) => !prev)
 							}

@@ -49,7 +49,7 @@ export const restaurant: DataType = {
 	_id: 'SWFH4H224098',
 	recid: 2,
 	type: 'listing',
-	title: 'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
+	title: 'Contigo Latin Kitchen',
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/contigo-latin-kitchen/2' },
@@ -90,7 +90,7 @@ export const attraction: DataType = {
 	_id: 'ASDNFO234U09',
 	recid: 3,
 	type: 'listing',
-	title: 'Topgolf',
+	title: 'Topgolf Range & Restaurant',
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/topgolf/3' },
@@ -162,7 +162,7 @@ export const tour: DataType = {
 	subcats: [
 		{
 			id: 10,
-			title: 'Food',
+			title: 'Food Tour',
 		},
 		{
 			id: 11,
@@ -361,6 +361,7 @@ export const slide: DataType = {
 	title: '11 Best Brunch Spots Around Tucson Eastside',
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	credit: 'Atiba Jefferson',
 	link: {
 		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
 	},
@@ -387,5 +388,6 @@ export const mediaGallery: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
+	ablumCount: 52,
 	icon: 'face-grin',
 };

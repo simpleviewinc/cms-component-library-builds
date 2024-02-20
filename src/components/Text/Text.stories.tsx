@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import Text from './Text';
@@ -15,9 +15,9 @@ export default {
 			},
 		},
 	},
-} as ComponentMeta<typeof Text>;
+} as Meta<typeof Text>;
 
-const Template: ComponentStory<typeof Text> = (args) => {
+const Template: StoryFn<typeof Text> = (args) => {
 	const { children } = args;
 	return <Text {...args}>{children}</Text>;
 };

@@ -1,19 +1,11 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
+import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import LineClamp from '../../LineClamp';
 import styles from '../Card.module.css';
 
-export type MediaGalleryCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
+const MediaGalleryCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function MediaGalleryCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -27,65 +19,27 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		});
 
 		return (
-			<article
-				className={classes}
+			<CardLayoutTemplate
 				ref={ref}
+				data={data}
+				heading={heading}
+				stickerType={data.asset ? 'media' : 'none'} // TODO: This is not hooked up correctly due to bad data
+				stickerTitle={data.asset ? '52' : undefined}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['card-inner']}>
-					<div className={styles.details}>
+				{!!data.description?.trim().length && (
+					<LineClamp maxLine={3}>
 						<Text
-							className={styles['card-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
+							className={styles.description}
+							variant='bodySm'
+							weight='medium'
 						>
-							<WrapLink
-								link={data.link}
-								className={styles['card-link']}
-							>
-								{data.title}
-							</WrapLink>
+							{data.description}
 						</Text>
-
-						{!!data.description?.trim().length && (
-							<Text
-								className={styles.description}
-								variant='slideBody'
-							>
-								{data.description}
-							</Text>
-						)}
-
-						{!!data.credit?.trim().length && (
-							<Text
-								as='span'
-								variant='slideMeta'
-							>
-								Photo Credit: {data.credit}
-							</Text>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-					/>
-				</div>
-			</article>
+					</LineClamp>
+				)}
+			</CardLayoutTemplate>
 		);
 	},
 );

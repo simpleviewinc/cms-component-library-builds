@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 
 import { getClasses } from '../../lib/componentLib';
-import TextStyleVariants from './TextStyleVariants';
+import TextStyleVariants, { TextWeightVariants } from './TextStyleVariants';
 import styles from './Text.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
@@ -15,6 +15,10 @@ export type TextProps = {
 	 * Sets the visual size of the text.
 	 */
 	variant?: keyof typeof TextStyleVariants;
+	/**
+	 * Sets the visual size of the text.
+	 */
+	weight?: keyof typeof TextWeightVariants;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -26,6 +30,7 @@ const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	{
 		as: Component = 'p',
 		variant = 'body1',
+		weight = 'regular',
 		children,
 		className = '',
 		...extraProps
@@ -33,8 +38,9 @@ const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	ref,
 ) {
 	const variantClass = TextStyleVariants[variant];
+	const variantWeightClass = TextWeightVariants[weight];
 	const classes = getClasses({
-		classes: ['text', variantClass, ...className.trim().split(' ')],
+		classes: ['text', variantClass, variantWeightClass, ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 

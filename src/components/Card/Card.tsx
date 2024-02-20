@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationCard from './variants/AccommodationCard';
+import LodgingCard from './variants/LodgingCard';
 import AttractionCard from './variants/AttractionCard';
 import BlogCard from './variants/BlogCard';
 import EventCard from './variants/EventCard';
@@ -10,12 +10,12 @@ import MediaGalleryCard from './variants/MediaGalleryCard';
 import NavItemCard from './variants/NavItemCard';
 import OfferCard from './variants/OfferCard';
 import RestaurantCard from './variants/RestaurantCard';
-import SlideCard from './variants/SlideCard';
+import DefaultCard from './variants/DefaultCard';
 import TourCard from './variants/TourCard';
 import TrailCard from './variants/TrailCard';
 import { getVariantType } from '../../utils/utils';
-import styles from './Card.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Card.module.css';
 
 export type CardProps = {
 	/**
@@ -30,6 +30,8 @@ export type CardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
+	photoCredit?: string;
+	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -38,6 +40,8 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 		data,
 		listingsCategoryMap,
 		heading = 2,
+		photoCredit = undefined,
+		hidePhotoCreditIcon = true,
 		className = '',
 		...otherProps
 	},
@@ -56,10 +60,12 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	switch (dataType) {
 		case 'accommodation':
 			return (
-				<ErrorBoundary name='Accommodation Card'>
-					<AccommodationCard
+				<ErrorBoundary name='Lodging Card'>
+					<LodgingCard
 						data={data}
 						heading={heading}
+						photoCredit={photoCredit}
+						hidePhotoCreditIcon={hidePhotoCreditIcon}
 						className={classes}
 						ref={ref}
 						{...otherProps}
@@ -176,8 +182,8 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 			);
 		default:
 			return (
-				<ErrorBoundary name='Slide Card'>
-					<SlideCard
+				<ErrorBoundary name='Default Card'>
+					<DefaultCard
 						data={data}
 						heading={heading}
 						className={classes}

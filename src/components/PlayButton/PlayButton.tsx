@@ -16,6 +16,10 @@ export type PlayButtonProps = {
 	 * Sets the `aria-label` of the button, defaults to `Play Video`.
 	 */
 	label?: string;
+	/**
+	 * Toggle the button tag.
+	 */
+	isButton?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
@@ -38,12 +42,13 @@ export type PlayButtonProps = {
  * random image with a semi-opaque black overlay to
  * demonstrate how it looks in different scenarios.
  */
-const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
+const PlayButton = forwardRef<HTMLButtonElement | HTMLDivElement, PlayButtonProps>(
 	function PlayButton(
 		{
 			size = 'large',
 			label = 'Play Video',
 			className = '',
+			isButton = true,
 			...args
 		},
 		ref,
@@ -80,14 +85,25 @@ const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
 
 		return (
 			<ErrorBoundary name='PlayButton'>
-				<button
-					aria-label={label}
-					ref={ref}
-					className={classes}
-					{...args}
-				>
-					<Icon />
-				</button>
+				{isButton ? (
+					<button
+						aria-label={label}
+						ref={(ref as React.RefObject<HTMLButtonElement>)}
+						className={classes}
+						{...args}
+					>
+						<Icon />
+					</button>
+				) : (
+					<div
+						ref={(ref as React.RefObject<HTMLDivElement>)}
+						className={classes}
+					>
+						<Icon
+						/>
+					</div>
+				)}
+
 			</ErrorBoundary>
 		);
 	},

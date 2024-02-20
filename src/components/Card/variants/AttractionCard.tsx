@@ -1,21 +1,12 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
+import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
 import { WrapLink } from '../../Link';
-import TagList from '../../TagList';
 import Image from '../../Image';
 import styles from '../Card.module.css';
 
-export type AttractionCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
+const AttractionCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function AttractionCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -31,86 +22,46 @@ const AttractionCard = forwardRef<HTMLElement, AttractionCardProps>(
 			!!data.region || !!data.subcats?.length || !!data.rating;
 
 		return (
-			<article
-				className={classes}
+			<CardLayoutTemplate
 				ref={ref}
+				data={data}
+				heading={heading}
+				stickerType={data.region ? 'sticker' : 'none'}
+				stickerTitle={data.subcats?.length ? data.subcats[0].title : undefined}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['card-inner']}>
-					<div className={styles.details}>
-						<Text
-							className={styles['card-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							<WrapLink
-								link={data.link}
-								className={styles['card-link']}
+				{hasDetailList && (
+					<>
+						{!!data.region && (
+							<Text
+								className={styles.region}
+								variant='textSm'
+								weight='medium'
 							>
-								{data.title}
-							</WrapLink>
-						</Text>
-
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-
-								{!!data.subcats?.length && (
-									<TagList
-										tags={data.subcats.map(
-											(cat) => ({
-												title: cat.title,
-											}),
-										)}
-									/>
-								)}
-
-								{!!data.rating && (
-									<WrapLink
-										className={styles.rating}
-										link={{
-											url: data.rating.link,
-											target: '_blank',
-										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								)}
-							</>
+								{data.region.title}
+							</Text>
 						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-					/>
-				</div>
-			</article>
+						{!!data.rating && (
+							<WrapLink
+								className={styles.rating}
+								link={{
+									url: data.rating.link,
+									target: '_blank',
+								}}
+							>
+								<Image
+									defaultSource={{
+										imageUrl:
+											data.rating.image,
+									}}
+									alt={`${data.rating.rating} star rating`}
+								/>
+							</WrapLink>
+						)}
+					</>
+				)}
+			</CardLayoutTemplate>
 		);
 	},
 );
