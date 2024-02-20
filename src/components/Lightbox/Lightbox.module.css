@@ -23,6 +23,7 @@
 
 :where(dialog.modal) {
 	display: block !important;
+	position: fixed;
 	height: 0;
 	opacity: 0;
 	pointer-events: none;
