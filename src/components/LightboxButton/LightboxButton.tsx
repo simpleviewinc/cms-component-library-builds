@@ -24,7 +24,14 @@ const LightboxButton = forwardRef<
 	HTMLButtonElement,
 	LightboxButtonProps
 >(function LightboxButton(
-	{ isOpen, setIsOpen, ariaLabel = 'Open Lightbox Popup', className = '', children, ...args },
+	{
+		isOpen,
+		setIsOpen,
+		ariaLabel = 'Open Lightbox Popup',
+		className = '',
+		children,
+		...args
+	},
 	ref,
 ) {
 	const classes = getClasses({

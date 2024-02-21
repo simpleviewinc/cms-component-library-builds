@@ -111,7 +111,7 @@ Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	photoCredit: testData.slide.credit,
-	hidePhotoCreditIcon: false
+	hidePhotoCreditIcon: false,
 };
 
 export const Video = Template.bind({});

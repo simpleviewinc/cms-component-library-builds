@@ -42,71 +42,70 @@ export type PlayButtonProps = {
  * random image with a semi-opaque black overlay to
  * demonstrate how it looks in different scenarios.
  */
-const PlayButton = forwardRef<HTMLButtonElement | HTMLDivElement, PlayButtonProps>(
-	function PlayButton(
-		{
-			size = 'large',
-			label = 'Play Video',
-			className = '',
-			isButton = true,
-			...args
-		},
-		ref,
-	) {
-		let sizeActual = size;
-
-		if (size !== 'large' && size !== 'medium') {
-			sizeActual = 'large';
-			if (process.env.NODE_ENV !== 'production') {
-				// eslint-disable-next-line no-console
-				console.error(
-					`Invalid "size" prop ("${size}") supplied to "PlayButton". Must be one of "medium", or "large". Using "large" instead.`,
-				);
-			}
-		}
-
-		const classes = getClasses({
-			classes: [
-				'play-button',
-				sizeActual,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		let Icon = PlayButtonIconLarge;
-		switch (sizeActual) {
-			case 'medium':
-				Icon = PlayButtonIconMedium;
-				break;
-			default:
-				break;
-		}
-
-		return (
-			<ErrorBoundary name='PlayButton'>
-				{isButton ? (
-					<button
-						aria-label={label}
-						ref={(ref as React.RefObject<HTMLButtonElement>)}
-						className={classes}
-						{...args}
-					>
-						<Icon />
-					</button>
-				) : (
-					<div
-						ref={(ref as React.RefObject<HTMLDivElement>)}
-						className={classes}
-					>
-						<Icon
-						/>
-					</div>
-				)}
-
-			</ErrorBoundary>
-		);
+const PlayButton = forwardRef<
+	HTMLButtonElement | HTMLDivElement,
+	PlayButtonProps
+>(function PlayButton(
+	{
+		size = 'large',
+		label = 'Play Video',
+		className = '',
+		isButton = true,
+		...args
 	},
-);
+	ref,
+) {
+	let sizeActual = size;
+
+	if (size !== 'large' && size !== 'medium') {
+		sizeActual = 'large';
+		if (process.env.NODE_ENV !== 'production') {
+			// eslint-disable-next-line no-console
+			console.error(
+				`Invalid "size" prop ("${size}") supplied to "PlayButton". Must be one of "medium", or "large". Using "large" instead.`,
+			);
+		}
+	}
+
+	const classes = getClasses({
+		classes: [
+			'play-button',
+			sizeActual,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	let Icon = PlayButtonIconLarge;
+	switch (sizeActual) {
+		case 'medium':
+			Icon = PlayButtonIconMedium;
+			break;
+		default:
+			break;
+	}
+
+	return (
+		<ErrorBoundary name='PlayButton'>
+			{isButton ? (
+				<button
+					aria-label={label}
+					ref={ref as React.RefObject<HTMLButtonElement>}
+					className={classes}
+					{...args}
+				>
+					<Icon />
+				</button>
+			) : (
+				<div
+					ref={ref as React.RefObject<HTMLDivElement>}
+					className={classes}
+				>
+					<Icon />
+				</div>
+			)}
+		</ErrorBoundary>
+	);
+});
 
 export default PlayButton;

@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import styles from '../Card.module.css';
 
 const NavItemCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(

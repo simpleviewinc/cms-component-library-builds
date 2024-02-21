@@ -2,7 +2,9 @@ import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 
 import { getClasses } from '../../lib/componentLib';
-import TextStyleVariants, { TextWeightVariants } from './TextStyleVariants';
+import TextStyleVariants, {
+	TextWeightVariants,
+} from './TextStyleVariants';
 import styles from './Text.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
@@ -40,7 +42,12 @@ const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	const variantClass = TextStyleVariants[variant];
 	const variantWeightClass = TextWeightVariants[weight];
 	const classes = getClasses({
-		classes: ['text', variantClass, variantWeightClass, ...className.trim().split(' ')],
+		classes: [
+			'text',
+			variantClass,
+			variantWeightClass,
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 

@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import DateRange from '../../DateRange';
 import styles from '../Card.module.css';
 
@@ -37,8 +39,7 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								{data.venue.title}
 							</Text>
 						)}
-						{(!!data.startDate ||
-							!!data.endDate) && (
+						{(!!data.startDate || !!data.endDate) && (
 							<Text
 								className={styles['date-range']}
 								variant='textSm'
@@ -47,16 +48,12 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								<DateRange
 									startDate={
 										data.startDate
-											? new Date(
-													data.startDate,
-												)
+											? new Date(data.startDate)
 											: undefined
 									}
 									endDate={
 										data.endDate
-											? new Date(
-													data.endDate,
-												)
+											? new Date(data.endDate)
 											: undefined
 									}
 								/>

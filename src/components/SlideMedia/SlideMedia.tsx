@@ -15,8 +15,8 @@ export type SlideMediaProps = {
 	 * Sets the slide image
 	 */
 	asset: ImageType & {
-		videoSource?: string,
-		videoAltText?: string
+		videoSource?: string;
+		videoAltText?: string;
 	};
 	/**
 	 * Sets the asset type (image or video)
@@ -121,7 +121,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 								media={{
 									source: asset.videoSource,
 									caption: asset.videoAltText,
-									isOpen: lightBoxOpen
+									isOpen: lightBoxOpen,
 								}}
 								type='video'
 								isOpen={lightBoxOpen}

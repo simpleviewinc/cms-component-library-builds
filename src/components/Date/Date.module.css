@@ -22,10 +22,7 @@
 	block-size: var(--date-sticker-block-size-override, 54px);
 	color: var(--date-sticker-text-color-override, var(--base-white));
 	text-align: center;
-	background: var(
-		--date-sticker-bg-color-override,
-		var(--brand-700)
-	);
+	background: var(--date-sticker-bg-color-override, var(--brand-700));
 	border-radius: var(--date-sticker-border-radius-override, 4px);
 	pointer-events: none;
 }

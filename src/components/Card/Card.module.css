@@ -20,7 +20,6 @@
 	border: 1px solid var(--gray-300);
 }
 
-
 :where(.card .card-link)::before {
 	position: absolute;
 	inset: 0;
@@ -47,25 +46,34 @@
 	align-content: start;
 	justify-items: start;
 	gap: var(--details-gap);
-	padding-block: calc(var(--content-padding-block-top)) var(--content-padding-block-bottom);
+	padding-block: calc(var(--content-padding-block-top))
+		var(--content-padding-block-bottom);
 	padding-inline: var(--content-padding-inline);
 }
 
 :where(.card.photo-credit .details),
 :where(.card.card-media-gallery .details) {
-	padding-block: calc(var(--content-padding-block-top) - var(--details-gap)) var(--content-padding-block-bottom);
+	padding-block: calc(
+			var(--content-padding-block-top) - var(--details-gap)
+		)
+		var(--content-padding-block-bottom);
 }
 
 :where(.card.sticker .details),
 :where(.card.difficulty .details),
 :where(.card.mini-date .details) {
-	padding-block: calc(var(--content-padding-block-top-with-tag) - var(--details-gap)) var(--content-padding-block-bottom);
+	padding-block: calc(
+			var(--content-padding-block-top-with-tag) -
+				var(--details-gap)
+		)
+		var(--content-padding-block-bottom);
 }
 
 :where(.card.card-blog .details),
 :where(.card.default-video .details),
 :where(.card.card-nav .details) {
-	padding-block: calc(var(--content-padding-block-top)) var(--content-padding-block-bottom);
+	padding-block: calc(var(--content-padding-block-top))
+		var(--content-padding-block-bottom);
 }
 
 :where(.card .sponsored) {
@@ -98,39 +106,51 @@
 :where(.card .card-tag) {
 	position: relative;
 	z-index: var(--layer-5);
-	margin-block-start: calc(((var(--content-padding-block-top-with-tag) ) * -1) - 8px);
+	margin-block-start: calc(
+		((var(--content-padding-block-top-with-tag)) * -1) - 8px
+	);
 }
 
 :where(.card .date-box) {
 	position: relative;
 	z-index: var(--layer-5);
-	margin-block-start: calc(((var(--content-padding-block-top)) * -1) - 42px); /* subtract height of date box from overhang 54px - 12px = 42px */
+	margin-block-start: calc(
+		((var(--content-padding-block-top)) * -1) - 42px
+	); /* subtract height of date box from overhang 54px - 12px = 42px */
 }
 
 :where(.card .card-photo-tag) {
 	--image-padding: var(--space-5);
 	position: relative;
 	z-index: var(--layer-5);
-	margin-block-start: calc(((var(--content-padding-block-top) - var(--details-gap)) * -1) - 30px); /* subtract height of photo tag and image padding 18px + 12px = 30px */
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			30px
+	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
 }
 
 :where(.card .card-media-tag) {
 	--image-padding: var(--space-5);
 	position: relative;
 	z-index: var(--layer-5);
-	margin-inline-start: calc(var(--image-padding) - var(--content-padding-inline));
-	margin-block-start: calc(((var(--content-padding-block-top) - var(--details-gap)) * -1) - (26px + (var(--image-padding))));
+	margin-inline-start: calc(
+		var(--image-padding) - var(--content-padding-inline)
+	);
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			(26px + (var(--image-padding)))
+	);
 }
 
 :where(.card :global(.sticker)) {
-	--sticker-padding-inline: var(--space-2)
+	--sticker-padding-inline: var(--space-2);
 }
 
-:where(.card.card-trail .distance), 
+:where(.card.card-trail .distance),
 :where(.card.card-tour .time-range) {
 	display: flex;
 	align-items: center;
-	gap: 6px
+	gap: 6px;
 }
 
 :where(.card .listing-title),

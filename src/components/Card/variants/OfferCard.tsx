@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Card.module.css';
 
@@ -39,8 +41,7 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								{data.listings[0].title}
 							</Text>
 						)}
-						{(!!data.startDate ||
-							!!data.endDate) && (
+						{(!!data.startDate || !!data.endDate) && (
 							<Text
 								className={styles['offer-valid-dates']}
 								variant='textSm'
@@ -49,16 +50,12 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								<OfferDateValid
 									startDate={
 										data.startDate
-											? new Date(
-													data.startDate,
-												)
+											? new Date(data.startDate)
 											: undefined
 									}
 									endDate={
 										data.endDate
-											? new Date(
-													data.endDate,
-												)
+											? new Date(data.endDate)
 											: undefined
 									}
 								/>

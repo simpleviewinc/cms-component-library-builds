@@ -1,13 +1,22 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import LineClamp from '../../LineClamp';
 import styles from '../Card.module.css';
 
 const DefaultCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function DefaultCard(
-		{ data, heading = 2, photoCredit, hidePhotoCreditIcon, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			photoCredit,
+			hidePhotoCreditIcon,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({

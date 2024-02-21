@@ -5,14 +5,8 @@
 		--text-base-font-family-override,
 		var(--font-brand-body)
 	);
-	--_base-color: var(
-		--text-base-color-override,
-		var(--gray-950)
-	);
-	--_meta-color: var(
-		--text-meta-color-override,
-		var(--gray-600)
-	);
+	--_base-color: var(--text-base-color-override, var(--gray-950));
+	--_meta-color: var(--text-meta-color-override, var(--gray-600));
 	--_sponsored-color: var(
 		--text-sponsored-color-override,
 		var(--gray-600)
@@ -22,7 +16,6 @@
 	color: var(--_base-color);
 }
 /*  END OLD STYLES - Not removed to avoid breaking changes. */
-
 
 :where(.regular) {
 	font-weight: var(--font-weight-regular);

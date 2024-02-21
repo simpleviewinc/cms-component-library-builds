@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import Icon from '../../Icon';
 import styles from '../Card.module.css';
 
@@ -23,7 +25,9 @@ const TrailCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				stickerType={data.difficulty ? 'difficulty' : 'none'}
-				stickerTitle={data.difficulty ? data.difficulty : undefined}
+				stickerTitle={
+					data.difficulty ? data.difficulty : undefined
+				}
 				{...otherProps}
 				className={classes}
 			>
@@ -45,7 +49,10 @@ const TrailCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								weight='medium'
 								as='div'
 							>
-								<Icon name='person-hiking' iconSize='sm' />
+								<Icon
+									name='person-hiking'
+									iconSize='sm'
+								/>
 								<span className={styles['icon-item']}>
 									{data.distance}
 								</span>

@@ -42,5 +42,5 @@ export enum TextWeightVariants {
 	medium = 'medium',
 	semibold = 'semibold',
 	bold = 'bold',
-	inherit = 'inherit-weight'
+	inherit = 'inherit-weight',
 }

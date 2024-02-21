@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import Icon from '../../Icon';
 import styles from '../Card.module.css';
 
@@ -26,7 +28,11 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				stickerType={data.subcats?.length ? 'sticker' : 'none'}
-				stickerTitle={data.subcats?.length ? data.subcats[0].title : undefined}
+				stickerTitle={
+					data.subcats?.length
+						? data.subcats[0].title
+						: undefined
+				}
 				{...otherProps}
 				className={classes}
 			>
@@ -48,10 +54,12 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								weight='medium'
 								as='div'
 							>
-								<Icon appearance='regular' iconSize='sm' name='clock' />
-								<span>
-									{data.time_range}
-								</span>
+								<Icon
+									appearance='regular'
+									iconSize='sm'
+									name='clock'
+								/>
+								<span>{data.time_range}</span>
 							</Text>
 						)}
 					</>

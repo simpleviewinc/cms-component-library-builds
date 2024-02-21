@@ -6,11 +6,11 @@
 	grid-template-rows: 1fr;
 }
 
-:where(.img-cont .image-wrapper), 
+:where(.img-cont .image-wrapper),
 :where(.img-cont :global(.lightbox-button)) {
 	grid-column: 1 /1;
 	grid-row: 1 /1;
-} 
+}
 
 :where(.img-cont, .img-cont .slide-image) {
 	position: relative;

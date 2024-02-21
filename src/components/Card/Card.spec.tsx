@@ -154,8 +154,7 @@ describe('Card', () => {
 		const hasRegion = card.textContent?.includes(
 			testData.tour.region!.title,
 		);
-		const hasCategory = testData.tour
-			.subcats!.slice(0, 1);
+		const hasCategory = testData.tour.subcats!.slice(0, 1);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -216,8 +215,7 @@ describe('Card', () => {
 		const hasRegion = card.textContent?.includes(
 			testData.attraction.region!.title,
 		);
-		const hasCategory = testData.attraction
-			.subcats!.slice(0, 1);
+		const hasCategory = testData.attraction.subcats!.slice(0, 1);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 
 		expect(hasImage).toBeTruthy();
@@ -389,9 +387,7 @@ describe('Card', () => {
 			/>,
 		);
 		const card = screen.getByTestId('test-card');
-		const hasVideoButton = !!card.querySelector(
-			`.play-button`,
-		);
+		const hasVideoButton = !!card.querySelector(`.play-button`);
 
 		expect(hasVideoButton).toBeTruthy();
 	});

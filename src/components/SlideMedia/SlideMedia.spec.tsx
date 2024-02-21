@@ -74,7 +74,9 @@ describe('SlideMedia', () => {
 
 		const media = screen.getByTestId('test-slide-media');
 
-		const hasPlayButton = !!media.querySelector('button.play-button');
+		const hasPlayButton = !!media.querySelector(
+			'button.play-button',
+		);
 
 		expect(hasPlayButton).toBeTruthy();
 	});

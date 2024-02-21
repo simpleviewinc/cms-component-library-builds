@@ -2,7 +2,9 @@ import React, { forwardRef } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { Text } from '../Text';
-import TextStyleVariants, { TextWeightVariants } from '../Text/TextStyleVariants';
+import TextStyleVariants, {
+	TextWeightVariants,
+} from '../Text/TextStyleVariants';
 import styles from './PriceScale.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
@@ -27,7 +29,14 @@ export type PriceScaleProps = {
  */
 const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 	function PriceScale(
-		{ level, sign = '$', variant = 'slideMeta', weight = 'medium', className = '', ...props },
+		{
+			level,
+			sign = '$',
+			variant = 'slideMeta',
+			weight = 'medium',
+			className = '',
+			...props
+		},
 		ref,
 	) {
 		const classes = getClasses({

@@ -2,7 +2,9 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Card.module.css';
@@ -28,7 +30,11 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				stickerType={data.region ? 'sticker' : 'none'}
-				stickerTitle={data.subcats?.length ? data.subcats[0].title : undefined}
+				stickerTitle={
+					data.subcats?.length
+						? data.subcats[0].title
+						: undefined
+				}
 				{...otherProps}
 				className={classes}
 			>
@@ -53,8 +59,7 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							>
 								<Image
 									defaultSource={{
-										imageUrl:
-											data.rating.image,
+										imageUrl: data.rating.image,
 									}}
 									alt={`${data.rating.rating} star rating`}
 								/>

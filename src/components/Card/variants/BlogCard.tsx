@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import CardLayoutTemplate, { CardLayoutTemplateProps } from './CardLayoutTemplate';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import LineClamp from '../../LineClamp';
 import styles from '../Card.module.css';
 
@@ -21,7 +23,9 @@ const BlogCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				stickerType={data.cats?.length ? 'blog' : 'none'}
-				stickerTitle={data.cats?.length ? data.cats[0].title : undefined}
+				stickerTitle={
+					data.cats?.length ? data.cats[0].title : undefined
+				}
 				{...otherProps}
 				className={classes}
 			>
