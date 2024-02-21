@@ -32,8 +32,10 @@ const Template: StoryFn<typeof SlideMedia> = (
 	args: SlideMediaProps,
 ) => {
 	return (
-		<div>
-			<SlideMedia {...args} style={{ maxWidth: '375px' }} />
+		<div
+			style={{ maxWidth: '375px' }}
+		>
+			<SlideMedia {...args} />
 		</div>
 	);
 };

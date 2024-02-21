@@ -14,13 +14,17 @@ export type LightboxButtonProps = {
 	setIsOpen: React.Dispatch<
 		React.SetStateAction<boolean | boolean[]>
 	>;
+	/**
+	 * An optional aria-label override.
+	 */
+	ariaLabel?: string;
 } & SVComponentWithChildren;
 
 const LightboxButton = forwardRef<
 	HTMLButtonElement,
 	LightboxButtonProps
 >(function LightboxButton(
-	{ isOpen, setIsOpen, className = '', children, ...args },
+	{ isOpen, setIsOpen, ariaLabel = 'Open Lightbox Popup', className = '', children, ...args },
 	ref,
 ) {
 	const classes = getClasses({
@@ -55,7 +59,7 @@ const LightboxButton = forwardRef<
 			ref={ref}
 			className={classes}
 			{...args}
-			aria-label='Open Lightbox Popup'
+			aria-label={ariaLabel}
 			onClickCapture={(event) => handlePopup(event)}
 			tabIndex={0}
 			onKeyDown={(event) => {

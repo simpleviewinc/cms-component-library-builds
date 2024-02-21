@@ -36,7 +36,11 @@ const CardLayoutTemplate = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [...className.trim().split(' ')],
+			classes: [
+				stickerType,
+				photoCredit !== undefined ? 'photo-credit' : '',
+				data.asset.type === 'video' ? 'default-video' : '',
+				...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
@@ -58,16 +62,19 @@ const CardLayoutTemplate = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				)}
 				<div className={styles['card-inner']}>
 					<div className={styles.details}>
-						{photoCredit !== undefined && (
-							<PhotoCredit hideIcon={hidePhotoCreditIcon} variant='contained'>
-								{photoCredit}
-							</PhotoCredit>
+						{(photoCredit && photoCredit !== '') && (
+							<PhotoCredit
+								className={styles['card-photo-tag']}
+								hideIcon={hidePhotoCreditIcon}
+								variant='contained'
+								title={photoCredit}
+							/>
 						)}
 						{stickerType === 'sticker' && stickerTitle && (
 							<Sticker
 								className={styles['card-tag']}
 								colorVariant='brand'
-								size='small'
+								size='medium'
 								title={stickerTitle}
 							/>
 						)}
@@ -127,6 +134,7 @@ const CardLayoutTemplate = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							videoAltText: data.asset.type === 'video' ? data.asset.altText : undefined
 						}}
 						type={data.asset.type}
+						favBtnPadding={28}
 						hasTripBuilder={data.hasTripBuilder}
 					/>
 				</div>

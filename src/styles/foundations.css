@@ -299,4 +299,12 @@
 	--scrollbar-thumb-color: var(--gray-200);
 	--scrollbar-size: 16px;
 	--scrollbar-radius: 8px;
+	
+	/* Z-INDEX LAYERS */
+	--layer-1: 10;
+	--layer-2: 20;
+	--layer-3: 30;
+	--layer-4: 40;
+	--layer-5: 50;
+	--layer-important: 999999999999;
 }

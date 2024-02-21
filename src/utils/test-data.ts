@@ -338,7 +338,7 @@ export const video: DataType = {
 	_id: '5388VGH8CV',
 	recid: 1,
 	type: 'slide',
-	title: '11 Best Brunch Spots Around Tucson Eastside',
+	title: 'Default Video Slide Title',
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	subtitle: 'Food & Dining',
@@ -358,7 +358,7 @@ export const slide: DataType = {
 	_id: '54893HV848',
 	recid: 1,
 	type: 'slide',
-	title: '11 Best Brunch Spots Around Tucson Eastside',
+	title: 'Default Slide Title',
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	credit: 'Atiba Jefferson',
@@ -388,6 +388,6 @@ export const mediaGallery: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
-	ablumCount: 52,
+	albumCount: 52,
 	icon: 'face-grin',
 };

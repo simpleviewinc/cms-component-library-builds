@@ -7,7 +7,7 @@ import styles from '../Card.module.css';
 
 const DefaultCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function DefaultCard(
-		{ data, heading = 2, className = '', ...otherProps },
+		{ data, heading = 2, photoCredit, hidePhotoCreditIcon, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -20,6 +20,8 @@ const DefaultCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
+				photoCredit={photoCredit}
+				hidePhotoCreditIcon={hidePhotoCreditIcon}
 				{...otherProps}
 				className={classes}
 			>

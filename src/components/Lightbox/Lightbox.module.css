@@ -32,6 +32,7 @@
 :where(dialog.modal[open]) {
 	cursor: pointer;
 	height: unset;
+	position: unset;
 	opacity: 1;
 	pointer-events: all;
 }
@@ -86,6 +87,7 @@
 	height: 50px;
 	border-radius: 50%;
 	color: var(--stone-0);
+	border: none;
 	background-color: var(--stone-12);
 	pointer-events: all;
 }

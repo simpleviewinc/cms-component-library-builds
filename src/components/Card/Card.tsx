@@ -30,7 +30,13 @@ export type CardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
+	/**
+	 * The title to display in the photo credit sticker. The photoCredit will not show if no string is passed.
+	 */
 	photoCredit?: string;
+	/**
+	 * Option to show or hide the camera icon when using the photoCredit.
+	 */
 	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -64,8 +70,6 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 					<LodgingCard
 						data={data}
 						heading={heading}
-						photoCredit={photoCredit}
-						hidePhotoCreditIcon={hidePhotoCreditIcon}
 						className={classes}
 						ref={ref}
 						{...otherProps}
@@ -185,6 +189,8 @@ const Card = forwardRef<HTMLElement, CardProps>(function Card(
 				<ErrorBoundary name='Default Card'>
 					<DefaultCard
 						data={data}
+						photoCredit={photoCredit}
+						hidePhotoCreditIcon={hidePhotoCreditIcon}
 						heading={heading}
 						className={classes}
 						ref={ref}

@@ -42,6 +42,10 @@ export type SlideMediaProps = {
 	 * Sets the size of the play button for videos
 	 */
 	playButtonSize?: 'medium' | 'large';
+	/**
+	 * Sets the padding around the favorites button.
+	 */
+	favBtnPadding?: number;
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -58,6 +62,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			ariaLabel,
 			link = undefined,
 			playButtonSize = 'large',
+			favBtnPadding = 16,
 			className = '',
 			...otherProps
 		},
@@ -79,12 +84,14 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 					style={
 						{
 							'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
+							'--image-padding': `${favBtnPadding}px`,
 						} as React.CSSProperties
 					}
 					ref={ref}
 					{...otherProps}
 				>
 					<WrapLink
+						className={styles['image-wrapper']}
 						link={link}
 						ariaLabel={ariaLabel || asset.altText}
 					>
@@ -102,6 +109,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 							<LightboxButton
 								isOpen={lightBoxOpen}
 								setIsOpen={setLightBoxOpen}
+								ariaLabel='Play Video'
 								className={styles['play-button']}
 							>
 								<PlayButton
@@ -118,6 +126,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 								type='video'
 								isOpen={lightBoxOpen}
 								setIsOpen={setLightBoxOpen}
+								aria-hidden={!lightBoxOpen}
 							/>
 						</>
 					)}

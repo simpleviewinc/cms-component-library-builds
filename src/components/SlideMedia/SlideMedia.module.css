@@ -1,6 +1,16 @@
 :where(.img-cont) {
 	aspect-ratio: var(--aspect-ratio);
+	overflow: hidden;
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr;
 }
+
+:where(.img-cont .image-wrapper), 
+:where(.img-cont :global(.lightbox-button)) {
+	grid-column: 1 /1;
+	grid-row: 1 /1;
+} 
 
 :where(.img-cont, .img-cont .slide-image) {
 	position: relative;
@@ -38,19 +48,25 @@
 }
 
 :where(.img-cont .play-button) {
-	position: absolute;
-	inset: 50% auto auto 50%;
 	z-index: var(--layer-4);
-	transform: translate(-50%, -50%);
 	background-color: transparent;
+}
+
+:where(.img-cont :global(.lightbox-button)) {
+	align-self: center;
+	justify-self: center;
+	height: fit-content;
+	width: fit-content;
+	border-radius: var(--radius-full);
+	padding: 0;
+	z-index: var(--layer-4);
 }
 
 :where(.img-cont .tb-button) {
 	position: absolute;
-	inset: 16px 16px auto auto;
+	inset: var(--image-padding) var(--image-padding) auto auto;
 	z-index: var(--layer-4);
 	display: flex;
 	align-items: center;
 	justify-content: center;
 }
-

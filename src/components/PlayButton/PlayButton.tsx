@@ -17,7 +17,7 @@ export type PlayButtonProps = {
 	 */
 	label?: string;
 	/**
-	 * Toggle the button tag.
+	 * Allows the `button` tag to be toggled. This will need to be set to false when used with `LightboxButton` as a wrapper.
 	 */
 	isButton?: boolean;
 } & SVComponent &

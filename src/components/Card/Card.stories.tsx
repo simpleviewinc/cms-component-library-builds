@@ -100,9 +100,8 @@ NavItem.args = {
 export const Sponsored = Template.bind({});
 Sponsored.args = {
 	data: {
-		...testData.restaurant,
+		...testData.slide,
 		isDTN: true,
-		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
@@ -111,6 +110,8 @@ export const Default = Template.bind({});
 Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
+	photoCredit: testData.slide.credit,
+	hidePhotoCreditIcon: false
 };
 
 export const Video = Template.bind({});

@@ -23,8 +23,8 @@ const MediaGalleryCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				stickerType={data.asset ? 'media' : 'none'} // TODO: This is not hooked up correctly due to bad data
-				stickerTitle={data.asset ? '52' : undefined}
+				stickerType={data.asset && data.albumCount ? 'media' : 'none'}
+				stickerTitle={data.asset && data.albumCount ? `${data.albumCount}` : undefined}
 				{...otherProps}
 				className={classes}
 			>
