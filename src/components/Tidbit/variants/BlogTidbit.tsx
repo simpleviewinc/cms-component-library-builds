@@ -1,20 +1,11 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../../../types/data-types';
+import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
-import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
 
-export type BlogTidbitProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const BlogTidbit = forwardRef<HTMLElement, BlogTidbitProps>(
+const BlogTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function BlogTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
+		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -22,50 +13,18 @@ const BlogTidbit = forwardRef<HTMLElement, BlogTidbitProps>(
 			cssModules: [styles],
 		});
 
+		const metaTextTitle = data.cats?.length && data.cats[0].title;
+
 		return (
-			<article
+			<TidbitLayoutTemplate
 				className={classes}
+				data={data}
+				heading={heading}
+				metaTextTitle={metaTextTitle}
+				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.cats?.length && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.cats[0].title}
-					</Text>
-				)}
-
-				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{!!data.teaser && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.teaser}
-					</Text>
-				)}
-			</article>
+			/>
 		);
 	},
 );

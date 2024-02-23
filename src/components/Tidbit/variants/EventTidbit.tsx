@@ -1,21 +1,12 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../../../types/data-types';
+import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
-import { WrapLink } from '../../Link';
 import DateRange from '../../DateRange';
 import styles from '../Tidbit.module.css';
 
-export type EventTidbitProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const EventTidbit = forwardRef<HTMLElement, EventTidbitProps>(
+const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function EventsTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
+		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -23,69 +14,36 @@ const EventTidbit = forwardRef<HTMLElement, EventTidbitProps>(
 			cssModules: [styles],
 		});
 
-		const hasDates = !!data.startDate || !!data.endDate;
+		const metaTextTitle = (data.startDate || data.endDate) && (
+			<div className={styles['tidbit-meta']}>
+				<DateRange
+					startDate={
+						data.startDate
+							? new Date(data.startDate)
+							: undefined
+					}
+					endDate={
+						data.endDate
+							? new Date(data.endDate)
+							: undefined
+					}
+				/>
+			</div>
+		);
+
+		const metaTextBody = data.venue && data.venue.title;
 
 		return (
-			<article
+			<TidbitLayoutTemplate
 				className={classes}
+				data={data}
+				heading={heading}
+				metaTextTitle={metaTextTitle}
+				metaTextBody={metaTextBody}
+				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{hasDates && (
-					<div className={styles['tidbit-meta']}>
-						<DateRange
-							startDate={
-								data.startDate
-									? new Date(data.startDate)
-									: undefined
-							}
-							endDate={
-								data.endDate
-									? new Date(data.endDate)
-									: undefined
-							}
-						/>
-					</div>
-				)}
-
-				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{!!data.venue && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.venue.title}
-					</Text>
-				)}
-
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</article>
+			/>
 		);
 	},
 );

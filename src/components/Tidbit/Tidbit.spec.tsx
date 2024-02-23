@@ -214,25 +214,6 @@ describe('Tidbit', () => {
 		expect(hasCredits).toBeTruthy();
 	});
 
-	it('renders a sponsored tidbit', () => {
-		render(
-			<Tidbit
-				data={{
-					...testData.restaurant,
-					isDTN: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-tidbit'
-			/>,
-		);
-		const tidbit = screen.getByTestId('test-tidbit');
-		const hasSponsoredText = tidbit.textContent
-			?.toLowerCase()
-			.includes('sponsored');
-
-		expect(hasSponsoredText).toBeTruthy();
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Tidbit

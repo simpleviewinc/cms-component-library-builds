@@ -1,21 +1,13 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../../../types/data-types';
+import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
-import PriceScale from '../../PriceScale';
+import Image from '../../Image';
 import styles from '../Tidbit.module.css';
 
-export type RestaurantTidbitProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const RestaurantTidbit = forwardRef<HTMLElement, RestaurantTidbitProps>(
+const RestaurantTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function RestaurantTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
+		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -23,54 +15,36 @@ const RestaurantTidbit = forwardRef<HTMLElement, RestaurantTidbitProps>(
 			cssModules: [styles],
 		});
 
+		const metaTextTitle = data.subcats && data.subcats[0].title;
+
+		const metaTextBody = data.rating ? (
+			<WrapLink
+				className={styles.rating}
+				link={{
+					url: data.rating.link,
+					target: '_blank',
+				}}
+			>
+				<Image
+					defaultSource={{
+						imageUrl: data.rating.image,
+					}}
+					alt={`${data.rating.rating} star rating`}
+				/>
+			</WrapLink>
+		) : undefined;
+
 		return (
-			<article
+			<TidbitLayoutTemplate
 				className={classes}
+				data={data}
+				heading={heading}
+				metaTextTitle={metaTextTitle}
+				metaTextBody={metaTextBody}
+				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.subcats && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
-
-				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{!!data.price && (
-					<PriceScale level={data.price.value} />
-				)}
-
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</article>
+			/>
 		);
 	},
 );
