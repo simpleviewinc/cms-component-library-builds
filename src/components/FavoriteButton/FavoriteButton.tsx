@@ -11,10 +11,6 @@ export type FavoriteButtonProps = {
 	 * Whether the button is in a "favorited" state, defaults to `false`.
 	 */
 	isFavorite?: boolean;
-	/**
-	 * Sets the `aria-label` attribute on the button, defaults to `Add to Favorites` or `Remove from favorites` accordingly.
-	 */
-	label?: string;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
@@ -31,7 +27,7 @@ const FavoriteButton = forwardRef<
 	HTMLButtonElement,
 	FavoriteButtonProps
 >(function FavoriteButton(
-	{ isFavorite = false, label, className = '', ...args },
+	{ isFavorite = false, className = '', ...args },
 	ref,
 ) {
 	const classes = getClasses({
@@ -43,10 +39,12 @@ const FavoriteButton = forwardRef<
 		cssModules: [styles],
 	});
 
-	let ariaLabel = label;
+	let label = args['aria-label'] as string | undefined;
+	const sanitizedArgs = { ...args };
+	delete sanitizedArgs['aria-label'];
 
-	if (!ariaLabel) {
-		ariaLabel = isFavorite
+	if (!label) {
+		label = isFavorite
 			? 'Remove from favorites'
 			: 'Add to favorites';
 	}
@@ -56,8 +54,8 @@ const FavoriteButton = forwardRef<
 			<button
 				ref={ref}
 				className={classes}
-				aria-label={ariaLabel}
-				{...args}
+				aria-label={label}
+				{...sanitizedArgs}
 			>
 				<Icon
 					className={styles.icon}

@@ -7,20 +7,21 @@ const asset = {
 	sources: [
 		{
 			imageUrl:
-				'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-1920.jpg',
+				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
 		},
 	],
 	defaultSource: {
 		imageUrl:
-			'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
+			'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
 	},
-	credits: 'Kyle Jorve',
+	credits: 'NEOM',
 	videoAltText: 'This is the video atlText',
 	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
 };
 const ariaLabel = 'This is an aria-label';
 const link: LinkAsset = {
-	url: 'https://kylejorve.com',
+	url: 'https://simpleviewinc.com',
+	target: '_blank',
 };
 
 export default {
@@ -42,7 +43,7 @@ export const Default = Template.bind({});
 Default.args = {
 	asset,
 	link,
-	ariaLabel,
+	'aria-label': ariaLabel,
 };
 
 export const WithTripBuilder = Template.bind({});
@@ -50,7 +51,7 @@ WithTripBuilder.args = {
 	asset,
 	link,
 	hasTripBuilder: true,
-	ariaLabel,
+	'aria-label': ariaLabel,
 };
 
 export const Video = Template.bind({});
@@ -58,5 +59,5 @@ Video.args = {
 	asset,
 	type: 'video',
 	link,
-	ariaLabel,
+	'aria-label': ariaLabel,
 };

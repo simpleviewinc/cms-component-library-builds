@@ -37,7 +37,7 @@ export type SlideMediaProps = {
 	/**
 	 * A label associated with the link for accessibility purposes
 	 */
-	ariaLabel?: string;
+	'aria-label'?: string;
 	/**
 	 * Sets the size of the play button for videos
 	 */
@@ -59,7 +59,6 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			type,
 			aspectRatio = [3, 2],
 			hasTripBuilder = false,
-			ariaLabel,
 			link = undefined,
 			playButtonSize = 'large',
 			favBtnPadding = 16,
@@ -77,6 +76,22 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			boolean | boolean[]
 		>(false);
 
+		const ariaLabel = otherProps?.['aria-label'];
+		const sanitizedArgs = { ...otherProps };
+		delete sanitizedArgs['aria-label'];
+
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			if (!!link && !ariaLabel) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					'If a link is provided to `SlideMedia`, an `aria-label` should be provided to describe the link.',
+				);
+			}
+		}
+
 		return (
 			<ErrorBoundary name='Slide Media'>
 				<div
@@ -88,12 +103,12 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						} as React.CSSProperties
 					}
 					ref={ref}
-					{...otherProps}
+					{...sanitizedArgs}
 				>
 					<WrapLink
 						className={styles['image-wrapper']}
 						link={link}
-						ariaLabel={ariaLabel || asset.altText}
+						aria-label={ariaLabel || asset.altText}
 					>
 						<Image
 							className={styles['slide-image']}
@@ -104,12 +119,12 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						/>
 					</WrapLink>
 
-					{type === 'video' && asset.videoSource && (
+					{type === 'video' && asset.videoSource ? (
 						<>
 							<LightboxButton
 								isOpen={lightBoxOpen}
 								setIsOpen={setLightBoxOpen}
-								ariaLabel='Play Video'
+								aria-label='Play Video'
 								className={styles['play-button']}
 							>
 								<PlayButton
@@ -129,7 +144,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 								aria-hidden={!lightBoxOpen}
 							/>
 						</>
-					)}
+					) : undefined}
 
 					{!!hasTripBuilder && (
 						<FavoriteButton
