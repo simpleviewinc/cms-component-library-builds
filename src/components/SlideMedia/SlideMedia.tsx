@@ -23,7 +23,7 @@ export type SlideMediaProps = {
 	 */
 	type: 'image' | 'video';
 	/**
-	 * Sets the aspect ratio
+	 * Tuple to set the aspect ratio, `[width, height]`
 	 */
 	aspectRatio?: [number, number];
 	/**

@@ -44,6 +44,11 @@ Default.args = {
 	asset,
 	link,
 	'aria-label': ariaLabel,
+	aspectRatio: [3, 2],
+	type: 'image',
+	hasTripBuilder: false,
+	playButtonSize: 'large',
+	favBtnPadding: 16,
 };
 
 export const WithTripBuilder = Template.bind({});
@@ -52,6 +57,10 @@ WithTripBuilder.args = {
 	link,
 	hasTripBuilder: true,
 	'aria-label': ariaLabel,
+	aspectRatio: [3, 2],
+	type: 'image',
+	playButtonSize: 'large',
+	favBtnPadding: 16,
 };
 
 export const Video = Template.bind({});
@@ -60,4 +69,7 @@ Video.args = {
 	type: 'video',
 	link,
 	'aria-label': ariaLabel,
+	aspectRatio: [3, 2],
+	playButtonSize: 'large',
+	favBtnPadding: 16,
 };

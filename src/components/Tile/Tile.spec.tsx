@@ -5,7 +5,6 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import Tile from './Tile';
 import { slide, video } from '../../utils/test-data';
 import styles from './Tile.module.css';
-import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
 expect.extend(toHaveNoViolations);
 
@@ -46,12 +45,9 @@ describe('Tile', () => {
 				data-testid='test-tile'
 			/>,
 		);
-		const tile = screen.getByTestId('test-tile');
-		const hasVideoButton = !!tile.querySelector(
-			`.${mediaStyles['play-button']}`,
-		);
 
-		expect(hasVideoButton).toBeTruthy();
+		const playButton = screen.getByLabelText(/Open Lightbox Popup/s);
+		expect(playButton).toBeInTheDocument();
 	});
 
 	it('renders an h3 tag', () => {

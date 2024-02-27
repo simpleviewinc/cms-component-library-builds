@@ -28,7 +28,8 @@ Default.argTypes = {
 				summary: 'string',
 			},
 			defaultValue: {
-				summary: '"Add to favorites" or "Remove from favorites", based on the `isFavorite` prop',
+				summary:
+					'"Add to favorites" or "Remove from favorites", based on the `isFavorite` prop',
 			},
 		},
 	},
