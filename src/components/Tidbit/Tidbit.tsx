@@ -3,7 +3,6 @@ import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
 import { getVariantType } from '../../utils/utils';
-import styles from './Tidbit.module.css';
 import LodgingTidbit from './variants/LodgingTidbit';
 import AttractionTidbit from './variants/AttractionTidbit';
 import BlogTidbit from './variants/BlogTidbit';
@@ -14,11 +13,24 @@ import DefaultTidbit from './variants/DefaultTidbit';
 import TourTidbit from './variants/TourTidbit';
 import TrailTidbit from './variants/TrailTidbit';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tidbit.module.css';
 
 export type TidbitProps = {
+	/**
+ * The object representing the data to display. Could be from a slide or a feed.
+ */
 	data: DataTypes.DataType;
+	/**
+ * An object with category IDs grouped into macro-categories.
+ */
 	listingsCategoryMap: DataTypes.CategoryMap;
+	/**
+ * Determines the heading tag associated with the title.
+ */
 	heading?: HeadingType;
+	/**
+ * Determines the the size of the Tidbit.
+ */
 	sizeVariant?: 'sm' | 'md'
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
@@ -38,17 +50,21 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 		cssModules: [styles],
 	});
 
+	const sharedProps = {
+    data,
+    sizeVariant,
+    heading,
+    className: classes,
+    ref,
+    ...otherProps,
+  };
+
 	switch (dataType) {
 		case 'accommodation':
 			return (
 				<ErrorBoundary name='Lodging Tidbit'>
 					<LodgingTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -56,12 +72,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Attraction Tidbit'>
 					<AttractionTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -69,12 +80,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Blog Tidbit'>
 					<BlogTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -82,12 +88,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Event Tidbit'>
 					<EventTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -95,12 +96,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Offer Tidbit'>
 					<OfferTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -108,12 +104,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Restaurant Tidbit'>
 					<RestaurantTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -121,12 +112,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Tour Tidbit'>
 					<TourTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -134,12 +120,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Trail Tidbit'>
 					<TrailTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
@@ -147,12 +128,7 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 			return (
 				<ErrorBoundary name='Slide Tidbit'>
 					<DefaultTidbit
-						data={data}
-						sizeVariant={sizeVariant}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);

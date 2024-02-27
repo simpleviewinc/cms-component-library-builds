@@ -4,14 +4,14 @@
 	align-items: center;
 	justify-content: center;
 	border-radius: var(--radius-xs);
-	font-size: var(--sticker-font-size);
-	font-weight: var(--sticker-font-weight);
-	line-height: var(--sticker-line-height);
-	color: var(--sticker-color);
-	background-color: var(--sticker-background-color);
-	padding-inline: var(--sticker-padding-inline);
-	padding-block: var(--sticker-padding-block);
-	gap: var(--sticker-gap);
+	font-size: var(--sticker-font-size-override, var(--sticker-font-size));
+	font-weight: var(--sticker-font-weight-override, var(--sticker-font-weight));
+	line-height: var(--sticker-line-height-override, var(--sticker-line-height));
+	color: var(--sticker-color-override, var(--sticker-color));
+	background-color: var(--sticker-background-color-override, var(--sticker-background-color));
+	padding-inline: var(--sticker-padding-inline-override, var(--sticker-padding-inline));
+	padding-block: var(--sticker-padding-block-override, var(--sticker-padding-block));
+	gap: var(--sticker-gap-override, var(--sticker-gap));
 	backdrop-filter: var(--sticker-blur, none);
 	box-sizing: border-box;
 }

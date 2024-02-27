@@ -52,7 +52,7 @@
 	align-items: center;
 }
 
-:where(.tidbit .rating) {
+:where(.tidbit :global(.text) .rating) {
 	height: 20px;
 	display: flex;
 	align-items: center;
@@ -71,14 +71,16 @@
 }
 
 :where(.tidbit.trail .tidbit-difficulty :global(.sticker)) {
-	--sticker-background-color: transparent;
-	--sticker-color: var(--gray-600);
-	--sticker-font-size: var(--font-size-text-sm);
-	--sticker-font-weight: var(--font-weight-medium);
-	--stickerline-height: var(--font-lineheight-text-sm);
+	--sticker-background-color-override: transparent;
+	--sticker-color-override: var(--gray-600);
+	--sticker-font-size-override: var(--font-size-text-sm);
+	--sticker-font-weight-override: var(--font-weight-medium);
+	--sticker-line-height-override: var(--font-lineheight-text-sm);
 	letter-spacing: var(--font-letterspacing-text-sm);
-	padding: 0;
-	height: 18px;
+	--sticker-padding-inline-override: 3px 0;
+	--sticker-padding-block-override: 0;
+	--icon-height-override: 18px;
+	--sticker-gap-override: 4px
 }
 
 @media (hover: hover) {

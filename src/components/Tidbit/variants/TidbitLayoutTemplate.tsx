@@ -13,10 +13,6 @@ export type TidbitLayoutTemplateProps = {
  */
 	data: DataTypes.DataType;
 	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	// listingsCategoryMap: DataTypes.CategoryMap;
-	/**
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
@@ -24,7 +20,13 @@ export type TidbitLayoutTemplateProps = {
 	 * Determines the the size of the Tidbit.
 	 */
 	sizeVariant?: 'sm' | 'md';
+	/**
+	 * Sets the meta text above the title. This can be text or a component.
+	 */
 	metaTextTitle?: React.ReactNode;
+	/**
+	 * Sets the meta text below the title. This can be text or a component.
+	 */
 	metaTextBody?: React.ReactNode;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;

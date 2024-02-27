@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
 import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import Icon from '../../Icon';
 import DifficultySticker from '../../DifficultySticker';
 import styles from '../Tidbit.module.css';
 
@@ -16,20 +15,8 @@ const TrailTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		});
 
 		const metaTextTitle = data.difficulty && (
-			<DifficultySticker className={styles['tidbit-difficulty']} level={data.difficulty} />
+			<DifficultySticker className={styles['tidbit-difficulty']} level={data.difficulty} startIconName='circle-small' />
 		);
-
-		// const metaTextTitle = data.difficulty && (
-		// 	<span className={styles['tidbit-difficulty']}>
-		// 		<Icon
-		// 			appearance='solid'
-		// 			iconSize='xs'
-		// 			widthType='fixed'
-		// 			name='circle'
-		// 		/>
-		// 		<span>{data.difficulty}</span>
-		// 	</span>
-		// );
 
 		return (
 			<TidbitLayoutTemplate
