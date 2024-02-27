@@ -12,12 +12,11 @@ const Template: StoryFn<typeof Tidbit> = (args: TidbitProps) => {
 	return <Tidbit {...args} />;
 };
 
-export const Lodging = Template.bind({});
-Lodging.args = {
-	data: {
-		...testData.accommodation,
-	},
+export const Default = Template.bind({});
+Default.args = {
+	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
+	sizeVariant: 'sm'
 };
 
 export const Attraction = Template.bind({});
@@ -42,6 +41,14 @@ Event.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
+export const Lodging = Template.bind({});
+Lodging.args = {
+	data: {
+		...testData.accommodation,
+	},
+	listingsCategoryMap: testData.listingsCategoryMap,
+};
+
 export const Offer = Template.bind({});
 Offer.args = {
 	data: {
@@ -55,12 +62,6 @@ Restaurant.args = {
 	data: {
 		...testData.restaurant,
 	},
-	listingsCategoryMap: testData.listingsCategoryMap,
-};
-
-export const Default = Template.bind({});
-Default.args = {
-	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
