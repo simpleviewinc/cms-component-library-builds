@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import TagList from './TagList';
 
 export default {
-	title: 'Components/UI/Patterns/TagList',
+	title: 'Widgets/Tag List',
 	component: TagList,
-} as ComponentMeta<typeof TagList>;
+} as Meta<typeof TagList>;
 
-const Template: ComponentStory<typeof TagList> = (args) => {
+const Template: StoryFn<typeof TagList> = (args) => {
 	const { tags } = args;
 	return (
 		<div style={{ paddingBlockEnd: 200 }}>

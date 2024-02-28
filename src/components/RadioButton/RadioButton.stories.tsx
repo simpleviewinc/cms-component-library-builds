@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import RadioButton from './RadioButton';
 
 export default {
-	title: 'System Assets/Inputs/RadioButton',
+	title: 'UI Controls/Inputs/Radio Button',
 	component: RadioButton,
 } as Meta<typeof RadioButton>;
 

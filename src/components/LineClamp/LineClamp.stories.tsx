@@ -7,7 +7,7 @@ type LineClampPropsAndCustomArg = ComponentProps<typeof LineClamp> & {
 	width: number;
 };
 export default {
-	title: 'Utilities/LineClamp',
+	title: 'Utilities/Line Clamp',
 	component: LineClamp,
 } as Meta<LineClampPropsAndCustomArg>;
 

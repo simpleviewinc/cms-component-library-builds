@@ -1,13 +1,13 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import PriceScale from './PriceScale';
 
 export default {
-	title: 'Components/UI/Elements/PriceScale',
+	title: 'System Assets/Price Scale',
 	component: PriceScale,
-} as ComponentMeta<typeof PriceScale>;
+} as Meta<typeof PriceScale>;
 
-const Template: ComponentStory<typeof PriceScale> = (args) => (
+const Template: StoryFn<typeof PriceScale> = (args) => (
 	<PriceScale {...args} />
 );
 

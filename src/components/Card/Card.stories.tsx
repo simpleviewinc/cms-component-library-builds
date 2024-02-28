@@ -4,7 +4,7 @@ import Card, { CardProps } from './Card';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/UI/Patterns/Card',
+	title: 'Widgets/Card',
 	component: Card,
 } as Meta<typeof Card>;
 

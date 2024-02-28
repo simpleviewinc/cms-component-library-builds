@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import NavLogo from '../NavLogo';
 import Navigation, {
 	NavigationProps,
@@ -8,17 +8,17 @@ import Navigation, {
 import Button from '../Button';
 
 export default {
-	title: 'Components/UI/Patterns/Navigation',
+	title: 'Widgets/Navigation',
 	component: Navigation,
-} as ComponentMeta<typeof Navigation>;
+} as Meta<typeof Navigation>;
 
-const Template: ComponentStory<typeof Navigation> = (
+const Template: StoryFn<typeof Navigation> = (
 	args: NavigationProps,
 ) => {
 	return <Navigation {...args} />;
 };
 
-const TemplateWithChildren: ComponentStory<typeof Navigation> = ({
+const TemplateWithChildren: StoryFn<typeof Navigation> = ({
 	children,
 	...args
 }: NavigationProps) => {

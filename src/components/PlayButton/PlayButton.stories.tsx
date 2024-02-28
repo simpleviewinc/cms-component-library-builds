@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import PlayButton, { type PlayButtonProps } from './PlayButton';
 
 export default {
-	title: 'System Assets/Play Button',
+	title: 'UI Controls/Play Button',
 	component: PlayButton,
 } as Meta<typeof PlayButton>;
 

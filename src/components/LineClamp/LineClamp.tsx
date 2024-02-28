@@ -12,6 +12,9 @@ export type LineClampProps = {
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
+/**
+ * A utility component to clamp the number of lines of text.
+ */
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 	function LineClamp(
 		{ children, maxLine = 1, className = '', ...props },

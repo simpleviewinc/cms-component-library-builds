@@ -1,12 +1,12 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import Slider from './Slider';
 
 export default {
-	title: 'Components/Structure/Layouts/Slider',
+	title: 'Widgets/Slider',
 	component: Slider,
-} as ComponentMeta<typeof Slider>;
+} as Meta<typeof Slider>;
 
 function getRandomColor() {
 	const letters = '0123456789ABCDEF';
@@ -20,7 +20,7 @@ function getRandomColor() {
 const numSlides = 8;
 const colors = [...Array(numSlides)].map(() => getRandomColor());
 
-export const Standard: ComponentStory<typeof Slider> = (args) => {
+export const Standard: StoryFn<typeof Slider> = (args) => {
 	return (
 		<Slider {...args}>
 			{[...Array(numSlides)].map((_, i) => (
@@ -57,7 +57,7 @@ Standard.args = {
 	},
 };
 
-export const Preview: ComponentStory<typeof Slider> = (args) => {
+export const Preview: StoryFn<typeof Slider> = (args) => {
 	return (
 		<Slider {...args}>
 			{[...Array(numSlides)].map((_, i) => (
@@ -94,9 +94,7 @@ Preview.args = {
 	spaceBetween: 8,
 };
 
-export const PreviewCentered: ComponentStory<typeof Slider> = (
-	args,
-) => {
+export const PreviewCentered: StoryFn<typeof Slider> = (args) => {
 	return (
 		<Slider {...args}>
 			{[...Array(numSlides)].map((_, i) => (
@@ -134,7 +132,7 @@ PreviewCentered.args = {
 	spaceBetween: 8,
 };
 
-export const Dots: ComponentStory<typeof Slider> = (args) => {
+export const Dots: StoryFn<typeof Slider> = (args) => {
 	return (
 		<Slider {...args}>
 			{[...Array(numSlides)].map((_, i) => (
@@ -172,7 +170,7 @@ Dots.args = {
 	},
 };
 
-export const Thumbnails: ComponentStory<typeof Slider> = (args) => {
+export const Thumbnails: StoryFn<typeof Slider> = (args) => {
 	return (
 		<Slider {...args}>
 			{[...Array(numSlides)].map((_, i) => (

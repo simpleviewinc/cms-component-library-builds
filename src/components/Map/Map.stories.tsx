@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Map, { MapProviders, type MapProps } from './Map';
 
 export default {
-	title: 'Components/UI/Elements/Map',
+	title: 'Widgets/Map',
 	component: Map,
-} as ComponentMeta<typeof Map>;
+} as Meta<typeof Map>;
 
-const Template: ComponentStory<typeof Map> = (args: MapProps) => {
+const Template: StoryFn<typeof Map> = (args: MapProps) => {
 	return <Map {...args} />;
 };
 

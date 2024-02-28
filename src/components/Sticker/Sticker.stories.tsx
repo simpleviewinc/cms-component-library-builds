@@ -4,7 +4,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import Sticker from './Sticker';
 
 export default {
-	title: 'Components/UI/Elements/Sticker',
+	title: 'System Assets/Sticker',
 	component: Sticker,
 } as Meta<typeof Sticker>;
 

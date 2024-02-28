@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import DateRange from './DateRange';
 
 export default {
-	title: 'Components/UI/Patterns/DateRange',
+	title: 'System Assets/Date Range',
 	component: DateRange,
-} as ComponentMeta<typeof DateRange>;
+} as Meta<typeof DateRange>;
 
-const Template: ComponentStory<typeof DateRange> = (args) => {
+const Template: StoryFn<typeof DateRange> = (args) => {
 	return <DateRange {...args} />;
 };
 

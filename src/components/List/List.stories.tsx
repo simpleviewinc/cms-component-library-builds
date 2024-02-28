@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import { List, ListItem } from './List';
 
 const dummyData = [
@@ -26,11 +26,11 @@ const dummyData = [
 ];
 
 export default {
-	title: 'Components/Structure/Layouts/List',
+	title: 'Layouts/Modular/List',
 	component: List,
-} as ComponentMeta<typeof List>;
+} as Meta<typeof List>;
 
-const Template: ComponentStory<typeof List> = (args) => {
+const Template: StoryFn<typeof List> = (args) => {
 	const { children } = args;
 	return <List {...args}>{children}</List>;
 };

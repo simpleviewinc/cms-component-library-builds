@@ -1,16 +1,16 @@
 /* eslint-disable react/no-array-index-key */
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import { slide, video } from '../../utils/test-data';
 import Tile from './Tile';
 import { Panel, PanelColumn } from '../Panel';
 
 export default {
-	title: 'Components/UI/Patterns/Tile',
+	title: 'Widgets/Tile',
 	component: Tile,
-} as ComponentMeta<typeof Tile>;
+} as Meta<typeof Tile>;
 
-export const FullWidth: ComponentStory<typeof Tile> = (args) => {
+export const FullWidth: StoryFn<typeof Tile> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={12}>
@@ -23,7 +23,7 @@ FullWidth.args = {
 	data: slide,
 };
 
-export const HalfWidth: ComponentStory<typeof Tile> = (args) => {
+export const HalfWidth: StoryFn<typeof Tile> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={6}>
@@ -39,7 +39,7 @@ HalfWidth.args = {
 	data: slide,
 };
 
-export const ThirdWidth: ComponentStory<typeof Tile> = (args) => {
+export const ThirdWidth: StoryFn<typeof Tile> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={4}>
@@ -58,7 +58,7 @@ ThirdWidth.args = {
 	data: slide,
 };
 
-export const QuarterWidth: ComponentStory<typeof Tile> = (args) => {
+export const QuarterWidth: StoryFn<typeof Tile> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={3}>
@@ -80,7 +80,7 @@ QuarterWidth.args = {
 	data: slide,
 };
 
-export const Video: ComponentStory<typeof Tile> = (args) => {
+export const Video: StoryFn<typeof Tile> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={6}>

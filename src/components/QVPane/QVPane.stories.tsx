@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Story, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import QVPane from './QVPane';
 import Image from '../Image';
 import Icon from '../Icon';
@@ -47,7 +47,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 };
 
 const meta: Meta = {
-	title: 'Components/UI/Patterns/QVPane',
+	title: 'Widgets/Quick View Pane',
 	component: Demo,
 	parameters: {
 		docs: {
@@ -61,7 +61,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const AccommodationShort = Template.bind({});
 AccommodationShort.args = {
 	children: (

@@ -5,7 +5,7 @@ import DropdownInput, {
 } from './DropdownInput';
 
 export default {
-	title: 'System Assets/Inputs/Dropdown',
+	title: 'UI Controls/Inputs/Dropdown',
 	component: DropdownInput,
 } as Meta<typeof DropdownInput>;
 

@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import SliderInput, { type SliderInputProps } from './SliderInput';
 
 export default {
-	title: 'System Assets/Inputs/Slider',
+	title: 'UI Controls/Inputs/Slider',
 	component: SliderInput,
 } as Meta<typeof SliderInput>;
 

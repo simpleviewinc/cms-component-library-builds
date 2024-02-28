@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import OfferDateValid from './OfferDateValid';
 
 export default {
-	title: 'Components/UI/Patterns/OfferDateValid',
+	title: 'System Assets/Offer Date Valid',
 	component: OfferDateValid,
-} as ComponentMeta<typeof OfferDateValid>;
+} as Meta<typeof OfferDateValid>;
 
-const Template: ComponentStory<typeof OfferDateValid> = (args) => {
+const Template: StoryFn<typeof OfferDateValid> = (args) => {
 	return <OfferDateValid {...args} />;
 };
 

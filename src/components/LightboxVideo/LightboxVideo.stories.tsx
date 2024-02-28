@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ComponentStory, ComponentMeta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import LightboxVideo from './LightboxVideo';
 import Lightbox from '../Lightbox';
 import LightboxButton from '../LightboxButton';
@@ -58,8 +58,8 @@ const Demo = ({
 	);
 };
 
-const meta: ComponentMeta<typeof LightboxVideo> = {
-	title: 'Components/UI/Patterns/LightboxVideo',
+const meta: Meta<typeof LightboxVideo> = {
+	title: 'Widgets/Lightbox Video',
 	component: LightboxVideo,
 	parameters: {
 		docs: {
@@ -73,7 +73,7 @@ const meta: ComponentMeta<typeof LightboxVideo> = {
 
 export default meta;
 
-const Template: ComponentStory<typeof LightboxVideo> = (args) => (
+const Template: StoryFn<typeof LightboxVideo> = (args) => (
 	<Demo {...args} />
 );
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import { Panel, PanelColumn, PanelProps } from './Panel';
 
 const dummyData = {
@@ -58,11 +58,11 @@ const dummyData = {
 };
 
 export default {
-	title: 'Components/Structure/Panels/Panel',
+	title: 'Layouts/Modular/Panel',
 	component: Panel,
-} as ComponentMeta<typeof Panel>;
+} as Meta<typeof Panel>;
 
-const Template: ComponentStory<typeof Panel> = (args: PanelProps) => {
+const Template: StoryFn<typeof Panel> = (args: PanelProps) => {
 	const { children } = args;
 	return <Panel {...args}>{children}</Panel>;
 };

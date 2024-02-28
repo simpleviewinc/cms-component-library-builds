@@ -5,7 +5,7 @@ import FavoriteButton, {
 } from './FavoriteButton';
 
 export default {
-	title: 'System Assets/Favorite Button',
+	title: 'UI Controls/Favorite Button',
 	component: FavoriteButton,
 } as Meta<typeof FavoriteButton>;
 
