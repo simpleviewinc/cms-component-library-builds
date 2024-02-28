@@ -1,11 +1,19 @@
 import React, { forwardRef } from 'react';
-import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import styles from '../Tidbit.module.css';
 
 const BlogTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function BlogTidbit(
-		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({

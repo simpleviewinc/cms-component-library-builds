@@ -80,7 +80,7 @@
 	--sticker-padding-inline-override: 3px 0;
 	--sticker-padding-block-override: 0;
 	--icon-height-override: 18px;
-	--sticker-gap-override: 4px
+	--sticker-gap-override: 4px;
 }
 
 @media (hover: hover) {

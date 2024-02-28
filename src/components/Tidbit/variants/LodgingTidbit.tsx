@@ -1,5 +1,7 @@
 import React, { forwardRef } from 'react';
-import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import { WrapLink } from '../../Link';
 import Image from '../../Image';

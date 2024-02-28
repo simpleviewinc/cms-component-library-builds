@@ -1,12 +1,20 @@
 import React, { forwardRef } from 'react';
-import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import OfferDateValid from '../../OfferDateValid/OfferDateValid';
 import styles from '../Tidbit.module.css';
 
 const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function OfferTidbit(
-		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -17,18 +25,16 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		const metaTextTitle = data.listings && data.listings[0].title;
 
 		const metaTextBody = (data.startDate || !!data.endDate) && (
-				<OfferDateValid
-					startDate={
-						data.startDate
-							? new Date(data.startDate)
-							: undefined
-					}
-					endDate={
-						data.endDate
-							? new Date(data.endDate)
-							: undefined
-					}
-				/>
+			<OfferDateValid
+				startDate={
+					data.startDate
+						? new Date(data.startDate)
+						: undefined
+				}
+				endDate={
+					data.endDate ? new Date(data.endDate) : undefined
+				}
+			/>
 		);
 
 		return (

@@ -9,8 +9,8 @@ import styles from '../Tidbit.module.css';
 
 export type TidbitLayoutTemplateProps = {
 	/**
- * The object representing the data to display. Could be from a slide or a feed.
- */
+	 * The object representing the data to display. Could be from a slide or a feed.
+	 */
 	data: DataTypes.DataType;
 	/**
 	 * Determines the heading tag in the card's content section.
@@ -31,74 +31,82 @@ export type TidbitLayoutTemplateProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const TidbitLayoutTemplate = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
-	function TidbitLayoutTemplate(
-		{ data,
-			heading = 2,
-			sizeVariant = 'sm',
-			metaTextTitle,
-			metaTextBody,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['tidbit', sizeVariant, ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-
-		return (
-			<article
-				className={classes}
-				ref={ref}
-				{...otherProps}
-			>
-				{metaTextTitle && (
-					<Text
-						as='span'
-						variant='textSm'
-						weight='medium'
-						className={styles['tidbit-meta-title']}
-					>
-						{metaTextTitle}
-					</Text>
-				)}
-
-				<Text
-					className={styles['tidbit-title']}
-					as={`h${heading}`}
-					variant={sizeVariant === 'sm' ? 'textLg' : 'textXl'}
-					weight='semibold'
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{metaTextBody && (
-					<Text
-						as='span'
-						variant='textSm'
-						weight='medium'
-						className={styles['tidbit-meta-body']}
-					>
-						{metaTextBody}
-					</Text>
-				)}
-
-				{(data.description || data.teaser) && (
-					<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3 }>
-						<Text
-							as='p'
-							variant={sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'}
-							className={styles['tidbit-description']}
-							>
-							{data.description || data.teaser}
-						</Text>
-					</LineClamp>
-				)}
-			</article>
-		);
+const TidbitLayoutTemplate = forwardRef<
+	HTMLElement,
+	TidbitLayoutTemplateProps
+>(function TidbitLayoutTemplate(
+	{
+		data,
+		heading = 2,
+		sizeVariant = 'sm',
+		metaTextTitle,
+		metaTextBody,
+		className = '',
+		...otherProps
 	},
-);
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'tidbit',
+			sizeVariant,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	return (
+		<article
+			className={classes}
+			ref={ref}
+			{...otherProps}
+		>
+			{metaTextTitle && (
+				<Text
+					as='span'
+					variant='textSm'
+					weight='medium'
+					className={styles['tidbit-meta-title']}
+				>
+					{metaTextTitle}
+				</Text>
+			)}
+
+			<Text
+				className={styles['tidbit-title']}
+				as={`h${heading}`}
+				variant={sizeVariant === 'sm' ? 'textLg' : 'textXl'}
+				weight='semibold'
+			>
+				<WrapLink link={data.link}>{data.title}</WrapLink>
+			</Text>
+
+			{metaTextBody && (
+				<Text
+					as='span'
+					variant='textSm'
+					weight='medium'
+					className={styles['tidbit-meta-body']}
+				>
+					{metaTextBody}
+				</Text>
+			)}
+
+			{(data.description || data.teaser) && (
+				<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3}>
+					<Text
+						as='p'
+						variant={
+							sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'
+						}
+						className={styles['tidbit-description']}
+					>
+						{data.description || data.teaser}
+					</Text>
+				</LineClamp>
+			)}
+		</article>
+	);
+});
 
 export default TidbitLayoutTemplate;

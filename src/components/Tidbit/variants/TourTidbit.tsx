@@ -1,12 +1,20 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import TidbitLayoutTemplate, { TidbitLayoutTemplateProps } from './TidbitLayoutTemplate';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
 import Icon from '../../Icon';
 import styles from '../Tidbit.module.css';
 
 const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function TourTidbit(
-		{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({

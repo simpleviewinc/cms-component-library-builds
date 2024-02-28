@@ -16,7 +16,7 @@ export const Default = Template.bind({});
 Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'sm'
+	sizeVariant: 'sm',
 };
 
 export const Attraction = Template.bind({});
