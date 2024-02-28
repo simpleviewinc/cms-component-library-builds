@@ -17,23 +17,20 @@ export type LightboxButtonProps = {
 	/**
 	 * An optional aria-label override.
 	 */
-	ariaLabel?: string;
+	'aria-label'?: string;
 } & SVComponentWithChildren;
 
 const LightboxButton = forwardRef<
 	HTMLButtonElement,
 	LightboxButtonProps
 >(function LightboxButton(
-	{
-		isOpen,
-		setIsOpen,
-		ariaLabel = 'Open Lightbox Popup',
-		className = '',
-		children,
-		...args
-	},
+	{ isOpen, setIsOpen, className = '', children, ...args },
 	ref,
 ) {
+	const ariaLabel = args?.['aria-label'] || 'Open Lightbox Popup';
+	const sanitizedArgs = { ...args };
+	delete sanitizedArgs['aria-label'];
+
 	const classes = getClasses({
 		classes: [
 			'lightbox-button',
@@ -65,7 +62,7 @@ const LightboxButton = forwardRef<
 		<button
 			ref={ref}
 			className={classes}
-			{...args}
+			{...sanitizedArgs}
 			aria-label={ariaLabel}
 			onClickCapture={(event) => handlePopup(event)}
 			tabIndex={0}

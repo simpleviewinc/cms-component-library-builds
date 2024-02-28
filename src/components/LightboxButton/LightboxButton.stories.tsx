@@ -65,6 +65,18 @@ ImageAsButton.args = {
 		</>
 	),
 };
+ImageAsButton.argTypes = {
+	'aria-label': {
+		table: {
+			type: {
+				summary: 'string',
+			},
+			defaultValue: {
+				summary: 'Open Lightbox Popup',
+			},
+		},
+	},
+};
 
 export const TextAsButton = Template.bind({});
 TextAsButton.args = {
