@@ -46,7 +46,9 @@ describe('Tile', () => {
 			/>,
 		);
 
-		const playButton = screen.getByLabelText(/Open Lightbox Popup/s);
+		const playButton = screen.getByLabelText(
+			/Open Lightbox Popup/s,
+		);
 		expect(playButton).toBeInTheDocument();
 	});
 

@@ -47,7 +47,6 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 
 				<SlideMedia
 					asset={{
-						videoSource: data.asset.videourl,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
