@@ -176,3 +176,9 @@
 		width: 100%;
 	}
 }
+
+@media (hover: hover) {
+	:where(.card:hover .card-title) {
+		text-decoration: underline;
+	}
+}
