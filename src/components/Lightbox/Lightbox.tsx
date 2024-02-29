@@ -153,6 +153,8 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 								aria-label='Close Modal Button'
 								autoFocus
 								onClick={() => setIsOpen(false)}
+								aria-hidden={!isOpen}
+								disabled={!isOpen}
 							>
 								<Icon
 									name='xmark-large'
