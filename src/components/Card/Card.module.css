@@ -140,6 +140,7 @@
 		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
 			(26px + (var(--image-padding)))
 	);
+	pointer-events: none;
 }
 
 :where(.card :global(.sticker)) {
