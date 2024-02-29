@@ -62,14 +62,16 @@ const TidbitLayoutTemplate = forwardRef<
 			{...otherProps}
 		>
 			{metaTextTitle && (
-				<Text
-					as='span'
-					variant='textSm'
-					weight='medium'
-					className={styles['tidbit-meta-title']}
-				>
-					{metaTextTitle}
-				</Text>
+				<LineClamp maxLine={1}>
+					<Text
+						as='span'
+						variant='textSm'
+						weight='medium'
+						className={styles['tidbit-meta-title']}
+					>
+						{metaTextTitle}
+					</Text>
+				</LineClamp>
 			)}
 
 			<Text
