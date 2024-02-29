@@ -20,8 +20,8 @@ export type FavoriteButtonProps = {
  * It is a wrapper around the `<button>` element, so it accepts
  * all of the same native props as a button. This means that props
  * like `onClick` are handled natively and without intervention,
- * with the exception of `aria-label` which is passed in as
- * `label` to ensure a sane default.
+ * with the exception of `aria-label` which is being set automatically,
+ * but can be overridden if needed.
  */
 const FavoriteButton = forwardRef<
 	HTMLButtonElement,
