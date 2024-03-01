@@ -1,11 +1,21 @@
 :where(.img-cont) {
 	aspect-ratio: var(--aspect-ratio);
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr;
+}
+
+:where(.img-cont .image-wrapper),
+:where(.img-cont :global(.lightbox-button)) {
+	grid-column: 1 /1;
+	grid-row: 1 /1;
 }
 
 :where(.img-cont, .img-cont .slide-image) {
 	position: relative;
 	z-index: var(--layer-1);
 	width: 100%;
+	aspect-ratio: var(--aspect-ratio);
 }
 
 :where(.img-cont) :where(a, button) {
@@ -38,37 +48,25 @@
 }
 
 :where(.img-cont .play-button) {
-	position: absolute;
-	inset: 50% auto auto 50%;
 	z-index: var(--layer-4);
-	transform: translate(-50%, -50%);
-	background-color: rgba(0, 0, 0, 0.5);
-	color: white;
-	transition: background-color 0.3s ease;
+	background-color: transparent;
+}
+
+:where(.img-cont :global(.lightbox-button)) {
+	align-self: center;
+	justify-self: center;
+	height: fit-content;
+	width: fit-content;
+	border-radius: var(--radius-full);
+	padding: 0;
+	z-index: var(--layer-4);
 }
 
 :where(.img-cont .tb-button) {
 	position: absolute;
-	inset: 16px 16px auto auto;
+	inset: var(--image-padding) var(--image-padding) auto auto;
 	z-index: var(--layer-4);
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 2rem;
-	aspect-ratio: 1;
-	padding: 0;
-	margin: 0;
-	background-color: rgba(0, 0, 0, 0.35);
-	border: none;
-	border-radius: 50%;
-	font-size: 1.125rem;
-	color: white;
-	transition: background-color 0.3s ease;
-}
-
-@media (hover: hover) {
-	:where(.img-cont):hover :where(.play-button),
-	:where(.img-cont):hover :where(.tb-button):hover {
-		background-color: rgba(0, 0, 0, 0.85);
-	}
 }

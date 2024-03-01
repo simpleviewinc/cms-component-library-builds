@@ -50,6 +50,14 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
+						videoSource:
+							data.asset.type === 'video'
+								? data.asset.videourl
+								: undefined,
+						videoAltText:
+							data.asset.type === 'video'
+								? data.asset.altText
+								: undefined,
 					}}
 					type={data.asset.type}
 					link={data.link}

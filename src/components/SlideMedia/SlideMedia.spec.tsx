@@ -24,6 +24,8 @@ const asset = {
 		imageUrl:
 			'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
 	},
+	videoAltText: 'This is the video atlText',
+	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
 };
 
 describe('SlideMedia', () => {
@@ -71,8 +73,9 @@ describe('SlideMedia', () => {
 		);
 
 		const media = screen.getByTestId('test-slide-media');
+
 		const hasPlayButton = !!media.querySelector(
-			`.${styles['play-button']}`,
+			'button.play-button',
 		);
 
 		expect(hasPlayButton).toBeTruthy();

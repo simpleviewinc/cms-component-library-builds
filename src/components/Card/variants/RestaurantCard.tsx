@@ -1,22 +1,15 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
-import { DataType } from '../../../types/data-types';
-import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
-import Tag from '../../Tag';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import Image from '../../Image';
 import PriceScale from '../../PriceScale';
 import styles from '../Card.module.css';
 
-export type RestaurantCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
+const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function RestaurantCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -32,90 +25,58 @@ const RestaurantCard = forwardRef<HTMLElement, RestaurantCardProps>(
 			!!data.region || !!data.rating || !!data.price;
 
 		return (
-			<article
-				className={classes}
+			<CardLayoutTemplate
 				ref={ref}
+				data={data}
+				heading={heading}
+				stickerType={data.region ? 'sticker' : 'none'}
+				stickerTitle={
+					data.subcats?.length
+						? data.subcats[0].title
+						: undefined
+				}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
+				{hasDetailList && (
+					<>
+						{!!data.region && (
+							<Text
+								className={styles.region}
+								variant='textSm'
+								weight='medium'
+							>
+								{data.region.title}
+							</Text>
+						)}
+						{!!data.rating && (
+							<WrapLink
+								className={styles.rating}
+								link={{
+									url: data.rating.link,
+									target: '_blank',
+								}}
+							>
+								<Image
+									defaultSource={{
+										imageUrl: data.rating.image,
+									}}
+									alt={`${data.rating.rating} star rating`}
+								/>
+							</WrapLink>
+						)}
 
-				<div className={styles['card-inner']}>
-					<div className={styles.details}>
-						{!!data.subcats?.length && (
-							<Tag
-								className={styles['card-tag']}
-								variant='sticker'
-								title={data.subcats[0].title}
+						{!!data.price && (
+							<PriceScale
+								className={styles['price-scale']}
+								variant='textSm'
+								weight='medium'
+								level={data.price.value}
 							/>
 						)}
-
-						<Text
-							className={styles['card-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							<WrapLink
-								link={data.link}
-								className={styles['card-link']}
-							>
-								{data.title}
-							</WrapLink>
-						</Text>
-
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-
-								{!!data.rating && (
-									<WrapLink
-										className={styles.rating}
-										link={{
-											url: data.rating.link,
-											target: '_blank',
-										}}
-									>
-										<Image
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								)}
-
-								{!!data.price && (
-									<PriceScale
-										level={data.price.value}
-									/>
-								)}
-							</>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-					/>
-				</div>
-			</article>
+					</>
+				)}
+			</CardLayoutTemplate>
 		);
 	},
 );

@@ -160,7 +160,7 @@
 	--font-lineheight-text-lg: 1.375rem;
 	--font-lineheight-text-xl: 1.625rem;
 
-	--font-lineheight-display-xs: 2rem;
+	--font-lineheight-display-xs: 1.875rem;
 	--font-lineheight-display-sm: 2.375rem;
 	--font-lineheight-display-md: 2.75rem;
 	--font-lineheight-display-lg: 3.75rem;
@@ -299,4 +299,12 @@
 	--scrollbar-thumb-color: var(--gray-200);
 	--scrollbar-size: 16px;
 	--scrollbar-radius: 8px;
+
+	/* Z-INDEX LAYERS */
+	--layer-1: 10;
+	--layer-2: 20;
+	--layer-3: 30;
+	--layer-4: 40;
+	--layer-5: 50;
+	--layer-important: 999999999999;
 }

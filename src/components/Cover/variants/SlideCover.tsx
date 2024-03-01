@@ -46,6 +46,14 @@ const SlideCard = forwardRef<HTMLElement, SlideCardProps>(
 								imageUrl: data.asset.thumbnail,
 							},
 							altText: data.asset.altText,
+							videoSource:
+								data.asset.type === 'video'
+									? data.asset.videourl
+									: undefined,
+							videoAltText:
+								data.asset.type === 'video'
+									? data.asset.altText
+									: undefined,
 						}}
 						type={data.asset.type}
 						link={data.link}

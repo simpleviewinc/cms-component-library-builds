@@ -83,6 +83,7 @@ export type DataType = {
 	tags?: CategoryType[];
 	listings?: CategoryType[];
 	credit?: string;
+	albumCount?: number;
 	hasTripBuilder?: boolean;
 	isDTN?: boolean;
 	_id: string;

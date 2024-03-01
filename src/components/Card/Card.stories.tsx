@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Card, { CardProps } from './Card';
 import * as testData from '../../utils/test-data';
@@ -6,18 +6,18 @@ import * as testData from '../../utils/test-data';
 export default {
 	title: 'Components/UI/Patterns/Card',
 	component: Card,
-} as ComponentMeta<typeof Card>;
+} as Meta<typeof Card>;
 
-const Template: ComponentStory<typeof Card> = (args: CardProps) => {
+const Template: StoryFn<typeof Card> = (args: CardProps) => {
 	return (
-		<div style={{ maxWidth: '345px' }}>
+		<div style={{ maxWidth: '345px', paddingBlock: '2rem' }}>
 			<Card {...args} />
 		</div>
 	);
 };
 
-export const Accommodation = Template.bind({});
-Accommodation.args = {
+export const Lodging = Template.bind({});
+Lodging.args = {
 	data: {
 		...testData.accommodation,
 		hasTripBuilder: true,
@@ -100,17 +100,18 @@ NavItem.args = {
 export const Sponsored = Template.bind({});
 Sponsored.args = {
 	data: {
-		...testData.restaurant,
+		...testData.slide,
 		isDTN: true,
-		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
-export const Slide = Template.bind({});
-Slide.args = {
+export const Default = Template.bind({});
+Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
+	photoCredit: testData.slide.credit,
+	hidePhotoCreditIcon: false,
 };
 
 export const Video = Template.bind({});

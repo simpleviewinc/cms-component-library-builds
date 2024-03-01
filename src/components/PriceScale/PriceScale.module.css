@@ -3,5 +3,5 @@
 }
 
 :where(.sign-empty) {
-	opacity: var(--price-scale-sign-empty-opacity-override, 0.3);
+	opacity: var(--price-scale-sign-empty-opacity-override, 0.5);
 }
