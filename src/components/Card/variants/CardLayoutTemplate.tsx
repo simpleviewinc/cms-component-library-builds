@@ -107,7 +107,10 @@ const CardLayoutTemplate = forwardRef<
 							/>
 						)}
 					{stickerType === 'media' && stickerTitle && (
+						<>
+						<p className='sr-only'>{stickerTitle} {stickerTitle === '1' ? 'Photo' : 'Photos'}</p>
 						<Sticker
+							aria-hidden='true'
 							className={styles['card-media-tag']}
 							startIcon={{
 								name: 'camera',
@@ -117,6 +120,7 @@ const CardLayoutTemplate = forwardRef<
 							size='large'
 							title={stickerTitle}
 						/>
+						</>
 					)}
 					{stickerType === 'blog' && data.cats && (
 						<Text
