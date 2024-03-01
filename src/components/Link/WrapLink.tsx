@@ -7,8 +7,11 @@ export type WrapLinkProps = {
 	 * A `link` object. See the `Link` component for more details.
 	 */
 	link?: LinkAsset | null;
-	ariaLabel?: string;
-} & SVComponentWithChildren;
+} & SVComponentWithChildren &
+	(
+		| React.HTMLAttributes<HTMLAnchorElement>
+		| React.HTMLAttributes<HTMLSpanElement>
+	);
 
 /**
  * The `WrapLink` component takes an optional `link` property and, if it exists, renders an anchor (`<a>`) tag. Otherwise, it renders a `<span>` tag.
@@ -16,10 +19,13 @@ export type WrapLinkProps = {
 const WrapLink = ({
 	children,
 	link = undefined,
-	ariaLabel,
 	className = '',
-	...otherProps
+	...args
 }: WrapLinkProps) => {
+	const ariaLabel = args?.['aria-label'];
+	const sanitizedArgs = { ...args };
+	delete sanitizedArgs['aria-label'];
+
 	if (link) {
 		return (
 			<Link
@@ -27,7 +33,7 @@ const WrapLink = ({
 				variant='inherit'
 				to={link}
 				aria-label={ariaLabel}
-				{...otherProps}
+				{...sanitizedArgs}
 			>
 				{children}
 			</Link>
@@ -37,7 +43,7 @@ const WrapLink = ({
 	return (
 		<span
 			className={className}
-			{...otherProps}
+			{...sanitizedArgs}
 		>
 			{children}
 		</span>
