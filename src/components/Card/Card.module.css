@@ -127,7 +127,6 @@
 	margin-block-start: calc(
 		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
 			30px
-			
 	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
 	pointer-events: none;
 }
