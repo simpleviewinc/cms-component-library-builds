@@ -4,7 +4,7 @@ import React from 'react';
 import Link from './Link';
 
 export default {
-	title: 'Components/UI/Elements/Link',
+	title: 'UI Controls/Link',
 	component: Link,
 } as Meta<typeof Link>;
 

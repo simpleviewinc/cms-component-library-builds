@@ -6,7 +6,7 @@ import Button from '../Button';
 import styles from './Icon.stories.module.css';
 
 export default {
-	title: 'Universal Styles/Icon',
+	title: 'System Assets/Icon',
 	component: IconComponent,
 } as Meta<typeof IconComponent>;
 

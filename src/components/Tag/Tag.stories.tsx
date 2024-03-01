@@ -1,14 +1,14 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import SVTag from './Tag';
 
 export default {
-	title: 'Components/UI/Elements/Tag',
+	title: 'UI Controls/Tag',
 	component: SVTag,
-} as ComponentMeta<typeof SVTag>;
+} as Meta<typeof SVTag>;
 
-const Template: ComponentStory<typeof SVTag> = (args) => {
+const Template: StoryFn<typeof SVTag> = (args) => {
 	return <SVTag {...args} />;
 };
 

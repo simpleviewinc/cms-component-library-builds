@@ -1,12 +1,12 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import Grid from './Grid';
 
 export default {
-	title: 'Components/Structure/Layouts/Grid',
+	title: 'Layouts/Modular/Grid',
 	component: Grid,
-} as ComponentMeta<typeof Grid>;
+} as Meta<typeof Grid>;
 
 function handleGridItems(num: number) {
 	const gridItemStyles = [];
@@ -24,7 +24,7 @@ function handleGridItems(num: number) {
 	return gridItemStyles;
 }
 
-const Template: ComponentStory<typeof Grid> = (args) => {
+const Template: StoryFn<typeof Grid> = (args) => {
 	return (
 		<Grid {...args}>
 			{handleGridItems(12).map((obj) => {

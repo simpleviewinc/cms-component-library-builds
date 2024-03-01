@@ -4,7 +4,7 @@ import React from 'react';
 import DifficultySticker from './DifficultySticker';
 
 export default {
-	title: 'Components/UI/Elements/DifficultySticker',
+	title: 'System Assets/Difficulty Sticker',
 	component: DifficultySticker,
 } as Meta<typeof DifficultySticker>;
 

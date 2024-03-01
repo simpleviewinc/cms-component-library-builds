@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Story, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import LightboxButton from './LightboxButton';
 import Lightbox from '../Lightbox';
 import Image from '../Image';
@@ -37,7 +37,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 };
 
 const meta: Meta = {
-	title: 'Components/UI/Patterns/LightboxButton',
+	title: 'Widgets/Lightbox Button',
 	component: LightboxButton,
 	parameters: {
 		docs: {
@@ -51,7 +51,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const ImageAsButton = Template.bind({});
 ImageAsButton.args = {
 	children: (

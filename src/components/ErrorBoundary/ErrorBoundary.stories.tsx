@@ -1,15 +1,15 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import ErrorBoundary from './ErrorBoundary';
 import ErrorTestComponent from './ErrorTestComponent';
 
 export default {
-	title: 'Components/Utilities/ErrorBoundary',
+	title: 'Utilities/Error Boundary',
 	component: ErrorBoundary,
-} as ComponentMeta<typeof ErrorBoundary>;
+} as Meta<typeof ErrorBoundary>;
 
-export const Standard: ComponentStory<typeof ErrorBoundary> = () => {
+export const Standard: StoryFn<typeof ErrorBoundary> = () => {
 	return (
 		<>
 			<p style={{ marginBottom: '0.5rem' }}>
@@ -22,9 +22,7 @@ export const Standard: ComponentStory<typeof ErrorBoundary> = () => {
 	);
 };
 
-export const WithFallback: ComponentStory<
-	typeof ErrorBoundary
-> = () => {
+export const WithFallback: StoryFn<typeof ErrorBoundary> = () => {
 	return (
 		<>
 			<p style={{ marginBottom: '0.5rem' }}>

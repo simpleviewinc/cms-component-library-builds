@@ -5,7 +5,7 @@ import TextareaInput, {
 } from './TextareaInput';
 
 export default {
-	title: 'System Assets/Inputs/Textarea',
+	title: 'UI Controls/Inputs/Textarea',
 	component: TextareaInput,
 } as Meta<typeof TextareaInput>;
 

@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import { Accordion, AccordionTab, AccordionProps } from './Accordion';
 import { Text } from '../Text';
@@ -15,13 +15,11 @@ const content = (
 const idPrefix = Date.now();
 
 export default {
-	title: 'Components/Structure/Panels/Accordion',
+	title: 'Layouts/Modular/Accordion',
 	component: Accordion,
-} as ComponentMeta<typeof Accordion>;
+} as Meta<typeof Accordion>;
 
-const Template: ComponentStory<typeof Accordion> = (
-	args: AccordionProps,
-) => {
+const Template: StoryFn<typeof Accordion> = (args: AccordionProps) => {
 	const { defaultOpen, children } = args;
 
 	return <Accordion defaultOpen={defaultOpen}>{children}</Accordion>;

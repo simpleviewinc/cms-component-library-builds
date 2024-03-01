@@ -1,14 +1,14 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Cover, { CoverProps } from './Cover';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/UI/Patterns/Cover',
+	title: 'Widgets/Cover',
 	component: Cover,
-} as ComponentMeta<typeof Cover>;
+} as Meta<typeof Cover>;
 
-const Template: ComponentStory<typeof Cover> = (args: CoverProps) => {
+const Template: StoryFn<typeof Cover> = (args: CoverProps) => {
 	return (
 		<div style={{ maxWidth: '500px' }}>
 			<Cover {...args} />
@@ -16,9 +16,7 @@ const Template: ComponentStory<typeof Cover> = (args: CoverProps) => {
 	);
 };
 
-export const Multi: ComponentStory<typeof Cover> = (
-	args: CoverProps,
-) => {
+export const Multi: StoryFn<typeof Cover> = (args: CoverProps) => {
 	return (
 		<div style={{ maxWidth: '500px' }}>
 			<Cover

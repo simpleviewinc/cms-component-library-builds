@@ -1,17 +1,15 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import NavLogo, { type NavLogoProps } from './NavLogo';
 
 import DemoSvg from './DemoSvg';
 
 export default {
-	title: 'Components/UI/Elements/NavLogo',
+	title: 'Widgets/Nav Logo',
 	component: NavLogo,
-} as ComponentMeta<typeof NavLogo>;
+} as Meta<typeof NavLogo>;
 
-const Template: ComponentStory<typeof NavLogo> = (
-	args: NavLogoProps,
-) => {
+const Template: StoryFn<typeof NavLogo> = (args: NavLogoProps) => {
 	return <NavLogo {...args} />;
 };
 

@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Image, { ImageProps } from './Image';
 
 export default {
-	title: 'Components/UI/Elements/Image',
+	title: 'System Assets/Image',
 	component: Image,
-} as ComponentMeta<typeof Image>;
+} as Meta<typeof Image>;
 
-const Template: ComponentStory<typeof Image> = (args: ImageProps) => {
+const Template: StoryFn<typeof Image> = (args: ImageProps) => {
 	return <Image {...args} />;
 };
 

@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import SearchInput, { type SearchInputProps } from './SearchInput';
 
 export default {
-	title: 'System Assets/Inputs/Search',
+	title: 'UI Controls/Inputs/Search',
 	component: SearchInput,
 } as Meta<typeof SearchInput>;
 

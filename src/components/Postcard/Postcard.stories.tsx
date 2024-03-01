@@ -1,20 +1,18 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Postcard, { PostcardProps } from './Postcard';
 import { Panel, PanelColumn } from '../Panel';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/UI/Patterns/Postcard',
+	title: 'Widgets/Postcard',
 	component: Postcard,
-} as ComponentMeta<typeof Postcard>;
+} as Meta<typeof Postcard>;
 
 // eslint-disable-next-line prefer-destructuring
 const listingsCategoryMap = testData.listingsCategoryMap;
 
-const Template: ComponentStory<typeof Postcard> = (
-	args: PostcardProps,
-) => {
+const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	return (
 		<div
 			style={
@@ -119,7 +117,7 @@ Video.args = {
 	listingsCategoryMap,
 };
 
-export const TwoAcross: ComponentStory<typeof Postcard> = (args) => {
+export const TwoAcross: StoryFn<typeof Postcard> = (args) => {
 	return (
 		<Panel>
 			<PanelColumn size={6}>

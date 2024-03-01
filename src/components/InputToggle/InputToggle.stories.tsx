@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import InputToggle from './InputToggle';
 
 export default {
-	title: 'System Assets/Inputs/Toggles',
+	title: 'UI Controls/Toggle Switch',
 	component: InputToggle,
 } as Meta<typeof InputToggle>;
 

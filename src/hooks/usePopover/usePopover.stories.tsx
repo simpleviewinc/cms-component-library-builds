@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Meta, Story } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
 import useToggle from '../useToggle';
 
@@ -25,12 +25,12 @@ const Demo = () => {
 };
 
 const meta: Meta = {
-	title: 'Hooks/usePopover',
+	title: 'Hooks/Use Popover',
 	component: Demo,
 };
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
 Default.args = {};

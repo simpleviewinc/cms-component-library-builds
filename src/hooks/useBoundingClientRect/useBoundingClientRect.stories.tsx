@@ -1,5 +1,5 @@
 import React, { useRef } from 'react';
-import { Meta, Story } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import useBoundingClientRect from './useBoundingClientRect';
 
 const Demo = () => {
@@ -21,12 +21,12 @@ const Demo = () => {
 };
 
 const meta: Meta = {
-	title: 'Hooks/useBoundingClientRect',
+	title: 'Hooks/Use Bounding Client Rect',
 	component: Demo,
 };
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
 Default.args = {};

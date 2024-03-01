@@ -1,14 +1,14 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import IconTile from './IconTile';
 import * as testData from '../../utils/test-data';
 
 export default {
-	title: 'Components/UI/Patterns/IconTile',
+	title: 'Widgets/Icon Tile',
 	component: IconTile,
-} as ComponentMeta<typeof IconTile>;
+} as Meta<typeof IconTile>;
 
-const Template: ComponentStory<typeof IconTile> = (args) => {
+const Template: StoryFn<typeof IconTile> = (args) => {
 	return <IconTile {...args} />;
 };
 

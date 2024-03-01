@@ -1,5 +1,5 @@
 import React from 'react';
-import { Story, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import useExpander from './useExpander';
 
 export type DemoProps = {
@@ -98,7 +98,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'Hooks/useExpander',
+	title: 'Hooks/Use Expander',
 	component: Demo,
 	parameters: {
 		docs: {
@@ -112,7 +112,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const DefaultWithText = Template.bind({});
 DefaultWithText.args = {
 	withText: true,

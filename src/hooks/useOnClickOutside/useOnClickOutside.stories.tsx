@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Meta, Story } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import useOnClickOutside from './useOnClickOutside';
 
 const Demo = () => {
@@ -36,12 +36,12 @@ const Demo = () => {
 };
 
 const meta: Meta = {
-	title: 'Hooks/useOnClickOutside',
+	title: 'Hooks/Use On Click Outside',
 	component: Demo,
 };
 
 export default meta;
 
-const Template: Story = () => <Demo />;
+const Template: StoryFn = () => <Demo />;
 export const Default = Template.bind({});
 Default.args = {};

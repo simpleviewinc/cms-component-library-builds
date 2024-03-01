@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Story, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
@@ -64,7 +64,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'Components/UI/Patterns/LightboxMedia',
+	title: 'Widgets/Lightbox Media',
 	component: LightboxMedia,
 	parameters: {
 		docs: {
@@ -78,7 +78,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story<DemoProps> = (args) => <Demo {...args} />;
+const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 
 export const WithSingleImage = Template.bind({});
 WithSingleImage.args = {

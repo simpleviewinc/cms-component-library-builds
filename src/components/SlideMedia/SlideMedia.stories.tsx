@@ -25,7 +25,7 @@ const link: LinkAsset = {
 };
 
 export default {
-	title: 'Components/UI/Patterns/SlideMedia',
+	title: 'System Assets/Slide Media',
 	component: SlideMedia,
 } as Meta<typeof SlideMedia>;
 
