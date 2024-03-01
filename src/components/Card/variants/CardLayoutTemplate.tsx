@@ -107,16 +107,25 @@ const CardLayoutTemplate = forwardRef<
 							/>
 						)}
 					{stickerType === 'media' && stickerTitle && (
-						<Sticker
-							className={styles['card-media-tag']}
-							startIcon={{
-								name: 'camera',
-								appearance: 'regular',
-							}}
-							colorVariant='dark'
-							size='large'
-							title={stickerTitle}
-						/>
+						<>
+							<p className='sr-only'>
+								{stickerTitle}{' '}
+								{stickerTitle === '1'
+									? 'Photo'
+									: 'Photos'}
+							</p>
+							<Sticker
+								aria-hidden='true'
+								className={styles['card-media-tag']}
+								startIcon={{
+									name: 'camera',
+									appearance: 'regular',
+								}}
+								colorVariant='dark'
+								size='large'
+								title={stickerTitle}
+							/>
+						</>
 					)}
 					{stickerType === 'blog' && data.cats && (
 						<Text
