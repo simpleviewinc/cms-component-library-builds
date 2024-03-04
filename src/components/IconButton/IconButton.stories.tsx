@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import IconButton, { IconButtonProps } from './IconButton';
 import { LinkButtonSizes } from '../Button';
@@ -48,11 +48,11 @@ function markup(
 }
 
 export default {
-	title: 'Components/UI/Patterns/IconButton',
+	title: 'UI Controls/Icon Button',
 	component: IconButton,
-} as ComponentMeta<typeof IconButton>;
+} as Meta<typeof IconButton>;
 
-const Template: ComponentStory<typeof IconButton> = (args) => (
+const Template: StoryFn<typeof IconButton> = (args) => (
 	<IconButton {...args} />
 );
 
@@ -62,20 +62,14 @@ Standard.args = {
 	label: 'Gamer guuuuuuuuuuurl',
 };
 
-export const SmallVariants: ComponentStory<typeof IconButton> = (
-	args,
-) => {
+export const SmallVariants: StoryFn<typeof IconButton> = (args) => {
 	return markup(args, 'small');
 };
 
-export const MediumVariants: ComponentStory<typeof IconButton> = (
-	args,
-) => {
+export const MediumVariants: StoryFn<typeof IconButton> = (args) => {
 	return markup(args, 'medium');
 };
 
-export const LargeVariants: ComponentStory<typeof IconButton> = (
-	args,
-) => {
+export const LargeVariants: StoryFn<typeof IconButton> = (args) => {
 	return markup(args, 'large');
 };

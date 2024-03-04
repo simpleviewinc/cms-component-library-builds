@@ -1,11 +1,11 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Marquee, { MarqueeProps } from './Marquee';
 
 export default {
-	title: 'Components/Structure/Layouts/Marquee',
+	title: 'Layouts/Modular/Marquee',
 	component: Marquee,
-} as ComponentMeta<typeof Marquee>;
+} as Meta<typeof Marquee>;
 
 const slideCountMap = {
 	variant1: 8,
@@ -42,9 +42,7 @@ function handleMarqueeItems(num: number) {
 	return marqueeItemStyles;
 }
 
-const Template: ComponentStory<typeof Marquee> = (
-	args: MarqueeProps,
-) => {
+const Template: StoryFn<typeof Marquee> = (args: MarqueeProps) => {
 	const { variant = defaultVariant } = args;
 	const slideCount = variant && slideCountMap[variant];
 	return (

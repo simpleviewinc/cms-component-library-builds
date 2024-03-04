@@ -1,22 +1,13 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-import TagList from '../../TagList';
-import DifficultySticker from '../../DifficultySticker';
+import CardLayoutTemplate, {
+	CardLayoutTemplateProps,
+} from './CardLayoutTemplate';
 import Icon from '../../Icon';
 import styles from '../Card.module.css';
 
-export type TrailCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
+const TrailCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 	function TrailCard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -29,83 +20,47 @@ const TrailCard = forwardRef<HTMLElement, TrailCardProps>(
 			!!data.region || !!data.tags?.length || !!data.distance;
 
 		return (
-			<article
-				className={classes}
+			<CardLayoutTemplate
 				ref={ref}
+				data={data}
+				heading={heading}
+				stickerType={data.difficulty ? 'difficulty' : 'none'}
+				stickerTitle={
+					data.difficulty ? data.difficulty : undefined
+				}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['card-inner']}>
-					<div className={styles.details}>
-						{!!data.difficulty && (
-							<DifficultySticker
-								className={styles['card-tag']}
-								level={data.difficulty}
-							/>
-						)}
-
-						<Text
-							className={styles['card-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							<WrapLink
-								link={data.link}
-								className={styles['card-link']}
+				{hasDetailList && (
+					<>
+						{!!data.region && (
+							<Text
+								className={styles.region}
+								variant='textSm'
+								weight='medium'
 							>
-								{data.title}
-							</WrapLink>
-						</Text>
-
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-
-								{!!data.tags?.length && (
-									<TagList
-										tags={data.tags.map((tag) => ({
-											title: tag.title,
-										}))}
-									/>
-								)}
-
-								{!!data.distance && (
-									<Text
-										className={styles['icon-item']}
-										variant='slideMeta'
-									>
-										<Icon name='person-hiking' />
-										{data.distance}
-									</Text>
-								)}
-							</>
+								{data.region.title}
+							</Text>
 						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-					/>
-				</div>
-			</article>
+						{!!data.distance && (
+							<Text
+								className={styles.distance}
+								variant='textSm'
+								weight='medium'
+								as='div'
+							>
+								<Icon
+									name='person-hiking'
+									iconSize='sm'
+								/>
+								<span className={styles['icon-item']}>
+									{data.distance}
+								</span>
+							</Text>
+						)}
+					</>
+				)}
+			</CardLayoutTemplate>
 		);
 	},
 );

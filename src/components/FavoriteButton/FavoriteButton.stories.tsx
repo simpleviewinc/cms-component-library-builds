@@ -5,7 +5,7 @@ import FavoriteButton, {
 } from './FavoriteButton';
 
 export default {
-	title: 'System Assets/Favorite Button',
+	title: 'UI Controls/Favorite Button',
 	component: FavoriteButton,
 } as Meta<typeof FavoriteButton>;
 
@@ -18,4 +18,19 @@ const Template: StoryFn<typeof FavoriteButton> = (
 export const Default = Template.bind({});
 Default.args = {
 	isFavorite: false,
+	'aria-label': '',
+};
+Default.argTypes = {
+	'aria-label': {
+		description: 'The aria-label for the button',
+		table: {
+			type: {
+				summary: 'string',
+			},
+			defaultValue: {
+				summary:
+					'"Add to favorites" or "Remove from favorites", based on the `isFavorite` prop',
+			},
+		},
+	},
 };

@@ -16,7 +16,7 @@ describe('FavoriteButton', () => {
 		render(
 			<FavoriteButton
 				onClick={onClick}
-				label={label}
+				aria-label={label}
 			/>,
 		);
 
@@ -29,7 +29,7 @@ describe('FavoriteButton', () => {
 	it('should apply the aria-label prop', () => {
 		const label = 'my-test-label';
 
-		render(<FavoriteButton label={label} />);
+		render(<FavoriteButton aria-label={label} />);
 
 		const button = screen.getByLabelText(label);
 		expect(button).toBeInTheDocument();

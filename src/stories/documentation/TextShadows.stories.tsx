@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default {
-	title: 'Universal Styles/TextShadows',
+	title: 'Universal Styles/Text Shadows',
 };
 
 export const TextShadows = () => {

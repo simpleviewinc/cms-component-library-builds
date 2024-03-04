@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import SkipLink from './SkipLink';
 
 export default {
-	title: 'Components/UI/Patterns/SkipLink',
+	title: 'UI Controls/Skip Link',
 	component: SkipLink,
-} as ComponentMeta<typeof SkipLink>;
+} as Meta<typeof SkipLink>;
 
-const Template: ComponentStory<typeof SkipLink> = (args) => {
+const Template: StoryFn<typeof SkipLink> = (args) => {
 	return <SkipLink {...args} />;
 };
 

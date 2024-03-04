@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, Story } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import useTruncateText, {
 	TruncateTextArgs,
 	Breakpoint,
@@ -42,7 +42,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'Hooks/useTruncateText',
+	title: 'Hooks/Use Truncate Text',
 	component: Demo,
 	argTypes: {
 		containerSize: {
@@ -86,7 +86,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story<DemoProps> = (args) => <Demo {...args} />;
+const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
 Default.args = {};
 

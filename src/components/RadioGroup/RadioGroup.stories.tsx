@@ -4,7 +4,7 @@ import RadioButton from '../RadioButton';
 import RadioGroup, { RadioGroupProps } from './RadioGroup';
 
 export default {
-	title: 'System Assets/Inputs/RadioGroup',
+	title: 'UI Controls/Inputs/Radio Group',
 	component: RadioGroup,
 } as Meta<typeof RadioGroup>;
 

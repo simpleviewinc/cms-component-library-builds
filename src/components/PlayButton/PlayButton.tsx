@@ -16,6 +16,10 @@ export type PlayButtonProps = {
 	 * Sets the `aria-label` of the button, defaults to `Play Video`.
 	 */
 	label?: string;
+	/**
+	 * Allows the `button` tag to be toggled. This will need to be set to false when used with `LightboxButton` as a wrapper.
+	 */
+	isButton?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
@@ -38,59 +42,70 @@ export type PlayButtonProps = {
  * random image with a semi-opaque black overlay to
  * demonstrate how it looks in different scenarios.
  */
-const PlayButton = forwardRef<HTMLButtonElement, PlayButtonProps>(
-	function PlayButton(
-		{
-			size = 'large',
-			label = 'Play Video',
-			className = '',
-			...args
-		},
-		ref,
-	) {
-		let sizeActual = size;
+const PlayButton = forwardRef<
+	HTMLButtonElement | HTMLDivElement,
+	PlayButtonProps
+>(function PlayButton(
+	{
+		size = 'large',
+		label = 'Play Video',
+		className = '',
+		isButton = true,
+		...args
+	},
+	ref,
+) {
+	let sizeActual = size;
 
-		if (size !== 'large' && size !== 'medium') {
-			sizeActual = 'large';
-			if (process.env.NODE_ENV !== 'production') {
-				// eslint-disable-next-line no-console
-				console.error(
-					`Invalid "size" prop ("${size}") supplied to "PlayButton". Must be one of "medium", or "large". Using "large" instead.`,
-				);
-			}
+	if (size !== 'large' && size !== 'medium') {
+		sizeActual = 'large';
+		if (process.env.NODE_ENV !== 'production') {
+			// eslint-disable-next-line no-console
+			console.error(
+				`Invalid "size" prop ("${size}") supplied to "PlayButton". Must be one of "medium", or "large". Using "large" instead.`,
+			);
 		}
+	}
 
-		const classes = getClasses({
-			classes: [
-				'play-button',
-				sizeActual,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+	const classes = getClasses({
+		classes: [
+			'play-button',
+			sizeActual,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		let Icon = PlayButtonIconLarge;
-		switch (sizeActual) {
-			case 'medium':
-				Icon = PlayButtonIconMedium;
-				break;
-			default:
-				break;
-		}
+	let Icon = PlayButtonIconLarge;
+	switch (sizeActual) {
+		case 'medium':
+			Icon = PlayButtonIconMedium;
+			break;
+		default:
+			break;
+	}
 
-		return (
-			<ErrorBoundary name='PlayButton'>
+	return (
+		<ErrorBoundary name='PlayButton'>
+			{isButton ? (
 				<button
 					aria-label={label}
-					ref={ref}
+					ref={ref as React.RefObject<HTMLButtonElement>}
 					className={classes}
 					{...args}
 				>
 					<Icon />
 				</button>
-			</ErrorBoundary>
-		);
-	},
-);
+			) : (
+				<div
+					ref={ref as React.RefObject<HTMLDivElement>}
+					className={classes}
+				>
+					<Icon />
+				</div>
+			)}
+		</ErrorBoundary>
+	);
+});
 
 export default PlayButton;

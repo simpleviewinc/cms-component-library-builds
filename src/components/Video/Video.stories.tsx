@@ -1,12 +1,12 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Video from './Video';
 import { VideoProps } from './VideoPlayer';
 
 export default {
-	title: 'Components/UI/Patterns/Video',
+	title: 'Widgets/Video',
 	component: Video,
-} as ComponentMeta<typeof Video>;
+} as Meta<typeof Video>;
 
 const videos = {
 	youtube: 'https://youtu.be/UYvYYGDJ8Ko',
@@ -17,7 +17,7 @@ const videos = {
 const thumbnail =
 	'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/base/spenser_sembrat_wBDbN6djuUU_unsplash_cda683ae-568b-457a-83ed-099dffc1c6f1.jpg';
 
-const Template: ComponentStory<typeof Video> = (args: VideoProps) => {
+const Template: StoryFn<typeof Video> = (args: VideoProps) => {
 	return (
 		<Video
 			{...args}

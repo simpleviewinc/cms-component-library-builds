@@ -10,20 +10,23 @@ import styles from './SlideMedia.module.css';
 expect.extend(toHaveNoViolations);
 
 const link: LinkAsset = {
-	url: 'https://kylejorve.com',
+	url: 'https://simpleviewinc.com',
 };
 const ariaLabelContent = 'This is an aria-label';
 const asset = {
 	sources: [
 		{
 			imageUrl:
-				'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-1920.jpg',
+				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
 		},
 	],
 	defaultSource: {
 		imageUrl:
-			'https://kylejorve.com/images/gallery/pendrakes-chamber/final/kyle-jorve_pendrakes-chamber-640.jpg',
+			'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1024&auto=format&fit=crop',
 	},
+	credits: 'NEOM',
+	videoAltText: 'This is the video atlText',
+	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
 };
 
 describe('SlideMedia', () => {
@@ -71,8 +74,9 @@ describe('SlideMedia', () => {
 		);
 
 		const media = screen.getByTestId('test-slide-media');
+
 		const hasPlayButton = !!media.querySelector(
-			`.${styles['play-button']}`,
+			'button.play-button',
 		);
 
 		expect(hasPlayButton).toBeTruthy();
@@ -126,7 +130,7 @@ describe('SlideMedia', () => {
 			<SlideMedia
 				asset={asset}
 				type='image'
-				ariaLabel={ariaLabelContent}
+				aria-label={ariaLabelContent}
 				hasTripBuilder
 			/>,
 		);

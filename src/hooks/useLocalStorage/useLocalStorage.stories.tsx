@@ -88,7 +88,7 @@ Demo.parameters = {
 };
 
 const meta: Meta = {
-	title: 'Hooks/useLocalStorage',
+	title: 'Hooks/Use Local Storage',
 	component: Demo,
 };
 

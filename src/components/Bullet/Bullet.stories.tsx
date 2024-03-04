@@ -1,16 +1,14 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import Bullet from './Bullet';
 import { IconProps } from '../Icon';
 
 export default {
-	title: 'Components/UI/Patterns/Bullet',
+	title: 'Widgets/Bullet',
 	component: Bullet,
-} as ComponentMeta<typeof Bullet>;
+} as Meta<typeof Bullet>;
 
-const Template: ComponentStory<typeof Bullet> = (args) => (
-	<Bullet {...args} />
-);
+const Template: StoryFn<typeof Bullet> = (args) => <Bullet {...args} />;
 
 export const TextMarker = Template.bind({});
 TextMarker.args = {

@@ -1,7 +1,7 @@
 import React from 'react';
 
 export default {
-	title: 'Universal Styles/FocusRing',
+	title: 'Universal Styles/Focus Ring',
 };
 
 export const FocusRing = () => {

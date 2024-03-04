@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Story, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react';
 import Lightbox from '../Lightbox';
 import LightboxButton from '../LightboxButton';
 import LightboxSlider from './LightboxSlider';
@@ -82,7 +82,7 @@ const Demo = ({
 };
 
 const meta: Meta = {
-	title: 'Components/UI/Patterns/LightboxSlider',
+	title: 'Widgets/Lightbox Slider',
 	component: Demo,
 	parameters: {
 		docs: {
@@ -96,7 +96,7 @@ const meta: Meta = {
 
 export default meta;
 
-const Template: Story = (args) => <Demo {...args} />;
+const Template: StoryFn = (args) => <Demo {...args} />;
 export const StandardWithImages = Template.bind({});
 StandardWithImages.args = {
 	items: [accommodation, restaurant, attraction],

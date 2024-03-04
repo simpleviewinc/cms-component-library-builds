@@ -1,10 +1,10 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 
 import SVDate, { DateStyleVariants } from './Date';
 
 export default {
-	title: 'Components/UI/Elements/Date',
+	title: 'System Assets/Date',
 	component: SVDate,
 	argTypes: {
 		variant: {
@@ -12,9 +12,9 @@ export default {
 			options: Object.keys(DateStyleVariants),
 		},
 	},
-} as ComponentMeta<typeof SVDate>;
+} as Meta<typeof SVDate>;
 
-const Template: ComponentStory<typeof SVDate> = (args) => {
+const Template: StoryFn<typeof SVDate> = (args) => {
 	const { children } = args;
 	return <SVDate {...args}>{children}</SVDate>;
 };

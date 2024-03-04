@@ -1,12 +1,13 @@
-/*=============================*/
-/*=====----- GENERAL -----=====*/
-/*=============================*/
 :where(.card) {
-	--content-padding: 24px;
+	--content-padding-block-top-with-tag: 24px;
+	--content-padding-block-top: 20px;
+	--content-padding-block-bottom: 24px;
+	--content-padding-inline: 28px;
+	--details-gap: 4px;
 
 	position: relative;
 	z-index: var(--layer-2);
-	width: 100%;
+	width: 345px;
 	container-type: inline-size;
 }
 
@@ -14,57 +15,9 @@
 	display: flex;
 	flex-direction: column-reverse;
 	width: 100%;
-	border-radius: var(--card-border-radius-override, 16px);
-	background: var(--card-bg-color-override, var(--color-white));
-	border: var(--card-border-size-override, 1px) solid
-		var(--card-border-color-override, var(--color-slide-border));
-}
-
-:where(.card .sponsored) {
-	position: absolute;
-	inset: -9px auto auto;
-	inset-inline-start: var(
-		--card-details-sponsored-inset-inline-start-override,
-		var(--content-padding, 24px)
-	);
-	transform: translateY(-100%);
-	display: block;
-}
-
-/*===========================*/
-/*=====----- IMAGE -----=====*/
-/*===========================*/
-
-:where(.card :global(.img-cont)) {
-	z-index: var(--layer-4);
-	border-radius: var(--card-border-radius-override, 16px)
-		var(--card-border-radius-override, 16px) 0 0;
-	pointer-events: none;
-	overflow: hidden;
-}
-
-/*=============================*/
-/*=====----- CONTENT -----=====*/
-/*=============================*/
-
-:where(.card .details, .card .card-header) {
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
-	align-items: start;
-	align-content: start;
-	justify-items: start;
-	gap: var(--card-details-gap-override, 8px);
-}
-
-:where(.card .details) {
-	padding-block: var(
-		--card-details-padding-block-override,
-		var(--content-padding)
-	);
-	padding-inline: var(
-		--card-details-padding-inline-override,
-		var(--content-padding)
-	);
+	border-radius: var(--space-4);
+	background: var(--base-white);
+	border: 1px solid var(--gray-300);
 }
 
 :where(.card .card-link)::before {
@@ -79,38 +32,56 @@
 	z-index: var(--layer-4);
 }
 
-/*----- tags -----*/
-
-:where(.card .card-tag) {
-	position: relative;
-	z-index: var(--layer-5);
-	margin-block-start: calc((var(--content-padding) * -1) - 12px);
+:where(.card :global(.img-cont)) {
+	z-index: var(--layer-4);
+	border-radius: var(--space-4) var(--space-4) 0 0;
 	pointer-events: none;
+	overflow: hidden;
 }
 
-/*----- date box -----*/
-
-:where(.card .date-box) {
-	position: relative;
-	z-index: var(--layer-5);
-	margin-block-start: calc((var(--content-padding) * -1) - 42px);
+:where(.card .details) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	align-items: start;
+	align-content: start;
+	justify-items: start;
+	gap: var(--details-gap);
+	padding-block: calc(var(--content-padding-block-top))
+		var(--content-padding-block-bottom);
+	padding-inline: var(--content-padding-inline);
 }
 
-:where(.card .icon-item) {
-	display: flex;
-	align-items: center;
-	gap: var(--card-detail-icon-item-gap-override, 8px);
+:where(.card.photo-credit .details),
+:where(.card.card-media-gallery .details) {
+	padding-block: calc(
+			var(--content-padding-block-top) - var(--details-gap)
+		)
+		var(--content-padding-block-bottom);
 }
 
-:where(.card :global(.taglist)) {
-	padding-block: var(
-		--card-detail-taglist-padding-block-override,
-		4px
-	);
+:where(.card.sticker .details),
+:where(.card.difficulty .details),
+:where(.card.mini-date .details) {
+	padding-block: calc(
+			var(--content-padding-block-top-with-tag) -
+				var(--details-gap)
+		)
+		var(--content-padding-block-bottom);
 }
 
-:where(.card :global(.price-scale)) {
-	color: var(--color-primary-text);
+:where(.card.card-blog .details),
+:where(.card.default-video .details),
+:where(.card.card-nav .details) {
+	padding-block: calc(var(--content-padding-block-top))
+		var(--content-padding-block-bottom);
+}
+
+:where(.card .sponsored) {
+	position: absolute;
+	inset: -4px auto auto;
+	inset-inline-start: var(--space-2);
+	transform: translateY(-100%);
+	display: block;
 }
 
 :where(
@@ -118,16 +89,99 @@
 		.card .ta-rating :global(.image),
 		.card .rating :global(.image)
 	) {
+	max-height: var(--space-5);
 	width: auto;
 	background: none;
 	object-fit: contain;
 }
 
-:where(.card .yelp-rating :global(.image)) {
-	max-height: 0.9375rem;
+:where(.card .yelp-rating),
+:where(.card .ta-rating),
+:where(.card .rating) {
+	height: 20px;
+	display: flex;
+	align-items: center;
 }
 
-:where(.card .ta-rating :global(.image)),
-:where(.card .rating :global(.image)) {
-	max-height: 1rem;
+:where(.card .card-tag) {
+	position: relative;
+	z-index: var(--layer-5);
+	margin-block-start: calc(
+		((var(--content-padding-block-top-with-tag)) * -1) - 8px
+	);
+	pointer-events: none;
+}
+
+:where(.card .date-box) {
+	position: relative;
+	z-index: var(--layer-5);
+	margin-block-start: calc(
+		((var(--content-padding-block-top)) * -1) - 42px
+	); /* subtract height of date box from overhang 54px - 12px = 42px */
+}
+
+:where(.card .card-photo-tag) {
+	--image-padding: var(--space-5);
+	position: relative;
+	z-index: var(--layer-5);
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			30px
+	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
+	pointer-events: none;
+}
+
+:where(.card .card-media-tag) {
+	--image-padding: var(--space-5);
+	position: relative;
+	z-index: var(--layer-5);
+	margin-inline-start: calc(
+		var(--image-padding) - var(--content-padding-inline)
+	);
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			(26px + (var(--image-padding)))
+	);
+	pointer-events: none;
+}
+
+:where(.card :global(.sticker)) {
+	--sticker-padding-inline: var(--space-2);
+}
+
+:where(.card.card-trail .distance),
+:where(.card.card-tour .time-range) {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+:where(.card .listing-title),
+:where(.card .offer-valid-dates),
+:where(.card .venue),
+:where(.card .region),
+:where(.card .subcat),
+:where(.card .price-scale),
+:where(.card .date-range),
+:where(.card .time-range),
+:where(.card .distance),
+:where(.card .card-header-tag),
+:where(.card .description) {
+	color: var(--gray-600);
+}
+
+:where(.card :global(.link)):visited {
+	color: var(--_base-color);
+}
+
+@media only screen and (max-width: 375px) {
+	:where(.card) {
+		width: 100%;
+	}
+}
+
+@media (hover: hover) {
+	:where(.card:hover .card-title) {
+		text-decoration: underline;
+	}
 }
