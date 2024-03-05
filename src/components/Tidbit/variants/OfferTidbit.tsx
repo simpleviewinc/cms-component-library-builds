@@ -4,6 +4,7 @@ import TidbitLayoutTemplate, {
 } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import OfferDateValid from '../../OfferDateValid/OfferDateValid';
+import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
 
 const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
@@ -22,7 +23,19 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 			cssModules: [styles],
 		});
 
-		const metaTextTitle = data.listings && data.listings[0].title;
+		let metaTextTitle;
+
+		if (data.listings) {
+			if (data.listings[0].url) {
+				metaTextTitle = (
+					<WrapLink link={{ url: data.listings[0].url }}>
+						{data.listings[0].title}
+					</WrapLink>
+				);
+			} else {
+				metaTextTitle = data.listings[0].title;
+			}
+		};
 
 		const metaTextBody = (data.startDate || !!data.endDate) && (
 			<OfferDateValid

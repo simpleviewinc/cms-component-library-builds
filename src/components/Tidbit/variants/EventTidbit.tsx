@@ -5,6 +5,7 @@ import TidbitLayoutTemplate, {
 import { getClasses } from '../../../lib/componentLib';
 import DateRange from '../../DateRange';
 import styles from '../Tidbit.module.css';
+import { WrapLink } from '../../Link';
 
 const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function EventsTidbit(
@@ -39,7 +40,19 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 			</div>
 		);
 
-		const metaTextBody = data.venue && data.venue.title;
+		let metaTextBody;
+
+		if (data.venue) {
+			if (data.venue.url) {
+				metaTextBody = (
+					<WrapLink link={{ url: data.venue.url }}>
+						{data.venue.title}
+					</WrapLink>
+				);
+			} else {
+				metaTextBody = data.venue.title;
+			}
+		};
 
 		return (
 			<TidbitLayoutTemplate
