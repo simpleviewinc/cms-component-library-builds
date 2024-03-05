@@ -35,7 +35,7 @@
 	--sticker-font-size: var(--font-size-body-xs);
 	--sticker-line-height: var(--font-lineheight-body-xs);
 	--sticker-font-weight: var(--font-weight-semibold);
-	--sticker-padding-inline: var(--space-2);
+	--sticker-padding-inline: var(--space-3);
 	--sticker-padding-block: var(--space-05);
 	--sticker-gap: var(--space-1);
 }
@@ -44,7 +44,7 @@
 	--sticker-font-size: var(--font-size-body-xs);
 	--sticker-line-height: var(--font-lineheight-body-xs);
 	--sticker-font-weight: var(--font-weight-semibold);
-	--sticker-padding-inline: 0.625rem;
+	--sticker-padding-inline: var(--space-3);
 	--sticker-padding-block: calc(var(--space-05) + 1px);
 	--sticker-gap: var(--space-1);
 }
