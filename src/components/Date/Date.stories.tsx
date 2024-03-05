@@ -9,8 +9,15 @@ export default {
 
 const Template: StoryFn<typeof DateComponent> = (args: DateProps) => {
 	return (
-		<div style={{ maxWidth: '480px', aspectRatio: '2/1', minWidth: 'fit-content', minHeight: 'fit-content' }}>
-			<DateComponent {...args}/>
+		<div
+			style={{
+				maxWidth: '480px',
+				aspectRatio: '2/1',
+				minWidth: 'fit-content',
+				minHeight: 'fit-content',
+			}}
+		>
+			<DateComponent {...args} />
 		</div>
 	);
 };
@@ -20,7 +27,7 @@ DateSticker.args = {
 	date: new Date(),
 	format: 'MMM d, yyy',
 	variant: 'sticker',
-	sizeVariant: 'sm'
+	sizeVariant: 'sm',
 };
 
 export const PlainDate = Template.bind({});
@@ -30,16 +37,30 @@ PlainDate.args = {
 	variant: 'inherit',
 };
 
-type OutlinedTemplateCustomArg = ComponentProps<typeof DateComponent> & {
+type OutlinedTemplateCustomArg = ComponentProps<
+	typeof DateComponent
+> & {
 	width: number;
 	height: number;
 };
 
-const OutlinedTemplate: StoryFn<OutlinedTemplateCustomArg> = (args: OutlinedTemplateCustomArg) => {
+const OutlinedTemplate: StoryFn<OutlinedTemplateCustomArg> = (
+	args: OutlinedTemplateCustomArg,
+) => {
 	const { height, width, ...rest } = args;
 	return (
-		<div style={{ width: `${width}px`, height: `${height}px`, minWidth: 'fit-content', minHeight: 'fit-content', outline: '1px solid #6941c6', borderRadius: '8px', overflow: 'clip' }}>
-			<DateComponent {...rest}/>
+		<div
+			style={{
+				width: `${width}px`,
+				height: `${height}px`,
+				minWidth: 'fit-content',
+				minHeight: 'fit-content',
+				outline: '1px solid #6941c6',
+				borderRadius: '8px',
+				overflow: 'clip',
+			}}
+		>
+			<DateComponent {...rest} />
 		</div>
 	);
 };
@@ -51,7 +72,7 @@ Horizontal.args = {
 	variant: 'stickerHorizontal',
 	sizeVariant: 'sm',
 	width: 375,
-	height: 250
+	height: 250,
 };
 
 Horizontal.argTypes = {
@@ -73,12 +94,12 @@ Horizontal.argTypes = {
 		control: {
 			type: 'radio',
 		},
-		options: ['sm', 'lg']
-	}
+		options: ['sm', 'lg'],
+	},
 };
 
 Horizontal.parameters = {
-  controls: { expanded: true },
+	controls: { expanded: true },
 };
 
 export const Vertical = OutlinedTemplate.bind({});
@@ -88,7 +109,7 @@ Vertical.args = {
 	variant: 'stickerVertical',
 	sizeVariant: 'sm',
 	width: 375,
-	height: 250
+	height: 250,
 };
 
 Vertical.argTypes = {
@@ -110,10 +131,10 @@ Vertical.argTypes = {
 		control: {
 			type: 'radio',
 		},
-		options: ['sm', 'lg']
-	}
+		options: ['sm', 'lg'],
+	},
 };
 
 Vertical.parameters = {
-  controls: { expanded: true },
+	controls: { expanded: true },
 };
