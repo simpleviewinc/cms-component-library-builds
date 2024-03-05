@@ -1,0 +1,108 @@
+import React, { forwardRef } from 'react';
+import { format as formatDate, formatISO } from 'date-fns';
+import { getClasses } from '../../lib/componentLib';
+import styles from './Date.module.css';
+import { SVComponentWithChildren } from '../../types/shared';
+import ErrorBoundary from '../ErrorBoundary';
+
+export enum DateStyleVariants {
+	sticker = 'date-sticker',
+	stickerVertical = 'date-sticker-vertical',
+	stickerHorizontal = 'date-sticker-horizontal',
+	inherit = 'date-inherit',
+}
+
+export type DateProps = {
+	/**
+	 * Sets the date.
+	 */
+	date: Date;
+	/**
+	 * Sets the format of the date. This is ignored when any sticker variant is selected.
+	 */
+	format?: string;
+	/**
+	 * Sets the visual styling of the date.
+	 */
+	variant?: 'sticker' | 'stickerVertical' | 'stickerHorizontal' | 'inherit';
+	/**
+	 * Sets the size of the date when using the variant: `sticker`, `stickerVertical`, or `stickerHorizontal`. `md` is only available in the `sticker` variant and will default to `sm` for other variants.
+	 */
+	sizeVariant?: 'sm' | 'md' | 'lg';
+} & SVComponentWithChildren &
+	React.HtmlHTMLAttributes<HTMLTimeElement>;
+
+	/**
+	 * The `DateComponent` allows dates to be visualized in a number of styles and formats. The parent container should have `overflow: clip` css set to ensure that the `border-radius` is inherited.
+	 */
+
+const DateComponent = forwardRef<HTMLTimeElement, DateProps>(function DateComponent(
+	{
+		date,
+		format = 'MMM d, yyyy',
+		variant = 'inherit',
+		sizeVariant = 'sm',
+		className = '',
+		...extraProps
+	},
+	ref,
+) {
+	const dateString: string = formatDate(date, format);
+	const variantClass = DateStyleVariants[variant];
+	let size = sizeVariant;
+
+	if (process.env.NODE_ENV !== 'production') {
+		if ((variant === 'stickerVertical' || variant === 'stickerHorizontal') && sizeVariant === 'md') {
+			/* eslint-disable-next-line no-console */
+			console.warn(
+				`This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
+			);
+			size = 'sm';
+		}
+	}
+
+	const isMini =
+		variant === 'sticker' ||
+		variant === 'stickerVertical' ||
+		variant === 'stickerHorizontal';
+
+	const classes = getClasses({
+		classes: ['date', variantClass, size, ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	const dateTimeFormat = formatISO(date, { representation: 'date' });
+
+	return (
+		<ErrorBoundary name='Date'>
+			<span className='sr-only'>
+				{isMini
+					? `Date: ${formatDate(date, 'MMMM d, yyyy')}`
+					: formatDate(date, 'MMMM d, yyyy')}{' '}
+			</span>
+			<time
+				ref={ref}
+				className={classes}
+				dateTime={dateTimeFormat}
+				aria-hidden
+				{...extraProps}
+			>
+				{isMini ? (
+					<>
+						<span className={styles['date-month']}>
+							{formatDate(date, 'MMM')}
+						</span>
+						{variant === 'stickerHorizontal' ? <span className={styles.space} style={{ whiteSpace: "pre" }} aria-hidden>{" "}</span> : ''}
+						<span className={styles['date-day']}>
+							{formatDate(date, 'd')}
+						</span>
+					</>
+				) : (
+					dateString
+				)}
+			</time>
+		</ErrorBoundary>
+	);
+});
+
+export default DateComponent;

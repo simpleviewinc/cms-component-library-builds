@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import SVDate, { DateStyleVariants } from './Date';
+import DateComponent, { DateStyleVariants } from './DateComponent';
 
 expect.extend(toHaveNoViolations);
 
@@ -14,7 +14,7 @@ describe('Date', () => {
 		render(
 			<>
 				{variants.map((variant) => (
-					<SVDate
+					<DateComponent
 						variant={variant}
 						date={new Date()}
 						data-testid={variant}
@@ -36,7 +36,7 @@ describe('Date', () => {
 		const id = 'format-test';
 
 		render(
-			<SVDate
+			<DateComponent
 				date={date}
 				format={format}
 				data-testid={id}
@@ -49,7 +49,7 @@ describe('Date', () => {
 		const date = new Date('2023-02-01T21:00:41.525Z');
 		const id = 'attrv-test';
 		render(
-			<SVDate
+			<DateComponent
 				date={date}
 				data-testid={id}
 			/>,
@@ -60,7 +60,7 @@ describe('Date', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const date = new Date('2023-02-01T21:00:41.525Z');
-		const { container } = render(<SVDate date={date} />);
+		const { container } = render(<DateComponent date={date} />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
