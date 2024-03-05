@@ -58,6 +58,12 @@
 	align-items: center;
 }
 
+:where(.tidbit) :where(a, button):not(.tidbit-title > a) {
+	position: relative;
+	width: fit-content;
+	z-index: var(--layer-4);
+}
+
 :where(.tidbit .tidbit-meta),
 :where(.tidbit .tidbit-difficulty) {
 	display: block;
