@@ -35,7 +35,7 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 			} else {
 				metaTextTitle = data.listings[0].title;
 			}
-		};
+		}
 
 		const metaTextBody = (data.startDate || !!data.endDate) && (
 			<OfferDateValid

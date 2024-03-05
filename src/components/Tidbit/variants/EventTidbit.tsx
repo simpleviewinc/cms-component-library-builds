@@ -52,7 +52,7 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 			} else {
 				metaTextBody = data.venue.title;
 			}
-		};
+		}
 
 		return (
 			<TidbitLayoutTemplate

@@ -208,7 +208,7 @@ export const event: DataType = {
 	venue: {
 		id: 4,
 		title: 'Tucson Music Hall',
-		url: '/listing/tuscon-music-hall'
+		url: '/listing/tuscon-music-hall',
 	},
 	nextDate: '2023-02-13T21:00:41.525Z',
 	startDate: '2023-02-13T21:00:41.525Z',
@@ -314,7 +314,7 @@ export const offer: DataType = {
 		{
 			id: 20,
 			title: 'Applebees',
-			url: '/listing/applebees'
+			url: '/listing/applebees',
 		},
 	],
 	icon: 'water-arrow-down',
