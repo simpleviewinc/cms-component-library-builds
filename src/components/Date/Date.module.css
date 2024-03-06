@@ -126,24 +126,29 @@
 	font-size: var(--font-size-text-xs);
 	font-weight: var(--font-weight-medium);
 	letter-spacing: var(--font-letterspacing-text-xs);
+	padding-bottom: 1px;
+	margin-top: -1px;
 }
 
 :where(.date-sticker-vertical.sm .date-day) {
 	font-size: var(--font-size-text-xl);
 	font-weight: var(--font-weight-bold);
 	letter-spacing: var(--font-letterspacing-text-xl);
+	margin-top: -1px;
 }
 
 :where(.date-sticker-vertical.lg .date-month) {
 	font-size: var(--font-size-text-sm);
 	font-weight: var(--font-weight-semibold);
 	letter-spacing: var(--font-letterspacing-text-sm);
+	padding-bottom: var(--space-1);
 }
 
 :where(.date-sticker-vertical.lg .date-day) {
 	font-size: var(--font-size-display-sm);
 	font-weight: var(--font-weight-bold);
 	letter-spacing: var(--font-letterspacing-display-sm);
+	margin-top: -1px;
 }
 
 :where(.date-sticker-horizontal.sm .date-month),
