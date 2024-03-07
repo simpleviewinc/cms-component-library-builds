@@ -38,6 +38,10 @@ export type DropdownInputProps = {
 	 * The default selected value of the dropdown input. This should be the `value` of one of the supplied `options`.
 	 */
 	defaultValue?: string;
+	/**
+	 * When set to `true` a 'clear' button will become visible once a selection has been made allowing the field to be cleared.
+	 */
+	isClearable?: boolean;
 } & SVComponent & // or SVComponentWithChildren
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -55,6 +59,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			placeholder,
 			defaultValue,
 			disabled,
+			isClearable = true,
 			className = '',
 			...args
 		},
@@ -89,6 +94,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		const ID = id || NAME.replaceAll(' ', '-').toLowerCase();
 
 		const optionsButtonRef = React.useRef<HTMLButtonElement>(null);
+		const clearButtonRef = React.useRef<HTMLButtonElement>(null);
 		const optionsRef = React.useRef<HTMLUListElement>(null);
 		const searchElRef = React.useRef<HTMLInputElement>(null);
 		const selectElRef = React.useRef<HTMLInputElement>(null);
@@ -96,7 +102,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			ref,
 			() => selectElRef.current as HTMLInputElement,
 		);
-
+		const [clearStatus, setClearStatus] = React.useState<string | null>(null); // announcement for screen readers
 		const [visible, setVisible] =
 			React.useState<DropdownOption[]>(options);
 		const [isOpen, setIsOpen] = React.useState<boolean>(false);
@@ -205,6 +211,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				if (searchElRef.current) {
 					searchElRef.current.value = val.label;
 				}
+				setClearStatus(null);
 			},
 			[closeOptionsMenu],
 		);
@@ -254,8 +261,24 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			[ID, visible, activeOption, setActive],
 		);
 
+		const handleClearInput = React.useCallback(
+			(e:React.MouseEvent | React.KeyboardEvent<HTMLButtonElement>) => {
+				e.preventDefault();
+				setActive(undefined);
+				setVisible(options);
+				if (searchElRef.current) {
+					searchElRef.current.value = '';
+				}
+				if (selectElRef.current) {
+					selectElRef.current.value = '';
+				}
+				setClearStatus('selection cleared');
+			}, [options]
+		);
+
 		const handleInputKeyDown = React.useCallback(
 			(e: React.KeyboardEvent) => {
+				const targetElement = e.target as HTMLButtonElement;
 				switch (e.key) {
 					case 'Tab':
 						closeOptionsMenu();
@@ -266,16 +289,23 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						break;
 					case 'Enter':
 						e.preventDefault();
-						if (isOpen && activeOption) {
+						if (isOpen && activeOption && targetElement.ariaLabel !== 'Clear Selected') {
 							const opt = options.find(
 								(o) => o.value === activeOption,
 							);
 							if (opt) setSelection(opt);
+						} else if (isClearable && targetElement.ariaLabel === 'Clear Selected') {
+							const keyboardEvent = e as React.KeyboardEvent<HTMLButtonElement>;
+							handleClearInput(keyboardEvent);
+							searchElRef.current?.focus();
 						}
 						break;
 					case 'ArrowDown':
 						e.preventDefault();
 						if (!isOpen) {
+							if (isClearable && searchElRef.current) {
+								searchElRef.current.focus();
+							}
 							openOptionsMenu();
 							return;
 						}
@@ -294,11 +324,13 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			[
 				options,
 				isOpen,
+				isClearable,
 				traverseOptions,
 				setSelection,
 				activeOption,
 				openOptionsMenu,
 				closeOptionsMenu,
+				handleClearInput
 			],
 		);
 
@@ -312,6 +344,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					)
 				) {
 					closeOptionsMenu();
+					setClearStatus(null);
 				}
 			};
 
@@ -391,6 +424,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								aria-describedby={
 									hint ? `${ID}-hinttext` : undefined
 								}
+								aria-live="polite"
+								aria-relevant="additions"
 								onChange={(e) => {
 									const val = e.target.value;
 									if (!isOpen) openOptionsMenu();
@@ -402,28 +437,50 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								onKeyDown={handleInputKeyDown}
 								onFocus={openOptionsMenu}
 							/>
-							<button
-								ref={optionsButtonRef}
-								className={styles['search-button']}
-								tabIndex={-1}
-								aria-hidden='true'
-								disabled={disabled}
-								onClick={
-									isOpen
-										? closeOptionsMenu
-										: openOptionsMenu
-								}
-							>
-								<Icon
-									name={
+							<span className={styles['select-buttons']}>
+								{isClearable && (selectElRef.current?.value !== '' && selectElRef.current?.value !== undefined) && (
+									<>
+									{clearStatus && <span className='sr-only'>{clearStatus}</span>}
+										<button
+											ref={clearButtonRef}
+											className={styles['clear-button']}
+											tabIndex={0}
+											aria-label='Clear Selected'
+											onClick={(e) => {handleClearInput(e);}}
+											onKeyDown={(e) => {handleInputKeyDown(e);}}
+										>
+											<Icon
+												name='times'
+												widthType='inherit'
+												iconSize='sm'
+											/>
+										</button>
+										<span className={styles['button-line-break']}/>
+									</>
+								)}
+								<button
+									ref={optionsButtonRef}
+									className={styles['search-button']}
+									tabIndex={-1}
+									aria-hidden='true'
+									disabled={disabled}
+									onClick={
 										isOpen
-											? 'angle-up'
-											: 'angle-down'
+											? closeOptionsMenu
+											: openOptionsMenu
 									}
-									widthType='inherit'
-									iconSize='sm'
-								/>
-							</button>
+								>
+									<Icon
+										name={
+											isOpen
+												? 'angle-up'
+												: 'angle-down'
+										}
+										widthType='inherit'
+										iconSize='sm'
+									/>
+								</button>
+							</span>
 						</div>
 					</label>
 					<div className={styles['options-cont']}>
