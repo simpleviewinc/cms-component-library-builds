@@ -102,7 +102,9 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			ref,
 			() => selectElRef.current as HTMLInputElement,
 		);
-		const [clearStatus, setClearStatus] = React.useState<string | null>(null); // announcement for screen readers
+		const [clearStatus, setClearStatus] = React.useState<
+			string | null
+		>(null); // announcement for screen readers
 		const [visible, setVisible] =
 			React.useState<DropdownOption[]>(options);
 		const [isOpen, setIsOpen] = React.useState<boolean>(false);
@@ -262,7 +264,11 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		);
 
 		const handleClearInput = React.useCallback(
-			(e:React.MouseEvent | React.KeyboardEvent<HTMLButtonElement>) => {
+			(
+				e:
+					| React.MouseEvent
+					| React.KeyboardEvent<HTMLButtonElement>,
+			) => {
 				e.preventDefault();
 				setActive(undefined);
 				setVisible(options);
@@ -273,7 +279,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					selectElRef.current.value = '';
 				}
 				setClearStatus('selection cleared');
-			}, [options]
+			},
+			[options],
 		);
 
 		const handleInputKeyDown = React.useCallback(
@@ -289,20 +296,32 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						break;
 					case 'Enter':
 						e.preventDefault();
-						if (isOpen && activeOption && targetElement.ariaLabel !== 'Clear Selected') {
+						if (
+							isOpen &&
+							activeOption &&
+							targetElement.ariaLabel !== 'Clear Selected'
+						) {
 							const opt = options.find(
 								(o) => o.value === activeOption,
 							);
 							if (opt) setSelection(opt);
-						} else if (isClearable && targetElement.ariaLabel === 'Clear Selected') {
-							const keyboardEvent = e as React.KeyboardEvent<HTMLButtonElement>;
+						} else if (
+							isClearable &&
+							targetElement.ariaLabel === 'Clear Selected'
+						) {
+							const keyboardEvent =
+								e as React.KeyboardEvent<HTMLButtonElement>;
 							handleClearInput(keyboardEvent);
 							searchElRef.current?.focus();
 						}
 						break;
 					case ' ': // Space
-						if (isClearable && targetElement.ariaLabel === 'Clear Selected') {
-							const keyboardEvent = e as React.KeyboardEvent<HTMLButtonElement>;
+						if (
+							isClearable &&
+							targetElement.ariaLabel === 'Clear Selected'
+						) {
+							const keyboardEvent =
+								e as React.KeyboardEvent<HTMLButtonElement>;
 							handleClearInput(keyboardEvent);
 							searchElRef.current?.focus();
 						}
@@ -337,7 +356,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				activeOption,
 				openOptionsMenu,
 				closeOptionsMenu,
-				handleClearInput
+				handleClearInput,
 			],
 		);
 
@@ -431,8 +450,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								aria-describedby={
 									hint ? `${ID}-hinttext` : undefined
 								}
-								aria-live="polite"
-								aria-relevant="additions"
+								aria-live='polite'
+								aria-relevant='additions'
 								onChange={(e) => {
 									const val = e.target.value;
 									if (!isOpen) openOptionsMenu();
@@ -445,26 +464,49 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								onFocus={openOptionsMenu}
 							/>
 							<span className={styles['select-buttons']}>
-								{isClearable && (selectElRef.current?.value !== '' && selectElRef.current?.value !== undefined) && (
-									<>
-									{clearStatus && <span className='sr-only'>{clearStatus}</span>}
-										<button
-											ref={clearButtonRef}
-											className={styles['clear-button']}
-											tabIndex={0}
-											aria-label='Clear Selected'
-											onClick={(e) => {handleClearInput(e);}}
-											onKeyDown={(e) => {handleInputKeyDown(e);}}
-										>
-											<Icon
-												name='times'
-												widthType='inherit'
-												iconSize='sm'
+								{isClearable &&
+									selectElRef.current?.value !== '' &&
+									selectElRef.current?.value !==
+										undefined && (
+										<>
+											{clearStatus && (
+												<span className='sr-only'>
+													{clearStatus}
+												</span>
+											)}
+											<button
+												ref={clearButtonRef}
+												className={
+													styles[
+														'clear-button'
+													]
+												}
+												tabIndex={0}
+												aria-label='Clear Selected'
+												onClick={(e) => {
+													handleClearInput(e);
+												}}
+												onKeyDown={(e) => {
+													handleInputKeyDown(
+														e,
+													);
+												}}
+											>
+												<Icon
+													name='times'
+													widthType='inherit'
+													iconSize='sm'
+												/>
+											</button>
+											<span
+												className={
+													styles[
+														'button-line-break'
+													]
+												}
 											/>
-										</button>
-										<span className={styles['button-line-break']}/>
-									</>
-								)}
+										</>
+									)}
 								<button
 									ref={optionsButtonRef}
 									className={styles['search-button']}
