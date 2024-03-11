@@ -113,6 +113,8 @@
 	margin-inline: 4px;
 }
 
+:where(.dropdown-input .select-buttons-disabled),
+:where(.dropdown-input .clear-button[disabled]),
 :where(.dropdown-input .search-button[disabled]) {
 	cursor: not-allowed;
 }

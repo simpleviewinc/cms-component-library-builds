@@ -471,7 +471,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									{clearStatus}
 								</span>
 							)}
-							<span className={styles['select-buttons']}>
+							<span className={`${styles['select-buttons']} ${disabled ? styles['select-buttons-disabled'] : ''}`}>
 								{isClearable &&
 									selectElRef.current?.value !== '' &&
 									selectElRef.current?.value !==
@@ -485,6 +485,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 													]
 												}
 												tabIndex={0}
+												disabled={disabled}
 												aria-label='Clear Selected'
 												onClick={(e) => {
 													handleClearInput(e);
