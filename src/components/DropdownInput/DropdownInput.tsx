@@ -563,8 +563,12 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 										selectElRef.current?.value ===
 										option.value
 									}
-									aria-label={selectElRef.current?.value ===
-										option.value  ? `${option.label} selected` : option.label}
+									aria-label={
+										selectElRef.current?.value ===
+										option.value
+											? `${option.label} selected`
+											: option.label
+									}
 									onMouseEnter={() =>
 										setActive(option.value)
 									}
