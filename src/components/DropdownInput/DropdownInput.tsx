@@ -300,6 +300,13 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 							searchElRef.current?.focus();
 						}
 						break;
+					case ' ': // Space
+						if (isClearable && targetElement.ariaLabel === 'Clear Selected') {
+							const keyboardEvent = e as React.KeyboardEvent<HTMLButtonElement>;
+							handleClearInput(keyboardEvent);
+							searchElRef.current?.focus();
+						}
+						break;
 					case 'ArrowDown':
 						e.preventDefault();
 						if (!isOpen) {
