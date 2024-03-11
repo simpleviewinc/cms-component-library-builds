@@ -269,7 +269,10 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					| React.MouseEvent
 					| React.KeyboardEvent<HTMLButtonElement>,
 			) => {
-				e.preventDefault();
+				const mouseClick = e as React.MouseEvent;
+				if (mouseClick.type === 'click') {
+					e.preventDefault();
+				}
 				setActive(undefined);
 				setVisible(options);
 				if (searchElRef.current) {
@@ -451,7 +454,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									hint ? `${ID}-hinttext` : undefined
 								}
 								aria-live='polite'
-								aria-relevant='additions'
+								aria-relevant='all'
 								onChange={(e) => {
 									const val = e.target.value;
 									if (!isOpen) openOptionsMenu();
@@ -463,17 +466,17 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								onKeyDown={handleInputKeyDown}
 								onFocus={openOptionsMenu}
 							/>
+							{clearStatus && (
+								<span className='sr-only'>
+									{clearStatus}
+								</span>
+							)}
 							<span className={styles['select-buttons']}>
 								{isClearable &&
 									selectElRef.current?.value !== '' &&
 									selectElRef.current?.value !==
 										undefined && (
 										<>
-											{clearStatus && (
-												<span className='sr-only'>
-													{clearStatus}
-												</span>
-											)}
 											<button
 												ref={clearButtonRef}
 												className={
@@ -560,6 +563,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 										selectElRef.current?.value ===
 										option.value
 									}
+									aria-label={selectElRef.current?.value ===
+										option.value  ? `${option.label} selected` : option.label}
 									onMouseEnter={() =>
 										setActive(option.value)
 									}
