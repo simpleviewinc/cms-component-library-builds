@@ -471,7 +471,17 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									{clearStatus}
 								</span>
 							)}
-							<span className={`${styles['select-buttons']} ${disabled ? styles['select-buttons-disabled'] : ''}`}>
+							<span
+								className={`${
+									styles['select-buttons']
+								} ${
+									disabled
+										? styles[
+												'select-buttons-disabled'
+										  ]
+										: ''
+								}`}
+							>
 								{isClearable &&
 									selectElRef.current?.value !== '' &&
 									selectElRef.current?.value !==
