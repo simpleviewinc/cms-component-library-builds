@@ -57,10 +57,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		let size = sizeVariant;
 
 		if (process.env.NODE_ENV !== 'production') {
-			if (
-				(variant === 'stickerVertical') &&
-				sizeVariant === 'md'
-			) {
+			if (variant === 'stickerVertical' && sizeVariant === 'md') {
 				/* eslint-disable-next-line no-console */
 				console.warn(
 					`This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
@@ -68,7 +65,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 				size = 'sm';
 			}
 			if (
-				(variant === 'stickerHorizontal') &&
+				variant === 'stickerHorizontal' &&
 				sizeVariant === 'lg'
 			) {
 				/* eslint-disable-next-line no-console */
