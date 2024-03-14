@@ -18,7 +18,7 @@ export type DateProps = {
 	 */
 	date: Date;
 	/**
-	 * Sets the format of the date. This is ignored when any sticker variant is selected.
+	 * Sets the format of the date. This is ignored when any sticker variant is selected. Date formats use Unicode tokens: (https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table)
 	 */
 	format?: string;
 	/**
