@@ -81,20 +81,20 @@ Horizontal.argTypes = {
 			type: 'number',
 		},
 		description:
-			'For Storybook testing only and is not a part of the actual Date compponent. Sets the `width` (px) of the parent container.',
+			'For Storybook testing only and is not a part of the actual Date component. Sets the `width` (px) of the parent container.',
 	},
 	height: {
 		control: {
 			type: 'number',
 		},
 		description:
-			'For Storybook testing only and is not a part of the actual Date compponent. Sets the `height` (px) of the parent container.',
+			'For Storybook testing only and is not a part of the actual Date component. Sets the `height` (px) of the parent container.',
 	},
 	sizeVariant: {
 		control: {
 			type: 'radio',
 		},
-		options: ['sm', 'lg'],
+		options: ['sm', 'md'],
 	},
 };
 
@@ -118,14 +118,14 @@ Vertical.argTypes = {
 			type: 'number',
 		},
 		description:
-			'For Storybook testing only and is not a part of the Date compponent. Sets the width (px) of the parent container.',
+			'For Storybook testing only and is not a part of the Date component. Sets the width (px) of the parent container.',
 	},
 	height: {
 		control: {
 			type: 'number',
 		},
 		description:
-			'For Storybook testing only and is not a part of the Date compponent. Sets the height (px) of the parent container.',
+			'For Storybook testing only and is not a part of the Date component. Sets the height (px) of the parent container.',
 	},
 	sizeVariant: {
 		control: {

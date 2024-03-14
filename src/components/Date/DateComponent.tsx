@@ -30,7 +30,7 @@ export type DateProps = {
 		| 'stickerHorizontal'
 		| 'inherit';
 	/**
-	 * Sets the size of the date when using the variant: `sticker`, `stickerVertical`, or `stickerHorizontal`. `md` is only available in the `sticker` variant and will default to `sm` for other variants.
+	 * Sets the size of the date when using the variant: `sticker`, `stickerVertical`, or `stickerHorizontal`. `stickerHorizontal` does not support size 'lg' and `stickerVertical` does not support size 'md'.
 	 */
 	sizeVariant?: 'sm' | 'md' | 'lg';
 } & SVComponentWithChildren &
@@ -58,8 +58,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 
 		if (process.env.NODE_ENV !== 'production') {
 			if (
-				(variant === 'stickerVertical' ||
-					variant === 'stickerHorizontal') &&
+				(variant === 'stickerVertical') &&
 				sizeVariant === 'md'
 			) {
 				/* eslint-disable-next-line no-console */
@@ -67,6 +66,16 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 					`This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
 				);
 				size = 'sm';
+			}
+			if (
+				(variant === 'stickerHorizontal') &&
+				sizeVariant === 'lg'
+			) {
+				/* eslint-disable-next-line no-console */
+				console.warn(
+					`This variant does not support the sizeVariant 'lg'. The sizeVariant will be set to 'md' instead.`,
+				);
+				size = 'md';
 			}
 		}
 

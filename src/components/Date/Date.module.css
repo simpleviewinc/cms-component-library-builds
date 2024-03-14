@@ -43,7 +43,7 @@
 	height: 36px;
 }
 
-:where(.date-sticker-horizontal.lg) {
+:where(.date-sticker-horizontal.md) {
 	height: 38px;
 }
 
@@ -159,9 +159,9 @@
 	letter-spacing: var(--font-letterspacing-text-md);
 }
 
-:where(.date-sticker-horizontal.lg .date-month),
-:where(.date-sticker-horizontal.lg .space),
-:where(.date-sticker-horizontal.lg .date-day) {
+:where(.date-sticker-horizontal.md .date-month),
+:where(.date-sticker-horizontal.md .space),
+:where(.date-sticker-horizontal.md .date-day) {
 	font-size: var(--font-size-text-lg);
 	font-weight: var(--font-weight-semibold);
 	letter-spacing: var(--font-letterspacing-text-lg);
