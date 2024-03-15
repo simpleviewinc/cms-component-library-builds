@@ -1,21 +1,21 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../../../types/data-types';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
-import { WrapLink } from '../../Link';
 import OfferDateValid from '../../OfferDateValid/OfferDateValid';
+import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
 
-export type OfferTidbitProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const OfferTidbit = forwardRef<HTMLElement, OfferTidbitProps>(
+const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function OfferTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -23,61 +23,44 @@ const OfferTidbit = forwardRef<HTMLElement, OfferTidbitProps>(
 			cssModules: [styles],
 		});
 
+		let metaTextTitle;
+
+		if (data.listings) {
+			if (data.listings[0].url) {
+				metaTextTitle = (
+					<WrapLink link={{ url: data.listings[0].url }}>
+						{data.listings[0].title}
+					</WrapLink>
+				);
+			} else {
+				metaTextTitle = data.listings[0].title;
+			}
+		}
+
+		const metaTextBody = (data.startDate || !!data.endDate) && (
+			<OfferDateValid
+				startDate={
+					data.startDate
+						? new Date(data.startDate)
+						: undefined
+				}
+				endDate={
+					data.endDate ? new Date(data.endDate) : undefined
+				}
+			/>
+		);
+
 		return (
-			<article
+			<TidbitLayoutTemplate
 				className={classes}
+				data={data}
+				heading={heading}
+				metaTextTitle={metaTextTitle}
+				metaTextBody={metaTextBody}
+				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{(!!data.startDate || !!data.endDate) && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						<OfferDateValid
-							startDate={
-								data.startDate
-									? new Date(data.startDate)
-									: undefined
-							}
-							endDate={
-								data.endDate
-									? new Date(data.endDate)
-									: undefined
-							}
-						/>
-					</Text>
-				)}
-
-				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</article>
+			/>
 		);
 	},
 );

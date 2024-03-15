@@ -22,11 +22,19 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.accommodation.title,
 		);
-		const hasRegionTag = tidbit.textContent?.includes(
-			testData.accommodation.region!.title,
-		);
+		const hasDescription =
+			testData.accommodation.description &&
+			tidbit.textContent?.includes(
+				testData.accommodation.description,
+			);
+		const hasRegionTag =
+			testData.accommodation.subcats &&
+			tidbit.textContent?.includes(
+				testData.accommodation.subcats[0].title,
+			);
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasRegionTag).toBeTruthy();
 	});
 
@@ -44,14 +52,22 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.restaurant.title,
 		);
-		const hasCategoryTag = tidbit.textContent?.includes(
-			testData.restaurant.subcats![0].title,
-		);
-		const hasPriceScale = !!tidbit.querySelector('.price-scale');
+		const hasDescription =
+			testData.restaurant.description &&
+			tidbit.textContent?.includes(
+				testData.restaurant.description,
+			);
+		const hasCategoryTag =
+			testData.restaurant.subcats &&
+			tidbit.textContent?.includes(
+				testData.restaurant.subcats[0].title,
+			);
+		const hasRating = !!tidbit.querySelector('.rating');
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasCategoryTag).toBeTruthy();
-		expect(hasPriceScale).toBeTruthy();
+		expect(hasRating).toBeTruthy();
 	});
 
 	it('renders event data', () => {
@@ -68,12 +84,16 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.event.title,
 		);
-		const hasLocation = tidbit.textContent?.includes(
-			testData.event.venue!.title,
-		);
+		const hasDescription =
+			testData.event.description &&
+			tidbit.textContent?.includes(testData.event.description);
+		const hasLocation =
+			testData.event.venue &&
+			tidbit.textContent?.includes(testData.event.venue.title);
 		const hasDateRange = !!tidbit.querySelector('.tidbit-meta');
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
 		expect(hasDateRange).toBeTruthy();
 	});
@@ -93,11 +113,15 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.tour.title,
 		);
-		const hasTimeRange = tidbit.textContent?.includes(
-			testData.tour.time_range!,
-		);
+		const hasDescription =
+			testData.tour.description &&
+			tidbit.textContent?.includes(testData.tour.description);
+		const hasTimeRange =
+			testData.tour.time_range &&
+			tidbit.textContent?.includes(testData.tour.time_range);
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasTimeRange).toBeTruthy();
 	});
 
@@ -113,11 +137,15 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.trail.title,
 		);
+		const hasDescription =
+			testData.trail.description &&
+			tidbit.textContent?.includes(testData.trail.description);
 		const hasDifficulty = tidbit.textContent
 			?.toLowerCase()
 			.includes('moderate');
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasDifficulty).toBeTruthy();
 	});
 
@@ -133,11 +161,19 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.attraction.title,
 		);
-		const hasRegion = tidbit.textContent?.includes(
-			testData.attraction.region!.title,
-		);
+		const hasDescription =
+			testData.attraction.description &&
+			tidbit.textContent?.includes(
+				testData.attraction.description,
+			);
+		const hasRegion =
+			testData.attraction.region &&
+			tidbit.textContent?.includes(
+				testData.attraction.region.title,
+			);
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 	});
 
@@ -158,9 +194,9 @@ describe('Tidbit', () => {
 			.every((cat) => {
 				return tidbit.textContent?.includes(cat.title);
 			});
-		const hasDescription = tidbit.textContent?.includes(
-			testData.blog.teaser!,
-		);
+		const hasDescription =
+			testData.blog.teaser &&
+			tidbit.textContent?.includes(testData.blog.teaser);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
@@ -182,11 +218,15 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.offer.title,
 		);
+		const hasDescription =
+			testData.offer.description &&
+			tidbit.textContent?.includes(testData.offer.description);
 		const hasValidDate =
 			tidbit.textContent?.includes('Feb 13, 2023') &&
 			tidbit.textContent?.includes('Feb 15, 2023');
 
 		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
 		expect(hasValidDate).toBeTruthy();
 	});
 
@@ -202,35 +242,14 @@ describe('Tidbit', () => {
 		const hasTitle = tidbit.textContent?.includes(
 			testData.mediaGallery.title,
 		);
-		const hasDescription = tidbit.textContent?.includes(
-			testData.mediaGallery.description!,
-		);
-		const hasCredits = tidbit.textContent?.includes(
-			testData.mediaGallery.credit!,
-		);
+		const hasDescription =
+			testData.mediaGallery.description &&
+			tidbit.textContent?.includes(
+				testData.mediaGallery.description,
+			);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasDescription).toBeTruthy();
-		expect(hasCredits).toBeTruthy();
-	});
-
-	it('renders a sponsored tidbit', () => {
-		render(
-			<Tidbit
-				data={{
-					...testData.restaurant,
-					isDTN: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-tidbit'
-			/>,
-		);
-		const tidbit = screen.getByTestId('test-tidbit');
-		const hasSponsoredText = tidbit.textContent
-			?.toLowerCase()
-			.includes('sponsored');
-
-		expect(hasSponsoredText).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {

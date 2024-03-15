@@ -208,6 +208,7 @@ export const event: DataType = {
 	venue: {
 		id: 4,
 		title: 'Tucson Music Hall',
+		url: '/listing/tuscon-music-hall',
 	},
 	nextDate: '2023-02-13T21:00:41.525Z',
 	startDate: '2023-02-13T21:00:41.525Z',
@@ -313,6 +314,7 @@ export const offer: DataType = {
 		{
 			id: 20,
 			title: 'Applebees',
+			url: '/listing/applebees',
 		},
 	],
 	icon: 'water-arrow-down',
@@ -371,6 +373,7 @@ export const slide: DataType = {
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
 	icon: 'sprinkler',
+	subtitle: 'Subtitle',
 };
 
 export const mediaGallery: DataType = {

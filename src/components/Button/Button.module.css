@@ -179,7 +179,7 @@
 :where(.btn.btn-inherit, .link.btn-inherit) {
 	--bg-color: inherit;
 
-	display: inline;
+	display: inherit;
 	padding: 0;
 	margin: 0;
 	font: inherit;

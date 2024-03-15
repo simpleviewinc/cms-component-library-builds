@@ -14,6 +14,7 @@ export type CategoryMap = {
 export type CategoryType = {
 	id: number;
 	title: string;
+	url?: string;
 };
 
 export type VariantTypes =

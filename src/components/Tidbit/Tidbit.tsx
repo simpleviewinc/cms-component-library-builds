@@ -3,29 +3,47 @@ import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
 import { getVariantType } from '../../utils/utils';
-import styles from './Tidbit.module.css';
-import AccommodationTidbit from './variants/AccommodationTidbit';
+import LodgingTidbit from './variants/LodgingTidbit';
 import AttractionTidbit from './variants/AttractionTidbit';
 import BlogTidbit from './variants/BlogTidbit';
 import EventTidbit from './variants/EventTidbit';
-import MediaGalleryTidbit from './variants/MediaGalleryTidbit';
-import NavItemTidbit from './variants/NavItemTidbit';
 import OfferTidbit from './variants/OfferTidbit';
 import RestaurantTidbit from './variants/RestaurantTidbit';
-import SlideTidbit from './variants/SlideTidbit';
+import DefaultTidbit from './variants/DefaultTidbit';
 import TourTidbit from './variants/TourTidbit';
 import TrailTidbit from './variants/TrailTidbit';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tidbit.module.css';
 
 export type TidbitProps = {
+	/**
+	 * The object representing the data to display. Could be from a slide or a feed.
+	 */
 	data: DataTypes.DataType;
+	/**
+	 * An object with category IDs grouped into macro-categories.
+	 */
 	listingsCategoryMap: DataTypes.CategoryMap;
+	/**
+	 * Determines the heading tag associated with the title.
+	 */
 	heading?: HeadingType;
+	/**
+	 * Determines the the size of the Tidbit.
+	 */
+	sizeVariant?: 'sm' | 'md';
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
-	{ data, listingsCategoryMap, className = '', ...otherProps },
+	{
+		data,
+		listingsCategoryMap,
+		heading = 3,
+		sizeVariant = 'sm',
+		className = '',
+		...otherProps
+	},
 	ref,
 ) {
 	const dataType = getVariantType({
@@ -33,131 +51,74 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 		listingsCategoryMap,
 		primaryCategory: data.primary_cat,
 	});
+
 	const classes = getClasses({
 		classes: ['tidbit', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
+	const sharedProps = {
+		data,
+		sizeVariant,
+		heading,
+		className: classes,
+		ref,
+		...otherProps,
+	};
+
 	switch (dataType) {
 		case 'accommodation':
 			return (
-				<ErrorBoundary name='Accommodation Tidbit'>
-					<AccommodationTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+				<ErrorBoundary name='Lodging Tidbit'>
+					<LodgingTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
 				<ErrorBoundary name='Attraction Tidbit'>
-					<AttractionTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<AttractionTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
 				<ErrorBoundary name='Blog Tidbit'>
-					<BlogTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<BlogTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'event':
 			return (
 				<ErrorBoundary name='Event Tidbit'>
-					<EventTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
-				</ErrorBoundary>
-			);
-		case 'mediagallery':
-			return (
-				<ErrorBoundary name='Media Gallery Tidbit'>
-					<MediaGalleryTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
-				</ErrorBoundary>
-			);
-		case 'navItem':
-			return (
-				<ErrorBoundary name='Nav Item Tidbit'>
-					<NavItemTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<EventTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
 				<ErrorBoundary name='Offer Tidbit'>
-					<OfferTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<OfferTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
 				<ErrorBoundary name='Restaurant Tidbit'>
-					<RestaurantTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<RestaurantTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
 				<ErrorBoundary name='Tour Tidbit'>
-					<TourTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<TourTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
 				<ErrorBoundary name='Trail Tidbit'>
-					<TrailTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<TrailTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		default:
 			return (
 				<ErrorBoundary name='Slide Tidbit'>
-					<SlideTidbit
-						data={data}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<DefaultTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 	}
