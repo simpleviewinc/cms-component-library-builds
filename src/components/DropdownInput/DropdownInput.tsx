@@ -59,7 +59,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			placeholder,
 			defaultValue,
 			disabled,
-			isClearable = true,
+			isClearable = false,
 			className = '',
 			...args
 		},
