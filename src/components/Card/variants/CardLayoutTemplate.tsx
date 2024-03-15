@@ -9,7 +9,7 @@ import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
 import SlideMedia from '../../SlideMedia';
 import Sticker from '../../Sticker';
-import SVDate from '../../Date/Date';
+import DateComponent from '../../Date/DateComponent';
 import PhotoCredit from '../../PhotoCredit';
 import DifficultySticker from '../../DifficultySticker';
 import styles from '../Card.module.css';
@@ -93,7 +93,7 @@ const CardLayoutTemplate = forwardRef<
 						/>
 					)}
 					{stickerType === 'mini-date' && data.nextDate && (
-						<SVDate
+						<DateComponent
 							className={styles['date-box']}
 							variant='sticker'
 							date={new Date(data.nextDate)}
