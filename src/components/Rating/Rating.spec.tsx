@@ -137,17 +137,17 @@ describe('Rating', () => {
 		const ratingElement = screen.getByTestId('test-rating').querySelectorAll('.rating-icon svg');
 		expect(ratingElement.length).toBe(5);
 
-		expect(ratingElement[0]).toHaveAttribute('data-icon', 'circle');
-		expect(ratingElement[1]).toHaveAttribute('data-icon', 'circle');
-		expect(ratingElement[2]).toHaveAttribute('data-icon', 'circle-half-stroke');
-		expect(ratingElement[3]).toHaveAttribute('data-icon', 'circle');
-		expect(ratingElement[4]).toHaveAttribute('data-icon', 'circle');
+		expect(ratingElement[0]).toHaveAttribute('data-icon', 'circle'); // filled in
+		expect(ratingElement[1]).toHaveAttribute('data-icon', 'circle'); // filled in
+		expect(ratingElement[2]).toHaveAttribute('data-icon', 'circle-half-stroke'); // half filled
+		expect(ratingElement[3]).toHaveAttribute('data-icon', 'circle'); // empty
+		expect(ratingElement[4]).toHaveAttribute('data-icon', 'circle'); // empty
 
-		expect(ratingElement[0]).toHaveAttribute('data-prefix', 'fas');
-		expect(ratingElement[1]).toHaveAttribute('data-prefix', 'fas');
-		expect(ratingElement[2]).toHaveAttribute('data-prefix', 'far');
-		expect(ratingElement[3]).toHaveAttribute('data-prefix', 'far');
-		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far');
+		expect(ratingElement[0]).toHaveAttribute('data-prefix', 'fas'); // filled in - solid
+		expect(ratingElement[1]).toHaveAttribute('data-prefix', 'fas'); // filled in -solid
+		expect(ratingElement[2]).toHaveAttribute('data-prefix', 'far'); // half filled - regular
+		expect(ratingElement[3]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
 	});
 
 	it('should not have any testable a11y violations', async () => {
