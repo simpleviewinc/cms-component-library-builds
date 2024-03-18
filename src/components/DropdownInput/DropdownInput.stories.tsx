@@ -72,6 +72,7 @@ Dropdown.args = {
 	id: 'this-is-an-id',
 	hint: 'This is a hint',
 	placeholder: 'This is a placeholder',
+	isClearable: true,
 	disabled: false,
 };
 Dropdown.argTypes = {

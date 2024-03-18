@@ -3,7 +3,7 @@
 	--sticker-padding-inline: var(--space-3);
 	--sticker-padding-block: 0.188rem var(--space-05);
 	--sticker-gap: 0.375rem;
-	height: var(--space-6);
+	height: var(--icon-height-override, var(--space-6));
 }
 
 :where(.difficulty-sticker :global(.sticker span)) {

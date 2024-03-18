@@ -36,11 +36,11 @@ export type ButtonProps = {
 	 */
 	variant?: keyof typeof LinkButtonStyleVariants;
 	/**
-	 * Takes an HTML element or React Element that renders out an icon and prepends it to the `children`.
+	 * Font Awesome icon to be used as the start icon.
 	 */
 	startIcon?: IconProps;
 	/**
-	 * Takes an HTML element or React Element that renders out an icon and appends it to the `children`.
+	 * Font Awesome icon to be used as the end icon.
 	 */
 	endIcon?: IconProps;
 	/**
@@ -56,6 +56,8 @@ export type ButtonProps = {
 
 /**
  * The button component is used to trigger an action or event where the primary intention is not navigation.
+ *
+ * The `startIcon` and `endIcon` properties accept a `name` and `appearance`, see [Font Awesome](https://fontawesome.com/v6/search) for all available icons.
  */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	function Button(

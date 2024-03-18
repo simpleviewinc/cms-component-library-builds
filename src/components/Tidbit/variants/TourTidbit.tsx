@@ -1,20 +1,20 @@
 import React, { forwardRef } from 'react';
-import { DataType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
-import { WrapLink } from '../../Link';
+import TidbitLayoutTemplate, {
+	TidbitLayoutTemplateProps,
+} from './TidbitLayoutTemplate';
+import Icon from '../../Icon';
 import styles from '../Tidbit.module.css';
 
-export type TourTidbitProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const TourTidbit = forwardRef<HTMLElement, TourTidbitProps>(
+const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function TourTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -22,50 +22,27 @@ const TourTidbit = forwardRef<HTMLElement, TourTidbitProps>(
 			cssModules: [styles],
 		});
 
+		const metaTextBody = data.time_range && (
+			<span className={styles['tidbit-time-range']}>
+				<Icon
+					appearance='regular'
+					iconSize='sm'
+					name='clock'
+				/>
+				<span>{data.time_range}</span>
+			</span>
+		);
+
 		return (
-			<article
+			<TidbitLayoutTemplate
 				className={classes}
+				data={data}
+				heading={heading}
+				metaTextBody={metaTextBody}
+				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles['tidbit-sponsored']}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				{!!data.time_range && (
-					<Text
-						as='span'
-						variant='slideMeta'
-						className={styles['tidbit-meta']}
-					>
-						{data.time_range}
-					</Text>
-				)}
-
-				<Text
-					className={styles['tidbit-primary']}
-					as={`h${heading}`}
-					variant={`heading${heading}`}
-				>
-					<WrapLink link={data.link}>{data.title}</WrapLink>
-				</Text>
-
-				{!!data.description && (
-					<Text
-						as='p'
-						variant='slideBody'
-						className={styles['tidbit-description']}
-					>
-						{data.description}
-					</Text>
-				)}
-			</article>
+			/>
 		);
 	},
 );

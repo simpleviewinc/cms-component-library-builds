@@ -10,31 +10,159 @@
 	text-decoration: inherit;
 }
 
+:where(.date-sticker-vertical),
+:where(.date-sticker-horizontal),
 :where(.date-sticker) {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: end;
-	gap: var(--space-05);
-	padding-block: var(--date-sticker-padding-block-override, 6px);
-	padding-inline: var(--date-sticker-padding-inline-override, 8px);
-	inline-size: var(--date-sticker-inline-size-override, 54px);
-	block-size: var(--date-sticker-block-size-override, 54px);
 	color: var(--date-sticker-text-color-override, var(--base-white));
-	text-align: center;
 	background: var(--date-sticker-bg-color-override, var(--brand-700));
-	border-radius: var(--date-sticker-border-radius-override, 4px);
 	pointer-events: none;
 }
 
-:where(.date-day) {
-	font-weight: var(--font-weight-semibold);
-	font-size: var(--font-size-display-xs);
+:where(.date-sticker-vertical),
+:where(.date-sticker) {
+	display: grid;
+	grid-area: 1 / 1 / 2 / 1;
+	align-items: center;
+	justify-items: center;
+}
+
+:where(.date-sticker-vertical) {
+	height: 100%;
+	width: 43px;
+}
+
+:where(.date-sticker-vertical.lg) {
+	width: 68px;
+}
+
+:where(.date-sticker-horizontal) {
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	width: 100%;
+	height: 36px;
+}
+
+:where(.date-sticker-horizontal.md) {
+	height: 38px;
+}
+
+:where(.date-sticker.sm) {
+	padding-block: var(--date-sticker-padding-block-top-override, 6px)
+		var(--date-sticker-padding-bottom-block-override, 4px);
+	padding-inline: var(--date-sticker-padding-inline-override, 8px);
+	inline-size: var(--date-sticker-inline-size-override, 54px);
+	block-size: var(--date-sticker-block-size-override, 54px);
+	border-radius: var(--date-sticker-border-radius-override, 8px);
+}
+
+:where(.date-sticker.md) {
+	padding-block: var(--date-sticker-padding-block-top-override, 8px)
+		var(--date-sticker-padding-bottom-block-override, 4px);
+	padding-inline: var(--date-sticker-padding-inline-override, 8px);
+	inline-size: var(--date-sticker-inline-size-override, 75px);
+	block-size: var(--date-sticker-block-size-override, 75px);
+	border-radius: var(--date-sticker-border-radius-override, 12px);
+}
+
+:where(.date-sticker.lg) {
+	padding-block: var(--date-sticker-padding-block-top-override, 8px)
+		var(--date-sticker-padding-bottom-block-override, 4px);
+	padding-inline: var(--date-sticker-padding-inline-override, 8px);
+	inline-size: var(--date-sticker-inline-size-override, 86px);
+	block-size: var(--date-sticker-block-size-override, 86px);
+	border-radius: var(--date-sticker-border-radius-override, 12px);
+}
+
+:where(.date-sticker-vertical .date-month),
+:where(.date-sticker .date-month) {
+	align-self: end;
 	line-height: 1;
 }
 
-:where(.date-month) {
-	font-weight: var(--font-weight-semibold);
-	font-size: var(--font-size-text-xs);
+:where(.date-sticker-vertical .date-day),
+:where(.date-sticker .date-day) {
+	align-self: start;
 	line-height: 1;
+}
+
+:where(.date-sticker.sm .date-month) {
+	font-size: var(--font-size-text-xs);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-xs);
+}
+
+:where(.date-sticker.sm .date-day) {
+	font-size: var(--font-size-display-xs);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-display-xs);
+}
+
+:where(.date-sticker.md .date-month) {
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-sm);
+}
+
+:where(.date-sticker.md .date-day) {
+	font-size: var(--font-size-display-md);
+	font-weight: var(--font-weight-bold);
+	letter-spacing: var(--font-letterspacing-display-md);
+}
+
+:where(.date-sticker.lg .date-month) {
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-sm);
+}
+
+:where(.date-sticker.lg .date-day) {
+	font-size: var(--font-size-display-md);
+	font-weight: var(--font-weight-bold);
+	letter-spacing: var(--font-letterspacing-display-md);
+}
+
+:where(.date-sticker-vertical.sm .date-month) {
+	font-size: var(--font-size-text-xs);
+	font-weight: var(--font-weight-medium);
+	letter-spacing: var(--font-letterspacing-text-xs);
+	padding-bottom: 1px;
+	margin-top: -1px;
+}
+
+:where(.date-sticker-vertical.sm .date-day) {
+	font-size: var(--font-size-text-xl);
+	font-weight: var(--font-weight-bold);
+	letter-spacing: var(--font-letterspacing-text-xl);
+	margin-top: -1px;
+}
+
+:where(.date-sticker-vertical.lg .date-month) {
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-sm);
+	padding-bottom: var(--space-1);
+}
+
+:where(.date-sticker-vertical.lg .date-day) {
+	font-size: var(--font-size-display-sm);
+	font-weight: var(--font-weight-bold);
+	letter-spacing: var(--font-letterspacing-display-sm);
+	margin-top: -1px;
+}
+
+:where(.date-sticker-horizontal.sm .date-month),
+:where(.date-sticker-horizontal.sm .space),
+:where(.date-sticker-horizontal.sm .date-day) {
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-md);
+}
+
+:where(.date-sticker-horizontal.md .date-month),
+:where(.date-sticker-horizontal.md .space),
+:where(.date-sticker-horizontal.md .date-day) {
+	font-size: var(--font-size-text-lg);
+	font-weight: var(--font-weight-semibold);
+	letter-spacing: var(--font-letterspacing-text-lg);
 }

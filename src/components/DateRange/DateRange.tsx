@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import styles from './DateRange.module.css';
-import Date from '../Date';
+import DateComponent from '../Date';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type DateRangeProps = {
@@ -68,7 +68,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 			children = (
 				<>
 					<span className='date-prefix'>{endDatePrefix}</span>
-					<Date
+					<DateComponent
 						date={endDate}
 						format={format}
 						variant='inherit'
@@ -84,7 +84,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 					<span className='date-prefix'>
 						{startDatePrefix}
 					</span>
-					<Date
+					<DateComponent
 						date={startDate}
 						format={format}
 						variant='inherit'
@@ -96,7 +96,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 		if (startDate && endDate) {
 			children = (
 				<>
-					<Date
+					<DateComponent
 						date={startDate}
 						format={format}
 						variant='inherit'
@@ -105,7 +105,7 @@ const DateRange = forwardRef<HTMLSpanElement, DateRangeProps>(
 						<span className='sr-only'>through</span>
 					)}
 					<span className='separator'>{separator}</span>
-					<Date
+					<DateComponent
 						date={endDate}
 						format={format}
 						variant='inherit'

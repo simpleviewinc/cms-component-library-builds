@@ -145,7 +145,7 @@
 	pointer-events: none;
 }
 
-:where(.card :global(.sticker)) {
+:where(.card.card-media-gallery :global(.sticker)) {
 	--sticker-padding-inline: var(--space-2);
 }
 
