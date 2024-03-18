@@ -34,7 +34,13 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				{hasDetailList && (
 					<>
 						{!!data.listings?.length && (
-							<WrapLink link={data.listings[0].url ? { url: data.listings[0].url } : undefined}>
+							<WrapLink
+								link={
+									data.listings[0].url
+										? { url: data.listings[0].url }
+										: undefined
+								}
+							>
 								<Text
 									className={styles['listing-title']}
 									variant='textSm'

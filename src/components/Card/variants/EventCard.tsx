@@ -32,7 +32,13 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				{hasDetailList && (
 					<>
 						{!!data.venue && (
-							<WrapLink link={data.venue.url ? { url: data.venue.url } : undefined}>
+							<WrapLink
+								link={
+									data.venue.url
+										? { url: data.venue.url }
+										: undefined
+								}
+							>
 								<Text
 									className={styles.venue}
 									variant='textSm'
