@@ -8,7 +8,17 @@ import TripAdvisorIconWhite from './TripAdvisorIconWhite';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Rating.module.css';
 
-export type RatingType = 0.5 | 1 | 1.5 | 2 | 2.5 | 3 | 3.5 | 4 | 4.5 | 5;
+export type RatingType =
+	| 0.5
+	| 1
+	| 1.5
+	| 2
+	| 2.5
+	| 3
+	| 3.5
+	| 4
+	| 4.5
+	| 5;
 
 export type RatingProps = {
 	/**
@@ -45,87 +55,133 @@ export type RatingProps = {
 /**
  * The Rating component returns a simple `<div>` tag with five icons in a row. The specified rating determines how many icons are filled.
  */
-const Rating = forwardRef<HTMLDivElement, RatingProps>(
-	function Rating(
-		{
-			rating,
-			ratingType = 'tripAdvisor',
-			colorVariant = 'black',
-			totalRatings = undefined,
-			ratingLink,
-			customIconShape,
-			customLeadingImage,
-			className = '',
-			...props
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['rating', ratingType, colorVariant, customIconShape === 'star' ? 'star' : 'circle', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const fullRatings = Math.floor(rating);
-		const remainingEmptyRatings = Math.max(0, 5 - Math.ceil(rating));
-		const hasHalfRating = rating % 1 !== 0;
-    const iconShape = ratingType === 'tripAdvisor' || (ratingType === 'custom' && customIconShape === 'circle') ? 'circle' : 'star';
-
-		const renderStars = () => {
-			const ratings = [];
-			const guid = Date.now();
-			const sharedIconProps: Partial<IconProps> = {
-				iconSize: ratingType === 'viator' ? 'md' : 'sm',
-				widthType: 'inherit',
-				className: styles['rating-icon']
-			};
-			for (let i = 0; i < fullRatings; i++) {
-				ratings.push(
-					<Icon name={iconShape} appearance='solid' key={`${guid}-${i}`} {...sharedIconProps} />
-				);
-			}
-			if (hasHalfRating) {
-				ratings.push(
-					<Icon name={`${iconShape}-half-stroke`} appearance='regular' key={`${guid}-half`} {...sharedIconProps} />
-				);
-			}
-			for (let i = 0; i < remainingEmptyRatings; i++) {
-				ratings.push(
-					<Icon name={iconShape} appearance='regular' key={`${guid}-${i}-empty`} {...sharedIconProps} />
-				);
-			}
-			return ratings;
-		};
-
-		const showCustomLeadingImage = (ratingType === 'custom' && customLeadingImage !== undefined);
-		const showTotalRating = Boolean(ratingType !== 'tripAdvisor' && (totalRatings && totalRatings > 0));
-
-		let ariaLabel = `${rating} rating`;
-		if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
-		if (ratingType === 'viator') ariaLabel += ' with Viator';
-
-		return (
-			<ErrorBoundary name='Rating'>
-				<div
-					ref={ref}
-					className={classes}
-					{...props}
-					>
-					<WrapLink
-						className={styles.rating}
-						aria-label={ariaLabel}
-						link={ratingLink ? ({
-							url: ratingLink,
-							target: '_blank',
-						}) : undefined}
-					>
-						{ratingType === 'tripAdvisor' && (<span>{colorVariant === 'black' ? <TripAdvisorIconBlack /> : <TripAdvisorIconWhite />}</span>)}
-						{showCustomLeadingImage && customLeadingImage}
-						<span className={styles['rating-icons']}>{renderStars()}</span>
-						{showTotalRating && <span className={styles['total-ratings']}>{totalRatings?.toLocaleString()}</span>}
-					</WrapLink>
-				</div>
-			</ErrorBoundary>
-		);
+const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
+	{
+		rating,
+		ratingType = 'tripAdvisor',
+		colorVariant = 'black',
+		totalRatings = undefined,
+		ratingLink,
+		customIconShape,
+		customLeadingImage,
+		className = '',
+		...props
 	},
-);
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'rating',
+			ratingType,
+			colorVariant,
+			customIconShape === 'star' ? 'star' : 'circle',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const fullRatings = Math.floor(rating);
+	const remainingEmptyRatings = Math.max(0, 5 - Math.ceil(rating));
+	const hasHalfRating = rating % 1 !== 0;
+	const iconShape =
+		ratingType === 'tripAdvisor' ||
+		(ratingType === 'custom' && customIconShape === 'circle')
+			? 'circle'
+			: 'star';
+
+	const renderStars = () => {
+		const ratings = [];
+		const guid = Date.now();
+		const sharedIconProps: Partial<IconProps> = {
+			iconSize: ratingType === 'viator' ? 'md' : 'sm',
+			widthType: 'inherit',
+			className: styles['rating-icon'],
+		};
+		for (let i = 0; i < fullRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance='solid'
+					key={`${guid}-${i}`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		if (hasHalfRating) {
+			ratings.push(
+				<Icon
+					name={`${iconShape}-half-stroke`}
+					appearance='regular'
+					key={`${guid}-half`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		for (let i = 0; i < remainingEmptyRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance='regular'
+					key={`${guid}-${i}-empty`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		return ratings;
+	};
+
+	const showCustomLeadingImage =
+		ratingType === 'custom' && customLeadingImage !== undefined;
+	const showTotalRating = Boolean(
+		ratingType !== 'tripAdvisor' &&
+			totalRatings &&
+			totalRatings > 0,
+	);
+
+	let ariaLabel = `${rating} rating`;
+	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
+	if (ratingType === 'viator') ariaLabel += ' with Viator';
+
+	return (
+		<ErrorBoundary name='Rating'>
+			<div
+				ref={ref}
+				className={classes}
+				{...props}
+			>
+				<WrapLink
+					className={styles.rating}
+					aria-label={ariaLabel}
+					link={
+						ratingLink
+							? {
+									url: ratingLink,
+									target: '_blank',
+							  }
+							: undefined
+					}
+				>
+					{ratingType === 'tripAdvisor' && (
+						<span>
+							{colorVariant === 'black' ? (
+								<TripAdvisorIconBlack />
+							) : (
+								<TripAdvisorIconWhite />
+							)}
+						</span>
+					)}
+					{showCustomLeadingImage && customLeadingImage}
+					<span className={styles['rating-icons']}>
+						{renderStars()}
+					</span>
+					{showTotalRating && (
+						<span className={styles['total-ratings']}>
+							{totalRatings?.toLocaleString()}
+						</span>
+					)}
+				</WrapLink>
+			</div>
+		</ErrorBoundary>
+	);
+});
 
 export default Rating;

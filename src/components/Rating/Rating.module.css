@@ -13,7 +13,7 @@
 	color: var(--gray-600);
 }
 
-:where(.rating.white){
+:where(.rating.white) {
 	color: var(--base-white);
 }
 

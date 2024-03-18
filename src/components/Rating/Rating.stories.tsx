@@ -7,9 +7,7 @@ export default {
 	component: Rating,
 } as Meta<typeof Rating>;
 
-const Template: StoryFn<typeof Rating> = (args) => (
-	<Rating {...args} />
-);
+const Template: StoryFn<typeof Rating> = (args) => <Rating {...args} />;
 
 export const Standard = Template.bind({});
 Standard.args = {
@@ -17,7 +15,7 @@ Standard.args = {
 	ratingType: 'tripAdvisor',
 	colorVariant: 'black',
 	totalRatings: 2725,
-	ratingLink: 'http://simpleviewinc.com'
+	ratingLink: 'http://simpleviewinc.com',
 };
 
 export const Custom = Template.bind({});
@@ -28,5 +26,14 @@ Custom.args = {
 	totalRatings: 2024,
 	ratingLink: 'http://simpleviewinc.com',
 	customIconShape: 'circle',
-	customLeadingImage: <div style={{ height: '20px', aspectRatio: '300/42', backgroundImage: "url('https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg')" }}/>
+	customLeadingImage: (
+		<div
+			style={{
+				height: '20px',
+				aspectRatio: '300/42',
+				backgroundImage:
+					"url('https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg')",
+			}}
+		/>
+	),
 };
