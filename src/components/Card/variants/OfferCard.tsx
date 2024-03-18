@@ -5,6 +5,7 @@ import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import OfferDateValid from '../../OfferDateValid';
+import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
 
 const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
@@ -33,13 +34,15 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				{hasDetailList && (
 					<>
 						{!!data.listings?.length && (
-							<Text
-								className={styles['listing-title']}
-								variant='textSm'
-								weight='medium'
-							>
-								{data.listings[0].title}
-							</Text>
+							<WrapLink link={data.listings[0].url ? { url: data.listings[0].url } : undefined}>
+								<Text
+									className={styles['listing-title']}
+									variant='textSm'
+									weight='medium'
+								>
+									{data.listings[0].title}
+								</Text>
+							</WrapLink>
 						)}
 						{(!!data.startDate || !!data.endDate) && (
 							<Text

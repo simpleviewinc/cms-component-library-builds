@@ -5,6 +5,7 @@ import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import DateRange from '../../DateRange';
+import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
 
 const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
@@ -31,13 +32,15 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				{hasDetailList && (
 					<>
 						{!!data.venue && (
-							<Text
-								className={styles.venue}
-								variant='textSm'
-								weight='medium'
-							>
-								{data.venue.title}
-							</Text>
+							<WrapLink link={data.venue.url ? { url: data.venue.url } : undefined}>
+								<Text
+									className={styles.venue}
+									variant='textSm'
+									weight='medium'
+								>
+									{data.venue.title}
+								</Text>
+							</WrapLink>
 						)}
 						{(!!data.startDate || !!data.endDate) && (
 							<Text
