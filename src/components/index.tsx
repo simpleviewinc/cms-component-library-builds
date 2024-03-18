@@ -7,6 +7,9 @@
 
 export * from './Accordion';
 
+export { default as AmenityLabel } from './AmenityLabel';
+export * from './AmenityLabel';
+
 export { default as ActiveSlideIndicator } from './Pagination/ActiveSlideIndicator';
 export * from './Pagination/ActiveSlideIndicator';
 
