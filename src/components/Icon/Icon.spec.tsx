@@ -26,11 +26,11 @@ describe('Icon', () => {
 		).toBeTruthy();
 	});
 
-	it('renders a sharp icon', () => {
+	it('renders a sharp light icon', () => {
 		// Arrange
 		const options: IconProps = {
 			name: 'game-console-handheld',
-			appearance: 'sharp',
+			appearance: 'sharp-light',
 		};
 		// Act
 		render(
@@ -43,7 +43,67 @@ describe('Icon', () => {
 		expect(
 			screen
 				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') === IconPrefixes.sharp,
+				.getAttribute('data-prefix') === IconPrefixes['sharp-light'],
+		).toBeTruthy();
+	});
+	it('renders a sharp solid icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'sharp-solid',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-sharp'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-sharp')
+				.getAttribute('data-prefix') === IconPrefixes['sharp-solid'],
+		).toBeTruthy();
+	});
+	it('renders a sharp regular icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'sharp-regular',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-sharp'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-sharp')
+				.getAttribute('data-prefix') === IconPrefixes['sharp-regular'],
+		).toBeTruthy();
+	});
+	it('renders a sharp thin icon', () => {
+		// Arrange
+		const options: IconProps = {
+			name: 'game-console-handheld',
+			appearance: 'sharp-thin',
+		};
+		// Act
+		render(
+			<Icon
+				{...options}
+				data-testid='icon-sharp'
+			/>,
+		);
+		// Assert
+		expect(
+			screen
+				.getByTestId('icon-sharp')
+				.getAttribute('data-prefix') === IconPrefixes['sharp-thin'],
 		).toBeTruthy();
 	});
 

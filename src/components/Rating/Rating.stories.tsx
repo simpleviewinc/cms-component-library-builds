@@ -1,6 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Rating from './Rating';
+import DemoSvg from './DemoSvg';
 
 export default {
 	title: 'System Assets/Rating',
@@ -26,14 +27,5 @@ Custom.args = {
 	totalRatings: 2024,
 	ratingLink: 'http://simpleviewinc.com',
 	customIconShape: 'circle',
-	customLeadingImage: (
-		<div
-			style={{
-				height: '20px',
-				aspectRatio: '300/42',
-				backgroundImage:
-					"url('https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg')",
-			}}
-		/>
-	),
+	customLeadingImage: <DemoSvg />
 };

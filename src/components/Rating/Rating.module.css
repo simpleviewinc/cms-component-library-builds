@@ -22,7 +22,7 @@
 	color: var(--base-white);
 }
 
-:where(.rating.star :global(.btn-inherit)),
+:where(.rating.custom.star :global(.btn-inherit)),
 :where(.rating.viator :global(.btn-inherit)) {
 	gap: 6px;
 }
@@ -45,7 +45,7 @@
 	gap: var(--space-05);
 }
 
-:where(.rating.star .rating-icons),
+:where(.rating.custom.star .rating-icons),
 :where(.rating.viator .rating-icons) {
 	gap: 0;
 }
