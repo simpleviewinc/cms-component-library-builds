@@ -88,31 +88,56 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			? 'star'
 			: 'circle';
 
-		const renderStars = () => {
-			const ratings = [];
-			const guid = Date.now();
-			const sharedIconProps: Partial<IconProps> = {
-				iconSize: iconShape === 'star' ? 'md' : 'sm',
-				widthType: 'inherit',
-				className: styles['rating-icon']
-			};
-			for (let i = 0; i < fullRatings; i++) {
-				ratings.push(
-					<Icon name={iconShape} appearance={iconShape === 'star' ? 'sharp-solid' : 'solid'} key={`${guid}-${i}`} {...sharedIconProps} />
-				);
-			}
-			if (hasHalfRating) {
-				ratings.push(
-					<Icon name={`${iconShape}-half-stroke`} appearance={iconShape === 'star' ? 'sharp-regular' : 'regular'} key={`${guid}-half`} {...sharedIconProps} />
-				);
-			}
-			for (let i = 0; i < remainingEmptyRatings; i++) {
-				ratings.push(
-					<Icon name={iconShape} appearance={iconShape === 'star' ? 'sharp-regular' : 'regular'} key={`${guid}-${i}-empty`} {...sharedIconProps} />
-				);
-			}
-			return ratings;
+	const renderStars = () => {
+		const ratings = [];
+		const guid = Date.now();
+		const sharedIconProps: Partial<IconProps> = {
+			iconSize: iconShape === 'star' ? 'md' : 'sm',
+			widthType: 'inherit',
+			className: styles['rating-icon'],
 		};
+		for (let i = 0; i < fullRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance={
+						iconShape === 'star' ? 'sharp-solid' : 'solid'
+					}
+					key={`${guid}-${i}`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		if (hasHalfRating) {
+			ratings.push(
+				<Icon
+					name={`${iconShape}-half-stroke`}
+					appearance={
+						iconShape === 'star'
+							? 'sharp-regular'
+							: 'regular'
+					}
+					key={`${guid}-half`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		for (let i = 0; i < remainingEmptyRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance={
+						iconShape === 'star'
+							? 'sharp-regular'
+							: 'regular'
+					}
+					key={`${guid}-${i}-empty`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		return ratings;
+	};
 
 	const showCustomLeadingImage =
 		ratingType === 'custom' && customLeadingImage !== undefined;

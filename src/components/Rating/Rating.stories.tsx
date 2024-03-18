@@ -27,5 +27,5 @@ Custom.args = {
 	totalRatings: 2024,
 	ratingLink: 'http://simpleviewinc.com',
 	customIconShape: 'circle',
-	customLeadingImage: <DemoSvg />
+	customLeadingImage: <DemoSvg />,
 };

@@ -43,7 +43,8 @@ describe('Icon', () => {
 		expect(
 			screen
 				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') === IconPrefixes['sharp-light'],
+				.getAttribute('data-prefix') ===
+				IconPrefixes['sharp-light'],
 		).toBeTruthy();
 	});
 	it('renders a sharp solid icon', () => {
@@ -63,7 +64,8 @@ describe('Icon', () => {
 		expect(
 			screen
 				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') === IconPrefixes['sharp-solid'],
+				.getAttribute('data-prefix') ===
+				IconPrefixes['sharp-solid'],
 		).toBeTruthy();
 	});
 	it('renders a sharp regular icon', () => {
@@ -83,7 +85,8 @@ describe('Icon', () => {
 		expect(
 			screen
 				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') === IconPrefixes['sharp-regular'],
+				.getAttribute('data-prefix') ===
+				IconPrefixes['sharp-regular'],
 		).toBeTruthy();
 	});
 	it('renders a sharp thin icon', () => {
@@ -103,7 +106,8 @@ describe('Icon', () => {
 		expect(
 			screen
 				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') === IconPrefixes['sharp-thin'],
+				.getAttribute('data-prefix') ===
+				IconPrefixes['sharp-thin'],
 		).toBeTruthy();
 	});
 
