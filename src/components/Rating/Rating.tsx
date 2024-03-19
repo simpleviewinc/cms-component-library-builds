@@ -155,12 +155,13 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		<ErrorBoundary name='Rating'>
 			<div
 				ref={ref}
+				role={ratingLink ? 'div' : 'note'}
+				aria-label={ratingLink ? undefined : ariaLabel}
 				className={classes}
 				{...props}
 			>
 				<WrapLink
 					className={styles.rating}
-					role={ratingLink ? 'link' : 'note'}
 					aria-label={ariaLabel}
 					link={
 						ratingLink

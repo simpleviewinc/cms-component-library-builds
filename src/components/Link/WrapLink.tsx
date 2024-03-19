@@ -43,7 +43,6 @@ const WrapLink = ({
 	return (
 		<span
 			className={className}
-			aria-label={ariaLabel || undefined}
 			{...sanitizedArgs}
 		>
 			{children}
