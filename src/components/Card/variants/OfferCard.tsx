@@ -35,7 +35,9 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 					<>
 						{!!data.listings?.length && (
 							<WrapLink
-							className={styles['listing-title-wrapper']}
+								className={
+									styles['listing-title-wrapper']
+								}
 								link={
 									data.listings[0].url
 										? { url: data.listings[0].url }
