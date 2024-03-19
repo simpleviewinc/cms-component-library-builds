@@ -33,6 +33,7 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 					<>
 						{!!data.venue && (
 							<WrapLink
+							className={styles['venue-wrapper']}
 								link={
 									data.venue.url
 										? { url: data.venue.url }

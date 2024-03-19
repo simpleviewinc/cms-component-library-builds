@@ -184,4 +184,14 @@
 	:where(.card:hover .card-title) {
 		text-decoration: underline;
 	}
+
+	:where(.card.card-offer a.listing-title-wrapper:hover .listing-title),
+	:where(.card.card-event a.venue-wrapper:hover .venue) {
+		text-decoration: underline;
+	}
+
+	:where(.card.card-offer:hover :has(a.listing-title-wrapper:hover) .card-title),
+	:where(.card.card-event:hover :has(a.venue-wrapper:hover) .card-title) {
+		text-decoration: none;
+	}
 }
