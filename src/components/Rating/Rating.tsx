@@ -158,7 +158,9 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 				className={classes}
 				{...props}
 			>
-				{!ratingLink && (<span className='sr-only'>{ariaLabel}</span>)}
+				{!ratingLink && (
+					<span className='sr-only'>{ariaLabel}</span>
+				)}
 				<WrapLink
 					className={styles.rating}
 					aria-label={ariaLabel}
