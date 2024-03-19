@@ -125,3 +125,65 @@ FocusRing.parameters = {
 		hideNoControlsWarning: true,
 	},
 };
+
+export const UtilityClasses = ({
+	className = 'focus-visible-ring-brand',
+}: {
+	className: string;
+}) => {
+	return (
+		<>
+			<p>
+				These are utility classes that can be used to add focus
+				rings to any interactive element, using the
+				`focus-visible` selector.
+			</p>
+			<br />
+			<div
+				style={{
+					backgroundColor: 'var(--gray-300)',
+					display: 'inline-block',
+					padding: 'var(--space-4)',
+				}}
+			>
+				<button
+					style={{
+						borderRadius: 'var(--radius-xl)',
+						padding: 'var(--space-4)',
+						backgroundColor: 'var(--gray-600)',
+						color: 'var(--base-white)',
+						width: 300,
+						textAlign: 'center',
+					}}
+					className={className}
+				>
+					.{className}
+				</button>
+			</div>
+		</>
+	);
+};
+UtilityClasses.args = {
+	className: 'focus-visible-ring-brand',
+};
+UtilityClasses.argTypes = {
+	className: {
+		options: [
+			'focus-visible-ring-brand',
+			'focus-visible-ring-brand-white',
+			'focus-visible-ring-gray',
+			'focus-visible-ring-white',
+			'focus-visible-ring-error',
+		],
+		control: {
+			type: 'select',
+			labels: {
+				Brand: 'focus-visible-ring-brand',
+				BrandWhite: 'focus-visible-ring-brand-white',
+				Gray: 'focus-visible-ring-gray',
+				White: 'focus-visible-ring-white',
+				Error: 'focus-visible-ring-error',
+			},
+		},
+	},
+};
