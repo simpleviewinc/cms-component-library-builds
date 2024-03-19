@@ -43,7 +43,15 @@ describe('AmenityLabel', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<AmenityLabel />);
+		const { container } = render(
+			<AmenityLabel
+				title='title'
+				icon={{
+					name: 'paw',
+					appearance: 'solid',
+				}}
+			/>,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

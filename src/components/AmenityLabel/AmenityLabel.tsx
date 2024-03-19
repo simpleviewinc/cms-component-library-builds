@@ -10,6 +10,14 @@ export type AmenityLabelSizes = 'sm' | 'lg';
 
 export type AmenityLabelProps = {
 	/**
+	 * The title of the amenity
+	 */
+	title: string;
+	/**
+	 * The icon to display
+	 */
+	icon?: IconProps;
+	/**
 	 * The size variant of the amenity label
 	 */
 	size?: AmenityLabelSizes;
@@ -17,14 +25,6 @@ export type AmenityLabelProps = {
 	 * Aria label attribute for screen readers
 	 */
 	'aria-label'?: string;
-	/**
-	 * The title of the amenity
-	 */
-	title?: string;
-	/**
-	 * The icon to display
-	 */
-	icon?: IconProps;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -52,6 +52,20 @@ const AmenityLabel = forwardRef<HTMLDivElement, AmenityLabelProps>(
 		const ariaLabel = args?.['aria-label'] || 'Amenity';
 		const sanitizedArgs = { ...args };
 		delete sanitizedArgs['aria-label'];
+
+		if (!title) {
+			if (
+				typeof process !== 'undefined' &&
+				process?.env?.NODE_ENV !== 'production'
+			) {
+				// eslint-disable-next-line no-console
+				console.error(
+					'`title` prop is required for `AmenityLabel`',
+				);
+			}
+
+			return null;
+		}
 
 		return (
 			<ErrorBoundary name='AmenityLabel'>

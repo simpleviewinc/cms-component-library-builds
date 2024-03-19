@@ -15,15 +15,18 @@ const Template: StoryFn<typeof AmenityLabel> = (
 
 export const WithIcon = Template.bind({});
 WithIcon.args = {
-	size: 'sm',
 	title: 'Amenity Label',
 	icon: {
 		name: 'paw',
 		appearance: 'solid',
 	},
+	size: 'sm',
 	'aria-label': 'Amenity',
 };
 WithIcon.argTypes = {
+	title: {
+		type: { name: 'string', required: true },
+	},
 	'aria-label': {
 		table: {
 			defaultValue: { summary: 'Amenity' },
@@ -33,11 +36,14 @@ WithIcon.argTypes = {
 
 export const TextOnly = Template.bind({});
 TextOnly.args = {
-	size: 'sm',
 	title: 'Amenity Label',
+	size: 'sm',
 	'aria-label': 'Amenity',
 };
 TextOnly.argTypes = {
+	title: {
+		type: { name: 'string', required: true },
+	},
 	'aria-label': {
 		table: {
 			defaultValue: { summary: 'Amenity' },
