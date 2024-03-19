@@ -29,8 +29,6 @@
 	--gray-800: #182230;
 	--gray-900: #101828;
 	--gray-950: #0c111d;
-	--gray-400-opacity-14: #98a2b324;
-	--gray-400-opacity-20: #99a2b333;
 
 	--brand-25: #fcfaff;
 	--brand-50: #f9f5ff;
@@ -44,7 +42,6 @@
 	--brand-800: #53389e;
 	--brand-900: #42307d;
 	--brand-950: #2c1c5f;
-	--brand-500-opacity-24: #9e77ed3d;
 
 	--error-25: #fffbfa;
 	--error-50: #fef3f2;
@@ -58,7 +55,6 @@
 	--error-800: #912018;
 	--error-900: #7a271a;
 	--error-950: #55160c;
-	--error-500-opacity-24: #f044383d;
 
 	--warning-25: #fffcf5;
 	--warning-50: #fffaeb;
@@ -283,10 +279,14 @@
 		1px 1px 0px rgba(var(--textshadow-color), 0.05);
 
 	/* FOCUS */
-	--ring-brand: 4px solid var(--brand-500-opacity-24);
-	--ring-gray: 4px solid var(--gray-400-opacity-14);
-	--ring-gray-secondary: 4px solid var(--gray-400-opacity-20);
-	--ring-error: 4px solid var(--error-500-opacity-24);
+	--ring-brand: 4px solid var(--brand-500);
+	--ring-brand-white: 4px solid var(--brand-500);
+	--ring-brand-white-outline-offset: 2px;
+	--ring-brand-white-box-shadow: 0px 0px 0px 2px var(--base-white);
+	--ring-gray: 4px solid var(--gray-400);
+	--ring-white: 4px solid var(--base-white);
+	--ring-error: 4px solid
+		color-mix(in srgb, var(--error-500), transparent 76%);
 
 	/* BLUR */
 	--backdrop-blur-sm: blur(4px);
@@ -307,4 +307,21 @@
 	--layer-4: 40;
 	--layer-5: 50;
 	--layer-important: 999999999999;
+}
+
+/*
+	`color-mix` is well supported but still relatively new,
+	fallback added for now since focus rings are critical
+	to accessibility.
+
+	https://caniuse.com/?search=color-mix
+*/
+@supports not (
+	outline: 4px solid
+		color-mix(in srgb, var(--error-500), transparent 76%)
+) {
+	:where(html) {
+		/* --error-500 at 24% opacity */
+		--ring-error: 4px solid #f044383d;
+	}
 }

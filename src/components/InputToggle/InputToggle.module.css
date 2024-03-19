@@ -12,7 +12,7 @@
 }
 
 :where(.toggle .toggle-root:focus-visible) {
-	outline: var(--ring-gray-secondary) !important;
+	outline: var(--ring-gray) !important;
 }
 
 :where(.toggle .toggle-root) {

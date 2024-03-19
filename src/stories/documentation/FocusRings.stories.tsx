@@ -8,13 +8,25 @@ export const FocusRing = () => {
 	type Ring = {
 		name: string;
 		color: string;
-		opacity: number;
+		opacity?: number;
+		duotone?: boolean;
+		invert?: boolean;
 	};
 
 	const ringData: Ring[] = [
-		{ name: 'ring-brand', color: 'brand-500', opacity: 24 },
-		{ name: 'ring-gray', color: 'gray-400', opacity: 14 },
-		{ name: 'ring-gray-secondary', color: 'gray-400', opacity: 20 },
+		{ name: 'ring-brand', color: 'brand-500' },
+		{
+			name: 'ring-brand-white',
+			color: 'brand-500',
+			duotone: true,
+			invert: true,
+		},
+		{ name: 'ring-gray', color: 'gray-400' },
+		{
+			name: 'ring-white',
+			color: 'base-white',
+			invert: true,
+		},
 		{ name: 'ring-error', color: 'error-500', opacity: 24 },
 	];
 
@@ -44,37 +56,63 @@ export const FocusRing = () => {
 				{ringData.map((ring: Ring) => (
 					<div
 						key={ring.name}
-						style={{
-							display: 'flex',
-							flexDirection: 'column',
-							outline: `var(--${ring.name})`,
-							borderRadius: 'var(--radius-xl)',
-							width: '200px',
-							padding: 'var(--space-4)',
-						}}
+						style={
+							ring.invert
+								? {
+										backgroundColor:
+											'var(--gray-300)',
+										padding: 12,
+								  }
+								: { padding: 12 }
+						}
 					>
-						<p
+						<div
 							style={{
-								fontSize: 'var(--font-size-body-md)',
-								marginBottom: 'var(--space-4)',
+								display: 'flex',
+								flexDirection: 'column',
+								outline: `var(--${ring.name})`,
+								boxShadow: ring.duotone
+									? `var(--${ring.name}-box-shadow)`
+									: 'none',
+								outlineOffset: ring.duotone
+									? `var(--${ring.name}-outline-offset)`
+									: 'none',
+								borderRadius: 'var(--radius-xl)',
+								width: '200px',
+								height: '100%',
+								minHeight: 120,
+								padding: 'var(--space-4)',
 							}}
 						>
-							--{ring.name}
-						</p>
-						<p
-							style={{
-								fontSize: 'var(--font-size-body-md)',
-							}}
-						>
-							{ring.color}
-						</p>
-						<p
-							style={{
-								fontSize: 'var(--font-size-body-md)',
-							}}
-						>
-							{ring.opacity}% opacity
-						</p>
+							<p
+								style={{
+									fontSize:
+										'var(--font-size-body-md)',
+									paddingBottom: 'var(--space-4)',
+									marginBottom: 'auto',
+								}}
+							>
+								{ring.name}
+							</p>
+							<p
+								style={{
+									fontSize:
+										'var(--font-size-body-md)',
+								}}
+							>
+								{ring.color}
+							</p>
+							{!!ring.opacity && (
+								<p
+									style={{
+										fontSize:
+											'var(--font-size-body-md)',
+									}}
+								>
+									{ring.opacity}% opacity
+								</p>
+							)}
+						</div>
 					</div>
 				))}
 			</div>
