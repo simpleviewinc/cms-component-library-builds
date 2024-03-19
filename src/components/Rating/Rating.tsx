@@ -160,6 +160,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			>
 				<WrapLink
 					className={styles.rating}
+					role={ratingLink ? 'link' : 'note'}
 					aria-label={ariaLabel}
 					link={
 						ratingLink
