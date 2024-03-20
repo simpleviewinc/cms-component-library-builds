@@ -69,11 +69,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	});
 
 	if (process.env.NODE_ENV !== 'production') {
-		if (!rating) {
+		if (!rating || typeof rating !== 'number' || Number.isNaN(rating)) {
 			// eslint-disable-next-line no-console
 			console.error(
-				`The Rating component requires a rating value.`,
+				`The Rating component requires and will not display without a valid number for the rating value.`,
 			);
+			return;
 		}
 		if (rating <= 0) {
 			// eslint-disable-next-line no-console
