@@ -90,8 +90,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	}
 
 	function roundToClosestRating(num: number) {
-		if (num <= 0) return 0.5;
-		if (num > 5) return 5;
+		if (num <= 0.5) return 0.5; // there should never be a rating lower than 0.5
+		if (num > 5) return 5; // there should never be a rating greater than 5
 		return Math.round(num / 0.5) * 0.5;
 	}
 	const sanitizedRating = roundToClosestRating(rating);
