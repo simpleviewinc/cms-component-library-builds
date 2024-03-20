@@ -23,9 +23,9 @@ Standard.argTypes = {
 		control: {
 			step: 0.5,
 			min: 0.5,
-			max: 5
-		}
-	}
+			max: 5,
+		},
+	},
 };
 
 export const Custom = Template.bind({});

@@ -97,7 +97,10 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	const sanitizedRating = roundToClosestRating(rating);
 
 	const fullRatings = Math.floor(sanitizedRating);
-	const remainingEmptyRatings = Math.max(0, 5 - Math.ceil(sanitizedRating));
+	const remainingEmptyRatings = Math.max(
+		0,
+		5 - Math.ceil(sanitizedRating),
+	);
 	const hasHalfRating = sanitizedRating % 1 !== 0;
 	const iconShape =
 		ratingType === 'viator' ||
