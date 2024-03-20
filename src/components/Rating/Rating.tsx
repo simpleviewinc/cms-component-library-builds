@@ -8,23 +8,11 @@ import TripAdvisorIconWhite from './TripAdvisorIconWhite';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Rating.module.css';
 
-export type RatingType =
-	| 0.5
-	| 1
-	| 1.5
-	| 2
-	| 2.5
-	| 3
-	| 3.5
-	| 4
-	| 4.5
-	| 5;
-
 export type RatingProps = {
 	/**
 	 * Sets the rating level in 1/2 increments on a scale of 5.
 	 */
-	rating: RatingType;
+	rating: number;
 	/**
 	 * Sets the rating type.
 	 */
@@ -79,9 +67,38 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		],
 		cssModules: [styles],
 	});
-	const fullRatings = Math.floor(rating);
-	const remainingEmptyRatings = Math.max(0, 5 - Math.ceil(rating));
-	const hasHalfRating = rating % 1 !== 0;
+
+	if (process.env.NODE_ENV !== 'production') {
+		if (!rating) {
+			// eslint-disable-next-line no-console
+			console.error(
+				`The Rating component requires a rating value.`,
+			);
+		}
+		if (rating <= 0) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`The rating value must be greater that 0. The rating will be set to the 0.5.`,
+			);
+		}
+		if (rating > 5) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`The rating value must not be greater than 5. The rating will be set to 5.`,
+			);
+		}
+	}
+
+	function roundToClosestRating(num: number) {
+		if (num <= 0) return 0.5;
+		if (num > 5) return 5;
+		return Math.round(num / 0.5) * 0.5;
+	}
+	const sanitizedRating = roundToClosestRating(rating);
+
+	const fullRatings = Math.floor(sanitizedRating);
+	const remainingEmptyRatings = Math.max(0, 5 - Math.ceil(sanitizedRating));
+	const hasHalfRating = sanitizedRating % 1 !== 0;
 	const iconShape =
 		ratingType === 'viator' ||
 		(ratingType === 'custom' && customIconShape === 'star')
