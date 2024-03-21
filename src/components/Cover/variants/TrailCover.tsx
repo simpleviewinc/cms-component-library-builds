@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
@@ -34,7 +36,9 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			>
 				{!!data.region && (
 					<Text
-						variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
 						weight='medium'
 					>
 						{data.region.title}
@@ -45,10 +49,22 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
 						weight='medium'
 					>
-						<Icon name='person-hiking' iconSize={sizeVariant === 'sm' ? 'sm' : 'md'} widthType={sizeVariant === 'sm' ? 'fixed' : 'inherit'}/>
+						<Icon
+							name='person-hiking'
+							iconSize={
+								sizeVariant === 'sm' ? 'sm' : 'md'
+							}
+							widthType={
+								sizeVariant === 'sm'
+									? 'fixed'
+									: 'inherit'
+							}
+						/>
 						{data.distance}
 					</Text>
 				)}

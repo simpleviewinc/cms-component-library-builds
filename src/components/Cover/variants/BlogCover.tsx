@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import styles from '../Cover.module.css';
 
 const BlogCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(

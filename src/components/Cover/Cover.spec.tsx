@@ -144,13 +144,14 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.tour.title,
 		);
-		const hasRegion = testData.tour.region && cover.textContent?.includes(
-			testData.tour.region.title,
-		);
+		const hasRegion =
+			testData.tour.region &&
+			cover.textContent?.includes(testData.tour.region.title);
 		const hasTimeRange = cover.textContent?.includes(
 			'3 Hours and 30 Mins.',
 		);
-		const hasCategory = testData.tour.subcats &&
+		const hasCategory =
+			testData.tour.subcats &&
 			cover.textContent?.includes(testData.tour.subcats[0].title);
 
 		expect(hasImage).toBeTruthy();
@@ -178,9 +179,9 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.trail.title,
 		);
-		const hasRegion = testData.trail.region && cover.textContent?.includes(
-			testData.trail.region.title,
-		);
+		const hasRegion =
+			testData.trail.region &&
+			cover.textContent?.includes(testData.trail.region.title);
 		const hasDistance = cover.textContent?.includes('2.5 Miles');
 		const hasDifficulty = cover.textContent
 			?.toLowerCase()
@@ -210,11 +211,16 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.attraction.title,
 		);
-		const hasRegion = testData.attraction.region && cover.textContent?.includes(
-			testData.attraction.region.title,
-		);
-		const hasCategory = testData.attraction.subcats &&
-			cover.textContent?.includes(testData.attraction.subcats[0].title);
+		const hasRegion =
+			testData.attraction.region &&
+			cover.textContent?.includes(
+				testData.attraction.region.title,
+			);
+		const hasCategory =
+			testData.attraction.subcats &&
+			cover.textContent?.includes(
+				testData.attraction.subcats[0].title,
+			);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 
 		expect(hasImage).toBeTruthy();
@@ -303,9 +309,11 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.mediaGallery.title,
 		);
-		const hasAlbumCount = testData.mediaGallery.albumCount && cover.textContent?.includes(
-			`${testData.mediaGallery.albumCount}`,
-		);
+		const hasAlbumCount =
+			testData.mediaGallery.albumCount &&
+			cover.textContent?.includes(
+				`${testData.mediaGallery.albumCount}`,
+			);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();

@@ -1,6 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponentWithChildren, HeadingType } from '../../../types/shared';
+import {
+	SVComponentWithChildren,
+	HeadingType,
+} from '../../../types/shared';
 import { Text } from '../../Text';
 import { DataType } from '../../../types/data-types';
 import SlideMedia from '../../SlideMedia';
@@ -13,144 +16,165 @@ export type CoverLayoutTemplateProps = {
 	data: DataType;
 	heading?: HeadingType;
 	stickerType?:
-	| 'sticker'
-	| 'date'
-	| 'difficulty'
-	| 'media'
-	| 'blog'
-	| 'viator'
-	| 'none';
+		| 'sticker'
+		| 'date'
+		| 'difficulty'
+		| 'media'
+		| 'blog'
+		| 'viator'
+		| 'none';
 	stickerTitle?: string;
 	sizeVariant: 'sm' | 'md';
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 
-const CoverLayoutTemplate = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
-	function CoverLayoutTemplate(
-		{ data, heading = 2, stickerType, stickerTitle, sizeVariant, className = '', children, ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'cover-template',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const CoverLayoutTemplate = forwardRef<
+	HTMLElement,
+	CoverLayoutTemplateProps
+>(function CoverLayoutTemplate(
+	{
+		data,
+		heading = 2,
+		stickerType,
+		stickerTitle,
+		sizeVariant,
+		className = '',
+		children,
+		...otherProps
+	},
+	ref,
+) {
+	const classes = getClasses({
+		classes: ['cover-template', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<article
-				className={classes}
-				ref={ref}
-				aria-labelledby={`${data._id}_title`}
-				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='textXs'
-            weight='medium'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
+	return (
+		<article
+			className={classes}
+			ref={ref}
+			aria-labelledby={`${data._id}_title`}
+			{...otherProps}
+		>
+			{!!data.isDTN && (
+				<Text
+					as='span'
+					variant='textXs'
+					weight='medium'
+					className={styles.sponsored}
+				>
+					Sponsored
+				</Text>
+			)}
 
-				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-							videoSource:
+			<div className={styles['cover-inner']}>
+				<SlideMedia
+					asset={{
+						defaultSource: {
+							imageUrl: data.asset.thumbnail,
+						},
+						altText: data.asset.altText,
+						videoSource:
 							data.asset.type === 'video'
 								? data.asset.videourl
 								: undefined,
-							videoAltText:
-								data.asset.type === 'video'
-									? data.asset.altText
-									: undefined,
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						favBtnPadding={sizeVariant === 'sm' ? 24 : 32}
-						link={data.link}
-						aria-label={data.title}
-						aspectRatio={sizeVariant === 'sm' ? [3, 2] : [580, 386] }
-					/>
+						videoAltText:
+							data.asset.type === 'video'
+								? data.asset.altText
+								: undefined,
+					}}
+					type={data.asset.type}
+					hasTripBuilder={data.hasTripBuilder}
+					favBtnPadding={sizeVariant === 'sm' ? 24 : 32}
+					link={data.link}
+					aria-label={data.title}
+					aspectRatio={
+						sizeVariant === 'sm' ? [3, 2] : [580, 386]
+					}
+				/>
 
-					<div className={styles.details}>
-						{stickerType === 'sticker' && stickerTitle && (
-							<Sticker
+				<div className={styles.details}>
+					{stickerType === 'sticker' && stickerTitle && (
+						<Sticker
+							className={styles['cover-tag']}
+							colorVariant='brand'
+							size={
+								sizeVariant === 'sm'
+									? 'small'
+									: 'medium'
+							}
+							title={stickerTitle}
+						/>
+					)}
+					{stickerType === 'date' && data.nextDate && (
+						<DateComponent
+							className={styles['date-box']}
+							variant='sticker'
+							sizeVariant='sm'
+							date={new Date(data.nextDate)}
+						/>
+					)}
+					{stickerType === 'difficulty' &&
+						data.difficulty && (
+							<DifficultySticker
 								className={styles['cover-tag']}
-								colorVariant='brand'
-								size={sizeVariant === 'sm' ? 'small' : 'medium'}
+								level={data.difficulty}
+							/>
+						)}
+					{stickerType === 'media' && stickerTitle && (
+						<>
+							<p className='sr-only'>
+								{stickerTitle}{' '}
+								{stickerTitle === '1'
+									? 'Photo'
+									: 'Photos'}
+							</p>
+							<Sticker
+								aria-hidden='true'
+								className={styles['cover-media-tag']}
+								startIcon={{
+									name: 'camera',
+									appearance: 'regular',
+								}}
+								colorVariant='dark'
+								size='large'
 								title={stickerTitle}
 							/>
-						)}
-						{stickerType === 'date' && data.nextDate && (
-							<DateComponent
-								className={styles['date-box']}
-								variant='sticker'
-								sizeVariant='sm'
-								date={new Date(data.nextDate)}
-							/>
-						)}
-						{stickerType === 'difficulty' &&
-							data.difficulty && (
-								<DifficultySticker
-									className={styles['cover-tag']}
-									level={data.difficulty}
-								/>
-							)}
-						{stickerType === 'media' && stickerTitle && (
-							<>
-								<p className='sr-only'>
-									{stickerTitle}{' '}
-									{stickerTitle === '1'
-										? 'Photo'
-										: 'Photos'}
-								</p>
-								<Sticker
-									aria-hidden='true'
-									className={styles['cover-media-tag']}
-									startIcon={{
-										name: 'camera',
-										appearance: 'regular',
-									}}
-									colorVariant='dark'
-									size='large'
-									title={stickerTitle}
-								/>
-							</>
-						)}
-						{stickerType === 'blog' && data.cats && (
-							<Text
-								className={styles['cover-header-tag']}
-								variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
-								weight='medium'
-							>
-								{data.cats[0].title}
-							</Text>
-						)}
-
+						</>
+					)}
+					{stickerType === 'blog' && data.cats && (
 						<Text
-							className={styles['cover-title']}
-							id={`${data._id}_title`}
-							as={`h${heading}`}
-							variant={sizeVariant === 'sm' ? 'textLg' : 'displayXs'}
-							weight='semibold'
+							className={styles['cover-header-tag']}
+							variant={
+								sizeVariant === 'sm'
+									? 'textSm'
+									: 'textMd'
+							}
+							weight='medium'
 						>
-							{data.title}
+							{data.cats[0].title}
 						</Text>
+					)}
 
-						{children}
-					</div>
+					<Text
+						className={styles['cover-title']}
+						id={`${data._id}_title`}
+						as={`h${heading}`}
+						variant={
+							sizeVariant === 'sm'
+								? 'textLg'
+								: 'displayXs'
+						}
+						weight='semibold'
+					>
+						{data.title}
+					</Text>
+
+					{children}
 				</div>
-			</article>
-		);
-	},
-);
+			</div>
+		</article>
+	);
+});
 
 export default CoverLayoutTemplate;

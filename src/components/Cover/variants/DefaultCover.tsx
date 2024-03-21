@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import { Text } from '../../Text';
 import PhotoCredit from '../../PhotoCredit';
 import LineClamp from '../../LineClamp';
@@ -43,7 +45,11 @@ const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
 						<Text
 							className={styles.description}
 							as='p'
-							variant={sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'}
+							variant={
+								sizeVariant === 'sm'
+									? 'bodySm'
+									: 'bodyMd'
+							}
 							weight='medium'
 						>
 							{data.description}

@@ -35,8 +35,8 @@ export type CoverProps = {
 	 */
 	sizeVariant?: 'sm' | 'md';
 	/**
- * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
- */
+	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
+	 */
 	photoCredit?: boolean;
 	/**
 	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
@@ -45,9 +45,9 @@ export type CoverProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-	/**
-	 * Cover displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.cover {max-width: 100%}` will allow the component to grow to 100% of the parent.
-	 */
+/**
+ * Cover displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.cover {max-width: 100%}` will allow the component to grow to 100% of the parent.
+ */
 
 const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	{
@@ -63,7 +63,12 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['cover', 'slide', sizeVariant, ...className.trim().split(' ')],
+		classes: [
+			'cover',
+			'slide',
+			sizeVariant,
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	const dataType = getVariantType({
@@ -85,81 +90,61 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 		case 'accommodation':
 			return (
 				<ErrorBoundary name='Accommodation Cover'>
-					<LodgingCover
-						{...sharedProps}
-					/>
+					<LodgingCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
 				<ErrorBoundary name='Restaurant Cover'>
-					<RestaurantCover
-						{...sharedProps}
-					/>
+					<RestaurantCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
 				<ErrorBoundary name='Attraction Cover'>
-					<AttractionCover
-						{...sharedProps}
-					/>
+					<AttractionCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
 				<ErrorBoundary name='Tour Cover'>
-					<TourCover
-						{...sharedProps}
-					/>
+					<TourCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
 				<ErrorBoundary name='Trail Cover'>
-					<TrailCover
-						{...sharedProps}
-					/>
+					<TrailCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'event':
 			return (
 				<ErrorBoundary name='Event Cover'>
-					<EventCover
-						{...sharedProps}
-					/>
+					<EventCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
 				<ErrorBoundary name='Blog Cover'>
-					<BlogCover
-						{...sharedProps}
-					/>
+					<BlogCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
 				<ErrorBoundary name='Offer Cover'>
-					<OfferCover
-						{...sharedProps}
-					/>
+					<OfferCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'mediagallery':
 			return (
 				<ErrorBoundary name='Media Gallery Cover'>
-					<MediaGalleryCover
-						{...sharedProps}
-					/>
+					<MediaGalleryCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'navItem':
 			return (
 				<ErrorBoundary name='Nav Item Cover'>
-					<NavItemCover
-						{...sharedProps}
-					/>
+					<NavItemCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		default:

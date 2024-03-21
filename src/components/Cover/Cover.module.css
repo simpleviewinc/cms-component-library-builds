@@ -3,7 +3,7 @@
 	--content-padding-block-bottom: 20px;
 	--content-padding-inline: 24px;
 	--details-gap: 6px;
-	
+
 	position: relative;
 	width: 100%;
 	max-width: 375px;
@@ -29,7 +29,7 @@
 :where(.cover :global(.img-cont)) {
 	--slide-media-bg-override: linear-gradient(
 		180deg,
-		rgba(0, 0, 0, 0.00) 0%,
+		rgba(0, 0, 0, 0) 0%,
 		rgba(0, 0, 0, 0.55) 100%
 	);
 	--slide-media-border-radius-override: var(--radius-2xl);
@@ -104,7 +104,8 @@
 	grid-area: 1 / 1 / 1 / 1;
 	margin-block-start: auto;
 	padding-inline: var(--content-padding-inline);
-	padding-block: var(--content-padding-block-top) var(--content-padding-block-bottom);
+	padding-block: var(--content-padding-block-top)
+		var(--content-padding-block-bottom);
 	pointer-events: none;
 }
 
@@ -167,7 +168,11 @@
 		text-decoration: underline;
 	}
 
-	:where(.cover.cover-offer:hover :has(.listing-title:hover) .cover-title),
+	:where(
+			.cover.cover-offer:hover
+				:has(.listing-title:hover)
+				.cover-title
+		),
 	:where(.cover.cover-event:hover :has(.venue:hover) .cover-title) {
 		text-decoration: none;
 	}

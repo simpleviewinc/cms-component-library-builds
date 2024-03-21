@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import { Text } from '../../Text';
 import OfferDateValid from '../../OfferDateValid';
 import styles from '../Cover.module.css';
@@ -33,35 +35,42 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				className={classes}
 			>
 				{!!data.listings?.length && (
-					<WrapLink link={data.listings[0].url ? { url: data.listings[0].url } : undefined}>
+					<WrapLink
+						link={
+							data.listings[0].url
+								? { url: data.listings[0].url }
+								: undefined
+						}
+					>
 						<Text
 							className={styles['listing-title']}
-							variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+							variant={
+								sizeVariant === 'sm'
+									? 'textSm'
+									: 'textMd'
+							}
 							weight='medium'
 						>
 							{data.listings[0].title}
 						</Text>
 					</WrapLink>
 				)}
-				{(!!data.startDate ||
-					!!data.endDate) && (
+				{(!!data.startDate || !!data.endDate) && (
 					<Text
-						variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
 						weight='medium'
 					>
 						<OfferDateValid
 							startDate={
 								data.startDate
-									? new Date(
-											data.startDate,
-										)
+									? new Date(data.startDate)
 									: undefined
 							}
 							endDate={
 								data.endDate
-									? new Date(
-											data.endDate,
-										)
+									? new Date(data.endDate)
 									: undefined
 							}
 						/>

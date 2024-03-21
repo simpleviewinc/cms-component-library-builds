@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
@@ -33,8 +35,11 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				className={classes}
 			>
 				{!!data.region && (
-					<Text as='p'
-						variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					<Text
+						as='p'
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
 						weight='medium'
 					>
 						{data.region.title}
@@ -44,13 +49,17 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
 						weight='medium'
 					>
 						<Icon
 							name='clock'
 							appearance='regular'
-							iconSize={sizeVariant === 'sm' ? 'sm' : 'md'}
+							iconSize={
+								sizeVariant === 'sm' ? 'sm' : 'md'
+							}
 							widthType='fixed'
 						/>
 						{data.time_range}
