@@ -1,20 +1,19 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
+import LineClamp from '../../LineClamp';
 import styles from '../Cover.module.css';
 
-export type MediaGalleryCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
-	function MediaGalleryCard(
-		{ data, heading = 2, className = '', ...otherProps },
+const MediaGalleryCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
+	function MediaGalleryCover(
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -26,54 +25,31 @@ const MediaGalleryCard = forwardRef<HTMLElement, MediaGalleryCardProps>(
 		});
 
 		return (
-			<article
-				className={classes}
+			<CoverLayoutTemplate
 				ref={ref}
-				aria-labelledby={`${data._id}_title`}
+				data={data}
+				heading={heading}
+				sizeVariant={sizeVariant}
+				stickerType='media'
+				stickerTitle={data.albumCount ? `${data.albumCount}` : undefined}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
 
-				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
-
-					<div className={styles.details}>
+				{!!data.description?.trim().length && (
+					<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3}>
 						<Text
-							className={styles['cover-title']}
-							id={`${data._id}_title`}
-							as={`h${heading}`}
-							variant='slideTitle'
+							className={styles.description}
+							variant={sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'}
+							weight='medium'
 						>
-							{data.title}
+							{data.description}
 						</Text>
-
-						{!!data.credit?.trim().length && (
-							<Text variant='slideMeta'>
-								Photo Credit: {data.credit}
-							</Text>
-						)}
-					</div>
-				</div>
-			</article>
+					</LineClamp>
+				)}
+			</CoverLayoutTemplate>
 		);
 	},
 );
 
-export default MediaGalleryCard;
+export default MediaGalleryCover;

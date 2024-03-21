@@ -1,20 +1,17 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
+import CoverLayoutTemplate, { CoverLayoutTemplateProps } from './CoverLayoutTemplate';
 import styles from '../Cover.module.css';
 
-export type NavItemCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
-	function NavItemCard(
-		{ data, heading = 2, className = '', ...otherProps },
+const NavItemCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
+	function NavItemCover(
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -23,48 +20,16 @@ const NavItemCard = forwardRef<HTMLElement, NavItemCardProps>(
 		});
 
 		return (
-			<article
-				className={classes}
+			<CoverLayoutTemplate
 				ref={ref}
-				aria-labelledby={`${data._id}_title`}
+				data={data}
+				heading={heading}
+				sizeVariant={sizeVariant}
 				{...otherProps}
-			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
-
-					<div className={styles.details}>
-						<Text
-							className={styles['cover-title']}
-							id={`${data._id}_title`}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							{data.title}
-						</Text>
-					</div>
-				</div>
-			</article>
+				className={classes}
+			/>
 		);
 	},
 );
 
-export default NavItemCard;
+export default NavItemCover;
