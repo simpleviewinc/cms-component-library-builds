@@ -128,7 +128,7 @@ const CoverLayoutTemplate = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						{stickerType === 'blog' && data.cats && (
 							<Text
 								className={styles['cover-header-tag']}
-								variant='textXs'
+								variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
 								weight='medium'
 							>
 								{data.cats[0].title}
