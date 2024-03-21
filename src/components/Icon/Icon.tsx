@@ -13,6 +13,9 @@ import { far } from '@fortawesome/pro-regular-svg-icons';
 import { fas } from '@fortawesome/pro-solid-svg-icons';
 import { fat } from '@fortawesome/pro-thin-svg-icons';
 import { fass } from '@fortawesome/sharp-solid-svg-icons';
+import { fasr } from '@fortawesome/sharp-regular-svg-icons';
+import { fasl } from '@fortawesome/sharp-light-svg-icons';
+import { fast } from '@fortawesome/sharp-thin-svg-icons';
 import { fab } from '@fortawesome/free-brands-svg-icons';
 import {
 	FontAwesomeIcon,
@@ -25,7 +28,7 @@ import styles from './Icon.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 config.autoAddCss = false;
-library.add(fas, far, fab, fad, fal, fat, fass);
+library.add(fas, far, fab, fad, fal, fat, fass, fasr, fasl, fast);
 
 export enum IconPrefixes {
 	'solid' = 'fas',
@@ -34,7 +37,10 @@ export enum IconPrefixes {
 	'thin' = 'fat',
 	'duotone' = 'fad',
 	'brands' = 'fab',
-	'sharp' = 'fass',
+	'sharp-solid' = 'fass',
+	'sharp-regular' = 'fasr',
+	'sharp-light' = 'fasl',
+	'sharp-thin' = 'fast',
 }
 
 export enum IconSizes {

@@ -1,0 +1,61 @@
+:where(.rating) {
+	display: inline-flex;
+	gap: var(--space-1);
+	align-items: center;
+	height: 20px;
+	font-size: var(--font-size-text-xs);
+	line-height: var(--font-lineheight-text-xs);
+	font-weight: var(--font-weight-semibold);
+}
+
+:where(.rating.black),
+:where(.rating.black a[href]):visited {
+	color: var(--gray-600);
+}
+
+:where(.rating.white) {
+	color: var(--base-white);
+}
+
+:where(.rating.tripAdvisor :global(.icon))::after {
+	content: '';
+	position: absolute;
+	height: 90%;
+	width: 90%;
+	background-color: var(--base-white);
+	border-radius: var(--radius-full);
+	z-index: -1;
+}
+
+:where(.rating.white),
+:where(.rating.white a[href]):visited {
+	color: var(--base-white);
+}
+
+:where(.rating.custom.star :global(.btn-inherit)),
+:where(.rating.viator :global(.btn-inherit)) {
+	gap: 6px;
+}
+
+:where(.rating .rating-icon) {
+	color: var(--rating-icon-color-override, var(--brand-600));
+}
+
+:where(.rating.tripAdvisor .rating-icon) {
+	color: var(--tripadvisor-green);
+}
+
+:where(.rating.viator .rating-icon) {
+	color: var(--viator-yellow);
+}
+
+:where(.rating .rating-icons) {
+	display: flex;
+	align-items: center;
+	gap: var(--space-05);
+}
+
+:where(.rating.custom.star .rating-icons),
+:where(.rating.viator .rating-icons) {
+	gap: 0;
+}
