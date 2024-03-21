@@ -1,0 +1,44 @@
+:where(.amenity-label) {
+	color: var(--gray-600);
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+}
+
+:where(.amenity-label .title) {
+	font-size: var(--font-size-text-xs);
+	line-height: var(--font-lineheight-text-xs);
+	letter-spacing: var(--font-letterspacing-text-xs);
+	font-weight: var(--font-weight-medium);
+}
+
+:where(.amenity-label :global(.icon)) {
+	color: var(--gray-600);
+	width: calc(2px + 1.125rem);
+	height: calc(2px + 1.125rem);
+}
+
+:where(.amenity-label :global(.icon) svg) {
+	font-size: 1.125rem;
+}
+
+:where(.amenity-label.lg) {
+	flex-direction: row;
+	gap: var(--space-2);
+}
+
+:where(.amenity-label.lg .title) {
+	font-size: var(--font-size-text-xl);
+	line-height: var(--font-lineheight-text-xl);
+	letter-spacing: var(--font-letterspacing-text-xl);
+}
+
+:where(.amenity-label.lg :global(.icon)) {
+	width: calc(2px + 1.375rem);
+	height: calc(2px + 1.375rem);
+}
+
+:where(.amenity-label.lg :global(.icon) svg) {
+	font-size: 1.375rem;
+}
