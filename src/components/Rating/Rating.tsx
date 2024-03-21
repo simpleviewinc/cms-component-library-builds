@@ -76,7 +76,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		) {
 			// eslint-disable-next-line no-console
 			console.error(
-				`The Rating component requires and will not display without a valid number for the rating value.`,
+				`The Rating component requires, and will not display without, a valid number greater than zero for the rating value.`,
 			);
 			return null;
 		}
