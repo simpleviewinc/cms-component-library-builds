@@ -103,7 +103,7 @@
 }
 
 :where(.checkbox .checkbox-root:focus-visible) {
-	outline: var(--ring-gray-secondary) !important;
+	outline: var(--ring-gray) !important;
 }
 
 :where(.checkbox .checkbox-root[data-state='on']:focus-visible) {

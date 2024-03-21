@@ -7,6 +7,9 @@
 
 export * from './Accordion';
 
+export { default as AmenityLabel } from './AmenityLabel';
+export * from './AmenityLabel';
+
 export { default as ActiveSlideIndicator } from './Pagination/ActiveSlideIndicator';
 export * from './Pagination/ActiveSlideIndicator';
 
@@ -118,6 +121,9 @@ export * from './RadioButton';
 
 export { default as RadioGroup } from './RadioGroup';
 export * from './RadioGroup';
+
+export { default as Rating } from './Rating';
+export * from './Rating';
 
 export { default as SearchInput } from './SearchInput';
 export * from './SearchInput';
