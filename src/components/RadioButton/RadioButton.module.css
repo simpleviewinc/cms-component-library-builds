@@ -108,7 +108,7 @@
 }
 
 :where(.radio .radio-root:focus-visible) {
-	outline: var(--ring-gray-secondary) !important;
+	outline: var(--ring-gray) !important;
 }
 
 :where(.radio .radio-root[data-state='on']:focus-visible) {

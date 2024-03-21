@@ -32,6 +32,28 @@
 	width: 1px;
 }
 
+:where(.focus-visible-ring-brand):focus-visible {
+	outline: var(--ring-brand);
+}
+
+:where(.focus-visible-ring-brand-white):focus-visible {
+	outline: var(--ring-brand-white);
+	outline-offset: var(--ring-brand-white-outline-offset);
+	box-shadow: var(--ring-brand-white-box-shadow);
+}
+
+:where(.focus-visible-ring-gray):focus-visible {
+	outline: var(--ring-gray);
+}
+
+:where(.focus-visible-ring-white):focus-visible {
+	outline: var(--ring-white);
+}
+
+:where(.focus-visible-ring-error):focus-visible {
+	outline: var(--ring-error);
+}
+
 @supports (selector(scrollbar-width)) {
 	:where(body *) {
 		scrollbar-color: var(--scrollbar-thumb-color)
