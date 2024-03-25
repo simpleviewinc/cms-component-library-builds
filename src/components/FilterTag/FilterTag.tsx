@@ -1,0 +1,84 @@
+import React, { forwardRef } from 'react';
+
+import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import styles from './FilterTag.module.css';
+
+export type FilterTagSizes = 'sm' | 'md' | 'lg';
+
+export type FilterTagVariants = 'gray' | 'brand';
+
+export type FilterTagProps = {
+	/**
+	 * Title of the filter tag
+	 */
+	title: string;
+	/**
+	 * The size of the filter tag
+	 */
+	size?: FilterTagSizes;
+	/**
+	 * The variant of the filter tag
+	 */
+	variant?: FilterTagVariants;
+	/**
+	 * Aria label attribute for screen readers
+	 */
+	'aria-label'?: string;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLButtonElement>;
+
+/**
+ * The FilterTag component displays a filter tag, which can be used to remove LEO search filters.
+ *
+ * The `aria-label` prop will override the default screen reader only label of `Remove filter "{title}"`.
+ */
+const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
+	function FilterTag(
+		{
+			size = 'sm',
+			variant = 'gray',
+			title,
+			className = '',
+			...args
+		},
+		ref,
+	) {
+		const classes = getClasses({
+			classes: [
+				'filter-tag',
+				size,
+				variant,
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
+
+		const ariaLabel =
+			args?.['aria-label'] || `Remove filter "${title}"`;
+		const sanitizedArgs = { ...args };
+		delete sanitizedArgs['aria-label'];
+
+		return (
+			<ErrorBoundary name='FilterTag'>
+				<div className={classes}>
+					<span
+						className={styles.title}
+						aria-hidden='true'
+					>
+						{title}
+					</span>
+					<button
+						className={styles.button}
+						ref={ref}
+						aria-label={ariaLabel}
+						{...sanitizedArgs}
+					/>
+				</div>
+			</ErrorBoundary>
+		);
+	},
+);
+
+export default FilterTag;
