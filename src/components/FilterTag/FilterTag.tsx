@@ -4,6 +4,8 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './FilterTag.module.css';
+import Icon from '../Icon';
+import LineClamp from '../LineClamp';
 
 export type FilterTagSizes = 'sm' | 'md' | 'lg';
 
@@ -27,7 +29,7 @@ export type FilterTagProps = {
 	 */
 	'aria-label'?: string;
 } & SVComponent &
-	React.HtmlHTMLAttributes<HTMLButtonElement>;
+	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 /**
  * The FilterTag component displays a filter tag, which can be used to remove LEO search filters.
@@ -41,6 +43,7 @@ const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
 			variant = 'gray',
 			title,
 			className = '',
+			disabled,
 			...args
 		},
 		ref,
@@ -62,19 +65,32 @@ const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
 
 		return (
 			<ErrorBoundary name='FilterTag'>
-				<div className={classes}>
+				<div
+					className={classes}
+					aria-disabled={disabled}
+				>
 					<span
 						className={styles.title}
 						aria-hidden='true'
 					>
-						{title}
+						<LineClamp maxLine={1}>{title}</LineClamp>
 					</span>
-					<button
-						className={styles.button}
-						ref={ref}
-						aria-label={ariaLabel}
-						{...sanitizedArgs}
-					/>
+					<div className={styles['button-wrapper']}>
+						<button
+							disabled={disabled}
+							className={styles.button}
+							ref={ref}
+							aria-label={ariaLabel}
+							{...sanitizedArgs}
+						/>
+						<Icon
+							aria-hidden='true'
+							name='xmark'
+							appearance='solid'
+							iconSize='custom'
+							widthType='inherit'
+						/>
+					</div>
 				</div>
 			</ErrorBoundary>
 		);
