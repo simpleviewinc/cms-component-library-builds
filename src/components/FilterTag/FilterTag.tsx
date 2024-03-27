@@ -36,7 +36,7 @@ export type FilterTagProps = {
  *
  * The `aria-label` prop will override the default screen reader only label of `Remove filter "{title}"`.
  */
-const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
+const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 	function FilterTag(
 		{
 			size = 'sm',
@@ -68,7 +68,13 @@ const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
 				<div
 					className={classes}
 					aria-disabled={disabled}
+					ref={ref}
 				>
+					<button
+						className={styles['mobile-button']}
+						aria-label={ariaLabel}
+						{...sanitizedArgs}
+					/>
 					<span
 						className={styles.title}
 						aria-hidden='true'
@@ -79,7 +85,6 @@ const FilterTag = forwardRef<HTMLButtonElement, FilterTagProps>(
 						<button
 							disabled={disabled}
 							className={styles.button}
-							ref={ref}
 							aria-label={ariaLabel}
 							{...sanitizedArgs}
 						/>

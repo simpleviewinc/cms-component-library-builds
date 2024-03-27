@@ -39,6 +39,7 @@
 	color: var(--text-color);
 	transition: background-color var(--transition-params),
 		outline var(--transition-params);
+	position: relative;
 }
 
 @media (hover: hover) {
@@ -69,6 +70,8 @@
 }
 
 :where(.filter-tag .button) {
+	visibility: hidden;
+	pointer-events: none;
 	z-index: 1;
 	position: absolute;
 	top: 50%;
@@ -84,13 +87,23 @@
 	background: none;
 }
 
+:where(.filter-tag .mobile-button) {
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: none;
+}
+
 :where(.filter-tag .button:disabled) {
 	pointer-events: none;
 	cursor: not-allowed;
 }
 
 /* focus ring moved to parent div */
-.filter-tag .button:focus-visible {
+.filter-tag .button:focus-visible,
+.filter-tag .mobile-button:focus-visible {
 	outline: none;
 }
 
@@ -112,6 +125,18 @@
 	height: var(--icon-height);
 	margin: 0;
 	padding: 0;
+}
+
+@media(min-width: 37.5em) {
+	:where(.filter-tag .button) {
+		visibility: visible;
+		pointer-events: all;
+	}
+
+	:where(.filter-tag .mobile-button) {
+		visibility: hidden;
+		pointer-events: none;
+	}
 }
 
 /* brand */

@@ -13,9 +13,13 @@ describe('FilterTag', () => {
 
 		render(<FilterTag title={title} />);
 
-		expect(
-			screen.getByLabelText('Remove filter "filter-tag-title"'),
-		).toBeInTheDocument();
+		const buttons = screen.getAllByLabelText(
+			'Remove filter "filter-tag-title"',
+		);
+
+		buttons.forEach((button) => {
+			expect(button).toBeInTheDocument();
+		});
 	});
 
 	it('should properly display the aria-label override if provided', () => {
@@ -29,7 +33,11 @@ describe('FilterTag', () => {
 			/>,
 		);
 
-		expect(screen.getByLabelText(ariaLabel)).toBeInTheDocument();
+		const buttons = screen.getAllByLabelText(ariaLabel);
+
+		buttons.forEach((button) => {
+			expect(button).toBeInTheDocument();
+		});
 	});
 
 	it('should pass through intrinsic button props', async () => {
@@ -44,11 +52,11 @@ describe('FilterTag', () => {
 			/>,
 		);
 
-		const button = screen.getByLabelText(
+		const buttons = screen.getAllByLabelText(
 			'Remove filter "filter-tag-title"',
 		);
 
-		await userEvent.click(button);
+		await userEvent.click(buttons[1]);
 
 		expect(mockFn).toHaveBeenCalled();
 	});
