@@ -56,7 +56,7 @@ const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
 						</Text>
 					</LineClamp>
 				)}
-				{photoCredit && (
+				{!!data.credit && !!photoCredit && (
 					<PhotoCredit
 						className={styles['cover-photo-tag']}
 						hideIcon={hidePhotoCreditIcon}
