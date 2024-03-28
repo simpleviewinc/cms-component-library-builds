@@ -7,9 +7,7 @@ export default {
 	component: FilterBar,
 } as Meta<typeof FilterBar>;
 
-const Template: StoryFn<typeof FilterBar> = (
-	args: FilterBarProps,
-) => {
+const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 	return <FilterBar {...args} />;
 };
 
