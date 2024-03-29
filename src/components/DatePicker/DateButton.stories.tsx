@@ -33,7 +33,8 @@ Default.argTypes = {
 		},
 	},
 	'aria-label': {
-		description: 'Sets the `aria-label` of the input, should be set to a descriptive name for accessibility',
+		description:
+			'Sets the `aria-label` of the input, should be set to a descriptive name for accessibility',
 	},
 };
 
