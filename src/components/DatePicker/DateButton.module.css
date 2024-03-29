@@ -1,0 +1,123 @@
+/* base - sm/unselected */
+
+:where(.date-button) {
+	--unselected-fg-color: var(--gray-700);
+	--unselected-bg-color: transparent;
+	--unselected-bg-color-hover: var(--brand-200);
+	--selected-fg-color: var(--brand-800);
+	--selected-bg-color: var(--brand-100);
+	--selected-bg-color-hover: var(--brand-200);
+	--selected-bg-color-disabled: var(--brand-100);
+	--active-fg-color: var(--base-white);
+	--active-bg-color: var(--brand-600);
+	--active-bg-color-hover: var(--brand-700);
+	--active-bg-color-disabled: var(--brand-200);
+	--disabled-fg-color: var(--gray-400);
+	--disabled-bg-color: transparent;
+	--transition-timing: 200ms ease 0s;
+
+	position: relative;
+	width: 40px;
+	height: 40px;
+	display: inline-flex;
+	justify-content: center;
+	align-items: center;
+	border: none;
+	border-radius: var(--radius-full);
+	font-size: var(--font-size-text-sm);
+	letter-spacing: var(--font-letterspacing-text-sm);
+	font-weight: var(--font-weight-regular);
+	line-height: 1;
+	color: var(--unselected-fg-color);
+	background-color: var(--unselected-bg-color);
+	transition: background-color var(--transition-timing),
+		color var(--transition-timing);
+}
+
+@media (hover: hover) {
+	:where(.date-button:hover) {
+		background-color: var(--unselected-bg-color-hover);
+	}
+}
+
+:where(.date-button:focus-visible) {
+	background-color: var(--unselected-bg-color-hover);
+}
+
+:where(.date-button[disabled]) {
+	color: var(--disabled-fg-color);
+	background-color: var(--disabled-bg-color);
+	cursor: not-allowed;
+}
+
+/* selected */
+
+:where(.date-button.selected) {
+	color: var(--selected-fg-color);
+	background-color: var(--selected-bg-color);
+}
+
+@media (hover: hover) {
+	:where(.date-button.selected:hover) {
+		background-color: var(--selected-bg-color-hover);
+	}
+}
+
+:where(.date-button.selected:focus-visible) {
+	background-color: var(--selected-bg-color-hover);
+}
+
+:where(.date-button.selected[disabled]) {
+	color: var(--disabled-fg-color);
+	background-color: var(--selected-bg-color-disabled);
+}
+
+/* in-range */
+
+:where(.date-button.selected.position-middle:not(.active))::before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	content: '';
+	width: 92px;
+	height: 40px;
+	background-color: var(--selected-bg-color);
+	z-index: -1;
+}
+
+/* active */
+
+:where(.date-button.active) {
+	color: var(--active-fg-color);
+	background-color: var(--active-bg-color);
+}
+
+@media (hover: hover) {
+	:where(.date-button.active:hover) {
+		background-color: var(--active-bg-color-hover);
+	}
+}
+
+:where(.date-button.active:focus-visible) {
+	background-color: var(--active-bg-color-hover);
+}
+
+:where(.date-button.active[disabled]) {
+	color: var(--disabled-fg-color);
+	background-color: var(--active-bg-color-disabled);
+}
+
+/* lg */
+
+:where(.date-button.lg) {
+	width: 54px;
+	height: 54px;
+	font-size: var(--font-size-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+}
+
+:where(.date-button.lg.selected.position-middle)::before {
+	width: 124px;
+	height: 54px;
+}
