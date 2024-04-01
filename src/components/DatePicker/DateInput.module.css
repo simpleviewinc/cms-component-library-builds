@@ -1,0 +1,5 @@
+:where(.date-input)::-webkit-inner-spin-button,
+:where(.date-input)::-webkit-calendar-picker-indicator {
+	display: none;
+	-webkit-appearance: none;
+}
