@@ -115,7 +115,7 @@ const CoverLayoutTemplate = forwardRef<
 						/>
 					)}
 					{stickerType === 'difficulty' &&
-						data.difficulty && (
+						data.difficulty &&  ['easy', 'moderate', 'difficult'].includes(data.difficulty) && (
 							<DifficultySticker
 								className={styles['cover-tag']}
 								level={data.difficulty}
