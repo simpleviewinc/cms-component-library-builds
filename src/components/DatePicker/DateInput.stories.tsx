@@ -14,4 +14,6 @@ const Template: StoryFn<typeof DateInput> = (
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	date: new Date().toISOString().split('T')[0],
+};

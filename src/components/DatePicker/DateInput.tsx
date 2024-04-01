@@ -6,19 +6,34 @@ import styles from './DateInput.module.css';
 
 export type DateInputProps = {
 	/**
+	 * The id of the input
+	 */
+	id?: string;
+	/**
+	 * The name of the input
+	 */
+	name: string;
+	/**
+	 * The label of the input
+	 */
+	label: string;
+	/**
 	 * The size of the input
 	 */
 	size: 'sm' | 'lg';
 	/**
-	 * The value of the input
+	 * The value of the input in the format YYYY-MM-DD (ISO 8601)
 	 */
-	date: Date;
+	date?: string;
 	/**
 	 * The function to set the date
 	 */
-	setDate: React.Dispatch<React.SetStateAction<Date>>;
+	setDate: React.Dispatch<React.SetStateAction<string>>;
 } & SVComponent &
-	React.InputHTMLAttributes<HTMLInputElement>;
+	Omit<
+		React.InputHTMLAttributes<HTMLInputElement>,
+		'type' | 'size' | 'id' | 'name' | 'label'
+	>;
 
 /**
  * The date input component allows users to pick a date by typing in the input.
@@ -30,7 +45,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			date,
 			label,
 			name,
-			setDate = (_date: Date) => {},
+			setDate = (_date: string) => {},
 			size = 'sm',
 			className = '',
 			...args
@@ -65,6 +80,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		const ID = id || NAME;
 
 		const sanitizedArgs = { ...args };
+		// @ts-expect-error `input.type` omitted from type definition
 		delete sanitizedArgs.type;
 
 		return (
@@ -75,12 +91,8 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					type='date'
 					ref={ref}
 					className={classes}
-					value={date}
-					onChange={(e) =>
-						e.target?.valueAsDate
-							? setDate(e.target.valueAsDate)
-							: null
-					}
+					defaultValue={date}
+					onChange={(e) => setDate(e.target.value)}
 					{...sanitizedArgs}
 				/>
 			</label>
