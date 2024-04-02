@@ -50,6 +50,7 @@
 
 :where(.filter-tag:has(:focus-visible)) {
 	outline: var(--focus-ring);
+	background-color: var(--tag-bg-hover);
 }
 
 :where(.filter-tag[aria-disabled='true']) {
