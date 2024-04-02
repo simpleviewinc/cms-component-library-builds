@@ -7,13 +7,19 @@ export default {
 	component: DateInput,
 } as Meta<typeof DateInput>;
 
-const Template: StoryFn<typeof DateInput> = (
-	args: DateInputProps,
-) => {
-	return <DateInput {...args} />;
+const Template: StoryFn<typeof DateInput> = (args: DateInputProps) => {
+	const [date, setDate] = React.useState(new Date().toISOString());
+	return (
+		<>
+			<DateInput {...args} setDate={setDate} />
+			<br />
+			<br />
+			Date: <code>{date}</code>
+		</>
+	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	date: new Date().toISOString().split('T')[0],
+	date: new Date().toISOString(),
 };

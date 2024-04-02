@@ -22,7 +22,7 @@ export type DateInputProps = {
 	 */
 	size: 'sm' | 'lg';
 	/**
-	 * The value of the input in the format YYYY-MM-DD (ISO 8601)
+	 * An ISO string representing the date (e.g. 2022-01-01T00:00:00.000Z)
 	 */
 	date?: string;
 	/**
@@ -42,7 +42,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 	function DateInput(
 		{
 			id,
-			date,
+			date = new Date().toISOString(),
 			label,
 			name,
 			setDate = (_date: string) => {},
@@ -52,6 +52,8 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		},
 		ref,
 	) {
+		const [dateValue, setDateValue] = React.useState(date);
+
 		const classes = getClasses({
 			classes: [
 				'date-input',
@@ -83,6 +85,16 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		// @ts-expect-error `input.type` omitted from type definition
 		delete sanitizedArgs.type;
 
+		// We never change the time, get it once and keep it
+		const time = React.useCallback(() => {
+			return date?.split('T')[1];
+			// eslint-disable-next-line react-hooks/exhaustive-deps
+		}, []);
+
+		React.useEffect(() => {
+			setDate(`${dateValue}T${time()}`);
+		}, [dateValue, time, setDate]);
+
 		return (
 			<label htmlFor={ID}>
 				<span className='sr-only'>{label}</span>
@@ -91,8 +103,8 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					type='date'
 					ref={ref}
 					className={classes}
-					defaultValue={date}
-					onChange={(e) => setDate(e.target.value)}
+					defaultValue={date?.split('T')[0]}
+					onChange={(e) => setDateValue(e.target.value)}
 					{...sanitizedArgs}
 				/>
 			</label>
