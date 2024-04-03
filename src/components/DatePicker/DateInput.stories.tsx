@@ -21,7 +21,11 @@ const Template: StoryFn<typeof DateInput> = (args: DateInputProps) => {
 	const [selectedDate, setDate] = React.useState(sanitizedDate);
 	return (
 		<>
-			<DateInput date={sanitizedDate} {...restArgs} setDate={setDate} />
+			<DateInput
+				date={sanitizedDate}
+				{...restArgs}
+				setDate={setDate}
+			/>
 			<br />
 			<br />
 			Date: <code>{selectedDate}</code>
@@ -34,5 +38,5 @@ Default.args = {
 	date: "'2024-06-06T13:47:11.000Z'",
 	name: 'date-input-name',
 	label: 'date input label',
-	size: 'sm'
+	size: 'sm',
 };

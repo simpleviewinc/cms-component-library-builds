@@ -7,8 +7,7 @@ import DateInput from './DateInput';
 expect.extend(toHaveNoViolations);
 
 describe('DateInput', () => {
-
-	const mockDate = "2024-04-03T00:00:00.000Z";
+	const mockDate = '2024-04-03T00:00:00.000Z';
 	const mockSetDate = jest.fn();
 	const sizes: ('sm' | 'lg')[] = ['sm', 'lg'];
 

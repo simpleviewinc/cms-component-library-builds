@@ -79,9 +79,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			// eslint-disable-next-line no-restricted-globals
 			if (Number.isNaN(new Date(date).getTime())) {
 				// eslint-disable-next-line no-console
-				console.error(
-					'You must provide a valid date string.',
-				);
+				console.error('You must provide a valid date string.');
 			}
 		}
 
@@ -99,9 +97,10 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		}, []);
 
 		React.useEffect(() => {
-			if (date !== dateValue) { // will not add 'time' to initial date since it's a full ISO string
+			if (date !== dateValue) {
+				// will not add 'time' to initial date since it's a full ISO string
 				setDate(`${dateValue}T${time()}`);
-			};
+			}
 		}, [dateValue, time, setDate, date]);
 
 		return (
