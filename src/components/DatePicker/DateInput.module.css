@@ -1,5 +1,30 @@
+:where(.date-input) {
+	color: var(--gray-900);
+	text-overflow: ellipsis;
+	font-family: var(--font-brand-body);
+	font-size: var(--font-size-text-md);
+	font-weight: var(--font-weight-regular);
+	line-height: var(--font-lineheight-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+	background-color: var(--base-white);
+	border-radius: var(--radius-md);
+	border: 1px solid var(--gray-300);
+	height: 40px;
+	padding: 10px 14px;
+}
+
 :where(.date-input)::-webkit-inner-spin-button,
 :where(.date-input)::-webkit-calendar-picker-indicator {
 	display: none;
 	-webkit-appearance: none;
+}
+
+/* Small */
+:where(.date-input.sm) {
+	width: 148px;
+}
+
+/* Large */
+:where(.date-input.lg) {
+	width: 198px;
 }
