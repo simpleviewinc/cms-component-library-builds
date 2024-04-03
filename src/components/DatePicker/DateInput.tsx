@@ -76,6 +76,13 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					'You must provide a `name` prop to the DateInput component.',
 				);
 			}
+			// eslint-disable-next-line no-restricted-globals
+			if (Number.isNaN(new Date(date).getTime())) {
+				// eslint-disable-next-line no-console
+				console.error(
+					'You must provide a valid date string.',
+				);
+			}
 		}
 
 		const NAME = name || `input-${Math.random()}`;
@@ -92,8 +99,10 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		}, []);
 
 		React.useEffect(() => {
-			setDate(`${dateValue}T${time()}`);
-		}, [dateValue, time, setDate]);
+			if (date !== dateValue) { // will not add 'time' to initial date since it's a full ISO string
+				setDate(`${dateValue}T${time()}`);
+			};
+		}, [dateValue, time, setDate, date]);
 
 		return (
 			<label htmlFor={ID}>
