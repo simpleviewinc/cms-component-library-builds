@@ -52,8 +52,6 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		},
 		ref,
 	) {
-		const [dateValue, setDateValue] = React.useState(date);
-
 		const classes = getClasses({
 			classes: [
 				'date-input',
@@ -83,6 +81,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			}
 		}
 
+		const [dateValue, setDateValue] = React.useState(date.split('T')[0]);
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
 
@@ -97,11 +96,18 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		}, []);
 
 		React.useEffect(() => {
-			if (date !== dateValue) {
-				// will not add 'time' to initial date since it's a full ISO string
-				setDate(`${dateValue}T${time()}`);
-			}
-		}, [dateValue, time, setDate, date]);
+			const newDate = `${dateValue}T${time()}`;
+			try {
+				const d = new Date(newDate);
+				if (
+					d instanceof Date &&
+					!Number.isNaN(d.getTime()) &&
+					d.toISOString() === newDate
+				) {
+					setDate(newDate);
+				}
+			} catch (_e) {}
+		}, [dateValue, time, setDate]);
 
 		return (
 			<label htmlFor={ID}>
@@ -111,7 +117,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					type='date'
 					ref={ref}
 					className={classes}
-					defaultValue={date?.split('T')[0]}
+					defaultValue={dateValue}
 					onChange={(e) => setDateValue(e.target.value)}
 					{...sanitizedArgs}
 				/>
