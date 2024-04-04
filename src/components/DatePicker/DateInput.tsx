@@ -81,7 +81,9 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			}
 		}
 
-		const [dateValue, setDateValue] = React.useState(date.split('T')[0]);
+		const [dateValue, setDateValue] = React.useState(
+			date.split('T')[0],
+		);
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
 
