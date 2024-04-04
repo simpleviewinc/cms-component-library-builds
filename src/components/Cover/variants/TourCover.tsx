@@ -1,112 +1,73 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
+import CoverLayoutTemplate, {
+	CoverLayoutTemplateProps,
+} from './CoverLayoutTemplate';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import TagList from '../../TagList';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
 
-export type TourCardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
-
-const TourCard = forwardRef<HTMLElement, TourCardProps>(
-	function TourCard(
-		{ data, heading = 2, className = '', ...otherProps },
+const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
+	function TourCover(
+		{
+			data,
+			heading = 2,
+			sizeVariant,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
 			classes: ['cover-tour', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.region ||
-			!!data.subcats?.length ||
-			!!data.time_range ||
-			!!data.rating;
 
 		return (
-			<article
-				className={classes}
+			<CoverLayoutTemplate
 				ref={ref}
-				aria-labelledby={`${data._id}_title`}
+				data={data}
+				heading={heading}
+				sizeVariant={sizeVariant}
+				stickerType='sticker'
+				stickerTitle={data.subcats && data.subcats[0].title}
 				{...otherProps}
+				className={classes}
 			>
-				{!!data.isDTN && (
+				{!!data.region && (
 					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
+						as='p'
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
+						weight='medium'
 					>
-						Sponsored
+						{data.region.title}
 					</Text>
 				)}
-
-				<div className={styles['cover-inner']}>
-					<SlideMedia
-						asset={{
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						hasTripBuilder={data.hasTripBuilder}
-						link={data.link}
-					/>
-
-					<div className={styles.details}>
-						<Text
-							className={styles['cover-title']}
-							id={`${data._id}_title`}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							{data.title}
-						</Text>
-
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-
-								{!!data.subcats?.length && (
-									<TagList
-										tags={data.subcats.map(
-											(cat) => ({
-												title: cat.title,
-											}),
-										)}
-									/>
-								)}
-
-								{!!data.time_range && (
-									<Text
-										className={styles['icon-item']}
-										variant='slideMeta'
-										as='div'
-									>
-										<Icon
-											name='clock'
-											appearance='regular'
-										/>
-										{data.time_range}
-									</Text>
-								)}
-							</>
-						)}
-					</div>
-				</div>
-			</article>
+				{!!data.time_range && (
+					<Text
+						as='div'
+						className={styles['icon-item']}
+						variant={
+							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+						}
+						weight='medium'
+					>
+						<Icon
+							name='clock'
+							appearance='regular'
+							iconSize={
+								sizeVariant === 'sm' ? 'sm' : 'md'
+							}
+							widthType='fixed'
+						/>
+						{data.time_range}
+					</Text>
+				)}
+			</CoverLayoutTemplate>
 		);
 	},
 );
 
-export default TourCard;
+export default TourCover;
