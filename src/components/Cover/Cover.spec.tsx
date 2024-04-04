@@ -144,22 +144,22 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.tour.title,
 		);
-		const hasRegion = cover.textContent?.includes(
-			testData.tour.region!.title,
-		);
+		const hasRegion =
+			testData.tour.region &&
+			cover.textContent?.includes(testData.tour.region.title);
 		const hasTimeRange = cover.textContent?.includes(
 			'3 Hours and 30 Mins.',
 		);
-		const hasCategories = testData.tour
-			.subcats!.slice(0, 2)
-			.every((cat) => cover.textContent?.includes(cat.title));
+		const hasCategory =
+			testData.tour.subcats &&
+			cover.textContent?.includes(testData.tour.subcats[0].title);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasTimeRange).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 	});
 
 	it('renders trail data', () => {
@@ -179,22 +179,18 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.trail.title,
 		);
-		const hasRegion = cover.textContent?.includes(
-			testData.trail.region!.title,
-		);
+		const hasRegion =
+			testData.trail.region &&
+			cover.textContent?.includes(testData.trail.region.title);
 		const hasDistance = cover.textContent?.includes('2.5 Miles');
 		const hasDifficulty = cover.textContent
 			?.toLowerCase()
 			.includes('moderate');
-		const hasCategories = testData.trail
-			.tags!.slice(0, 2)
-			.every((tag) => cover.textContent?.includes(tag.title));
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasDistance).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
 		expect(hasDifficulty).toBeTruthy();
 	});
 
@@ -215,18 +211,22 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.attraction.title,
 		);
-		const hasRegion = cover.textContent?.includes(
-			testData.attraction.region!.title,
-		);
-		const hasCategories = testData.attraction
-			.subcats!.slice(0, 2)
-			.every((cat) => cover.textContent?.includes(cat.title));
+		const hasRegion =
+			testData.attraction.region &&
+			cover.textContent?.includes(
+				testData.attraction.region.title,
+			);
+		const hasCategory =
+			testData.attraction.subcats &&
+			cover.textContent?.includes(
+				testData.attraction.subcats[0].title,
+			);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 		expect(hasRating).toBeTruthy();
 	});
 
@@ -309,13 +309,15 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.mediaGallery.title,
 		);
-		const hasCredits = cover.textContent?.includes(
-			testData.mediaGallery.credit!,
-		);
+		const hasAlbumCount =
+			testData.mediaGallery.albumCount &&
+			cover.textContent?.includes(
+				`${testData.mediaGallery.albumCount}`,
+			);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
-		expect(hasCredits).toBeTruthy();
+		expect(hasAlbumCount).toBeTruthy();
 	});
 
 	it('renders an h3 tag', () => {

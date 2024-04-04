@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationCover from './variants/AccommodationCover';
+import LodgingCover from './variants/LodgingCover';
 import AttractionCover from './variants/AttractionCover';
 import BlogCover from './variants/BlogCover';
 import EventCover from './variants/EventCover';
@@ -10,7 +10,7 @@ import MediaGalleryCover from './variants/MediaGalleryCover';
 import NavItemCover from './variants/NavItemCover';
 import OfferCover from './variants/OfferCover';
 import RestaurantCover from './variants/RestaurantCover';
-import SlideCover from './variants/SlideCover';
+import DefaultCover from './variants/DefaultCover';
 import TourCover from './variants/TourCover';
 import TrailCover from './variants/TrailCover';
 import { getVariantType } from '../../utils/utils';
@@ -27,24 +27,48 @@ export type CoverProps = {
 	 */
 	listingsCategoryMap: DataTypes.CategoryMap;
 	/**
-	 * Determines the heading tag in the card's content section.
+	 * Determines the heading tag in the Cover's content section.
 	 */
 	heading?: HeadingType;
+	/**
+	 * Determines the size of the Cover.
+	 */
+	sizeVariant?: 'sm' | 'md';
+	/**
+	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
+	 */
+	photoCredit?: boolean;
+	/**
+	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
+	 */
+	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
+
+/**
+ * Cover displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.cover {max-width: 100%}` will allow the component to grow to 100% of the parent.
+ */
 
 const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	{
 		data,
 		listingsCategoryMap,
+		sizeVariant = 'md',
 		heading = 2,
+		photoCredit = false,
+		hidePhotoCreditIcon = false,
 		className = '',
 		...otherProps
 	},
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['cover', 'slide', ...className.trim().split(' ')],
+		classes: [
+			'cover',
+			'slide',
+			sizeVariant,
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	const dataType = getVariantType({
@@ -53,136 +77,83 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 		primaryCategory: data.primary_cat,
 	});
 
+	const sharedProps = {
+		data,
+		sizeVariant,
+		heading,
+		className: classes,
+		ref,
+		...otherProps,
+	};
+
 	switch (dataType) {
 		case 'accommodation':
 			return (
 				<ErrorBoundary name='Accommodation Cover'>
-					<AccommodationCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<LodgingCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
 				<ErrorBoundary name='Restaurant Cover'>
-					<RestaurantCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<RestaurantCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
 				<ErrorBoundary name='Attraction Cover'>
-					<AttractionCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<AttractionCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
 				<ErrorBoundary name='Tour Cover'>
-					<TourCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<TourCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
 				<ErrorBoundary name='Trail Cover'>
-					<TrailCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<TrailCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'event':
 			return (
 				<ErrorBoundary name='Event Cover'>
-					<EventCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<EventCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
 				<ErrorBoundary name='Blog Cover'>
-					<BlogCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<BlogCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
 				<ErrorBoundary name='Offer Cover'>
-					<OfferCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<OfferCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'mediagallery':
 			return (
 				<ErrorBoundary name='Media Gallery Cover'>
-					<MediaGalleryCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<MediaGalleryCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'navItem':
 			return (
 				<ErrorBoundary name='Nav Item Cover'>
-					<NavItemCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
-					/>
+					<NavItemCover {...sharedProps} />
 				</ErrorBoundary>
 			);
 		default:
 			return (
 				<ErrorBoundary name='Slide Cover'>
-					<SlideCover
-						data={data}
-						heading={heading}
-						className={classes}
-						ref={ref}
-						{...otherProps}
+					<DefaultCover
+						photoCredit={photoCredit}
+						hidePhotoCreditIcon={hidePhotoCreditIcon}
+						{...sharedProps}
 					/>
 				</ErrorBoundary>
 			);
