@@ -26,10 +26,6 @@ export type ListingMediaProps = {
 	 */
 	link?: LinkAsset;
 	/**
-	 * A label associated with the link for accessibility purposes
-	 */
-	'aria-label'?: string;
-	/**
 	 * Sets the padding around the favorites button.
 	 */
 	favBtnPadding?: number;
@@ -61,22 +57,6 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 			],
 			cssModules: [styles],
 		});
-
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
-
-		if (
-			typeof process !== 'undefined' &&
-			process.env?.NODE_ENV !== 'production'
-		) {
-			if (!!link && !ariaLabel) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					'If a link is provided to `ListingMedia`, an `aria-label` should be provided to describe the link.',
-				);
-			}
-		}
 
 		useEffect(() => {
 			const handleKeyUp = (e: KeyboardEvent) => {
@@ -128,7 +108,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					}
 					onMouseLeave={handleMouseLeave}
 					ref={ref}
-					{...sanitizedArgs}
+					{...otherProps}
 				>
 					{asset.length > 1 ? (
 						<Slider
@@ -141,6 +121,12 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 										a.id || a.defaultSource.imageUrl
 									}`}
 								>
+									<WrapLink
+										className={styles['image-wraplink']}
+										link={link}
+										aria-hidden
+										tabIndex={-1}
+									>
 									<Image
 										className={
 											styles['listing-image']
@@ -150,10 +136,17 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 										altText={a.altText}
 										loading={a.loading}
 									/>
+									</WrapLink>
 								</div>
 							))}
 						</Slider>
 					) : (
+						<WrapLink
+							className={styles['image-wraplink']}
+							link={link}
+							aria-hidden
+							tabIndex={-1}
+						>
 						<Image
 							className={styles['listing-image']}
 							sources={asset[0].sources}
@@ -161,12 +154,9 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 							altText={asset[0].altText}
 							loading={asset[0].loading || 'lazy'}
 						/>
+						</WrapLink>
 					)}
-					<WrapLink
-						className={styles['image-wraplink']}
-						link={link}
-						aria-label={ariaLabel}
-					/>
+
 					{!!hasTripBuilder && (
 						<FavoriteButton
 							className={styles['favorites-button']}

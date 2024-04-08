@@ -43,9 +43,7 @@
 }
 
 :where(.listing-img-cont:hover :global(.slide-indicator)),
-:where(.listing-img-cont.visible :global(.slide-indicator)),
-:where(.listing-img-cont:hover :global(.carousel-arrows)),
-:where(.listing-img-cont.visible :global(.carousel-arrows)) {
+:where(.listing-img-cont.visible :global(.slide-indicator)) {
 	opacity: 1;
 }
 
@@ -63,10 +61,6 @@
 
 :where(.listing-img-cont .image-wraplink) {
 	z-index: var(--layer-1);
-	position: absolute;
-	top: 0;
-	height: 100%;
-	width: 100%;
 	border-radius: var(
 		--listing-media-border-radius-override,
 		var(--listing-media-border-radius, 1rem)
@@ -101,4 +95,13 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+@media (min-width: 37.5em) {
+	:where(.listing-img-cont:hover :global(.slide-indicator)),
+	:where(.listing-img-cont.visible :global(.slide-indicator)),
+	:where(.listing-img-cont:hover :global(.carousel-arrows)),
+	:where(.listing-img-cont.visible :global(.carousel-arrows)) {
+		opacity: 1;
+	}
 }
