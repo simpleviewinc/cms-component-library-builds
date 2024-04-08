@@ -35,6 +35,7 @@ export type ImageType = {
 	 * Sets the `loading` attribute of the `<img>` tag
 	 */
 	loading?: 'lazy' | 'eager';
+	id?: string;
 };
 
 export type ImageProps = ImageType &
