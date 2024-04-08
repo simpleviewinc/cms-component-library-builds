@@ -1,13 +1,15 @@
-import React, { Children, forwardRef, useState, useRef } from 'react';
+import React, { Children, forwardRef, useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, Thumbs } from 'swiper';
+import { A11y, Thumbs, EffectFade } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 import 'swiper/swiper.min.css';
-
+import CarouselArrows from '../Pagination/CarouselArrows';
+import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
 import type { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import "swiper/css/effect-fade";
 
 export type SliderProps = {
 	/**
@@ -40,6 +42,11 @@ export type SliderProps = {
 	 */
 	thumbnails?: React.ReactElement[];
 
+	/**
+	 * Use the `Carousel Pagination Arrows` and `Slide Indicator` components.
+	 */
+	useCarouselPagination?: boolean;
+
 	children: React.ReactElement[];
 } & SVComponent;
 
@@ -55,6 +62,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		className = '',
 		children,
 		thumbnails,
+		useCarouselPagination,
 	}: SliderProps,
 	forwardedRef,
 ) {
@@ -63,6 +71,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	>(undefined);
 
 	const [activeIndex, setActiveIndex] = useState(0);
+	const [activeSRIndex, setActiveSRIndex] = useState(1);
 
 	const swiperRef = useRef<SwiperType>();
 	const swiperThumbnailRef = useRef<SwiperType>();
@@ -76,6 +85,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	if (thumbnails) {
 		modules.push(Thumbs);
 	}
+	if (useCarouselPagination) {
+		modules.push(EffectFade);
+	}
 
 	let slidesToShow = 1;
 	let breakpoints: SwiperOptions['breakpoints'] | undefined;
@@ -85,27 +97,45 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 		breakpoints = slidesPerView.breakpoints;
 	}
 
+	const handleCarouselButtonClick = (dir: string) => {
+		if (dir === 'prev') {
+			swiperRef.current?.slidePrev();
+		} else if (dir === 'next') {
+			swiperRef.current?.slideNext();
+		}
+	};
+
+	useEffect(()=> {
+		setActiveSRIndex(activeIndex + 1);
+	}, [activeIndex]);
+
 	return (
 		<ErrorBoundary name='Slider'>
 			<div
 				ref={forwardedRef}
 				className={classes}
 			>
+				<div className='sr-only' aria-live='assertive'>Slide {activeSRIndex} of {children.length}</div>
 				<div className={styles['slider-cont']}>
-					<button
-						data-nav-direction='prev'
-						aria-label='Previous Slide'
-						type='button'
-						className={styles['nav-button']}
-						onClick={() => swiperRef.current?.slidePrev()}
-					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
+					{!useCarouselPagination ? (
+						<button
+							data-nav-direction='prev'
+							aria-label='Previous Slide'
+							type='button'
+							className={styles['nav-button']}
+							onClick={() => swiperRef.current?.slidePrev()}
 						>
-							prev
-						</i>
-					</button>
+							<i
+								aria-hidden='true'
+								className={styles['nav-button-icon']}
+							>
+								prev
+							</i>
+						</button>
+						) : (
+							<CarouselArrows onButtonClick={handleCarouselButtonClick} isPrevDisabled={activeIndex === 0} isNextDisabled={activeIndex === children.length - 1} />
+						)
+					}
 					<Swiper
 						centeredSlides={
 							thumbnails?.length ? false : centeredSlides
@@ -131,26 +161,29 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 								: undefined
 						}
 						modules={modules}
+						effect={useCarouselPagination ? 'fade' : 'slide'}
 					>
 						{Children.map(children, (child) => (
 							<SwiperSlide>{child}</SwiperSlide>
 						))}
 					</Swiper>
-					<button
-						data-nav-direction='next'
-						aria-label='Next Slide'
-						type='button'
-						className={styles['nav-button']}
-						onClick={() => swiperRef.current?.slideNext()}
-					>
-						<i
-							aria-hidden='true'
-							className={styles['nav-button-icon']}
+					{!useCarouselPagination && (
+						<button
+							data-nav-direction='next'
+							aria-label='Next Slide'
+							type='button'
+							className={styles['nav-button']}
+							onClick={() => swiperRef.current?.slideNext()}
 						>
-							next
-						</i>
-					</button>
-					{showDots && (
+							<i
+								aria-hidden='true'
+								className={styles['nav-button-icon']}
+							>
+								next
+							</i>
+						</button>
+					)}
+					{showDots && !useCarouselPagination && (
 						<div
 							style={{ margin: `${spaceBetween}px 0` }}
 							className={styles['dots-cont']}
@@ -178,6 +211,9 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 								/>
 							))}
 						</div>
+					)}
+					{showDots && useCarouselPagination && (
+						<ActiveSlideIndicator activeSlide={activeIndex} totalSlides={children.length}/>
 					)}
 				</div>
 				{thumbnails?.length && (
