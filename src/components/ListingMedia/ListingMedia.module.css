@@ -21,7 +21,10 @@
 	max-width: var(--listing-media-width);
 }
 
-:where(.listing-img-cont :global(.slide-indicator)),
+:where(.listing-img-cont :global(.slide-indicator)) {
+	position: absolute;
+}
+
 :where(.listing-img-cont :global(.carousel-arrows)) {
 	position: absolute;
 	opacity: 0;
