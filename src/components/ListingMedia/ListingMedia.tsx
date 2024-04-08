@@ -122,20 +122,24 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 									}`}
 								>
 									<WrapLink
-										className={styles['image-wraplink']}
+										className={
+											styles['image-wraplink']
+										}
 										link={link}
 										aria-hidden
 										tabIndex={-1}
 									>
-									<Image
-										className={
-											styles['listing-image']
-										}
-										sources={a.sources}
-										defaultSource={a.defaultSource}
-										altText={a.altText}
-										loading={a.loading}
-									/>
+										<Image
+											className={
+												styles['listing-image']
+											}
+											sources={a.sources}
+											defaultSource={
+												a.defaultSource
+											}
+											altText={a.altText}
+											loading={a.loading}
+										/>
 									</WrapLink>
 								</div>
 							))}
@@ -147,13 +151,13 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 							aria-hidden
 							tabIndex={-1}
 						>
-						<Image
-							className={styles['listing-image']}
-							sources={asset[0].sources}
-							defaultSource={asset[0].defaultSource}
-							altText={asset[0].altText}
-							loading={asset[0].loading || 'lazy'}
-						/>
+							<Image
+								className={styles['listing-image']}
+								sources={asset[0].sources}
+								defaultSource={asset[0].defaultSource}
+								altText={asset[0].altText}
+								loading={asset[0].loading || 'lazy'}
+							/>
 						</WrapLink>
 					)}
 
