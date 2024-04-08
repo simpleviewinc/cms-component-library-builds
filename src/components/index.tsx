@@ -93,6 +93,9 @@ export * from './Link';
 
 export * from './List';
 
+export { default as ListingMedia } from './ListingMedia';
+export * from './ListingMedia';
+
 export { default as FavoriteButton } from './FavoriteButton';
 export * from './FavoriteButton';
 
