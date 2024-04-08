@@ -55,7 +55,10 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 		const [addedToTrip, setAddedToTrip] = useState(false);
 		const [arrowsVisible, setArrowsVisible] = useState(false);
 		const classes = getClasses({
-			classes: ['listing-img-cont', ...className.trim().split(' ')],
+			classes: [
+				'listing-img-cont',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -75,16 +78,28 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 			}
 		}
 
-		useEffect(()=> {
-			const handleKeyUp = (e:KeyboardEvent) => {
+		useEffect(() => {
+			const handleKeyUp = (e: KeyboardEvent) => {
 				const targetButton = e.target as HTMLElement;
-				if (e.key === 'Tab' && targetButton.hasAttribute('data-btn-direction') && !targetButton.hasAttribute('disabled')) {
+				if (
+					e.key === 'Tab' &&
+					targetButton.hasAttribute('data-btn-direction') &&
+					!targetButton.hasAttribute('disabled')
+				) {
 					setArrowsVisible(true);
-				} else if ((e.key === 'Tab' && e.shiftKey) && !targetButton.hasAttribute('data-btn-direction')) {
+				} else if (
+					e.key === 'Tab' &&
+					e.shiftKey &&
+					!targetButton.hasAttribute('data-btn-direction')
+				) {
 					setArrowsVisible(false);
-				} else if (e.key === ' ' || e.key === 'Enter' && targetButton.hasAttribute('data-btn-direction')) {
-						setArrowsVisible(true);
-				} else if ((e.key !== 'Shift')) {
+				} else if (
+					e.key === ' ' ||
+					(e.key === 'Enter' &&
+						targetButton.hasAttribute('data-btn-direction'))
+				) {
+					setArrowsVisible(true);
+				} else if (e.key !== 'Shift') {
 					setArrowsVisible(false);
 				}
 			};
@@ -102,7 +117,9 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 		return (
 			<ErrorBoundary name='Listing Media'>
 				<div
-					className={`${classes} ${arrowsVisible === true && styles.visible}`}
+					className={`${classes} ${
+						arrowsVisible === true && styles.visible
+					}`}
 					style={
 						{
 							'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
@@ -113,14 +130,21 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					ref={ref}
 					{...sanitizedArgs}
 				>
-					{ asset.length > 1 ? (
-						<Slider useCarouselPagination showDots>
-							{(asset).map((a) => (
+					{asset.length > 1 ? (
+						<Slider
+							useCarouselPagination
+							showDots
+						>
+							{asset.map((a) => (
 								<div
-									key={`${a.id || a.defaultSource.imageUrl}`}
+									key={`${
+										a.id || a.defaultSource.imageUrl
+									}`}
 								>
 									<Image
-										className={styles['listing-image']}
+										className={
+											styles['listing-image']
+										}
 										sources={a.sources}
 										defaultSource={a.defaultSource}
 										altText={a.altText}

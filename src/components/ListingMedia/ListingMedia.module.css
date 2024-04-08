@@ -9,7 +9,10 @@
 	--listing-media-border-radius: 1rem;
 	width: var(--listing-media-width);
 	max-width: var(--listing-media-width);
-	border-radius: var(--listing-media-border-radius-override, var(--listing-media-border-radius, 1rem));
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
 }
 
 :where(.listing-img-cont :global(.slider)) {
@@ -54,7 +57,7 @@
 
 :where(.listing-img-cont :global(.carousel-arrows)) {
 	top: 50%;
-  transform: translateY(-50%);
+	transform: translateY(-50%);
 	padding-inline: var(--space-4);
 }
 
@@ -64,7 +67,10 @@
 	top: 0;
 	height: 100%;
 	width: 100%;
-	border-radius: var(--listing-media-border-radius-override, var(--listing-media-border-radius, 1rem));
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
 }
 
 :where(.listing-img-cont, .listing-img-cont .listing-image) {
@@ -81,7 +87,10 @@
 :where(.listing-img-cont .listing-image) {
 	height: 100%;
 	object-fit: cover;
-	border-radius: var(--listing-media-border-radius-override, var(--listing-media-border-radius, 1rem));
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
 	overflow: var(--listing-media-overflow-override, clip);
 }
 

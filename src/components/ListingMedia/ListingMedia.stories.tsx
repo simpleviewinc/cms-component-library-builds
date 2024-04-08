@@ -9,7 +9,7 @@ const asset = [
 			{
 				imageUrl:
 					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
-				},
+			},
 		],
 		defaultSource: {
 			imageUrl:
@@ -61,9 +61,7 @@ export default {
 const Template: StoryFn<typeof ListingMedia> = (
 	args: ListingMediaProps,
 ) => {
-	return (
-		<ListingMedia {...args} />
-	);
+	return <ListingMedia {...args} />;
 };
 
 export const Default = Template.bind({});

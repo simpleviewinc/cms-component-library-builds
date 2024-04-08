@@ -18,7 +18,7 @@ const singleImageAsset = [
 			{
 				imageUrl:
 					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
-				},
+			},
 		],
 		defaultSource: {
 			imageUrl:
@@ -26,7 +26,7 @@ const singleImageAsset = [
 		},
 		altText: 'alt text 1',
 		id: '1',
-	}
+	},
 ];
 const multipleImageAssets = [
 	{
@@ -34,7 +34,7 @@ const multipleImageAssets = [
 			{
 				imageUrl:
 					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
-				},
+			},
 		],
 		defaultSource: {
 			imageUrl:
@@ -75,18 +75,23 @@ const multipleImageAssets = [
 
 describe('ListingMedia', () => {
 	it('renders single image asset correctly', () => {
-    render(
-      <ListingMedia asset={singleImageAsset} />
-    );
-    const imageElement = screen.getByAltText(`${singleImageAsset[0].altText}`);
-    expect(imageElement).toBeInTheDocument();
-  });
+		render(<ListingMedia asset={singleImageAsset} />);
+		const imageElement = screen.getByAltText(
+			`${singleImageAsset[0].altText}`,
+		);
+		expect(imageElement).toBeInTheDocument();
+	});
 
 	it('renders multiple image assets correctly', () => {
-    render(
-      <ListingMedia data-testId='listing-media' asset={multipleImageAssets} />
-    );
-    const imageElements = screen.getByTestId('listing-media').querySelectorAll('.swiper-slide');
+		render(
+			<ListingMedia
+				data-testId='listing-media'
+				asset={multipleImageAssets}
+			/>,
+		);
+		const imageElements = screen
+			.getByTestId('listing-media')
+			.querySelectorAll('.swiper-slide');
 		let totalSlides = 0;
 		imageElements.forEach((el) => {
 			if (!el.classList.contains('swiper-slide-duplicate')) {
@@ -94,10 +99,10 @@ describe('ListingMedia', () => {
 			}
 		});
 
-    const multipleImageAssetsCount = multipleImageAssets.length;
+		const multipleImageAssetsCount = multipleImageAssets.length;
 
-    expect(multipleImageAssetsCount).toEqual(totalSlides);
-  });
+		expect(multipleImageAssetsCount).toEqual(totalSlides);
+	});
 
 	it('renders a link', () => {
 		render(
