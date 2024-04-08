@@ -99,6 +99,9 @@ export * from './FavoriteButton';
 export { default as Map } from './Map';
 export * from './Map';
 
+export { default as MapPlaceholder } from './MapPlaceholder';
+export * from './MapPlaceholder';
+
 export { default as Marquee } from './Marquee';
 export * from './Marquee';
 
