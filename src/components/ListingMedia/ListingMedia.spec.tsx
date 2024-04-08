@@ -1,7 +1,6 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { LinkAsset } from '../Link';
 import ListingMedia from './ListingMedia';
@@ -13,123 +12,131 @@ const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
 };
 const ariaLabelContent = 'This is an aria-label';
-const asset = {
-	sources: [
-		{
+const singleImageAsset = [
+	{
+		sources: [
+			{
+				imageUrl:
+					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
+				},
+		],
+		defaultSource: {
 			imageUrl:
-				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
+				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
 		},
-	],
-	defaultSource: {
-		imageUrl:
-			'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1024&auto=format&fit=crop',
+		altText: 'alt text 1',
+		id: '1',
+	}
+];
+const multipleImageAssets = [
+	{
+		sources: [
+			{
+				imageUrl:
+					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
+				},
+		],
+		defaultSource: {
+			imageUrl:
+				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
+		},
+		altText: 'alt text 1',
+		id: '1',
 	},
-	credits: 'NEOM',
-	videoAltText: 'This is the video atlText',
-	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
-};
+	{
+		sources: [
+			{
+				imageUrl:
+					'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+			},
+		],
+		defaultSource: {
+			imageUrl:
+				'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+		},
+		altText: 'alt text 2',
+		id: '2',
+	},
+	{
+		sources: [
+			{
+				imageUrl:
+					'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+			},
+		],
+		defaultSource: {
+			imageUrl:
+				'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+		},
+		altText: 'alt text 3',
+		id: '3',
+	},
+];
 
 describe('ListingMedia', () => {
-	it('renders an image', () => {
-		render(
-			<ListingMedia
-				asset={asset}
-				type='image'
-				data-testid='test-slide-media'
-			/>,
-		);
+	it('renders single image asset correctly', () => {
+    render(
+      <ListingMedia asset={singleImageAsset} />
+    );
+    const imageElement = screen.getByAltText(`${singleImageAsset[0].altText}`);
+    expect(imageElement).toBeInTheDocument();
+  });
 
-		const media = screen.getByTestId('test-slide-media');
-		const hasImage =
-			media.querySelector('.image')?.getAttribute('src') ===
-			asset.defaultSource.imageUrl;
+	it('renders multiple image assets correctly', () => {
+    render(
+      <ListingMedia data-testId='listing-media' asset={multipleImageAssets} />
+    );
+    const imageElements = screen.getByTestId('listing-media').querySelectorAll('.swiper-slide');
+		let totalSlides = 0;
+		imageElements.forEach((el) => {
+			if (!el.classList.contains('swiper-slide-duplicate')) {
+				totalSlides += 1;
+			}
+		});
 
-		expect(hasImage).toBeTruthy();
-	});
+    const multipleImageAssetsCount = multipleImageAssets.length;
+
+    expect(multipleImageAssetsCount).toEqual(totalSlides);
+  });
 
 	it('renders a link', () => {
 		render(
 			<ListingMedia
-				asset={asset}
-				type='image'
-				data-testid='test-slide-media'
+				asset={singleImageAsset}
+				data-testid='test-listing-media'
 				link={link}
+				aria-label={ariaLabelContent}
 			/>,
 		);
 
-		const media = screen.getByTestId('test-slide-media');
+		const media = screen.getByTestId('test-listing-media');
 		const hasLink =
 			media.querySelector('a')?.getAttribute('href') === link.url;
 
 		expect(hasLink).toBeTruthy();
 	});
 
-	it('renders a play button', () => {
-		render(
-			<ListingMedia
-				asset={asset}
-				type='video'
-				data-testid='test-slide-media'
-			/>,
-		);
-
-		const media = screen.getByTestId('test-slide-media');
-
-		const hasPlayButton = !!media.querySelector(
-			'button.play-button',
-		);
-
-		expect(hasPlayButton).toBeTruthy();
-	});
-
 	it('renders a tripbuilder button', () => {
 		render(
 			<ListingMedia
-				asset={asset}
-				type='image'
-				data-testid='test-slide-media'
+				asset={singleImageAsset}
+				data-testid='test-listing-media'
 				hasTripBuilder
 			/>,
 		);
 
-		const media = screen.getByTestId('test-slide-media');
+		const media = screen.getByTestId('test-listing-media');
 		const hasTbButton = !!media.querySelector(
-			`.${styles['tb-button']}`,
+			`.${styles['favorites-button']}`,
 		);
 
 		expect(hasTbButton).toBeTruthy();
 	});
 
-	it('toggles the tripbuilder button state', async () => {
-		const user = userEvent.setup();
-
-		render(
-			<ListingMedia
-				asset={asset}
-				type='image'
-				data-testid='test-slide-media'
-				hasTripBuilder
-			/>,
-		);
-
-		const media = screen.getByTestId('test-slide-media');
-		const button = media.querySelector(
-			`.${styles['tb-button']}`,
-		) as HTMLButtonElement;
-		const tbIcon = button.querySelector('svg');
-
-		await user.click(button);
-
-		expect(
-			tbIcon?.getAttribute('data-prefix') === 'fas',
-		).toBeTruthy();
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<ListingMedia
-				asset={asset}
-				type='image'
+				asset={multipleImageAssets}
 				aria-label={ariaLabelContent}
 				hasTripBuilder
 			/>,

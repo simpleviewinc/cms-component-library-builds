@@ -3,13 +3,13 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs, EffectFade } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 import 'swiper/swiper.min.css';
+import 'swiper/swiper-bundle.min.css';
 import CarouselArrows from '../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
 import type { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Slider.module.css';
 import ErrorBoundary from '../ErrorBoundary';
-import "swiper/css/effect-fade";
 
 export type SliderProps = {
 	/**

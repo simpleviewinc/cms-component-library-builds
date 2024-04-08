@@ -12,21 +12,17 @@ export type ListingMediaProps = {
 	/**
 	 * Sets the image
 	 */
-	asset: ImageType | ImageType[];
-	/**
-	 * Sets the asset type (image or video)
-	 */
-	type: 'image' | 'video';
+	asset: ImageType[];
 	/**
 	 * Tuple to set the aspect ratio, `[width, height]`
 	 */
 	aspectRatio?: [number, number];
 	/**
-	 * Determines whether to render the Tripbuilder button
+	 * Determines whether to render the Favorites button.
 	 */
 	hasTripBuilder?: boolean;
 	/**
-	 * Adds a link to wrap the image
+	 * Adds a link to wrap the image.
 	 */
 	link?: LinkAsset;
 	/**
@@ -47,7 +43,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 	function ListingMedia(
 		{
 			asset,
-			aspectRatio = [3, 2],
+			aspectRatio = [332, 230],
 			hasTripBuilder = false,
 			link = undefined,
 			favBtnPadding = 16,
@@ -117,7 +113,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					ref={ref}
 					{...sanitizedArgs}
 				>
-					{Array.isArray(asset) && asset.length > 1 ? (
+					{ asset.length > 1 ? (
 						<Slider useCarouselPagination showDots>
 							{(asset).map((a) => (
 								<div
@@ -136,10 +132,10 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					) : (
 						<Image
 							className={styles['listing-image']}
-							sources={(asset as ImageType).sources || (asset as ImageType[])[0].sources}
-							defaultSource={(asset as ImageType).defaultSource || (asset as ImageType[])[0].defaultSource}
-							altText={(asset as ImageType).altText || (asset as ImageType[])[0].altText}
-							loading={(asset as ImageType).loading || (asset as ImageType[])[0].loading}
+							sources={asset[0].sources}
+							defaultSource={asset[0].defaultSource}
+							altText={asset[0].altText}
+							loading={asset[0].loading || 'lazy'}
 						/>
 					)}
 					<WrapLink

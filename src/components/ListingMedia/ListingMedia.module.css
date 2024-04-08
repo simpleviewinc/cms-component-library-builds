@@ -7,18 +7,19 @@
 
 	--listing-media-width: 332px;
 	--listing-media-border-radius: 1rem;
+	width: var(--listing-media-width);
 	max-width: var(--listing-media-width);
 	border-radius: var(--listing-media-border-radius-override, var(--listing-media-border-radius, 1rem));
 }
 
 :where(.listing-img-cont :global(.slider)) {
-	max-width: var(--listing-media-width);
+	width: var(--listing-media-width);
 	aspect-ratio: var(--aspect-ratio);
 	padding: 0;
 }
 
 :where(.listing-img-cont :global(.swiper)) {
-	max-width: var(--listing-media-width);
+	width: var(--listing-media-width);
 }
 
 :where(.listing-img-cont :global(.slide-indicator)) {
@@ -75,16 +76,6 @@
 
 :where(.listing-img-cont) :where(a, button) {
 	pointer-events: all;
-}
-
-:where(.listing-img-cont)::after {
-	content: '';
-	position: absolute;
-	z-index: var(--layer-2);
-	inset: 0;
-	background: var(--listing-media-bg-override, transparent);
-	pointer-events: none;
-	border-radius: var(--listing-media-border-radius-override, var(--listing-media-border-radius, 1rem));
 }
 
 :where(.listing-img-cont .listing-image) {
