@@ -11,7 +11,7 @@ expect.extend(toHaveNoViolations);
 const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
 };
-const ariaLabelContent = 'This is an aria-label';
+
 const singleImageAsset = [
 	{
 		sources: [
@@ -110,7 +110,6 @@ describe('ListingMedia', () => {
 				asset={singleImageAsset}
 				data-testid='test-listing-media'
 				link={link}
-				aria-label={ariaLabelContent}
 			/>,
 		);
 
@@ -142,7 +141,6 @@ describe('ListingMedia', () => {
 		const { container } = render(
 			<ListingMedia
 				asset={multipleImageAssets}
-				aria-label={ariaLabelContent}
 				hasTripBuilder
 			/>,
 		);

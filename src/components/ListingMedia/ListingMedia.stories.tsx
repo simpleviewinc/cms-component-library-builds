@@ -47,7 +47,7 @@ const asset = [
 		id: '3',
 	},
 ];
-const ariaLabel = 'This is an aria-label';
+
 const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
 	target: '_blank',
@@ -68,8 +68,7 @@ export const Default = Template.bind({});
 Default.args = {
 	asset,
 	link,
-	'aria-label': ariaLabel,
-	aspectRatio: [3, 2],
+	aspectRatio: [332, 230],
 	hasTripBuilder: false,
 	favBtnPadding: 16,
 };
@@ -79,7 +78,6 @@ WithTripBuilder.args = {
 	asset,
 	link,
 	hasTripBuilder: true,
-	'aria-label': ariaLabel,
-	aspectRatio: [3, 2],
+	aspectRatio: [332, 230],
 	favBtnPadding: 16,
 };

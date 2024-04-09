@@ -26,7 +26,7 @@ export type ListingMediaProps = {
 	 */
 	link?: LinkAsset;
 	/**
-	 * Sets the padding around the favorites button.
+	 * Sets the padding around the favorites button (px).
 	 */
 	favBtnPadding?: number;
 } & SVComponent &
