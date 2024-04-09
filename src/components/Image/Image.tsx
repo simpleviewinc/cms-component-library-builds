@@ -35,6 +35,10 @@ export type ImageType = {
 	 * Sets the `loading` attribute of the `<img>` tag
 	 */
 	loading?: 'lazy' | 'eager';
+	/**
+	 * Sets the `width` and `height` attributes of the `<img>` tag
+	 */
+	dimensions?: 'auto' | 'unset';
 };
 
 export type ImageProps = ImageType &
@@ -51,6 +55,7 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 		altText = '',
 		className = '',
 		loading = 'lazy',
+		dimensions = 'auto',
 		...props
 	},
 	ref,
@@ -59,6 +64,7 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	const classes = getClasses({
 		classes: [
 			'image',
+			`dimensions-${dimensions}`,
 			imageLoaded ? 'loaded' : '',
 			...className.trim().split(' '),
 		],

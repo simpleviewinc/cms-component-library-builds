@@ -79,6 +79,7 @@ const MapPlaceholder = forwardRef<
 								}
 							>
 								<Image
+									dimensions='unset'
 									className={
 										styles['placeholder-image']
 									}
