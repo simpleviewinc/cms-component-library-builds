@@ -3,7 +3,7 @@ import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import Image, { ImageType } from '../Image';
 import FavoriteButton from '../FavoriteButton';
-import Slider from '../Slider';
+import ListingMediaSlider from './ListingMediaSlider';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './ListingMedia.module.css';
 import ErrorBoundary from '../ErrorBoundary';
@@ -74,9 +74,9 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 				) {
 					setArrowsVisible(false);
 				} else if (
-					e.key === ' ' ||
-					(e.key === 'Enter' &&
-						targetButton.hasAttribute('data-btn-direction'))
+					(e.key === ' ' ||
+					e.key === 'Enter') &&
+						targetButton.hasAttribute('data-btn-direction')
 				) {
 					setArrowsVisible(true);
 				} else if (e.key !== 'Shift') {
@@ -110,16 +110,23 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					ref={ref}
 					{...otherProps}
 				>
+					{!!hasTripBuilder && (
+						<FavoriteButton
+							className={styles['favorites-button']}
+							isFavorite={addedToTrip}
+							onClick={() =>
+								setAddedToTrip((prev) => !prev)
+							}
+						/>
+					)}
 					{asset.length > 1 ? (
-						<Slider
-							useCarouselPagination
-							showDots
-						>
+						<ListingMediaSlider>
 							{asset.map((a) => (
 								<div
 									key={`${
 										a.id || a.defaultSource.imageUrl
 									}`}
+									data-alt-tag={a.altText}
 								>
 									<WrapLink
 										className={
@@ -143,7 +150,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 									</WrapLink>
 								</div>
 							))}
-						</Slider>
+						</ListingMediaSlider>
 					) : (
 						<WrapLink
 							className={styles['image-wraplink']}
@@ -159,16 +166,6 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 								loading={asset[0].loading || 'lazy'}
 							/>
 						</WrapLink>
-					)}
-
-					{!!hasTripBuilder && (
-						<FavoriteButton
-							className={styles['favorites-button']}
-							isFavorite={addedToTrip}
-							onClick={() =>
-								setAddedToTrip((prev) => !prev)
-							}
-						/>
 					)}
 				</div>
 			</ErrorBoundary>

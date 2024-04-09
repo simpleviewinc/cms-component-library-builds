@@ -1,7 +1,10 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { LinkAsset } from '../Link';
+import { LinkAsset, WrapLink } from '../Link';
 import ListingMedia, { ListingMediaProps } from './ListingMedia';
+import { Text } from '../Text';
+import Rating from '../Rating';
+import './ListingMediaStoryDemo.css';
 
 const asset = [
 	{
@@ -75,6 +78,34 @@ Default.args = {
 
 export const WithTripBuilder = Template.bind({});
 WithTripBuilder.args = {
+	asset,
+	link,
+	hasTripBuilder: true,
+	aspectRatio: [332, 230],
+	favBtnPadding: 16,
+};
+
+const DemoTemplate: StoryFn<typeof ListingMedia> = (
+	args: ListingMediaProps,
+) => {
+	return (
+		<div className='leo-slide' >
+			<div className='slide-content-wrapper'>
+				<div className='slide-content'>
+					<WrapLink className='demo-link' link={link}>
+						<Text as='h3' variant='textLg' weight='semibold'>Title</Text>
+					</WrapLink>
+					<Text as='p' variant='textMd' weight='regular'>Location</Text>
+					<Rating className='rating' rating={4} colorVariant='black' ratingType='tripAdvisor' ratingLink='http://google.com'/>
+				</div>
+			</div>
+			<ListingMedia className='demo-media' {...args} />
+		</div>
+	);
+};
+
+export const LEODemo = DemoTemplate.bind({});
+LEODemo.args = {
 	asset,
 	link,
 	hasTripBuilder: true,

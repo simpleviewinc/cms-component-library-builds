@@ -33,6 +33,11 @@
 	position: absolute;
 	opacity: 0;
 	height: 1px;
+}
+
+:where(.listing-img-cont :global(.carousel-arrows button)) {
+	opacity: 0;
+	backdrop-filter: var(--backdrop-blur-md);
 	transition: opacity 200ms ease;
 }
 
@@ -40,11 +45,6 @@
 :where(.listing-img-cont :global(.carousel-arrows button)),
 :where(.listing-img-cont :global(.carousel-arrows)) {
 	z-index: var(--layer-4);
-}
-
-:where(.listing-img-cont:hover :global(.slide-indicator)),
-:where(.listing-img-cont.visible :global(.slide-indicator)) {
-	opacity: 1;
 }
 
 :where(.listing-img-cont :global(.slide-indicator)) {
@@ -60,7 +60,7 @@
 }
 
 :where(.listing-img-cont .image-wraplink) {
-	z-index: var(--layer-1);
+	z-index: var(--layer-2);
 	border-radius: var(
 		--listing-media-border-radius-override,
 		var(--listing-media-border-radius, 1rem)
@@ -69,7 +69,7 @@
 
 :where(.listing-img-cont, .listing-img-cont .listing-image) {
 	position: relative;
-	z-index: var(--layer-1);
+	z-index: var(--layer-2);
 	width: 100%;
 	aspect-ratio: var(--aspect-ratio);
 }
@@ -101,7 +101,14 @@
 	:where(.listing-img-cont:hover :global(.slide-indicator)),
 	:where(.listing-img-cont.visible :global(.slide-indicator)),
 	:where(.listing-img-cont:hover :global(.carousel-arrows)),
-	:where(.listing-img-cont.visible :global(.carousel-arrows)) {
+	:where(.listing-img-cont.visible :global(.carousel-arrows)),
+	:where(:global(.leo-slide:hover) .listing-img-cont :global(.carousel-arrows)) {
+		opacity: 1;
+	}
+
+	:where(.listing-img-cont:hover :global(.carousel-arrows button)),
+	:where(.listing-img-cont.visible :global(.carousel-arrows button)),
+	:where(:global(.leo-slide:hover) .listing-img-cont :global(.carousel-arrows button)) {
 		opacity: 1;
 	}
 }
