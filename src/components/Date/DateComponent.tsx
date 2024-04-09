@@ -14,9 +14,9 @@ export enum DateStyleVariants {
 
 export type DateProps = {
 	/**
-	 * Sets the date.
+	 * Sets the date. Should be an ISO 8601 formatted date string.
 	 */
-	date: Date;
+	date: string;
 	/**
 	 * Sets the format of the date. This is ignored when any sticker variant is selected. Date formats use Unicode tokens: (https://www.unicode.org/reports/tr35/tr35-dates.html#Date_Field_Symbol_Table)
 	 */
@@ -43,7 +43,7 @@ export type DateProps = {
 const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 	function DateComponent(
 		{
-			date,
+			date: dateString,
 			format = 'MMM d, yyyy',
 			variant = 'inherit',
 			sizeVariant = 'sm',
@@ -52,9 +52,15 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		},
 		ref,
 	) {
-		const dateString: string = formatDate(date, format);
 		const variantClass = DateStyleVariants[variant];
 		let size = sizeVariant;
+
+		let isValidDate = true;
+		try {
+			formatISO(new Date(dateString));
+		} catch (err) {
+			isValidDate = false;
+		}
 
 		if (process.env.NODE_ENV !== 'production') {
 			if (variant === 'stickerVertical' && sizeVariant === 'md') {
@@ -74,7 +80,19 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 				);
 				size = 'md';
 			}
+			if (!isValidDate) {
+				/* eslint-disable-next-line no-console */
+				console.error(
+					`The date ${dateString} is not a valid ISO 8601 date.`,
+				);
+			}
 		}
+
+		if (!isValidDate) {
+			return null;
+		}
+
+		const date = new Date(dateString);
 
 		const isMini =
 			variant === 'sticker' ||
@@ -130,7 +148,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 							</span>
 						</>
 					) : (
-						dateString
+						formatDate(date, format)
 					)}
 				</time>
 			</ErrorBoundary>
