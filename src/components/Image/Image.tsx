@@ -35,6 +35,9 @@ export type ImageType = {
 	 * Sets the `loading` attribute of the `<img>` tag
 	 */
 	loading?: 'lazy' | 'eager';
+	/**
+	 * Sets the unique image id that can be used as a key.
+	 */
 	id?: string;
 };
 
