@@ -102,13 +102,21 @@
 	:where(.listing-img-cont.visible :global(.slide-indicator)),
 	:where(.listing-img-cont:hover :global(.carousel-arrows)),
 	:where(.listing-img-cont.visible :global(.carousel-arrows)),
-	:where(:global(.leo-slide:hover) .listing-img-cont :global(.carousel-arrows)) {
+	:where(
+			:global(.leo-slide:hover)
+				.listing-img-cont
+				:global(.carousel-arrows)
+		) {
 		opacity: 1;
 	}
 
 	:where(.listing-img-cont:hover :global(.carousel-arrows button)),
 	:where(.listing-img-cont.visible :global(.carousel-arrows button)),
-	:where(:global(.leo-slide:hover) .listing-img-cont :global(.carousel-arrows button)) {
+	:where(
+			:global(.leo-slide:hover)
+				.listing-img-cont
+				:global(.carousel-arrows button)
+		) {
 		opacity: 1;
 	}
 }

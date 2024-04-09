@@ -74,9 +74,8 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 				) {
 					setArrowsVisible(false);
 				} else if (
-					(e.key === ' ' ||
-					e.key === 'Enter') &&
-						targetButton.hasAttribute('data-btn-direction')
+					(e.key === ' ' || e.key === 'Enter') &&
+					targetButton.hasAttribute('data-btn-direction')
 				) {
 					setArrowsVisible(true);
 				} else if (e.key !== 'Shift') {

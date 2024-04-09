@@ -24,14 +24,13 @@ export type ListingMediaSliderProps = {
 /**
  * The slider component is used to display a series of slides without taking up too much vertical space on the page.
  */
-const ListingMediaSlider = forwardRef<HTMLDivElement, ListingMediaSliderProps>(function Slider(
-	{
-		className = '',
-		children,
-	}: ListingMediaSliderProps,
+const ListingMediaSlider = forwardRef<
+	HTMLDivElement,
+	ListingMediaSliderProps
+>(function Slider(
+	{ className = '', children }: ListingMediaSliderProps,
 	forwardedRef,
 ) {
-
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [activeSRIndex, setActiveSRIndex] = useState(1);
 	const [activeSRAltTag, setActiveSRAltTag] = useState('');
@@ -39,7 +38,11 @@ const ListingMediaSlider = forwardRef<HTMLDivElement, ListingMediaSliderProps>(f
 	const swiperRef = useRef<SwiperType>();
 
 	const classes = getClasses({
-		classes: ['slider', 'listing-media-slider', ...className.trim().split(' ')],
+		classes: [
+			'slider',
+			'listing-media-slider',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -55,11 +58,15 @@ const ListingMediaSlider = forwardRef<HTMLDivElement, ListingMediaSliderProps>(f
 
 	useEffect(() => {
 		setActiveSRIndex(activeIndex + 1);
-    if (swiperRef.current?.slides[activeIndex]) {
-      const activeAltTagEl = swiperRef.current.slides[activeIndex].querySelector('[data-alt-tag');
-      const activeAltTag = activeAltTagEl?.getAttribute('data-alt-tag');
-      setActiveSRAltTag(activeAltTag || '');
-    }
+		if (swiperRef.current?.slides[activeIndex]) {
+			const activeAltTagEl =
+				swiperRef.current.slides[activeIndex].querySelector(
+					'[data-alt-tag',
+				);
+			const activeAltTag =
+				activeAltTagEl?.getAttribute('data-alt-tag');
+			setActiveSRAltTag(activeAltTag || '');
+		}
 	}, [activeIndex]);
 
 	return (
@@ -72,16 +79,17 @@ const ListingMediaSlider = forwardRef<HTMLDivElement, ListingMediaSliderProps>(f
 					className='sr-only'
 					aria-live='assertive'
 				>
-					Slide {activeSRIndex} of {children.length}. {activeSRAltTag}
+					Slide {activeSRIndex} of {children.length}.{' '}
+					{activeSRAltTag}
 				</div>
 				<div className={styles['slider-cont']}>
-          <CarouselArrows
-            onButtonClick={handleCarouselButtonClick}
-            isPrevDisabled={activeIndex === 0}
-            isNextDisabled={
-              activeIndex === children.length - 1
-            }
-          />
+					<CarouselArrows
+						onButtonClick={handleCarouselButtonClick}
+						isPrevDisabled={activeIndex === 0}
+						isNextDisabled={
+							activeIndex === children.length - 1
+						}
+					/>
 					<Swiper
 						centeredSlides
 						onBeforeInit={(swiper) => {
@@ -97,12 +105,12 @@ const ListingMediaSlider = forwardRef<HTMLDivElement, ListingMediaSliderProps>(f
 					>
 						{Children.map(children, (child) => (
 							<SwiperSlide>{child}</SwiperSlide>
-            ))}
+						))}
 					</Swiper>
-          <ActiveSlideIndicator
-            activeSlide={activeIndex}
-            totalSlides={children.length}
-          />
+					<ActiveSlideIndicator
+						activeSlide={activeIndex}
+						totalSlides={children.length}
+					/>
 				</div>
 			</div>
 		</ErrorBoundary>

@@ -89,17 +89,41 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 	args: ListingMediaProps,
 ) => {
 	return (
-		<div className='leo-slide' >
+		<div className='leo-slide'>
 			<div className='slide-content-wrapper'>
 				<div className='slide-content'>
-					<WrapLink className='demo-link' link={link}>
-						<Text as='h3' variant='textLg' weight='semibold'>Title</Text>
+					<WrapLink
+						className='demo-link'
+						link={link}
+					>
+						<Text
+							as='h3'
+							variant='textLg'
+							weight='semibold'
+						>
+							Title
+						</Text>
 					</WrapLink>
-					<Text as='p' variant='textMd' weight='regular'>Location</Text>
-					<Rating className='rating' rating={4} colorVariant='black' ratingType='tripAdvisor' ratingLink='http://google.com'/>
+					<Text
+						as='p'
+						variant='textMd'
+						weight='regular'
+					>
+						Location
+					</Text>
+					<Rating
+						className='rating'
+						rating={4}
+						colorVariant='black'
+						ratingType='tripAdvisor'
+						ratingLink='http://google.com'
+					/>
 				</div>
 			</div>
-			<ListingMedia className='demo-media' {...args} />
+			<ListingMedia
+				className='demo-media'
+				{...args}
+			/>
 		</div>
 	);
 };
