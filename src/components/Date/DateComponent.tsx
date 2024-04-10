@@ -114,7 +114,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		});
 
 		return (
-			<ErrorBoundary name='Date'>
+			<ErrorBoundary fallback={<div />}>
 				<span className='sr-only'>
 					{isMini
 						? `Date: ${formatDate(date, 'MMMM d, yyyy')}`
