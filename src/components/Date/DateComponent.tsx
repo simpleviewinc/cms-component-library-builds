@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { format as formatDate, formatISO } from 'date-fns';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Date.module.css';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponent } from '../../types/shared';
 import ErrorBoundary from '../ErrorBoundary';
 
 export enum DateStyleVariants {
@@ -33,7 +33,7 @@ export type DateProps = {
 	 * Sets the size of the date when using the variant: `sticker`, `stickerVertical`, or `stickerHorizontal`. `stickerHorizontal` does not support size 'lg' and `stickerVertical` does not support size 'md'.
 	 */
 	sizeVariant?: 'sm' | 'md' | 'lg';
-} & SVComponentWithChildren &
+} & SVComponent &
 	React.HtmlHTMLAttributes<HTMLTimeElement>;
 
 /**
