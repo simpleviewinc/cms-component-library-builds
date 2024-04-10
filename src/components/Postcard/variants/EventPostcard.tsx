@@ -65,20 +65,8 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 									!!data.endDate) && (
 									<Text variant='slideMeta'>
 										<DateRange
-											startDate={
-												data.startDate
-													? new Date(
-															data.startDate,
-													  )
-													: undefined
-											}
-											endDate={
-												data.endDate
-													? new Date(
-															data.endDate,
-													  )
-													: undefined
-											}
+											startDate={data.startDate}
+											endDate={data.endDate}
 										/>
 									</Text>
 								)}
@@ -91,7 +79,7 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 							<SVDate
 								className={styles['date-box']}
 								variant='sticker'
-								date={new Date(data.nextDate)}
+								date={data.nextDate}
 							/>
 						)}
 						<SlideMedia
