@@ -53,7 +53,9 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 		const [fadeTransitionClassName, setFadeTransitionClassName] =
 			useState(styles['fade-in']);
 
-		const [clientHeight, setClientHeight] = useState(window.innerHeight);
+		const [clientHeight, setClientHeight] = useState(
+			window.innerHeight,
+		);
 
 		const handleCloseFilterOverlay = (e: React.MouseEvent) => {
 			e.preventDefault();
@@ -107,7 +109,8 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			}
 			window.addEventListener('resize', handleResize);
 
-			return () => window.removeEventListener('resize', handleResize);
+			return () =>
+				window.removeEventListener('resize', handleResize);
 		}, []);
 
 		useEffect(() => {
@@ -173,8 +176,10 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 					className={`${styles['filter-wrapper']} ${fadeTransitionClassName}`}
 					style={
 						isOpen
-							? { pointerEvents: 'all',
-								'--client-height': `${clientHeight}px` } as React.CSSProperties
+							? ({
+									pointerEvents: 'all',
+									'--client-height': `${clientHeight}px`,
+							  } as React.CSSProperties)
 							: { pointerEvents: 'none' }
 					}
 				>
@@ -198,7 +203,9 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									aria-label='Close Filter Modal Button'
 									autoFocus
 									variant='inherit'
-									onClick={(e) => handleCloseFilterOverlay(e)}
+									onClick={(e) =>
+										handleCloseFilterOverlay(e)
+									}
 								>
 									<Icon
 										name='times'
@@ -212,7 +219,9 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 								className={styles['content-inner']}
 								aria-label='Filter Content'
 								aria-hidden
-								onClick={(event) => event.stopPropagation()}
+								onClick={(event) =>
+									event.stopPropagation()
+								}
 							>
 								{children}
 							</div>
