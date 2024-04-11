@@ -90,7 +90,10 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 		return (
 			<ErrorBoundary name='TextInput'>
 				<div className={classes}>
-					<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
+					<label
+						htmlFor={ID}
+						className={labelHidden ? 'sr-only' : ''}
+					>
 						{label}
 					</label>
 					<input

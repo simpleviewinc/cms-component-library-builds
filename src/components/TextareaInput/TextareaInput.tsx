@@ -43,7 +43,16 @@ const TextareaInput = forwardRef<
 	HTMLTextAreaElement,
 	TextareaInputProps
 >(function TextareaInput(
-	{ id, name, label, hint, placeholder, labelHidden = false, className = '', ...args },
+	{
+		id,
+		name,
+		label,
+		hint,
+		placeholder,
+		labelHidden = false,
+		className = '',
+		...args
+	},
 	ref,
 ) {
 	const classes = getClasses({
@@ -72,7 +81,10 @@ const TextareaInput = forwardRef<
 	return (
 		<ErrorBoundary name='TextareaInput'>
 			<div className={classes}>
-				<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
+				<label
+					htmlFor={ID}
+					className={labelHidden ? 'sr-only' : ''}
+				>
 					{label}
 				</label>
 				<textarea

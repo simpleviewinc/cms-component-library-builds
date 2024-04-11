@@ -42,7 +42,16 @@ export type SearchInputProps = {
  */
 const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 	function SearchInput(
-		{ id, name, label, hint, placeholder, labelHidden = false, className = '', ...args },
+		{
+			id,
+			name,
+			label,
+			hint,
+			placeholder,
+			labelHidden = false,
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -71,7 +80,10 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 		return (
 			<ErrorBoundary name='SearchInput'>
 				<div className={classes}>
-					<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
+					<label
+						htmlFor={ID}
+						className={labelHidden ? 'sr-only' : ''}
+					>
 						{label}
 					</label>
 					<div className={styles['icon-wrapper']}>

@@ -430,127 +430,121 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				/>
 				{/* Visible search element */}
 				<div className={classes}>
-					<label className={labelHidden ? 'sr-only' : ''} htmlFor={`${ID}-search`} id={`${ID}-search-label`}>
+					<label
+						className={labelHidden ? 'sr-only' : ''}
+						htmlFor={`${ID}-search`}
+						id={`${ID}-search-label`}
+					>
 						{label}
 					</label>
-						<div className={styles['search-wrapper']}>
-							<input
-								className={
-									isOpen ? styles.expanded : ''
+					<div className={styles['search-wrapper']}>
+						<input
+							className={isOpen ? styles.expanded : ''}
+							ref={searchElRef}
+							type='text'
+							id={`${ID}-search`}
+							name={`${NAME}-search`}
+							placeholder={placeholder}
+							disabled={disabled}
+							role='combobox'
+							list={`${ID}-options`}
+							aria-controls={`${ID}-options`}
+							aria-owns={`${ID}-options`}
+							aria-expanded={isOpen}
+							aria-autocomplete='list'
+							aria-activedescendant={
+								isOpen && activeOption
+									? `${ID}-option-${activeOption}`
+									: ''
+							}
+							autoComplete='off'
+							aria-describedby={
+								hint ? `${ID}-hinttext` : undefined
+							}
+							aria-live='polite'
+							aria-relevant='all'
+							onChange={(e) => {
+								const val = e.target.value;
+								if (!isOpen) openOptionsMenu();
+								if (val && searchElRef.current) {
+									searchElRef.current.value = val;
 								}
-								ref={searchElRef}
-								type='text'
-								id={`${ID}-search`}
-								name={`${NAME}-search`}
-								placeholder={placeholder}
-								disabled={disabled}
-								role='combobox'
-								list={`${ID}-options`}
-								aria-controls={`${ID}-options`}
-								aria-owns={`${ID}-options`}
-								aria-expanded={isOpen}
-								aria-autocomplete='list'
-								aria-activedescendant={
-									isOpen && activeOption
-										? `${ID}-option-${activeOption}`
-										: ''
-								}
-								autoComplete='off'
-								aria-describedby={
-									hint ? `${ID}-hinttext` : undefined
-								}
-								aria-live='polite'
-								aria-relevant='all'
-								onChange={(e) => {
-									const val = e.target.value;
-									if (!isOpen) openOptionsMenu();
-									if (val && searchElRef.current) {
-										searchElRef.current.value = val;
-									}
-									handleSearch();
-								}}
-								onKeyDown={handleInputKeyDown}
-								onFocus={openOptionsMenu}
-							/>
-							{clearStatus && (
-								<span className='sr-only'>
-									{clearStatus}
-								</span>
-							)}
-							<span
-								className={`${
-									styles['select-buttons']
-								} ${
-									disabled
-										? styles[
-												'select-buttons-disabled'
-										  ]
-										: ''
-								}`}
-							>
-								{isClearable &&
-									selectElRef.current?.value !== '' &&
-									selectElRef.current?.value !==
-										undefined && (
-										<>
-											<button
-												ref={clearButtonRef}
-												className={
-													styles[
-														'clear-button'
-													]
-												}
-												tabIndex={0}
-												disabled={disabled}
-												aria-label='Clear Selected'
-												onClick={(e) => {
-													handleClearInput(e);
-												}}
-												onKeyDown={(e) => {
-													handleInputKeyDown(
-														e,
-													);
-												}}
-											>
-												<Icon
-													name='times'
-													widthType='inherit'
-													iconSize='sm'
-												/>
-											</button>
-											<span
-												className={
-													styles[
-														'button-line-break'
-													]
-												}
-											/>
-										</>
-									)}
-								<button
-									ref={optionsButtonRef}
-									className={styles['search-button']}
-									tabIndex={-1}
-									aria-hidden='true'
-									disabled={disabled}
-									onClick={
-										isOpen
-											? closeOptionsMenu
-											: openOptionsMenu
-									}
-								>
-									<Icon
-										name={
-											isOpen
-												? 'angle-up'
-												: 'angle-down'
-										}
-										widthType='inherit'
-										iconSize='sm'
-									/>
-								</button>
+								handleSearch();
+							}}
+							onKeyDown={handleInputKeyDown}
+							onFocus={openOptionsMenu}
+						/>
+						{clearStatus && (
+							<span className='sr-only'>
+								{clearStatus}
 							</span>
-						</div>
+						)}
+						<span
+							className={`${styles['select-buttons']} ${
+								disabled
+									? styles['select-buttons-disabled']
+									: ''
+							}`}
+						>
+							{isClearable &&
+								selectElRef.current?.value !== '' &&
+								selectElRef.current?.value !==
+									undefined && (
+									<>
+										<button
+											ref={clearButtonRef}
+											className={
+												styles['clear-button']
+											}
+											tabIndex={0}
+											disabled={disabled}
+											aria-label='Clear Selected'
+											onClick={(e) => {
+												handleClearInput(e);
+											}}
+											onKeyDown={(e) => {
+												handleInputKeyDown(e);
+											}}
+										>
+											<Icon
+												name='times'
+												widthType='inherit'
+												iconSize='sm'
+											/>
+										</button>
+										<span
+											className={
+												styles[
+													'button-line-break'
+												]
+											}
+										/>
+									</>
+								)}
+							<button
+								ref={optionsButtonRef}
+								className={styles['search-button']}
+								tabIndex={-1}
+								aria-hidden='true'
+								disabled={disabled}
+								onClick={
+									isOpen
+										? closeOptionsMenu
+										: openOptionsMenu
+								}
+							>
+								<Icon
+									name={
+										isOpen
+											? 'angle-up'
+											: 'angle-down'
+									}
+									widthType='inherit'
+									iconSize='sm'
+								/>
+							</button>
+						</span>
+					</div>
 
 					<div className={styles['options-cont']}>
 						<ul
