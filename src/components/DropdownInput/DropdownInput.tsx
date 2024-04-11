@@ -42,6 +42,10 @@ export type DropdownInputProps = {
 	 * When set to `true` a 'clear' button will become visible once a selection has been made allowing the field to be cleared.
 	 */
 	isClearable?: boolean;
+	/**
+	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
+	 */
+	labelHidden?: boolean;
 } & SVComponent & // or SVComponentWithChildren
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -60,6 +64,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			defaultValue,
 			disabled,
 			isClearable = false,
+			labelHidden = false,
 			className = '',
 			...args
 		},
@@ -425,8 +430,9 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				/>
 				{/* Visible search element */}
 				<div className={classes}>
-					<label htmlFor={`${ID}-search`}>
+					<label className={labelHidden ? 'sr-only' : ''} htmlFor={`${ID}-search`} id={`${ID}-search-label`}>
 						{label}
+					</label>
 						<div className={styles['search-wrapper']}>
 							<input
 								className={
@@ -545,7 +551,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								</button>
 							</span>
 						</div>
-					</label>
+
 					<div className={styles['options-cont']}>
 						<ul
 							ref={optionsRef}

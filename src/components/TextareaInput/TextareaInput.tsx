@@ -22,6 +22,10 @@ export type TextareaInputProps = {
 	 * The hint text displayed below the input field
 	 */
 	hint?: string;
+	/**
+	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
+	 */
+	labelHidden?: boolean;
 } & SVComponent &
 	React.TextareaHTMLAttributes<HTMLTextAreaElement>;
 
@@ -39,7 +43,7 @@ const TextareaInput = forwardRef<
 	HTMLTextAreaElement,
 	TextareaInputProps
 >(function TextareaInput(
-	{ id, name, label, hint, placeholder, className = '', ...args },
+	{ id, name, label, hint, placeholder, labelHidden = false, className = '', ...args },
 	ref,
 ) {
 	const classes = getClasses({
@@ -68,20 +72,20 @@ const TextareaInput = forwardRef<
 	return (
 		<ErrorBoundary name='TextareaInput'>
 			<div className={classes}>
-				<label htmlFor={ID}>
+				<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
 					{label}
-					<textarea
-						ref={ref}
-						aria-describedby={
-							hint ? `${ID}-hinttext` : undefined
-						}
-						placeholder={placeholder}
-						id={ID}
-						name={NAME}
-						rows={args.rows || 5}
-						{...args}
-					/>
 				</label>
+				<textarea
+					ref={ref}
+					aria-describedby={
+						hint ? `${ID}-hinttext` : undefined
+					}
+					placeholder={placeholder}
+					id={ID}
+					name={NAME}
+					rows={args.rows || 5}
+					{...args}
+				/>
 				{!!hint && (
 					<span
 						id={`${ID}-hinttext`}

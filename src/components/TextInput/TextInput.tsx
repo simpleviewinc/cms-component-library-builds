@@ -28,6 +28,10 @@ export type TextInputProps = {
 	 * The hint text displayed below the input field
 	 */
 	hint?: string;
+	/**
+	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
+	 */
+	labelHidden?: boolean;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -50,6 +54,7 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 			label,
 			hint,
 			placeholder,
+			labelHidden = false,
 			className = '',
 			...args
 		},
@@ -85,20 +90,20 @@ const TextInput = forwardRef<HTMLInputElement, TextInputProps>(
 		return (
 			<ErrorBoundary name='TextInput'>
 				<div className={classes}>
-					<label htmlFor={ID}>
+					<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
 						{label}
-						<input
-							ref={ref}
-							type='text'
-							aria-describedby={
-								hint ? `${ID}-hinttext` : undefined
-							}
-							placeholder={placeholder}
-							id={ID}
-							name={NAME}
-							{...args}
-						/>
 					</label>
+					<input
+						ref={ref}
+						type='text'
+						aria-describedby={
+							hint ? `${ID}-hinttext` : undefined
+						}
+						placeholder={placeholder}
+						id={ID}
+						name={NAME}
+						{...args}
+					/>
 					{!!hint && (
 						<span
 							id={`${ID}-hinttext`}

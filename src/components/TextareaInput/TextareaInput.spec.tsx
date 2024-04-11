@@ -58,6 +58,19 @@ describe('TextareaInput', () => {
 		expect(input).toBeDisabled();
 	});
 
+	it('should apply the `labelHidden` prop correctly', () => {
+		render(
+			<TextareaInput
+				label='Test Input'
+				name='test-input'
+				labelHidden
+			/>,
+		);
+		const input = screen.getByText('Test Input');
+
+		expect(input).toHaveClass('sr-only');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<TextareaInput

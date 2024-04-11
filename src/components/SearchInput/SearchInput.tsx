@@ -23,6 +23,10 @@ export type SearchInputProps = {
 	 * The hint text displayed below the input field
 	 */
 	hint?: string;
+	/**
+	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
+	 */
+	labelHidden?: boolean;
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -38,7 +42,7 @@ export type SearchInputProps = {
  */
 const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 	function SearchInput(
-		{ id, name, label, hint, placeholder, className = '', ...args },
+		{ id, name, label, hint, placeholder, labelHidden = false, className = '', ...args },
 		ref,
 	) {
 		const classes = getClasses({
@@ -67,30 +71,30 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 		return (
 			<ErrorBoundary name='SearchInput'>
 				<div className={classes}>
-					<label htmlFor={ID}>
+					<label htmlFor={ID} className={labelHidden ? 'sr-only' : ''}>
 						{label}
-						<div className={styles['icon-wrapper']}>
-							<Icon
-								name='search'
-								appearance='regular'
-								iconSize='md'
-								widthType='fixed'
-								className={styles.icon}
-								aria-hidden='true'
-							/>
-							<input
-								ref={ref}
-								type='text'
-								aria-describedby={
-									hint ? `${ID}-hinttext` : undefined
-								}
-								placeholder={placeholder}
-								id={ID}
-								name={NAME}
-								{...args}
-							/>
-						</div>
 					</label>
+					<div className={styles['icon-wrapper']}>
+						<Icon
+							name='search'
+							appearance='regular'
+							iconSize='md'
+							widthType='fixed'
+							className={styles.icon}
+							aria-hidden='true'
+						/>
+						<input
+							ref={ref}
+							type='text'
+							aria-describedby={
+								hint ? `${ID}-hinttext` : undefined
+							}
+							placeholder={placeholder}
+							id={ID}
+							name={NAME}
+							{...args}
+						/>
+					</div>
 					{!!hint && (
 						<span
 							id={`${ID}-hinttext`}

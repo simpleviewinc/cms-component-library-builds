@@ -74,6 +74,7 @@ Dropdown.args = {
 	placeholder: 'This is a placeholder',
 	isClearable: true,
 	disabled: false,
+	labelHidden: false,
 };
 Dropdown.argTypes = {
 	name: {

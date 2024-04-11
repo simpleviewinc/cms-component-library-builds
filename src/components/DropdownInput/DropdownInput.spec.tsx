@@ -100,6 +100,20 @@ describe('DropdownInput', () => {
 		expect(selectEl).toHaveValue('two');
 	});
 
+	it('should apply the `labelHidden` prop correctly', () => {
+		render(
+			<DropdownInput
+				options={options}
+				name={name}
+				label={label}
+				labelHidden
+			/>,
+		);
+		const searchEl = screen.getByText(label);
+
+		expect(searchEl).toHaveClass('sr-only');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<DropdownInput
