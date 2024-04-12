@@ -80,12 +80,14 @@ export const Example: StoryFn<typeof DateButton> = () => {
 				dayOfMonth={6}
 				disabled
 				selected
+				rangePosition='trailing-edge'
 			/>
 			<DateButton
 				size='sm'
 				dayOfMonth={7}
 				disabled
 				selected
+				rangePosition='leading-edge'
 			/>
 			<DateButton
 				size='sm'

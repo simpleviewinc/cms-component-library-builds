@@ -4,8 +4,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Calendar.module.css';
-import { data } from 'cheerio/lib/api/attributes';
-import DateButton from './DateButton';
+import DateButton, { DateButtonProps } from './DateButton';
 
 type CalendarDay = {
 	dayOfMonth: number;
@@ -161,9 +160,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				newDays.push({
 					dayOfMonth: daysInPreviousMonth - i + 1,
 					disabled: true,
-					date: `${prevMonthDate.getFullYear()}-${
-						prevMonthDate.getMonth() + 1
-					}-${daysInPreviousMonth - i + 1}`,
+					date: `${prevMonthDate.getFullYear()}-${String(
+						prevMonthDate.getMonth() + 1,
+					).padStart(2, '0')}-${String(
+						daysInPreviousMonth - i + 1,
+					).padStart(2, '0')}`,
 				});
 			}
 
@@ -172,9 +173,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				newDays.push({
 					dayOfMonth: i,
 					disabled: false,
-					date: `${calendarDate.getFullYear()}-${
-						calendarDate.getMonth() + 1
-					}-${i}`,
+					date: `${calendarDate.getFullYear()}-${String(
+						calendarDate.getMonth() + 1,
+					).padStart(2, '0')}-${String(i).padStart(2, '0')}`,
 				});
 			}
 
@@ -185,9 +186,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				newDays.push({
 					dayOfMonth: i,
 					disabled: true,
-					date: `${nextMonthDate.getFullYear()}-${
-						nextMonthDate.getMonth() + 1
-					}-${i}`,
+					date: `${nextMonthDate.getFullYear()}-${String(
+						nextMonthDate.getMonth() + 1,
+					).padStart(2, '0')}-${String(i).padStart(2, '0')}`,
 				});
 			}
 
@@ -207,47 +208,60 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						</span>
 					</nav>
 					<div className={styles.calendar}>
-						<div className={styles.legend}>
-							{weekdayNames.map((day) => (
-								<div key={day}>{day}</div>
-							))}
-						</div>
 						<div className={styles.days}>
-							{days.map((day) => (
-								<DateButton
-									data-date={day.date}
-									size={size}
-									key={day.date}
-									dayOfMonth={day.dayOfMonth}
-									disabled={day.disabled}
-									active={
-										new Date(startDate) ===
-											new Date(
-												`${
-													day.date
-												}T${startDateTime()}`,
-											) ||
-										new Date(endDate) ===
-											new Date(
-												`${
-													day.date
-												}T${endDateTime()}`,
-											)
-									}
-									selected={
-										new Date(
-											`${
-												day.date
-											}T${startDateTime()}`,
-										) > new Date(startDate) &&
-										new Date(
-											`${
-												day.date
-											}T${endDateTime()}`,
-										) < new Date(endDate)
-									}
-								/>
+							{weekdayNames.slice(firstDayOfWeek).map((day) => (
+								<span
+									className={styles.legend}
+									key={day}
+								>
+									{day}
+								</span>
 							))}
+							{weekdayNames.slice(0, firstDayOfWeek).map((day) => (
+								<span
+									className={styles.legend}
+									key={day}
+								>
+									{day}
+								</span>
+							))}
+							{days.map((day, i) => {
+								const isActive =
+									startDate.split('T')[0] ===
+										day.date ||
+									endDate.split('T')[0] === day.date;
+
+								const isSelected =
+									new Date(
+										`${
+											day.date
+										}T${startDateTime()}`,
+									) >= new Date(startDate) &&
+									new Date(
+										`${day.date}T${endDateTime()}`,
+									) <= new Date(endDate);
+
+								let rangePosition: DateButtonProps['rangePosition'] =
+									'middle';
+								if (i % 7 === 0) {
+									rangePosition = 'leading-edge';
+								} else if (i % 7 === 6) {
+									rangePosition = 'trailing-edge';
+								}
+
+								return (
+									<DateButton
+										data-date={day.date}
+										size={size}
+										key={day.date}
+										dayOfMonth={day.dayOfMonth}
+										disabled={day.disabled}
+										active={isActive}
+										selected={isSelected}
+										rangePosition={rangePosition}
+									/>
+								);
+							})}
 						</div>
 					</div>
 				</div>
