@@ -74,6 +74,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		React.useEffect(() => {
 			setCalendarDate(new Date(startDate));
 		}, [startDate]);
+		React.useEffect(() => {
+			setCalendarDate(new Date(endDate));
+		}, [endDate]);
 
 		// We never change the time, get it once and keep it
 		const startDateTime = React.useCallback(() => {
