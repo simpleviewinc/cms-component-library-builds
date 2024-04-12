@@ -5,6 +5,7 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './Calendar.module.css';
 import DateButton, { DateButtonProps } from './DateButton';
+import Icon from '../Icon';
 
 type CalendarDay = {
 	dayOfMonth: number;
@@ -198,6 +199,24 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			setDays(newDays);
 		}, [calendarDate, firstDayOfWeek, locale, weekdayNames]);
 
+		function prevMonth() {
+			setCalendarDate(
+				new Date(
+					calendarDate.getFullYear(),
+					calendarDate.getMonth() - 1,
+				),
+			);
+		}
+
+		function nextMonth() {
+			setCalendarDate(
+				new Date(
+					calendarDate.getFullYear(),
+					calendarDate.getMonth() + 1,
+				),
+			);
+		}
+
 		return (
 			<ErrorBoundary name='Calendar'>
 				<div
@@ -205,14 +224,33 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 					className={classes}
 					{...args}
 				>
-					<nav className={styles.nav}>
+					<header className={styles.header}>
+						<button
+							onClick={prevMonth}
+							aria-label='Previous Month'
+						>
+							<Icon
+								iconSize='custom'
+								name='angle-left'
+							/>
+						</button>
 						<span>
 							{month} {year}
 						</span>
-					</nav>
-					<div className={styles.calendar}>
-						<div className={styles.days}>
-							{weekdayNames.slice(firstDayOfWeek).map((day) => (
+						<button
+							onClick={nextMonth}
+							aria-label='Next Month'
+						>
+							<Icon
+								iconSize='custom'
+								name='angle-right'
+							/>
+						</button>
+					</header>
+					<div className={styles.days}>
+						{weekdayNames
+							.slice(firstDayOfWeek)
+							.map((day) => (
 								<span
 									className={styles.legend}
 									key={day}
@@ -220,7 +258,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									{day}
 								</span>
 							))}
-							{weekdayNames.slice(0, firstDayOfWeek).map((day) => (
+						{weekdayNames
+							.slice(0, firstDayOfWeek)
+							.map((day) => (
 								<span
 									className={styles.legend}
 									key={day}
@@ -228,44 +268,48 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									{day}
 								</span>
 							))}
-							{days.map((day, i) => {
-								const isActive =
-									startDate.split('T')[0] ===
-										day.date ||
-									endDate.split('T')[0] === day.date;
+						{days.map((day, i) => {
+							const isActive =
+								startDate.split('T')[0] === day.date ||
+								endDate.split('T')[0] === day.date;
 
-								const isSelected =
-									new Date(
+							const isSelected =
+								new Date(
+									`${day.date}T${startDateTime()}`,
+								) >= new Date(startDate) &&
+								new Date(
+									`${day.date}T${endDateTime()}`,
+								) <= new Date(endDate);
+
+							let rangePosition: DateButtonProps['rangePosition'] =
+								'middle';
+							if (i % 7 === 0) {
+								rangePosition = 'leading-edge';
+							} else if (i % 7 === 6) {
+								rangePosition = 'trailing-edge';
+							}
+
+							return (
+								<DateButton
+									size={size}
+									key={day.date}
+									dayOfMonth={day.dayOfMonth}
+									disabled={day.disabled}
+									active={isActive}
+									selected={isSelected}
+									rangePosition={rangePosition}
+									aria-label={new Date(
 										`${
 											day.date
 										}T${startDateTime()}`,
-									) >= new Date(startDate) &&
-									new Date(
-										`${day.date}T${endDateTime()}`,
-									) <= new Date(endDate);
-
-								let rangePosition: DateButtonProps['rangePosition'] =
-									'middle';
-								if (i % 7 === 0) {
-									rangePosition = 'leading-edge';
-								} else if (i % 7 === 6) {
-									rangePosition = 'trailing-edge';
-								}
-
-								return (
-									<DateButton
-										data-date={day.date}
-										size={size}
-										key={day.date}
-										dayOfMonth={day.dayOfMonth}
-										disabled={day.disabled}
-										active={isActive}
-										selected={isSelected}
-										rangePosition={rangePosition}
-									/>
-								);
-							})}
-						</div>
+									).toLocaleDateString(locale, {
+										year: 'numeric',
+										month: 'long',
+										day: 'numeric',
+									})}
+								/>
+							);
+						})}
 					</div>
 				</div>
 			</ErrorBoundary>
