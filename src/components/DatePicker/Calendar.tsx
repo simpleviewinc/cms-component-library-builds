@@ -220,7 +220,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									key={day.date}
 									dayOfMonth={day.dayOfMonth}
 									disabled={day.disabled}
-									selected={
+									active={
 										`${
 											day.date
 										}T${startDateTime()}` ===
