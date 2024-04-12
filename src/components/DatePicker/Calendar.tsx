@@ -221,13 +221,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									dayOfMonth={day.dayOfMonth}
 									disabled={day.disabled}
 									active={
-										`${
-											day.date
-										}T${startDateTime()}` ===
-											startDate ||
-										`${
-											day.date
-										}T${endDateTime()}` === endDate
+										day.date ===
+											startDate.split('T')[0] ||
+										day.date ===
+											endDate.split('T')[0]
 									}
 								/>
 							))}
