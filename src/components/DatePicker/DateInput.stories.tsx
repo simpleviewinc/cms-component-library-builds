@@ -35,7 +35,7 @@ const Template: StoryFn<typeof DateInput> = (args: DateInputProps) => {
 
 export const Default = Template.bind({});
 Default.args = {
-	date: "'2024-06-06T13:47:11.000Z'",
+	date: '2024-06-06T13:47:11.000Z',
 	name: 'date-input-name',
 	label: 'date input label',
 	size: 'sm',
