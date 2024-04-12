@@ -1,4 +1,4 @@
-.calendar {
+:where(.calendar) {
 	width: 320px;
 	max-width: 100%;
 	--header-font-size: var(--font-size-text-md);
@@ -6,7 +6,7 @@
 	--legend-font-weight: var(--font-weight-medium);
 }
 
-.calendar .header {
+:where(.calendar .header) {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
@@ -18,9 +18,9 @@
 	margin-bottom: 8px;
 }
 
-.calendar .header button {
-	width: 36px;
-	height: 36px;
+:where(.calendar .header button) {
+	width: 44px;
+	height: 44px;
 	background: none;
 	border: none;
 	display: flex;
@@ -28,7 +28,7 @@
 	align-items: center;
 }
 
-.calendar .legend {
+:where(.calendar .legend) {
 	color: var(--gray-700);
 	font-size: var(--legend-font-size);
 	font-weight: var(--legend-font-weight);
@@ -37,7 +37,7 @@
 	align-self: center;
 }
 
-.calendar .days {
+:where(.calendar .days) {
 	display: grid;
 	grid-template-columns: repeat(7, minmax(0, min-content));
 	gap: 6px;
@@ -51,7 +51,7 @@
 
 /* lg */
 
-.calendar.lg {
+:where(.calendar.lg) {
 	width: 420px;
 	--header-font-size: var(--font-size-text-xl);
 	--legend-font-size: var(--font-size-text-md);

@@ -13,31 +13,26 @@ const Template: StoryFn<typeof Calendar> = ({
 	endDate: endDateArg,
 	locale,
 	firstDayOfWeek,
+	defaultTime,
 }: CalendarProps) => {
-	const [startDate, setStartDate] = React.useState<string>(
-		startDateArg
-			? new Date(startDateArg).toISOString()
-			: new Date().toISOString(),
-	);
-	const [endDate, setEndDate] = React.useState<string>(
-		endDateArg
-			? new Date(endDateArg).toISOString()
-			: new Date().toISOString(),
+	const [startDate, setStartDate] = React.useState<
+		string | undefined
+	>(startDateArg ? new Date(startDateArg).toISOString() : undefined);
+	const [endDate, setEndDate] = React.useState<string | undefined>(
+		endDateArg ? new Date(endDateArg).toISOString() : undefined,
 	);
 
 	React.useEffect(() => {
 		setStartDate(
 			startDateArg
 				? new Date(startDateArg).toISOString()
-				: new Date().toISOString(),
+				: undefined,
 		);
 	}, [startDateArg]);
 
 	React.useEffect(() => {
 		setEndDate(
-			endDateArg
-				? new Date(endDateArg).toISOString()
-				: new Date().toISOString(),
+			endDateArg ? new Date(endDateArg).toISOString() : undefined,
 		);
 	}, [endDateArg]);
 
@@ -51,14 +46,25 @@ const Template: StoryFn<typeof Calendar> = ({
 				setEndDate={setEndDate}
 				locale={locale}
 				firstDayOfWeek={firstDayOfWeek}
+				defaultTime={defaultTime}
 			/>
 			<br />
 			<br />
 			<p>
-				Start Date: <code>{startDate}</code>
+				Start Date:{' '}
+				<code>
+					{typeof startDate === 'undefined'
+						? 'undefined'
+						: startDate}
+				</code>
 			</p>
 			<p>
-				End Date: <code>{endDate}</code>
+				End Date:{' '}
+				<code>
+					{typeof endDate === 'undefined'
+						? 'undefined'
+						: endDate}
+				</code>
 			</p>
 		</>
 	);
@@ -67,16 +73,11 @@ const Template: StoryFn<typeof Calendar> = ({
 export const Default = Template.bind({});
 Default.args = {
 	size: 'sm',
-	startDate: '2024-04-11T18:00:00Z',
-	endDate: '2024-04-19T18:00:00Z',
+	// startDate: '2024-04-11T18:00:00Z',
+	// endDate: '2024-04-19T18:00:00Z',
+	// defaultTime: '00:00:00.000Z',
 	locale: 'en-US',
 	firstDayOfWeek: 1,
-	setStartDate: ((_date: string) => {}) as React.Dispatch<
-		React.SetStateAction<string>
-	>,
-	setEndDate: ((_date: string) => {}) as React.Dispatch<
-		React.SetStateAction<string>
-	>,
 };
 Default.argTypes = {
 	// startDate: {

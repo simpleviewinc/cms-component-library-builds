@@ -12,7 +12,7 @@ export type DateButtonProps = {
 	/**
 	 * The day of the month
 	 */
-	dayOfMonth: number;
+	dayOfMonth: string | number;
 	/**
 	 * Whether the button is selected/focused
 	 */
