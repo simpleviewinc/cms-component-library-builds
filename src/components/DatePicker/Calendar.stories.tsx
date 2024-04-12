@@ -67,8 +67,8 @@ const Template: StoryFn<typeof Calendar> = ({
 export const Default = Template.bind({});
 Default.args = {
 	size: 'sm',
-	startDate: '2024-04-11T18:15:19.608Z',
-	endDate: '2024-04-19T18:15:19.608Z',
+	startDate: '2024-04-11T18:00:00Z',
+	endDate: '2024-04-19T18:00:00Z',
 	locale: 'en-US',
 	firstDayOfWeek: 1,
 	setStartDate: ((_date: string) => {}) as React.Dispatch<

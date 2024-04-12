@@ -221,10 +221,30 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									dayOfMonth={day.dayOfMonth}
 									disabled={day.disabled}
 									active={
-										day.date ===
-											startDate.split('T')[0] ||
-										day.date ===
-											endDate.split('T')[0]
+										new Date(startDate) ===
+											new Date(
+												`${
+													day.date
+												}T${startDateTime()}`,
+											) ||
+										new Date(endDate) ===
+											new Date(
+												`${
+													day.date
+												}T${endDateTime()}`,
+											)
+									}
+									selected={
+										new Date(
+											`${
+												day.date
+											}T${startDateTime()}`,
+										) > new Date(startDate) &&
+										new Date(
+											`${
+												day.date
+											}T${endDateTime()}`,
+										) < new Date(endDate)
 									}
 								/>
 							))}
