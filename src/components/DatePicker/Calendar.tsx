@@ -300,6 +300,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							/>
 						</button>
 						<span>
+							<span className='sr-only'>
+								Current Month:{' '}
+							</span>
 							{month} {year}
 						</span>
 						<button
