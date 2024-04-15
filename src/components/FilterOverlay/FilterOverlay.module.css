@@ -61,7 +61,8 @@
 }
 
 :where(dialog.filter-modal .content-wrapper) {
-	padding: 60px 28px 36px 31px;
+	padding: 60px 28px 32px 31px;
+	height: 100%;
 }
 
 :where(.filter-modal form) {
@@ -89,10 +90,10 @@
 
 :where(.filter-modal .content-inner) {
 	max-height: calc(var(--visible-filter-height) - 60px);
-	height: fit-content;
+	height: 100%;
 	overflow: auto;
 	padding-left: 5px;
-	padding-bottom: 36px;
+	padding-bottom: 0px;
 	padding-right: 8px;
 }
 
@@ -115,5 +116,6 @@
 	:where(.filter-modal .content-inner) {
 		max-height: calc(var(--visible-filter-height) - 60px - 24px);
 		padding-bottom: 40px;
+		height: fit-content;
 	}
 }
