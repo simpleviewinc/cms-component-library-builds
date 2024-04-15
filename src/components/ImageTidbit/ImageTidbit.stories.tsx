@@ -109,3 +109,23 @@ Trail.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'sm',
 };
+
+// Hide the `hidePhotoCredit` control from non-default variants
+const hidePhotoCreditControl =  {
+	hidePhotoCredit: {
+		table: {
+			disable: true
+		}
+	}
+};
+
+Attraction.argTypes = hidePhotoCreditControl;
+Blog.argTypes = hidePhotoCreditControl;
+Event.argTypes = hidePhotoCreditControl;
+Lodging.argTypes = hidePhotoCreditControl;
+MediaGallery.argTypes = hidePhotoCreditControl;
+NavItem.argTypes = hidePhotoCreditControl;
+Offer.argTypes = hidePhotoCreditControl;
+Restaurant.argTypes = hidePhotoCreditControl;
+Tour.argTypes = hidePhotoCreditControl;
+Trail.argTypes = hidePhotoCreditControl;

@@ -35,11 +35,14 @@ export type ImageTidbitProps = {
 	 */
 	sizeVariant?: 'sm' | 'md';
 	/**
-	 * An option for the Default slide variant to hide or display the photo credit.
+	 * An option to hide or display the photo credit for the Default slide variant only.
 	 */
 	hidePhotoCredit?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
+/**
+ * Image tidbits are used to display a small amount of information with an image.
+ */
 
 const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(function ImageTidbit(
 	{
@@ -48,6 +51,7 @@ const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(function ImageTidb
 		heading = 3,
 		sizeVariant = 'sm',
 		className = '',
+		hidePhotoCredit,
 		...otherProps
 	},
 	ref,
@@ -136,7 +140,7 @@ const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(function ImageTidb
 		default:
 			return (
 				<ErrorBoundary name='Slide ImageTidbit'>
-					<DefaultImageTidbit {...sharedProps} />
+					<DefaultImageTidbit hidePhotoCredit={hidePhotoCredit} {...sharedProps} />
 				</ErrorBoundary>
 			);
 	}
