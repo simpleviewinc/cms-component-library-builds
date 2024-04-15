@@ -13,6 +13,12 @@ type CalendarDay = {
 	date: string;
 };
 
+type CalendarRowDay = {
+	isActive: boolean;
+	isSelected: boolean;
+	rangePosition: DateButtonProps['rangePosition'];
+} & CalendarDay;
+
 export type CalendarProps = {
 	/**
 	 * The size of the calendar
@@ -77,6 +83,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			cssModules: [styles],
 		});
 
+		// Used for labelling year/month
+		const calendarLabelID = React.useId();
+
 		// Check locale
 		let locale = 'en-US';
 		try {
@@ -115,14 +124,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// Get the short names of the days of the week
 		const [weekdayNames, setWeekdayNames] = React.useState<
-			string[]
+			{ short: string; long: string }[]
 		>([]);
 		React.useEffect(() => {
 			setWeekdayNames(
 				Array.from(Array(7).keys()).map((i) => {
-					return new Date(
-						Date.UTC(2017, 0, 2 + i),
-					).toLocaleString(locale, { weekday: 'short' });
+					return {
+						short: new Date(
+							Date.UTC(2017, 0, 2 + i),
+						).toLocaleString(locale, { weekday: 'short' }),
+						long: new Date(
+							Date.UTC(2017, 0, 2 + i),
+						).toLocaleString(locale, { weekday: 'long' }),
+					};
 				}),
 			);
 		}, [locale]);
@@ -130,8 +144,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		// The month and year we're currently displaying in the calendar
 		const [month, setMonth] = React.useState<string>('');
 		const [year, setYear] = React.useState<string>('');
-		// The days in the current month
-		const [days, setDays] = React.useState<CalendarDay[]>([]);
+		// Each row of days in the calendar
+		const [rows, setRows] = React.useState<CalendarRowDay[][]>([]);
 
 		// Calculates the days to display in the calendar
 		React.useEffect(() => {
@@ -240,8 +254,68 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				});
 			}
 
-			setDays(newDays);
-		}, [calendarDate, firstDayOfWeek, locale, weekdayNames]);
+			const newRows: CalendarRowDay[][] = [];
+			for (let rowIdx = 0; rowIdx < newDays.length; rowIdx += 7) {
+				const row: CalendarRowDay[] = [];
+				for (let colIdx = 0; colIdx < 7; colIdx++) {
+					const day = newDays[
+						rowIdx + colIdx
+					] as CalendarRowDay;
+					day.isActive = false;
+					day.isSelected = false;
+					day.rangePosition = 'middle';
+
+					if (startDate || endDate) {
+						day.isActive =
+							startDate?.split('T')?.[0] === day.date ||
+							endDate?.split('T')?.[0] === day.date;
+					}
+
+					if (startDate && endDate) {
+						day.isSelected =
+							new Date(
+								`${day.date}T${startDateTime()}`,
+							) >= new Date(startDate) &&
+							new Date(`${day.date}T${endDateTime()}`) <=
+								new Date(endDate);
+					}
+
+					if (colIdx === 0) {
+						day.rangePosition = 'leading-edge';
+					} else if (colIdx === 6) {
+						day.rangePosition = 'trailing-edge';
+					}
+
+					if (startDate?.split('T')?.[0] === day.date) {
+						if (colIdx === 0 || colIdx === 6) {
+							day.rangePosition = 'disabled';
+						} else {
+							day.rangePosition = 'leading-edge';
+						}
+					}
+					if (endDate?.split('T')?.[0] === day.date) {
+						if (colIdx === 0 || colIdx === 6) {
+							day.rangePosition = 'disabled';
+						} else {
+							day.rangePosition = 'trailing-edge';
+						}
+					}
+
+					row.push(day);
+				}
+				newRows.push(row);
+			}
+			setRows(newRows);
+		}, [
+			calendarDate,
+			firstDayOfWeek,
+			locale,
+			weekdayNames,
+			startDate,
+			endDate,
+			startDateTime,
+			endDateTime,
+		]);
 
 		// Calendar navigation
 		function prevMonth() {
@@ -291,7 +365,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 					<header className={styles.header}>
 						<button
 							onClick={prevMonth}
-							aria-label='Previous Month'
+							aria-label='Previous month'
 						>
 							<Icon
 								iconSize='md'
@@ -299,7 +373,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 								widthType='fixed'
 							/>
 						</button>
-						<span>
+						<span id={calendarLabelID}>
 							<span className='sr-only'>
 								Current Month:{' '}
 							</span>
@@ -307,7 +381,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						</span>
 						<button
 							onClick={nextMonth}
-							aria-label='Next Month'
+							aria-label='Next month'
 						>
 							<Icon
 								iconSize='md'
@@ -316,82 +390,85 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							/>
 						</button>
 					</header>
-					<div className={styles.days}>
-						{weekdayNames
-							.slice(firstDayOfWeek)
-							.map((day) => (
-								<span
-									className={styles.legend}
-									key={day}
-								>
-									{day}
-								</span>
-							))}
-						{weekdayNames
-							.slice(0, firstDayOfWeek)
-							.map((day) => (
-								<span
-									className={styles.legend}
-									key={day}
-								>
-									{day}
-								</span>
-							))}
-						{days.map((day, i) => {
-							let isActive = false;
-							if (startDate || endDate) {
-								isActive =
-									startDate?.split('T')?.[0] ===
-										day.date ||
-									endDate?.split('T')?.[0] ===
-										day.date;
-							}
-
-							let isSelected = false;
-							if (startDate && endDate) {
-								isSelected =
-									new Date(
-										`${
-											day.date
-										}T${startDateTime()}`,
-									) >= new Date(startDate) &&
-									new Date(
-										`${day.date}T${endDateTime()}`,
-									) <= new Date(endDate);
-							}
-
-							let rangePosition: DateButtonProps['rangePosition'] =
-								'middle';
-							if (i % 7 === 0) {
-								rangePosition = 'leading-edge';
-							} else if (i % 7 === 6) {
-								rangePosition = 'trailing-edge';
-							}
-
-							return (
-								<DateButton
-									size={size}
-									key={day.date}
-									dayOfMonth={day.dayOfMonth}
-									disabled={day.disabled}
-									active={isActive}
-									selected={isSelected}
-									rangePosition={rangePosition}
-									onClick={() =>
-										handleClick(day.date)
-									}
-									aria-label={new Date(
-										`${
-											day.date
-										}T${startDateTime()}`,
-									).toLocaleDateString(locale, {
-										year: 'numeric',
-										month: 'long',
-										day: 'numeric',
-									})}
-								/>
-							);
-						})}
+					<div
+						className={styles.grid}
+						role='grid'
+						aria-labelledby={calendarLabelID}
+					>
+						<div
+							className={`${styles.row} ${styles['row-head']}`}
+						>
+							{weekdayNames
+								.slice(firstDayOfWeek)
+								.map((day) => (
+									<span
+										role='columnheader'
+										className={styles.cell}
+										key={day.short}
+										aria-label={day.long}
+									>
+										{day.short}
+									</span>
+								))}
+							{weekdayNames
+								.slice(0, firstDayOfWeek)
+								.map((day) => (
+									<span
+										role='columnheader'
+										className={styles.cell}
+										key={day.short}
+										aria-label={day.long}
+									>
+										{day.short}
+									</span>
+								))}
+						</div>
+						{rows.map((row, i) => (
+							<div
+								className={styles.row}
+								// OK to use index in key because each row is
+								// guaranteed to be the same given the same calendarDate
+								// (month/year) being shown.
+								// eslint-disable-next-line react/no-array-index-key
+								key={`${calendarDate.toISOString()}-${i}`}
+							>
+								{row.map((day) => (
+									<DateButton
+										size={size}
+										key={day.date}
+										dayOfMonth={day.dayOfMonth}
+										disabled={day.disabled}
+										role={
+											day.disabled
+												? undefined
+												: 'gridcell'
+										}
+										tabIndex={
+											day.disabled
+												? undefined
+												: -1
+										}
+										active={day.isActive}
+										selected={day.isSelected}
+										rangePosition={
+											day.rangePosition
+										}
+										onClick={() =>
+											handleClick(day.date)
+										}
+										aria-label={new Date(
+											`${
+												day.date
+											}T${startDateTime()}`,
+										).toLocaleDateString(locale, {
+											year: 'numeric',
+											month: 'long',
+											day: 'numeric',
+										})}
+									/>
+								))}
+							</div>
+						))}
 					</div>
 				</div>
 			</ErrorBoundary>

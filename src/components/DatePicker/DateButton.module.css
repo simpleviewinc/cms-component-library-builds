@@ -75,7 +75,7 @@
 
 /* in-range */
 
-:where(.date-button.selected.position-middle:not(.active))::before {
+:where(.date-button.selected.position-middle)::before {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -87,7 +87,7 @@
 	z-index: -1;
 }
 
-:where(.date-button.selected.position-leading-edge:not(.active))::before {
+:where(.date-button.selected.position-leading-edge)::before {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -99,7 +99,7 @@
 	z-index: -1;
 }
 
-:where(.date-button.selected.position-trailing-edge:not(.active))::before {
+:where(.date-button.selected.position-trailing-edge)::before {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -147,12 +147,12 @@
 	height: 54px;
 }
 
-:where(.date-button.lg.selected.position-leading-edge:not(.active))::before {
+:where(.date-button.lg.selected.position-leading-edge)::before {
 	width: 62px;
 	height: 54px;
 }
 
-:where(.date-button.lg.selected.position-trailing-edge:not(.active))::before {
+:where(.date-button.lg.selected.position-trailing-edge)::before {
 	width: 62px;
 	height: 54px;
 }

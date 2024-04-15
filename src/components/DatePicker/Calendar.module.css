@@ -15,7 +15,7 @@
 	font-size: var(--header-font-size);
 	line-height: 1;
 	font-weight: var(--font-weight-semibold);
-	margin-bottom: 8px;
+	margin-bottom: 6px;
 }
 
 :where(.calendar .header button) {
@@ -28,25 +28,36 @@
 	align-items: center;
 }
 
-:where(.calendar .legend) {
+:where(.calendar .grid) {
+	display: flex;
+	gap: 6px;
+	width: 100%;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;;
+	margin: 0 auto;
+}
+
+:where(.calendar .row-head) {
 	color: var(--gray-700);
 	font-size: var(--legend-font-size);
 	font-weight: var(--legend-font-weight);
 	line-height: 1;
-	justify-self: center;
-	align-self: center;
+	text-align: center;
+	padding-bottom: 2px;
 }
 
-:where(.calendar .days) {
-	display: grid;
-	grid-template-columns: repeat(7, minmax(0, min-content));
+:where(.calendar .row) {
+	display: flex;
 	gap: 6px;
-	grid-template-rows: min-content 1fr;
-	grid-auto-flow: row;
-	grid-auto-rows: 1fr;
 	width: 100%;
 	justify-content: center;
+	align-items: center;
 	margin: 0 auto;
+}
+
+:where(.calendar .row .cell) {
+	flex: 1 1 min-content;
 }
 
 /* lg */
