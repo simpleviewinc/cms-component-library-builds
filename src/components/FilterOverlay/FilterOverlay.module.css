@@ -97,9 +97,7 @@
 }
 
 @media (min-width: 37.5em) {
-	:where(
-			dialog.filter-modal
-		) {
+	:where(dialog.filter-modal) {
 		--filter-spacing-top: 60px;
 		--filter-spacing-bottom: 24px;
 		--filter-spacing-left: 24px;

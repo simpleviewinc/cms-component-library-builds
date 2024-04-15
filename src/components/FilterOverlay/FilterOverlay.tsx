@@ -1,9 +1,4 @@
-import React, {
-	useRef,
-	forwardRef,
-	useEffect,
-	useState,
-} from 'react';
+import React, { useRef, forwardRef, useEffect, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -165,9 +160,7 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									aria-label='Close Filter Modal Button'
 									autoFocus
 									variant='inherit'
-									onClick={() =>
-										setIsOpen(false)
-									}
+									onClick={() => setIsOpen(false)}
 								>
 									<Icon
 										name='times'
