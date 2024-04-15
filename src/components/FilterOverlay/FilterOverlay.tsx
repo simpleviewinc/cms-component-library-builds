@@ -1,7 +1,6 @@
 import React, {
 	useRef,
 	forwardRef,
-	useCallback,
 	useEffect,
 	useState,
 } from 'react';
@@ -50,34 +49,8 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			cssModules: [styles],
 		});
 
-		const [fadeTransitionClassName, setFadeTransitionClassName] =
-			useState(styles['fade-in']);
-
 		const [clientHeight, setClientHeight] = useState(
 			window.innerHeight,
-		);
-
-		const handleCloseFilterOverlay = (e: React.MouseEvent) => {
-			e.preventDefault();
-			setFadeTransitionClassName(styles['fade-out']);
-			setTimeout(() => {
-				setIsOpen(false);
-				setFadeTransitionClassName(styles['fade-in']);
-			}, 300);
-		};
-
-		const handleKeyDown = useCallback(
-			(event: KeyboardEvent) => {
-				if (isOpen && event.key === 'Escape') {
-					event.preventDefault();
-					setFadeTransitionClassName(styles['fade-out']);
-					setTimeout(() => {
-						setIsOpen(false);
-						setFadeTransitionClassName(styles['fade-in']);
-					}, 300);
-				}
-			},
-			[isOpen, setIsOpen],
 		);
 
 		const handleMouseUp = (
@@ -118,7 +91,6 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 				if (!instanceRef.current) return;
 				if (isOpen) {
 					instanceRef.current?.showModal();
-					document.addEventListener('keydown', handleKeyDown);
 					instanceRef.current.addEventListener(
 						'transitionend',
 						() => {
@@ -133,10 +105,6 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 						instanceRef.current.scrollTop = 0; // Reset the scroll position to the top
 					}
 					instanceRef.current?.close();
-					document.removeEventListener(
-						'keydown',
-						handleKeyDown,
-					);
 				}
 			}
 			toggleModal();
@@ -146,13 +114,8 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			function handleFilterOverlayChange() {
 				if (document.fullscreenElement && isOpen) {
 					instanceRef.current?.close();
-					document.removeEventListener(
-						'keydown',
-						handleKeyDown,
-					);
 				} else if (!document.fullscreenElement && isOpen) {
 					instanceRef.current?.showModal();
-					document.addEventListener('keydown', handleKeyDown);
 				}
 			}
 			document.addEventListener(
@@ -162,18 +125,17 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			// --------------------------------------------------------------------------
 
 			return () => {
-				document.removeEventListener('keydown', handleKeyDown);
 				document.removeEventListener(
 					'fullscreenchange',
 					handleFilterOverlayChange,
 				);
 			};
-		}, [instanceRef, closeBtnRef, isOpen, handleKeyDown]);
+		}, [instanceRef, closeBtnRef, isOpen]);
 
 		return (
 			<ErrorBoundary name='FilterOverlay'>
 				<div
-					className={`${styles['filter-wrapper']} ${fadeTransitionClassName}`}
+					className={styles['filter-wrapper']}
 					style={
 						isOpen
 							? ({
@@ -203,8 +165,8 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									aria-label='Close Filter Modal Button'
 									autoFocus
 									variant='inherit'
-									onClick={(e) =>
-										handleCloseFilterOverlay(e)
+									onClick={() =>
+										setIsOpen(false)
 									}
 								>
 									<Icon

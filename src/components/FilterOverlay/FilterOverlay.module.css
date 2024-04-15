@@ -1,13 +1,13 @@
 :where(.filter-wrapper) {
 	position: fixed;
-	top: 0;
+	bottom: 0;
 	left: 0;
 	width: 100%;
 	height: 100%;
 	overflow: hidden;
 }
 
-:where(.fade-out dialog.filter-modal, .fade-in dialog.filter-modal) {
+:where(dialog.filter-modal) {
 	--filter-spacing-top: 32px;
 	--filter-spacing-bottom: 0px;
 	--filter-spacing-left: 0px;
@@ -21,7 +21,6 @@
 	);
 
 	width: var(--filter-pane-width-override, var(--filter-pane-width));
-	width: var(--filter-pane-width);
 	max-width: var(--filter-pane-max-width);
 	max-height: var(--visible-filter-height);
 	height: 100%;
@@ -34,15 +33,11 @@
 		var(--filter-pane-border-radius, 0)
 	);
 	display: block;
-	position: relative;
+	position: fixed;
 	padding: 0;
-	transform: translateY(100%);
-	transition: transform 300ms ease, visibility 300ms ease,
-		box-shadow 600ms ease;
 }
 
 :where(dialog.filter-modal[open]) {
-	transform: translateY(0);
 	box-shadow: var(--shadow-2xl);
 	visibility: visible;
 	pointer-events: all;
@@ -50,15 +45,6 @@
 }
 
 :where(dialog.filter-modal:not([open])) {
-	transform: translateY(100%);
-	display: block;
-	box-shadow: none;
-	visibility: hidden;
-	pointer-events: none;
-}
-
-:where(.fade-out dialog.filter-modal) {
-	transform: translateY(100%);
 	display: block;
 	box-shadow: none;
 	visibility: hidden;
@@ -76,32 +62,6 @@
 
 :where(dialog.filter-modal .content-wrapper) {
 	padding: 60px 28px 36px 31px;
-}
-
-:where(.fade-in dialog.filter-modal)::backdrop {
-	animation: backdropFadeIn 300ms ease;
-}
-
-:where(.fade-out dialog.filter-modal)::backdrop {
-	animation: backdropFadeOut 300ms ease;
-}
-
-@keyframes backdropFadeIn {
-	from {
-		opacity: 0;
-	}
-	to {
-		opacity: 1;
-	}
-}
-
-@keyframes backdropFadeOut {
-	from {
-		opacity: 1;
-	}
-	to {
-		opacity: 0;
-	}
 }
 
 :where(.filter-modal form) {
@@ -138,8 +98,7 @@
 
 @media (min-width: 37.5em) {
 	:where(
-			.fade-out dialog.filter-modal,
-			.fade-in dialog.filter-modal
+			dialog.filter-modal
 		) {
 		--filter-spacing-top: 60px;
 		--filter-spacing-bottom: 24px;
@@ -148,21 +107,7 @@
 		--filter-pane-margin: var(--filter-spacing-top) auto auto
 			var(--filter-spacing-left);
 		--filter-pane-border-radius: 1rem;
-
 		height: fit-content;
-		transform: translate(-100%, 0);
-	}
-
-	:where(dialog.filter-modal[open]) {
-		transform: translate(0);
-	}
-
-	:where(dialog.filter-modal:not([open])) {
-		transform: translate(-100%, 0);
-	}
-
-	:where(.fade-out dialog.filter-modal) {
-		transform: translate(-100%, 0);
 	}
 
 	:where(dialog.filter-modal .content-wrapper) {
