@@ -1,4 +1,4 @@
-import React, { useRef, forwardRef, useEffect, useState } from 'react';
+import React, { useRef, forwardRef, useCallback, useEffect, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -48,6 +48,21 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			window.innerHeight,
 		);
 
+		const handleCloseoverlay = (e: React.MouseEvent) => {
+			e.preventDefault();
+			setIsOpen(false);
+		};
+
+		const handleKeyDown = useCallback(
+			(event: KeyboardEvent) => {
+				if (isOpen && event.key === 'Escape') {
+					event.preventDefault();
+					setIsOpen(false);
+				}
+			},
+			[isOpen, setIsOpen],
+		);
+
 		const handleMouseUp = (
 			event: React.MouseEvent<HTMLDialogElement>,
 		) => {
@@ -86,6 +101,7 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 				if (!instanceRef.current) return;
 				if (isOpen) {
 					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
 					instanceRef.current.addEventListener(
 						'transitionend',
 						() => {
@@ -100,6 +116,10 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 						instanceRef.current.scrollTop = 0; // Reset the scroll position to the top
 					}
 					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
 				}
 			}
 			toggleModal();
@@ -109,8 +129,13 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 			function handleFilterOverlayChange() {
 				if (document.fullscreenElement && isOpen) {
 					instanceRef.current?.close();
+					document.removeEventListener(
+						'keydown',
+						handleKeyDown,
+					);
 				} else if (!document.fullscreenElement && isOpen) {
 					instanceRef.current?.showModal();
+					document.addEventListener('keydown', handleKeyDown);
 				}
 			}
 			document.addEventListener(
@@ -125,7 +150,7 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 					handleFilterOverlayChange,
 				);
 			};
-		}, [instanceRef, closeBtnRef, isOpen]);
+		}, [instanceRef, closeBtnRef, isOpen, handleKeyDown]);
 
 		return (
 			<ErrorBoundary name='FilterOverlay'>
@@ -160,7 +185,7 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									aria-label='Close Filter Modal Button'
 									autoFocus
 									variant='inherit'
-									onClick={() => setIsOpen(false)}
+									onClick={(e) => handleCloseoverlay(e)}
 								>
 									<Icon
 										name='times'
