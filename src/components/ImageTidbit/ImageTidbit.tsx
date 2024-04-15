@@ -79,67 +79,67 @@ const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(function ImageTidb
 	switch (dataType) {
 		case 'accommodation':
 			return (
-				<ErrorBoundary name='Lodging ImageTidbit'>
+				<ErrorBoundary name='Lodging Image Tidbit'>
 					<LodgingImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'attraction':
 			return (
-				<ErrorBoundary name='Attraction ImageTidbit'>
+				<ErrorBoundary name='Attraction Image Tidbit'>
 					<AttractionImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'blog':
 			return (
-				<ErrorBoundary name='Blog ImageTidbit'>
+				<ErrorBoundary name='Blog Image Tidbit'>
 					<BlogImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'event':
 			return (
-				<ErrorBoundary name='Event ImageTidbit'>
+				<ErrorBoundary name='Event Image Tidbit'>
 					<EventImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'mediagallery':
 			return (
-				<ErrorBoundary name='Media Gallery ImageTidbit'>
+				<ErrorBoundary name='Media Gallery Image Tidbit'>
 					<MediaGalleryImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'navItem':
 			return (
-				<ErrorBoundary name='Nav ImageTidbit'>
+				<ErrorBoundary name='Nav Image Tidbit'>
 					<NavImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'offer':
 			return (
-				<ErrorBoundary name='Offer ImageTidbit'>
+				<ErrorBoundary name='Offer Image Tidbit'>
 					<OfferImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'restaurant':
 			return (
-				<ErrorBoundary name='Restaurant ImageTidbit'>
+				<ErrorBoundary name='Restaurant Image Tidbit'>
 					<RestaurantImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'tour':
 			return (
-				<ErrorBoundary name='Tour ImageTidbit'>
+				<ErrorBoundary name='Tour Image Tidbit'>
 					<TourImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		case 'trail':
 			return (
-				<ErrorBoundary name='Trail ImageTidbit'>
+				<ErrorBoundary name='Trail Image Tidbit'>
 					<TrailImageTidbit {...sharedProps} />
 				</ErrorBoundary>
 			);
 		default:
 			return (
-				<ErrorBoundary name='Slide ImageTidbit'>
+				<ErrorBoundary name='Slide Image Tidbit'>
 					<DefaultImageTidbit hidePhotoCredit={hidePhotoCredit} {...sharedProps} />
 				</ErrorBoundary>
 			);
