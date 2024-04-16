@@ -36,7 +36,9 @@ export default function useFollowLastChangedDate({
 			newCalendarDate.getMonth() !== calendarDate.getMonth() ||
 			newCalendarDate.getFullYear() !== calendarDate.getFullYear()
 		) {
-			setCalendarDate(newCalendarDate);
+			setCalendarDate(
+				new Date(newCalendarDate.toISOString().split('T')[0]),
+			);
 		}
 
 		prevStartDate.current = startDate;

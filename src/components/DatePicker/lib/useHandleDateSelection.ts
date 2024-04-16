@@ -9,6 +9,7 @@ export type HandleDateSelectionProps = {
 	>;
 	startDateTime: () => string;
 	endDateTime: () => string;
+	setFocusedDate: React.Dispatch<React.SetStateAction<string>>;
 };
 
 export default function useHandleDateSelection({
@@ -18,6 +19,7 @@ export default function useHandleDateSelection({
 	setEndDate,
 	startDateTime,
 	endDateTime,
+	setFocusedDate,
 }: HandleDateSelectionProps) {
 	function handler(date: string) {
 		// If start date is selected, but no end date, set the end date
@@ -39,6 +41,10 @@ export default function useHandleDateSelection({
 			setStartDate(`${date}T${startDateTime()}`);
 			setEndDate(undefined);
 		}
+
+		setFocusedDate(
+			new Date(`${date}`).toISOString().split('T')[0],
+		);
 	}
 
 	return handler;

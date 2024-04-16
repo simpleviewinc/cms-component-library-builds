@@ -11,6 +11,7 @@ import {
 	useCalendar,
 	useFollowLastChangedDate,
 	useHandleDateSelection,
+	useKeyboardEvents,
 	useWeekdayNames,
 } from './lib';
 
@@ -86,7 +87,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// The month we're currently displaying in the calendar
 		const [calendarDate, setCalendarDate] = React.useState(
-			startDate ? new Date(startDate) : new Date(),
+			startDate ? new Date(startDate.split('T')[0]) : new Date(),
 		);
 
 		// Update the displayed month/year when the start or end date changes
@@ -141,6 +142,14 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			);
 		}
 
+		// Accessibility/Keyboard handlers
+		const calendarRef = React.useRef<HTMLDivElement>(null);
+		const { focusedDate, setFocusedDate } = useKeyboardEvents({
+			calendarRef,
+			calendarDate,
+			setCalendarDate,
+		});
+
 		// Date selection
 		const handleClick = useHandleDateSelection({
 			startDate,
@@ -149,6 +158,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			setEndDate,
 			startDateTime,
 			endDateTime,
+			setFocusedDate,
 		});
 
 		return (
@@ -190,6 +200,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						className={styles.grid}
 						role='grid'
 						aria-labelledby={calendarLabelID}
+						ref={calendarRef}
 					>
 						<div
 							className={`${styles.row} ${styles['row-head']}`}
@@ -231,6 +242,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							>
 								{row.map((day, colIdx) => (
 									<DateButton
+										data-date={day.date}
 										aria-colindex={colIdx + 1}
 										size={size}
 										key={day.date}
@@ -242,7 +254,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 												: 'gridcell'
 										}
 										tabIndex={
-											day.disabled
+											!day.disabled &&
+											focusedDate === day.date
 												? undefined
 												: -1
 										}
