@@ -60,6 +60,10 @@
 	flex: 1 1 min-content;
 }
 
+:where(.calendar .row-head .cell) {
+	flex: 0 0 40px;
+}
+
 /* lg */
 
 :where(.calendar.lg) {
@@ -67,4 +71,8 @@
 	--header-font-size: var(--font-size-text-xl);
 	--legend-font-size: var(--font-size-text-md);
 	--legend-font-weight: var(--font-weight-regular);
+}
+
+:where(.calendar.lg .row-head .cell) {
+	flex: 0 0 54px;
 }

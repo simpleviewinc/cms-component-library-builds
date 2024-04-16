@@ -105,12 +105,38 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		const [calendarDate, setCalendarDate] = React.useState(
 			startDate ? new Date(startDate) : new Date(),
 		);
+
+		// Update the displayed month/year when the start or end date changes
+		const prevStartDate = React.useRef(startDate);
+		const prevEndDate = React.useRef(endDate);
 		React.useEffect(() => {
-			if (startDate) setCalendarDate(new Date(startDate));
-		}, [startDate]);
-		React.useEffect(() => {
-			if (endDate) setCalendarDate(new Date(endDate));
-		}, [endDate]);
+			if (
+				prevStartDate.current === startDate &&
+				prevEndDate.current === endDate
+			) {
+				return;
+			}
+
+			let newCalendarDate = new Date(startDate || endDate || '');
+
+			if (!!startDate && prevStartDate.current !== startDate) {
+				newCalendarDate = new Date(startDate);
+			} else if (!!endDate && prevEndDate.current !== endDate) {
+				newCalendarDate = new Date(endDate);
+			}
+
+			if (
+				newCalendarDate.getMonth() !==
+					calendarDate.getMonth() ||
+				newCalendarDate.getFullYear() !==
+					calendarDate.getFullYear()
+			) {
+				setCalendarDate(newCalendarDate);
+			}
+
+			prevStartDate.current = startDate;
+			prevEndDate.current = endDate;
+		}, [startDate, endDate, calendarDate]);
 
 		// We never change the time, get it once and keep it
 		const startDateTime = React.useCallback(() => {
@@ -144,8 +170,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		// The month and year we're currently displaying in the calendar
 		const [month, setMonth] = React.useState<string>('');
 		const [year, setYear] = React.useState<string>('');
-		// Each row of days in the calendar
-		const [rows, setRows] = React.useState<CalendarRowDay[][]>([]);
+		// All days in the calendar
+		const [days, setDays] = React.useState<CalendarDay[]>([]);
 
 		// Calculates the days to display in the calendar
 		React.useEffect(() => {
@@ -254,13 +280,24 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				});
 			}
 
+			setDays(newDays);
+		}, [
+			calendarDate,
+			firstDayOfWeek,
+			locale,
+			weekdayNames,
+			startDateTime,
+			endDateTime,
+		]);
+
+		// Split calendar days into rows
+		const [rows, setRows] = React.useState<CalendarRowDay[][]>([]);
+		React.useEffect(() => {
 			const newRows: CalendarRowDay[][] = [];
-			for (let rowIdx = 0; rowIdx < newDays.length; rowIdx += 7) {
+			for (let rowIdx = 0; rowIdx < days.length; rowIdx += 7) {
 				const row: CalendarRowDay[] = [];
 				for (let colIdx = 0; colIdx < 7; colIdx++) {
-					const day = newDays[
-						rowIdx + colIdx
-					] as CalendarRowDay;
+					const day = days[rowIdx + colIdx] as CalendarRowDay;
 					day.isActive = false;
 					day.isSelected = false;
 					day.rangePosition = 'middle';
@@ -287,14 +324,22 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 					}
 
 					if (startDate?.split('T')?.[0] === day.date) {
-						if (colIdx === 0 || colIdx === 6) {
+						if (
+							colIdx === 0 ||
+							colIdx === 6 ||
+							endDate?.split('T')?.[0] === day.date
+						) {
 							day.rangePosition = 'disabled';
 						} else {
 							day.rangePosition = 'leading-edge';
 						}
 					}
 					if (endDate?.split('T')?.[0] === day.date) {
-						if (colIdx === 0 || colIdx === 6) {
+						if (
+							colIdx === 0 ||
+							colIdx === 6 ||
+							startDate?.split('T')?.[0] === day.date
+						) {
 							day.rangePosition = 'disabled';
 						} else {
 							day.rangePosition = 'trailing-edge';
@@ -306,16 +351,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 				newRows.push(row);
 			}
 			setRows(newRows);
-		}, [
-			calendarDate,
-			firstDayOfWeek,
-			locale,
-			weekdayNames,
-			startDate,
-			endDate,
-			startDateTime,
-			endDateTime,
-		]);
+		}, [days, startDate, endDate, startDateTime, endDateTime]);
 
 		// Calendar navigation
 		function prevMonth() {
@@ -423,17 +459,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 									</span>
 								))}
 						</div>
-						{rows.map((row, i) => (
+						{rows.map((row, rowIdx) => (
 							<div
 								className={styles.row}
+								aria-rowindex={rowIdx + 1}
 								// OK to use index in key because each row is
 								// guaranteed to be the same given the same calendarDate
 								// (month/year) being shown.
 								// eslint-disable-next-line react/no-array-index-key
-								key={`${calendarDate.toISOString()}-${i}`}
+								key={`${calendarDate.toISOString()}-${rowIdx}`}
 							>
-								{row.map((day) => (
+								{row.map((day, colIdx) => (
 									<DateButton
+										aria-colindex={colIdx + 1}
 										size={size}
 										key={day.date}
 										dayOfMonth={day.dayOfMonth}
