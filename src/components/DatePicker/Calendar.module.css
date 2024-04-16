@@ -15,7 +15,7 @@
 	font-size: var(--header-font-size);
 	line-height: 1;
 	font-weight: var(--font-weight-semibold);
-	margin-bottom: 6px;
+	margin-bottom: 8px;
 }
 
 :where(.calendar .header button) {
@@ -42,7 +42,7 @@
 	color: var(--gray-700);
 	font-size: var(--legend-font-size);
 	font-weight: var(--legend-font-weight);
-	line-height: 1;
+	line-height: 18px;
 	text-align: center;
 	padding-bottom: 2px;
 }
@@ -71,6 +71,12 @@
 	--header-font-size: var(--font-size-text-xl);
 	--legend-font-size: var(--font-size-text-md);
 	--legend-font-weight: var(--font-weight-regular);
+}
+
+:where(.calendar.lg .row-head) {
+	line-height: 20px;
+	padding-bottom: 7px;
+	padding-top: 7px;
 }
 
 :where(.calendar.lg .row-head .cell) {
