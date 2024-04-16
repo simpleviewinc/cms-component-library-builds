@@ -138,7 +138,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			prevEndDate.current = endDate;
 		}, [startDate, endDate, calendarDate]);
 
-		// We never change the time, get it once and keep it
+		// We never change the time, get it once and keep it.
+		// We are using UTC internally for consistency, then
+		// convert back to local time before displaying.
 		const startDateTime = React.useCallback(() => {
 			return startDate?.split('T')?.[1] || defaultTime;
 			// eslint-disable-next-line react-hooks/exhaustive-deps
@@ -231,14 +233,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 					prevMonthDate.getMonth() + 1,
 				).padStart(2, '0')}-${String(
 					daysInPreviousMonth - i + 1,
-				).padStart(2, '0')}T${startDateTime()}`;
+				).padStart(2, '0')}`;
 
 				newDays.push({
 					dayOfMonth: new Date(date).toLocaleString(locale, {
+						timeZone: 'UTC',
 						day: 'numeric',
 					}),
 					disabled: true,
-					date: date.split('T')[0],
+					date,
 				});
 			}
 
@@ -246,17 +249,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			for (let i = 1; i <= daysInMonth; i++) {
 				const date = `${calendarDate.getFullYear()}-${String(
 					calendarDate.getMonth() + 1,
-				).padStart(2, '0')}-${String(i).padStart(
-					2,
-					'0',
-				)}T${startDateTime()}`;
+				).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
 
 				newDays.push({
 					dayOfMonth: new Date(date).toLocaleString(locale, {
+						timeZone: 'UTC',
 						day: 'numeric',
 					}),
 					disabled: false,
-					date: date.split('T')[0],
+					date,
 				});
 			}
 
@@ -266,17 +267,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			for (let i = 1; i <= nextMonthDaysCount; i++) {
 				const date = `${nextMonthDate.getFullYear()}-${String(
 					nextMonthDate.getMonth() + 1,
-				).padStart(2, '0')}-${String(i).padStart(
-					2,
-					'0',
-				)}T${startDateTime()}`;
+				).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
 
 				newDays.push({
 					dayOfMonth: new Date(date).toLocaleString(locale, {
+						timeZone: 'UTC',
 						day: 'numeric',
 					}),
 					disabled: true,
-					date: date.split('T')[0],
+					date,
 				});
 			}
 
@@ -494,15 +493,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 										onClick={() =>
 											handleClick(day.date)
 										}
-										aria-label={new Date(
-											`${
-												day.date
-											}T${startDateTime()}`,
-										).toLocaleDateString(locale, {
-											year: 'numeric',
-											month: 'long',
-											day: 'numeric',
-										})}
 									/>
 								))}
 							</div>
