@@ -76,7 +76,7 @@ Default.args = {
 	// startDate: '2024-04-11T18:00:00Z',
 	// endDate: '2024-04-19T18:00:00Z',
 	// defaultTime: '00:00:00.000Z',
-	locale: 'en-US',
+	// locale: 'en-US',
 	firstDayOfWeek: 1,
 };
 Default.argTypes = {
