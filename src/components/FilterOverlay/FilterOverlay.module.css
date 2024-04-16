@@ -74,18 +74,25 @@
 :where(.filter-modal form button) {
 	display: inline;
 	text-align: end;
+	position: relative;
 	border-radius: 50%;
 	color: var(--gray-950);
 	border: 1px solid var(--gray-300);
 	pointer-events: all;
+	width: 30px;
+	height: 30px;
 }
 
 :where(.filter-modal form button span) {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: inherit;
+	height: inherit;
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	width: 30px;
-	height: 30px;
 }
 
 :where(.filter-modal .content-inner) {
