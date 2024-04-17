@@ -203,14 +203,7 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									/>
 								</Button>
 							</form>
-							<div
-								className={styles['content-inner']}
-								aria-label='Filter Content'
-								aria-hidden
-								onClick={(event) =>
-									event.stopPropagation()
-								}
-							>
+							<div className={styles['content-inner']}>
 								{children}
 							</div>
 						</div>
