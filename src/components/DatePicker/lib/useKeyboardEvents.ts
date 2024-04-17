@@ -37,7 +37,9 @@ export default function useKeyboardEvents({
 		const root = calendarRef.current;
 
 		const handleKeyDown = (e: KeyboardEvent) => {
-			const newFocusedDateObj = new Date(focusedDate);
+			const newFocusedDateObj = new Date(
+				`${focusedDate}T00:00:00`,
+			);
 			if (e.key === 'ArrowLeft') {
 				e.preventDefault();
 				newFocusedDateObj.setDate(
@@ -74,9 +76,15 @@ export default function useKeyboardEvents({
 				) {
 					setCalendarDate(
 						new Date(
-							newFocusedDateObj.getFullYear(),
-							newFocusedDateObj.getMonth(),
-							1,
+							`${
+								new Date(
+									newFocusedDateObj.getFullYear(),
+									newFocusedDateObj.getMonth(),
+									1,
+								)
+									.toISOString()
+									.split('T')[0]
+							}T00:00:00`,
 						),
 					);
 				}

@@ -89,12 +89,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		const calDateInit = new Date(
 			startDate || new Date().toISOString().split('T')[0],
 		);
+		const calDateInitStr = new Date(
+			calDateInit.getFullYear(),
+			calDateInit.getMonth(),
+			1,
+		)
+			.toISOString()
+			.split('T')[0];
 		const [calendarDate, setCalendarDate] = React.useState(
-			new Date(
-				calDateInit.getFullYear(),
-				calDateInit.getMonth(),
-				1,
-			),
+			new Date(`${calDateInitStr}T00:00:00`),
 		);
 
 		// Update the displayed month/year when the start or end date changes
