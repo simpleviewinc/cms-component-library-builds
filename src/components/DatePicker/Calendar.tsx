@@ -47,7 +47,7 @@ export type CalendarProps = {
 	/**
 	 * First day of the week to display on the calendar. (`0` = Sunday, `1` = Monday, etc.)
 	 */
-	firstDayOfWeek?: number;
+	firstDayOfWeek?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
 	/**
 	 * The default time portion of the ISO 8601 date string. Used if no default dates are provided.
 	 */
@@ -86,8 +86,15 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		const locale = getOrValidateLocale(localeArg);
 
 		// The month we're currently displaying in the calendar
+		const calDateInit = new Date(
+			startDate || new Date().toISOString().split('T')[0],
+		);
 		const [calendarDate, setCalendarDate] = React.useState(
-			startDate ? new Date(startDate.split('T')[0]) : new Date(),
+			new Date(
+				calDateInit.getFullYear(),
+				calDateInit.getMonth(),
+				1,
+			),
 		);
 
 		// Update the displayed month/year when the start or end date changes
@@ -242,7 +249,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							>
 								{row.map((day, colIdx) => (
 									<DateButton
-										data-date={day.date}
+										data-date={
+											day.disabled
+												? undefined
+												: day.date
+										}
 										aria-colindex={colIdx + 1}
 										size={size}
 										key={day.date}

@@ -61,10 +61,16 @@ export default function useCalendarDays({
 		} else if (firstDayOfMonth < firstDayOfWeek) {
 			prevMonthDaysCount = 7 - (firstDayOfWeek - firstDayOfMonth);
 		}
+		if (prevMonthDaysCount === 7) {
+			prevMonthDaysCount = 0;
+		}
 
 		// Number of days from next month to show
-		const nextMonthDaysCount =
+		let nextMonthDaysCount =
 			7 - ((prevMonthDaysCount + daysInMonth) % 7);
+		if (nextMonthDaysCount === 7) {
+			nextMonthDaysCount = 0;
+		}
 
 		// The days to display
 		const newDays: CalendarDay[] = [];

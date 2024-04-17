@@ -6,6 +6,20 @@ export type KeyboardEventsProps = {
 	setCalendarDate: React.Dispatch<React.SetStateAction<Date>>;
 };
 
+// Focus the date element, keep trying if it doesn't exist
+function focusDateElement(root: HTMLElement, date: string) {
+	const el = root.querySelector(`[data-date="${date}"]`);
+
+	if (el) {
+		(el as HTMLElement).focus();
+		return;
+	}
+
+	setTimeout(() => {
+		focusDateElement(root, date);
+	}, 5);
+}
+
 export default function useKeyboardEvents({
 	calendarRef,
 	calendarDate,
@@ -52,39 +66,33 @@ export default function useKeyboardEvents({
 			if (newFocusedDate !== focusedDate) {
 				// Update calendar date if month/year changes
 				if (
-					newFocusedDateObj.getMonth() !==
-						calendarDate.getMonth() ||
-					newFocusedDateObj.getFullYear() !==
-						calendarDate.getFullYear()
+					new Date(
+						newFocusedDateObj.getFullYear(),
+						newFocusedDateObj.getMonth(),
+						1,
+					) !== calendarDate
 				) {
-					setCalendarDate(new Date(newFocusedDate));
+					setCalendarDate(
+						new Date(
+							newFocusedDateObj.getFullYear(),
+							newFocusedDateObj.getMonth(),
+							1,
+						),
+					);
 				}
 				// Update focused date
 				setFocusedDate(newFocusedDate);
-				// Focus new date (wait for the calendar to update if needed)
-				// TODO: Create a waitFor function instead of setTimeout
-				setTimeout(() => {
-					(
-						root.querySelector(
-							`[data-date="${newFocusedDate}"]`,
-						) as HTMLElement
-					)?.focus();
-				}, 5);
-
-				root.removeEventListener('keydown', handleKeyDown);
+				// Focus the new date
+				focusDateElement(root, newFocusedDate);
 			}
 		};
 
-		// Set up event listeners, wait for calendar to update if needed
-		// TODO: Create a waitFor function instead of setTimeout
-		setTimeout(() => {
-			root.addEventListener('keydown', handleKeyDown);
-		}, 5);
+		root.addEventListener('keydown', handleKeyDown);
 
 		return () => {
 			root.removeEventListener('keydown', handleKeyDown);
 		};
-	}, [focusedDate, calendarRef, calendarDate]);
+	}, [focusedDate, calendarRef, calendarDate, setCalendarDate]);
 
 	return {
 		focusedDate,
