@@ -23,6 +23,7 @@
 	height: 44px;
 	background: none;
 	border: none;
+	border-radius: var(--radius-full);
 	display: flex;
 	justify-content: center;
 	align-items: center;

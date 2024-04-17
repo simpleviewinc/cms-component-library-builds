@@ -131,6 +131,23 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			endDateTime,
 		});
 
+		const [screenReaderMonthYear, setScreenReaderMonthYear] = React.useState(monthAndYearLabel);
+		const [screenReaderDate, setScreenReaderDate] = React.useState(startDate && `${startDate}`);
+
+		React.useEffect(()=> {
+			setScreenReaderMonthYear(monthAndYearLabel);
+		}, [monthAndYearLabel]);
+
+		React.useEffect(()=> {
+			if (startDate && !endDate) {
+				setScreenReaderDate(`${new Date(`${startDate}`).toISOString().split('T')[0]} selected`);
+			} else if (startDate && endDate) {
+				setScreenReaderDate(`${new Date(`${startDate}`).toISOString().split('T')[0]} through ${new Date(`${startDate}`).toISOString().split('T')[0]} selected`);
+			} else {
+				setScreenReaderDate(``);
+			}
+		}, [startDate, endDate]);
+
 		// Calendar navigation
 		function prevMonth() {
 			setCalendarDate(
@@ -176,6 +193,13 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 					{...args}
 				>
 					<header className={styles.header}>
+						<span
+							className='sr-only'
+							aria-live='polite'
+							aria-relevant='all'
+						>
+							Current Month: {screenReaderMonthYear}
+						</span>
 						<button
 							onClick={prevMonth}
 							aria-label='Previous month'
@@ -186,10 +210,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 								widthType='fixed'
 							/>
 						</button>
-						<span id={calendarLabelID}>
-							<span className='sr-only'>
-								Current Month:{' '}
-							</span>
+						<span id={calendarLabelID} aria-hidden>
 							{monthAndYearLabel}
 						</span>
 						<button
@@ -203,13 +224,23 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							/>
 						</button>
 					</header>
+					<span
+							className='sr-only'
+							aria-live='polite'
+							aria-relevant='all'
+						>
+							{screenReaderDate}
+						</span>
 					<div
 						className={styles.grid}
 						role='grid'
+						aria-colcount={7}
+						aria-multiselectable
 						aria-labelledby={calendarLabelID}
 						ref={calendarRef}
 					>
 						<div
+							role='row'
 							className={`${styles.row} ${styles['row-head']}`}
 						>
 							{weekdayNames
@@ -241,6 +272,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							<div
 								className={styles.row}
 								aria-rowindex={rowIdx + 1}
+								role='row'
 								// OK to use index in key because each row is
 								// guaranteed to be the same given the same calendarDate
 								// (month/year) being shown.
@@ -259,11 +291,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 										key={day.date}
 										dayOfMonth={day.dayOfMonth}
 										disabled={day.disabled}
-										role={
-											day.disabled
-												? undefined
-												: 'gridcell'
-										}
+										role='gridcell'
 										tabIndex={
 											!day.disabled &&
 											focusedDate === day.date
@@ -272,6 +300,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 										}
 										active={day.isActive}
 										selected={day.isSelected}
+										aria-disabled={day.disabled}
+										aria-selected={day.disabled ? undefined : day.isSelected}
 										rangePosition={
 											day.rangePosition
 										}
