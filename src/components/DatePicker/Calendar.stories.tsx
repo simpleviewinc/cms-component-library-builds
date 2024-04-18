@@ -73,19 +73,9 @@ const Template: StoryFn<typeof Calendar> = ({
 export const Default = Template.bind({});
 Default.args = {
 	size: 'sm',
-	// startDate: '2024-04-11T18:00:00Z',
-	// endDate: '2024-04-19T18:00:00Z',
-	// defaultTime: '00:00:00.000Z',
-	// locale: 'en-US',
 	firstDayOfWeek: 1,
 };
 Default.argTypes = {
-	// startDate: {
-	// 	control: 'text'
-	// },
-	// endDate: {
-	// 	control: 'text'
-	// },
 	setStartDate: {
 		control: 'function',
 	},

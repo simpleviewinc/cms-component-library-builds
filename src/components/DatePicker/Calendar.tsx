@@ -51,7 +51,7 @@ export type CalendarProps = {
 	 */
 	firstDayOfWeek?: 0 | 1 | 2 | 3 | 4 | 5 | 6;
 	/**
-	 * The default time portion of the ISO 8601 date string. Used if no default dates are provided.
+	 * The default time portion of the ISO 8601 date string. Overrides the time portion of all dates
 	 */
 	defaultTime?: string;
 } & SVComponent &
@@ -71,7 +71,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			className = '',
 			locale: localeArg,
 			firstDayOfWeek = 1,
-			defaultTime = new Date().toISOString().split('T')[1],
+			defaultTime,
 			...args
 		},
 		ref,
@@ -114,13 +114,61 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		// We are using UTC internally for consistency, then
 		// convert back to local time before displaying.
 		const startDateTime = React.useCallback(() => {
-			return startDate?.split('T')?.[1] || defaultTime;
+			if (defaultTime) {
+				try {
+					// eslint-disable-next-line no-new
+					new Date(
+						`${
+							calendarDate.toISOString().split('T')[0]
+						}T${defaultTime}`,
+					).toISOString();
+					return defaultTime;
+				} catch (_e) {
+					if (
+						typeof process !== 'undefined' &&
+						process.env?.NODE_ENV !== 'production'
+					) {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`DatePicker: Calendar: Invalid defaultTime: ${defaultTime}`,
+						);
+					}
+				}
+			}
+			return (
+				startDate?.split('T')?.[1] ||
+				new Date().toISOString().split('T')[1]
+			);
 			// eslint-disable-next-line react-hooks/exhaustive-deps
-		}, []);
+		}, [defaultTime]);
 		const endDateTime = React.useCallback(() => {
-			return endDate?.split('T')?.[1] || defaultTime;
+			if (defaultTime) {
+				try {
+					// eslint-disable-next-line no-new
+					new Date(
+						`${
+							calendarDate.toISOString().split('T')[0]
+						}T${defaultTime}`,
+					).toISOString();
+					return defaultTime;
+				} catch (_e) {
+					if (
+						typeof process !== 'undefined' &&
+						process.env?.NODE_ENV !== 'production'
+					) {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`DatePicker: Calendar: Invalid defaultTime: ${defaultTime}`,
+						);
+					}
+				}
+			}
+			return (
+				endDate?.split('T')?.[1] ||
+				new Date().toISOString().split('T')[1]
+			);
 			// eslint-disable-next-line react-hooks/exhaustive-deps
-		}, []);
+		}, [defaultTime]);
 
 		// Get the names of the days of the week
 		const weekdayNames = useWeekdayNames(locale);
