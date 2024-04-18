@@ -8,7 +8,7 @@ import Calendar from './Calendar';
 expect.extend(toHaveNoViolations);
 
 describe('Calendar', () => {
-	it('should apply the passed in dates', async () => {
+	it('should apply the passed in dates and apply them to the screen reader label', async () => {
 		const startDate = '2024-04-01T00:00:00-07:00';
 		const endDate = '2024-04-07T00:00:00-07:00';
 
@@ -29,6 +29,31 @@ describe('Calendar', () => {
 		expect(selected[selected.length - 1]).toHaveAttribute(
 			'data-date',
 			'2024-04-07',
+		);
+
+		const sr = screen.getByTestId('calendar-sr-selected-dates');
+
+		expect(sr).toHaveTextContent(
+			'Date range: April 1 through April 7, 2024 selected',
+		);
+	});
+
+	it('should include the start date year in the screen reader label when necessary', async () => {
+		const startDate = '2024-04-01T00:00:00-07:00';
+		const endDate = '2025-04-01T00:00:00-07:00';
+
+		render(
+			<Calendar
+				size='sm'
+				startDate={startDate}
+				endDate={endDate}
+			/>,
+		);
+
+		const sr = screen.getByTestId('calendar-sr-selected-dates');
+
+		expect(sr).toHaveTextContent(
+			'Date range: April 1, 2024 through April 1, 2025 selected',
 		);
 	});
 

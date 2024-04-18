@@ -278,6 +278,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						className='sr-only'
 						aria-live='polite'
 						aria-relevant='all'
+						data-testid='calendar-sr-selected-dates'
 					>
 						{screenReaderDate}
 					</span>
@@ -290,82 +291,93 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						ref={calendarRef}
 					>
 						<div
-							role='row'
-							className={`${styles.row} ${styles['row-head']}`}
+							className={styles.rowgroup}
+							role='rowgroup'
 						>
-							{weekdayNames
-								.slice(firstDayOfWeek)
-								.map((day) => (
-									<span
-										role='columnheader'
-										className={styles.cell}
-										key={day.short}
-										aria-label={day.long}
-									>
-										{day.short}
-									</span>
-								))}
-							{weekdayNames
-								.slice(0, firstDayOfWeek)
-								.map((day) => (
-									<span
-										role='columnheader'
-										className={styles.cell}
-										key={day.short}
-										aria-label={day.long}
-									>
-										{day.short}
-									</span>
-								))}
-						</div>
-						{rows.map((row, rowIdx) => (
 							<div
-								className={styles.row}
-								aria-rowindex={rowIdx + 1}
 								role='row'
-								// OK to use index in key because each row is
-								// guaranteed to be the same given the same calendarDate
-								// (month/year) being shown.
-								// eslint-disable-next-line react/no-array-index-key
-								key={`${calendarDate.toISOString()}-${rowIdx}`}
+								className={`${styles.row} ${styles['row-head']}`}
 							>
-								{row.map((day, colIdx) => (
-									<DateButton
-										data-date={
-											day.disabled
-												? undefined
-												: day.date
-										}
-										aria-colindex={colIdx + 1}
-										size={size}
-										key={day.date}
-										dayOfMonth={day.dayOfMonth}
-										disabled={day.disabled}
-										role='gridcell'
-										tabIndex={
-											!day.disabled &&
-											focusedDate === day.date
-												? undefined
-												: -1
-										}
-										active={day.isActive}
-										selected={day.isSelected}
-										aria-disabled={day.disabled}
-										aria-selected={
-											day.disabled
-												? undefined
-												: day.isSelected
-										}
-										rangePosition={
-											day.rangePosition
-										}
-										onClick={() =>
-											handleClick(day.date)
-										}
-									/>
-								))}
+								{weekdayNames
+									.slice(firstDayOfWeek)
+									.map((day) => (
+										<span
+											role='columnheader'
+											className={styles.cell}
+											key={day.short}
+											aria-label={day.long}
+										>
+											{day.short}
+										</span>
+									))}
+								{weekdayNames
+									.slice(0, firstDayOfWeek)
+									.map((day) => (
+										<span
+											role='columnheader'
+											className={styles.cell}
+											key={day.short}
+											aria-label={day.long}
+										>
+											{day.short}
+										</span>
+									))}
 							</div>
-						))}
+						</div>
+						<div
+							className={styles.rowgroup}
+							role='rowgroup'
+						>
+							{rows.map((row, rowIdx) => (
+								<div
+									className={styles.row}
+									aria-rowindex={rowIdx + 1}
+									role='row'
+									// OK to use index in key because each row is
+									// guaranteed to be the same given the same calendarDate
+									// (month/year) being shown.
+									// eslint-disable-next-line react/no-array-index-key
+									key={`${calendarDate.toISOString()}-${rowIdx}`}
+								>
+									{row.map((day, colIdx) => (
+										<DateButton
+											data-date={
+												day.disabled
+													? undefined
+													: day.date
+											}
+											aria-colindex={colIdx + 1}
+											size={size}
+											key={day.date}
+											dayOfMonth={day.dayOfMonth}
+											disabled={day.disabled}
+											role='gridcell'
+											tabIndex={
+												!day.disabled &&
+												focusedDate === day.date
+													? undefined
+													: -1
+											}
+											active={day.isActive}
+											selected={day.isSelected}
+											aria-disabled={day.disabled}
+											aria-selected={
+												day.disabled
+													? undefined
+													: day.isSelected ||
+													  day.isActive
+											}
+											rangePosition={
+												day.rangePosition
+											}
+											onClick={() =>
+												handleClick(day.date)
+											}
+										/>
+									))}
+								</div>
+							))}
+						</div>
 					</div>
 				</div>
 			</ErrorBoundary>
