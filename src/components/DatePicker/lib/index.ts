@@ -8,4 +8,7 @@ export { default as useCalendarRows } from './useCalendarRows';
 export * from './useCalendarRows';
 export { default as useCalendar } from './useCalendar';
 export { default as useHandleDateSelection } from './useHandleDateSelection';
-export { default as useKeyboardEvents } from './useKeyboardEvents';
+export { default as useKeyboardEvents } from './useCalendarKeyboardEvents';
+export { default as useCalendarA11yLabels } from './useCalendarA11yLabels';
+export * from './useCalendarA11yLabels';
+export { default as useCalendarMonthNav } from './useCalendarMonthNav';

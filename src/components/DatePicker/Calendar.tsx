@@ -9,6 +9,8 @@ import Icon from '../Icon';
 import {
 	getOrValidateLocale,
 	useCalendar,
+	useCalendarA11yLabels,
+	useCalendarMonthNav,
 	useFollowLastChangedDate,
 	useHandleDateSelection,
 	useKeyboardEvents,
@@ -134,47 +136,26 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			endDateTime,
 		});
 
-		const [screenReaderMonthYear, setScreenReaderMonthYear] = React.useState(monthAndYearLabel);
-		const [screenReaderDate, setScreenReaderDate] = React.useState(startDate && `${startDate}`);
-
-		React.useEffect(()=> {
-			setScreenReaderMonthYear(monthAndYearLabel);
-		}, [monthAndYearLabel]);
-
-		React.useEffect(()=> {
-			if (startDate && !endDate) {
-				setScreenReaderDate(`${new Date(`${startDate}`).toISOString().split('T')[0]} selected`);
-			} else if (startDate && endDate) {
-				setScreenReaderDate(`${new Date(`${startDate}`).toISOString().split('T')[0]} through ${new Date(`${startDate}`).toISOString().split('T')[0]} selected`);
-			} else {
-				setScreenReaderDate(``);
-			}
-		}, [startDate, endDate]);
-
-		// Calendar navigation
-		function prevMonth() {
-			setCalendarDate(
-				new Date(
-					calendarDate.getFullYear(),
-					calendarDate.getMonth() - 1,
-				),
-			);
-		}
-		function nextMonth() {
-			setCalendarDate(
-				new Date(
-					calendarDate.getFullYear(),
-					calendarDate.getMonth() + 1,
-				),
-			);
-		}
-
-		// Accessibility/Keyboard handlers
+		// Keyboard navigation
 		const calendarRef = React.useRef<HTMLDivElement>(null);
 		const { focusedDate, setFocusedDate } = useKeyboardEvents({
 			calendarRef,
 			calendarDate,
 			setCalendarDate,
+		});
+
+		// Calendar navigation
+		const { toPrevMonth, toNextMonth } = useCalendarMonthNav({
+			calendarDate,
+			setCalendarDate,
+			setFocusedDate,
+		});
+
+		// Selected dates message for screen readers
+		const { screenReaderDate } = useCalendarA11yLabels({
+			startDate,
+			endDate,
+			locale,
 		});
 
 		// Date selection
@@ -201,10 +182,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							aria-live='polite'
 							aria-relevant='all'
 						>
-							Current Month: {screenReaderMonthYear}
+							Current Month: {monthAndYearLabel}
 						</span>
 						<button
-							onClick={prevMonth}
+							onClick={toPrevMonth}
 							aria-label='Previous month'
 						>
 							<Icon
@@ -213,11 +194,14 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 								widthType='fixed'
 							/>
 						</button>
-						<span id={calendarLabelID} aria-hidden>
+						<span
+							id={calendarLabelID}
+							aria-hidden
+						>
 							{monthAndYearLabel}
 						</span>
 						<button
-							onClick={nextMonth}
+							onClick={toNextMonth}
 							aria-label='Next month'
 						>
 							<Icon
@@ -228,12 +212,12 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 						</button>
 					</header>
 					<span
-							className='sr-only'
-							aria-live='polite'
-							aria-relevant='all'
-						>
-							{screenReaderDate}
-						</span>
+						className='sr-only'
+						aria-live='polite'
+						aria-relevant='all'
+					>
+						{screenReaderDate}
+					</span>
 					<div
 						className={styles.grid}
 						role='grid'
@@ -304,7 +288,11 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 										active={day.isActive}
 										selected={day.isSelected}
 										aria-disabled={day.disabled}
-										aria-selected={day.disabled ? undefined : day.isSelected}
+										aria-selected={
+											day.disabled
+												? undefined
+												: day.isSelected
+										}
 										rangePosition={
 											day.rangePosition
 										}
