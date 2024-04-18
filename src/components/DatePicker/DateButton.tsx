@@ -24,7 +24,11 @@ export type DateButtonProps = {
 	/**
 	 * Position of the button in the range, controls whether the sides are highlighted
 	 */
-	rangePosition?: 'leading-edge' | 'trailing-edge' | 'middle' | 'disabled';
+	rangePosition?:
+		| 'leading-edge'
+		| 'trailing-edge'
+		| 'middle'
+		| 'disabled';
 } & SVComponent &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 

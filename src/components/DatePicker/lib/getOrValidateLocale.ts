@@ -1,4 +1,6 @@
-export default function getOrValidateLocale(localeArg?: string): string {
+export default function getOrValidateLocale(
+	localeArg?: string,
+): string {
 	let locale = 'en-US';
 	if (localeArg) {
 		locale = localeArg;

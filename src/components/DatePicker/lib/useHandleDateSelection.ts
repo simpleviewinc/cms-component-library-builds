@@ -42,9 +42,7 @@ export default function useHandleDateSelection({
 			setEndDate(undefined);
 		}
 
-		setFocusedDate(
-			new Date(`${date}`).toISOString().split('T')[0],
-		);
+		setFocusedDate(new Date(`${date}`).toISOString().split('T')[0]);
 	}
 
 	return handler;

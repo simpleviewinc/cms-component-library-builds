@@ -88,6 +88,12 @@ describe('Calendar', () => {
 			'data-date',
 			'2024-04-11',
 		);
+
+		const sr = screen.getByTestId('calendar-sr-selected-dates');
+
+		expect(sr).toHaveTextContent(
+			'Date range: April 8 through April 11, 2024 selected',
+		);
 	});
 
 	it('should handle keyboard navigation', async () => {
