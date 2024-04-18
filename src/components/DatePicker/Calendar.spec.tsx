@@ -112,7 +112,7 @@ describe('Calendar', () => {
 			screen.getByRole('gridcell', { selected: true }),
 		).toHaveAttribute('data-date', '2024-04-15');
 
-		// left arrow
+		// left arrow - previous day
 		await user.keyboard('{ArrowLeft}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -121,7 +121,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// right arrow
+		// right arrow - next day
 		await user.keyboard('{ArrowRight}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -130,7 +130,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// up arrow
+		// up arrow - previous week
 		await user.keyboard('{ArrowUp}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -139,7 +139,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// down arrow
+		// down arrow - next week
 		await user.keyboard('{ArrowDown}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -148,7 +148,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// page down
+		// page down - next month
 		await user.keyboard('{PageDown}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -157,7 +157,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// page up
+		// page up - previous month
 		await user.keyboard('{PageUp}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -166,7 +166,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// end key
+		// end key - end of week
 		await user.keyboard('{End}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -175,7 +175,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// home key
+		// home key - start of week
 		await user.keyboard('{Home}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -184,7 +184,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// ctrl+home
+		// ctrl+home - start of month
 		await user.keyboard('{Control>}{Home}{/Control}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
@@ -193,7 +193,7 @@ describe('Calendar', () => {
 			);
 		});
 
-		// ctrl+end
+		// ctrl+end - end of month
 		await user.keyboard('{Control>}{End}{/Control}');
 		await waitFor(() => {
 			expect(document.activeElement).toHaveAttribute(
