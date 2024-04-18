@@ -14,11 +14,7 @@ function getFirstCellInRow(root: HTMLElement, date: string): Date {
 	const targetEl = dateEls?.[0] as HTMLElement;
 	const targetDate = (targetEl as HTMLElement)?.dataset?.date;
 
-	if (targetDate) {
-		return new Date(`${targetDate}T00:00:00`);
-	}
-
-	return new Date(`${date}T00:00:00`);
+	return new Date(`${targetDate || date}T00:00:00`);
 }
 
 // Get the last cell in a week
@@ -29,11 +25,7 @@ function getLastCellInRow(root: HTMLElement, date: string): Date {
 	const targetEl = dateEls?.[dateEls.length - 1] as HTMLElement;
 	const targetDate = (targetEl as HTMLElement)?.dataset?.date;
 
-	if (targetDate) {
-		return new Date(`${targetDate}T00:00:00`);
-	}
-
-	return new Date(`${date}T00:00:00`);
+	return new Date(`${targetDate || date}T00:00:00`);
 }
 
 // Focus the date element, keep trying if it doesn't exist
