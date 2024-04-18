@@ -19,6 +19,7 @@
 	position: relative;
 	width: 40px;
 	height: 40px;
+	max-width: 100%;
 	display: inline-flex;
 	justify-content: center;
 	align-items: center;
@@ -55,6 +56,7 @@
 :where(.date-button.selected) {
 	color: var(--selected-fg-color);
 	background-color: var(--selected-bg-color);
+	font-weight: var(--font-weight-medium);
 }
 
 @media (hover: hover) {
@@ -74,7 +76,7 @@
 
 /* in-range */
 
-:where(.date-button.selected.position-middle:not(.active))::before {
+:where(.date-button.selected.position-middle)::before {
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -86,11 +88,36 @@
 	z-index: -1;
 }
 
+:where(.date-button.selected.position-leading-edge)::before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(0%, -50%);
+	content: '';
+	width: 46px;
+	height: 40px;
+	background-color: var(--selected-bg-color);
+	z-index: -1;
+}
+
+:where(.date-button.selected.position-trailing-edge)::before {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-100%, -50%);
+	content: '';
+	width: 46px;
+	height: 40px;
+	background-color: var(--selected-bg-color);
+	z-index: -1;
+}
+
 /* active */
 
 :where(.date-button.active) {
 	color: var(--active-fg-color);
 	background-color: var(--active-bg-color);
+	font-weight: var(--font-weight-medium);
 }
 
 @media (hover: hover) {
@@ -119,5 +146,15 @@
 
 :where(.date-button.lg.selected.position-middle)::before {
 	width: 124px;
+	height: 54px;
+}
+
+:where(.date-button.lg.selected.position-leading-edge)::before {
+	width: 62px;
+	height: 54px;
+}
+
+:where(.date-button.lg.selected.position-trailing-edge)::before {
+	width: 62px;
 	height: 54px;
 }
