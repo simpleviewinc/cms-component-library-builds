@@ -53,8 +53,6 @@ describe('Calendar', () => {
 		await user.click(firstDay);
 		await user.click(lastDay);
 
-		await new Promise(resolve => setTimeout(resolve, 100));
-
 		await waitFor(() => {
 			expect(
 				screen.getAllByRole('gridcell', {

@@ -87,11 +87,13 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 		const [fallbackEndDate, setFallbackEndDate] = React.useState<
 			string | undefined
 		>(endDateArg);
-		const startDate: string | undefined =
-			startDateArg || fallbackStartDate;
+		const startDate: string | undefined = setStartDateArg
+			? startDateArg
+			: fallbackStartDate;
 		const setStartDate = setStartDateArg || setFallbackStartDate;
-		const endDate: string | undefined =
-			endDateArg || fallbackEndDate;
+		const endDate: string | undefined = setEndDateArg
+			? endDateArg
+			: fallbackEndDate;
 		const setEndDate = setEndDateArg || setFallbackEndDate;
 
 		// Used for labelling year/month
