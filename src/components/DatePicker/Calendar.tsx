@@ -29,7 +29,7 @@ export type CalendarProps = {
 	/**
 	 * React state setter for the start date
 	 */
-	setStartDate: React.Dispatch<
+	setStartDate?: React.Dispatch<
 		React.SetStateAction<string | undefined>
 	>;
 	/**
@@ -39,7 +39,7 @@ export type CalendarProps = {
 	/**
 	 * React state setter for the end date
 	 */
-	setEndDate: React.Dispatch<
+	setEndDate?: React.Dispatch<
 		React.SetStateAction<string | undefined>
 	>;
 	/**
@@ -64,10 +64,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 	function Calendar(
 		{
 			size = 'sm',
-			startDate,
-			setStartDate,
-			endDate,
-			setEndDate,
+			startDate: startDateArg,
+			setStartDate: setStartDateArg,
+			endDate: endDateArg,
+			setEndDate: setEndDateArg,
 			className = '',
 			locale: localeArg,
 			firstDayOfWeek = 1,
@@ -80,6 +80,19 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			classes: ['calendar', size, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+
+		// Fallback state for start and end dates if they aren't provided
+		const [fallbackStartDate, setFallbackStartDate] =
+			React.useState<string | undefined>(startDateArg);
+		const [fallbackEndDate, setFallbackEndDate] = React.useState<
+			string | undefined
+		>(endDateArg);
+		const startDate: string | undefined =
+			startDateArg || fallbackStartDate;
+		const setStartDate = setStartDateArg || setFallbackStartDate;
+		const endDate: string | undefined =
+			endDateArg || fallbackEndDate;
+		const setEndDate = setEndDateArg || setFallbackEndDate;
 
 		// Used for labelling year/month
 		const calendarLabelID = React.useId();
