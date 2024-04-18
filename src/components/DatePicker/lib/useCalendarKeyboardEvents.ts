@@ -37,9 +37,9 @@ function focusDateElement(root: HTMLElement, date: string) {
 		return;
 	}
 
-	setTimeout(() => {
+	requestAnimationFrame(() => {
 		focusDateElement(root, date);
-	}, 5);
+	});
 }
 
 export default function useKeyboardEvents({
