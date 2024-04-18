@@ -6,6 +6,7 @@ export type KeyboardEventsProps = {
 	setCalendarDate: React.Dispatch<React.SetStateAction<Date>>;
 };
 
+// Get the first cell in a week
 function getFirstCellInRow(root: HTMLElement, date: string): Date {
 	const currentEl = root.querySelector(`[data-date="${date}"]`);
 	const dateEls =
@@ -20,6 +21,7 @@ function getFirstCellInRow(root: HTMLElement, date: string): Date {
 	return new Date(`${date}T00:00:00`);
 }
 
+// Get the last cell in a week
 function getLastCellInRow(root: HTMLElement, date: string): Date {
 	const currentEl = root.querySelector(`[data-date="${date}"]`);
 	const dateEls =
