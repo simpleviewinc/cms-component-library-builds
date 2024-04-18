@@ -1,0 +1,41 @@
+:where(.map-placeholder) {
+	position: relative;
+	width: 100%;
+	height: auto;
+	aspect-ratio: var(--aspect-ratio);
+}
+
+:where(.map-placeholder .map-btn) {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	z-index: 1;
+}
+
+:where(.map-placeholder .placeholder-image-wrapper) {
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+:where(.map-placeholder .placeholder-image-wrapper):before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: rgba(0, 0, 0, 0.1);
+	pointer-events: none;
+	z-index: 1;
+}
+
+:where(.map-placeholder .placeholder-image) {
+	position: relative;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	aspect-ratio: var(--aspect-ratio);
+	filter: blur(2px);
+}
