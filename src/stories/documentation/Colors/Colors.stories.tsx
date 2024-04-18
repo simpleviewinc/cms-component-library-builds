@@ -1,5 +1,5 @@
 import React from 'react';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 
 import styles from './Colors.module.css';
 
@@ -74,9 +74,9 @@ const ColorsComponent: React.FC<ColorsProps> = ({ group = 'base' }) => {
 export default {
 	title: 'Universal Styles/Colors',
 	component: ColorsComponent,
-} as ComponentMeta<typeof ColorsComponent>;
+} as Meta<typeof ColorsComponent>;
 
-const Template: ComponentStory<typeof ColorsComponent> = (args) => (
+const Template: StoryFn<typeof ColorsComponent> = (args) => (
 	<ColorsComponent {...args} />
 );
 
@@ -88,7 +88,7 @@ Colors.argTypes = {
 	group: {
 		control: {
 			type: 'select',
-			options: colors.map((c) => c.group),
 		},
+		options: colors.map((c) => c.group),
 	},
 };
