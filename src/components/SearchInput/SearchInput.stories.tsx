@@ -20,6 +20,7 @@ Search.args = {
 	id: 'text-input-example',
 	hint: 'This is a hint.',
 	placeholder: 'This is placeholder text',
+	labelHidden: false,
 };
 Search.argTypes = {
 	name: {

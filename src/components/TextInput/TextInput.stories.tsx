@@ -20,6 +20,7 @@ Text.args = {
 	placeholder: 'This is placeholder text',
 	variant: 'sm',
 	disabled: false,
+	labelHidden: false,
 };
 Text.argTypes = {
 	name: {
