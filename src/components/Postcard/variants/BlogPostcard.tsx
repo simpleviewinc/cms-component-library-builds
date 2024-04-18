@@ -75,7 +75,7 @@ const BlogPostcard = forwardRef<HTMLElement, BlogPostcardProps>(
 							{!!data.publishDate && (
 								<SVDate
 									className={styles['minor-text']}
-									date={new Date(data.publishDate)}
+									date={data.publishDate}
 									format='MMMM dd, yyyy'
 								/>
 							)}

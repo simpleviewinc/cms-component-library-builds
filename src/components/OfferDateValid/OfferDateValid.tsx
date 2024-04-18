@@ -7,15 +7,15 @@ import ErrorBoundary from '../ErrorBoundary';
 
 export type OfferDateValidProps = {
 	/**
-	 * Sets a start date for the offer.
+	 * Sets a start date for the offer. Should be an ISO 8601 formatted date string.
 	 * This property gets passed into the `DateRange` component if an `endDate` is also present. Otherwise, it gets passed into the `Date` component.
 	 */
-	startDate?: Date;
+	startDate?: string;
 	/**
-	 * Sets an end date for the offer.
+	 * Sets an end date for the offer. Should be an ISO 8601 formatted date string.
 	 * This property gets passed into the `DateRange` component if a `startDate` is also present. Otherwise, it gets passed into the `Date` component.
 	 */
-	endDate?: Date;
+	endDate?: string;
 	/**
 	 * Sets the prefix for a valid date range. Default is 'Valid'.
 	 */

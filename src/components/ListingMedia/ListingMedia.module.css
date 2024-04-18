@@ -1,0 +1,122 @@
+:where(.listing-img-cont) {
+	aspect-ratio: var(--aspect-ratio);
+	display: grid;
+	grid-template-columns: 1fr;
+	grid-template-rows: 1fr;
+	position: relative;
+
+	--listing-media-width: 332px;
+	--listing-media-border-radius: 1rem;
+	width: var(--listing-media-width);
+	max-width: var(--listing-media-width);
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
+}
+
+:where(.listing-img-cont :global(.slider)) {
+	width: var(--listing-media-width);
+	aspect-ratio: var(--aspect-ratio);
+	padding: 0;
+}
+
+:where(.listing-img-cont :global(.swiper)) {
+	width: var(--listing-media-width);
+}
+
+:where(.listing-img-cont :global(.slide-indicator)) {
+	position: absolute;
+}
+
+:where(.listing-img-cont :global(.carousel-arrows)) {
+	position: absolute;
+	opacity: 0;
+	height: 1px;
+}
+
+:where(.listing-img-cont :global(.carousel-arrows button)) {
+	opacity: 0;
+	backdrop-filter: var(--backdrop-blur-md);
+	transition: opacity 200ms ease;
+}
+
+:where(.listing-img-cont :global(.slide-indicator)),
+:where(.listing-img-cont :global(.carousel-arrows button)),
+:where(.listing-img-cont :global(.carousel-arrows)) {
+	z-index: var(--layer-4);
+}
+
+:where(.listing-img-cont :global(.slide-indicator)) {
+	bottom: 0px;
+	padding-bottom: var(--space-4);
+	pointer-events: none;
+}
+
+:where(.listing-img-cont :global(.carousel-arrows)) {
+	top: 50%;
+	transform: translateY(-50%);
+	padding-inline: var(--space-4);
+}
+
+:where(.listing-img-cont .image-wraplink) {
+	z-index: var(--layer-2);
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
+}
+
+:where(.listing-img-cont, .listing-img-cont .listing-image) {
+	position: relative;
+	z-index: var(--layer-2);
+	width: 100%;
+	aspect-ratio: var(--aspect-ratio);
+}
+
+:where(.listing-img-cont) :where(a, button) {
+	pointer-events: all;
+}
+
+:where(.listing-img-cont .listing-image) {
+	height: 100%;
+	object-fit: cover;
+	border-radius: var(
+		--listing-media-border-radius-override,
+		var(--listing-media-border-radius, 1rem)
+	);
+	overflow: var(--listing-media-overflow-override, clip);
+}
+
+:where(.listing-img-cont .favorites-button) {
+	position: absolute;
+	inset: var(--image-padding) var(--image-padding) auto auto;
+	z-index: var(--layer-4);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+@media (min-width: 37.5em) {
+	:where(.listing-img-cont:hover :global(.slide-indicator)),
+	:where(.listing-img-cont.visible :global(.slide-indicator)),
+	:where(.listing-img-cont:hover :global(.carousel-arrows)),
+	:where(.listing-img-cont.visible :global(.carousel-arrows)),
+	:where(
+			:global(.leo-slide:hover)
+				.listing-img-cont
+				:global(.carousel-arrows)
+		) {
+		opacity: 1;
+	}
+
+	:where(.listing-img-cont:hover :global(.carousel-arrows button)),
+	:where(.listing-img-cont.visible :global(.carousel-arrows button)),
+	:where(
+			:global(.leo-slide:hover)
+				.listing-img-cont
+				:global(.carousel-arrows button)
+		) {
+		opacity: 1;
+	}
+}

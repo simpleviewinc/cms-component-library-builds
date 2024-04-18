@@ -16,7 +16,7 @@ describe('Date', () => {
 				{variants.map((variant) => (
 					<DateComponent
 						variant={variant}
-						date={new Date()}
+						date={new Date().toISOString()}
 						data-testid={variant}
 						key={variant}
 					/>
@@ -37,7 +37,7 @@ describe('Date', () => {
 
 		render(
 			<DateComponent
-				date={date}
+				date={date.toISOString()}
 				format={format}
 				data-testid={id}
 			/>,
@@ -46,7 +46,7 @@ describe('Date', () => {
 	});
 
 	it('should set the dateTime attribute correctly', () => {
-		const date = new Date('2023-02-01T21:00:41.525Z');
+		const date = '2023-02-01T21:00:41.525Z';
 		const id = 'attrv-test';
 		render(
 			<DateComponent
@@ -59,7 +59,7 @@ describe('Date', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const date = new Date('2023-02-01T21:00:41.525Z');
+		const date = '2023-02-01T21:00:41.525Z';
 		const { container } = render(<DateComponent date={date} />);
 		const results = await axe(container);
 

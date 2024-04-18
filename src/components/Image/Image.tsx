@@ -39,6 +39,10 @@ export type ImageType = {
 	 * Sets the `width` and `height` attributes of the `<img>` tag
 	 */
 	dimensions?: 'auto' | 'unset';
+	/**
+	 * Sets the unique image id that can be used as a key.
+	 */
+	id?: string;
 };
 
 export type ImageProps = ImageType &

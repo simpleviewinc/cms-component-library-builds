@@ -3,6 +3,7 @@
 	justify-content: space-between;
 	align-items: center;
 	width: 100%;
+	pointer-events: none;
 }
 
 :where(.carousel-arrows button) {
@@ -15,6 +16,7 @@
 	box-shadow: var(--shadow-xs);
 	backdrop-filter: var(--backdrop-blur-md);
 	color: var(--gray-950);
+	pointer-events: all;
 }
 
 :where(.carousel-arrows button svg, .carousel-arrows button div) {
@@ -41,6 +43,7 @@
 	) {
 	background-color: rgba(255, 255, 255, 0.4);
 	pointer-events: none;
+	cursor: default;
 }
 
 :where(
@@ -51,7 +54,7 @@
 }
 
 @media (hover: hover) {
-	:where(.carousel-arrows button:hover) {
+	:where(.carousel-arrows button:not([disabled]):hover) {
 		background-color: var(--base-white);
 	}
 }

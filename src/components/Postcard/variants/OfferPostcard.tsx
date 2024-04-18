@@ -66,20 +66,8 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 									!!data.endDate) && (
 									<Text variant='slideMeta'>
 										<OfferDateValid
-											startDate={
-												data.startDate
-													? new Date(
-															data.startDate,
-													  )
-													: undefined
-											}
-											endDate={
-												data.endDate
-													? new Date(
-															data.endDate,
-													  )
-													: undefined
-											}
+											startDate={data.startDate}
+											endDate={data.endDate}
 										/>
 									</Text>
 								)}

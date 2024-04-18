@@ -7,8 +7,8 @@ expect.extend(toHaveNoViolations);
 
 describe('DateRange', () => {
 	it('should render the start date and end date', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		render(
 			<DateRange
@@ -22,7 +22,7 @@ describe('DateRange', () => {
 	});
 
 	it('should render the start date only', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
 
 		render(<DateRange startDate={startDate} />);
 
@@ -31,7 +31,7 @@ describe('DateRange', () => {
 	});
 
 	it('should render the end date only', () => {
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		render(<DateRange endDate={endDate} />);
 
@@ -47,8 +47,8 @@ describe('DateRange', () => {
 	});
 
 	it('should render the start date and end date with a custom format', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 		const format = 'MMMM dd, yyyy';
 
 		render(
@@ -64,8 +64,8 @@ describe('DateRange', () => {
 	});
 
 	it('should render the start date and end date with a custom separator', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 		const separator = 'to';
 
 		render(
@@ -81,8 +81,8 @@ describe('DateRange', () => {
 	});
 
 	it('should render the start date and end date with a custom prefix', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 		const startDatePrefix = 'Starts';
 		const endDatePrefix = 'Ends';
 
@@ -106,8 +106,8 @@ describe('DateRange', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		const { container } = render(
 			<DateRange
