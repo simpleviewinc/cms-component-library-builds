@@ -73,6 +73,9 @@ export * from './InputToggle';
 export { default as Intro } from './Intro';
 export * from './Intro';
 
+export { default as FilterOverlay } from './FilterOverlay';
+export * from './FilterOverlay';
+
 export { default as Lightbox } from './Lightbox';
 export * from './Lightbox';
 
