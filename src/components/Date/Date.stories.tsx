@@ -24,7 +24,7 @@ const Template: StoryFn<typeof DateComponent> = (args: DateProps) => {
 
 export const DateSticker = Template.bind({});
 DateSticker.args = {
-	date: new Date(),
+	date: new Date().toISOString(),
 	format: 'MMM d, yyy',
 	variant: 'sticker',
 	sizeVariant: 'sm',
@@ -32,7 +32,7 @@ DateSticker.args = {
 
 export const PlainDate = Template.bind({});
 PlainDate.args = {
-	date: new Date(),
+	date: new Date().toISOString(),
 	format: 'MMM d, yyyy',
 	variant: 'inherit',
 };
@@ -67,7 +67,7 @@ const OutlinedTemplate: StoryFn<OutlinedTemplateCustomArg> = (
 
 export const Horizontal = OutlinedTemplate.bind({});
 Horizontal.args = {
-	date: new Date(),
+	date: new Date().toISOString(),
 	format: 'MMM d, yy',
 	variant: 'stickerHorizontal',
 	sizeVariant: 'sm',
@@ -104,7 +104,7 @@ Horizontal.parameters = {
 
 export const Vertical = OutlinedTemplate.bind({});
 Vertical.args = {
-	date: new Date(),
+	date: new Date().toISOString(),
 	format: 'MMM d, yy',
 	variant: 'stickerVertical',
 	sizeVariant: 'sm',

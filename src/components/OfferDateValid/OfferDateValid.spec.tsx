@@ -11,8 +11,8 @@ describe('OfferDateValid', () => {
 	const validEnding = 'The End of All Validity';
 
 	it('should render a start and end date', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		render(
 			<OfferDateValid
@@ -30,7 +30,7 @@ describe('OfferDateValid', () => {
 	});
 
 	it('should render only the start date', () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
 
 		render(
 			<OfferDateValid
@@ -47,7 +47,7 @@ describe('OfferDateValid', () => {
 	});
 
 	it('should render only the end date', () => {
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		render(
 			<OfferDateValid
@@ -71,8 +71,8 @@ describe('OfferDateValid', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const startDate = new Date('2023-02-01T21:00:41.525Z');
-		const endDate = new Date('2023-02-01T21:00:41.525Z');
+		const startDate = '2023-02-01T21:00:41.525Z';
+		const endDate = '2023-02-01T21:00:41.525Z';
 
 		const { container } = render(
 			<OfferDateValid

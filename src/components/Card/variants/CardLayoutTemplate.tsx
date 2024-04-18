@@ -96,7 +96,7 @@ const CardLayoutTemplate = forwardRef<
 						<DateComponent
 							className={styles['date-box']}
 							variant='sticker'
-							date={new Date(data.nextDate)}
+							date={data.nextDate}
 						/>
 					)}
 					{stickerType === 'difficulty' &&
