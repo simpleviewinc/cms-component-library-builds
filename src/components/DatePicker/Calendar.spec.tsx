@@ -1,6 +1,6 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Calendar from './Calendar';
@@ -88,6 +88,119 @@ describe('Calendar', () => {
 			'data-date',
 			'2024-04-11',
 		);
+	});
+
+	it('should handle keyboard navigation', async () => {
+		const user = userEvent.setup();
+
+		render(
+			<Calendar
+				size='sm'
+				startDate='2024-04-01T00:00:00-07:00'
+				endDate='2024-04-07T00:00:00-07:00'
+			/>,
+		);
+
+		const firstDay = screen.getByRole('gridcell', {
+			name: '15',
+		});
+
+		await user.click(firstDay);
+		await user.click(firstDay);
+
+		expect(
+			screen.getByRole('gridcell', { selected: true }),
+		).toHaveAttribute('data-date', '2024-04-15');
+
+		// left arrow
+		await user.keyboard('{ArrowLeft}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-14',
+			);
+		});
+
+		// right arrow
+		await user.keyboard('{ArrowRight}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-15',
+			);
+		});
+
+		// up arrow
+		await user.keyboard('{ArrowUp}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-08',
+			);
+		});
+
+		// down arrow
+		await user.keyboard('{ArrowDown}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-15',
+			);
+		});
+
+		// page down
+		await user.keyboard('{PageDown}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-05-15',
+			);
+		});
+
+		// page up
+		await user.keyboard('{PageUp}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-15',
+			);
+		});
+
+		// end key
+		await user.keyboard('{End}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-21',
+			);
+		});
+
+		// home key
+		await user.keyboard('{Home}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-15',
+			);
+		});
+
+		// ctrl+home
+		await user.keyboard('{Control>}{Home}{/Control}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-01',
+			);
+		});
+
+		// ctrl+end
+		await user.keyboard('{Control>}{End}{/Control}');
+		await waitFor(() => {
+			expect(document.activeElement).toHaveAttribute(
+				'data-date',
+				'2024-04-30',
+			);
+		});
 	});
 
 	it('should not have any testable a11y violations', async () => {
