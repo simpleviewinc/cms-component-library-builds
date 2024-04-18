@@ -1,6 +1,6 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Calendar from './Calendar';
@@ -32,7 +32,7 @@ describe('Calendar', () => {
 		);
 	});
 
-	it('should update start/end dates when dates are clicked and apply the default time', async () => {
+	it('should update start/end dates when dates are clicked', async () => {
 		const user = userEvent.setup();
 
 		render(
@@ -53,18 +53,11 @@ describe('Calendar', () => {
 		await user.click(firstDay);
 		await user.click(lastDay);
 
-		await waitFor(() => {
-			expect(
-				screen.getAllByRole('gridcell', {
-					selected: true,
-				}),
-			).toHaveLength(4);
-		});
-
 		const selected = screen.getAllByRole('gridcell', {
 			selected: true,
 		});
 
+		expect(selected).toHaveLength(4);
 		expect(selected[0]).toHaveAttribute('data-date', '2024-04-08');
 		expect(selected[selected.length - 1]).toHaveAttribute(
 			'data-date',

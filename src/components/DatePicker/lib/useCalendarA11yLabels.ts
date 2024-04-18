@@ -17,14 +17,14 @@ export default function useCalendarA11yLabels({
 	React.useEffect(() => {
 		if (startDate && !endDate) {
 			setScreenReaderDate(
-				`Date range: ${new Date(startDate).toLocaleString(
+				`Single Date: ${new Date(startDate).toLocaleString(
 					locale,
 					{
 						day: 'numeric',
 						month: 'long',
 						year: 'numeric',
 					},
-				)} selected, select another date to complete the range`,
+				)} selected, you may select another date to create a range`,
 			);
 		} else if (startDate && endDate) {
 			setScreenReaderDate(
@@ -46,7 +46,7 @@ export default function useCalendarA11yLabels({
 				})} selected`,
 			);
 		} else {
-			setScreenReaderDate(`Date range: 0 of 2 dates selected`);
+			setScreenReaderDate(`No dates selected`);
 		}
 	}, [startDate, endDate, locale]);
 
