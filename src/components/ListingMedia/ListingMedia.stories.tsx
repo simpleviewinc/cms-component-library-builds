@@ -89,7 +89,7 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 	args: ListingMediaProps,
 ) => {
 	return (
-		<div className='leo-slide'>
+		<div className='leo-slide-sb'>
 			<div className='slide-content-wrapper'>
 				<div className='slide-content'>
 					<WrapLink
@@ -129,10 +129,11 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 };
 
 export const LEODemo = DemoTemplate.bind({});
+const determineAspectRatio:[number, number] = window.innerWidth > 600 ? [332, 230] : [342, 230];
 LEODemo.args = {
 	asset,
 	link,
 	hasTripBuilder: true,
-	aspectRatio: [332, 230],
+	aspectRatio: determineAspectRatio,
 	favBtnPadding: 16,
 };

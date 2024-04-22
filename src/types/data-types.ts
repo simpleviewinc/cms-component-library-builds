@@ -3,6 +3,7 @@ import { LinkAsset } from '../components/Link';
 import { DifficultyLevel } from '../components/DifficultySticker';
 import { PriceRatingType } from '../components/PriceScale';
 import { IconPrefixes } from '../components/Icon';
+import { ImageType } from '../components/Image';
 
 export type CategoryMap = {
 	accommodation: number[];
@@ -88,4 +89,5 @@ export type DataType = {
 	hasTripBuilder?: boolean;
 	isDTN?: boolean;
 	_id: string;
+	media?: ImageType[]
 };

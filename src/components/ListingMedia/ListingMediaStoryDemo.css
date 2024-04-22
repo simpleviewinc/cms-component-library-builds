@@ -1,4 +1,4 @@
-.leo-slide {
+.leo-slide-sb {
 	position: relative;
 	box-shadow: var(--shadow-2xl);
 	border-radius: 1rem;
@@ -10,23 +10,23 @@
 	--listing-media-border-radius-override: 1rem 0 0 1rem;
 }
 
-.leo-slide .slide-content-wrapper {
+.leo-slide-sb .slide-content-wrapper {
 	padding: 1rem;
 	width: 500px;
 }
 
-.leo-slide .slide-content {
+.leo-slide-sb .slide-content {
 	display: flex;
 	flex-direction: column;
 	width: 100%;
 }
 
-a.leo-slide-link::before {
+.leo-slide-sb a.leo-slide-link::before {
 	position: absolute;
 	content: '';
 	inset: 0;
 }
 
-.leo-slide h3:hover {
+.leo-slide-sb h3:hover {
 	text-decoration: underline;
 }
