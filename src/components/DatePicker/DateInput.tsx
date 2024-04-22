@@ -24,11 +24,15 @@ export type DateInputProps = {
 	/**
 	 * An ISO string representing the date (e.g. 2022-01-01T00:00:00.000Z)
 	 */
-	date?: string;
+	date?: string | undefined;
 	/**
 	 * The function to set the date
 	 */
-	setDate: React.Dispatch<React.SetStateAction<string>>;
+	setDate: React.Dispatch<React.SetStateAction<string | undefined>>;
+	/**
+	 * The default time portion of the ISO 8601 date string. Overrides the time portion of all dates
+	 */
+	defaultTime?: string;
 } & SVComponent &
 	Omit<
 		React.InputHTMLAttributes<HTMLInputElement>,
@@ -42,10 +46,11 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 	function DateInput(
 		{
 			id,
-			date = new Date().toISOString(),
+			date,
 			label,
 			name,
-			setDate = (_date: string) => {},
+			setDate = (_date: string | undefined) => {},
+			defaultTime,
 			size = 'sm',
 			className = '',
 			...args
@@ -74,16 +79,11 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					'You must provide a `name` prop to the DateInput component.',
 				);
 			}
-			// eslint-disable-next-line no-restricted-globals
-			if (Number.isNaN(new Date(date).getTime())) {
-				// eslint-disable-next-line no-console
-				console.error('You must provide a valid date string.');
-			}
 		}
 
-		const [dateValue, setDateValue] = React.useState(
-			date.split('T')[0],
-		);
+		const [dateValue, setDateValue] = React.useState<
+			string | undefined
+		>(date?.split('T')?.[0]);
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
 
@@ -91,11 +91,37 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		// @ts-expect-error `input.type` omitted from type definition
 		delete sanitizedArgs.type;
 
-		// We never change the time, get it once and keep it
+		// We never change the time, get it once and keep it.
+		// We are using UTC internally for consistency, then
+		// convert back to local time before displaying.
 		const time = React.useCallback(() => {
-			return date?.split('T')[1];
+			if (defaultTime) {
+				try {
+					// eslint-disable-next-line no-new
+					new Date(
+						`${
+							new Date().toISOString().split('T')[0]
+						}T${defaultTime}`,
+					).toISOString();
+					return defaultTime;
+				} catch (_e) {
+					if (
+						typeof process !== 'undefined' &&
+						process.env?.NODE_ENV !== 'production'
+					) {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`DatePicker: Calendar: Invalid defaultTime: ${defaultTime}`,
+						);
+					}
+				}
+			}
+			return (
+				date?.split('T')?.[1] ||
+				new Date().toISOString().split('T')[1]
+			);
 			// eslint-disable-next-line react-hooks/exhaustive-deps
-		}, []);
+		}, [defaultTime]);
 
 		React.useEffect(() => {
 			const newDate = `${dateValue}T${time()}`;
@@ -108,8 +134,16 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 				) {
 					setDate(newDate);
 				}
-			} catch (_e) {}
+			} catch (_e) {
+				setDate(undefined);
+			}
 		}, [dateValue, time, setDate]);
+
+		React.useEffect(() => {
+			if (date && dateValue !== date?.split('T')?.[0]) {
+				setDateValue(date?.split('T')?.[0]);
+			}
+		}, [date, dateValue, setDateValue]);
 
 		return (
 			<label htmlFor={ID}>
