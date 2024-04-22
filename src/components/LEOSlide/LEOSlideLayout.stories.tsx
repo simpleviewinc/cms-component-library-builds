@@ -224,9 +224,23 @@ RightContent.args = {
 	},
 	imageAspectRatio: [332, 230],
 	contentRight: (
-		<div style={{ display: 'flex', gap: '4px', flexDirection: 'column', justifyContent: 'space-between' }}>
-			<Sticker size='large' startIcon={{ name: 'tag' }} endIcon={{ name: 'angle-right' }} title='Deals' />
-			<Button style={{ display: 'inline-flex' }}>View Rates</Button>
+		<div
+			style={{
+				display: 'flex',
+				gap: '4px',
+				flexDirection: 'column',
+				justifyContent: 'space-between',
+			}}
+		>
+			<Sticker
+				size='large'
+				startIcon={{ name: 'tag' }}
+				endIcon={{ name: 'angle-right' }}
+				title='Deals'
+			/>
+			<Button style={{ display: 'inline-flex' }}>
+				View Rates
+			</Button>
 		</div>
 	),
 	children: (

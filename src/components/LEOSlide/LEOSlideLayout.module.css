@@ -91,7 +91,7 @@
 		width: 100%;
 		justify-content: space-between;
 	}
-	
+
 	:where(.leo-slide:not(.sm) .content-right) {
 		display: flex;
 		flex-direction: row;

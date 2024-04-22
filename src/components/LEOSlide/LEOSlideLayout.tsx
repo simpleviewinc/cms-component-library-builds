@@ -92,7 +92,9 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 									{data.title}
 								</Text>
 							</WrapLink>
-							<div className={styles.content}>{children}</div>
+							<div className={styles.content}>
+								{children}
+							</div>
 						</div>
 						{contentRight && (
 							<div className={styles['content-right']}>
