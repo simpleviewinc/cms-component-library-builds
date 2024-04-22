@@ -65,10 +65,7 @@ const Template: StoryFn<typeof LEOSlideLayout> = (
 	const { children, ...restArgs } = { ...args };
 	return (
 		<div style={{ maxWidth: '924px' }}>
-
-			<LEOSlideLayout {...restArgs} >
-				{children}
-			</LEOSlideLayout>
+			<LEOSlideLayout {...restArgs}>{children}</LEOSlideLayout>
 		</div>
 	);
 };
@@ -77,7 +74,7 @@ export const Standard = Template.bind({});
 Standard.args = {
 	data: {
 		...testData.attraction,
-		media: asset
+		media: asset,
 	},
 };
 
@@ -86,30 +83,34 @@ Attraction.args = {
 	className: 'attraction',
 	data: {
 		...testData.attraction,
-		media: asset
+		media: asset,
 	},
 	imageAspectRatio: [332, 230],
-	children:
-	<>
-		{testData.attraction.region &&
-			<Text
-				as='p'
-				variant='textSm'
-				weight='medium'
-			>
-				{testData.attraction.region.title}
-			</Text>
-		}
-		{testData.attraction.rating && (
-		<Text
-			as='div'
-			variant='textSm'
-			weight='medium'
-		>
-			<Rating rating={testData.attraction.rating.rating} ratingLink={testData.attraction.rating.link} />
-		</Text>
-		)}
-	</>
+	children: (
+		<>
+			{testData.attraction.region && (
+				<Text
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{testData.attraction.region.title}
+				</Text>
+			)}
+			{testData.attraction.rating && (
+				<Text
+					as='div'
+					variant='textSm'
+					weight='medium'
+				>
+					<Rating
+						rating={testData.attraction.rating.rating}
+						ratingLink={testData.attraction.rating.link}
+					/>
+				</Text>
+			)}
+		</>
+	),
 };
 
 export const Event = Template.bind({});
@@ -117,41 +118,53 @@ Event.args = {
 	className: 'event',
 	data: {
 		...testData.event,
-		media: [asset[0]]
+		media: [asset[0]],
 	},
 	imageAspectRatio: [332, 230],
-	contentLeft: (testData.event.nextDate && <DateComponent variant='stickerVertical' sizeVariant='lg' date={testData.event.nextDate}/>),
-	stickerContent: (testData.event.nextDate && <DateComponent variant='sticker' date={testData.event.nextDate}/>),
-	children:
-	<>
-		{testData.event.venue &&
+	contentLeft: testData.event.nextDate && (
+		<DateComponent
+			variant='stickerVertical'
+			sizeVariant='lg'
+			date={testData.event.nextDate}
+		/>
+	),
+	stickerContent: testData.event.nextDate && (
+		<DateComponent
+			variant='sticker'
+			date={testData.event.nextDate}
+		/>
+	),
+	children: (
+		<>
+			{testData.event.venue && (
+				<Text
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{testData.event.venue.title}
+				</Text>
+			)}
 			<Text
 				as='p'
 				variant='textSm'
 				weight='medium'
 			>
-				{testData.event.venue.title}
+				<DateRange
+					startDate={
+						testData.event.startDate
+							? testData.event.startDate
+							: undefined
+					}
+					endDate={
+						testData.event.endDate
+							? testData.event.endDate
+							: undefined
+					}
+				/>
 			</Text>
-		}
-		<Text
-			as='p'
-			variant='textSm'
-			weight='medium'
-		>
-			<DateRange
-				startDate={
-					testData.event.startDate
-						? testData.event.startDate
-						: undefined
-				}
-				endDate={
-					testData.event.endDate
-						? testData.event.endDate
-						: undefined
-				}
-			/>
-		</Text>
-	</>
+		</>
+	),
 };
 
 export const Trail = Template.bind({});
@@ -159,13 +172,15 @@ Trail.args = {
 	className: 'trail',
 	data: {
 		...testData.trail,
-		media: asset
+		media: asset,
 	},
 	imageAspectRatio: [332, 230],
-	stickerContent: (testData.trail.difficulty && <DifficultySticker level={testData.trail.difficulty} />),
-	children:
+	stickerContent: testData.trail.difficulty && (
+		<DifficultySticker level={testData.trail.difficulty} />
+	),
+	children: (
 		<>
-			{testData.trail.region &&
+			{testData.trail.region && (
 				<Text
 					as='p'
 					variant='textSm'
@@ -173,7 +188,7 @@ Trail.args = {
 				>
 					{testData.trail.region.title}
 				</Text>
-			}
+			)}
 			<Text
 				as='p'
 				variant='textSm'
@@ -195,4 +210,5 @@ Trail.args = {
 				{testData.trail.distance}
 			</Text>
 		</>
+	),
 };

@@ -89,5 +89,5 @@ export type DataType = {
 	hasTripBuilder?: boolean;
 	isDTN?: boolean;
 	_id: string;
-	media?: ImageType[]
+	media?: ImageType[];
 };

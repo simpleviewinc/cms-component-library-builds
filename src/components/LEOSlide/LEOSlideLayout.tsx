@@ -69,32 +69,48 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 					ref={ref}
 					{...otherProps}
 				>
-							<div className={styles['content-wrapper']}>
-								{stickerContent && <span className={styles.sticker}>{stickerContent}</span>}
-								<WrapLink
-									className={styles['slide-wraplink']}
-									link={data.link}
-								>
-									<Text as='h4' className={styles.title}>
-										{data.title}
-									</Text>
-								</WrapLink>
-								<div className={styles.content}>
-									{children}
-								</div>
-							</div>
-							<div className={styles['image-wrapper']}>
-								{contentLeft && <span className={styles['left-content']}>{contentLeft}</span>}
-								<ListingMedia
-									className={styles.media}
-									asset={data.media || [{
-										defaultSource: { imageUrl: data.asset.thumbnail }
-									}]}
-									link={data.link}
-									hasTripBuilder={data.hasTripBuilder}
-									aspectRatio={imageAspectRatio}
-								/>
-							</div>
+					<div className={styles['content-wrapper']}>
+						{stickerContent && (
+							<span className={styles.sticker}>
+								{stickerContent}
+							</span>
+						)}
+						<WrapLink
+							className={styles['slide-wraplink']}
+							link={data.link}
+						>
+							<Text
+								as='h4'
+								className={styles.title}
+							>
+								{data.title}
+							</Text>
+						</WrapLink>
+						<div className={styles.content}>{children}</div>
+					</div>
+					<div className={styles['image-wrapper']}>
+						{contentLeft && (
+							<span className={styles['left-content']}>
+								{contentLeft}
+							</span>
+						)}
+						<ListingMedia
+							className={styles.media}
+							asset={
+								data.media || [
+									{
+										defaultSource: {
+											imageUrl:
+												data.asset.thumbnail,
+										},
+									},
+								]
+							}
+							link={data.link}
+							hasTripBuilder={data.hasTripBuilder}
+							aspectRatio={imageAspectRatio}
+						/>
+					</div>
 				</div>
 			</ErrorBoundary>
 		);

@@ -129,7 +129,8 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 };
 
 export const LEODemo = DemoTemplate.bind({});
-const determineAspectRatio:[number, number] = window.innerWidth > 600 ? [332, 230] : [342, 230];
+const determineAspectRatio: [number, number] =
+	window.innerWidth > 600 ? [332, 230] : [342, 230];
 LEODemo.args = {
 	asset,
 	link,

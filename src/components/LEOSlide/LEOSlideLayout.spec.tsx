@@ -76,22 +76,22 @@ const LEOChildren = (
 	</>
 );
 
-const leftContent = (
-	testData.event.nextDate && (<DateComponent
+const leftContent = testData.event.nextDate && (
+	<DateComponent
 		variant='stickerVertical'
 		sizeVariant='lg'
 		date={testData.event.nextDate}
 		data-testid='test-leo-slide-left-content'
-	/>)
+	/>
 );
 
-const stickerContent = (
-	testData.event.nextDate && (<DateComponent
+const stickerContent = testData.event.nextDate && (
+	<DateComponent
 		variant='stickerVertical'
 		sizeVariant='lg'
 		date={testData.event.nextDate}
 		data-testid='test-leo-slide-sticker-content'
-	/>)
+	/>
 );
 
 describe('LEO Slide', () => {
@@ -101,18 +101,24 @@ describe('LEO Slide', () => {
 				data={{
 					...testData.accommodation,
 					hasTripBuilder: true,
-					media: imageAssets
+					media: imageAssets,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
 			>
 				{LEOChildren}
-			</LEOSlideLayout>
+			</LEOSlideLayout>,
 		);
 
-		expect(screen.getAllByTestId('test-leo-slide-1')[0]).toBeInTheDocument();
-		expect(screen.getAllByTestId('test-leo-slide-2')[0]).toBeInTheDocument();
-		expect(screen.getAllByTestId('test-leo-slide-3')[0]).toBeInTheDocument();
+		expect(
+			screen.getAllByTestId('test-leo-slide-1')[0],
+		).toBeInTheDocument();
+		expect(
+			screen.getAllByTestId('test-leo-slide-2')[0],
+		).toBeInTheDocument();
+		expect(
+			screen.getAllByTestId('test-leo-slide-3')[0],
+		).toBeInTheDocument();
 	});
 
 	it('should render with sticker', () => {
@@ -121,17 +127,19 @@ describe('LEO Slide', () => {
 				data={{
 					...testData.accommodation,
 					hasTripBuilder: true,
-					media: imageAssets
+					media: imageAssets,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
 				stickerContent={stickerContent}
 			>
 				{LEOChildren}
-			</LEOSlideLayout>
+			</LEOSlideLayout>,
 		);
 
-		expect(screen.getAllByTestId('test-leo-slide-sticker-content')[0]).toBeInTheDocument();
+		expect(
+			screen.getAllByTestId('test-leo-slide-sticker-content')[0],
+		).toBeInTheDocument();
 	});
 
 	it('should render with content left of image', () => {
@@ -140,17 +148,19 @@ describe('LEO Slide', () => {
 				data={{
 					...testData.event,
 					hasTripBuilder: true,
-					media: imageAssets
+					media: imageAssets,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
 				contentLeft={leftContent}
 			>
 				{LEOChildren}
-			</LEOSlideLayout>
+			</LEOSlideLayout>,
 		);
 
-		expect(screen.getAllByTestId('test-leo-slide-left-content')[0]).toBeInTheDocument();
+		expect(
+			screen.getAllByTestId('test-leo-slide-left-content')[0],
+		).toBeInTheDocument();
 	});
 
 	it('should render with images', () => {
@@ -159,13 +169,13 @@ describe('LEO Slide', () => {
 				data={{
 					...testData.accommodation,
 					hasTripBuilder: true,
-					media: imageAssets
+					media: imageAssets,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
 			>
 				{LEOChildren}
-			</LEOSlideLayout>
+			</LEOSlideLayout>,
 		);
 
 		const imageElements = screen
@@ -184,7 +194,7 @@ describe('LEO Slide', () => {
 	});
 
 	it('should apply the size variant prop', () => {
-		const variants:('sm' | 'lg')[] = ['sm', 'lg'];
+		const variants: ('sm' | 'lg')[] = ['sm', 'lg'];
 		render(
 			<>
 				{variants.map((variant) => (
@@ -193,10 +203,12 @@ describe('LEO Slide', () => {
 						data={{
 							...testData.accommodation,
 							hasTripBuilder: true,
-							media: imageAssets
+							media: imageAssets,
 						}}
 						sizeVariant={variant}
-						listingsCategoryMap={testData.listingsCategoryMap}
+						listingsCategoryMap={
+							testData.listingsCategoryMap
+						}
 						data-testid={variant}
 					>
 						{LEOChildren}
@@ -217,13 +229,13 @@ describe('LEO Slide', () => {
 				data={{
 					...testData.accommodation,
 					hasTripBuilder: true,
-					media: imageAssets
+					media: imageAssets,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-card'
 			>
 				{LEOChildren}
-			</LEOSlideLayout>
+			</LEOSlideLayout>,
 		);
 		const results = await axe(container);
 
