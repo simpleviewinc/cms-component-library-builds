@@ -22,6 +22,10 @@ export type LEOSlideLayoutProps = {
 	 */
 	contentLeft?: React.ReactNode;
 	/**
+	 * Component or information displayed to the right of the children and title content when in the large variant.
+	 */
+	contentRight?: React.ReactNode;
+	/**
 	 * A sticker, such as a date or difficulty, that sits above the children in the large variant and shifts it's placement higher when in small variant or when the large variant viewport has a mobile viewport.
 	 */
 	stickerContent?: React.ReactNode;
@@ -46,6 +50,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			imageAspectRatio,
 			sizeVariant = 'lg',
 			contentLeft,
+			contentRight,
 			stickerContent,
 			className = '',
 			children,
@@ -69,24 +74,31 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 					ref={ref}
 					{...otherProps}
 				>
-					<div className={styles['content-wrapper']}>
-						{stickerContent && (
-							<span className={styles.sticker}>
-								{stickerContent}
-							</span>
-						)}
-						<WrapLink
-							className={styles['slide-wraplink']}
-							link={data.link}
-						>
-							<Text
-								as='h4'
-								className={styles.title}
+					<div className={styles['flex-wrapper']}>
+						<div className={styles['content-wrapper']}>
+							{stickerContent && (
+								<span className={styles.sticker}>
+									{stickerContent}
+								</span>
+							)}
+							<WrapLink
+								className={styles['slide-wraplink']}
+								link={data.link}
 							>
-								{data.title}
-							</Text>
-						</WrapLink>
-						<div className={styles.content}>{children}</div>
+								<Text
+									as='h4'
+									className={styles.title}
+								>
+									{data.title}
+								</Text>
+							</WrapLink>
+							<div className={styles.content}>{children}</div>
+						</div>
+						{contentRight && (
+							<div className={styles['content-right']}>
+								{contentRight}
+							</div>
+						)}
 					</div>
 					<div className={styles['image-wrapper']}>
 						{contentLeft && (

@@ -11,6 +11,15 @@
 	--content-padding-inline: var(--space-6);
 }
 
+:where(.leo-slide :has(.content-right)) {
+	--content-padding-block: var(--space-5) var(--space-3);
+}
+
+:where(.leo-slide .content-right) {
+	padding-inline: var(--content-padding-inline);
+	margin-block: 0;
+}
+
 :where(.leo-slide .content-wrapper) {
 	display: flex;
 	flex-direction: column;
@@ -75,6 +84,21 @@
 	:where(.leo-slide:not(.sm) .content-wrapper) {
 		flex-grow: 1;
 		justify-content: center;
+	}
+
+	:where(.leo-slide:not(.sm) .flex-wrapper) {
+		display: flex;
+		width: 100%;
+		justify-content: space-between;
+	}
+	
+	:where(.leo-slide:not(.sm) .content-right) {
+		display: flex;
+		flex-direction: row;
+		max-width: 144px;
+		padding-inline: 10px;
+		margin-block: 24px;
+		border-left: 1px solid var(--gray-300);
 	}
 
 	:where(.leo-slide:not(.sm) .content-wrapper .title) {

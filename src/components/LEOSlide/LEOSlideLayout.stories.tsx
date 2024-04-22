@@ -8,6 +8,8 @@ import Rating from '../Rating';
 import DateRange from '../DateRange';
 import * as testData from '../../utils/test-data';
 import DifficultySticker from '../DifficultySticker';
+import Sticker from '../Sticker';
+import Button from '../Button';
 
 const asset = [
 	{
@@ -209,6 +211,47 @@ Trail.args = {
 				/>
 				{testData.trail.distance}
 			</Text>
+		</>
+	),
+};
+
+export const RightContent = Template.bind({});
+RightContent.args = {
+	className: 'tour',
+	data: {
+		...testData.tour,
+		media: asset,
+	},
+	imageAspectRatio: [332, 230],
+	contentRight: (
+		<div style={{ display: 'flex', gap: '4px', flexDirection: 'column', justifyContent: 'space-between' }}>
+			<Sticker size='large' startIcon={{ name: 'tag' }} endIcon={{ name: 'angle-right' }} title='Deals' />
+			<Button style={{ display: 'inline-flex' }}>View Rates</Button>
+		</div>
+	),
+	children: (
+		<>
+			{testData.tour.region && (
+				<Text
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{testData.tour.region.title}
+				</Text>
+			)}
+			{testData.tour.rating && (
+				<Text
+					as='div'
+					variant='textSm'
+					weight='medium'
+				>
+					<Rating
+						rating={testData.tour.rating.rating}
+						ratingLink={testData.tour.rating.link}
+					/>
+				</Text>
+			)}
 		</>
 	),
 };
