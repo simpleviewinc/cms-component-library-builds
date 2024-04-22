@@ -24,6 +24,7 @@ Textarea.args = {
 	placeholder: 'This is a placeholder',
 	rows: 5,
 	disabled: false,
+	labelHidden: false,
 };
 Textarea.argTypes = {
 	name: {

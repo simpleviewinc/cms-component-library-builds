@@ -7,17 +7,17 @@ import ErrorBoundary from '../ErrorBoundary';
 
 export type DateRangeProps = {
 	/**
-	 * Sets the start date
+	 * Sets the start date. Should be an ISO 8601 formatted date string.
 	 */
-	startDate?: Date;
+	startDate?: string;
 	/**
 	 * Sets the prefix for the start date; only shows if there isn't an end date
 	 */
 	startDatePrefix?: string;
 	/**
-	 * Sets the end date
+	 * Sets the end date. Should be an ISO 8601 formatted date string.
 	 */
-	endDate?: Date;
+	endDate?: string;
 	/**
 	 * Sets the prefix for the end date; only shows if there isn't a start date
 	 */

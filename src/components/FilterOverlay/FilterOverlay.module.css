@@ -1,0 +1,129 @@
+:where(.filter-wrapper) {
+	position: fixed;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+}
+
+:where(dialog.filter-modal) {
+	--filter-spacing-top: 32px;
+	--filter-spacing-bottom: 0px;
+	--filter-spacing-left: 0px;
+	--filter-pane-width: 100%;
+	--filter-pane-max-width: 390px;
+	--filter-pane-margin: var(--filter-spacing-top) 0 0
+		var(--filter-spacing-left);
+	--filter-pane-border-radius: 1rem 1rem 0 0;
+	--visible-filter-height: calc(
+		var(--client-height) - var(--filter-spacing-top)
+	);
+
+	width: var(--filter-pane-width-override, var(--filter-pane-width));
+	max-width: var(--filter-pane-max-width);
+	max-height: var(--visible-filter-height);
+	height: 100%;
+	margin: var(
+		--filter-pane-margin-override,
+		var(--filter-pane-margin)
+	);
+	border-radius: var(
+		--filter-pane-border-radius-override,
+		var(--filter-pane-border-radius, 0)
+	);
+	display: block;
+	position: fixed;
+	padding: 0;
+}
+
+:where(dialog.filter-modal[open]) {
+	box-shadow: var(--shadow-2xl);
+	visibility: visible;
+	pointer-events: all;
+	overflow: hidden;
+}
+
+:where(dialog.filter-modal:not([open])) {
+	display: block;
+	box-shadow: none;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+:where(dialog.filter-modal)::backdrop {
+	--filter-pane-bg-color: rgba(0, 0, 0, 0.5);
+	backdrop-filter: blur(0);
+	background-color: var(
+		--filter-pane-bg-color-override,
+		var(--filter-pane-bg-color, rgba(0, 0, 0, 0.1))
+	);
+}
+
+:where(dialog.filter-modal .content-wrapper) {
+	padding: 60px 28px 32px 31px;
+	height: 100%;
+}
+
+:where(.filter-modal form) {
+	position: absolute;
+	top: var(--space-5);
+	right: var(--space-5);
+}
+
+:where(.filter-modal form button) {
+	display: inline;
+	text-align: end;
+	position: relative;
+	border-radius: 50%;
+	color: var(--gray-950);
+	border: 1px solid var(--gray-300);
+	pointer-events: all;
+	width: 30px;
+	height: 30px;
+}
+
+:where(.filter-modal form button span) {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: inherit;
+	height: inherit;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+:where(.filter-modal .content-inner) {
+	max-height: calc(var(--visible-filter-height) - 60px);
+	height: 100%;
+	overflow: auto;
+	padding-left: 5px;
+	padding-bottom: 0px;
+	padding-right: 8px;
+}
+
+@media (min-width: 37.5em) {
+	:where(dialog.filter-modal) {
+		--filter-spacing-top: 60px;
+		--filter-spacing-bottom: 24px;
+		--filter-spacing-left: 24px;
+		--filter-pane-max-width: 500px;
+		--filter-pane-margin: var(--filter-spacing-top) auto auto
+			var(--filter-spacing-left);
+		--filter-pane-border-radius: 1rem;
+		height: fit-content;
+	}
+
+	:where(dialog.filter-modal .content-wrapper) {
+		padding: 60px 32px 0 35px;
+		height: fit-content;
+	}
+
+	:where(.filter-modal .content-inner) {
+		max-height: calc(var(--visible-filter-height) - 60px - 24px);
+		padding-bottom: 40px;
+		height: fit-content;
+	}
+}

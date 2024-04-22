@@ -111,7 +111,7 @@ const CoverLayoutTemplate = forwardRef<
 							className={styles['date-box']}
 							variant='sticker'
 							sizeVariant='sm'
-							date={new Date(data.nextDate)}
+							date={data.nextDate}
 						/>
 					)}
 					{stickerType === 'difficulty' &&
