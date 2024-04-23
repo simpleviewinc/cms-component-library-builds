@@ -52,11 +52,11 @@ const OfferImageTidbit = forwardRef<HTMLElement, ImageTidbitLayoutTemplateProps>
 						<OfferDateValid
 							startDate={
 								data.startDate
-									? new Date(data.startDate)
+									? data.startDate
 									: undefined
 							}
 							endDate={
-								data.endDate ? new Date(data.endDate) : undefined
+								data.endDate ? data.endDate : undefined
 							}
 						/>
 					</div>

@@ -52,12 +52,12 @@ const EventImageTidbit = forwardRef<HTMLElement, ImageTidbitLayoutTemplateProps>
 						<DateRange
 							startDate={
 								data.startDate
-									? new Date(data.startDate)
+									? data.startDate
 									: undefined
 							}
 							endDate={
 								data.endDate
-									? new Date(data.endDate)
+									? data.endDate
 									: undefined
 							}
 						/>
