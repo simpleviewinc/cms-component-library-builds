@@ -81,15 +81,15 @@
 		height: 230px;
 		--content-padding-block: var(--space-6) var(--space-5);
 	}
-	
+
 	:where(.leo-slide:not(.sm).restaurant) {
 		height: 234px;
 	}
-	
+
 	:where(.leo-slide:not(.sm).viator) {
 		height: 225px;
 	}
-	
+
 	:where(.leo-slide:not(.sm).book-direct) {
 		height: 242px;
 	}
@@ -134,7 +134,7 @@
 		);
 		justify-content: center;
 	}
-	
+
 	:where(.leo-slide:not(.sm).restaurant :global(.listing-img-cont)) {
 		--listing-media-width: var(
 			--leo-slide-img-width-override,

@@ -66,12 +66,14 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			],
 			cssModules: [styles],
 		});
-		const [currentAspectRatio, setCurrentAspectRatio] = useState(
-			imageAspectRatio
-		);
+		const [currentAspectRatio, setCurrentAspectRatio] =
+			useState(imageAspectRatio);
 		useEffect(() => {
 			function handleResize() {
-				if (window.innerWidth >= 600 && window.innerWidth < 1000) {
+				if (
+					window.innerWidth >= 600 &&
+					window.innerWidth < 1000
+				) {
 					setCurrentAspectRatio([1, 1]);
 				} else {
 					setCurrentAspectRatio(imageAspectRatio);
