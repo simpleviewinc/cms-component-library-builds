@@ -11,7 +11,14 @@ const DefaultImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function DefaultImageTidbit(
-	{ data, heading = 2, sizeVariant, hidePhotoCredit = false, className = '', ...otherProps },
+	{
+		data,
+		heading = 2,
+		sizeVariant,
+		hidePhotoCredit = false,
+		className = '',
+		...otherProps
+	},
 	ref,
 ) {
 	const classes = getClasses({
@@ -30,7 +37,9 @@ const DefaultImageTidbit = forwardRef<
 		>
 			{data.description && (
 				<LineClamp maxLine={2}>
-					<p className={styles.description}>{data.description}</p>
+					<p className={styles.description}>
+						{data.description}
+					</p>
 				</LineClamp>
 			)}
 			{!hidePhotoCredit && data.credit && data.credit !== '' && (

@@ -54,7 +54,8 @@
 	content: '';
 }
 
-:where(.image-tidbit .content-wrapper) :where(a, button):not(.title-wrapper) {
+:where(.image-tidbit .content-wrapper)
+	:where(a, button):not(.title-wrapper) {
 	position: relative;
 	z-index: var(--layer-4);
 }
@@ -149,8 +150,12 @@
 		text-decoration: underline;
 	}
 
-	:where(.image-tidbit.offer:hover :has(a.listing-venue:hover) .title),
-	:where(.image-tidbit.event:hover :has(a.venue-wrapper:hover) .title) {
+	:where(
+			.image-tidbit.offer:hover :has(a.listing-venue:hover) .title
+		),
+	:where(
+			.image-tidbit.event:hover :has(a.venue-wrapper:hover) .title
+		) {
 		text-decoration: none;
 	}
 }

@@ -8,7 +8,9 @@ export default {
 	component: ImageTidbit,
 } as Meta<typeof ImageTidbit>;
 
-const Template: StoryFn<typeof ImageTidbit> = (args: ImageTidbitProps) => {
+const Template: StoryFn<typeof ImageTidbit> = (
+	args: ImageTidbitProps,
+) => {
 	return <ImageTidbit {...args} />;
 };
 
@@ -17,7 +19,7 @@ Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'sm',
-	hidePhotoCredit: false
+	hidePhotoCredit: false,
 };
 
 export const Attraction = Template.bind({});
@@ -111,12 +113,12 @@ Trail.args = {
 };
 
 // Hide the `hidePhotoCredit` control from non-default variants
-const hidePhotoCreditControl =  {
+const hidePhotoCreditControl = {
 	hidePhotoCredit: {
 		table: {
-			disable: true
-		}
-	}
+			disable: true,
+		},
+	},
 };
 
 Attraction.argTypes = hidePhotoCreditControl;

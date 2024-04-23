@@ -27,9 +27,21 @@ const AttractionImageTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			{data.region && data.region.title && (<p className={`${styles['meta-text']} ${styles.region}`}>{data.region.title}</p>)}
+			{data.region && data.region.title && (
+				<p
+					className={`${styles['meta-text']} ${styles.region}`}
+				>
+					{data.region.title}
+				</p>
+			)}
 			{data.rating && (
-				<Rating className={styles.rating} rating={data.rating.rating} ratingLink={data.rating.link} ratingType='tripAdvisor' colorVariant='black'/>
+				<Rating
+					className={styles.rating}
+					rating={data.rating.rating}
+					ratingLink={data.rating.link}
+					ratingType='tripAdvisor'
+					colorVariant='black'
+				/>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);

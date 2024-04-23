@@ -18,7 +18,10 @@ const MediaGalleryImageTidbit = forwardRef<
 		classes: ['slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const stickerTitle = data.asset && data.albumCount ? `${data.albumCount}` : undefined;
+	const stickerTitle =
+		data.asset && data.albumCount
+			? `${data.albumCount}`
+			: undefined;
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
@@ -28,15 +31,15 @@ const MediaGalleryImageTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			{(data.asset && data.albumCount) && (
+			{data.asset && data.albumCount && (
 				<>
 					<p className='sr-only'>
 						{stickerTitle}{' '}
-						{stickerTitle === '1'
-							? 'Photo'
-							: 'Photos'}
+						{stickerTitle === '1' ? 'Photo' : 'Photos'}
 					</p>
-					<div className={`${styles['meta-text']} ${styles['icon-text']} ${styles['media-tag']}`}>
+					<div
+						className={`${styles['meta-text']} ${styles['icon-text']} ${styles['media-tag']}`}
+					>
 						<Icon
 							name='camera'
 							appearance='regular'
@@ -49,7 +52,9 @@ const MediaGalleryImageTidbit = forwardRef<
 			)}
 			{data.description && (
 				<LineClamp maxLine={2}>
-					<p className={styles.description}>{data.description}</p>
+					<p className={styles.description}>
+						{data.description}
+					</p>
 				</LineClamp>
 			)}
 		</ImageTidbitLayoutTemplate>

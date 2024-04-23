@@ -27,9 +27,21 @@ const LodgingImageTidbit = forwardRef<
 			ref={ref}
 			{...otherProps}
 		>
-			{data.subcats && (<p className={`${styles['meta-text']} ${styles.category}`}>{data.subcats[0].title}</p>)}
+			{data.subcats && (
+				<p
+					className={`${styles['meta-text']} ${styles.category}`}
+				>
+					{data.subcats[0].title}
+				</p>
+			)}
 			{data.rating && (
-				<Rating className={styles.rating} rating={data.rating.rating} ratingLink={data.rating.link} ratingType='tripAdvisor' colorVariant='black'/>
+				<Rating
+					className={styles.rating}
+					rating={data.rating.rating}
+					ratingLink={data.rating.link}
+					ratingType='tripAdvisor'
+					colorVariant='black'
+				/>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);

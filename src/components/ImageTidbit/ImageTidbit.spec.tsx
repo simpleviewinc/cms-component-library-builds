@@ -39,7 +39,9 @@ describe('ImageTidbit', () => {
 			imagetidbit.textContent?.includes(
 				testData.accommodation.subcats[0].title,
 			);
-		const hasRating = !!imagetidbit.querySelector(`.${styles.rating}`);
+		const hasRating = !!imagetidbit.querySelector(
+			`.${styles.rating}`,
+		);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -76,8 +78,11 @@ describe('ImageTidbit', () => {
 			imagetidbit.textContent?.includes(
 				testData.restaurant.subcats[0].title,
 			);
-		const hasPriceScale = !!imagetidbit.querySelector('.price-scale');
-		const hasRating = !!imagetidbit.querySelector(`.${styles.rating}`);
+		const hasPriceScale =
+			!!imagetidbit.querySelector('.price-scale');
+		const hasRating = !!imagetidbit.querySelector(
+			`.${styles.rating}`,
+		);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -108,9 +113,14 @@ describe('ImageTidbit', () => {
 		);
 		const hasLocation =
 			testData.event.venue &&
-			imagetidbit.textContent?.includes(testData.event.venue.title);
-		const hasDateRange = !!imagetidbit.querySelector(`.${styles['date-range']}`);
-		const hasDateSticker = !!imagetidbit.querySelector(`.date-sticker`);
+			imagetidbit.textContent?.includes(
+				testData.event.venue.title,
+			);
+		const hasDateRange = !!imagetidbit.querySelector(
+			`.${styles['date-range']}`,
+		);
+		const hasDateSticker =
+			!!imagetidbit.querySelector(`.date-sticker`);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasDateSticker).toBeTruthy();
@@ -134,8 +144,7 @@ describe('ImageTidbit', () => {
 		const hasImage =
 			imagetidbit
 				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.tour.asset.thumbnail;
+				?.getAttribute('src') === testData.tour.asset.thumbnail;
 		const hasTbButton = !!imagetidbit.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
@@ -144,7 +153,9 @@ describe('ImageTidbit', () => {
 		);
 		const hasRegion =
 			testData.tour.region &&
-			imagetidbit.textContent?.includes(testData.tour.region.title);
+			imagetidbit.textContent?.includes(
+				testData.tour.region.title,
+			);
 		const hasTimeRange =
 			testData.tour.time_range &&
 			imagetidbit.textContent?.includes(testData.tour.time_range);
@@ -161,7 +172,7 @@ describe('ImageTidbit', () => {
 			<ImageTidbit
 				data={{
 					...testData.trail,
-					hasTripBuilder: true
+					hasTripBuilder: true,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-image-tidbit'
@@ -181,7 +192,9 @@ describe('ImageTidbit', () => {
 		);
 		const hasRegion =
 			testData.trail.region &&
-			imagetidbit.textContent?.includes(testData.trail.region.title);
+			imagetidbit.textContent?.includes(
+				testData.trail.region.title,
+			);
 		const hasDistance =
 			testData.trail.distance &&
 			imagetidbit.textContent?.includes(testData.trail.distance);
@@ -198,7 +211,7 @@ describe('ImageTidbit', () => {
 			<ImageTidbit
 				data={{
 					...testData.attraction,
-					hasTripBuilder: true
+					hasTripBuilder: true,
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-image-tidbit'
@@ -221,7 +234,9 @@ describe('ImageTidbit', () => {
 			imagetidbit.textContent?.includes(
 				testData.attraction.region.title,
 			);
-		const hasRating = !!imagetidbit.querySelector(`.${styles.rating}`);
+		const hasRating = !!imagetidbit.querySelector(
+			`.${styles.rating}`,
+		);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
@@ -242,8 +257,7 @@ describe('ImageTidbit', () => {
 		const hasImage =
 			imagetidbit
 				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.blog.asset.thumbnail;
+				?.getAttribute('src') === testData.blog.asset.thumbnail;
 		const hasTitle = imagetidbit.textContent?.includes(
 			testData.blog.title,
 		);
@@ -281,7 +295,9 @@ describe('ImageTidbit', () => {
 		);
 		const hasLocation =
 			testData.offer.listings?.[0] &&
-			imagetidbit.textContent?.includes(testData.offer.listings[0].title);
+			imagetidbit.textContent?.includes(
+				testData.offer.listings[0].title,
+			);
 		const hasValidDate =
 			imagetidbit.textContent?.includes('Feb 13, 2023') &&
 			imagetidbit.textContent?.includes('Feb 15, 2023');
@@ -338,8 +354,7 @@ describe('ImageTidbit', () => {
 		);
 		const card = screen.getByTestId('test-image-tidbit');
 		const titleIsH3 =
-			card.querySelector(`.${styles.title}`)?.tagName ===
-			'H3';
+			card.querySelector(`.${styles.title}`)?.tagName === 'H3';
 
 		expect(titleIsH3).toBeTruthy();
 	});
