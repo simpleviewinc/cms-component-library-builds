@@ -74,7 +74,7 @@ const ImageTidbitLayoutTemplate = forwardRef<
 			</div>
 			<div className={styles['image-wrapper']}>
 				{data.nextDate && (
-					<DateComponent className={styles['date-sticker']} sizeVariant={sizeVariant} variant='stickerHorizontal' date={new Date(data.nextDate)} />
+					<DateComponent className={styles['date-sticker']} sizeVariant={sizeVariant} variant='stickerHorizontal' date={data.nextDate} />
 				)}
 				<SlideMedia
 					asset={{
