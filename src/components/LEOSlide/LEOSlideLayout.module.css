@@ -130,11 +130,15 @@
 		--listing-media-border-radius: 0;
 	}
 
+	:where(.leo-slide:not(.sm).event) {
+		height: 230px;
+	}
+
 	:where(.leo-slide:not(.sm).event .image-wrapper .left-content) {
 		display: inline-flex;
 	}
 
-	:where(.leo-slide .content-wrapper .sticker) {
+	:where(.leo-slide:not(.sm) .content-wrapper .sticker) {
 		margin-bottom: 0;
 	}
 
