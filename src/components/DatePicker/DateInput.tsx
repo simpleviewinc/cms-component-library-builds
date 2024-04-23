@@ -123,27 +123,48 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			// eslint-disable-next-line react-hooks/exhaustive-deps
 		}, [defaultTime]);
 
-		React.useEffect(() => {
-			const newDate = `${dateValue}T${time()}`;
-			try {
-				const d = new Date(newDate);
-				if (
-					d instanceof Date &&
-					!Number.isNaN(d.getTime()) &&
-					d.toISOString() === newDate
-				) {
-					setDate(newDate);
-				}
-			} catch (_e) {
-				setDate(undefined);
-			}
-		}, [dateValue, time, setDate]);
+		const inputRef = React.useRef<HTMLInputElement>(null);
+		React.useImperativeHandle(
+			ref,
+			() => inputRef.current as HTMLInputElement,
+		);
 
+		const prevDate = React.useRef(date);
+		const prevDateValue = React.useRef(dateValue);
 		React.useEffect(() => {
-			if (date && dateValue !== date?.split('T')?.[0]) {
-				setDateValue(date?.split('T')?.[0]);
+			if (!inputRef.current) return () => {};
+			const input = inputRef.current;
+
+			if (prevDateValue.current !== dateValue) {
+				const newDate = `${dateValue}T${time()}`;
+				try {
+					const d = new Date(newDate);
+					if (
+						d instanceof Date &&
+						!Number.isNaN(d.getTime()) &&
+						d.toISOString().split('T')[0] ===
+							newDate.split('T')[0]
+					) {
+						setDate(newDate);
+					}
+				} catch (_e) {
+					setDate(undefined);
+				}
+			} else if (prevDate.current !== date) {
+				input.value = date?.split('T')?.[0] || '';
 			}
-		}, [date, dateValue, setDateValue]);
+
+			prevDate.current = date;
+			prevDateValue.current = dateValue;
+
+			function onBlur() {
+				input.value = date?.split('T')?.[0] || '';
+			}
+			input.addEventListener('blur', onBlur);
+			return () => {
+				input.removeEventListener('blur', onBlur);
+			};
+		}, [dateValue, time, setDate, date, setDateValue, inputRef]);
 
 		return (
 			<label htmlFor={ID}>
@@ -151,7 +172,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 				<input
 					id={ID}
 					type='date'
-					ref={ref}
+					ref={inputRef}
 					className={classes}
 					defaultValue={dateValue}
 					onChange={(e) => setDateValue(e.target.value)}

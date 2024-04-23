@@ -62,7 +62,6 @@ export default function useCalendarRows({
 				// or if they both land on the start/end of a row
 				if (startDate?.split('T')?.[0] === day.date) {
 					if (
-						colIdx === 0 ||
 						colIdx === 6 ||
 						endDate?.split('T')?.[0] === day.date
 					) {
@@ -74,7 +73,6 @@ export default function useCalendarRows({
 				if (endDate?.split('T')?.[0] === day.date) {
 					if (
 						colIdx === 0 ||
-						colIdx === 6 ||
 						startDate?.split('T')?.[0] === day.date
 					) {
 						day.rangePosition = 'disabled';

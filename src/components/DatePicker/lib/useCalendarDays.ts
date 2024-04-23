@@ -79,7 +79,9 @@ export default function useCalendarDays({
 		const prevMonthDate = new Date(calendarDate);
 		prevMonthDate.setMonth(prevMonthDate.getMonth() - 1);
 		for (let i = prevMonthDaysCount; i > 0; i--) {
-			const date = `${prevMonthDate.getFullYear()}-${String(
+			const date = `${String(
+				prevMonthDate.getFullYear(),
+			).padStart(4, '0')}-${String(
 				prevMonthDate.getMonth() + 1,
 			).padStart(2, '0')}-${String(
 				daysInPreviousMonth - i + 1,
@@ -97,9 +99,13 @@ export default function useCalendarDays({
 
 		// Add the days in the current month
 		for (let i = 1; i <= daysInMonth; i++) {
-			const date = `${calendarDate.getFullYear()}-${String(
-				calendarDate.getMonth() + 1,
-			).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+			const date = `${String(calendarDate.getFullYear()).padStart(
+				4,
+				'0',
+			)}-${String(calendarDate.getMonth() + 1).padStart(
+				2,
+				'0',
+			)}-${String(i).padStart(2, '0')}`;
 
 			newDays.push({
 				dayOfMonth: new Date(date).toLocaleString(locale, {
@@ -115,7 +121,9 @@ export default function useCalendarDays({
 		const nextMonthDate = new Date(calendarDate);
 		nextMonthDate.setMonth(nextMonthDate.getMonth() + 1);
 		for (let i = 1; i <= nextMonthDaysCount; i++) {
-			const date = `${nextMonthDate.getFullYear()}-${String(
+			const date = `${String(
+				nextMonthDate.getFullYear(),
+			).padStart(4, '0')}-${String(
 				nextMonthDate.getMonth() + 1,
 			).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
 

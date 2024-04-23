@@ -71,6 +71,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 			setStartDate: setStartDateArg,
 			endDate: endDateArg,
 			setEndDate: setEndDateArg,
+			defaultTime,
 			firstDayOfWeek = 'Monday',
 			className = '',
 			...args
@@ -119,6 +120,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 							name='start-date'
 							date={startDate}
 							setDate={setStartDate}
+							defaultTime={defaultTime}
 						/>
 						-
 						<DateInput
@@ -128,6 +130,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 							name='end-date'
 							date={endDate}
 							setDate={setEndDate}
+							defaultTime={defaultTime}
 						/>
 					</div>
 					<Calendar
@@ -136,6 +139,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 						setStartDate={setStartDate}
 						endDate={endDate}
 						setEndDate={setEndDate}
+						defaultTime={defaultTime}
 						firstDayOfWeek={
 							weekdays.indexOf(
 								firstDayOfWeek,

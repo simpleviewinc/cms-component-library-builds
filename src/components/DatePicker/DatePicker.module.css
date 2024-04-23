@@ -1,2 +1,12 @@
-.date-picker {
+:where(.date-picker .text-inputs) {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+	width: 320px;
+	margin-bottom: 20px;
+}
+
+:where(.date-picker.lg .text-inputs) {
+	width: 420px;
 }
