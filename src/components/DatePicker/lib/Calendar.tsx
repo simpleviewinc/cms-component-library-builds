@@ -1,11 +1,11 @@
 import React, { forwardRef } from 'react';
 
-import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
+import ErrorBoundary from '../../ErrorBoundary';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import styles from './Calendar.module.css';
 import DateButton from './DateButton';
-import Icon from '../Icon';
+import Icon from '../../Icon';
 import {
 	getOrValidateLocale,
 	useCalendar,
@@ -15,7 +15,7 @@ import {
 	useHandleDateSelection,
 	useKeyboardEvents,
 	useWeekdayNames,
-} from './lib';
+} from '.';
 
 export type CalendarProps = {
 	/**

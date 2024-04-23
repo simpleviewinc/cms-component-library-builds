@@ -37,6 +37,9 @@ export * from './Cover';
 export { default as Date } from './Date';
 export * from './Date';
 
+export { default as DatePicker } from './DatePicker';
+export * from './DatePicker';
+
 export { default as DateRange } from './DateRange';
 export * from './DateRange';
 

@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import styles from './DateInput.module.css';
 
 export type DateInputProps = {
@@ -84,8 +84,9 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 		const [dateValue, setDateValue] = React.useState<
 			string | undefined
 		>(date?.split('T')?.[0]);
-		const NAME = name || `input-${Math.random()}`;
-		const ID = id || NAME;
+		const fallbackId = React.useId();
+		const ID = id || fallbackId;
+		const NAME = name || ID;
 
 		const sanitizedArgs = { ...args };
 		// @ts-expect-error `input.type` omitted from type definition
@@ -173,6 +174,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 					id={ID}
 					type='date'
 					ref={inputRef}
+					name={NAME}
 					className={classes}
 					defaultValue={dateValue}
 					onChange={(e) => setDateValue(e.target.value)}

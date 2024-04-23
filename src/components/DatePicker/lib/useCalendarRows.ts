@@ -1,6 +1,6 @@
 import React from 'react';
 import { CalendarDay } from './useCalendarDays';
-import { DateButtonProps } from '../DateButton';
+import { DateButtonProps } from './DateButton';
 
 export type CalendarRowDay = {
 	isActive: boolean;

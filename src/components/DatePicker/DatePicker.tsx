@@ -4,8 +4,8 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './DatePicker.module.css';
-import Calendar, { CalendarProps } from './Calendar';
-import DateInput from './DateInput';
+import Calendar, { CalendarProps } from './lib/Calendar';
+import DateInput from './lib/DateInput';
 
 const weekdays = [
 	'Sunday',
@@ -105,6 +105,20 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 		const startDateInputID = React.useId();
 		const endDateInputID = React.useId();
 
+		React.useEffect(() => {
+			if (startDate && endDate && startDate > endDate) {
+				const tmp = endDate;
+				const debounce = setTimeout(() => {
+					setEndDate(startDate);
+					setStartDate(tmp);
+				}, 1000);
+
+				return () => clearTimeout(debounce);
+			}
+
+			return () => {};
+		}, [startDate, endDate, setStartDate, setEndDate]);
+
 		return (
 			<ErrorBoundary name='DatePicker'>
 				<div
@@ -117,7 +131,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 							id={startDateInputID}
 							size={size}
 							label='Date or Range Start Date'
-							name='start-date'
+							name='start_date'
 							date={startDate}
 							setDate={setStartDate}
 							defaultTime={defaultTime}
@@ -127,7 +141,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 							id={endDateInputID}
 							size={size}
 							label='Range End Date'
-							name='end-date'
+							name='end_date'
 							date={endDate}
 							setDate={setEndDate}
 							defaultTime={defaultTime}
