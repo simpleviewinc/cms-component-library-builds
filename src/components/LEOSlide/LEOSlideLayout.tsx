@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import * as DataTypes from '../../types/data-types';
@@ -66,6 +66,22 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			],
 			cssModules: [styles],
 		});
+		const [currentAspectRatio, setCurrentAspectRatio] = useState(
+			imageAspectRatio
+		);
+		useEffect(() => {
+			function handleResize() {
+				if (window.innerWidth >= 600 && window.innerWidth < 1000) {
+					setCurrentAspectRatio([1, 1]);
+				} else {
+					setCurrentAspectRatio(imageAspectRatio);
+				}
+			}
+			window.addEventListener('resize', handleResize);
+
+			return () =>
+				window.removeEventListener('resize', handleResize);
+		}, [imageAspectRatio]);
 
 		return (
 			<ErrorBoundary name='LEO Slide'>
@@ -122,7 +138,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 							}
 							link={data.link}
 							hasTripBuilder={data.hasTripBuilder}
-							aspectRatio={imageAspectRatio}
+							aspectRatio={currentAspectRatio}
 						/>
 					</div>
 				</div>
