@@ -1,18 +1,14 @@
-import React, { forwardRef } from 'react';
-
-import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import React, { forwardRef, useState } from 'react';
+import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
+import FilterBarDefault, { FilterBarDefaultProps } from './FilterBarDefault';
+import FilterOverlay from '../FilterOverlay';
+import ErrorBoundary from '../ErrorBoundary';
 import styles from './FilterBar.module.css';
 
-export type FilterBarPageTypes = 'listings' | 'events' | 'offers';
-
-export type FilterBarProps = {
-	/**
-	 * Determines which filters to display
-	 */
-	pageType?: FilterBarPageTypes;
-} & SVComponent &
+export type FilterBarProps =
+	SVComponentWithChildren &
+	FilterBarDefaultProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -20,13 +16,22 @@ export type FilterBarProps = {
  */
 const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 	function FilterBar(
-		{ pageType = 'listings', className = '', ...args },
+		{
+			pageType = 'listings',
+			resultCount,
+			selectedFilters = [],
+			setSelectedFilters,
+			className = '',
+			children,
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
 			classes: ['filter-bar', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const [filterOverlayOpen, setFilterOverlayOpen] = useState<boolean>(false);
 
 		return (
 			<ErrorBoundary name='FilterBar'>
@@ -35,8 +40,20 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 					className={classes}
 					{...args}
 				>
-					<p>Filter Bar Component - {pageType}</p>
+					<FilterBarDefault
+						resultCount={resultCount}
+						pageType={pageType}
+						selectedFilters={selectedFilters}
+						setSelectedFilters={setSelectedFilters}
+						setFilterOverlayOpen={setFilterOverlayOpen}
+					/>
 				</div>
+				<FilterOverlay
+					isOpen={filterOverlayOpen}
+					setIsOpen={setFilterOverlayOpen}
+				>
+					{children}
+				</FilterOverlay>
 			</ErrorBoundary>
 		);
 	},
