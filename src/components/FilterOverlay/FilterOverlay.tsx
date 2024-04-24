@@ -16,12 +16,12 @@ export type FilterOverlayProps = {
 	/**
 	 * A variable to track if the Filter Overlay is open.
 	 */
-	isOpen: boolean | boolean[];
+	isOpen: boolean;
 	/**
 	 *  A function that changes the state of isOpen based on a user event, like a click.
 	 */
 	setIsOpen: React.Dispatch<
-		React.SetStateAction<boolean | boolean[]>
+		React.SetStateAction<boolean>
 	>;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDialogElement>;
