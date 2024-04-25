@@ -1,14 +1,36 @@
 import React, { forwardRef, useState } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import FilterBarDefault, { FilterBarDefaultProps } from './FilterBarDefault';
+import FilterBarDefault from './FilterBarDefault';
 import FilterOverlay from '../FilterOverlay';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './FilterBar.module.css';
 
-export type FilterBarProps =
-	SVComponentWithChildren &
-	FilterBarDefaultProps &
+export type FilterBarPageTypes = 'listings' | 'events' | 'offers';
+
+export type FiltersTypes = {
+	id: string;
+	label: string;
+};
+
+export type FilterBarProps = {
+	/**
+	 * Determines which filters to display.
+	 */
+	pageType?: FilterBarPageTypes;
+	/**
+	 * The number of LEO Slides displayed.
+	 */
+	resultCount: number;
+	/**
+	 * An array of the selected filters to display as tags.
+	 */
+	selectedFilters: FiltersTypes[] | [];
+	/**
+	 * React state setter for the selected filters.
+	 */
+	setSelectedFilters: React.Dispatch<React.SetStateAction<FiltersTypes[] | []>>;
+} &	SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -28,7 +50,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['filter-bar', ...className.trim().split(' ')],
+			classes: ['filter-bar', pageType, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const [filterOverlayOpen, setFilterOverlayOpen] = useState<boolean>(false);

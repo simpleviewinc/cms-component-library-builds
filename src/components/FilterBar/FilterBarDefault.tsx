@@ -25,11 +25,11 @@ export type FilterBarDefaultProps = {
 	/**
 	 * An array of the selected filters to display as tags.
 	 */
-	selectedFilters: FiltersTypes[];
+	selectedFilters: FiltersTypes[] | [];
 	/**
 	 * React state setter for the selected filters.
 	 */
-	setSelectedFilters: React.Dispatch<React.SetStateAction<FiltersTypes[]>>;
+	setSelectedFilters: React.Dispatch<React.SetStateAction<FiltersTypes[] | []>>;
 	/**
 	 * React state setter for the filter overlay visibility.
 	 */
@@ -139,12 +139,12 @@ const FilterBarDefault = forwardRef<HTMLDivElement, FilterBarDefaultProps>(
 								}
 								size='large'
 								variant={selectedFilters.length > 0 ? 'secondary' : 'secondaryGray'}
-								endIcon={{ name: 'sliders-simple', widthType: 'fixed' }}
+								endIcon={{ name: 'sliders-simple' }}
 							>
 								Filters
 							</Button>
 							{selectedFilters.length >= 1 && (
-								<span className={styles['seclected-filters-count-badge']}>
+								<span className={styles['selected-filters-count-badge']}>
 									{selectedFilters.length}
 								</span>
 							)}
@@ -161,10 +161,10 @@ const FilterBarDefault = forwardRef<HTMLDivElement, FilterBarDefaultProps>(
 					</div>
 					<span className={styles['search-result-string']}>
 						{selectedFilters.length > 0 ? (
-							<><span className={styles.count}>{resultCount}{' '}</span>{matchingSearchResultsString()} your filters</>
+							<><span className={styles.count}>{resultCount}</span> {matchingSearchResultsString()} your filters</>
 						) : (
 							<>
-								Showing <span className={styles.count}>{' '}{resultCount}{' '}</span> results
+								Showing <span className={styles.count}>{resultCount}</span> {resultCount === 1 ? 'result' : 'results'}
 							</>
 						)}
 					</span>
