@@ -83,10 +83,18 @@ const FilterBarDefault = forwardRef<
 		const existingFilterIndex = selectedFilters.findIndex(
 			(filter) => filter.id === 'search-filter-input',
 		);
+		// Handle existing search filters
 		if (existingFilterIndex !== -1) {
-			// If the search filter exists, update its label
 			setSelectedFilters((prevFilters) => {
 				const updatedFilters = [...prevFilters];
+
+				// Remove the search filter if the value is ''
+				if (event.target.value === '') {
+					return updatedFilters.filter(
+						(filter) => filter.id !== 'search-filter-input',
+					);
+				}
+				// Update existing search filter label
 				updatedFilters[existingFilterIndex] = {
 					...updatedFilters[existingFilterIndex],
 					label: event.target.value,
