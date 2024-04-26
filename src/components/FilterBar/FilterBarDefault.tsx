@@ -217,8 +217,8 @@ const FilterBarDefault = forwardRef<
 					<>
 						{selectedFilters.map((filter) => (
 							<FilterTag
-								key={Math.random()}
-								id={filter.id}
+								key={filter.id}
+								id={`filter-tag-${filter.id}`}
 								title={filter.label}
 								size='lg'
 								variant='brand'
