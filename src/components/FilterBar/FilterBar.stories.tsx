@@ -9,8 +9,11 @@ export default {
 
 const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { selectedFilters, setSelectedFilters, ...restArgs } = { ...args };
-	const [selectedSBFilters, setSelectedSBFilters] = useState(selectedFilters);
+	const { selectedFilters, setSelectedFilters, ...restArgs } = {
+		...args,
+	};
+	const [selectedSBFilters, setSelectedSBFilters] =
+		useState(selectedFilters);
 
 	return (
 		<div style={{ maxWidth: '886px' }}>

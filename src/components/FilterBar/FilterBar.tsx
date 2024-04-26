@@ -29,8 +29,10 @@ export type FilterBarProps = {
 	/**
 	 * React state setter for the selected filters.
 	 */
-	setSelectedFilters: React.Dispatch<React.SetStateAction<FiltersTypes[] | []>>;
-} &	SVComponentWithChildren &
+	setSelectedFilters: React.Dispatch<
+		React.SetStateAction<FiltersTypes[] | []>
+	>;
+} & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -50,10 +52,15 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['filter-bar', pageType, ...className.trim().split(' ')],
+			classes: [
+				'filter-bar',
+				pageType,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
-		const [filterOverlayOpen, setFilterOverlayOpen] = useState<boolean>(false);
+		const [filterOverlayOpen, setFilterOverlayOpen] =
+			useState<boolean>(false);
 
 		return (
 			<ErrorBoundary name='FilterBar'>

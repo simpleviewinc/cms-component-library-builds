@@ -2,7 +2,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import FilterBar, { FilterBarPageTypes, FiltersTypes } from './FilterBar';
+import FilterBar, {
+	FilterBarPageTypes,
+	FiltersTypes,
+} from './FilterBar';
 
 expect.extend(toHaveNoViolations);
 
@@ -15,11 +18,11 @@ const mockSetSelectedFilters = jest.fn();
 const testSelectedFilters: FiltersTypes[] = [
 	{
 		id: 'filter-test-id-1',
-		label: 'Test Label 1'
+		label: 'Test Label 1',
 	},
 	{
 		id: 'filter-test-id-2',
-		label: 'Test Label 2'
+		label: 'Test Label 2',
 	},
 ];
 
@@ -32,7 +35,7 @@ describe('FilterBar', () => {
 				resultCount={1}
 				selectedFilters={[]}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
 
@@ -40,7 +43,11 @@ describe('FilterBar', () => {
 	});
 
 	it('should apply the pageType prop', () => {
-		const pageTypes: FilterBarPageTypes[] = ['listings', 'events', 'offers'];
+		const pageTypes: FilterBarPageTypes[] = [
+			'listings',
+			'events',
+			'offers',
+		];
 		render(
 			<>
 				{pageTypes.map((pType) => (
@@ -70,10 +77,12 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={[]}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const stringElement = filterBar.querySelector('.search-result-string');
+		const stringElement = filterBar.querySelector(
+			'.search-result-string',
+		);
 		const stringText = stringElement?.textContent;
 		expect(stringText).toContain('Showing 123456789 results');
 	});
@@ -86,11 +95,13 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={[]}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const stringElement = filterBar.querySelector('.search-result-string');
+		const stringElement = filterBar.querySelector(
+			'.search-result-string',
+		);
 		const stringText = stringElement?.textContent;
 		expect(stringText).toContain('Showing 1 result');
 	});
@@ -103,13 +114,17 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={testSelectedFilters}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const stringElement = filterBar.querySelector('.search-result-string');
+		const stringElement = filterBar.querySelector(
+			'.search-result-string',
+		);
 		const stringText = stringElement?.textContent;
-		expect(stringText).toContain('123456789 Listings match your filters');
+		expect(stringText).toContain(
+			'123456789 Listings match your filters',
+		);
 	});
 
 	it('should apply the singluar resultCount prop when filters applied', () => {
@@ -120,11 +135,13 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={testSelectedFilters}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const stringElement = filterBar.querySelector('.search-result-string');
+		const stringElement = filterBar.querySelector(
+			'.search-result-string',
+		);
 		const stringText = stringElement?.textContent;
 		expect(stringText).toContain('1 Listing matches your filters');
 	});
@@ -137,13 +154,15 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={testSelectedFilters}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const badgeElement = filterBar.querySelector('.selected-filters-count-badge');
-    const badgeText = badgeElement?.textContent;
+		const badgeElement = filterBar.querySelector(
+			'.selected-filters-count-badge',
+		);
+		const badgeText = badgeElement?.textContent;
 		expect(badgeText).toBe('2');
-  });
+	});
 
 	it('renders the correct number of FilterTags', () => {
 		render(
@@ -152,12 +171,12 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={testSelectedFilters}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 
-    expect(screen.getByText('Test Label 1')).toBeInTheDocument();
-    expect(screen.getByText('Test Label 2')).toBeInTheDocument();
-  });
+		expect(screen.getByText('Test Label 1')).toBeInTheDocument();
+		expect(screen.getByText('Test Label 2')).toBeInTheDocument();
+	});
 
 	it('renders no FilterTags when nothing selected', () => {
 		render(
@@ -166,12 +185,16 @@ describe('FilterBar', () => {
 				pageType='listings'
 				selectedFilters={[]}
 				setSelectedFilters={mockSetSelectedFilters}
-			/>
+			/>,
 		);
 
-    expect(screen.queryByText('Test Label 1')).not.toBeInTheDocument();
-    expect(screen.queryByText('Test Label 2')).not.toBeInTheDocument();
-  });
+		expect(
+			screen.queryByText('Test Label 1'),
+		).not.toBeInTheDocument();
+		expect(
+			screen.queryByText('Test Label 2'),
+		).not.toBeInTheDocument();
+	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
@@ -180,7 +203,7 @@ describe('FilterBar', () => {
 				resultCount={1}
 				selectedFilters={[]}
 				setSelectedFilters={jest.fn()}
-			/>
+			/>,
 		);
 		const results = await axe(container);
 

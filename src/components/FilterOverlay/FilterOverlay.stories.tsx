@@ -12,7 +12,8 @@ export default {
 
 const Template: StoryFn<typeof FilterOverlay> = (args) => {
 	const { children } = { ...args };
-	const [filterOverlayOpen, setFilterOverlayOpen] = useState<boolean>(false);
+	const [filterOverlayOpen, setFilterOverlayOpen] =
+		useState<boolean>(false);
 	return (
 		<>
 			<div
