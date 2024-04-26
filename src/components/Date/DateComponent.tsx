@@ -87,7 +87,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 				);
 				size = 'md';
 			}
-			if (!isValidFormat) {
+			if (!isValidFormat && !!format) {
 				/* eslint-disable-next-line no-console */
 				console.error(
 					`Date component: The date format "${format}" is not valid.`,
