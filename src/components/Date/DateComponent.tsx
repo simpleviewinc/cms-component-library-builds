@@ -55,6 +55,13 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		const variantClass = DateStyleVariants[variant];
 		let size = sizeVariant;
 
+		let isValidFormat = true;
+		try {
+			formatDate(new Date(), format);
+		} catch (err) {
+			isValidFormat = false;
+		}
+
 		let isValidDate = true;
 		try {
 			formatISO(new Date(dateString));
@@ -66,7 +73,7 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 			if (variant === 'stickerVertical' && sizeVariant === 'md') {
 				/* eslint-disable-next-line no-console */
 				console.warn(
-					`This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
+					`Date component: This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
 				);
 				size = 'sm';
 			}
@@ -76,14 +83,20 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 			) {
 				/* eslint-disable-next-line no-console */
 				console.warn(
-					`This variant does not support the sizeVariant 'lg'. The sizeVariant will be set to 'md' instead.`,
+					`Date component: This variant does not support the sizeVariant 'lg'. The sizeVariant will be set to 'md' instead.`,
 				);
 				size = 'md';
+			}
+			if (!isValidFormat) {
+				/* eslint-disable-next-line no-console */
+				console.error(
+					`Date component: The date format "${format}" is not valid.`,
+				);
 			}
 			if (!isValidDate) {
 				/* eslint-disable-next-line no-console */
 				console.error(
-					`The date ${dateString} is not a valid ISO 8601 date.`,
+					`Date component: The date "${dateString}" is not a valid ISO 8601 date.`,
 				);
 			}
 		}
@@ -148,7 +161,10 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 							</span>
 						</>
 					) : (
-						formatDate(date, format)
+						formatDate(
+							date,
+							isValidFormat ? format : 'MMM d, yyyy',
+						)
 					)}
 				</time>
 			</ErrorBoundary>
