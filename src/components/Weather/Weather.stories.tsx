@@ -1,6 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Weather, { type WeatherProps } from './Weather';
+import { weather } from '../../utils/test-data';
 
 export default {
 	title: 'Widgets/Weather',
@@ -14,4 +15,10 @@ const Template: StoryFn<typeof Weather> = (
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	currentWeather: weather.data.current,
+	link: {
+		url: 'https://www.simpleviewinc.com',
+		target: '_blank',
+	},
+};
