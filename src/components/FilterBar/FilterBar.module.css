@@ -44,7 +44,13 @@
 	flex-shrink: 0;
 }
 
-:where(.filter-bar .default .controls .filter-button-wrapper:has(.selected-filters-count-badge) :global(.btn.btn-secondary).filter-button) {
+:where(
+		.filter-bar
+			.default
+			.controls
+			.filter-button-wrapper:has(.selected-filters-count-badge)
+			:global(.btn.btn-secondary).filter-button
+	) {
 	--bg-color: var(--brand-50);
 }
 
