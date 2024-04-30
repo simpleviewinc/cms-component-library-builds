@@ -41,6 +41,7 @@ const MediaGalleryImageTidbit = forwardRef<
 						className={`${styles['meta-text']} ${styles['icon-text']} ${styles['media-tag']}`}
 					>
 						<Icon
+							className={styles['mg-camera-icon']}
 							name='camera'
 							appearance='regular'
 							iconSize={sizeVariant}

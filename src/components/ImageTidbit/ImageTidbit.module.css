@@ -117,6 +117,12 @@
 	gap: 6px;
 }
 
+:where(.image-tidbit .meta-text.icon-text .time-range-icon),
+:where(.image-tidbit .meta-text.icon-text .mg-camera-icon),
+:where(.image-tidbit .meta-text.icon-text .trail-icon) {
+	flex-shrink: 0;
+}
+
 :where(.image-tidbit.navItem .title-wrapper) {
 	display: flex;
 	align-items: center;

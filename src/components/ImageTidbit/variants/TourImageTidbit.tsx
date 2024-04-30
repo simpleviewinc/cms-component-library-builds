@@ -39,6 +39,7 @@ const TourImageTidbit = forwardRef<
 					className={`${styles['meta-text']} ${styles['icon-text']} ${styles['time-range']}`}
 				>
 					<Icon
+						className={styles['time-range-icon']}
 						appearance='regular'
 						iconSize='sm'
 						name='clock'

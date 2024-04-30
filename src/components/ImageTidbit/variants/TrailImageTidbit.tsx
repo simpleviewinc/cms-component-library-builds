@@ -39,6 +39,7 @@ const TrailImageTidbit = forwardRef<
 					className={`${styles['meta-text']} ${styles['icon-text']} ${styles.distance}`}
 				>
 					<Icon
+						className={styles['trail-icon']}
 						name='person-hiking'
 						iconSize='sm'
 						widthType='fixed'
