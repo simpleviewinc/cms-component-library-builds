@@ -104,7 +104,9 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// The month we're currently displaying in the calendar
 		const calDateInit = new Date(
-			startDate || new Date().toISOString().split('T')[0],
+			`${
+				startDate || new Date().toISOString().split('T')[0]
+			}T00:00:00`,
 		);
 		const calDateInitStr = new Date(
 			calDateInit.getFullYear(),
