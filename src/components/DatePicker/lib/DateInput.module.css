@@ -30,9 +30,11 @@
 /* Small */
 :where(.date-input.sm) {
 	width: 148px;
+	max-width: 100%;
 }
 
 /* Large */
 :where(.date-input.lg) {
 	width: 198px;
+	max-width: 100%;
 }
