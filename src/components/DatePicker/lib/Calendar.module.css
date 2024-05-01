@@ -30,6 +30,10 @@
 	color: var(--gray-600);
 }
 
+:where(.calendar .header button :global(.icon)) {
+	flex-shrink: 0;
+}
+
 :where(.calendar .grid),
 :where(.calendar .grid .rowgroup) {
 	display: flex;
