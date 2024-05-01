@@ -74,8 +74,9 @@ const FilterBarDefault = forwardRef<
 
 	const [searchFilterValue, setSearchFilterValue] =
 		useState<string>('');
-	const [badgeCountValue, setBadgeCountValue] =
-		useState<number | undefined>(selectedFilters.length);
+	const [badgeCountValue, setBadgeCountValue] = useState<
+		number | undefined
+	>(selectedFilters.length);
 
 	const handleSearchInputChange = (
 		event: React.ChangeEvent<HTMLInputElement>,
@@ -150,7 +151,7 @@ const FilterBarDefault = forwardRef<
 			.toLowerCase()} match`;
 	};
 
-	useEffect(()=>{
+	useEffect(() => {
 		if (selectedFilters.length > 0) {
 			setBadgeCountValue(selectedFilters.length);
 		} else {
@@ -170,7 +171,11 @@ const FilterBarDefault = forwardRef<
 						<Button
 							className={styles['filter-button']}
 							onClick={() => setFilterOverlayOpen(true)}
-							aria-label={`Open Filter Modal. ${selectedFilters.length > 0 ? `${selectedFilters.length} filters selected` : 'No filters selected'}`}
+							aria-label={`Open Filter Modal. ${
+								selectedFilters.length > 0
+									? `${selectedFilters.length} filters selected`
+									: 'No filters selected'
+							}`}
 							tabIndex={0}
 							onKeyDown={(event) =>
 								(event.key === 'Enter' ||
@@ -196,7 +201,7 @@ const FilterBarDefault = forwardRef<
 							>
 								No filters selected
 							</span>
-						) }
+						)}
 						{selectedFilters.length >= 1 && (
 							<span
 								aria-live='polite'
