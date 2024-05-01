@@ -1,5 +1,6 @@
 :where(.date-input) {
 	color: var(--gray-900);
+	-webkit-text-fill-color: var(--gray-900);
 	text-overflow: ellipsis;
 	font-family: var(--font-brand-body);
 	font-size: var(--font-size-text-md);
@@ -11,14 +12,6 @@
 	border: 1px solid var(--gray-300);
 	height: 40px;
 	padding: 10px 14px;
-}
-
-:where(.date-input)::-webkit-datetime-edit-year-field,
-:where(.date-input)::-webkit-datetime-edit-month-field,
-:where(.date-input)::-webkit-datetime-edit-day-field,
-:where(.date-input)::-webkit-datetime-edit-text,
-:where(.date-input)::-webkit-datetime-edit {
-	color: var(--gray-900);
 }
 
 :where(.date-input)::-webkit-inner-spin-button,
