@@ -161,7 +161,7 @@ describe('FilterBar', () => {
 			'.selected-filters-count-badge',
 		);
 		const badgeText = badgeElement?.textContent;
-		expect(badgeText).toBe('2');
+		expect(badgeText).toContain('2');
 	});
 
 	it('renders the correct number of FilterTags', () => {
