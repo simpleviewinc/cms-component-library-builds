@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Button from '../Button';
@@ -74,6 +74,8 @@ const FilterBarDefault = forwardRef<
 
 	const [searchFilterValue, setSearchFilterValue] =
 		useState<string>('');
+	const [badgeCountValue, setBadgeCountValue] =
+		useState<number | undefined>(selectedFilters.length);
 
 	const handleSearchInputChange = (
 		event: React.ChangeEvent<HTMLInputElement>,
@@ -148,6 +150,14 @@ const FilterBarDefault = forwardRef<
 			.toLowerCase()} match`;
 	};
 
+	useEffect(()=>{
+		if (selectedFilters.length > 0) {
+			setBadgeCountValue(selectedFilters.length);
+		} else {
+			setBadgeCountValue(undefined);
+		}
+	}, [selectedFilters]);
+
 	return (
 		<div
 			ref={ref}
@@ -160,7 +170,7 @@ const FilterBarDefault = forwardRef<
 						<Button
 							className={styles['filter-button']}
 							onClick={() => setFilterOverlayOpen(true)}
-							aria-label='Open Filter Modal'
+							aria-label={`Open Filter Modal. ${selectedFilters.length > 0 ? `${selectedFilters.length} filters selected` : 'No filters selected'}`}
 							tabIndex={0}
 							onKeyDown={(event) =>
 								(event.key === 'Enter' ||
@@ -177,15 +187,31 @@ const FilterBarDefault = forwardRef<
 						>
 							Filters
 						</Button>
+						{selectedFilters.length < 1 && (
+							<span
+								className='sr-only'
+								aria-live='polite'
+								aria-relevant='all'
+								aria-atomic
+							>
+								No filters selected
+							</span>
+						) }
 						{selectedFilters.length >= 1 && (
 							<span
+								aria-live='polite'
+								aria-relevant='all'
+								aria-atomic
 								className={
 									styles[
 										'selected-filters-count-badge'
 									]
 								}
 							>
-								{selectedFilters.length}
+								{badgeCountValue}
+								<span className='sr-only'>
+									filters selected
+								</span>
 							</span>
 						)}
 					</div>
