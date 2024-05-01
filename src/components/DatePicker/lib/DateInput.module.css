@@ -13,6 +13,14 @@
 	padding: 10px 14px;
 }
 
+:where(.date-input)::-webkit-datetime-edit-year-field,
+:where(.date-input)::-webkit-datetime-edit-month-field,
+:where(.date-input)::-webkit-datetime-edit-day-field,
+:where(.date-input)::-webkit-datetime-edit-text,
+:where(.date-input)::-webkit-datetime-edit {
+	color: var(--gray-900);
+}
+
 :where(.date-input)::-webkit-inner-spin-button,
 :where(.date-input)::-webkit-calendar-picker-indicator {
 	display: none;
