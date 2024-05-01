@@ -40,6 +40,7 @@
 	height: 100px;
 	z-index: var(--layer-4);
 	pointer-events: none;
+	flex-shrink: 0;
 }
 
 :where(.image-tidbit.md .image-wrapper) {
