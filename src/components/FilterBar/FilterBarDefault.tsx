@@ -55,7 +55,11 @@ const FilterBarDefault = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['default', selectedFilters.length > 0 ? 'active-filters' : '', ...className.trim().split(' ')],
+		classes: [
+			'default',
+			selectedFilters.length > 0 ? 'active-filters' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	let resultCount = Math.floor(count);

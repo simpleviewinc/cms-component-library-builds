@@ -59,12 +59,12 @@
 
 @media (hover: hover) {
 	:where(
-		.filter-bar
-			.default.active-filters
-			.controls
-			.filter-button-wrapper
-			:global(.btn.btn-secondary-gray).filter-button:hover
-	) {
+			.filter-bar
+				.default.active-filters
+				.controls
+				.filter-button-wrapper
+				:global(.btn.btn-secondary-gray).filter-button:hover
+		) {
 		--bg-color: var(--gray-100);
 		--text-color: var(--gray-800);
 		border: 1px solid var(--gray-300);
