@@ -37,6 +37,9 @@ export * from './Cover';
 export { default as Date } from './Date';
 export * from './Date';
 
+export { default as DatePicker } from './DatePicker';
+export * from './DatePicker';
+
 export { default as DateRange } from './DateRange';
 export * from './DateRange';
 
@@ -66,6 +69,9 @@ export * from './IconTile';
 
 export { default as Image } from './Image';
 export * from './Image';
+
+export { default as ImageTidbit } from './ImageTidbit';
+export * from './ImageTidbit';
 
 export { default as InputToggle } from './InputToggle';
 export * from './InputToggle';

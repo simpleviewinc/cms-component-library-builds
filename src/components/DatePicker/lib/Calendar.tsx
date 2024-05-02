@@ -1,11 +1,11 @@
 import React, { forwardRef } from 'react';
 
-import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
+import ErrorBoundary from '../../ErrorBoundary';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import styles from './Calendar.module.css';
 import DateButton from './DateButton';
-import Icon from '../Icon';
+import Icon from '../../Icon';
 import {
 	getOrValidateLocale,
 	useCalendar,
@@ -15,7 +15,7 @@ import {
 	useHandleDateSelection,
 	useKeyboardEvents,
 	useWeekdayNames,
-} from './lib';
+} from '.';
 
 export type CalendarProps = {
 	/**
@@ -104,7 +104,10 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 
 		// The month we're currently displaying in the calendar
 		const calDateInit = new Date(
-			startDate || new Date().toISOString().split('T')[0],
+			`${
+				startDate?.split('T')?.[0] ||
+				new Date().toISOString().split('T')[0]
+			}T00:00:00`,
 		);
 		const calDateInitStr = new Date(
 			calDateInit.getFullYear(),
@@ -205,6 +208,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			calendarRef,
 			calendarDate,
 			setCalendarDate,
+			startDate,
+			endDate,
 		});
 
 		// Calendar navigation
@@ -229,7 +234,6 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 			setEndDate,
 			startDateTime,
 			endDateTime,
-			setFocusedDate,
 		});
 
 		return (
