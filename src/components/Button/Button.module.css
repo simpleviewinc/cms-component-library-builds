@@ -36,7 +36,7 @@
 	height: var(--icon-btn-size);
 }
 
-:where(.btn, .link) span {
+:where(.btn, .link) > span {
 	text-decoration: var(--text-decoration-link, inherit);
 	line-height: inherit;
 	font-size: inherit;
