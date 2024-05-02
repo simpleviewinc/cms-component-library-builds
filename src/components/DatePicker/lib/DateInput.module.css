@@ -1,6 +1,5 @@
 :where(.date-input) {
 	color: var(--gray-900);
-	-webkit-text-fill-color: var(--gray-900);
 	text-overflow: ellipsis;
 	font-family: var(--font-brand-body);
 	font-size: var(--font-size-text-md);
@@ -14,10 +13,21 @@
 	padding: 10px 14px;
 }
 
+/* Hide the calendar icon on the input */
 :where(.date-input)::-webkit-inner-spin-button,
 :where(.date-input)::-webkit-calendar-picker-indicator {
 	display: none;
 	-webkit-appearance: none;
+}
+
+/* Safari jank */
+@supports (background: -webkit-named-image(i)) {
+	:where(.date-input) {
+		-webkit-text-fill-color: var(--gray-400);
+	}
+	:where(.date-input.filled):valid {
+		-webkit-text-fill-color: var(--gray-900);
+	}
 }
 
 /* Small */

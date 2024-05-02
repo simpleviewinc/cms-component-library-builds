@@ -61,6 +61,7 @@ const DateInput = forwardRef<HTMLInputElement, DateInputProps>(
 			classes: [
 				'date-input',
 				size,
+				date ? 'filled' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
