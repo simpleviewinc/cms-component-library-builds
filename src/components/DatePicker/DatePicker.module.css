@@ -1,0 +1,13 @@
+:where(.date-picker .text-inputs) {
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	align-items: center;
+	width: 320px;
+	max-width: 100%;
+	margin-bottom: 20px;
+}
+
+:where(.date-picker.lg .text-inputs) {
+	width: 420px;
+}

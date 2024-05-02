@@ -13,18 +13,31 @@
 	padding: 10px 14px;
 }
 
+/* Hide the calendar icon on the input */
 :where(.date-input)::-webkit-inner-spin-button,
 :where(.date-input)::-webkit-calendar-picker-indicator {
 	display: none;
 	-webkit-appearance: none;
 }
 
+/* Safari jank */
+@supports (background: -webkit-named-image(i)) {
+	:where(.date-input) {
+		-webkit-text-fill-color: var(--gray-400);
+	}
+	:where(.date-input.filled):valid {
+		-webkit-text-fill-color: var(--gray-900);
+	}
+}
+
 /* Small */
 :where(.date-input.sm) {
 	width: 148px;
+	max-width: 100%;
 }
 
 /* Large */
 :where(.date-input.lg) {
 	width: 198px;
+	max-width: 100%;
 }

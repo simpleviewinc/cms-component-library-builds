@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import styles from './DateButton.module.css';
 
 export type DateButtonProps = {

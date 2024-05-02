@@ -7,6 +7,15 @@ export type FollowLastChangedDateProps = {
 	setCalendarDate: React.Dispatch<React.SetStateAction<Date>>;
 };
 
+function fixDateTime(date?: Date): Date | undefined {
+	if (!date) return undefined;
+	try {
+		return new Date(`${date.toISOString().split('T')[0]}T00:00:00`);
+	} catch (_e) {
+		return undefined;
+	}
+}
+
 export default function useFollowLastChangedDate({
 	startDate,
 	endDate,
@@ -24,7 +33,9 @@ export default function useFollowLastChangedDate({
 			return;
 		}
 
-		let newCalendarDate = new Date(startDate || endDate || '');
+		let newCalendarDate: Date | undefined = new Date(
+			startDate || endDate || '',
+		);
 
 		if (!!startDate && prevStartDate.current !== startDate) {
 			newCalendarDate = new Date(startDate);
@@ -36,9 +47,10 @@ export default function useFollowLastChangedDate({
 			newCalendarDate.getMonth() !== calendarDate.getMonth() ||
 			newCalendarDate.getFullYear() !== calendarDate.getFullYear()
 		) {
-			setCalendarDate(
-				new Date(newCalendarDate.toISOString().split('T')[0]),
-			);
+			newCalendarDate = fixDateTime(newCalendarDate);
+			if (newCalendarDate) {
+				setCalendarDate(newCalendarDate);
+			}
 		}
 
 		prevStartDate.current = startDate;

@@ -14,13 +14,15 @@ export default function useWeekdayNames(
 	React.useEffect(() => {
 		setWeekdayNames(
 			Array.from(Array(7).keys()).map((i) => {
+				const now = new Date();
+				now.setDate(now.getDate() - (now.getDay() - i));
 				return {
-					short: new Date(
-						Date.UTC(2017, 0, 2 + i),
-					).toLocaleString(locale, { weekday: 'short' }),
-					long: new Date(
-						Date.UTC(2017, 0, 2 + i),
-					).toLocaleString(locale, { weekday: 'long' }),
+					short: now.toLocaleString(locale, {
+						weekday: 'short',
+					}),
+					long: now.toLocaleString(locale, {
+						weekday: 'long',
+					}),
 				};
 			}),
 		);

@@ -1,20 +1,21 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import Calendar, { type CalendarProps } from './Calendar';
+import DatePicker, { type DatePickerProps } from './DatePicker';
 
 export default {
-	title: 'UI Controls/LEO/Date Picker/Calendar',
-	component: Calendar,
-} as Meta<typeof Calendar>;
+	title: 'UI Controls/LEO/Date Picker',
+	component: DatePicker,
+} as Meta<typeof DatePicker>;
 
-const Template: StoryFn<typeof Calendar> = ({
-	size,
+// @ts-expect-error Storybook date only works as a number not a string
+const Template: StoryFn<typeof DatePicker> = ({
 	startDate: startDateArg,
 	endDate: endDateArg,
-	locale,
-	firstDayOfWeek,
-	defaultTime,
-}: CalendarProps) => {
+	...args
+}: Omit<DatePickerProps, 'startDate' | 'endDate'> & {
+	startDate?: number;
+	endDate?: number;
+}) => {
 	const [startDate, setStartDate] = React.useState<
 		string | undefined
 	>(startDateArg ? new Date(startDateArg).toISOString() : undefined);
@@ -35,47 +36,35 @@ const Template: StoryFn<typeof Calendar> = ({
 			endDateArg ? new Date(endDateArg).toISOString() : undefined,
 		);
 	}, [endDateArg]);
-
 	return (
-		<>
-			<Calendar
-				size={size}
-				startDate={startDate}
-				endDate={endDate}
-				setStartDate={setStartDate}
-				setEndDate={setEndDate}
-				locale={locale}
-				firstDayOfWeek={firstDayOfWeek}
-				defaultTime={defaultTime}
-			/>
-			<br />
-			<br />
-			<p>
-				Start Date:{' '}
-				<code>
-					{typeof startDate === 'undefined'
-						? 'undefined'
-						: startDate}
-				</code>
-			</p>
-			<p>
-				End Date:{' '}
-				<code>
-					{typeof endDate === 'undefined'
-						? 'undefined'
-						: endDate}
-				</code>
-			</p>
-		</>
+		<DatePicker
+			startDate={startDate}
+			endDate={endDate}
+			setStartDate={setStartDate}
+			setEndDate={setEndDate}
+			{...args}
+		/>
 	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	size: 'sm',
-	firstDayOfWeek: 1,
+	firstDayOfWeek: 'Monday',
 };
 Default.argTypes = {
+	startDate: {
+		control: 'date',
+		type: {
+			name: 'number',
+		},
+	},
+	endDate: {
+		control: 'date',
+		type: {
+			name: 'number',
+		},
+	},
 	setStartDate: {
 		control: 'function',
 	},

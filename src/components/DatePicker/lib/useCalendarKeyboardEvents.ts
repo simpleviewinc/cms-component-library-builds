@@ -4,6 +4,8 @@ export type KeyboardEventsProps = {
 	calendarRef: React.RefObject<HTMLDivElement>;
 	calendarDate: Date;
 	setCalendarDate: React.Dispatch<React.SetStateAction<Date>>;
+	startDate: string | undefined;
+	endDate: string | undefined;
 };
 
 // Get the first cell in a week
@@ -46,6 +48,8 @@ export default function useKeyboardEvents({
 	calendarRef,
 	calendarDate,
 	setCalendarDate,
+	startDate,
+	endDate,
 }: KeyboardEventsProps) {
 	// Track the focused date
 	const [focusedDate, setFocusedDate] = React.useState<string>(
@@ -187,7 +191,9 @@ export default function useKeyboardEvents({
 				// Update focused date
 				setFocusedDate(newFocusedDate);
 				// Focus the new date
-				focusDateElement(root, newFocusedDate);
+				requestAnimationFrame(() => {
+					focusDateElement(root, newFocusedDate);
+				});
 			}
 		};
 
@@ -197,6 +203,25 @@ export default function useKeyboardEvents({
 			root.removeEventListener('keydown', handleKeyDown);
 		};
 	}, [focusedDate, calendarRef, calendarDate, setCalendarDate]);
+
+	const prevStartDate = React.useRef(startDate);
+	const prevEndDate = React.useRef(endDate);
+	React.useEffect(() => {
+		let newFocusedDate = focusedDate;
+
+		if (startDate && prevStartDate.current !== startDate) {
+			[newFocusedDate] = startDate.split('T');
+		} else if (endDate && prevEndDate.current !== endDate) {
+			[newFocusedDate] = endDate.split('T');
+		}
+
+		if (newFocusedDate !== focusedDate) {
+			setFocusedDate(newFocusedDate);
+		}
+
+		prevStartDate.current = startDate;
+		prevEndDate.current = endDate;
+	}, [startDate, endDate, focusedDate]);
 
 	return {
 		focusedDate,
