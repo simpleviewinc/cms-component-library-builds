@@ -55,7 +55,7 @@ const FilterBarDefault = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['default', ...className.trim().split(' ')],
+		classes: ['default', selectedFilters.length > 0 ? 'active-filters' : '', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	let resultCount = Math.floor(count);
@@ -183,11 +183,7 @@ const FilterBarDefault = forwardRef<
 								setFilterOverlayOpen(true)
 							}
 							size='large'
-							variant={
-								selectedFilters.length > 0
-									? 'secondary'
-									: 'secondaryGray'
-							}
+							variant='secondaryGray'
 							endIcon={{ name: 'sliders-simple' }}
 						>
 							Filters

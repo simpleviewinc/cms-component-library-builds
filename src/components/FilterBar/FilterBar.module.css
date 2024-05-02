@@ -46,12 +46,29 @@
 
 :where(
 		.filter-bar
-			.default
+			.default.active-filters
 			.controls
-			.filter-button-wrapper:has(.selected-filters-count-badge)
-			:global(.btn.btn-secondary).filter-button
+			.filter-button-wrapper
+			:global(.btn.btn-secondary-gray).filter-button
 	) {
 	--bg-color: var(--brand-50);
+	--bg-color-hover: var(--gray-400);
+	--text-color: var(--brand-700);
+	border: 1px solid var(--brand-400);
+}
+
+@media (hover: hover) {
+	:where(
+		.filter-bar
+			.default.active-filters
+			.controls
+			.filter-button-wrapper
+			:global(.btn.btn-secondary-gray).filter-button:hover
+	) {
+		--bg-color: var(--gray-100);
+		--text-color: var(--gray-800);
+		border: 1px solid var(--gray-300);
+	}
 }
 
 :where(.filter-bar .default .controls .selected-filters-count-badge) {
