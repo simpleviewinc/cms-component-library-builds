@@ -14,9 +14,7 @@ jest.mock('react', () => ({
 
 describe('FilterOverlay', () => {
 	const Demo = ({ children }: SVComponentWithChildren) => {
-		const [lightBoxOpen, setLightBoxOpen] = useState<
-			boolean | boolean[]
-		>(false);
+		const [overlayOpen, setOverlayOpen] = useState<boolean>(false);
 		return (
 			<>
 				<div
@@ -39,13 +37,13 @@ describe('FilterOverlay', () => {
 							zIndex: '5',
 						}}
 						data-testid='filter-btn'
-						onClick={() => setLightBoxOpen(true)}
+						onClick={() => setOverlayOpen(true)}
 					/>
 					{children}
 				</div>
 				<FilterOverlay
-					isOpen={lightBoxOpen}
-					setIsOpen={setLightBoxOpen}
+					isOpen={overlayOpen}
+					setIsOpen={setOverlayOpen}
 					data-testid='filter-pane'
 				>
 					{children}
