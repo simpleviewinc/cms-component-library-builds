@@ -1,18 +1,22 @@
 import React, { forwardRef, useEffect, useState } from 'react';
-import { getClasses } from '../../lib/componentLib';
-import { SVComponentWithChildren } from '../../types/shared';
-import * as DataTypes from '../../types/data-types';
-import { WrapLink } from '../Link';
-import ListingMedia from '../ListingMedia';
-import { Text } from '../Text';
+import { getClasses } from '../../../lib/componentLib';
+import { SVComponentWithChildren, HeadingType } from '../../../types/shared';
+import * as DataTypes from '../../../types/data-types';
+import { WrapLink } from '../../Link';
+import ListingMedia from '../../ListingMedia';
+import { Text } from '../../Text';
 import styles from './LEOSlideLayout.module.css';
-import ErrorBoundary from '../ErrorBoundary';
+import ErrorBoundary from '../../ErrorBoundary';
 
 export type LEOSlideLayoutProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
 	 */
 	data: DataTypes.DataType;
+	/**
+	 * Determines the heading tag in the Slide's title.
+	 */
+	heading: HeadingType;
 	/**
 	 * Tuple to set the aspect ratio, `[width, height]`
 	 */
@@ -29,16 +33,15 @@ export type LEOSlideLayoutProps = {
 	 * A sticker, such as a date or difficulty, that sits above the children in the large variant and shifts it's placement higher when in small variant or when the large variant viewport has a mobile viewport.
 	 */
 	stickerContent?: React.ReactNode;
-	/**
-	 * An option to set/override the size of the Slide. Small is column format, large is row format. Large will shift to share the small format when the viewport is mobile. Small will override the Large variant on desktop views.
-	 */
-	sizeVariant?: 'sm' | 'lg';
-	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
+
+export type LEOSlideMapLayoutProps = {
+	pageLayoutType?: 'map' | 'default';
+	onMapButtonClickHandler?: React.Dispatch<
+		React.SetStateAction<string>
+	>;
+} & LEOSlideLayoutProps;
 
 /**
  * The `LEOSlideLayout` component handles the layout of the LEO Slides.
@@ -47,11 +50,11 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function LEOSlideLayout(
 		{
 			data,
-			imageAspectRatio,
-			sizeVariant = 'lg',
+			imageAspectRatio = [332, 230],
 			contentLeft,
 			contentRight,
 			stickerContent,
+			heading,
 			className = '',
 			children,
 			...otherProps
@@ -61,13 +64,15 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 		const classes = getClasses({
 			classes: [
 				'leo-slide',
-				sizeVariant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
 		const [currentAspectRatio, setCurrentAspectRatio] =
 			useState(imageAspectRatio);
+		const [isFirstLoad, setIsFirstLoad] =
+			useState(true);
+
 		useEffect(() => {
 			function handleResize() {
 				if (
@@ -79,11 +84,18 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 					setCurrentAspectRatio(imageAspectRatio);
 				}
 			}
-			window.addEventListener('resize', handleResize);
+			function handleInitialLoad() {
+        if (isFirstLoad) {
+            handleResize();
+            setIsFirstLoad(false);
+        }
+			}
+			handleInitialLoad();
 
+			window.addEventListener('resize', handleResize);
 			return () =>
 				window.removeEventListener('resize', handleResize);
-		}, [imageAspectRatio]);
+		}, [imageAspectRatio, isFirstLoad]);
 
 		return (
 			<ErrorBoundary name='LEO Slide'>
@@ -104,7 +116,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 								link={data.link}
 							>
 								<Text
-									as='h4'
+									as={`h${heading}`}
 									className={styles.title}
 								>
 									{data.title}
@@ -138,6 +150,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 									},
 								]
 							}
+							favBtnPadding={16}
 							link={data.link}
 							hasTripBuilder={data.hasTripBuilder}
 							aspectRatio={currentAspectRatio}

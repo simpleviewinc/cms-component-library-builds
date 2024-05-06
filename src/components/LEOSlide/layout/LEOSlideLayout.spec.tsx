@@ -2,8 +2,8 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import * as testData from '../../utils/test-data';
-import DateComponent from '../Date';
+import * as testData from '../../../utils/test-data';
+import DateComponent from '../../Date';
 import LEOSlideLayout from './LEOSlideLayout';
 
 expect.extend(toHaveNoViolations);
@@ -103,7 +103,7 @@ describe('LEO Slide', () => {
 					hasTripBuilder: true,
 					media: imageAssets,
 				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={3}
 				data-testid='test-slide'
 			>
 				{LEOChildren}
@@ -129,7 +129,7 @@ describe('LEO Slide', () => {
 					hasTripBuilder: true,
 					media: imageAssets,
 				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={3}
 				data-testid='test-slide'
 				stickerContent={stickerContent}
 			>
@@ -150,7 +150,7 @@ describe('LEO Slide', () => {
 					hasTripBuilder: true,
 					media: imageAssets,
 				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={3}
 				data-testid='test-slide'
 				contentLeft={leftContent}
 			>
@@ -171,7 +171,7 @@ describe('LEO Slide', () => {
 					hasTripBuilder: true,
 					media: imageAssets,
 				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={3}
 				data-testid='test-slide'
 			>
 				{LEOChildren}
@@ -193,36 +193,6 @@ describe('LEO Slide', () => {
 		expect(multipleImageAssetsCount).toEqual(totalSlides);
 	});
 
-	it('should apply the size variant prop', () => {
-		const variants: ('sm' | 'lg')[] = ['sm', 'lg'];
-		render(
-			<>
-				{variants.map((variant) => (
-					<LEOSlideLayout
-						key={variant}
-						data={{
-							...testData.accommodation,
-							hasTripBuilder: true,
-							media: imageAssets,
-						}}
-						sizeVariant={variant}
-						listingsCategoryMap={
-							testData.listingsCategoryMap
-						}
-						data-testid={variant}
-					>
-						{LEOChildren}
-					</LEOSlideLayout>
-				))}
-			</>,
-		);
-
-		variants.forEach((variant) => {
-			const slide = screen.getByTestId(variant);
-			expect(slide).toHaveClass(variant);
-		});
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlideLayout
@@ -231,7 +201,7 @@ describe('LEO Slide', () => {
 					hasTripBuilder: true,
 					media: imageAssets,
 				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={3}
 				data-testid='test-card'
 			>
 				{LEOChildren}

@@ -82,6 +82,9 @@ export * from './Intro';
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
 
+export { default as LEOSlide } from './LEOSlide';
+export * from './LEOSlide';
+
 export { default as Lightbox } from './Lightbox';
 export * from './Lightbox';
 
