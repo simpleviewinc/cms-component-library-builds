@@ -2,6 +2,7 @@
 	--color: var(--brand-300);
 	display: inline-flex;
 	justify-content: center;
+	flex-flow: row nowrap;
 	align-items: center;
 	gap: 6px;
 }
@@ -18,11 +19,7 @@
 	color: var(--color);
 }
 
-:where(.weather a),
-:where(.weather a):visited,
-:where(.weather a):hover,
-:where(.weather a):active,
-:where(.weather a):focus {
+:where(.weather a):active span {
 	color: var(--color);
 	text-decoration: none;
 }

@@ -3,9 +3,10 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Weather.module.css';
 import { WeatherAPIResponseDay } from '../../types/weather';
 import { LinkAsset, WrapLink } from '../Link';
+
+import styles from './Weather.module.css';
 
 export type WeatherProps = {
 	/**
@@ -37,6 +38,7 @@ const Weather = forwardRef<HTMLDivElement, WeatherProps>(
 				typeof process !== 'undefined' &&
 				process?.env?.NODE_ENV !== 'production'
 			) {
+				/* eslint-disable-next-line no-console */
 				console.error('Weather: No weather data provided');
 			}
 			return null;
