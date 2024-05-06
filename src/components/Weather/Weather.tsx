@@ -54,7 +54,6 @@ const Weather = forwardRef<HTMLDivElement, WeatherProps>(
 					<WrapLink
 						className={styles.inner}
 						link={link}
-						aria-label={`Weather, currently ${currentWeather?.condition?.text} ${currentWeather?.temp}°`}
 					>
 						<img
 							className={styles.icon}
@@ -62,11 +61,14 @@ const Weather = forwardRef<HTMLDivElement, WeatherProps>(
 							alt=''
 							aria-hidden='true'
 						/>
-						<span
-							aria-hidden='true'
-							className={styles.text}
-						>
+						<span className={styles.text}>
+							<span className='sr-only'>
+								Weather, currently{' '}
+							</span>
 							{currentWeather?.temp}°
+							<span className='sr-only'>
+								, {currentWeather?.condition?.text}
+							</span>
 						</span>
 					</WrapLink>
 				</div>
