@@ -9,7 +9,7 @@ import styles from './slide.module.css';
 expect.extend(toHaveNoViolations);
 
 describe('LEO Slide', () => {
-  it('renders attraction data', () => {
+	it('renders attraction data', () => {
 		render(
 			<LEOSlide
 				data={testData.attraction}
@@ -33,7 +33,7 @@ describe('LEO Slide', () => {
 		expect(hasRating).toBeTruthy();
 	});
 
-  it('renders accommodation data', () => {
+	it('renders accommodation data', () => {
 		render(
 			<LEOSlide
 				data={{
@@ -45,7 +45,7 @@ describe('LEO Slide', () => {
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -61,7 +61,7 @@ describe('LEO Slide', () => {
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -77,7 +77,7 @@ describe('LEO Slide', () => {
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -92,8 +92,8 @@ describe('LEO Slide', () => {
 				data-testid='test-slide'
 			/>,
 		);
-    const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		const slide = screen.getByTestId('test-slide');
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -101,15 +101,15 @@ describe('LEO Slide', () => {
 		render(
 			<LEOSlide
 				data={{
-          ...testData.trail,
-          hasTripBuilder: true,
-        }}
+					...testData.trail,
+					hasTripBuilder: true,
+				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
 			/>,
 		);
-    const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		const slide = screen.getByTestId('test-slide');
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -124,8 +124,8 @@ describe('LEO Slide', () => {
 				data-testid='test-slide'
 			/>,
 		);
-    const slide = screen.getByTestId('test-slide');
-    // additional tests here - layout inlcudes some tests
+		const slide = screen.getByTestId('test-slide');
+		// additional tests here - layout inlcudes some tests
 		expect(slide).toBeInTheDocument();
 	});
 
@@ -140,21 +140,20 @@ describe('LEO Slide', () => {
 		);
 		const slide = screen.getByTestId('test-slide');
 		const titleIsH3 =
-			slide.querySelector(`.${styles.title}`)
-				?.tagName === 'H3';
+			slide.querySelector(`.${styles.title}`)?.tagName === 'H3';
 
 		expect(titleIsH3).toBeTruthy();
 	});
 
 	it('renders map button', () => {
-    const mockSetId = jest.fn();
+		const mockSetId = jest.fn();
 		render(
 			<LEOSlide
 				data={testData.attraction}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-slide'
-        pageLayoutType='map'
-        onMapButtonClickHandler={mockSetId}
+				pageLayoutType='map'
+				onMapButtonClickHandler={mockSetId}
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
@@ -175,7 +174,9 @@ describe('LEO Slide', () => {
 							hasTripBuilder: true,
 						}}
 						sizeVariant={variant}
-						listingsCategoryMap={testData.listingsCategoryMap}
+						listingsCategoryMap={
+							testData.listingsCategoryMap
+						}
 						heading={3}
 						data-testid={variant}
 					/>

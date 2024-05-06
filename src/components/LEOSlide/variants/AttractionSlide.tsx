@@ -1,6 +1,8 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import LEOSlideLayout, { LEOSlideMapLayoutProps } from '../layout/LEOSlideLayout';
+import LEOSlideLayout, {
+	LEOSlideMapLayoutProps,
+} from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import LEOSlideMapButton from './LEOSlideMapButton';
@@ -22,7 +24,11 @@ const AttractionSlide = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['leo-slide-attraction', 'attraction', ...className.trim().split(' ')],
+		classes: [
+			'leo-slide-attraction',
+			'attraction',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	return (
@@ -51,7 +57,10 @@ const AttractionSlide = forwardRef<
 				/>
 			)}
 			{pageLayoutType === 'map' && onMapButtonClickHandler && (
-				<LEOSlideMapButton slideId={data._id} onMapButtonClickHandler={onMapButtonClickHandler} />
+				<LEOSlideMapButton
+					slideId={data._id}
+					onMapButtonClickHandler={onMapButtonClickHandler}
+				/>
 			)}
 		</LEOSlideLayout>
 	);

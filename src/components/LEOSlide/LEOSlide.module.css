@@ -1,8 +1,8 @@
 :where(.leo-slide .map-button) {
-  z-index: var(--layer-3);
-  width: fit-content;
+	z-index: var(--layer-3);
+	width: fit-content;
 }
 
 :where(.leo-slide .meta-text) {
-  color: var(--gray-600);
+	color: var(--gray-600);
 }

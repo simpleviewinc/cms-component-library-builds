@@ -1,6 +1,9 @@
 import React, { forwardRef, useEffect, useState } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponentWithChildren, HeadingType } from '../../../types/shared';
+import {
+	SVComponentWithChildren,
+	HeadingType,
+} from '../../../types/shared';
 import * as DataTypes from '../../../types/data-types';
 import { WrapLink } from '../../Link';
 import ListingMedia from '../../ListingMedia';
@@ -62,16 +65,12 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'leo-slide',
-				...className.trim().split(' '),
-			],
+			classes: ['leo-slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const [currentAspectRatio, setCurrentAspectRatio] =
 			useState(imageAspectRatio);
-		const [isFirstLoad, setIsFirstLoad] =
-			useState(true);
+		const [isFirstLoad, setIsFirstLoad] = useState(true);
 
 		useEffect(() => {
 			function handleResize() {
@@ -85,10 +84,10 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				}
 			}
 			function handleInitialLoad() {
-        if (isFirstLoad) {
-            handleResize();
-            setIsFirstLoad(false);
-        }
+				if (isFirstLoad) {
+					handleResize();
+					setIsFirstLoad(false);
+				}
 			}
 			handleInitialLoad();
 
