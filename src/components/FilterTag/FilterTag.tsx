@@ -59,7 +59,7 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 		});
 
 		const ariaLabel =
-			args?.['aria-label'] || `Remove filter: "${title}"`;
+			args?.['aria-label'] || `Remove filter "${title}"`;
 		const sanitizedArgs = { ...args };
 		delete sanitizedArgs['aria-label'];
 		const [a11yLabel, setA11lyLabel] = useState<string>('');
