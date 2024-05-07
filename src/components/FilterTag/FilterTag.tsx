@@ -86,8 +86,10 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 					<span
 						className={styles.title}
 						aria-hidden='true'
-						onMouseEnter={() => setA11lyLabel(`${title} filter`)}
-						onMouseLeave={()=> setA11lyLabel('')}
+						onMouseEnter={() =>
+							setA11lyLabel(`${title} filter`)
+						}
+						onMouseLeave={() => setA11lyLabel('')}
 					>
 						<LineClamp maxLine={1}>{title}</LineClamp>
 					</span>
@@ -96,8 +98,10 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 							disabled={disabled}
 							className={styles.button}
 							aria-label={ariaLabel}
-							onMouseEnter={() => setA11lyLabel(`${ariaLabel}`)}
-							onMouseLeave={()=> setA11lyLabel('')}
+							onMouseEnter={() =>
+								setA11lyLabel(`${ariaLabel}`)
+							}
+							onMouseLeave={() => setA11lyLabel('')}
 							{...sanitizedArgs}
 						/>
 						<Icon
