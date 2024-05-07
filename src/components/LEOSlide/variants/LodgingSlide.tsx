@@ -6,10 +6,10 @@ import LEOSlideLayout, {
 import LEOSlideMapButton from './LEOSlideMapButton';
 import styles from '../LEOSlide.module.css';
 
-const AccommodationSlide = forwardRef<
+const LodgingSlide = forwardRef<
 	HTMLDivElement,
 	LEOSlideMapLayoutProps
->(function AccommodationSlide(
+>(function LodgingSlide(
 	{
 		data,
 		heading,
@@ -23,8 +23,8 @@ const AccommodationSlide = forwardRef<
 ) {
 	const classes = getClasses({
 		classes: [
-			'leo-slide-accommodation',
-			'accommodation',
+			'leo-slide-lodging',
+			'lodging',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -49,4 +49,4 @@ const AccommodationSlide = forwardRef<
 	);
 });
 
-export default AccommodationSlide;
+export default LodgingSlide;

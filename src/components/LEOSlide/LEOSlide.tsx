@@ -5,7 +5,7 @@ import {
 } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationSlide from './variants/AccommodationSlide';
+import LodgingSlide from './variants/LodgingSlide';
 import AttractionSlide from './variants/AttractionSlide';
 import EventSlide from './variants/EventSlide';
 import OfferSlide from './variants/OfferSlide';
@@ -98,8 +98,8 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 		switch (dataType) {
 			case 'accommodation':
 				return (
-					<ErrorBoundary name='Accommodation LEO Slide'>
-						<AccommodationSlide
+					<ErrorBoundary name='Lodging LEO Slide'>
+						<LodgingSlide
 							{...sharedProps}
 							{...sharedMapProps}
 						/>

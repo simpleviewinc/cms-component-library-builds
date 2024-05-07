@@ -71,8 +71,8 @@ Attraction.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
-export const Accommodation = Template.bind({});
-Accommodation.args = {
+export const Lodging = Template.bind({});
+Lodging.args = {
 	data: {
 		...testData.accommodation,
 		media: asset,
