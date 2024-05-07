@@ -8,9 +8,7 @@ export default {
 	component: Weather,
 } as Meta<typeof Weather>;
 
-const Template: StoryFn<typeof Weather> = (
-	args: WeatherProps,
-) => {
+const Template: StoryFn<typeof Weather> = (args: WeatherProps) => {
 	return <Weather {...args} />;
 };
 
