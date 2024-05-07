@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -59,9 +59,10 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 		});
 
 		const ariaLabel =
-			args?.['aria-label'] || `Remove filter "${title}"`;
+			args?.['aria-label'] || `Remove filter: "${title}"`;
 		const sanitizedArgs = { ...args };
 		delete sanitizedArgs['aria-label'];
+		const [a11yLabel, setA11lyLabel] = useState<string>('');
 
 		return (
 			<ErrorBoundary name='FilterTag'>
@@ -70,6 +71,13 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 					aria-disabled={disabled}
 					ref={ref}
 				>
+					<span
+						className='sr-only'
+						aria-relevant='all'
+						aria-live='polite'
+					>
+						{a11yLabel}
+					</span>
 					<button
 						className={styles['mobile-button']}
 						aria-label={ariaLabel}
@@ -78,6 +86,8 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 					<span
 						className={styles.title}
 						aria-hidden='true'
+						onMouseEnter={() => setA11lyLabel(`${title} filter`)}
+						onMouseLeave={()=> setA11lyLabel('')}
 					>
 						<LineClamp maxLine={1}>{title}</LineClamp>
 					</span>
@@ -86,6 +96,8 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 							disabled={disabled}
 							className={styles.button}
 							aria-label={ariaLabel}
+							onMouseEnter={() => setA11lyLabel(`${ariaLabel}`)}
+							onMouseLeave={()=> setA11lyLabel('')}
 							{...sanitizedArgs}
 						/>
 						<Icon
