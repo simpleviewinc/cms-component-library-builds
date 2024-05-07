@@ -53,12 +53,10 @@ export default {
 	component: LEOSlide,
 } as Meta<typeof LEOSlide>;
 
-const Template: StoryFn<typeof LEOSlide> = (
-	args: LEOSlideProps,
-) => {
+const Template: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
 	return (
 		<div style={{ maxWidth: '787px' }}>
-			<LEOSlide {...args}/>
+			<LEOSlide {...args} />
 		</div>
 	);
 };
@@ -155,16 +153,22 @@ Offer.args = {
 // 	imageAspectRatio: [332, 225],
 // };
 
-const MapTemplate: StoryFn<typeof LEOSlide> = (
-	args: LEOSlideProps,
-) => {
+const MapTemplate: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { pageLayoutType, onMapButtonClickHandler, ...restArgs } = { ...args };
+	const { pageLayoutType, onMapButtonClickHandler, ...restArgs } = {
+		...args,
+	};
 	const [slideId, setSlideId] = useState<string>('');
 	return (
 		<div style={{ maxWidth: '787px' }}>
-			<LEOSlide pageLayoutType={pageLayoutType} onMapButtonClickHandler={setSlideId} {...restArgs}/>
-			{pageLayoutType === 'map' && slideId !== '' && (<p>Map Slide ID: {slideId}</p>)}
+			<LEOSlide
+				pageLayoutType={pageLayoutType}
+				onMapButtonClickHandler={setSlideId}
+				{...restArgs}
+			/>
+			{pageLayoutType === 'map' && slideId !== '' && (
+				<p>Map Slide ID: {slideId}</p>
+			)}
 		</div>
 	);
 };
@@ -177,5 +181,5 @@ Map.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	pageLayoutType: 'map'
+	pageLayoutType: 'map',
 };
