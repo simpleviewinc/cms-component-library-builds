@@ -14,4 +14,14 @@ const Template: StoryFn<typeof IconTidbit> = (
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	icon: {
+		name: 'paw',
+		appearance: 'solid',
+	},
+	title: 'Title',
+	description: 'Description',
+	sizeVariant: 'md',
+	heading: 2,
+	iconLabel: 'Paw icon',
+};
