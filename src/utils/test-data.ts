@@ -45,6 +45,73 @@ export const accommodation: DataType = {
 	icon: 'game-console-handheld',
 };
 
+export const bookDirect: DataType = {
+	_id: 'K239854BH5',
+	recid: 1,
+	type: 'listing',
+	title: 'Hilton El Conquistador Golf Resort and Spa',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	asset: {
+		type: 'image',
+		altText:
+			'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
+		thumbnail:
+			'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
+	},
+	link: { url: '/listing/hilton-el-conquistador-golf-resort-spa/1' },
+	primary_cat: {
+		id: 1,
+		title: 'Accommodation',
+	},
+	subcats: [
+		{
+			id: 1,
+			title: 'Hotel Resort',
+		},
+	],
+	region: {
+		id: 1,
+		title: 'Oro Valley',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Hotel_Review-g60950-d74588-Reviews-El_Conquistador_Tucson_A_Hilton_Resort-Tucson_Arizona.html',
+		rating: 4.5,
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
+	},
+	booking: {
+		booking_price_avg: 202,
+		booking_price_total: 606,
+		booking_full: {
+			property_id: '1',
+			suppliers: [
+				{
+					redirect_url: 'http://www.simpleviewinc.com',
+					date_options: [
+						{
+							start_date: '2024-05-08',
+							end_date: '2024-05-11',
+							occupancies: [
+								{
+									options: [
+										{
+											rate: {
+												total: 606,
+												average: 202
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	icon: 'game-console-handheld',
+};
+
 export const restaurant: DataType = {
 	_id: 'SWFH4H224098',
 	recid: 2,
