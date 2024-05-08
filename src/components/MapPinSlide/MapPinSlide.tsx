@@ -34,67 +34,66 @@ export type MapPinSlideProps = {
  * MapPinSlide displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.MapPinSlide {max-width: 100%}` will allow the component to grow to 100% of the parent.
  */
 
-const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(function MapPinSlide(
-	{
-		data,
-		listingsCategoryMap,
-		heading = 3,
-		defaultContent,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'map-pin-slide',
-			...className.trim().split(' '),
-		],
-		cssModules: [styles],
-	});
-	const dataType = getVariantType({
-		type: data.type,
-		listingsCategoryMap,
-		primaryCategory: data.primary_cat,
-	});
-
-	const sharedProps = {
-		data,
-		heading,
-		className: classes,
+const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
+	function MapPinSlide(
+		{
+			data,
+			listingsCategoryMap,
+			heading = 3,
+			defaultContent,
+			className = '',
+			...otherProps
+		},
 		ref,
-		...otherProps,
-	};
+	) {
+		const classes = getClasses({
+			classes: ['map-pin-slide', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+		const dataType = getVariantType({
+			type: data.type,
+			listingsCategoryMap,
+			primaryCategory: data.primary_cat,
+		});
 
-	switch (dataType) {
-		case 'accommodation':
-			return (
-				<ErrorBoundary name='Lodging Map Pin Slide'>
-					<LodgingMapPinSlide {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'restaurant':
-			return (
-				<ErrorBoundary name='Restaurant Map Pin Slide'>
-					<RestaurantMapPinSlide {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'attraction':
-			return (
-				<ErrorBoundary name='Attraction Map Pin Slide'>
-					<AttractionMapPinSlide {...sharedProps} />
-				</ErrorBoundary>
-			);
-		default:
-			return (
-				<ErrorBoundary name='Slide Map Pin Slide'>
-					<DefaultMapPinSlide
-						defaultContent={defaultContent}
-						{...sharedProps}
-					/>
-				</ErrorBoundary>
-			);
-	}
-});
+		const sharedProps = {
+			data,
+			heading,
+			className: classes,
+			ref,
+			...otherProps,
+		};
+
+		switch (dataType) {
+			case 'accommodation':
+				return (
+					<ErrorBoundary name='Lodging Map Pin Slide'>
+						<LodgingMapPinSlide {...sharedProps} />
+					</ErrorBoundary>
+				);
+			case 'restaurant':
+				return (
+					<ErrorBoundary name='Restaurant Map Pin Slide'>
+						<RestaurantMapPinSlide {...sharedProps} />
+					</ErrorBoundary>
+				);
+			case 'attraction':
+				return (
+					<ErrorBoundary name='Attraction Map Pin Slide'>
+						<AttractionMapPinSlide {...sharedProps} />
+					</ErrorBoundary>
+				);
+			default:
+				return (
+					<ErrorBoundary name='Slide Map Pin Slide'>
+						<DefaultMapPinSlide
+							defaultContent={defaultContent}
+							{...sharedProps}
+						/>
+					</ErrorBoundary>
+				);
+		}
+	},
+);
 
 export default MapPinSlide;

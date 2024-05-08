@@ -13,7 +13,10 @@ const AttractionMapPinSlide = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['map-pin-slide-attraction', ...className.trim().split(' ')],
+		classes: [
+			'map-pin-slide-attraction',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	return (

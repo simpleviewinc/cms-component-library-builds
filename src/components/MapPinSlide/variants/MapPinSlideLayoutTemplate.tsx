@@ -33,7 +33,10 @@ const MapPinSlideLayoutTemplate = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['map-pin-slide-template', ...className.trim().split(' ')],
+		classes: [
+			'map-pin-slide-template',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -45,7 +48,10 @@ const MapPinSlideLayoutTemplate = forwardRef<
 			{...otherProps}
 		>
 			<div className={styles.details}>
-				<WrapLink link={data.link} className={styles['wrap-link']}>
+				<WrapLink
+					link={data.link}
+					className={styles['wrap-link']}
+				>
 					<Text
 						className={styles['map-pin-slide-title']}
 						id={`${data._id}_title`}

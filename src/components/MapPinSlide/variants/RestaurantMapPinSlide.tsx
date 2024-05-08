@@ -9,16 +9,14 @@ const RestaurantMapPinSlide = forwardRef<
 	HTMLDivElement,
 	MapPinSlideLayoutTemplateProps
 >(function RestaurantMapPinSlide(
-	{
-		data,
-		heading,
-		className = '',
-		...otherProps
-	},
+	{ data, heading, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['map-pin-slide-restaurant', ...className.trim().split(' ')],
+		classes: [
+			'map-pin-slide-restaurant',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 

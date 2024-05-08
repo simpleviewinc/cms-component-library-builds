@@ -97,17 +97,17 @@ export const bookDirect: DataType = {
 										{
 											rate: {
 												total: 606,
-												average: 202
-											}
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		}
+												average: 202,
+											},
+										},
+									],
+								},
+							],
+						},
+					],
+				},
+			],
+		},
 	},
 	icon: 'game-console-handheld',
 };

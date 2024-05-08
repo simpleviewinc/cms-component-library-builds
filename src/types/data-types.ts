@@ -62,19 +62,19 @@ export type BookingType = {
 			redirect_url: string;
 			date_options: {
 				start_date: string;
-        end_date: string;
-        occupancies: {
+				end_date: string;
+				occupancies: {
 					options: {
 						rate: {
 							total: number;
 							average: number;
-						}
+						};
 					}[];
 				}[];
-			}[],
+			}[];
 		}[];
-	}
-}
+	};
+};
 
 export type DataType = {
 	[index: string]: any;

@@ -8,7 +8,9 @@ export default {
 	component: MapPinSlide,
 } as Meta<typeof MapPinSlide>;
 
-const Template: StoryFn<typeof MapPinSlide> = (args: MapPinSlideProps) => {
+const Template: StoryFn<typeof MapPinSlide> = (
+	args: MapPinSlideProps,
+) => {
 	return (
 		<div style={{ marginTop: '2rem' }}>
 			<MapPinSlide {...args} />
@@ -20,7 +22,7 @@ export const Default = Template.bind({});
 Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	defaultContent: 'Meta Text'
+	defaultContent: 'Meta Text',
 };
 
 export const Attraction = Template.bind({});
