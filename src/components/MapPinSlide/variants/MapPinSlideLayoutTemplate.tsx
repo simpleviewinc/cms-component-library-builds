@@ -79,7 +79,6 @@ const MapPinSlideLayoutTemplate = forwardRef<
 					altText: data.asset.altText,
 				}}
 				type={data.asset.type}
-				link={data.link}
 				aria-label={data.title}
 				aspectRatio={[1, 1]}
 			/>

@@ -33,7 +33,6 @@
 	flex-direction: column;
 	justify-content: center;
 	gap: 2px;
-	position: relative;
 	z-index: var(--layer-2);
 	padding: var(--space-4);
 }
@@ -90,6 +89,7 @@
 
 :where(.map-pin-slide .details .rating) {
 	display: inline-flex;
+	z-index: var(--layer-3);
 }
 
 @media (hover: hover) {
