@@ -13,8 +13,8 @@ const Template: StoryFn<typeof IconTidbit> = (
 	return <IconTidbit {...args} />;
 };
 
-export const Default = Template.bind({});
-Default.args = {
+export const Icon = Template.bind({});
+Icon.args = {
 	icon: {
 		name: 'paw',
 		appearance: 'solid',
@@ -24,6 +24,20 @@ Default.args = {
 	sizeVariant: 'md',
 	heading: 3,
 	iconLabel: 'Paw icon',
+	link: {
+		url: 'https://simpleviewinc.com',
+		target: '_blank',
+	},
+};
+
+export const Numeral = Template.bind({});
+Numeral.args = {
+	icon: 13,
+	title: 'Title',
+	description: 'Description',
+	sizeVariant: 'md',
+	heading: 3,
+	iconLabel: 'Number 13',
 	link: {
 		url: 'https://simpleviewinc.com',
 		target: '_blank',

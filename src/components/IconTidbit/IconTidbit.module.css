@@ -43,9 +43,9 @@
 }
 
 :where(.title) {
-	font-size: var(--font-size-text-xl);
-	line-height: var(--font-lineheight-text-xl);
-	letter-spacing: var(--font-letterspacing-text-xl);
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
 	font-weight: var(--font-weight-semibold);
 	color: var(--title-color);
 }
@@ -75,9 +75,9 @@
 }
 
 :where(.icon-tidbit.without-description .title) {
-	font-size: var(--font-size-display-sm);
-	line-height: var(--font-lineheight-display-sm);
-	letter-spacing: var(--font-letterspacing-display-sm);
+	font-size: var(--font-size-display-xs);
+	line-height: var(--font-lineheight-display-xs);
+	letter-spacing: var(--font-letterspacing-display-xs);
 }
 
 /* md */
@@ -92,15 +92,21 @@
 		height: 5.375rem;
 	}
 
-	:where(.icon-tidbit.with-description:not(.sm) .title) {
+	:where(.icon-tidbit:not(.sm) .title) {
 		font-size: var(--font-size-text-xl);
 		line-height: var(--font-lineheight-text-xl);
 		letter-spacing: var(--font-letterspacing-text-xl);
 	}
 
-	:where(.icon-tidbit.with-description:not(.sm) .description) {
+	:where(.icon-tidbit:not(.sm) .description) {
 		font-size: var(--font-size-body-md);
 		line-height: var(--font-lineheight-body-md);
 		letter-spacing: var(--font-letterspacing-body-md);
+	}
+
+	:where(.icon-tidbit.without-description:not(.sm) .title) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
 	}
 }

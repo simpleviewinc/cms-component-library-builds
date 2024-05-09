@@ -10,6 +10,12 @@ import { LinkAsset, WrapLink } from '../Link';
 
 import styles from './IconTidbit.module.css';
 
+export type IconOpts = Omit<
+	IconProps,
+	'iconSize' | 'customSize' | 'widthType'
+>;
+export type IntOpts = number;
+
 export type IconTidbitProps = {
 	/**
 	 * Determines the heading tag associated with the title.
@@ -20,9 +26,9 @@ export type IconTidbitProps = {
 	 */
 	sizeVariant?: 'sm' | 'md';
 	/**
-	 * The icon to display
+	 * The icon (`{ name: string, appearance?: 'solid' | 'regular' | 'brands'}`) or number (0-999) to display
 	 */
-	icon?: Omit<IconProps, 'iconSize' | 'customSize' | 'widthType'>;
+	icon?: IconOpts | IntOpts;
 	/**
 	 * Title text
 	 */
@@ -82,6 +88,39 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 			titleVariant = 'displaySm';
 		}
 
+		let num: IntOpts | undefined;
+		let iconProps: IconOpts | undefined;
+
+		if (typeof icon === 'number') {
+			if (icon < 0) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`IconTidbit: Invalid number: ${icon}. Number must be between 0 and 999.`,
+					);
+				}
+				num = 0;
+			} else if (icon > 999) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`IconTidbit: Invalid number: ${icon}. Number must be between 0 and 999.`,
+					);
+				}
+				num = 999;
+			} else {
+				num = icon;
+			}
+		} else if (typeof icon === 'object') {
+			iconProps = icon;
+		}
+
 		return (
 			<ErrorBoundary name='IconTidbit'>
 				<article
@@ -93,19 +132,31 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 						className={styles['content-wrapper']}
 						link={link}
 					>
-						{!!icon?.name && (
+						{(!!iconProps?.name ||
+							typeof num === 'number') && (
 							<div className={styles['icon-wrapper']}>
 								{!!iconLabel && (
 									<span className='sr-only'>
 										{iconLabel}
 									</span>
 								)}
-								<Icon
-									{...icon}
-									iconSize='2xl'
-									widthType='fixed'
-									aria-hidden='true'
-								/>
+								{!!num || num === 0 ? (
+									<Text
+										as='span'
+										variant='displayMd'
+										weight='bold'
+										aria-hidden='true'
+									>
+										{num}
+									</Text>
+								) : (
+									<Icon
+										{...(iconProps as IconProps)}
+										iconSize='2xl'
+										widthType='fixed'
+										aria-hidden='true'
+									/>
+								)}
 							</div>
 						)}
 						<div className={styles['text-wrapper']}>
