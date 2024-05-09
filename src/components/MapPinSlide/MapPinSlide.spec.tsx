@@ -63,7 +63,9 @@ describe('MapPinSlide', () => {
 			// @ts-expect-error this is test data, we know it won't be undefined
 			testData.accommodation.subcats[0].title,
 		);
-		const hasBooking = !!mapPin.querySelector(`.${styles['meta-text-booking']}`);
+		const hasBooking = !!mapPin.querySelector(
+			`.${styles['meta-text-booking']}`,
+		);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
