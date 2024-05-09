@@ -22,6 +22,10 @@ Default.args = {
 	title: 'Title',
 	description: 'Description',
 	sizeVariant: 'md',
-	heading: 2,
+	heading: 3,
 	iconLabel: 'Paw icon',
+	link: {
+		url: 'https://simpleviewinc.com',
+		target: '_blank',
+	},
 };
