@@ -26,6 +26,10 @@
 	transition: color 200ms linear, background-color 200ms linear;
 }
 
+:where(.btn .icon, .link .icon) {
+	flex-shrink: 0;
+}
+
 :where(.btn.icon-btn, .link.icon-btn) {
 	--icon-btn-size: 2.25rem;
 	padding-block: var(--block-padding);
