@@ -111,6 +111,9 @@ export * from './FavoriteButton';
 export { default as Map } from './Map';
 export * from './Map';
 
+export { default as MapPinSlide } from './MapPinSlide';
+export * from './MapPinSlide';
+
 export { default as MapPlaceholder } from './MapPlaceholder';
 export * from './MapPlaceholder';
 
