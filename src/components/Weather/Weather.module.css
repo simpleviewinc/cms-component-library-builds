@@ -5,6 +5,7 @@
 	flex-flow: row nowrap;
 	align-items: center;
 	gap: 6px;
+	line-height: 1;
 }
 
 :where(.weather .icon) {
