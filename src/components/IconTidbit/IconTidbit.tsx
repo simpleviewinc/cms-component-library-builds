@@ -26,7 +26,7 @@ export type IconTidbitProps = {
 	 */
 	sizeVariant?: 'sm' | 'md';
 	/**
-	 * The icon (`{ name: string, appearance?: 'solid' | 'regular' | 'brands'}`) or number (0-999) to display
+	 * The icon (`{ name: string, appearance?: 'solid' | 'regular' | 'brand'}`) or number (0-999) to display
 	 */
 	icon?: IconOpts | IntOpts;
 	/**
