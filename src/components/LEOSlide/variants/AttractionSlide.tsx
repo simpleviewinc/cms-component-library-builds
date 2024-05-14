@@ -52,6 +52,7 @@ const AttractionSlide = forwardRef<
 			)}
 			{data.rating && (
 				<Rating
+					className={styles.rating}
 					rating={data.rating.rating}
 					ratingLink={data.rating.link}
 				/>
