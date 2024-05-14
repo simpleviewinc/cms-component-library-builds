@@ -31,7 +31,7 @@ export type MapPinSlideProps = {
 	React.HTMLAttributes<HTMLElement>;
 
 /**
- * MapPinSlide displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.MapPinSlide {max-width: 100%}` will allow the component to grow to 100% of the parent.
+ * MapPinSlide displays data as an image next to text. It is intended for use with the `Map` component.
  */
 
 const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
