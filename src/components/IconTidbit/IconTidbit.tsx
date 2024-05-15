@@ -135,17 +135,15 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 						{(!!iconProps?.name ||
 							typeof num === 'number') && (
 							<div className={styles['icon-wrapper']}>
-								{!!iconLabel && (
-									<span className='sr-only'>
-										{iconLabel}
-									</span>
-								)}
 								{!!num || num === 0 ? (
 									<Text
 										as='span'
 										variant='displayMd'
 										weight='bold'
-										aria-hidden='true'
+										aria-hidden={!iconLabel}
+										aria-label={
+											iconLabel || undefined
+										}
 									>
 										{num}
 									</Text>
@@ -154,7 +152,10 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 										{...(iconProps as IconProps)}
 										iconSize='2xl'
 										widthType='fixed'
-										aria-hidden='true'
+										aria-hidden={!iconLabel}
+										aria-label={
+											iconLabel || undefined
+										}
 									/>
 								)}
 							</div>
