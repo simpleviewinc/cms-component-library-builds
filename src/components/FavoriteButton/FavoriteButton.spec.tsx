@@ -7,6 +7,11 @@ import FavoriteButton from './FavoriteButton';
 
 expect.extend(toHaveNoViolations);
 
+const mockFavoritesData = {
+	type: 'listing',
+	id: '1'
+};
+
 describe('FavoriteButton', () => {
 	it('should handle the onClick prop natively', async () => {
 		const label = 'my-test-label';
@@ -15,6 +20,7 @@ describe('FavoriteButton', () => {
 
 		render(
 			<FavoriteButton
+				favoritesData={mockFavoritesData}
 				onClick={onClick}
 				aria-label={label}
 			/>,
@@ -29,14 +35,14 @@ describe('FavoriteButton', () => {
 	it('should apply the aria-label prop', () => {
 		const label = 'my-test-label';
 
-		render(<FavoriteButton aria-label={label} />);
+		render(<FavoriteButton favoritesData={mockFavoritesData} aria-label={label} />);
 
 		const button = screen.getByLabelText(label);
 		expect(button).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<FavoriteButton />);
+		const { container } = render(<FavoriteButton favoritesData={mockFavoritesData} />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
