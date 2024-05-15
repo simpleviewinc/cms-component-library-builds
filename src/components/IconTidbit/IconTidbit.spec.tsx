@@ -36,7 +36,7 @@ describe('IconTidbit', () => {
 				icon={{ name: 'paw', appearance: 'solid' }}
 			/>,
 		);
-		expect(screen.getByText('Paw icon')).toBeInTheDocument();
+		expect(screen.getByLabelText('Paw icon')).toBeInTheDocument();
 	});
 
 	it('should render the title text with a link', () => {
@@ -67,7 +67,7 @@ describe('IconTidbit', () => {
 				link={{ url: 'https://simpleviewinc.com' }}
 			/>,
 		);
-		expect(screen.getByText('Paw icon')).toBeInTheDocument();
+		expect(screen.getByLabelText('Paw icon')).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
