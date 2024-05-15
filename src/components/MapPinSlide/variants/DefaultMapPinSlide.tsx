@@ -40,7 +40,9 @@ const DefaultMapPinSlide = forwardRef<
 		>
 			{defaultContent && (
 				<LineClamp maxLine={2}>
-					<p className={styles['meta-text']}>{defaultContent}</p>
+					<p className={styles['meta-text']}>
+						{defaultContent}
+					</p>
 				</LineClamp>
 			)}
 		</MapPinSlideLayoutTemplate>
