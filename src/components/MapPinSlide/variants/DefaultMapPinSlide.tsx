@@ -3,6 +3,7 @@ import { getClasses } from '../../../lib/componentLib';
 import MapPinSlideLayoutTemplate, {
 	MapPinSlideLayoutTemplateProps,
 } from './MapPinSlideLayoutTemplate';
+import LineClamp from '../../LineClamp';
 import styles from '../MapPinSlide.module.css';
 
 export type DefaultMapPinSlideProps = {
@@ -38,7 +39,9 @@ const DefaultMapPinSlide = forwardRef<
 			className={classes}
 		>
 			{defaultContent && (
-				<p className={styles['meta-text']}>{defaultContent}</p>
+				<LineClamp maxLine={2}>
+					<p className={styles['meta-text']}>{defaultContent}</p>
+				</LineClamp>
 			)}
 		</MapPinSlideLayoutTemplate>
 	);

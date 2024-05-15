@@ -3,6 +3,7 @@ import { getClasses } from '../../../lib/componentLib';
 import MapPinSlideLayoutTemplate, {
 	MapPinSlideLayoutTemplateProps,
 } from './MapPinSlideLayoutTemplate';
+import LineClamp from '../../LineClamp';
 import styles from '../MapPinSlide.module.css';
 
 const LodgingMapPinSlide = forwardRef<
@@ -41,9 +42,11 @@ const LodgingMapPinSlide = forwardRef<
 				</p>
 			)}
 			{data.subcats && data.subcats[0] && (
-				<p className={styles['meta-text']}>
-					{data.subcats[0].title}
-				</p>
+				<LineClamp maxLine={2}>
+					<p className={styles['meta-text']}>
+						{data.subcats[0].title}
+					</p>
+				</LineClamp>
 			)}
 		</MapPinSlideLayoutTemplate>
 	);

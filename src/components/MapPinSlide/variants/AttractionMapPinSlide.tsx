@@ -3,6 +3,7 @@ import { getClasses } from '../../../lib/componentLib';
 import MapPinSlideLayoutTemplate, {
 	MapPinSlideLayoutTemplateProps,
 } from './MapPinSlideLayoutTemplate';
+import LineClamp from '../../LineClamp';
 import styles from '../MapPinSlide.module.css';
 
 const AttractionMapPinSlide = forwardRef<
@@ -29,9 +30,11 @@ const AttractionMapPinSlide = forwardRef<
 			className={classes}
 		>
 			{!!data.region && (
-				<p className={styles['meta-text']}>
-					{data.region.title}
-				</p>
+				<LineClamp maxLine={2}>
+					<p className={styles['meta-text']}>
+						{data.region.title}
+					</p>
+				</LineClamp>
 			)}
 		</MapPinSlideLayoutTemplate>
 	);
