@@ -1,6 +1,6 @@
 :where(.leo-slide) {
 	position: relative;
-	max-width: var(--leo-slide-max-width-override, 342px);
+	max-width: var(--leo-slide-max-width-override, 332px);
 	width: 100%;
 	border-radius: var(--radius-2xl);
 	border: 1px solid var(--gray-300);
@@ -49,7 +49,7 @@
 
 :where(.leo-slide :global(.listing-img-cont)) {
 	--listing-media-border-radius: 0;
-	--listing-media-width: var(--leo-slide-img-width-override, 342px);
+	--listing-media-width: var(--leo-slide-img-width-override, 332px);
 	justify-content: center;
 }
 
@@ -176,6 +176,7 @@
 		display: none;
 	}
 }
+
 @media (min-width: 62.5em) {
 	:where(.leo-slide:not(.sm) :global(.listing-img-cont)) {
 		--listing-media-width: var(
