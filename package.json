@@ -1,5 +1,5 @@
 {
-	"version": "0.1.9",
+	"version": "0.1.10",
 	"name": "@simpleview/cms-component-library",
 	"description": "Simpleview CMS Component Library",
 	"module": "dist/index.js",
