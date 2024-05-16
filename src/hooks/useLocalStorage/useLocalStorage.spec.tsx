@@ -1,103 +1,49 @@
-import React from 'react';
-import { render, screen } from '@testing-library/react';
-
-import userEvent from '@testing-library/user-event';
+import { renderHook, act } from '@testing-library/react';
 import useLocalStorage from './useLocalStorage';
 
 describe('useLocalStorage', () => {
 	beforeEach(() => {
-		localStorage.clear();
+		Storage.prototype.getItem = jest.fn();
+		Storage.prototype.setItem = jest.fn();
 	});
 
-	it('should keep state and localStorage in sync', async () => {
-		const user = userEvent.setup();
-
-		const key = 'jest_test';
-		const defaultValue = 'test value';
-		const newValue = 'new value';
-
-		const TestComponent = () => {
-			const [value, setValue] = useLocalStorage({
-				key,
-				defaultValue,
-			});
-
-			return (
-				<>
-					<div data-testid='value'>{value}</div>
-					<button
-						data-testid='button'
-						onClick={() => setValue(newValue)}
-					>
-						Change value
-					</button>
-				</>
-			);
-		};
-
-		expect(localStorage.getItem(key)).toBe(null);
-
-		render(<TestComponent />);
-
-		expect(localStorage.getItem(key)).toBe(
-			JSON.stringify(defaultValue),
-		);
-		expect(screen.getByTestId('value').textContent).toBe(
-			defaultValue,
-		);
-
-		await user.click(screen.getByTestId('button'));
-
-		expect(localStorage.getItem(key)).toBe(
-			JSON.stringify(newValue),
-		);
-		expect(screen.getByTestId('value').textContent).toBe(newValue);
+	afterEach(() => {
+		jest.clearAllMocks();
 	});
 
-	it('should serialize values', async () => {
-		const user = userEvent.setup();
+	it('should load default value if localStorage is empty', () => {
+    (Storage.prototype.getItem as jest.Mock).mockReturnValue(null);
+    const { result } = renderHook(() => useLocalStorage({ key: 'testKey', defaultValue: 'default' }));
 
-		const key = 'jest_test';
-		const defaultValue = { test: 'value' };
-		const newValue = { test: 'new value' };
+    expect(result.current[0]).toBe('default');
+  });
 
-		const TestComponent = () => {
-			const [value, setValue] = useLocalStorage({
-				key,
-				defaultValue,
-			});
+	it('should load stored value from localStorage', () => {
+    (Storage.prototype.getItem as jest.Mock).mockReturnValue(JSON.stringify('storedValue'));
 
-			return (
-				<>
-					<div data-testid='value'>{value.test}</div>
-					<button
-						data-testid='button'
-						onClick={() => setValue(newValue)}
-					>
-						Change value
-					</button>
-				</>
-			);
-		};
+    const { result } = renderHook(() => useLocalStorage({ key: 'testKey', defaultValue: 'default' }));
 
-		expect(localStorage.getItem(key)).toBe(null);
+    expect(result.current[0]).toBe('storedValue');
+  });
 
-		render(<TestComponent />);
+  it('should update localStorage when state changes', () => {
+    const { result } = renderHook(() => useLocalStorage({ key: 'testKey', defaultValue: 'default' }));
 
-		expect(localStorage.getItem(key)).toBe(
-			JSON.stringify(defaultValue),
-		);
-		expect(screen.getByTestId('value').textContent).toBe(
-			defaultValue.test,
-		);
+    act(() => {
+      result.current[1]('newValue');
+    });
 
-		await user.click(screen.getByTestId('button'));
+    expect(Storage.prototype.setItem).toHaveBeenCalledWith('testKey', JSON.stringify('newValue'));
+    expect(result.current[0]).toBe('newValue');
+  });
 
-		expect(localStorage.getItem(key)).toBe(
-			JSON.stringify(newValue),
-		);
-		expect(screen.getByTestId('value').textContent).toBe(
-			newValue.test,
-		);
-	});
+  it('should handle storage event and update state', () => {
+    const { result } = renderHook(() => useLocalStorage({ key: 'testKey', defaultValue: 'default' }));
+
+    act(() => {
+      window.dispatchEvent(new StorageEvent('storage', { key: 'testKey', newValue: JSON.stringify('eventValue') }));
+    });
+
+    expect(result.current[0]).toBe('eventValue');
+  });
 });
