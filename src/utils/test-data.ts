@@ -1,4 +1,5 @@
 import { DataType, CategoryMap } from '../types/data-types';
+import { WeatherAPIResponse } from '../types/weather';
 
 export const listingsCategoryMap: CategoryMap = {
 	accommodation: [1],
@@ -42,6 +43,73 @@ export const accommodation: DataType = {
 		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
 	},
 	isDTN: true,
+	icon: 'game-console-handheld',
+};
+
+export const bookDirect: DataType = {
+	_id: 'K239854BH5',
+	recid: 1,
+	type: 'listing',
+	title: 'Hilton El Conquistador Golf Resort and Spa',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	asset: {
+		type: 'image',
+		altText:
+			'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
+		thumbnail:
+			'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
+	},
+	link: { url: '/listing/hilton-el-conquistador-golf-resort-spa/1' },
+	primary_cat: {
+		id: 1,
+		title: 'Accommodation',
+	},
+	subcats: [
+		{
+			id: 1,
+			title: 'Hotel Resort',
+		},
+	],
+	region: {
+		id: 1,
+		title: 'Oro Valley',
+	},
+	rating: {
+		link: 'https://www.tripadvisor.com/Hotel_Review-g60950-d74588-Reviews-El_Conquistador_Tucson_A_Hilton_Resort-Tucson_Arizona.html',
+		rating: 4.5,
+		image: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-12345-4.gif',
+	},
+	booking: {
+		booking_price_avg: 202,
+		booking_price_total: 606,
+		booking_full: {
+			property_id: '1',
+			suppliers: [
+				{
+					redirect_url: 'http://www.simpleviewinc.com',
+					date_options: [
+						{
+							start_date: '2024-05-08',
+							end_date: '2024-05-11',
+							occupancies: [
+								{
+									options: [
+										{
+											rate: {
+												total: 606,
+												average: 202,
+											},
+										},
+									],
+								},
+							],
+						},
+					],
+				},
+			],
+		},
+	},
 	icon: 'game-console-handheld',
 };
 
@@ -393,4 +461,159 @@ export const mediaGallery: DataType = {
 	},
 	albumCount: 52,
 	icon: 'face-grin',
+};
+
+// https://primary-rc.simpleviewcms.com/plugins/core/svapi/?service=weatherv2&endpoint=latlng&serviceArgs=%7B%22lat%22%3A32.2217%2C%22lng%22%3A-110.9264%2C%22unit%22%3A%22f%22%7D
+export const weather: WeatherAPIResponse = {
+	success: true,
+	data: {
+		_lat: 32.2217,
+		_lng: -110.9264,
+		current: {
+			_code: 20600,
+			icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+			date: '2024-04-26T00:00:00.000Z',
+			day: 'Friday',
+			condition: {
+				name: 'clear',
+				text: 'Sunny',
+				icon: 'wi-day-sunny',
+				yahoo: 32,
+			},
+			high: 81,
+			low: 54,
+			avg: 67,
+			temp: 70,
+		},
+		forecast: [
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-04-26T00:00:00.000Z',
+				day: 'Friday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 81,
+				low: 54,
+				avg: 67,
+				temp: 70,
+			},
+			{
+				_code: 60213,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/precip_sprinkles.png',
+				date: '2024-04-27T00:00:00.000Z',
+				day: 'Saturday',
+				condition: {
+					name: 'rain',
+					text: 'Rain',
+					icon: 'wi-rain',
+					yahoo: 40,
+				},
+				high: 74,
+				low: 53,
+				avg: 64,
+				temp: 64,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-04-28T00:00:00.000Z',
+				day: 'Sunday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 80,
+				low: 53,
+				avg: 68,
+				temp: 68,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-04-29T00:00:00.000Z',
+				day: 'Monday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 89,
+				low: 55,
+				avg: 73,
+				temp: 73,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-04-30T00:00:00.000Z',
+				day: 'Tuesday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 92,
+				low: 59,
+				avg: 77,
+				temp: 77,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-05-01T00:00:00.000Z',
+				day: 'Wednesday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 91,
+				low: 60,
+				avg: 76,
+				temp: 76,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-05-02T00:00:00.000Z',
+				day: 'Thursday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 91,
+				low: 60,
+				avg: 76,
+				temp: 76,
+			},
+			{
+				_code: 20600,
+				icon: 'http://icons.clearapis.com/en-us/style1/v1/128/cover_mostlyclearday.png',
+				date: '2024-05-03T00:00:00.000Z',
+				day: 'Friday',
+				condition: {
+					name: 'clear',
+					text: 'Sunny',
+					icon: 'wi-day-sunny',
+					yahoo: 32,
+				},
+				high: 92,
+				low: 61,
+				avg: 77,
+				temp: 77,
+			},
+		],
+	},
 };

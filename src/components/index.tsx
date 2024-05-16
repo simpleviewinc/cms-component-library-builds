@@ -64,6 +64,9 @@ export * from './Icon';
 export { default as IconButton } from './IconButton';
 export * from './IconButton';
 
+export { default as IconTidbit } from './IconTidbit';
+export * from './IconTidbit';
+
 export { default as IconTile } from './IconTile';
 export * from './IconTile';
 
@@ -81,6 +84,9 @@ export * from './Intro';
 
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
+
+export { default as LEOSlide } from './LEOSlide';
+export * from './LEOSlide';
 
 export { default as Lightbox } from './Lightbox';
 export * from './Lightbox';
@@ -110,6 +116,9 @@ export * from './FavoriteButton';
 
 export { default as Map } from './Map';
 export * from './Map';
+
+export { default as MapPinSlide } from './MapPinSlide';
+export * from './MapPinSlide';
 
 export { default as MapPlaceholder } from './MapPlaceholder';
 export * from './MapPlaceholder';
@@ -189,3 +198,6 @@ export * from './ErrorBoundary';
 
 export { default as NavLogo } from './NavLogo';
 export * from './NavLogo';
+
+export { default as Weather } from './Weather';
+export * from './Weather';

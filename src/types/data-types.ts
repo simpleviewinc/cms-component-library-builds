@@ -53,6 +53,29 @@ export type IconType = {
 	appearance?: keyof typeof IconPrefixes;
 };
 
+export type BookingType = {
+	booking_price_avg?: number;
+	booking_price_total?: number;
+	booking_full?: {
+		property_id?: string;
+		suppliers?: {
+			redirect_url?: string;
+			date_options?: {
+				start_date?: string;
+				end_date?: string;
+				occupancies?: {
+					options?: {
+						rate?: {
+							total?: number;
+							average?: number;
+						};
+					}[];
+				}[];
+			}[];
+		}[];
+	};
+};
+
 export type DataType = {
 	[index: string]: any;
 	asset: AssetType;
@@ -90,4 +113,5 @@ export type DataType = {
 	isDTN?: boolean;
 	_id: string;
 	media?: ImageType[];
+	booking?: BookingType;
 };

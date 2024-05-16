@@ -1,15 +1,15 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import LEOSlideLayout, { LEOSlideLayoutProps } from './LEOSlideLayout';
-import DateComponent from '../Date';
-import { Text } from '../Text';
-import Icon from '../Icon';
-import Rating from '../Rating';
-import DateRange from '../DateRange';
-import * as testData from '../../utils/test-data';
-import DifficultySticker from '../DifficultySticker';
-import Sticker from '../Sticker';
-import Button from '../Button';
+import DateComponent from '../../Date';
+import { Text } from '../../Text';
+import Icon from '../../Icon';
+import Rating from '../../Rating';
+import DateRange from '../../DateRange';
+import * as testData from '../../../utils/test-data';
+import DifficultySticker from '../../DifficultySticker';
+import Sticker from '../../Sticker';
+import Button from '../../Button';
 
 const asset = [
 	{
@@ -78,6 +78,7 @@ Standard.args = {
 		...testData.attraction,
 		media: asset,
 	},
+	heading: 3,
 };
 
 export const Attraction = Template.bind({});
@@ -87,6 +88,7 @@ Attraction.args = {
 		...testData.attraction,
 		media: asset,
 	},
+	heading: 3,
 	imageAspectRatio: [332, 230],
 	children: (
 		<>
@@ -122,6 +124,7 @@ Event.args = {
 		...testData.event,
 		media: [asset[0]],
 	},
+	heading: 3,
 	imageAspectRatio: [332, 230],
 	contentLeft: testData.event.nextDate && (
 		<DateComponent
@@ -176,6 +179,7 @@ Trail.args = {
 		...testData.trail,
 		media: asset,
 	},
+	heading: 3,
 	imageAspectRatio: [332, 230],
 	stickerContent: testData.trail.difficulty && (
 		<DifficultySticker level={testData.trail.difficulty} />
@@ -222,6 +226,7 @@ RightContent.args = {
 		...testData.tour,
 		media: asset,
 	},
+	heading: 3,
 	imageAspectRatio: [332, 230],
 	contentRight: (
 		<div

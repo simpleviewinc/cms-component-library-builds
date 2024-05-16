@@ -1,0 +1,26 @@
+:where(.weather .inner) {
+	--color: var(--brand-300);
+	display: inline-flex;
+	justify-content: center;
+	flex-flow: row nowrap;
+	align-items: center;
+	gap: 6px;
+	line-height: 1;
+}
+
+:where(.weather .icon) {
+	width: 23px;
+}
+
+:where(.weather .text) {
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+	font-weight: var(--font-weight-medium);
+	color: var(--color);
+}
+
+:where(.weather a):active span {
+	color: var(--color);
+	text-decoration: none;
+}
