@@ -64,6 +64,9 @@ export * from './Icon';
 export { default as IconButton } from './IconButton';
 export * from './IconButton';
 
+export { default as IconTidbit } from './IconTidbit';
+export * from './IconTidbit';
+
 export { default as IconTile } from './IconTile';
 export * from './IconTile';
 
