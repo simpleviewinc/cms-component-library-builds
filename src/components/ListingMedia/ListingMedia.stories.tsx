@@ -85,8 +85,8 @@ WithTripBuilder.args = {
 	favBtnPadding: 16,
 	favoritesData: {
 		type: 'listing',
-		id: 1
-	}
+		id: 1,
+	},
 };
 
 const DemoTemplate: StoryFn<typeof ListingMedia> = (

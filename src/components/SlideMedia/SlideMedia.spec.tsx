@@ -91,7 +91,7 @@ describe('SlideMedia', () => {
 				hasTripBuilder
 				favoritesData={{
 					type: 'listing',
-					id: 1
+					id: 1,
 				}}
 			/>,
 		);
@@ -115,7 +115,7 @@ describe('SlideMedia', () => {
 				hasTripBuilder
 				favoritesData={{
 					type: 'listing',
-					id: 1
+					id: 1,
 				}}
 			/>,
 		);
@@ -142,7 +142,7 @@ describe('SlideMedia', () => {
 				hasTripBuilder
 				favoritesData={{
 					type: 'listing',
-					id: 1
+					id: 1,
 				}}
 			/>,
 		);

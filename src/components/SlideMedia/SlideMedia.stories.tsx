@@ -64,7 +64,7 @@ WithTripBuilder.args = {
 	favoritesData: {
 		type: 'listing',
 		id: 123,
-	}
+	},
 };
 
 export const Video = Template.bind({});

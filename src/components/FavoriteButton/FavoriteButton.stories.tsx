@@ -19,7 +19,7 @@ export const Default = Template.bind({});
 Default.args = {
 	favoritesData: {
 		type: 'listing',
-		id: '100'
+		id: '100',
 	},
 	'aria-label': '',
 };

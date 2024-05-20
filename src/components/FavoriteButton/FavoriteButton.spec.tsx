@@ -9,7 +9,7 @@ expect.extend(toHaveNoViolations);
 
 const mockFavoritesData = {
 	type: 'listing',
-	id: '1'
+	id: '1',
 };
 
 describe('FavoriteButton', () => {
@@ -35,14 +35,21 @@ describe('FavoriteButton', () => {
 	it('should apply the aria-label prop', () => {
 		const label = 'my-test-label';
 
-		render(<FavoriteButton favoritesData={mockFavoritesData} aria-label={label} />);
+		render(
+			<FavoriteButton
+				favoritesData={mockFavoritesData}
+				aria-label={label}
+			/>,
+		);
 
 		const button = screen.getByLabelText(label);
 		expect(button).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<FavoriteButton favoritesData={mockFavoritesData} />);
+		const { container } = render(
+			<FavoriteButton favoritesData={mockFavoritesData} />,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

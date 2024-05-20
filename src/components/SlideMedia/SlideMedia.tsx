@@ -48,7 +48,7 @@ export type SlideMediaProps = {
 	favBtnPadding?: number;
 	/**
 	 * The type and id of the favorited slide.
-	*/
+	 */
 	favoritesData?: {
 		type: string;
 		id: number;

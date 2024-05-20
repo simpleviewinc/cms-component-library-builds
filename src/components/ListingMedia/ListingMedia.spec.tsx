@@ -128,7 +128,7 @@ describe('ListingMedia', () => {
 				hasTripBuilder
 				favoritesData={{
 					type: 'listing',
-					id: 1
+					id: 1,
 				}}
 			/>,
 		);
