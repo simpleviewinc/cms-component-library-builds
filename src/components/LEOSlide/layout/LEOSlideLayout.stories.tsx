@@ -86,6 +86,7 @@ Attraction.args = {
 	className: 'attraction',
 	data: {
 		...testData.attraction,
+		hasTripBuilder: true,
 		media: asset,
 	},
 	heading: 3,

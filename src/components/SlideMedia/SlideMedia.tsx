@@ -46,6 +46,13 @@ export type SlideMediaProps = {
 	 * Sets the padding around the favorites button.
 	 */
 	favBtnPadding?: number;
+	/**
+	 * The type and id of the favorited slide.
+	*/
+	favoritesData?: {
+		type: string;
+		id: number;
+	};
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -62,12 +69,12 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			link = undefined,
 			playButtonSize = 'large',
 			favBtnPadding = 16,
+			favoritesData,
 			className = '',
 			...otherProps
 		},
 		ref,
 	) {
-		const [addedToTrip, setAddedToTrip] = useState(false);
 		const classes = getClasses({
 			classes: ['img-cont', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -146,13 +153,10 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						</>
 					) : undefined}
 
-					{!!hasTripBuilder && (
+					{!!hasTripBuilder && favoritesData && (
 						<FavoriteButton
 							className={styles['tb-button']}
-							isFavorite={addedToTrip}
-							onClick={() =>
-								setAddedToTrip((prev) => !prev)
-							}
+							favoritesData={favoritesData}
 						/>
 					)}
 				</div>

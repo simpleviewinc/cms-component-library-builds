@@ -83,6 +83,10 @@ WithTripBuilder.args = {
 	hasTripBuilder: true,
 	aspectRatio: [332, 230],
 	favBtnPadding: 16,
+	favoritesData: {
+		type: 'listing',
+		id: 1
+	}
 };
 
 const DemoTemplate: StoryFn<typeof ListingMedia> = (

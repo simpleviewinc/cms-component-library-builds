@@ -169,6 +169,10 @@ const CardLayoutTemplate = forwardRef<
 					type={data.asset.type}
 					favBtnPadding={28}
 					hasTripBuilder={data.hasTripBuilder}
+					favoritesData={data.recid ? {
+						type: data.type,
+						id: data.recid
+					} : undefined}
 				/>
 			</div>
 		</article>

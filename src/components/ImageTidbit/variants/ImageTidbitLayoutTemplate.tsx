@@ -104,6 +104,10 @@ const ImageTidbitLayoutTemplate = forwardRef<
 					type={data.asset.type}
 					favBtnPadding={8}
 					hasTripBuilder={data.hasTripBuilder}
+					favoritesData={data.recid ? {
+						type: data.type,
+						id: data.recid
+					} : undefined}
 				/>
 			</div>
 		</article>

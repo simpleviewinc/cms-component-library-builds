@@ -99,6 +99,10 @@ const AccommodationPostcard = forwardRef<
 					type={data.asset.type}
 					link={data.link}
 					hasTripBuilder={data.hasTripBuilder}
+					favoritesData={data.recid ? {
+						type: data.type,
+						id: data.recid
+					} : undefined}
 				/>
 			</div>
 		</article>
