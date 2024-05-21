@@ -1,16 +1,21 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
-	LEOSlideLayoutProps,
+	LEOSlideMapLayoutProps,
 } from '../layout/LEOSlideLayout';
 import styles from '../LEOSlide.module.css';
+import { Text } from '../../Text';
+import Rating from '../../Rating';
+import LEOSlideMapButton from './LEOSlideMapButton';
 
-const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
+const TourSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 	function TourSlide(
 		{
 			data,
 			heading,
 			imageAspectRatio,
+			pageLayoutType,
+			onMapButtonClickHandler,
 			className = '',
 			...otherProps
 		},
@@ -33,7 +38,31 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				{...otherProps}
 				className={classes}
 			>
-				{/* Add children here */}
+				{!!data.region?.title && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.region?.title}
+					</Text>
+				)}
+				{!!data.rating?.rating && (
+					<Rating
+						rating={data.rating.rating}
+						ratingLink={data.rating.link}
+					/>
+				)}
+				{pageLayoutType === 'map' &&
+					onMapButtonClickHandler && (
+						<LEOSlideMapButton
+							slideId={data._id}
+							onMapButtonClickHandler={
+								onMapButtonClickHandler
+							}
+						/>
+					)}
 			</LEOSlideLayout>
 		);
 	},

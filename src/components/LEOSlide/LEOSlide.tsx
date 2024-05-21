@@ -124,7 +124,10 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			case 'tour':
 				return (
 					<ErrorBoundary name='Tour LEO Slide'>
-						<TourSlide {...sharedProps} />
+						<TourSlide
+							{...sharedProps}
+							{...sharedMapProps}
+						/>
 					</ErrorBoundary>
 				);
 			case 'attraction':
