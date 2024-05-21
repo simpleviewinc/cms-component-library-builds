@@ -11,6 +11,7 @@
 	line-height: var(--font-lineheight-text-xs);
 	letter-spacing: var(--font-letterspacing-text-xs);
 	font-weight: var(--font-weight-medium);
+	text-align: center;
 }
 
 :where(.amenity-label :global(.icon)) {
