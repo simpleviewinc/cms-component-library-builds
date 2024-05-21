@@ -1,21 +1,20 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
-	LEOSlideMapLayoutProps,
+	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
-import styles from '../LEOSlide.module.css';
 import { Text } from '../../Text';
-import Rating from '../../Rating';
-import LEOSlideMapButton from './LEOSlideMapButton';
+import Icon from '../../Icon';
 
-const TourSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
+import styles from '../LEOSlide.module.css';
+import tourStyles from './TourSlide.module.css';
+
+const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function TourSlide(
 		{
 			data,
 			heading,
 			imageAspectRatio,
-			pageLayoutType,
-			onMapButtonClickHandler,
 			className = '',
 			...otherProps
 		},
@@ -48,21 +47,32 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 						{data.region?.title}
 					</Text>
 				)}
-				{!!data.rating?.rating && (
-					<Rating
-						rating={data.rating.rating}
-						ratingLink={data.rating.link}
-					/>
+				{!!data.primary_cat?.title && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.primary_cat?.title}
+					</Text>
 				)}
-				{pageLayoutType === 'map' &&
-					onMapButtonClickHandler && (
-						<LEOSlideMapButton
-							slideId={data._id}
-							onMapButtonClickHandler={
-								onMapButtonClickHandler
-							}
-						/>
-					)}
+				{!!data.time_range && (
+					<Text
+						className={`${styles['meta-text']} ${tourStyles['time-range']}`}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						<Icon
+							appearance='regular'
+							iconSize='sm'
+							widthType='fixed'
+							name='clock'
+						/>{' '}
+						{data.time_range}
+					</Text>
+				)}
 			</LEOSlideLayout>
 		);
 	},

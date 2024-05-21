@@ -4,7 +4,6 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
 import * as testData from '../../../utils/test-data';
-import styles from './slide.module.css';
 
 expect.extend(toHaveNoViolations);
 
@@ -24,11 +23,19 @@ describe('TourSlide', () => {
 		const hasRegion =
 			testData.tour.region &&
 			slide.textContent?.includes(testData.tour.region.title);
-		const hasRating = !!slide.querySelector(`.${styles.rating}`);
+		const hasPrimaryCat =
+			testData.tour.primary_cat?.title &&
+			slide.textContent?.includes(
+				testData.tour.primary_cat.title,
+			);
+		const hasTimeRange =
+			testData.tour.time_range &&
+			slide.textContent?.includes(testData.tour.time_range);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
-		expect(hasRating).toBeTruthy();
+		expect(hasPrimaryCat).toBeTruthy();
+		expect(hasTimeRange).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {

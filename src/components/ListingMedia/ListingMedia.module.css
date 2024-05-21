@@ -1,5 +1,8 @@
 :where(.listing-img-cont) {
-	--listing-aspect-ratio: var(--listing-aspect-ratio-override, var(--aspect-ratio));
+	--listing-aspect-ratio: var(
+		--listing-aspect-ratio-override,
+		var(--aspect-ratio)
+	);
 	aspect-ratio: var(--listing-aspect-ratio);
 	display: grid;
 	grid-template-columns: 1fr;
