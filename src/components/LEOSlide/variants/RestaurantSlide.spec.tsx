@@ -22,26 +22,29 @@ describe('Restaurant LEO Slide', () => {
 			testData.restaurant.title,
 		);
 		const hasSubcat =
-      testData.restaurant.subcats?.[0]?.title &&
-      slide.textContent?.includes(
-        testData.restaurant.subcats?.[0]?.title,
-      );
+			testData.restaurant.subcats?.[0]?.title &&
+			slide.textContent?.includes(
+				testData.restaurant.subcats?.[0]?.title,
+			);
 		const hasRegion =
 			testData.restaurant.region &&
 			slide.textContent?.includes(
 				testData.restaurant.region.title,
 			);
 		const hasPriceScale = slide.querySelector('.price-scale');
-    const hasRating = !!slide.querySelector(`.${styles.rating}`);
+		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
-    const hasFirstThreeAmenities =
-      testData.restaurant.amenities &&
-      testData.restaurant.amenities.slice(0, 3).every(amenity =>
-        amenity.label &&
-        slide.textContent?.includes(amenity.label)
-      );
+		const hasFirstThreeAmenities =
+			testData.restaurant.amenities &&
+			testData.restaurant.amenities
+				.slice(0, 3)
+				.every(
+					(amenity) =>
+						amenity.label &&
+						slide.textContent?.includes(amenity.label),
+				);
 
-    expect(hasFirstThreeAmenities).toBeTruthy();
+		expect(hasFirstThreeAmenities).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasSubcat).toBeTruthy();
 		expect(hasRegion).toBeTruthy();

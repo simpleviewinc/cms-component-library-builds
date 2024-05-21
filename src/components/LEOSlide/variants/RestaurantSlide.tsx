@@ -71,7 +71,11 @@ const RestaurantSlide = forwardRef<
 				/>
 			)}
 			{data.price && (
-				<PriceScale level={data.price.value} variant='textSm' weight='medium'/>
+				<PriceScale
+					level={data.price.value}
+					variant='textSm'
+					weight='medium'
+				/>
 			)}
 			{pageLayoutType === 'map' && onMapButtonClickHandler && (
 				<LEOSlideMapButton
@@ -81,10 +85,16 @@ const RestaurantSlide = forwardRef<
 			)}
 			{data.amenities && (
 				<div className={styles.amenities}>
-					{data.amenities.slice(0, 3).map(amenity => (
-						amenity.label &&
-						<AmenityLabel key={amenity.fieldid} title={amenity.label} icon={amenity.icon} />
-					))}
+					{data.amenities.slice(0, 3).map(
+						(amenity) =>
+							amenity.label && (
+								<AmenityLabel
+									key={amenity.fieldid}
+									title={amenity.label}
+									icon={amenity.icon}
+								/>
+							),
+					)}
 				</div>
 			)}
 		</LEOSlideLayout>
