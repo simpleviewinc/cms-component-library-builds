@@ -57,7 +57,7 @@
 
 :where(.date-tidbit.with-range .description),
 :where(.date-tidbit :global(.date-range)) {
-	font-weight: var(--font-weight-regular);
+	font-weight: var(--font-weight-medium);
 	color: var(--description-color);
 	font-size: var(--font-size-text-sm);
 	line-height: var(--font-lineheight-text-sm);
