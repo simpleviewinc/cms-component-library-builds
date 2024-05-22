@@ -3,7 +3,11 @@ import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
+import { Text } from '../../Text';
+
 import styles from '../LEOSlide.module.css';
+import DifficultySticker from '../../DifficultySticker';
+import Icon from '../../Icon';
 
 const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function TrailSlide(
@@ -32,8 +36,48 @@ const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				heading={heading}
 				{...otherProps}
 				className={classes}
+				stickerContent={
+					data.difficulty ? (
+						<DifficultySticker level={data.difficulty} />
+					) : undefined
+				}
 			>
-				{/* Add children here */}
+				{!!data.region && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.region.title}
+					</Text>
+				)}
+				{!!data.primary_cat?.title && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.primary_cat.title}
+					</Text>
+				)}
+				{!!data.distance && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						<Icon
+							appearance='regular'
+							iconSize='sm'
+							widthType='fixed'
+							name='person-hiking'
+						/>
+						{data.distance}
+					</Text>
+				)}
 			</LEOSlideLayout>
 		);
 	},
