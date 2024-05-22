@@ -75,14 +75,19 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 								onMapButtonClickHandler
 							}
 						/>
-					)
-				}
+					)}
 				{data.amenities && (
 					<div className={styles.amenities}>
-						{data.amenities.slice(0, 3).map(amenity => (
-							amenity.label &&
-							<AmenityLabel key={amenity.fieldid} title={amenity.label} icon={amenity.icon} />
-						))}
+						{data.amenities.slice(0, 3).map(
+							(amenity) =>
+								amenity.label && (
+									<AmenityLabel
+										key={amenity.fieldid}
+										title={amenity.label}
+										icon={amenity.icon}
+									/>
+								),
+						)}
 					</div>
 				)}
 			</LEOSlideLayout>

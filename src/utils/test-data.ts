@@ -58,7 +58,7 @@ export const accommodation: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'paw',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -73,7 +73,7 @@ export const accommodation: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'water-ladder',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -88,10 +88,10 @@ export const accommodation: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'utensils',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
-	]
+	],
 };
 
 export const bookDirect: DataType = {
@@ -173,7 +173,7 @@ export const bookDirect: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'paw',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -188,7 +188,7 @@ export const bookDirect: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'water-ladder',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -203,10 +203,10 @@ export const bookDirect: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'utensils',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
-	]
+	],
 };
 
 export const restaurant: DataType = {
@@ -262,7 +262,7 @@ export const restaurant: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'table-picnic',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -277,7 +277,7 @@ export const restaurant: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'bag-shopping',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -292,7 +292,7 @@ export const restaurant: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'car-side',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
 		{
@@ -307,10 +307,10 @@ export const restaurant: DataType = {
 			typeid: 11,
 			icon: {
 				name: 'circle-parking',
-				appearance: 'regular'
+				appearance: 'regular',
 			},
 		},
-	]
+	],
 };
 
 export const attraction: DataType = {
