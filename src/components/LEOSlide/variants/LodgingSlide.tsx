@@ -4,7 +4,11 @@ import LEOSlideLayout, {
 	LEOSlideMapLayoutProps,
 } from '../layout/LEOSlideLayout';
 import LEOSlideMapButton from './LEOSlideMapButton';
-import styles from '../LEOSlide.module.css';
+import AmenityLabel from '../../AmenityLabel';
+import { Text } from '../../Text';
+import Rating from '../../Rating';
+import slideStyles from '../LEOSlide.module.css';
+import styles from './LodgingSlide.module.css';
 
 const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 	function LodgingSlide(
@@ -36,7 +40,33 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 				{...otherProps}
 				className={classes}
 			>
-				{/* Add children here */}
+				{data.subcats && (
+					<Text
+						className={slideStyles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.subcats[0].title}
+					</Text>
+				)}
+				{data.region && (
+					<Text
+						className={slideStyles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.region.title}
+					</Text>
+				)}
+				{data.rating && (
+					<Rating
+						className={slideStyles.rating}
+						rating={data.rating.rating}
+						ratingLink={data.rating.link}
+					/>
+				)}
 				{pageLayoutType === 'map' &&
 					onMapButtonClickHandler && (
 						<LEOSlideMapButton
@@ -45,7 +75,16 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 								onMapButtonClickHandler
 							}
 						/>
-					)}
+					)
+				}
+				{data.amenities && (
+					<div className={styles.amenities}>
+						{data.amenities.slice(0, 3).map(amenity => (
+							amenity.label &&
+							<AmenityLabel key={amenity.fieldid} title={amenity.label} icon={amenity.icon} />
+						))}
+					</div>
+				)}
 			</LEOSlideLayout>
 		);
 	},
