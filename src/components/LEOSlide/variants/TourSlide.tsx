@@ -7,7 +7,6 @@ import { Text } from '../../Text';
 import Icon from '../../Icon';
 
 import styles from '../LEOSlide.module.css';
-import tourStyles from './TourSlide.module.css';
 
 const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function TourSlide(
@@ -59,7 +58,7 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				)}
 				{!!data.time_range && (
 					<Text
-						className={`${styles['meta-text']} ${tourStyles['time-range']}`}
+						className={styles['meta-text']}
 						as='p'
 						variant='textSm'
 						weight='medium'

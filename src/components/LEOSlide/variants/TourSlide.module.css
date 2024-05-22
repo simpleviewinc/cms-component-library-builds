@@ -1,9 +1,0 @@
-:where(.time-range) {
-	display: inline-flex;
-	align-items: center;
-	gap: 0.375rem;
-}
-
-:where(.time-range svg) {
-	transform: translateY(-0.75px);
-}
