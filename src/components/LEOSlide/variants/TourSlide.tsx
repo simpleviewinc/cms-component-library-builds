@@ -57,20 +57,22 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 					</Text>
 				)}
 				{!!data.time_range && (
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
+					<div className={styles['meta-wrapper']}>
 						<Icon
 							appearance='regular'
 							iconSize='sm'
 							widthType='fixed'
 							name='clock'
-						/>{' '}
-						{data.time_range}
-					</Text>
+						/>
+						<Text
+							className={styles['meta-text']}
+							as='p'
+							variant='textSm'
+							weight='medium'
+						>
+							{data.time_range}
+						</Text>
+					</div>
 				)}
 			</LEOSlideLayout>
 		);
