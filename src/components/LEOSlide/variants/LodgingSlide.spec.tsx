@@ -21,11 +21,11 @@ describe('Lodging LEO Slide', () => {
 		const hasTitle = slide.textContent?.includes(
 			testData.accommodation.title,
 		);
-    const hasSubcat =
-    testData.accommodation.subcats?.[0]?.title &&
-    slide.textContent?.includes(
-      testData.accommodation.subcats?.[0]?.title,
-    );
+		const hasSubcat =
+			testData.accommodation.subcats?.[0]?.title &&
+			slide.textContent?.includes(
+				testData.accommodation.subcats?.[0]?.title,
+			);
 		const hasRegion =
 			testData.accommodation.region &&
 			slide.textContent?.includes(
@@ -33,18 +33,21 @@ describe('Lodging LEO Slide', () => {
 			);
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
-    const hasFirstThreeAmenities =
-    testData.accommodation.amenities &&
-    testData.accommodation.amenities.slice(0, 3).every(amenity =>
-      amenity.label &&
-      slide.textContent?.includes(amenity.label)
-    );
+		const hasFirstThreeAmenities =
+			testData.accommodation.amenities &&
+			testData.accommodation.amenities
+				.slice(0, 3)
+				.every(
+					(amenity) =>
+						amenity.label &&
+						slide.textContent?.includes(amenity.label),
+				);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasSubcat).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasRating).toBeTruthy();
-    expect(hasFirstThreeAmenities).toBeTruthy();
+		expect(hasFirstThreeAmenities).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {
