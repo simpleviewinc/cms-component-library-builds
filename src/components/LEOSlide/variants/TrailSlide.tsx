@@ -64,20 +64,22 @@ const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 					</Text>
 				)}
 				{!!data.distance && (
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
+					<div className={styles['meta-wrapper']}>
 						<Icon
 							appearance='regular'
 							iconSize='sm'
 							widthType='fixed'
 							name='person-hiking'
 						/>
-						{data.distance}
-					</Text>
+						<Text
+							className={styles['meta-text']}
+							as='p'
+							variant='textSm'
+							weight='medium'
+						>
+							{data.distance}
+						</Text>
+					</div>
 				)}
 			</LEOSlideLayout>
 		);
