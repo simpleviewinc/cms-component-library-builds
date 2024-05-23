@@ -4,10 +4,11 @@ import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
-
-import styles from '../LEOSlide.module.css';
 import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
+
+import styles from '../LEOSlide.module.css';
+import trailStyles from './TrailSlide.module.css';
 
 const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function TrailSlide(
@@ -54,22 +55,12 @@ const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				)}
 				{!!data.category && (
 					<Text
-						className={styles['meta-text']}
+						className={`${styles['meta-text']} ${trailStyles['hide-on-mobile']}`}
 						as='p'
 						variant='textSm'
 						weight='medium'
 					>
 						{data.category}
-					</Text>
-				)}
-				{!!data.primary_cat?.title && (
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.primary_cat.title}
 					</Text>
 				)}
 				{!!data.distance && (
