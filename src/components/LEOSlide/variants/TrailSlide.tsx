@@ -52,6 +52,16 @@ const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 						{data.region.title}
 					</Text>
 				)}
+				{!!data.category && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.category}
+					</Text>
+				)}
 				{!!data.primary_cat?.title && (
 					<Text
 						className={styles['meta-text']}
