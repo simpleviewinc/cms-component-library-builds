@@ -132,7 +132,7 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 									</Text>
 								</LineClamp>
 							)}
-							{!!startDate && !!endDate && (
+							{(!!startDate || !!endDate) && (
 								<DateRange
 									startDate={startDate}
 									endDate={endDate}
