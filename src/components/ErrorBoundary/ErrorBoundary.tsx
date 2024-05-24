@@ -169,6 +169,8 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			this.fireEvent();
 		}
 
+		// TODO: make errorBoundaryRef an array, preserve forward refs
+
 		return hasError
 			? message
 			: React.Children.map(children, (child: React.ReactNode) => {
