@@ -169,14 +169,16 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			this.fireEvent();
 		}
 
-		return (
-			<span
-				data-sv-error-boundary
-				ref={errorBoundaryRef}
-			>
-				{hasError ? message : children}
-			</span>
-		);
+		return hasError
+			? message
+			: React.Children.map(children, (child: React.ReactNode) => {
+					if (React.isValidElement(child)) {
+						return React.cloneElement(child, {
+							ref: errorBoundaryRef,
+						} as React.Attributes);
+					}
+					return child;
+			  });
 	}
 }
 
