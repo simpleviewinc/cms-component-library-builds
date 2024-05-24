@@ -3,7 +3,7 @@
 }
 
 @media (min-width: 37.5em) {
-	:where(.hide-on-mobile) {
+	:where(:global(.leo-slide:not(.sm)) .hide-on-mobile) {
 		display: inline-flex;
 	}
 }
