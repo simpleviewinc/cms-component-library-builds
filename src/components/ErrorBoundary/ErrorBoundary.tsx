@@ -22,7 +22,7 @@ export type ErrorBoundaryProps = {
 
 type State = {
 	hasError: boolean;
-	errorBoundaryRef?: React.RefObject<HTMLDivElement>;
+	errorBoundaryRefs?: React.RefObject<HTMLElement>[];
 	displayName?: string;
 };
 
@@ -56,7 +56,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 
 		this.state = {
 			hasError: false,
-			errorBoundaryRef: React.createRef(),
+			errorBoundaryRefs: [],
 			displayName: props.name || 'Unknown',
 		};
 	}
@@ -66,25 +66,29 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 	}
 
 	componentDidMount(): void {
-		const { errorBoundaryRef } = this.state;
+		const { errorBoundaryRefs } = this.state;
 
-		if (errorBoundaryRef && errorBoundaryRef.current) {
-			errorBoundaryRef.current.addEventListener(
-				eventName,
-				this.eventHandler,
-			);
-		}
+		errorBoundaryRefs?.forEach((ref) => {
+			if (ref.current) {
+				ref.current.addEventListener(
+					eventName,
+					this.eventHandler,
+				);
+			}
+		});
 	}
 
 	componentWillUnmount(): void {
-		const { errorBoundaryRef } = this.state;
+		const { errorBoundaryRefs } = this.state;
 
-		if (errorBoundaryRef && errorBoundaryRef.current) {
-			errorBoundaryRef.current.removeEventListener(
-				eventName,
-				this.eventHandler,
-			);
-		}
+		errorBoundaryRefs?.forEach((ref) => {
+			if (ref.current) {
+				ref.current.removeEventListener(
+					eventName,
+					this.eventHandler,
+				);
+			}
+		});
 	}
 
 	eventHandler = (e: Event): void => {
@@ -107,14 +111,15 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 	};
 
 	fireEvent = (): void => {
-		const { errorBoundaryRef } = this.state;
+		const { errorBoundaryRefs } = this.state;
 		const { name, propagate } = this.props;
 
 		if (propagate === 'self' || propagate === 'child') {
 			return;
 		}
 
-		if (!errorBoundaryRef?.current) {
+		const activeRef = errorBoundaryRefs?.find((ref) => ref.current);
+		if (!activeRef) {
 			requestAnimationFrame(() => this.fireEvent());
 			return;
 		}
@@ -123,11 +128,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			bubbles: true,
 			detail: { name },
 		});
-		errorBoundaryRef?.current?.dispatchEvent(event);
+		activeRef?.current?.dispatchEvent(event);
 	};
 
 	public render() {
-		const { hasError, errorBoundaryRef, displayName } = this.state;
+		const { hasError, errorBoundaryRefs, displayName } = this.state;
 		const { children, name, fallback } = this.props;
 
 		let isProduction = true;
@@ -139,10 +144,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		}
 
 		const defaultMessage = (
-			<div
-				ref={errorBoundaryRef}
-				className={styles.error}
-			>
+			<div className={styles.error}>
 				<p className={styles.description}>
 					Uh-Oh... A peice of content did not render.
 				</p>
@@ -169,14 +171,16 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			this.fireEvent();
 		}
 
-		// TODO: make errorBoundaryRef an array, preserve forward refs
+		// TODO: preserve forward refs
 
 		return hasError
 			? message
 			: React.Children.map(children, (child: React.ReactNode) => {
 					if (React.isValidElement(child)) {
+						const ref = React.createRef<HTMLElement>();
+						errorBoundaryRefs?.push(ref);
 						return React.cloneElement(child, {
-							ref: errorBoundaryRef,
+							ref,
 						} as React.Attributes);
 					}
 					return child;
