@@ -23,18 +23,16 @@ describe('TourSlide', () => {
 		const hasRegion =
 			testData.tour.region &&
 			slide.textContent?.includes(testData.tour.region.title);
-		const hasPrimaryCat =
-			testData.tour.primary_cat?.title &&
-			slide.textContent?.includes(
-				testData.tour.primary_cat.title,
-			);
+		const hasFirstSubcat =
+			testData.tour.subcats?.[0]?.title &&
+			slide.textContent?.includes(testData.tour.subcats[0].title);
 		const hasTimeRange =
 			testData.tour.time_range &&
 			slide.textContent?.includes(testData.tour.time_range);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
-		expect(hasPrimaryCat).toBeTruthy();
+		expect(hasFirstSubcat).toBeTruthy();
 		expect(hasTimeRange).toBeTruthy();
 	});
 

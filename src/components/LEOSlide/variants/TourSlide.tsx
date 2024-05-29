@@ -46,14 +46,14 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 						{data.region?.title}
 					</Text>
 				)}
-				{!!data.primary_cat?.title && (
+				{!!data.subcats?.length && !!data.subcats[0].title && (
 					<Text
 						className={styles['meta-text']}
 						as='p'
 						variant='textSm'
 						weight='medium'
 					>
-						{data.primary_cat?.title}
+						{data.subcats[0].title}
 					</Text>
 				)}
 				{!!data.time_range && (
