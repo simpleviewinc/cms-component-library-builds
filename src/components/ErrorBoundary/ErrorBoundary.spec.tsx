@@ -2,6 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import React from 'react';
 
 import ErrorBoundary from './ErrorBoundary';
+import Button from '../Button';
 
 const ThrowError = () => {
 	throw new Error('ErrorMessageString');
@@ -130,6 +131,15 @@ describe('ErrorBoundary', () => {
 			expect(
 				screen.getByText('Parent content'),
 			).toBeInTheDocument();
+		});
+	});
+
+	it('should not interfere with forward refs on child components', async () => {
+		const ref = React.createRef<HTMLButtonElement>();
+		render(<Button ref={ref}>test</Button>);
+
+		await waitFor(() => {
+			expect(ref.current).toBeInTheDocument();
 		});
 	});
 });

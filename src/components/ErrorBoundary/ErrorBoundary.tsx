@@ -171,16 +171,34 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			this.fireEvent();
 		}
 
-		// TODO: preserve forward refs
-
 		return hasError
 			? message
 			: React.Children.map(children, (child: React.ReactNode) => {
 					if (React.isValidElement(child)) {
-						const ref = React.createRef<HTMLElement>();
-						errorBoundaryRefs?.push(ref);
+						let newRef:
+							| React.RefObject<HTMLElement>
+							| undefined;
+						if (
+							typeof child === 'object' &&
+							(
+								child as {
+									ref?: React.RefObject<HTMLElement>;
+								}
+							)?.ref
+						) {
+							newRef = (
+								child as {
+									ref?: React.RefObject<HTMLElement>;
+								}
+							).ref;
+						} else {
+							newRef = React.createRef<HTMLElement>();
+						}
+						if (newRef) {
+							errorBoundaryRefs?.push(newRef);
+						}
 						return React.cloneElement(child, {
-							ref,
+							ref: newRef,
 						} as React.Attributes);
 					}
 					return child;
