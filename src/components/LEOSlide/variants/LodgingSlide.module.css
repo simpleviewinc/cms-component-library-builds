@@ -32,7 +32,6 @@
 		margin-top: auto;
 	}
 
-	
 	:where(.leo-slide-lodging .amenities :global(.icon)) {
 		pointer-events: none;
 	}
