@@ -27,9 +27,15 @@
 	:where(.leo-slide-lodging .amenities) {
 		display: flex;
 		gap: var(--space-3);
-		height: 52px; /* height minus container's gap*/
+		height: fit-content;
+		max-height: 52px; /* height minus container's gap*/
 		align-items: end;
 		margin-top: auto;
+	}
+
+	:where(.leo-slide-lodging .amenities :global(.amenity-label)) {
+		justify-content: flex-start;
+		height: 100%;
 	}
 
 	:where(.leo-slide-lodging .amenities :global(.icon)) {
