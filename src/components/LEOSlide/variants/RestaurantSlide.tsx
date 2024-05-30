@@ -89,6 +89,7 @@ const RestaurantSlide = forwardRef<
 						(amenity) =>
 							amenity.label && (
 								<AmenityLabel
+									aria-hidden="false"
 									key={amenity.fieldid}
 									title={amenity.label}
 									icon={amenity.icon}
