@@ -40,16 +40,6 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 				{...otherProps}
 				className={classes}
 			>
-				{data.subcats && (
-					<Text
-						className={slideStyles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
 				{data.region && (
 					<Text
 						className={slideStyles['meta-text']}
@@ -60,6 +50,17 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 						{data.region.title}
 					</Text>
 				)}
+				{data.subcats && (
+					<Text
+						className={slideStyles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.subcats[0].title}
+					</Text>
+				)}
+
 				{data.rating && (
 					<Rating
 						className={slideStyles.rating}
@@ -82,6 +83,7 @@ const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
 							(amenity) =>
 								amenity.label && (
 									<AmenityLabel
+										aria-hidden='false'
 										key={amenity.fieldid}
 										title={amenity.label}
 										icon={amenity.icon}
