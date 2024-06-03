@@ -34,6 +34,10 @@
 	gap: var(--space-1);
 }
 
+:where(.leo-slide.leo-slide-lodging .content) {
+	height: 100%;
+}
+
 :where(.leo-slide .content-wrapper .title) {
 	font-size: var(--font-size-text-lg);
 	font-weight: var(--font-weight-semibold);

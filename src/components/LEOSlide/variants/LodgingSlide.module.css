@@ -1,0 +1,67 @@
+:where(.leo-slide-lodging) {
+	--content-padding-inline-override: 0;
+	--content-padding-block-override: var(--space-5) 12px;
+}
+
+:where(.leo-slide-lodging .amenities) {
+	display: none;
+}
+
+:where(.leo-slide-lodging h1),
+:where(.leo-slide-lodging h2),
+:where(.leo-slide-lodging h3),
+:where(.leo-slide-lodging h4),
+:where(.leo-slide-lodging h5),
+:where(.leo-slide-lodging h6) {
+	font-size: var(--font-size-text-lg);
+	font-weight: var(--font-weight-semibold);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+}
+
+@media (min-width: 37.5em) {
+	:where(.leo-slide-lodging:not(:global(.sm))) {
+		--content-padding-block-override: unset;
+	}
+
+	:where(.leo-slide-lodging .amenities) {
+		display: flex;
+		gap: var(--space-3);
+		height: fit-content;
+		max-height: 52px; /* height minus container's gap*/
+		align-items: end;
+		margin-top: auto;
+	}
+
+	:where(.leo-slide-lodging .amenities :global(.amenity-label)) {
+		justify-content: flex-start;
+		height: 100%;
+	}
+
+	:where(.leo-slide-lodging .amenities :global(.icon)) {
+		pointer-events: none;
+	}
+
+	:where(.leo-slide-lodging:global(.sm) .amenities),
+	:where(.leo-slide-lodging:global(.sm) .amenities *) {
+		display: none;
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .avg) {
+		font-size: var(--font-size-text-xs);
+		line-height: var(--font-lineheight-text-xs);
+		letter-spacing: var(--font-letterspacing-text-xs);
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .price) {
+		font-size: var(--font-size-display-xs);
+		line-height: var(--font-lineheight-display-xs);
+		letter-spacing: var(--font-letterspacing-display-xs);
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(.leo-slide-lodging .amenities) {
+		gap: var(--space-6);
+	}
+}
