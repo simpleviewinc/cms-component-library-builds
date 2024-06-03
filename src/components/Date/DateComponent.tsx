@@ -128,8 +128,8 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 
 		return (
 			<ErrorBoundary
-				propagate='self'
-				fallback={<div />}
+				propagate={isMini ? 'self' : 'parent'}
+				fallback={isMini ? <div /> : null}
 			>
 				<span className='sr-only'>
 					{isMini
