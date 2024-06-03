@@ -89,6 +89,10 @@ describe('SlideMedia', () => {
 				type='image'
 				data-testid='test-slide-media'
 				hasTripBuilder
+				favoritesData={{
+					type: 'listing',
+					id: 1,
+				}}
 			/>,
 		);
 
@@ -109,6 +113,10 @@ describe('SlideMedia', () => {
 				type='image'
 				data-testid='test-slide-media'
 				hasTripBuilder
+				favoritesData={{
+					type: 'listing',
+					id: 1,
+				}}
 			/>,
 		);
 
@@ -132,6 +140,10 @@ describe('SlideMedia', () => {
 				type='image'
 				aria-label={ariaLabelContent}
 				hasTripBuilder
+				favoritesData={{
+					type: 'listing',
+					id: 1,
+				}}
 			/>,
 		);
 		const results = await axe(container);

@@ -123,6 +123,14 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 								]
 							}
 							favBtnPadding={16}
+							favoritesData={
+								data.recid
+									? {
+											type: data.type,
+											id: data.recid,
+									  }
+									: undefined
+							}
 							link={data.link}
 							hasTripBuilder={data.hasTripBuilder}
 							aspectRatio={imageAspectRatio}

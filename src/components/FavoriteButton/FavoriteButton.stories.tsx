@@ -17,7 +17,10 @@ const Template: StoryFn<typeof FavoriteButton> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	isFavorite: false,
+	favoritesData: {
+		type: 'listing',
+		id: '100',
+	},
 	'aria-label': '',
 };
 Default.argTypes = {
