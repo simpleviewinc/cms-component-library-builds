@@ -76,6 +76,20 @@ export type BookingType = {
 	};
 };
 
+export type AmenitiesType = {
+	tabshortname?: string;
+	amenitytabid?: number;
+	valuearray?: string[] | [];
+	value?: string;
+	label?: string;
+	shortname?: string;
+	amenitygroupid?: number;
+	digits?: number;
+	fieldid?: number;
+	typeid?: number;
+	icon?: IconType;
+};
+
 export type DataType = {
 	[index: string]: any;
 	asset: AssetType;
@@ -114,4 +128,5 @@ export type DataType = {
 	_id: string;
 	media?: ImageType[];
 	booking?: BookingType;
+	amenities?: AmenitiesType[];
 };

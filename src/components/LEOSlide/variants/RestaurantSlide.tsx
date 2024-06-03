@@ -4,7 +4,12 @@ import LEOSlideLayout, {
 	LEOSlideMapLayoutProps,
 } from '../layout/LEOSlideLayout';
 import LEOSlideMapButton from './LEOSlideMapButton';
-import styles from '../LEOSlide.module.css';
+import AmenityLabel from '../../AmenityLabel';
+import { Text } from '../../Text';
+import Rating from '../../Rating';
+import PriceScale from '../../PriceScale';
+import slideStyles from '../LEOSlide.module.css';
+import styles from './RestaurantSlide.module.css';
 
 const RestaurantSlide = forwardRef<
 	HTMLDivElement,
@@ -27,7 +32,7 @@ const RestaurantSlide = forwardRef<
 			'restaurant',
 			...className.trim().split(' '),
 		],
-		cssModules: [styles],
+		cssModules: [styles, slideStyles],
 	});
 	return (
 		<LEOSlideLayout
@@ -38,12 +43,60 @@ const RestaurantSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{/* Add children here */}
+			{data.subcats && (
+				<Text
+					className={slideStyles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{data.subcats[0].title}
+				</Text>
+			)}
+			{data.region && (
+				<Text
+					className={slideStyles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{data.region.title}
+				</Text>
+			)}
+			{data.rating && (
+				<Rating
+					className={slideStyles.rating}
+					rating={data.rating.rating}
+					ratingLink={data.rating.link}
+				/>
+			)}
+			{data.price && (
+				<PriceScale
+					level={data.price.value}
+					variant='textSm'
+					weight='medium'
+				/>
+			)}
 			{pageLayoutType === 'map' && onMapButtonClickHandler && (
 				<LEOSlideMapButton
 					slideId={data._id}
 					onMapButtonClickHandler={onMapButtonClickHandler}
 				/>
+			)}
+			{data.amenities && (
+				<div className={styles.amenities}>
+					{data.amenities.slice(0, 3).map(
+						(amenity) =>
+							amenity.label && (
+								<AmenityLabel
+									aria-hidden='false'
+									key={amenity.fieldid}
+									title={amenity.label}
+									icon={amenity.icon}
+								/>
+							),
+					)}
+				</div>
 			)}
 		</LEOSlideLayout>
 	);
