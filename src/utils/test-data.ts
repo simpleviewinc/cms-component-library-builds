@@ -329,6 +329,7 @@ export const trail: DataType = {
 			'https://images.unsplash.com/photo-1580802524170-eea4c13b6c5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
 	difficulty: 'moderate',
+	category: 'Hiking Trail',
 	tags: [
 		{
 			id: 4,

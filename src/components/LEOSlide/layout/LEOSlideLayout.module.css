@@ -82,6 +82,10 @@
 		--content-padding-block: var(--space-6) var(--space-5);
 	}
 
+	:where(.leo-slide:not(.sm) :global(.listing-img-cont)) {
+		--listing-aspect-ratio-override: 1/1;
+	}
+
 	:where(.leo-slide:not(.sm).restaurant) {
 		height: 234px;
 	}
@@ -169,7 +173,7 @@
 	}
 
 	:where(.leo-slide:not(.sm) .content-wrapper .sticker) {
-		margin-bottom: 0;
+		margin-block-end: 0;
 	}
 
 	:where(.leo-slide:not(.sm).event .content-wrapper .sticker) {
@@ -183,6 +187,10 @@
 			--leo-slide-img-width-override,
 			332px
 		);
+	}
+
+	:where(.leo-slide:not(.sm) :global(.listing-img-cont)) {
+		--listing-aspect-ratio-override: unset;
 	}
 }
 
