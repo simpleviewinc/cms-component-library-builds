@@ -3,6 +3,9 @@ import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
+import { Text } from '../../Text';
+import Icon from '../../Icon';
+
 import styles from '../LEOSlide.module.css';
 
 const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
@@ -33,7 +36,44 @@ const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 				{...otherProps}
 				className={classes}
 			>
-				{/* Add children here */}
+				{!!data.region?.title && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.region?.title}
+					</Text>
+				)}
+				{!!data.subcats?.length && !!data.subcats[0].title && (
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.subcats[0].title}
+					</Text>
+				)}
+				{!!data.time_range && (
+					<div className={styles['meta-wrapper']}>
+						<Icon
+							appearance='regular'
+							iconSize='sm'
+							widthType='fixed'
+							name='clock'
+						/>
+						<Text
+							className={styles['meta-text']}
+							as='p'
+							variant='textSm'
+							weight='medium'
+						>
+							{data.time_range}
+						</Text>
+					</div>
+				)}
 			</LEOSlideLayout>
 		);
 	},
