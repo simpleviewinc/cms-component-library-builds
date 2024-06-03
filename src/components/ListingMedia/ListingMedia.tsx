@@ -22,6 +22,13 @@ export type ListingMediaProps = {
 	 */
 	hasTripBuilder?: boolean;
 	/**
+	 * The type and id of the favorited LEO listing.
+	 */
+	favoritesData?: {
+		type: string;
+		id: string | number;
+	};
+	/**
 	 * Adds a link to wrap the image.
 	 */
 	link?: LinkAsset;
@@ -43,12 +50,12 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 			hasTripBuilder = false,
 			link = undefined,
 			favBtnPadding = 16,
+			favoritesData,
 			className = '',
 			...otherProps
 		},
 		ref,
 	) {
-		const [addedToTrip, setAddedToTrip] = useState(false);
 		const [arrowsVisible, setArrowsVisible] = useState(false);
 		const classes = getClasses({
 			classes: [
@@ -109,13 +116,10 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					ref={ref}
 					{...otherProps}
 				>
-					{!!hasTripBuilder && (
+					{!!hasTripBuilder && favoritesData && (
 						<FavoriteButton
 							className={styles['favorites-button']}
-							isFavorite={addedToTrip}
-							onClick={() =>
-								setAddedToTrip((prev) => !prev)
-							}
+							favoritesData={favoritesData}
 						/>
 					)}
 					{asset.length > 1 ? (

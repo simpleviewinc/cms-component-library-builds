@@ -1,3 +1,7 @@
+:where(.difficulty-sticker) {
+	display: flex;
+}
+
 :where(.difficulty-sticker :global(.sticker)) {
 	--sticker-line-height: var(--font-lineheight-text-xs);
 	--sticker-padding-inline: var(--space-3);

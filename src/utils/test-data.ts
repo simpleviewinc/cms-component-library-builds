@@ -44,6 +44,54 @@ export const accommodation: DataType = {
 	},
 	isDTN: true,
 	icon: 'game-console-handheld',
+	amenities: [
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			valuearray: [],
+			value: 'true',
+			label: 'Pet Friendly',
+			shortname: 'petfriendly',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 22,
+			typeid: 11,
+			icon: {
+				name: 'paw',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Pool',
+			shortname: 'pool',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 23,
+			typeid: 11,
+			icon: {
+				name: 'water-ladder',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Free Breakfast',
+			shortname: 'freebreakfast',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 24,
+			typeid: 11,
+			icon: {
+				name: 'utensils',
+				appearance: 'regular',
+			},
+		},
+	],
 };
 
 export const bookDirect: DataType = {
@@ -111,6 +159,54 @@ export const bookDirect: DataType = {
 		},
 	},
 	icon: 'game-console-handheld',
+	amenities: [
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			valuearray: [],
+			value: 'true',
+			label: 'Pet Friendly',
+			shortname: 'petfriendly',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 22,
+			typeid: 11,
+			icon: {
+				name: 'paw',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Pool',
+			shortname: 'pool',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 23,
+			typeid: 11,
+			icon: {
+				name: 'water-ladder',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'hotels',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Free Breakfast',
+			shortname: 'freebreakfast',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 24,
+			typeid: 11,
+			icon: {
+				name: 'utensils',
+				appearance: 'regular',
+			},
+		},
+	],
 };
 
 export const restaurant: DataType = {
@@ -152,6 +248,69 @@ export const restaurant: DataType = {
 		text: '$$$',
 	},
 	icon: 'meteor',
+	amenities: [
+		{
+			tabshortname: 'restaurants',
+			amenitytabid: 1,
+			valuearray: [],
+			value: 'true',
+			label: 'Outdoor Seating',
+			shortname: 'outdoorseating',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 22,
+			typeid: 11,
+			icon: {
+				name: 'table-picnic',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'restaurants',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Take Out',
+			shortname: 'takeout',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 23,
+			typeid: 11,
+			icon: {
+				name: 'bag-shopping',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'restaurants',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Delivery',
+			shortname: 'delivery',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 24,
+			typeid: 11,
+			icon: {
+				name: 'car-side',
+				appearance: 'regular',
+			},
+		},
+		{
+			tabshortname: 'restaurants',
+			amenitytabid: 1,
+			value: 'true',
+			label: 'Free Parking',
+			shortname: 'freeparking',
+			amenitygroupid: 2,
+			digits: 0,
+			fieldid: 25,
+			typeid: 11,
+			icon: {
+				name: 'circle-parking',
+				appearance: 'regular',
+			},
+		},
+	],
 };
 
 export const attraction: DataType = {
@@ -329,6 +488,7 @@ export const trail: DataType = {
 			'https://images.unsplash.com/photo-1580802524170-eea4c13b6c5d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
 	difficulty: 'moderate',
+	category: 'Hiking Trail',
 	tags: [
 		{
 			id: 4,

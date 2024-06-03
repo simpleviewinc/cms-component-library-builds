@@ -43,6 +43,9 @@ export * from './DatePicker';
 export { default as DateRange } from './DateRange';
 export * from './DateRange';
 
+export { default as DateTidbit } from './DateTidbit';
+export * from './DateTidbit';
+
 export { default as DifficultySticker } from './DifficultySticker';
 export * from './DifficultySticker';
 

@@ -126,6 +126,10 @@ describe('ListingMedia', () => {
 				asset={singleImageAsset}
 				data-testid='test-listing-media'
 				hasTripBuilder
+				favoritesData={{
+					type: 'listing',
+					id: 1,
+				}}
 			/>,
 		);
 

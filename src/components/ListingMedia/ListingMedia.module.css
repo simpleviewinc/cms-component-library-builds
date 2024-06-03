@@ -1,5 +1,9 @@
 :where(.listing-img-cont) {
-	aspect-ratio: var(--aspect-ratio);
+	--listing-aspect-ratio: var(
+		--listing-aspect-ratio-override,
+		var(--aspect-ratio)
+	);
+	aspect-ratio: var(--listing-aspect-ratio);
 	display: grid;
 	grid-template-columns: 1fr;
 	grid-template-rows: 1fr;
@@ -17,7 +21,7 @@
 
 :where(.listing-img-cont :global(.slider)) {
 	width: var(--listing-media-width);
-	aspect-ratio: var(--aspect-ratio);
+	aspect-ratio: var(--listing-aspect-ratio);
 	padding: 0;
 }
 
@@ -71,7 +75,7 @@
 	position: relative;
 	z-index: var(--layer-2);
 	width: 100%;
-	aspect-ratio: var(--aspect-ratio);
+	aspect-ratio: var(--listing-aspect-ratio);
 }
 
 :where(.listing-img-cont) :where(a, button) {

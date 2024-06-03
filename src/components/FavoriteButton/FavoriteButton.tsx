@@ -1,16 +1,23 @@
-import React, { forwardRef } from 'react';
-
+import React, { forwardRef, useCallback } from 'react';
+import { useLocalStorage } from '../../hooks';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './FavoriteButton.module.css';
 import Icon from '../Icon';
 
+type FavoritesData = {
+	[type: string]: string[];
+};
+
 export type FavoriteButtonProps = {
 	/**
-	 * Whether the button is in a "favorited" state, defaults to `false`.
+	 * The category and id of the favorited LEO listing.
 	 */
-	isFavorite?: boolean;
+	favoritesData: {
+		type: string;
+		id: number | string;
+	};
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
@@ -27,27 +34,73 @@ const FavoriteButton = forwardRef<
 	HTMLButtonElement,
 	FavoriteButtonProps
 >(function FavoriteButton(
-	{ isFavorite = false, className = '', ...args },
+	{ favoritesData, className = '', ...args },
 	ref,
 ) {
+	const [localStorageValue, setLocalStorageValue] =
+		useLocalStorage<FavoritesData>({
+			key: 'tripbuilder_tripItems',
+			defaultValue: {},
+		});
+
+	const isFavorite = useCallback(() => {
+		return localStorageValue?.[favoritesData.type]?.includes(
+			favoritesData?.id?.toString(),
+		);
+	}, [localStorageValue, favoritesData]);
+
 	const classes = getClasses({
 		classes: [
 			'favorite-button',
-			isFavorite ? 'favorite' : '',
+			isFavorite() ? 'favorite' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
+	const ID = favoritesData.id.toString();
 
 	let label = args['aria-label'] as string | undefined;
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
 
 	if (!label) {
-		label = isFavorite
+		label = isFavorite()
 			? 'Remove from favorites'
 			: 'Add to favorites';
 	}
+
+	const handleFavoriteClick = useCallback(() => {
+		setLocalStorageValue((prev: FavoritesData) => {
+			// Key doesn't exist, add it with the new ID
+			if (!prev[favoritesData.type]) {
+				return { ...prev, [favoritesData.type]: [ID] };
+			}
+
+			// ID already exists, remove it
+			if (prev[favoritesData.type].includes(ID)) {
+				const filteredType = prev[favoritesData.type].filter(
+					(ids) => ids !== ID,
+				);
+				// If the array becomes empty, remove the key
+				if (filteredType.length === 0) {
+					const filteredEntries = Object.entries(prev).filter(
+						([key]) => key !== favoritesData.type,
+					);
+					const newFavorites =
+						Object.fromEntries(filteredEntries);
+
+					return newFavorites;
+				}
+				return { ...prev, [favoritesData.type]: filteredType };
+			}
+
+			// ID doesn't exist, add it
+			return {
+				...prev,
+				[favoritesData.type]: [...prev[favoritesData.type], ID],
+			};
+		});
+	}, [ID, favoritesData.type, setLocalStorageValue]);
 
 	return (
 		<ErrorBoundary name='FavoriteButton'>
@@ -55,12 +108,13 @@ const FavoriteButton = forwardRef<
 				ref={ref}
 				className={classes}
 				aria-label={label}
+				onClick={handleFavoriteClick}
 				{...sanitizedArgs}
 			>
 				<Icon
 					className={styles.icon}
 					iconSize='md'
-					appearance={isFavorite ? 'solid' : 'regular'}
+					appearance={isFavorite() ? 'solid' : 'regular'}
 					name='heart'
 					widthType='fixed'
 				/>

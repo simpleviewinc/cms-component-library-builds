@@ -85,6 +85,14 @@ const CoverLayoutTemplate = forwardRef<
 					}}
 					type={data.asset.type}
 					hasTripBuilder={data.hasTripBuilder}
+					favoritesData={
+						data.recid
+							? {
+									type: data.type,
+									id: data.recid,
+							  }
+							: undefined
+					}
 					favBtnPadding={sizeVariant === 'sm' ? 24 : 32}
 					link={data.link}
 					aria-label={data.title}

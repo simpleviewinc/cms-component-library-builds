@@ -1,5 +1,5 @@
 {
-	"version": "0.1.10",
+	"version": "0.1.11",
 	"name": "@simpleview/cms-component-library",
 	"description": "Simpleview CMS Component Library",
 	"module": "dist/index.js",
@@ -39,7 +39,7 @@
 		"prebuild": "npm run clean",
 		"build": "tsc --build tsconfig.dist.json",
 		"postbuild": "npm run copyCssModules",
-		"publish": "./scripts/publish"
+		"publish": "scripts/publish"
 	},
 	"repository": {
 		"type": "git",

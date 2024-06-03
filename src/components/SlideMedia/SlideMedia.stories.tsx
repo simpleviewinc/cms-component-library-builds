@@ -61,6 +61,10 @@ WithTripBuilder.args = {
 	type: 'image',
 	playButtonSize: 'large',
 	favBtnPadding: 16,
+	favoritesData: {
+		type: 'listing',
+		id: 123,
+	},
 };
 
 export const Video = Template.bind({});

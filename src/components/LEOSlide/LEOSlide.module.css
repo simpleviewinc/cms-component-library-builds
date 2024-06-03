@@ -7,6 +7,17 @@
 	color: var(--gray-600);
 }
 
+:where(.leo-slide .meta-wrapper) {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	color: var(--gray-600);
+}
+
+:where(.leo-slide .meta-wrapper svg) {
+	transform: translateY(-0.75px);
+}
+
 :where(.leo-slide .rating) {
 	z-index: var(--layer-3);
 	width: fit-content;
