@@ -11,6 +11,10 @@ import ErrorTestComponent from './ErrorTestComponent';
 describe('ErrorBoundary', () => {
 	jest.spyOn(console, 'error').mockImplementation(() => jest.fn());
 
+	beforeEach(() => {
+		jest.resetAllMocks();
+	});
+
 	it('should show the default error message', async () => {
 		const user = userEvent.setup();
 
@@ -47,110 +51,75 @@ describe('ErrorBoundary', () => {
 
 	it('should bubble up to the highest error boundary in the component tree', async () => {
 		const user = userEvent.setup();
-
-		const dispatchEventSpy = jest.spyOn(document, 'dispatchEvent');
+		const eventSpy = jest.fn();
+		window.addEventListener(nestedErrorBoundaryEventName, eventSpy);
 
 		render(
-			<ErrorBoundary name='Parent error boundary'>
-				<p>Parent content</p>
-				<ErrorBoundary name='Intermediate error boundary'>
-					<p>Intermediate content</p>
-					<ErrorBoundary name='Child error boundary'>
-						<p>Child content</p>
-						<ErrorTestComponent />
-					</ErrorBoundary>
-				</ErrorBoundary>
+			<ErrorBoundary name='Test error boundary'>
+				<ErrorTestComponent />
 			</ErrorBoundary>,
 		);
 
 		await user.click(screen.getByText('Throw an error'));
 
-		await waitFor(() => {
-			expect(dispatchEventSpy).toHaveBeenCalledWith(
-				expect.any(Event),
-			);
-		});
-
-		expect(dispatchEventSpy.mock.calls[0][0].type).toBe(
+		expect(eventSpy).toHaveBeenCalledWith(expect.any(Event));
+		expect(eventSpy.mock.calls[0][0].type).toBe(
 			nestedErrorBoundaryEventName,
+		);
+
+		window.removeEventListener(
+			nestedErrorBoundaryEventName,
+			eventSpy,
 		);
 	});
 
-	// it('should not bubble up if propagate is set to "self"', async () => {
-	// 	const user = userEvent.setup();
+	it('should not bubble up if propagate is set to "self"', async () => {
+		const user = userEvent.setup();
+		const eventSpy = jest.fn();
+		window.addEventListener(nestedErrorBoundaryEventName, eventSpy);
 
-	// 	render(
-	// 		<ErrorBoundary name='Parent error boundary'>
-	// 			<p>Parent content</p>
-	// 			<ErrorBoundary
-	// 				propagate='self'
-	// 				name='Intermediate error boundary'
-	// 			>
-	// 				<p>Intermediate content</p>
-	// 				<ErrorBoundary name='Child error boundary'>
-	// 					<p>Child content</p>
-	// 					<ErrorTestComponent />
-	// 				</ErrorBoundary>
-	// 			</ErrorBoundary>
-	// 		</ErrorBoundary>,
-	// 	);
+		render(
+			<ErrorBoundary
+				propagate='self'
+				name='Test error boundary'
+			>
+				<ErrorTestComponent />
+			</ErrorBoundary>,
+		);
 
-	// 	await user.click(screen.getByText('Throw an error'));
+		await user.click(screen.getByText('Throw an error'));
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.queryByText('Child content'),
-	// 		).not.toBeInTheDocument();
-	// 	});
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.queryByText('Intermediate content'),
-	// 		).not.toBeInTheDocument();
-	// 	});
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Parent content'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		expect(eventSpy).toHaveBeenCalledTimes(0);
 
-	// it('should ignore child errors if propagate is set to "child"', async () => {
-	// 	const user = userEvent.setup();
+		window.removeEventListener(
+			nestedErrorBoundaryEventName,
+			eventSpy,
+		);
+	});
 
-	// 	render(
-	// 		<ErrorBoundary name='Parent error boundary'>
-	// 			<p>Parent content</p>
-	// 			<ErrorBoundary
-	// 				propagate='child'
-	// 				name='Intermediate error boundary'
-	// 			>
-	// 				<p>Intermediate content</p>
-	// 				<ErrorBoundary name='Child error boundary'>
-	// 					<p>Child content</p>
-	// 					<ErrorTestComponent />
-	// 				</ErrorBoundary>
-	// 			</ErrorBoundary>
-	// 		</ErrorBoundary>,
-	// 	);
+	it('should not bubble up if propagate is set to "child"', async () => {
+		const user = userEvent.setup();
+		const eventSpy = jest.fn();
+		window.addEventListener(nestedErrorBoundaryEventName, eventSpy);
 
-	// 	await user.click(screen.getByText('Throw an error'));
+		render(
+			<ErrorBoundary
+				propagate='child'
+				name='Test error boundary'
+			>
+				<ErrorTestComponent />
+			</ErrorBoundary>,
+		);
 
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.queryByText('Child content'),
-	// 		).not.toBeInTheDocument();
-	// 	});
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Intermediate content'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// 	await waitFor(() => {
-	// 		expect(
-	// 			screen.getByText('Parent content'),
-	// 		).toBeInTheDocument();
-	// 	});
-	// });
+		await user.click(screen.getByText('Throw an error'));
+
+		expect(eventSpy).toHaveBeenCalledTimes(0);
+
+		window.removeEventListener(
+			nestedErrorBoundaryEventName,
+			eventSpy,
+		);
+	});
 
 	it('should not interfere with forward refs on child components', async () => {
 		const ref = React.createRef<HTMLButtonElement>();
