@@ -3,7 +3,8 @@ import React, { Component, ReactNode } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import styles from './ErrorBoundary.module.css';
 
-const eventName = 'svNestedErrorBoundaryPropagation';
+export const nestedErrorBoundaryEventName =
+	'svNestedErrorBoundaryPropagation';
 
 export type ErrorBoundaryProps = {
 	/**
@@ -69,9 +70,9 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		const { errorBoundaryRefs } = this.state;
 
 		errorBoundaryRefs?.forEach((ref) => {
-			if (ref.current) {
+			if (typeof ref.current?.addEventListener === 'function') {
 				ref.current.addEventListener(
-					eventName,
+					nestedErrorBoundaryEventName,
 					this.eventHandler,
 				);
 			}
@@ -82,9 +83,11 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		const { errorBoundaryRefs } = this.state;
 
 		errorBoundaryRefs?.forEach((ref) => {
-			if (ref.current) {
-				ref.current.removeEventListener(
-					eventName,
+			if (
+				typeof ref.current?.removeEventListener === 'function'
+			) {
+				ref.current?.removeEventListener(
+					nestedErrorBoundaryEventName,
 					this.eventHandler,
 				);
 			}
@@ -124,7 +127,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			return;
 		}
 
-		const event = new CustomEvent(eventName, {
+		const event = new CustomEvent(nestedErrorBoundaryEventName, {
 			bubbles: true,
 			detail: { name },
 		});
