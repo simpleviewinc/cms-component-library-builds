@@ -19,7 +19,13 @@ export type PriceScaleProps = {
 	 * Sets the money sign. Default is "$".
 	 */
 	sign?: string;
+	/**
+	 * Sets the visual size of the text.
+	 */
 	variant?: keyof typeof TextStyleVariants;
+	/**
+	 * Sets the visual size of the text.
+	 */
 	weight?: keyof typeof TextWeightVariants;
 } & SVComponent &
 	React.HTMLAttributes<HTMLSpanElement>;
@@ -32,7 +38,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 		{
 			level,
 			sign = '$',
-			variant = 'slideMeta',
+			variant = 'textSm',
 			weight = 'medium',
 			className = '',
 			...props
@@ -46,6 +52,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 		const guid = Date.now();
 		let iterator = 0;
 
+		const screenReaderText = `Price range: ${level} out of 5 ${sign}`;
 		return (
 			<ErrorBoundary name='PriceScale'>
 				<Text
@@ -54,15 +61,17 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 					variant={variant}
 					weight={weight}
 					ref={ref}
+					aria-label={screenReaderText}
 					{...props}
 				>
+				<span className={styles['screen-reader']}>{screenReaderText}</span>
 					{[...new Array(level)].map((_) => {
 						iterator++;
-
 						return (
 							<span
 								key={`${guid}-${iterator}`}
 								className={styles['sign-full']}
+								aria-hidden='true'
 							>
 								{sign}
 							</span>
@@ -75,6 +84,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 							<span
 								key={`${guid}-${iterator}`}
 								className={styles['sign-empty']}
+								aria-hidden='true'
 							>
 								{sign}
 							</span>
