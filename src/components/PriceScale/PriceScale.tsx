@@ -64,7 +64,9 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 					aria-label={screenReaderText}
 					{...props}
 				>
-				<span className={styles['screen-reader']}>{screenReaderText}</span>
+					<span className={styles['screen-reader']}>
+						{screenReaderText}
+					</span>
 					{[...new Array(level)].map((_) => {
 						iterator++;
 						return (
