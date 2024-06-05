@@ -102,14 +102,14 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 			return;
 		}
 
-		const { name } = (e as CustomEvent).detail;
-		this.setState({ displayName: name });
-
 		if (propagate === 'self' || propagate === 'child') {
 			e.stopPropagation();
 		}
 		if (propagate !== 'child') {
-			this.setState({ hasError: true });
+			requestAnimationFrame(() => {
+				const { name } = (e as CustomEvent).detail;
+				this.setState({ hasError: true, displayName: name });
+			});
 		}
 	};
 
