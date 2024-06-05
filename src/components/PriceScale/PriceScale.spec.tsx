@@ -93,9 +93,7 @@ describe('Price Scale', () => {
 		);
 
 		const scale = screen.getByTestId('test-price-scale');
-		expect(
-			scale.textContent === '€€€€€',
-		).toBeTruthy();
+		expect(scale.textContent === '€€€€€').toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {
