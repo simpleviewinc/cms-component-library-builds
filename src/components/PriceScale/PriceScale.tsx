@@ -61,12 +61,10 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 					variant={variant}
 					weight={weight}
 					ref={ref}
+					role='img'
 					aria-label={screenReaderText}
 					{...props}
 				>
-					<span className={styles['screen-reader']}>
-						{screenReaderText}
-					</span>
 					{[...new Array(level)].map((_) => {
 						iterator++;
 						return (
