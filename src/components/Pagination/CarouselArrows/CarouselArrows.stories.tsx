@@ -1,5 +1,5 @@
 import { Meta, StoryFn } from '@storybook/react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 import CarouselArrows from './CarouselArrows';
 import ActiveSlideIndicator from '../ActiveSlideIndicator';
@@ -87,17 +87,30 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 		}
 	};
 
+	useEffect(() => {
+		if (activeSlide === 0) {
+			setPrevDisabled(true);
+		} else if (activeSlide === backgroundColors.length - 1) {
+			setNextDisabled(true);
+		} else {
+			setPrevDisabled(false);
+			setNextDisabled(false);
+		}
+	}, [activeSlide, backgroundColors.length]);
+
 	return (
 		<div
 			style={{
-				maxHeight: '300px',
+				maxWidth: '500px',
 				aspectRatio: 5 / 3,
 				padding: '0 1rem',
 				height: '100%',
 				backgroundColor: backgroundColors[activeSlide],
+				display: 'flex',
+				flexDirection: 'column'
 			}}
 		>
-			<div style={{ display: 'flex', height: '95%' }}>
+			<div style={{ display: 'flex', flexGrow: '1', maxHeight: '95%' }}>
 				<CarouselArrows
 					size={size}
 					prevIcon={prevIcon}
@@ -108,9 +121,11 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 				/>
 			</div>
 			<ActiveSlideIndicator
+				style={{ flexShrink: '0' }}
 				size={size}
 				activeSlide={activeSlide}
 				totalSlides={backgroundColors.length}
+				setActiveSlide={setActiveSlide}
 			/>
 		</div>
 	);
