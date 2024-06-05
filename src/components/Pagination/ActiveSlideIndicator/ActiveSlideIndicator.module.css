@@ -1,34 +1,91 @@
 :where(.slide-indicator) {
-	display: flex;
-	justify-content: center;
-	align-items: center;
+	--dot-width: 6px;
+	--dot-gap: 6px;
+	--dot-container-width: calc((var(--dot-container-count) * var(--dot-wrapper, var(--dot-width))) + (var(--dot-gap) * (var(--dot-container-count) - 1)));
+	
 	width: 100%;
 	height: fit-content;
-	gap: 6px;
+	display: flex;
+	justify-content: center;
+}
+
+:where(.slide-indicator .contained-wrapper) {
+	width: var(--dot-container-width);
+	height: fit-content;
+	overflow: clip;
+}
+
+:where(.slide-indicator .dot-container) {
+	transition: transform ease-in-out 0.2s;
+	transform: translateX(calc((var(--dot-translate-value) * (var(--dot-gap) + var(--dot-wrapper, var(--dot-width)))) * -1 ));
+	display: flex;
+	align-items: center;
+	gap: var(--dot-gap);
+}
+
+:where(.slide-indicator.medium) {
+	--dot-gap: 8px;
+	--dot-width: 8px;
 }
 
 :where(.slide-indicator.large) {
-	gap: 8px;
+	--dot-gap: 0px;
+	--dot-width: 12px;
+	--dot-wrapper: 24px;
+}
+
+:where(.slide-indicator .dot-wrapper) {
+	position: relative;
+	display: block;
+	flex-shrink: 0;
+	width: var(--dot-width);
+	height: var(--dot-width);
 }
 
 :where(.slide-indicator span.dot) {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
 	display: inline-flex;
 	box-shadow: var(--shadow-xs);
 	backdrop-filter: var(--backdrop-blur-md);
 	border-radius: var(--radius-full);
+	width: var(--dot-width);
+	height: var(--dot-width);
+	transition: background-color ease-in-out 0.2s;
+	pointer-events: none;
+}
+
+:where(.slide-indicator.light span.dot) {
 	background-color: rgba(255, 255, 255, 0.5);
 }
 
-:where(.slide-indicator span.dot.active) {
+:where(.slide-indicator.light .active span.dot) {
 	background-color: var(--base-white);
 }
 
-:where(.slide-indicator.small span.dot) {
-	height: 6px;
-	width: 6px;
+:where(.slide-indicator.dark span.dot) {
+	background-color: var(--gray-300);
 }
 
-:where(.slide-indicator.large span.dot) {
-	height: 8px;
-	width: 8px;
+:where(.slide-indicator.dark .active span.dot) {
+	background-color: var(--gray-500);
+}
+
+:where(.slide-indicator.large .dot-wrapper) {
+	height: var(--dot-wrapper);
+	width: var(--dot-wrapper);
+}
+
+:where(.slide-indicator.large .dot-wrapper[role='button']) {
+	cursor: pointer;
+}
+
+:where(.slide-indicator .dot-wrapper):focus-visible {
+	outline: none;
+}
+
+:where(.slide-indicator .dot-wrapper):focus-visible .dot {
+	outline: var(--ring-brand);
 }
