@@ -94,7 +94,7 @@ describe('Price Scale', () => {
 
 		const scale = screen.getByTestId('test-price-scale');
 		expect(
-			scale.textContent === 'Price range: 5 out of 5 €€€€€€',
+			scale.textContent === '€€€€€',
 		).toBeTruthy();
 	});
 
