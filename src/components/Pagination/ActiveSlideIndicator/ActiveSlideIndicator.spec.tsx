@@ -62,7 +62,7 @@ describe('ActiveSlideIndicator', () => {
 				<ActiveSlideIndicator
 					activeSlide={active}
 					totalSlides={total}
-					colorVariant={color as 'light' | 'dark' }
+					colorVariant={color as 'light' | 'dark'}
 					data-testid={color}
 				/>,
 			);

@@ -45,7 +45,6 @@ const ActiveSlideIndicator = forwardRef<
 	},
 	forwardedRef,
 ) {
-
 	let activeSlideNum = activeSlide;
 	const [dotTranslateValue, setDotTranslateValue] = useState(0);
 
@@ -79,23 +78,33 @@ const ActiveSlideIndicator = forwardRef<
 		cssModules: [styles],
 	});
 
-	const getClassVisibility = (currSlide:number) => {
+	const getClassVisibility = (currSlide: number) => {
 		if (totalSlides <= 5) {
 			return 'visible';
-		};
+		}
 		if (activeSlideNum < 3 && currSlide < 5) {
 			return 'visible';
-		};
-		if ((activeSlideNum > (totalSlides - 4)) && (currSlide > (totalSlides - 6))) {
+		}
+		if (
+			activeSlideNum > totalSlides - 4 &&
+			currSlide > totalSlides - 6
+		) {
 			return 'visible';
-		};
-		if ((currSlide >= (activeSlideNum - 2)) && (currSlide <= (activeSlideNum + 2))) {
+		}
+		if (
+			currSlide >= activeSlideNum - 2 &&
+			currSlide <= activeSlideNum + 2
+		) {
 			return 'visible';
-		};
+		}
 		return 'hidden';
 	};
 
-	const handleClick = (e:React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>) => {
+	const handleClick = (
+		e:
+			| React.MouseEvent<HTMLElement>
+			| React.KeyboardEvent<HTMLElement>,
+	) => {
 		const targetEl = e.target as HTMLElement;
 		if (setActiveSlide) {
 			setActiveSlide(Number(targetEl.dataset?.slideNum));
@@ -103,7 +112,7 @@ const ActiveSlideIndicator = forwardRef<
 	};
 
 	const renderDots = () => {
-		const dots:React.ReactNode[] = [];
+		const dots: React.ReactNode[] = [];
 		let slides = 0;
 		while (slides < totalSlides && slides >= 0) {
 			const classVisibility = getClassVisibility(slides);
@@ -113,27 +122,47 @@ const ActiveSlideIndicator = forwardRef<
 				// As such, the 'span.dot-wrapper' is not actually keyboard interactive.
 				<span
 					key={`indicator-dot-${slides}-${new Date()}`}
-					className={`${styles['dot-wrapper']} ${styles[classVisibility]} ${slides === activeSlideNum && styles.active}`}
+					className={`${styles['dot-wrapper']} ${
+						styles[classVisibility]
+					} ${slides === activeSlideNum && styles.active}`}
 					data-slide-num={slides}
-					aria-label={size === 'large' ? `Slide ${slides + 1} of ${totalSlides}` : undefined}
+					aria-label={
+						size === 'large'
+							? `Slide ${slides + 1} of ${totalSlides}`
+							: undefined
+					}
 					aria-hidden={classVisibility === 'hidden'}
 					role={size === 'large' ? 'button' : ''}
-					onClick={size === 'large' ? (e) => handleClick(e) : undefined}
+					onClick={
+						size === 'large'
+							? (e) => handleClick(e)
+							: undefined
+					}
 					// onKeyDown included to prevent Axe A11y errors
-					onKeyDown={size === 'large' ? (e) => {
-						if (e.key === 'Enter' || e.key === ' ' || e.key === 'Space') {handleClick(e);}
-					} : undefined}
+					onKeyDown={
+						size === 'large'
+							? (e) => {
+									if (
+										e.key === 'Enter' ||
+										e.key === ' ' ||
+										e.key === 'Space'
+									) {
+										handleClick(e);
+									}
+							  }
+							: undefined
+					}
 				>
-					<span className={styles.dot}/>
-				</span>
+					<span className={styles.dot} />
+				</span>,
 			);
 			slides += 1;
 		}
 		return dots;
 	};
 
-	useEffect(()=>{
-		const getTranslateValue = (slide:number) => {
+	useEffect(() => {
+		const getTranslateValue = (slide: number) => {
 			if (totalSlides <= 5) {
 				return 0;
 			}
@@ -157,7 +186,8 @@ const ActiveSlideIndicator = forwardRef<
 				{...props}
 				style={
 					{
-						'--dot-container-count': totalSlides >= 5 ? 5 : totalSlides,
+						'--dot-container-count':
+							totalSlides >= 5 ? 5 : totalSlides,
 						'--dot-active-slide': activeSlideNum,
 						'--dot-translate-value': `${dotTranslateValue}`,
 					} as React.CSSProperties

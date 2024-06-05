@@ -9,9 +9,7 @@ export default {
 } as Meta<typeof ActiveSlideIndicator>;
 
 const Template: StoryFn<typeof ActiveSlideIndicator> = (args) => {
-	return (
-		<ActiveSlideIndicator {...args} />
-	);
+	return <ActiveSlideIndicator {...args} />;
 };
 export const IndicatorDots = Template.bind({});
 IndicatorDots.args = {

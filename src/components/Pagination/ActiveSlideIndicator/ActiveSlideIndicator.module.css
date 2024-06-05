@@ -1,8 +1,13 @@
 :where(.slide-indicator) {
 	--dot-width: 6px;
 	--dot-gap: 6px;
-	--dot-container-width: calc((var(--dot-container-count) * var(--dot-wrapper, var(--dot-width))) + (var(--dot-gap) * (var(--dot-container-count) - 1)));
-	
+	--dot-container-width: calc(
+		(
+				var(--dot-container-count) *
+					var(--dot-wrapper, var(--dot-width))
+			) + (var(--dot-gap) * (var(--dot-container-count) - 1))
+	);
+
 	width: 100%;
 	height: fit-content;
 	display: flex;
@@ -17,7 +22,17 @@
 
 :where(.slide-indicator .dot-container) {
 	transition: transform ease-in-out 0.2s;
-	transform: translateX(calc((var(--dot-translate-value) * (var(--dot-gap) + var(--dot-wrapper, var(--dot-width)))) * -1 ));
+	transform: translateX(
+		calc(
+			(
+					var(--dot-translate-value) *
+						(
+							var(--dot-gap) +
+								var(--dot-wrapper, var(--dot-width))
+						)
+				) * -1
+		)
+	);
 	display: flex;
 	align-items: center;
 	gap: var(--dot-gap);
