@@ -1,6 +1,6 @@
 :where(.slide-indicator) {
-	--dot-width: 6px;
-	--dot-gap: 6px;
+	--dot-width: 0.375rem;
+	--dot-gap: 0.375rem;
 	--dot-container-width: calc(
 		(
 				var(--dot-container-count) *
@@ -39,14 +39,14 @@
 }
 
 :where(.slide-indicator.medium) {
-	--dot-gap: 8px;
-	--dot-width: 8px;
+	--dot-gap: var(--space-2);
+	--dot-width: var(--space-2);
 }
 
 :where(.slide-indicator.large) {
-	--dot-gap: 0px;
-	--dot-width: 12px;
-	--dot-wrapper: 24px;
+	--dot-gap: var(--space-0);
+	--dot-width: var(--space-3);
+	--dot-wrapper: var(--space-6);
 }
 
 :where(.slide-indicator .dot-wrapper) {
