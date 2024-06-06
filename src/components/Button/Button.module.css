@@ -189,7 +189,6 @@
 :where(.btn.btn-inherit, .link.btn-inherit) {
 	--bg-color: inherit;
 
-	display: inherit;
 	padding: 0;
 	margin: 0;
 	font: inherit;
@@ -214,6 +213,13 @@
 	--font-size: var(--font-size-text-sm);
 	--line-height: var(--font-lineheight-text-sm);
 	--font-weight: var(--font-weight-semibold);
+}
+
+:where(
+		.btn.btn-small,
+		.link.btn-small
+	) {
+	--icon-gap: var(--space-1);
 }
 
 :where(
@@ -257,6 +263,13 @@
 }
 
 :where(
+		.btn.btn-medium,
+		.link.btn-medium
+	) {
+	--icon-gap: var(--space-1);
+}
+
+:where(
 		.btn:not(.btn-link, .btn-inherit).btn-medium.icon-btn,
 		.link:not(.btn-link, .btn-inherit).btn-medium.icon-btn
 	) {
@@ -286,6 +299,13 @@
 	--font-size: var(--font-size-text-md);
 	--line-height: var(--font-lineheight-text-md);
 	--font-weight: var(--font-weight-medium);
+}
+
+:where(
+		.btn.btn-large,
+		.link.btn-large
+	) {
+	--icon-gap: 0.375rem;
 }
 
 :where(
@@ -321,6 +341,13 @@
 }
 
 :where(
+		.btn.btn-xlarge,
+		.link.btn-xlarge
+	) {
+	--icon-gap: 0.375rem;
+}
+
+:where(
 		.btn:not(.btn-link, .btn-inherit).btn-xlarge.icon-btn,
 		.link:not(.btn-link, .btn-inherit).btn-xlarge.icon-btn
 	) {
@@ -350,6 +377,13 @@
 	--font-size: var(--font-size-text-lg);
 	--line-height: var(--font-lineheight-text-lg);
 	--font-weight: var(--font-weight-medium);
+}
+
+:where(
+		.btn.btn-2xlarge,
+		.link.btn-2xlarge
+	) {
+	--icon-gap: var(--space-2);
 }
 
 :where(
