@@ -16,4 +16,5 @@ IndicatorDots.args = {
 	size: 'small',
 	activeSlide: 0,
 	totalSlides: 5,
+	colorVariant: 'light',
 };
