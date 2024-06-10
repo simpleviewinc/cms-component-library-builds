@@ -1,44 +1,56 @@
 # CMS Component Library
 
-[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=story/example-introduction--page)
+[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=/docs/introduction--docs)
+
+## Table of Contents
+- [Quickstart](#quick-start) - A guide to setting up the repo
+- [NPM Scripts](#npm-scripts) - A list of scripts available in the `package.json`
+- [Repo Structure](#repo-structure) - An guided explanation of the repo stucture
+- [Unit Testing Overview](#unit-testing) - Overview and example of unit testing with Jest
+- [Storybook Stories Overview](#stories) - Overview and example of stories in Storybook
+- [NPM Package](#npm-package) - Deploying the npm package
+- [References](#references-and-resources) - A list of useful links and resources
 
 ## Quick Start 
 
-1. **Install NodeJS**
-
-   For Powershell: [Download](https://nodejs.org/en/) the Windows installer (LTS version)
-
-   For WSL/Ubuntu: Run the commands below
-
+1. **Install NodeJS**  
+   - For Powershell: [Download](https://nodejs.org/en/) the Windows installer (LTS version)  
+   - For WSL/Ubuntu: Run the commands below in the terminal:
    ```shell
    curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
    sudo apt-get install -y nodejs
    ```
 
-2. **Fork this repository**
+2. **Clone this repository to your local machine**
+      - **Example using TortoiseGit:**
+          1. Navigate (or created as needed) to D:\cms30\ via File Explorer (this is the recommend folder location, but not required).
+          2. Right click inside the folder and select "Git Clone..."
+          3. Use git@github.com:simpleviewinc/cms-component-library.git for the URL. This will use your global GitHub user keys setup during the sv-kubernetes setup.
+          4. Click the button labeled "OK" and wait for the repo to checkout. This will create a folder called cms-component-library at D:\cms30\cms-component-library.
+      - **Example using terminal or Windows CMD:**
+          1. In your terminal, navigate (or created as needed) to D:\cms30\ or ~/cms30 (this is the recommend folder location, but not required).
+          2. Execute `git clone git@github.com:simpleviewinc/cms-component-library.git`
 
-   Click the "Fork" button at the top right of this page
+      ```shell
+      cd D:/cms-30 # or whatever folder you are saving this in
+      git clone git@github.com:simpleviewinc/cms-component-library.git
+      ```
 
-3. **Clone your fork to your local machine**
+3. **Install Dependencies**
+    1. Open CMD Prompt (or your terminal of choice) and cd to D:\cms30\cms-component-library: `cd cms-component-library`
+    2. Execute `npm install`
 
-   ```shell
-   git clone ...
-   cd cms-component-library
-   ```
+    ```shell
+    cd cms-component-library
+    npm install
+    ```
 
-4. **Install Dependencies**
+4. **Configure VS Code**  
+    1.  Download the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS Code.
 
-   ```shell
-   npm install
-   ```
+    2.  Open your command palette (`Ctrl+Shift+P` on Windows and `Cmd+Shift+P` on Mac) and search for settings. Select the "Preferences: Open Settings (JSON)" option.
 
-5. **Configure VS Code**
-
-   Download the [ESLint extension](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) for VS Code.
-
-   Open your command palette (`Ctrl+Shift+P` on Windows and `Cmd+Shift+P` on Mac) and search for settings. Select the "Preferences: Open Settings (JSON)" option.
-
-   Add the following JSON block to your settings.json file:
+    3.  Add the following JSON block to your settings.json file:
 
    ```json
    "eslint.validate": [
@@ -52,15 +64,21 @@
      },
      ```
 
-6. **Start Storybook**
+5. **Start Storybook**  
+    Storybook is the main method of local testing.
+    1.  Open CMD Prompt (or your terminal of choice) and cd to D:\cms30\cms-component-library: `cd cms-component-library`
+    2.  Execute `npm run storybook`
+    3.  Visit `http://localhost:6006` on your local machine
 
-   ```shell
-   npm run storybook
-   ```
+    ```shell
+    cd cms-component-library
+    npm run storybook
+    ```
 
-   Visit `http://localhost:6006` on your local machine
+[Back to top](#cms-component-library)
 
 ## NPM Scripts
+A list of the scripts available via `package.json` and their functions. Scripts are run via the command `npm run [script]`
 
 - `storybook`: Starts up Storybook
 - `build-storybook`: Builds storybook for production (GitHub Pages)
@@ -72,18 +90,28 @@
 - `build`: Build NPM Package to `dist` folder
 - `publish`: Publish NPM release
 
-## Structure
+[Back to top](#cms-component-library)
+
+## Repo Structure
 
 - `.storybook`: Configuration for Storybook
-- `__MOCKS__`: Jest mocks, used to stub out API or filesystem calls - [Learn More](https://jestjs.io/docs/manual-mocks)
+- `.vscode`: Global snippets
+- `__MOCKS__`: Jest mocks, used to stub out API or filesystem calls - [Learn More][Jest-Docs-manual-mocks]
 - `src`: Main source code path
   - `index.tsx`: Main export for NPM package, if a component is not exported here, it won't be in the NPM package (More on NPM below)
   - `components`: React components and their corresponding CSS files
+    - `ComponentName/ComponentName.tsx`: The component itself
     - `ComponentName/ComponetName.spec.tsx`: Tests for `ComponentName` component (More on tests below)
     - `ComponentName/ComponentName.stories.tsx`: Stories for `ComponentName` componet. (More on stories below)
     - `ComponentName.module.css`: CSS styles for `ComponentName`
+  - `stories`: Storybook Introduction and stories not tied to a component
+    - `Introduction.stories.mdx`: The intro page of storybook that outlines the storybook structure
+    - `assets`: Assets for the introduction story and others not tied to specific components
+    - `documentation`: Stories not tied to specific components, typically to display foundation styling
   - `styles`: Global CSS files
-    - `reboot.css`: Cross-browser default styles reboot
+    - `global.css`: Globally scoped CSS
+    - `normalize.css`: Cross-browser default styles reboot
+    - `foundations.css`: Global CSS variables (will be replacing `swatches.css` in the future)
     - `swatches.css`: Global CSS variables (formerly `variables.css`)
   - `hooks`: Path for all custom hooks
   - `types`: Path for all shared types
@@ -94,10 +122,15 @@
 - `jest.config.ts`: Jest configuration
 - `jest.setup.ts`: Jest setup (runs before all tests)
 
+[Back to top](#cms-component-library)
+
 ## Unit Testing
 
-We use [Jest](https://jestjs.io/docs/getting-started) and [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/) to unit test every component.
+We use [Jest][Jest-Docs] and [React Testing Library][React-Testing-Library-Docs] to unit test every component.
 
+We include [jest-axe][Jest-Axe-Docs] unit tests in every component test suite for basic accessibility coverage.
+
+Unit tests are saved as `ComponentName.spec.tsx`  
 As an example of a basic test, here we are testing the Link component using the [getByText](https://testing-library.com/docs/dom-testing-library/cheatsheet/#queries) query:
 
 ```js
@@ -108,6 +141,10 @@ import { render } from '@testing-library/react'; // react-testing-library
 // functions are implicit
 
 import Link from '../Link'; // This is the component we are testing
+
+import { axe, toHaveNoViolations } from 'jest-axe'; // Jest-axe provides basic testing for common accessibility issues
+
+expect.extend(toHaveNoViolations); // This adds the jest-axe custom Jest matcher to check for accessibility issues
 
 // We start with `describe`, we are describing our Link component
 describe('Link Component', () => {
@@ -152,57 +189,166 @@ describe('Link Component', () => {
 		expect(linkElement).toHaveProperty('href', to.url);
 		expect(linkElement).toHaveProperty('rel', rel);
 	});
-});
 
+  // A version of this test is added to every compoonent's unit tests
+  // to ensure that there are no testable accessibility (a11y) violations
+  // utilizing jest-axe's `.toHaveNoViolations()`.
+  it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<WrapLink
+				link={{
+					url: '/',
+				}}
+				data-testid='wrap-link-test'
+			>
+				Test Text
+			</WrapLink>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
+	});
+});
 ```
+[Back to top](#cms-component-library)
 
 ## Stories
 
-[Storybook](https://storybook.js.org/docs/react/get-started/introduction) is an open source tool for building UI components and pages in isolation. It streamlines UI development, testing, and documentation.
+[Storybook][Storybook-Docs] is an open source tool for building UI components and pages in isolation. It streamlines UI development, testing, and documentation. 
 
+### Storybook Documentation
+We use Storybook as our main source of documentation for the components in the repo. [Storybook automatically generates the documentation](https://storybook.js.org/docs/writing-docs/autodocs) from the component comments, so it's very important to ensure they are added and provide proper context.  
+
+[An example of the Docs page for the Link component](https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs)
+
+Here is an example showing the comments for the Link component's props that are automatically converted to Storybook Docs:
+``` js
+export type LinkProps = {
+	/**
+	 * The `to` object specifies the URL to link to, and optionally a target that specifies where to open the linked document.
+	 */
+	to: LinkAsset;
+	/**
+	 * The target attribute specifies where to open the linked document, overriding the `target` key in the `to` object.
+	 */
+	target?: '_self' | '_blank' | '_parent' | '_top';
+}
+```
+
+In the above code example, the `LinkProps` will automatically render like this:
+![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs'](https://drive.google.com/file/d/1YVlkJ-b_MVZxDQkpYUkypFzaTAizNPCf/view?usp=drivesdk)  
+
+> NOTE: In the above code example the comment `/** **/` that is directly above the prop are used in Storybook as documentation for that prop. Storybook will be able to auto-detect the type and default (most of the time).
+
+
+After the props are declared, the component description should be added that explains the general purpose or function of the component as well as any helpful clarifications. This will also display on the Storybook Doc.  
+It will look like the below example:
+``` js
+/**
+ * The Link component is used to trigger an action or event where the primary intention is navigation.
+ *
+ * The `target` property can be specified in two places, either as a property of the `to` object, or
+ * as a prop on the Link component itself. If both are specified, the `to` object is ignored.
+ * This way, you can override the target without modifing the `to` object.
+ */
+ ```
+
+### Storybook Story Example
+Stories are saved as `ComponentName.stories.tsx`
 Here is an example of a story for our Link component:
 
 ```js
 import React from 'react';
 import { Link } from '../components';
 
-// The title here translates to the story `Link` in the accordion `Atoms`
+// The title here translates to the story `Link` in the `UI Controls` folder
 export default {
-	title: 'Atoms/Link',
+	title: 'UI Controls/Link',
 	component: Link,
 };
 
 // Render the Link component
-function Story(props) {
-	return <Link {...props}>click me</Link>;
-}
+const Template: StoryFn<typeof Link> = (args) => {
+	const { children } = args;
+	return <Link {...args}>{children}</Link>;
+};
 
-// `Primary` is a layout displayed in Storybook,
-// we can define multiple layouts if needed.
+// `Standard` is a layout displayed in Storybook,
+// we can define multiple layouts if needed (e.g. `SecondStandard`).
 // The args passed to primary are the props
 // that the rendered component will receive.
-export const Primary = Story.bind({});
-Primary.args = {
+export const Standard = Template.bind({});
+Standard.args = {
 	to: {
-		url: 'https://google.com/',
+		url: '/',
+		target: '_self',
+	},
+	target: '_self',
+	variant: 'link',
+	children: 'I am a link',
+};
+
+// `SecondStandard` is an additional layout displayed
+// in Storybook, that uses the same Template as `Standard`,
+// but with it's own unique props.
+export const SecondStandard= Template.bind({});
+Standard.args = {
+	to: {
+		url: '/',
 		target: '_blank',
 	},
+	target: '_blank',
+	variant: 'link',
+	children: 'I am a second link',
 };
 ```
+
+[Back to top](#cms-component-library)
 
 ## NPM Package
 
 See the [NPM Release Documentation](https://simpleviewtools.atlassian.net/wiki/spaces/TECHCMS3/pages/451018816/NPM+Releases) for instructions on deploying new versions to NPM.
 
-## Refernces
+[Back to top](#cms-component-library)
 
-- [Jest](https://jestjs.io/docs/getting-started)
+## References and Resources
+### Snippets  
+We have included some helpful boilerplate [snippets](https://code.visualstudio.com/docs/editor/userdefinedsnippets) for VSCode users.  
+
+There are currently the following named snippets:
+- `svcomponent` - the boilerplate for a new component
+- `svtest` - the boilerplate for a new Jest test suite
+- `svstory` - the boilerplate for a new Storybook story
+
+To use these snippets:
+1. Create the folder for the new component and the relating file (`NewComponent.tsx`, `NewComponent.spec.tsx`, `NewComponent.stories.tsx` respectively)
+2. Type the snippet name in the body of the file and press `Tab`
+3. The boilerplate should render and allow you to change the `ComponentName`, if needed
+4. Tab through to update the name of secondary parameters, if any.
+
+### Helpful Links and Documentation
+
+- [Jest][Jest-Docs]
   - [Matchers](https://jestjs.io/docs/using-matchers)
-  - [Mocks](https://jestjs.io/docs/manual-mocks)
-- [React Testing Library](https://testing-library.com/docs/react-testing-library/intro/)
+  - [Mocks][Jest-Docs-manual-mocks]
+- [jest-axe][Jest-Axe-Docs]
+- [React Testing Library][React-Testing-Library-Docs]
   - [API](https://testing-library.com/docs/react-testing-library/api)
   - [Queries Cheatsheet](https://testing-library.com/docs/dom-testing-library/cheatsheet/#queries)
   - [React Cheatsheet](https://testing-library.com/docs/react-testing-library/cheatsheet)
-- [Storybook](https://storybook.js.org/docs/react/get-started/introduction)
-  - [Concept](https://storybook.js.org/docs/react/get-started/whats-a-story)
-  - [How to write stories](https://storybook.js.org/docs/react/writing-stories/introduction)
+- [Storybook][Storybook-Docs]
+  - [Concept][Storybook-Docs-what-is-a-story]
+  - [How to write stories][Storybook-Docs-writing-stories]
+
+[Back to top](#cms-component-library)
+
+
+
+<!-- These are the reference links so that we have one place to change/update links within the readme -->
+[Storybook-Docs]: https://storybook.js.org/docs/get-started
+[Storybook-Docs-what-is-a-story]: https://storybook.js.org/docs/get-started/whats-a-story
+[Storybook-Docs-writing-stories]: https://storybook.js.org/docs/writing-stories
+[Jest-Axe-Docs]: https://www.npmjs.com/package/jest-axe
+[Jest-Docs]: https://jestjs.io/docs/getting-started
+[Jest-Docs-manual-mocks]: https://jestjs.io/docs/manual-mocks
+[React-Testing-Library-Docs]: https://testing-library.com/docs/react-testing-library/intro/
