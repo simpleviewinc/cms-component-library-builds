@@ -28,7 +28,7 @@ describe('ErrorBoundary', () => {
 
 		expect(
 			screen.getByText(
-				'Uh-Oh... A peice of content did not render.',
+				'Uh-Oh... A piece of content did not render.',
 			),
 		).toBeInTheDocument();
 	});
