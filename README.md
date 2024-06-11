@@ -3,13 +3,13 @@
 [Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=/docs/introduction--docs)
 
 ## Table of Contents
-- [Quickstart](#quick-start) - A guide to setting up the repo
-- [NPM Scripts](#npm-scripts) - A list of scripts available in the `package.json`
-- [Repo Structure](#repo-structure) - An guided explanation of the repo stucture
-- [Unit Testing Overview](#unit-testing) - Overview and example of unit testing with Jest
-- [Storybook Stories Overview](#stories) - Overview and example of stories in Storybook
-- [NPM Package](#npm-package) - Deploying the npm package
-- [References](#references-and-resources) - A list of useful links and resources
+[Quickstart](#quick-start) - A guide to setting up the repo  
+[NPM Scripts](#npm-scripts) - A list of scripts available in the `package.json`  
+[Repo Structure](#repo-structure) - An guided explanation of the repo stucture  
+[Unit Testing Overview](#unit-testing) - Overview and example of unit testing with Jest  
+[Storybook Stories Overview](#stories) - Overview and example of stories in Storybook  
+[NPM Package](#npm-package) - Deploying the npm package  
+[References](#references-and-resources) - A list of useful links and resources, including snippet information 
 
 ## Quick Start 
 
@@ -25,14 +25,14 @@
       - **Example using TortoiseGit:**
           1. Navigate (or created as needed) to D:\cms30\ via File Explorer (this is the recommend folder location, but not required).
           2. Right click inside the folder and select "Git Clone..."
-          3. Use git@github.com:simpleviewinc/cms-component-library.git for the URL. This will use your global GitHub user keys setup during the sv-kubernetes setup.
+          3. Use `git@github.com:simpleviewinc/cms-component-library.git` for the URL. This will use your global GitHub user keys setup during the sv-kubernetes setup.
           4. Click the button labeled "OK" and wait for the repo to checkout. This will create a folder called cms-component-library at D:\cms30\cms-component-library.
       - **Example using terminal or Windows CMD:**
           1. In your terminal, navigate (or created as needed) to D:\cms30\ or ~/cms30 (this is the recommend folder location, but not required).
           2. Execute `git clone git@github.com:simpleviewinc/cms-component-library.git`
 
       ```shell
-      cd D:/cms-30 # or whatever folder you are saving this in
+      cd D:/cms-30 # or whichever folder you are saving this in
       git clone git@github.com:simpleviewinc/cms-component-library.git
       ```
 
@@ -58,11 +58,11 @@
        "javascriptreact",
        "typescript",
        "typescriptreact",
-     ],
-     "editor.codeActionsOnSave": {
-       "source.fixAll.eslint": true,
-     },
-     ```
+    ],
+    "editor.codeActionsOnSave": {
+      "source.fixAll.eslint": true,
+    },
+    ```
 
 5. **Start Storybook**  
     Storybook is the main method of local testing.
@@ -126,9 +126,7 @@ A list of the scripts available via `package.json` and their functions. Scripts 
 
 ## Unit Testing
 
-We use [Jest][Jest-Docs] and [React Testing Library][React-Testing-Library-Docs] to unit test every component.
-
-We include [jest-axe][Jest-Axe-Docs] unit tests in every component test suite for basic accessibility coverage.
+We use [Jest][Jest-Docs] and [React Testing Library][React-Testing-Library-Docs] to unit test every component. We also include [jest-axe][Jest-Axe-Docs] unit tests in every component test suite for basic accessibility coverage.
 
 Unit tests are saved as `ComponentName.spec.tsx`  
 As an example of a basic test, here we are testing the Link component using the [getByText](https://testing-library.com/docs/dom-testing-library/cheatsheet/#queries) query:
@@ -217,7 +215,7 @@ describe('Link Component', () => {
 [Storybook][Storybook-Docs] is an open source tool for building UI components and pages in isolation. It streamlines UI development, testing, and documentation. 
 
 ### Storybook Documentation
-We use Storybook as our main source of documentation for the components in the repo. [Storybook automatically generates the documentation](https://storybook.js.org/docs/writing-docs/autodocs) from the component comments, so it's very important to ensure they are added and provide proper context.  
+We use Storybook to document our components. Storybook [auto-generates](https://storybook.js.org/docs/writing-docs/autodocs) documentation from comments in the component code, so it's crucial to add clear and contextual comments directly in the component files, not in the story files. 
 
 [An example of the Docs page for the Link component](https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs)
 
@@ -238,11 +236,12 @@ export type LinkProps = {
 In the above code example, the `LinkProps` will automatically render like this:
 ![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs'](./src/stories/assets/sb-autodocs-example.png)  
 
-> NOTE: In the above code example the comment `/** **/` that is directly above the prop are used in Storybook as documentation for that prop. Storybook will be able to auto-detect the type and default (most of the time).
+> NOTE: In the above code example the comment `/** **/` that is directly above the prop is used in Storybook as documentation for that prop. Storybook will be able to auto-detect the type and default (most of the time).
 
 
-After the props are declared, the component description should be added that explains the general purpose or function of the component as well as any helpful clarifications. This will also display on the Storybook Doc.  
-It will look like the below example:
+After the props are declared, the component description should be added that explains the general purpose or function of the component as well as any helpful clarifications. This will also display at the top of the Storybook Doc.  
+
+Here's an example below of the comments for the Link component. If you visit the [Link component in Storybook](http://localhost:6006/?path=/docs/ui-controls-link--docs) you can see these comments translated into the Link description at the top of the page.
 ``` js
 /**
  * The Link component is used to trigger an action or event where the primary intention is navigation.
