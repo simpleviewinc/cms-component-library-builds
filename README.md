@@ -236,7 +236,7 @@ export type LinkProps = {
 ```
 
 In the above code example, the `LinkProps` will automatically render like this:
-![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs'](https://drive.google.com/file/d/1YVlkJ-b_MVZxDQkpYUkypFzaTAizNPCf/view?usp=drivesdk)  
+![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs'](./src/stories/assets/image.png)  
 
 > NOTE: In the above code example the comment `/** **/` that is directly above the prop are used in Storybook as documentation for that prop. Storybook will be able to auto-detect the type and default (most of the time).
 
