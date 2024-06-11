@@ -149,7 +149,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		const defaultMessage = (
 			<div className={styles.error}>
 				<p className={styles.description}>
-					Uh-Oh... A peice of content did not render.
+					Uh-Oh... A piece of content did not render.
 				</p>
 				{!isProduction && (
 					<p className={styles.detail}>
