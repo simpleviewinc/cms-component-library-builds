@@ -110,6 +110,8 @@ const ListingMediaSlider = forwardRef<
 					<ActiveSlideIndicator
 						activeSlide={activeIndex}
 						totalSlides={children.length}
+						colorVariant='light'
+						size='small'
 					/>
 				</div>
 			</div>
