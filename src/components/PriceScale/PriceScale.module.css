@@ -1,7 +1,23 @@
-:where(.sign-full) {
+:where(.price-scale) {
+	position: relative;
+	pointer-events: all;
+}
+
+:where(.price-scale .sign-full) {
 	opacity: var(--price-scale-sign-full-opacity-override, 1);
 }
 
-:where(.sign-empty) {
+:where(.price-scale .sign-empty) {
 	opacity: var(--price-scale-sign-empty-opacity-override, 0.5);
+}
+
+:where(.price-scale .screen-reader) {
+	position: absolute;
+	top: 0;
+	display: inline-block;
+	height: 100%;
+	width: 100%;
+	opacity: 0;
+	white-space: nowrap;
+	overflow: hidden;
 }

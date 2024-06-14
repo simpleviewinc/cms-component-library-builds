@@ -96,7 +96,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		}
 
 		const NAME = name || `input-${Math.random()}`;
-		const ID = id || NAME.replaceAll(' ', '-').toLowerCase();
+		const fallbackID = React.useId();
+		const ID = id || fallbackID;
 
 		const optionsButtonRef = React.useRef<HTMLButtonElement>(null);
 		const clearButtonRef = React.useRef<HTMLButtonElement>(null);
@@ -458,6 +459,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									: ''
 							}
 							autoComplete='off'
+							aria-labelledby={`${ID}-search-label`}
 							aria-describedby={
 								hint ? `${ID}-hinttext` : undefined
 							}
@@ -472,7 +474,6 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								handleSearch();
 							}}
 							onKeyDown={handleInputKeyDown}
-							onFocus={openOptionsMenu}
 						/>
 						{clearStatus && (
 							<span className='sr-only'>

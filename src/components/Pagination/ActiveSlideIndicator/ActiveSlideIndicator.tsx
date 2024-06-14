@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState, useEffect } from 'react';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './ActiveSlideIndicator.module.css';
@@ -8,15 +8,23 @@ export type ActiveSlideIndicatorProps = {
 	/**
 	 * Sets the visual size of the indicator dots.
 	 */
-	size?: 'small' | 'large';
+	size?: 'small' | 'medium' | 'large';
+	/**
+	 * Sets the total number of dots.
+	 */
+	totalSlides: number;
+	/**
+	 * Sets the color variant of the dots.
+	 */
+	colorVariant?: 'light' | 'dark';
 	/**
 	 * Sets the current active slide using a zero based index. The first slide is 0.
 	 */
 	activeSlide: number;
 	/**
-	 * Sets the total number of dots.
+	 * A function that changes the state of isOpen based on a user event, like a click.
 	 */
-	totalSlides: number;
+	setActiveSlide?: React.Dispatch<React.SetStateAction<number>>;
 } & SVComponent;
 
 /**
@@ -31,63 +39,144 @@ const ActiveSlideIndicator = forwardRef<
 		size = 'small',
 		activeSlide,
 		totalSlides,
+		colorVariant = 'light',
+		setActiveSlide,
 		...props
 	},
 	forwardedRef,
 ) {
 	let activeSlideNum = activeSlide;
+	const [dotTranslateValue, setDotTranslateValue] = useState(0);
 
-	// Throw an error if activeSlide is out of bounds
-	if (activeSlide < 0) {
-		// eslint-disable-next-line no-console
-		console.warn(
-			'ActiveSlide: Active slide cannot be a negative number. ActiveSlide will be set to 0 instead.',
-		);
-		activeSlideNum = 0;
-	}
-	if (activeSlide >= totalSlides) {
-		// eslint-disable-next-line no-console
-		console.warn(
-			`ActiveSlide: Active slide cannot be a number greater than the total slide count. ActiveSlide will be set to ${
-				totalSlides - 1
-			}`,
-		);
-		activeSlideNum = totalSlides - 1;
+	if (process.env.NODE_ENV !== 'production') {
+		// Throw an error if activeSlide is out of bounds
+		if (activeSlide < 0) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				'ActiveSlide: Active slide cannot be a negative number. ActiveSlide will be set to 0 instead.',
+			);
+			activeSlideNum = 0;
+		}
+		if (activeSlide >= totalSlides) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`ActiveSlide: Active slide cannot be a number greater than the total slide count. ActiveSlide will be set to ${
+					totalSlides - 1
+				}`,
+			);
+			activeSlideNum = totalSlides - 1;
+		}
 	}
 
 	const classes = getClasses({
 		classes: [
 			'slide-indicator',
 			size,
+			colorVariant,
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
 
-	const renderDots = () => {
-		const dots = [];
-		const start =
-			activeSlideNum >= totalSlides - 2
-				? Math.max(
-						0,
-						activeSlideNum -
-							(5 - (totalSlides - activeSlideNum)),
-				  )
-				: Math.max(0, activeSlideNum - 2);
-		const end = Math.min(totalSlides - 1, start + 4);
+	const getClassVisibility = (currSlide: number) => {
+		if (totalSlides <= 5) {
+			return 'visible';
+		}
+		if (activeSlideNum < 3 && currSlide < 5) {
+			return 'visible';
+		}
+		if (
+			activeSlideNum > totalSlides - 4 &&
+			currSlide > totalSlides - 6
+		) {
+			return 'visible';
+		}
+		if (
+			currSlide >= activeSlideNum - 2 &&
+			currSlide <= activeSlideNum + 2
+		) {
+			return 'visible';
+		}
+		return 'hidden';
+	};
 
-		for (let i = start; i <= end; i++) {
+	const handleClick = (
+		e:
+			| React.MouseEvent<HTMLElement>
+			| React.KeyboardEvent<HTMLElement>,
+	) => {
+		const targetEl = e.target as HTMLElement;
+		if (setActiveSlide) {
+			setActiveSlide(Number(targetEl.dataset?.slideNum));
+		}
+	};
+
+	const renderDots = () => {
+		const dots: React.ReactNode[] = [];
+		let slides = 0;
+		while (slides < totalSlides && slides >= 0) {
+			const classVisibility = getClassVisibility(slides);
 			dots.push(
+				// The dots are not keyboard naviagable as we determined
+				// that would not provide a equal or enhanced user experience.
+				// As such, the 'span.dot-wrapper' is not actually keyboard interactive.
 				<span
-					key={i}
-					className={`${styles.dot} ${
-						i === activeSlideNum && styles.active
-					}`}
-				/>,
+					key={`indicator-dot-${slides}-${new Date()}`}
+					className={`${styles['dot-wrapper']} ${
+						styles[classVisibility]
+					} ${slides === activeSlideNum && styles.active}`}
+					data-slide-num={slides}
+					aria-label={
+						size === 'large'
+							? `Slide ${slides + 1} of ${totalSlides}`
+							: undefined
+					}
+					aria-hidden={classVisibility === 'hidden'}
+					role={size === 'large' ? 'button' : ''}
+					onClick={
+						size === 'large'
+							? (e) => handleClick(e)
+							: undefined
+					}
+					// onKeyDown included to prevent Axe A11y errors
+					onKeyDown={
+						size === 'large'
+							? (e) => {
+									if (
+										e.key === 'Enter' ||
+										e.key === ' ' ||
+										e.key === 'Space'
+									) {
+										handleClick(e);
+									}
+							  }
+							: undefined
+					}
+				>
+					<span className={styles.dot} />
+				</span>,
 			);
+			slides += 1;
 		}
 		return dots;
 	};
+
+	useEffect(() => {
+		const getTranslateValue = (slide: number) => {
+			if (totalSlides <= 5) {
+				return 0;
+			}
+			if (slide <= 2) {
+				return 0;
+			}
+			if (slide > totalSlides - 3) {
+				return totalSlides - 5;
+			}
+			return slide - 2;
+		};
+		const translateDot = getTranslateValue(activeSlideNum);
+		setDotTranslateValue(translateDot);
+	}, [activeSlideNum, totalSlides]);
 
 	return (
 		<ErrorBoundary name='ActiveSlideIndicator'>
@@ -95,8 +184,20 @@ const ActiveSlideIndicator = forwardRef<
 				ref={forwardedRef}
 				className={classes}
 				{...props}
+				style={
+					{
+						'--dot-container-count':
+							totalSlides >= 5 ? 5 : totalSlides,
+						'--dot-active-slide': activeSlideNum,
+						'--dot-translate-value': `${dotTranslateValue}`,
+					} as React.CSSProperties
+				}
 			>
-				{renderDots()}
+				<div className={styles['contained-wrapper']}>
+					<div className={styles['dot-container']}>
+						{renderDots()}
+					</div>
+				</div>
 			</div>
 		</ErrorBoundary>
 	);

@@ -135,3 +135,7 @@ rules:
         - off
     react/button-has-type:
         - off
+    # TypeScript needs this off to support default props on class components
+    # https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#support-for-defaultprops-in-jsx
+    react/static-property-placement:
+        - off

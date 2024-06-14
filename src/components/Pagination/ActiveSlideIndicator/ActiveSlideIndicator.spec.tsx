@@ -8,13 +8,10 @@ expect.extend(toHaveNoViolations);
 
 // This is a test for the Button component
 describe('ActiveSlideIndicator', () => {
-	// test that checks that the correct number of dots render
 	it('should render the correct number of dots', () => {
-		// Arrange
 		const active = 0;
 		const totals = [10, 6, 5, 4, 3, 2, 1, 0];
 
-		// Act and Assert
 		totals.forEach((total) => {
 			render(
 				<ActiveSlideIndicator
@@ -27,27 +24,23 @@ describe('ActiveSlideIndicator', () => {
 			// eslint-disable-next-line testing-library/no-node-access
 			const dots = screen
 				.getByTestId(`slide-indicator-${total}`)
-				.querySelectorAll('span');
-			const expectedDotsCount = total >= 5 ? 5 : total;
+				.querySelectorAll('[data-slide-num]');
 
-			expect(dots).toHaveLength(expectedDotsCount);
+			expect(dots).toHaveLength(total);
 		});
 	});
 
-	// test that checks that the size prop is applied
 	it('should apply the size prop', () => {
-		// Arrange
 		const active = 0;
 		const total = 5;
-		const sizes = ['small', 'large'];
+		const sizes = ['small', 'medium', 'large'];
 
-		// Act and Assert
 		sizes.forEach((size) => {
 			render(
 				<ActiveSlideIndicator
 					activeSlide={active}
 					totalSlides={total}
-					size={size as 'small' | 'large'}
+					size={size as 'small' | 'medium' | 'large'}
 					data-testid={size}
 				/>,
 			);
@@ -59,13 +52,54 @@ describe('ActiveSlideIndicator', () => {
 		});
 	});
 
-	// test that checks that the correct dot is active
+	it('should apply the color prop', () => {
+		const active = 0;
+		const total = 5;
+		const colors = ['light', 'dark'];
+
+		colors.forEach((color) => {
+			render(
+				<ActiveSlideIndicator
+					activeSlide={active}
+					totalSlides={total}
+					colorVariant={color as 'light' | 'dark'}
+					data-testid={color}
+				/>,
+			);
+		});
+
+		colors.forEach((color) => {
+			const dot = screen.getByTestId(color);
+			expect(dot).toHaveClass(color);
+		});
+	});
+
+	it('should display a max of 5 dots', () => {
+		const active = 2;
+		const totals = [10, 6, 5, 4, 3, 2, 1, 0];
+
+		totals.forEach((total) => {
+			render(
+				<ActiveSlideIndicator
+					activeSlide={active}
+					totalSlides={total}
+					data-testid={`slide-indicator-${total}`}
+				/>,
+			);
+
+			// eslint-disable-next-line testing-library/no-node-access
+			const dots = screen
+				.getByTestId(`slide-indicator-${total}`)
+				.querySelectorAll('.visible');
+			const visibleDots = total >= 5 ? 5 : total;
+			expect(dots).toHaveLength(visibleDots);
+		});
+	});
+
 	it('should have the correct dot active', () => {
-		// Arrange
 		const totalSlides = 5;
 		const activeSlide = 2;
 
-		// Act
 		render(
 			<ActiveSlideIndicator
 				data-testid='active-dot'
@@ -74,23 +108,19 @@ describe('ActiveSlideIndicator', () => {
 			/>,
 		);
 
-		// Assert
 		// eslint-disable-next-line testing-library/no-node-access
 		const dots = screen
 			.getByTestId('active-dot')
-			.querySelectorAll('span');
+			.querySelectorAll('[data-slide-num]');
 		expect(dots[activeSlide].classList.contains('active')).toBe(
 			true,
 		);
 	});
 
-	// test that checks that the active slide can't be greater than the total slides
 	it('should never set the active dot to the totalSlide if a value greater than the total slides is provided', () => {
-		// Arrange
 		const totalSlides = 5;
 		const activeSlide = 10;
 
-		// Act
 		render(
 			<ActiveSlideIndicator
 				data-testid='excessive-value'
@@ -99,24 +129,20 @@ describe('ActiveSlideIndicator', () => {
 			/>,
 		);
 
-		// Assert
 		// eslint-disable-next-line testing-library/no-node-access
 		const dots = screen
 			.getByTestId('excessive-value')
-			.querySelectorAll('span');
+			.querySelectorAll('[data-slide-num]');
 
 		expect(dots[totalSlides - 1].classList.contains('active')).toBe(
 			true,
 		);
 	});
 
-	// test that checks that the active slide can't be less than 0
 	it('should set the active dot to 0 if a negative activeSlide value is provided', () => {
-		// Arrange
 		const totalSlides = 5;
 		const activeSlide = -2;
 
-		// Act
 		render(
 			<ActiveSlideIndicator
 				data-testid='negative-value'
@@ -125,11 +151,10 @@ describe('ActiveSlideIndicator', () => {
 			/>,
 		);
 
-		// Assert
 		// eslint-disable-next-line testing-library/no-node-access
 		const dots = screen
 			.getByTestId('negative-value')
-			.querySelectorAll('span');
+			.querySelectorAll('[data-slide-num]');
 		expect(dots[0].classList.contains('active')).toBe(true);
 	});
 
