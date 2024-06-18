@@ -69,7 +69,7 @@ const Marker = ({
 	return (
 		<div
 			ref={markerRef}
-			className={styles.marker}
+			className={`${styles.marker} ${selectedPOI === id && styles.active}`}
 		>
 			<button
 				ref={btnRef}
