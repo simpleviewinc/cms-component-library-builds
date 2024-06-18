@@ -79,7 +79,9 @@ const Map: React.FC<MapProps> = ({
 	let MapProvider: React.ReactNode;
 
 	let marker: React.ReactNode = (
-		<div className='sv-map-marker-component'>{MapMarkerDefaultSVG}</div>
+		<div className='sv-map-marker-component'>
+			{MapMarkerDefaultSVG}
+		</div>
 	);
 
 	if (React.isValidElement(markerIcon)) {

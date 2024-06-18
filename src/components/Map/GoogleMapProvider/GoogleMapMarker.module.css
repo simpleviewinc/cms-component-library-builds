@@ -27,14 +27,27 @@
 	max-inline-size: unset;
 }
 
-:where(.marker :global(.sv-map-marker-component .default .active-hover)),
+:where(
+		.marker :global(.sv-map-marker-component .default .active-hover)
+	),
 :where(.marker :global(.sv-map-marker-component .default .focus)) {
 	opacity: 0;
 }
 
-:where(.marker.active :global(.sv-map-marker-component .default .active-hover)),
-:where(.marker .btn:active :global(.sv-map-marker-component .default .active-hover)),
-:where(.marker .btn:hover :global(.sv-map-marker-component .default .active-hover)) {
+:where(
+		.marker.active
+			:global(.sv-map-marker-component .default .active-hover)
+	),
+:where(
+		.marker
+			.btn:active
+			:global(.sv-map-marker-component .default .active-hover)
+	),
+:where(
+		.marker
+			.btn:hover
+			:global(.sv-map-marker-component .default .active-hover)
+	) {
 	opacity: 1;
 }
 
@@ -42,7 +55,8 @@
 	outline: none;
 }
 
-:where(.marker .btn):focus-visible :global(.sv-map-marker-component .default .focus) {
+:where(.marker .btn):focus-visible
+	:global(.sv-map-marker-component .default .focus) {
 	opacity: 1;
 }
 

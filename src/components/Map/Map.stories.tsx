@@ -99,7 +99,6 @@ GoogleMaps.args = {
 			},
 		},
 	],
-
 };
 GoogleMaps.parameters = {
 	layout: 'fullscreen',
