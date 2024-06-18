@@ -11,7 +11,7 @@ export enum MapProviders {
 	// mapbox = 'map-provider-mapbox',
 }
 
-export type IconOpts = Omit<
+export type MapIconOpts = Omit<
 	IconProps,
 	'iconSize' | 'customSize' | 'widthType'
 >;
@@ -48,7 +48,7 @@ export type MapProps = {
 	/**
 	 *  Either an object with required `name` key and optional `appearance` key for FontAwesome icons (see `Icon` component), or a React element for SVG or custom icons.
 	 */
-	markerIcon?: React.ReactNode | IconOpts | string;
+	markerIcon?: React.ReactNode | MapIconOpts | string;
 	/**
 	 * Defaults to `''`. This is the access key for the map provider. This should be set in environment variables and not stored in git repositories.
 	 */
@@ -88,12 +88,12 @@ const Map: React.FC<MapProps> = ({
 		);
 	} else if (
 		typeof markerIcon === 'object' &&
-		(markerIcon as IconOpts)?.name
+		(markerIcon as MapIconOpts)?.name
 	) {
 		marker = (
 			<Icon
 				className='sv-map-marker-icon'
-				{...(markerIcon as IconOpts)}
+				{...(markerIcon as MapIconOpts)}
 				iconSize='custom'
 				customSize={undefined}
 				widthType='fixed'
