@@ -9,7 +9,7 @@ export const Demo: StoryFn<UseCloudinaryAssetProps> = (args) => {
 };
 
 Demo.args = {
-	asset: 'crm/demo/AC-Hotel-Tucson_83EE062C-5056-A36A-09214F65A53BBEA7-83edd0845056a36_83eee651-5056-a36a-09fb5a156056ccc2',
+	asset: 'crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 	defaultSize: {
 		width: 768,
 		aspect: 3 / 2,
@@ -26,7 +26,7 @@ Demo.args = {
 			aspect: 16 / 9,
 		},
 	],
-	gravity: { x: 50, y: 50 },
+	gravity: { x: 1100, y: 600 },
 };
 
 export default {
