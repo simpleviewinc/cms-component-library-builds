@@ -1,6 +1,7 @@
 :where(.marker) {
 	position: relative;
-	--icon-size: 45px;
+	--icon-size: 50px;
+	--icon-color: var(--brand-500);
 	--info-window-pointer-size: 10px;
 }
 
@@ -12,12 +13,51 @@
 	transform: translate(-50%, -50%);
 }
 
-:where(.marker [data-icon='location-dot']) {
+:where(.marker :global(.sv-map-marker-icon)) {
 	font-size: var(--icon-size);
-	max-width: var(--icon-size);
-	max-height: var(--icon-size);
+	width: var(--icon-size);
+	height: var(--icon-size);
 	max-inline-size: unset;
-	color: var(--color-brand-primary);
+	color: var(--icon-color);
+}
+
+:where(.marker :global(.sv-map-marker-component)) {
+	width: var(--icon-size);
+	height: var(--icon-size);
+	max-inline-size: unset;
+}
+
+:where(
+		.marker :global(.sv-map-marker-component .default .active-hover)
+	),
+:where(.marker :global(.sv-map-marker-component .default .focus)) {
+	opacity: 0;
+}
+
+:where(
+		.marker.active
+			:global(.sv-map-marker-component .default .active-hover)
+	),
+:where(
+		.marker
+			.btn:active
+			:global(.sv-map-marker-component .default .active-hover)
+	),
+:where(
+		.marker
+			.btn:hover
+			:global(.sv-map-marker-component .default .active-hover)
+	) {
+	opacity: 1;
+}
+
+:where(.marker .btn:has(:global(.default))):focus-visible {
+	outline: none;
+}
+
+:where(.marker .btn):focus-visible
+	:global(.sv-map-marker-component .default .focus) {
+	opacity: 1;
 }
 
 :where(.info) {
