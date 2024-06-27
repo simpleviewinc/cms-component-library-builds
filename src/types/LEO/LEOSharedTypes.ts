@@ -1,0 +1,43 @@
+export type UdfObjType = {
+  name: string;
+  fieldid: number;
+  typeid: number;
+  type: string;
+  value?: any;
+  value_raw: any;
+  value_string: string;
+  valuearray?:{
+    listid: number;
+    value: string;
+  }[];
+  digits?: number;
+  listid?: number;
+};
+
+export type AmenityDataType = {
+  tabshortname: string;
+  amenitytabid: number;
+  value?: string;
+  value_raw: any;
+  value_string: string;
+  valuearray:{
+    listid: number;
+    value: string;
+  }[];
+  label: string;
+  shortname: string;
+  amenitygroupid: number;
+  fieldid: number;
+  typeid: number;
+  uniquename?: string;
+  type: string;
+  listid?: number;
+  digits?: number;
+}
+
+export type GeoJson = {
+  type?: string;
+  coordinates: number[];
+}
+
+export type BooleanBinaryType = boolean | 0 | 1;
