@@ -58,6 +58,7 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								}}
 							>
 								<Image
+									id='rating-image'
 									defaultSource={{
 										imageUrl: data.rating.image,
 									}}

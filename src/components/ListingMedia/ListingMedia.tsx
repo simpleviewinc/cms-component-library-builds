@@ -140,6 +140,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 										tabIndex={-1}
 									>
 										<Image
+											id={a.id}
 											className={
 												styles['listing-image']
 											}
@@ -162,6 +163,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 							tabIndex={-1}
 						>
 							<Image
+								id={asset[0].id}
 								className={styles['listing-image']}
 								sources={asset[0].sources}
 								defaultSource={asset[0].defaultSource}

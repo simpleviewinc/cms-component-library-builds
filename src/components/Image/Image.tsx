@@ -42,7 +42,11 @@ export type ImageType = {
 	/**
 	 * Sets the unique image id that can be used as a key.
 	 */
-	id?: string;
+	id: string;
+	/**
+	 * Photo credit for the image
+	 */
+	credit?: string;
 };
 
 export type ImageProps = ImageType &
