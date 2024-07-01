@@ -1,16 +1,20 @@
 import React from 'react';
 import { SVComponent } from '../../types/shared';
-import Icon from '../Icon';
-
+import Icon, { IconProps } from '../Icon';
 import type { POI, Coordinates } from './types';
-
 import GoogleMapProvider from './GoogleMapProvider';
+import MapMarkerDefaultSVG from './MapMarkerDefaultSVG';
 import ErrorBoundary from '../ErrorBoundary';
 
 export enum MapProviders {
 	google = 'map-provider-google',
 	// mapbox = 'map-provider-mapbox',
 }
+
+export type MapIconOpts = Omit<
+	IconProps,
+	'iconSize' | 'customSize' | 'widthType'
+>;
 
 export type MapProps = {
 	/**
@@ -42,22 +46,24 @@ export type MapProps = {
 	 */
 	defaultSelectedPOI?: POI['id'];
 	/**
-	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
+	 *  Either an object with required `name` key and optional `appearance` key for FontAwesome icons (see `Icon` component), or a React element for SVG or custom icons.
 	 */
-	markerIcon?: React.ReactNode;
+	markerIcon?: React.ReactNode | MapIconOpts | string;
 	/**
-	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
+	 * Defaults to `''`. This is the access key for the map provider. This should be set in environment variables and not stored in git repositories.
 	 */
 	apiKey?: string;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const defaultMarkerIcon = (
-	<Icon
-		name='map-marker-alt'
-		appearance='solid'
-	/>
-);
+/**
+ * The Map component displays a map with points of interest.
+ *
+ * CSS Custom Properties:
+ * - `--icon-size`: The size of the POI marker icon. [`45px`]
+ * - `--icon-color`: The color of the POI marker icon (applies only to FontAwesome icons). [`var(--brand-500)`]
+ * - `--info-window-pointer-size`: The size of the pointer arrow on the top of the info window. [`10px`]
+ */
 
 const Map: React.FC<MapProps> = ({
 	provider = MapProviders.google,
@@ -68,14 +74,34 @@ const Map: React.FC<MapProps> = ({
 	onPOISelectHandler = (_id: string) => {},
 	defaultSelectedPOI = '',
 	apiKey = '',
-	markerIcon = (
-		<Icon
-			name='map-marker-alt'
-			appearance='solid'
-		/>
-	),
+	markerIcon,
 }) => {
 	let MapProvider: React.ReactNode;
+
+	let marker: React.ReactNode = (
+		<div className='sv-map-marker-component'>
+			{MapMarkerDefaultSVG}
+		</div>
+	);
+
+	if (React.isValidElement(markerIcon)) {
+		marker = (
+			<div className='sv-map-marker-component'>{markerIcon}</div>
+		);
+	} else if (
+		typeof markerIcon === 'object' &&
+		(markerIcon as MapIconOpts)?.name
+	) {
+		marker = (
+			<Icon
+				className='sv-map-marker-icon'
+				{...(markerIcon as MapIconOpts)}
+				iconSize='custom'
+				customSize={undefined}
+				widthType='fixed'
+			/>
+		);
+	}
 
 	switch (provider) {
 		// case MapProviders.somethingElse:
@@ -100,11 +126,7 @@ const Map: React.FC<MapProps> = ({
 							? defaultSelectedPOI
 							: undefined
 					}
-					markerIcon={
-						React.isValidElement(markerIcon)
-							? markerIcon
-							: defaultMarkerIcon
-					}
+					markerIcon={marker}
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 				/>
 			);
