@@ -2,10 +2,12 @@ export type UdfObjType = {
   name: string;
   fieldid: number;
   typeid: number;
-  type: string;
+  type?: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   value?: any;
-  value_raw: any;
-  value_string: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  value_raw?: any;
+  value_string?: string;
   valuearray?:{
     listid: number;
     value: string;
@@ -18,8 +20,9 @@ export type AmenityDataType = {
   tabshortname: string;
   amenitytabid: number;
   value?: string;
-  value_raw: any;
-  value_string: string;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  value_raw?: any;
+  value_string?: string;
   valuearray:{
     listid: number;
     value: string;
@@ -30,7 +33,7 @@ export type AmenityDataType = {
   fieldid: number;
   typeid: number;
   uniquename?: string;
-  type: string;
+  type?: string;
   listid?: number;
   digits?: number;
 }

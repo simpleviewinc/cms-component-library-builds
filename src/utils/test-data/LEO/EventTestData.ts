@@ -1,4 +1,4 @@
-import { EventType } from "../../../types/LEO/eventType";
+import { EventType } from "../../../types/LEO/EventType";
 
 const eventData: EventType[] = [
   {
@@ -19,7 +19,7 @@ const eventData: EventType[] = [
     linkurl: 'www.simpleviewinc.com',
     description: 'A test event for the CMS component Library',
     latitude: 32.2540,
-    longitude: 110.9742,
+    longitude: -110.9742,
     primarycatid: 1,
     dates: [
       {
