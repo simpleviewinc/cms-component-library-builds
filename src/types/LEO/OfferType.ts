@@ -1,4 +1,5 @@
 import { UdfObjType } from "./LEOSharedTypes";
+import { ListingType } from "./ListingType";
 
 // Some data types may need updating:
 // All types taken from `cms-core/plugins/offers/apis/api_offers.js`
@@ -36,7 +37,7 @@ export type OfferType = {
     categoryname?: string;
   }[];
   udfs?: UdfObjType[];
-  udfs_object?: UdfObjType[];
+  udfs_object?: { [key:string]: UdfObjType };
   crmtracking?: {
     [key: string] : string;
   };
@@ -69,10 +70,22 @@ export type OfferType = {
   };
   filter_tags?: string[];
   _num?: number;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  listings?: any[];
-  listing_id?: number[];
+  listings?: ListingType[];
+  listings_ids?: number[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   custom?: { [key:string]: any;};
   personas_ids?: string[];
+  absolute_urls?: string[];
+  image?: string;
+  teaser?: string;
+  slug?: string;
+  url?: string;
+  detailURL?: string;
+  absolute_primary_url?: string;
+  amp_url?: string;
+  printUrl?: string;
+  redeemstartMoment?: string;
+  redeemendMoment?: string;
+  poststartMoment?: string;
+  postendMoment?: string;
 };

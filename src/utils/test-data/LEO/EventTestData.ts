@@ -71,6 +71,8 @@ const eventData: EventType[] = [
         eventdate: '2024-12-15 07:59:59',
       }
     ],
+    nextDate: '2024-08-24 06:59:59',
+    date: '2024-08-20 06:59:59',
     primary_site: 'primary',
     sites: ['cms', 'primary'],
     locale: 'en',
@@ -79,11 +81,15 @@ const eventData: EventType[] = [
         calendarid: 1,
         catname: 'Simpleview Test Data',
         catid: 100,
+        catName: 'Simpleview Test Data',
+        catId: 100,
       },
       {
         calendarid: 1,
         catname: 'Simpleview Event Test Data',
         catid: 300,
+        catName: 'Simpleview Event Test Data',
+        catId: 300,
       }
     ],
     custom: {
@@ -105,7 +111,66 @@ const eventData: EventType[] = [
         mediaurl: '',
         sortorder: 1,
       }
-    ]
+    ],
+    loc: {
+      type: 'Point',
+      coordinates: [
+        -110.9742, 32.2540
+      ]
+    },
+    listing: {
+      _id: '663ba5dd359a4edd79291481',
+      address1: '8950 N. Oracle Road',
+      region: 'Southwest',
+      city: 'Tucson',
+      acctid: 1069,
+      recid: 1643,
+      title: 'Simpleview',
+      primary_category: {
+        primary: true,
+        subcatid: 1056,
+        subcatname: 'Attraction',
+        catname: 'Tourism',
+        catid: 262
+      },
+      hasYelp: true,
+      hasTripAdvisor: true,
+      isListing: true,
+      url: '/listings/simpleviewinc/199',
+      genericUrl: '/listings/simpleviewinc/199',
+      detailURL: '/listings/simpleviewinc/199',
+      absolute_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+      absolute_primary_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+    },
+    host: {
+      _id: '663ba5dd359a4edd79291481',
+      region: 'Southwest',
+      city: 'Tucson',
+      acctid: 1069,
+      recid: 1643,
+      title: 'Simpleview',
+      primary_category: {
+        primary: true,
+        subcatid: 1056,
+        subcatname: 'Attraction',
+        catname: 'Tourism',
+        catid: 262
+      },
+      hasYelp: true,
+      hasTripAdvisor: true,
+      isListing: true,
+      url: '/listings/simpleviewinc/199',
+      genericUrl: '/listings/simpleviewinc/199',
+      detailURL: '/listings/simpleviewinc/199',
+      absolute_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+      absolute_primary_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+    },
+    id: '1234',
+    slug: 'simpleview-event-1',
+    url: '/event/simpleview-event-1/200',
+    genericUrl: '/event/simpleview-event-1/200',
+    absolute_url: 'http://simpleviewinc.com/event/simpleview-event-1/200',
+    teaser: 'A test teaser for an event for the CMS component Library',
   },
 ];
 

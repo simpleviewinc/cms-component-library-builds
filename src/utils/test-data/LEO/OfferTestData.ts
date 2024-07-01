@@ -7,7 +7,6 @@ const eventData: OfferType[] = [
     title: 'Simpleview Offer 1',
     title_sort: 'simpleview offer 1',
     description: 'A test event for the CMS component Library',
-    listing_id: [500],
     offerlink: 'http://simpleviewinc.com',
     primary_site: 'primary',
     sites: ['cms', 'primary'],
@@ -23,6 +22,7 @@ const eventData: OfferType[] = [
     ],
     acctid: 15,
     custom: {},
+    mediaurl: '',
     media: [
       {
         medianame: '',
@@ -31,7 +31,6 @@ const eventData: OfferType[] = [
         sortorder: 1,
       }
     ],
-    // udfs_object: {},
     source: 'crm',
     personas_ids: [''],
     filter_tags: [''],
@@ -39,6 +38,36 @@ const eventData: OfferType[] = [
     redeemend: '2024-08-12 07:00:00',
     poststart: '2024-08-10 07:00:00',
     postend: '2024-08-12 07:00:00',
+    listings_ids: [200],
+    qualityScore: 0,
+    slug: 'simpleview-offer-1',
+    url: '/coupon/simpleview-offer-1/400',
+    listings: [
+      {
+        _id: '663ba5dd359a4edd79291481',
+        address1: '8950 N. Oracle Road',
+        region: 'Southwest',
+        city: 'Tucson',
+        acctid: 1069,
+        recid: 1643,
+        title: 'Simpleview',
+        primary_category: {
+          primary: true,
+          subcatid: 1056,
+          subcatname: 'Attraction',
+          catname: 'Tourism',
+          catid: 262
+        },
+        hasYelp: true,
+        hasTripAdvisor: true,
+        isListing: true,
+        url: '/listings/simpleviewinc/199',
+        genericUrl: '/listings/simpleviewinc/199',
+        detailURL: '/listings/simpleviewinc/199',
+        absolute_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+        absolute_primary_url: 'https://www.simpleviewinc.com/listings/simpleviewinc/199',
+      },
+    ]
   },
 ];
 
