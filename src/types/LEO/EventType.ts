@@ -1,4 +1,5 @@
 import { UdfObjType, GeoJson, BooleanBinaryType } from "./LEOSharedTypes";
+import { ListingType } from "./ListingType";
 
 // Some data types may need updating:
 // All types taken from `cms-core/plugins/events/apis/event.js`
@@ -90,6 +91,8 @@ export type EventType = {
     calendarid?: number;
     catid?: number;
     catname?: string;
+    catId?: number;
+    catName?: string;
   }[];
 	media?: {
     mediafile?: string;
@@ -106,7 +109,7 @@ export type EventType = {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   _media?: { [key:string]: any; }[];
   udfs?: UdfObjType[];
-  udfs_object?: UdfObjType[];
+  udfs_object?: { [key:string]: UdfObjType };
   updated?: string;
   primary_site: string;
   sites: string[];
@@ -173,12 +176,29 @@ export type EventType = {
     eventSeriesId?: string;
     eventSeriesName?: string;
   };
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   _absolute_urls?: any;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   custom?: { [key:string]: any;};
   longitude?: number;
   latitude?: number;
+  primaryMedia?: string;
+  nextDateMoment?: string;
+  endDateMoment?: string;
+  startDateMoment?: string;
+  dateMoment?: string;
+  teaser?: string;
+  amp_url?: string;
+  absolute_primary_url?: string;
+  absolute_url?: string;
+  absoluteUrl?: string;
+  genericUrl?: string;
+  url?: string;
+  slug?: string;
+  absolute_urls?: string[];
+  listing?: ListingType;
+  host?: ListingType;
+  id?: string;
 }
 
 type ContactType = {
