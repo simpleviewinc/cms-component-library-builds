@@ -103,10 +103,11 @@ export type EventType = {
     mediadesc?: string;
     mediacopyright?: string;
   }[];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   _media?: { [key:string]: any; }[];
   udfs?: UdfObjType[];
   udfs_object?: UdfObjType[];
-  updated: string;
+  updated?: string;
   primary_site: string;
   sites: string[];
   detail_type?: string;
@@ -172,7 +173,9 @@ export type EventType = {
     eventSeriesId?: string;
     eventSeriesName?: string;
   };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   _absolute_urls?: any;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   custom?: { [key:string]: any;};
   longitude?: number;
   latitude?: number;
