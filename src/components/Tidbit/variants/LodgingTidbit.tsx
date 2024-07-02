@@ -30,6 +30,7 @@ const LodgingTidbit = forwardRef<
 			}}
 		>
 			<Image
+				id='rating-image'
 				defaultSource={{
 					imageUrl: data.rating.image,
 				}}

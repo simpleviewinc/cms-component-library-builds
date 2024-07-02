@@ -4,6 +4,7 @@ import { LinkAsset } from '../Link';
 import SlideMedia, { SlideMediaProps } from './SlideMedia';
 
 const asset = {
+	id: '1',
 	sources: [
 		{
 			imageUrl:
