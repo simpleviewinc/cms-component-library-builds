@@ -44,3 +44,20 @@ export type GeoJson = {
 };
 
 export type BooleanBinaryType = boolean | 0 | 1;
+
+export type ListingCategoryMap = {
+	lodging: number[];
+	restaurant: number[];
+	attraction: number[];
+	tour: number[];
+};
+
+export type LEOVariantTypes =
+	| 'attraction'
+	| 'lodging'
+	| 'restaurant'
+	| 'tour'
+	// | 'trail'
+	| 'event'
+	| 'offer'
+	| 'listing';

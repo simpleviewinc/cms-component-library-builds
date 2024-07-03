@@ -1,6 +1,6 @@
 import { OfferType } from '../../../types/LEO/OfferType';
 
-const eventData: OfferType[] = [
+const offerData: OfferType[] = [
 	{
 		updated: '2024-05-12 07:00:00',
 		recid: '400',
@@ -73,4 +73,4 @@ const eventData: OfferType[] = [
 	},
 ];
 
-export default eventData;
+export default offerData;
