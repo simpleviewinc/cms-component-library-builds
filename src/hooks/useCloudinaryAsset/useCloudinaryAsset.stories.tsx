@@ -1,9 +1,58 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { ArgTypes, Meta, StoryFn } from '@storybook/react';
 import useCloudinaryAsset, {
 	type UseCloudinaryAssetProps,
 } from './useCloudinaryAsset';
 import { Image } from '../../components';
+
+// NOTE: Docs are written here as they are not pulled in automatically from hooks.
+
+const description = `
+Generates a \`defaultSource\` object and a \`sources\` array for use in the \`<Image />\` component from a Cloudinary asset ID or URL.
+`;
+
+const argTypes: Partial<ArgTypes<UseCloudinaryAssetProps>> = {
+	asset: {
+		type: { name: 'string', required: true },
+		description: 'Cloudinary public ID or absolute image URL (works ONLY with Cloudinary URLs)',
+	},
+	defaultSize: {
+		type: { name: 'object', required: true, value: {} },
+		description: 'Default size of image',
+	},
+	sizes: {
+		description: 'Responsive image sizes for each breakpoint',
+	},
+	defaultFormat: {
+		description: 'Format for the default source, one of `avif`, `webp`, `jpg`, `png`, `gif`.',
+		options: ['avif', 'webp', 'jpg', 'png', 'gif'],
+		control: {
+			type: 'inline-radio',
+		},
+		table: {
+			defaultValue: {
+				summary: 'jpg',
+			},
+		},
+	},
+	formats: {
+		description:
+			'Image formats to generate for each source. Can be any combination of `avif`, `webp`, `jpg`, `png`, `gif`.',
+		options: ['avif', 'webp', 'jpg', 'png', 'gif'],
+		control: {
+			type: 'check',
+		},
+		table: {
+			defaultValue: {
+				summary: ['avif', 'webp', 'jpg'],
+			},
+		},
+	},
+	gravity: {
+		description:
+			'Gravity sets the center of the image for cropping',
+	},
+};
 
 export const Demo: StoryFn<UseCloudinaryAssetProps> = (args) => {
 	const { defaultSource, sources } = useCloudinaryAsset(args);
@@ -34,40 +83,18 @@ Demo.args = {
 			aspect: 16 / 9,
 		},
 	],
+	defaultFormat: 'jpg',
 	formats: ['avif', 'webp', 'jpg'],
 	gravity: { x: 1100, y: 600 },
 };
 
-Demo.argTypes = {
-	asset: {
-		type: { name: 'string', required: true },
-		description: 'Cloudinary public ID or absolute image URL',
-	},
-	defaultSize: {
-		type: { name: 'object', required: true, value: {} },
-		description: 'Default size of image',
-	},
-	sizes: {
-		description: 'Responsive image sizes for each breakpoint',
-	},
-	formats: {
-		description:
-			'Image formats to generate for each source, the default size is always `jpg` format. Can be any combination of `avif`, `webp`, `jpg`, `png`, `gif`.',
-		options: ['avif', 'webp', 'jpg', 'png', 'gif'],
-		table: {
-			defaultValue: {
-				summary: ['avif', 'webp', 'jpg'],
-			},
-		},
-	},
-	gravity: {
-		description:
-			'Gravity sets the center of the image for cropping',
-	},
-};
+Demo.argTypes = argTypes;
 
 Demo.parameters = {
 	docs: {
+		description: {
+			story: description,
+		},
 		source: {
 			type: 'code',
 		},

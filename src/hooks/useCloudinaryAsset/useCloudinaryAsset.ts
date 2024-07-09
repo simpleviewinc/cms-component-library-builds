@@ -3,35 +3,23 @@ import { fill } from '@cloudinary/url-gen/actions/resize';
 import { xyCenter } from '@cloudinary/url-gen/qualifiers/gravity';
 import { ImageType } from '../../components';
 
+// NOTE: Docs are in the story file as they are not pulled in automatically from hooks.
+
 export type UseCloudinaryAssetProps = {
-	/**
-	 * Cloudinary public ID or absolute image URL
-	 */
 	asset: string;
-	/**
-	 * Default image size
-	 */
 	defaultSize: {
 		width: number;
 		aspect: number;
 		quality?: number;
 	};
-	/**
-	 * Responsive image sizes for each breakpoint
-	 */
 	sizes?: {
 		minScreenWidth?: string;
 		width: number;
 		aspect: number;
 		quality?: number;
 	}[];
-	/**
-	 * Image formats to generate for each source, the default size is always `jpg` format
-	 */
+	defaultFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
 	formats?: Array<'avif' | 'webp' | 'jpg' | 'png' | 'gif'>;
-	/**
-	 * Gravity sets the center of the image for cropping
-	 */
 	gravity?:
 		| {
 				x: number;
@@ -80,13 +68,11 @@ function prepareSrc({
 	return src;
 }
 
-/**
- * useCloudinary - hook to generate cloudinary urls
- */
 export default function useCloudinaryAsset({
 	asset,
 	defaultSize,
 	sizes,
+	defaultFormat = 'jpg',
 	formats = ['avif', 'webp', 'jpg'],
 	gravity,
 }: UseCloudinaryAssetProps): {
@@ -135,7 +121,7 @@ export default function useCloudinaryAsset({
 				assetIsURL,
 				image,
 				size: defaultSize,
-				format: 'jpg',
+				format: defaultFormat,
 				gravity,
 			}),
 			width: defaultSize.width,
