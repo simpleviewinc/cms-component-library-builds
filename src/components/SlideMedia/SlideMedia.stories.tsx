@@ -15,7 +15,7 @@ const asset = {
 		imageUrl:
 			'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
 	},
-	credits: 'NEOM',
+	credit: 'NEOM',
 	videoAltText: 'This is the video atlText',
 	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
 };
