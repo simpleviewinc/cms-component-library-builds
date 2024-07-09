@@ -1,7 +1,7 @@
 import { Cloudinary, CloudinaryImage } from '@cloudinary/url-gen';
 import { fill } from '@cloudinary/url-gen/actions/resize';
 import { xyCenter } from '@cloudinary/url-gen/qualifiers/gravity';
-import { ImageType } from '../../components';
+import { type ImageType } from '../../components/Image';
 
 // NOTE: Docs are in the story file as they are not pulled in automatically from hooks.
 

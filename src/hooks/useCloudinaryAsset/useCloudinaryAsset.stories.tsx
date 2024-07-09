@@ -3,7 +3,7 @@ import { ArgTypes, Meta, StoryFn } from '@storybook/react';
 import useCloudinaryAsset, {
 	type UseCloudinaryAssetProps,
 } from './useCloudinaryAsset';
-import { Image } from '../../components';
+import Image from '../../components/Image';
 
 // NOTE: Docs are written here as they are not pulled in automatically from hooks.
 
