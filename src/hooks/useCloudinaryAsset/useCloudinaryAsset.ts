@@ -28,7 +28,7 @@ export type UseCloudinaryAssetProps = {
 	/**
 	 * Image formats to generate for each source, the default size is always `jpg` format
 	 */
-	formats?: Array<'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif'>;
+	formats?: Array<'avif' | 'webp' | 'jpg' | 'png' | 'gif'>;
 	/**
 	 * Gravity sets the center of the image for cropping
 	 */
@@ -56,7 +56,7 @@ function prepareSrc({
 		aspect: number;
 		quality?: number;
 	};
-	format: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
+	format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
 }): string {
 	let src: CloudinaryImage | string;
 	if (gravity) {

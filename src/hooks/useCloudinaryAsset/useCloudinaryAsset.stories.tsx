@@ -1,11 +1,19 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import useCloudinaryAsset, { type UseCloudinaryAssetProps } from './useCloudinaryAsset';
+import useCloudinaryAsset, {
+	type UseCloudinaryAssetProps,
+} from './useCloudinaryAsset';
 import { Image } from '../../components';
 
 export const Demo: StoryFn<UseCloudinaryAssetProps> = (args) => {
 	const { defaultSource, sources } = useCloudinaryAsset(args);
-	return <Image sources={sources} defaultSource={defaultSource} />;
+
+	return (
+		<Image
+			sources={sources}
+			defaultSource={defaultSource}
+		/>
+	);
 };
 
 Demo.args = {
@@ -26,10 +34,47 @@ Demo.args = {
 			aspect: 16 / 9,
 		},
 	],
+	formats: ['avif', 'webp', 'jpg'],
 	gravity: { x: 1100, y: 600 },
+};
+
+Demo.argTypes = {
+	asset: {
+		type: { name: 'string', required: true },
+		description: 'Cloudinary public ID or absolute image URL',
+	},
+	defaultSize: {
+		type: { name: 'object', required: true, value: {} },
+		description: 'Default size of image',
+	},
+	sizes: {
+		description: 'Responsive image sizes for each breakpoint',
+	},
+	formats: {
+		description:
+			'Image formats to generate for each source, the default size is always `jpg` format. Can be any combination of `avif`, `webp`, `jpg`, `png`, `gif`.',
+		options: ['avif', 'webp', 'jpg', 'png', 'gif'],
+		table: {
+			defaultValue: {
+				summary: ['avif', 'webp', 'jpg'],
+			},
+		},
+	},
+	gravity: {
+		description:
+			'Gravity sets the center of the image for cropping',
+	},
+};
+
+Demo.parameters = {
+	docs: {
+		source: {
+			type: 'code',
+		},
+	},
 };
 
 export default {
 	title: 'Hooks/Use Cloudinary Asset',
 	component: Demo,
-} as Meta<typeof useCloudinaryAsset>;
+} as Meta<typeof Demo>;
