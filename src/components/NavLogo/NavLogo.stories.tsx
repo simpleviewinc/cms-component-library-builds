@@ -24,6 +24,7 @@ Standard.args = {
 		},
 		altText: 'Simpleview Logo',
 		loading: 'eager',
+		credit: 'Simpleview',
 	},
 };
 
