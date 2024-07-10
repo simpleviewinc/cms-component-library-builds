@@ -14,7 +14,8 @@ Generates a \`defaultSource\` object and a \`sources\` array for use in the \`<I
 const argTypes: Partial<ArgTypes<UseCloudinaryAssetProps>> = {
 	asset: {
 		type: { name: 'string', required: true },
-		description: 'Cloudinary public ID or absolute image URL (works ONLY with Cloudinary URLs)',
+		description:
+			'Cloudinary public ID or absolute image URL (works ONLY with Cloudinary URLs)',
 	},
 	defaultSize: {
 		type: { name: 'object', required: true, value: {} },
@@ -24,7 +25,8 @@ const argTypes: Partial<ArgTypes<UseCloudinaryAssetProps>> = {
 		description: 'Responsive image sizes for each breakpoint',
 	},
 	defaultFormat: {
-		description: 'Format for the default source, one of `avif`, `webp`, `jpg`, `png`, `gif`.',
+		description:
+			'Format for the default source, one of `avif`, `webp`, `jpg`, `png`, `gif`.',
 		options: ['avif', 'webp', 'jpg', 'png', 'gif'],
 		control: {
 			type: 'inline-radio',
