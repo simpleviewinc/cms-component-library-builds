@@ -58,6 +58,7 @@ export type ImageProps = ImageType &
  */
 const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	{
+		id,
 		sources,
 		defaultSource,
 		altText = '',
@@ -68,6 +69,13 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	},
 	ref,
 ) {
+	if (!id) {
+		if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
+			// eslint-disable-next-line no-console
+			console.error('Image component requires an `id` prop');
+		}
+	}
+
 	const [imageLoaded, setImageLoaded] = useState(false);
 	const classes = getClasses({
 		classes: [
