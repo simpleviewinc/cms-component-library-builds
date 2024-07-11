@@ -70,7 +70,10 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	ref,
 ) {
 	if (!id) {
-		if (typeof process !== 'undefined' && process.env?.NODE_ENV !== 'production') {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
 			// eslint-disable-next-line no-console
 			console.error('Image component requires an `id` prop');
 		}
