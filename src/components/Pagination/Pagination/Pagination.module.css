@@ -1,0 +1,44 @@
+:where(.pagination .variant-small, .pagination .variant-large) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+:where(.pagination .variant-large) {
+    display: none;
+}
+
+/* Dekstop */
+:where(.pagination button) {
+    background-color: transparent;
+    font-size: 14px;
+    line-height: 1.125;
+}
+
+:where(.numbers button) {
+    background-color: transparent;
+    font-size: 14px;
+    line-height: 1.125;
+}
+
+:where(.pagination button:disabled) {
+    opacity: 0.5;
+}
+
+:where(.pagination .numbers button) {
+    border: none;
+}
+
+:where(.pagination .numbers .current-page) {
+    background-color: var(--gray-200);
+}
+
+@container (min-width: 800px) {
+    :where(.pagination .variant-small) {
+        display: none;
+    }
+
+    :where(.pagination .variant-large) {
+        display: flex;
+    }
+}
