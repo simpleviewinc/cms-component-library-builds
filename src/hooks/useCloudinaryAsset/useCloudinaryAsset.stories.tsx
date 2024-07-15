@@ -8,7 +8,7 @@ import Image from '../../components/Image';
 // NOTE: Docs are written here as they are not pulled in automatically from hooks.
 
 const description = `
-Generates a \`defaultSource\` object and a \`sources\` array for use in the \`<Image />\` component from a Cloudinary asset ID or URL.
+Returns the an object with the function \`generateSources\` that generates a \`defaultSource\` object and a \`sources\` array for use in the \`<Image />\` component from a Cloudinary asset ID or URL.
 `;
 
 const argTypes: Partial<ArgTypes<GenerateSourcesProps>> = {
