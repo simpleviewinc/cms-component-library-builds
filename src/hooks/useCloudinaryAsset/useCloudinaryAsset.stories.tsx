@@ -1,7 +1,7 @@
 import React from 'react';
 import { ArgTypes, Meta, StoryFn } from '@storybook/react';
 import useCloudinaryAsset, {
-	type UseCloudinaryAssetProps,
+	type GenerateSourcesProps,
 } from './useCloudinaryAsset';
 import Image from '../../components/Image';
 
@@ -11,7 +11,7 @@ const description = `
 Generates a \`defaultSource\` object and a \`sources\` array for use in the \`<Image />\` component from a Cloudinary asset ID or URL.
 `;
 
-const argTypes: Partial<ArgTypes<UseCloudinaryAssetProps>> = {
+const argTypes: Partial<ArgTypes<GenerateSourcesProps>> = {
 	asset: {
 		type: { name: 'string', required: true },
 		description:
@@ -56,8 +56,9 @@ const argTypes: Partial<ArgTypes<UseCloudinaryAssetProps>> = {
 	},
 };
 
-export const Demo: StoryFn<UseCloudinaryAssetProps> = (args) => {
-	const { defaultSource, sources } = useCloudinaryAsset(args);
+export const Demo: StoryFn<GenerateSourcesProps> = (args) => {
+	const { generateSources } = useCloudinaryAsset();
+	const { defaultSource, sources } = generateSources(args);
 
 	return (
 		<Image

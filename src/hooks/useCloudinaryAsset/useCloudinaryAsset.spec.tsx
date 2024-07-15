@@ -1,11 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
 import useCloudinaryAsset, {
-	UseCloudinaryAssetProps,
+	GenerateSourcesProps,
 } from './useCloudinaryAsset';
 
 describe('useCloudinaryAsset', () => {
 	it('generates sources from an image ID', () => {
-		const args: UseCloudinaryAssetProps = {
+		const args: GenerateSourcesProps = {
 			asset: 'crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 			defaultSize: {
 				width: 768,
@@ -28,7 +28,8 @@ describe('useCloudinaryAsset', () => {
 			gravity: { x: 1100, y: 600 },
 		};
 
-		const { defaultSource, sources } = useCloudinaryAsset(args);
+		const { generateSources } = useCloudinaryAsset();
+		const { defaultSource, sources } = generateSources(args);
 
 		expect(defaultSource).toMatchObject({
 			imageUrl:
@@ -93,7 +94,7 @@ describe('useCloudinaryAsset', () => {
 	});
 
 	it('generates sources from an image URL', () => {
-		const args: UseCloudinaryAssetProps = {
+		const args: GenerateSourcesProps = {
 			asset: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg',
 			defaultSize: {
 				width: 768,
@@ -116,7 +117,8 @@ describe('useCloudinaryAsset', () => {
 			gravity: { x: 1100, y: 600 },
 		};
 
-		const { defaultSource, sources } = useCloudinaryAsset(args);
+		const { generateSources } = useCloudinaryAsset();
+		const { defaultSource, sources } = generateSources(args);
 
 		expect(defaultSource).toMatchObject({
 			imageUrl:

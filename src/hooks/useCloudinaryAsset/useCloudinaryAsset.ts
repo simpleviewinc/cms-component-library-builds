@@ -5,7 +5,7 @@ import { type ImageType } from '../../components/Image';
 
 // NOTE: Docs are in the story file as they are not pulled in automatically from hooks.
 
-export type UseCloudinaryAssetProps = {
+export type GenerateSourcesProps = {
 	asset: string;
 	defaultSize: {
 		width: number;
@@ -68,14 +68,14 @@ function prepareSrc({
 	return src;
 }
 
-export default function useCloudinaryAsset({
+function generateSources({
 	asset,
 	defaultSize,
 	sizes,
 	defaultFormat = 'jpg',
 	formats = ['avif', 'webp', 'jpg'],
 	gravity,
-}: UseCloudinaryAssetProps): {
+}: GenerateSourcesProps): {
 	defaultSource: ImageType['defaultSource'];
 	sources: ImageType['sources'];
 } {
@@ -128,5 +128,11 @@ export default function useCloudinaryAsset({
 			height: Math.round(defaultSize.width / defaultSize.aspect),
 		},
 		sources,
+	};
+}
+
+export default function useCloudinaryAsset() {
+	return {
+		generateSources,
 	};
 }
