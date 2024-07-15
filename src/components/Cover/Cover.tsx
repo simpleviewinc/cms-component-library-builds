@@ -33,7 +33,7 @@ export type CoverProps = {
 	/**
 	 * Determines the size of the Cover.
 	 */
-	sizeVariant?: 'sm' | 'md';
+	sizeVariant?: 'md' | 'lg';
 	/**
 	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
 	 */
