@@ -4,6 +4,7 @@ import LEOSlide, { LEOSlideProps } from './LEOSlide';
 import listingData, { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../utils/test-data/LEO/EventTestData';
 import offerData from '../../utils/test-data/LEO/OfferTestData';
+import { GenerateSourcesProps } from '../../hooks';
 
 export default {
 	title: 'Widgets/LEO Slide',
@@ -18,65 +19,72 @@ const Template: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
 	);
 };
 
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
+	},
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
+		},
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
+		},
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
+
 export const Attraction = Template.bind({});
 Attraction.args = {
-	data: {
-		...listingData[0],
-	},
+	data: listingData[0],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const Lodging = Template.bind({});
 Lodging.args = {
-	data: {
-		...listingData[3],
-	},
+	data: listingData[3],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const Restaurant = Template.bind({});
 Restaurant.args = {
-	data: {
-		...listingData[2],
-	},
+	data: listingData[2],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const Event = Template.bind({});
 Event.args = {
-	data: {
-		...eventData[0],
-	},
+	data: eventData[0],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const Tour = Template.bind({});
 Tour.args = {
-	data: {
-		...listingData[1],
-	},
+	data: listingData[1],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
 
-// export const Trail = Template.bind({});
-// Trail.args = {
-// 	data: {
-// 		...testData.trail,
-// 	},
-// 	hasTripBuilder: true,
-// 	listingsCategoryMap: listingsCategoryMapping,
-// };
-
 export const Offer = Template.bind({});
 Offer.args = {
-	data: {
-	...offerData[0],
-	},
+	data: offerData[0],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
@@ -123,9 +131,8 @@ const MapTemplate: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
 
 export const Map = MapTemplate.bind({});
 Map.args = {
-	data: {
-		...listingData[0],
-	},
+	data: listingData[0],
+	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 	pageLayoutType: 'map',

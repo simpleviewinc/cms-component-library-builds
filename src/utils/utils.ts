@@ -35,21 +35,26 @@ export function getVariantType({
 
 export function getListingVariantType({
 	isListing,
+	isEvent,
+	isOffer,
 	listingsCategoryMap,
 	primaryCategory = undefined,
 }: {
 	isListing: boolean;
+	isEvent: boolean;
+	isOffer: boolean;
 	listingsCategoryMap: ListingCategoryMap;
 	primaryCategory?: number;
 }): LEOVariantTypes {
 	let dataType: LEOVariantTypes = 'listing';
 
-	if (!isListing) {
-		dataType = 'listing';
-	} else if (primaryCategory) {
+	if (isEvent) {
+		dataType = 'event';
+	} else if (isOffer) {
+		dataType = 'offer';
+	} else if (isListing && primaryCategory) {
 		Object.keys(listingsCategoryMap).forEach((k) => {
 			const key = k as keyof ListingCategoryMap;
-
 			if (
 				listingsCategoryMap[key].some(
 					(cat) => cat === primaryCategory,

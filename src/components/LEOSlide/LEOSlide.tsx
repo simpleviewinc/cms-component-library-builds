@@ -1,8 +1,5 @@
 import React, { forwardRef } from 'react';
-import {
-	SVComponentWithChildren,
-	HeadingType,
-} from '../../types/shared';
+import { SVComponentWithChildren, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { ListingType } from '../../types/LEO/ListingType';
 import { EventType } from '../../types/LEO/EventType';
@@ -14,16 +11,12 @@ import EventSlide from './variants/EventSlide';
 import OfferSlide from './variants/OfferSlide';
 import RestaurantSlide from './variants/RestaurantSlide';
 import TourSlide from './variants/TourSlide';
-// import TrailSlide from './variants/TrailSlide';
 import { getListingVariantType } from '../../utils/utils';
 import styles from './LEOSlide.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import { LEOSlideLayoutProps } from './layout/LEOSlideLayout';
 
 export type LEOSlideProps = {
-	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
-	 */
-	data: ListingType | EventType | OfferType;
 	/**
 	 * An option to set/override the size of the Slide. Small is column format, large is row format. Large will shift to share the small format when the viewport is mobile. Small will override the Large variant on desktop views.
 	 */
@@ -37,10 +30,6 @@ export type LEOSlideProps = {
 	 */
 	pageLayoutType?: 'map' | 'default';
 	/**
-	 * Sets if tripbuilder is active.
-	 */
-	hasTripBuilder?: boolean;
-	/**
 	 * React state setter for the selected slide to be focused on the map when in the `'map'` `pageLayoutType`.
 	 */
 	onMapButtonClickHandler?: React.Dispatch<
@@ -51,6 +40,7 @@ export type LEOSlideProps = {
 	 */
 	listingsCategoryMap: ListingCategoryMap;
 } & SVComponentWithChildren &
+	Omit<LEOSlideLayoutProps, 'leoType' | 'asset' | 'heading'> &
 	React.HTMLAttributes<HTMLElement>;
 
 /**
@@ -61,6 +51,7 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 	function LEOSlide(
 		{
 			data,
+			assetFormat,
 			listingsCategoryMap,
 			sizeVariant = 'lg',
 			heading = 2,
@@ -85,17 +76,20 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 
 		const dataType = getListingVariantType({
 			isListing: (data as ListingType).isListing ?? false,
+			isEvent: (data as EventType).eventid !== undefined,
+			isOffer: (data as OfferType).couponid !== undefined,
 			listingsCategoryMap,
 			primaryCategory:
 				(data as ListingType).primary_category?.catid ||
-				(data as EventType).categories?.[0]?.catid || // need to fix this to work with events
-				(data as OfferType).categories?.[0]?.categoryid, // need to fix this to work with offers
+				(data as EventType).categories?.[0]?.catid ||
+				(data as OfferType).categories?.[0]?.categoryid,
 		});
 
 		const sharedProps = {
 			heading,
 			children,
 			hasTripBuilder,
+			assetFormat,
 			className: classes,
 			ref,
 			...otherProps,

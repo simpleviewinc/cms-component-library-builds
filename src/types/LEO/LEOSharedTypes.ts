@@ -61,3 +61,20 @@ export type LEOVariantTypes =
 	| 'event'
 	| 'offer'
 	| 'listing';
+
+	export type MediaType = {
+		mediathumbfile?: string;
+		mediaid?: number;
+		mediafile?: string;
+		mediathumburl?: string;
+		mediaurl?: string;
+		sortorder?: number;
+		medianame?: string;
+		mediadesc?: string;
+		mediatype?: string;
+		focal_point?: {
+			x: number;
+			y: number;
+		};
+		mediacopyright?: string;
+	}

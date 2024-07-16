@@ -3,6 +3,7 @@ import {
 	AmenityDataType,
 	GeoJson,
 	BooleanBinaryType,
+	MediaType,
 } from './LEOSharedTypes';
 
 // Some data types may need updating:
@@ -27,22 +28,7 @@ export type ListingType = {
 	address3?: string;
 	zip?: string;
 	contact_email?: string;
-	media?: {
-		mediathumbfile?: string;
-		mediaid?: number;
-		mediafile?: string;
-		mediathumburl?: string;
-		mediaurl?: string;
-		sortorder?: number;
-		medianame?: string;
-		mediadesc?: string;
-		mediatype?: string;
-		focal_point?: {
-			x: number;
-			y: number;
-		};
-		mediacopyright?: string;
-	}[];
+	media?: MediaType[];
 	primary_image_url?: string;
 	primary_image_is_default?: boolean;
 	region?: string;

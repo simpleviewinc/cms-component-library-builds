@@ -42,7 +42,7 @@ export type ImageType = {
 	/**
 	 * Sets the unique image id that can be used as a key.
 	 */
-	id?: string;
+	id: string;
 };
 
 export type ImageProps = ImageType &
