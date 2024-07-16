@@ -24,6 +24,14 @@ const argTypes: Partial<ArgTypes<GenerateSourcesProps>> = {
 	sizes: {
 		description: 'Responsive image sizes for each breakpoint',
 	},
+	cloudName: {
+		description: 'Cloudinary cloud name',
+		table: {
+			defaultValue: {
+				summary: 'simpleview',
+			},
+		},
+	},
 	defaultFormat: {
 		description:
 			'Format for the default source, one of `avif`, `webp`, `jpg`, `png`, `gif`.',
@@ -86,6 +94,7 @@ Demo.args = {
 			aspect: 16 / 9,
 		},
 	],
+	cloudName: 'simpleview',
 	defaultFormat: 'jpg',
 	formats: ['avif', 'webp', 'jpg'],
 	gravity: { x: 1100, y: 600 },

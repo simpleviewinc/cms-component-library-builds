@@ -18,6 +18,7 @@ export type GenerateSourcesProps = {
 		aspect: number;
 		quality?: number;
 	}[];
+	cloudName?: string;
 	defaultFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
 	formats?: Array<'avif' | 'webp' | 'jpg' | 'png' | 'gif'>;
 	gravity?:
@@ -74,6 +75,7 @@ function generateSources({
 	sizes,
 	defaultFormat = 'jpg',
 	formats = ['avif', 'webp', 'jpg'],
+	cloudName = 'simpleview',
 	gravity,
 }: GenerateSourcesProps): {
 	defaultSource: ImageType['defaultSource'];
@@ -81,7 +83,7 @@ function generateSources({
 } {
 	const cloudinary = new Cloudinary({
 		cloud: {
-			cloudName: 'simpleview',
+			cloudName,
 		},
 	});
 	const assetIsURL = asset.includes('http');
