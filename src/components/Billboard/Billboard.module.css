@@ -5,6 +5,10 @@ body {
 }
 /* end for testing */
 
+/*=============================*/
+/*=====----- GENERAL -----=====*/
+/*=============================*/
+
 :where(.billboard) {
 	position: relative;
 	z-index: var(--layer-1);
@@ -24,6 +28,8 @@ body {
 	grid-template-columns: minmax(0, 1fr);
 	inline-size: 100%;
 }
+
+/*----- image -----*/
 
 :where(.billboard) :where(.billboard-details, .billboard-image-outer) {
 	position: relative;
@@ -52,6 +58,8 @@ body {
 	z-index: var(--layer-2);
 	pointer-events: none;
 }
+
+/*----- content -----*/
 
 :where(.billboard .billboard-details) {
 	z-index: var(--layer-2);
@@ -109,6 +117,8 @@ body {
 	overflow: hidden;
 }
 
+/*----- media queries -----*/
+
 @container (min-width: 37.5em) {
 	:where(.billboard .billboard-inner) {
 		--padding-block: 28px;
@@ -156,5 +166,35 @@ body {
 	:where(.billboard .billboard-description) {
 		font-size: var(--font-szie-body-md);
 		line-height: var(--font-lineheight-body-md);
+	}
+}
+
+/*==================================*/
+/*=====----- SLIM VARIANT -----=====*/
+/*==================================*/
+
+:where(.billboard.billboard-slim .billboard-inner) {
+	--billboard-aspect-ratio: 39 / 13;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard.billboard-slim .billboard-inner) {
+		--padding-block: 20px;
+		--billboard-aspect-ratio: 834 / 193;
+	}
+
+	:where(.billboard.billboard-slim .billboard-title) {
+		font-size: var(--font-size-display-md);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard.billboard-slim .billboard-inner) {
+		--padding-block: 40px;
+		--billboard-aspect-ratio: 1512 / 350;
+	}
+
+	:where(.billboard.billboard-slim .billboard-title) {
+		font-size: var(--font-size-display-xl);
 	}
 }

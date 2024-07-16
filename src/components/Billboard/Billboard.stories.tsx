@@ -19,6 +19,13 @@ Classic.args = {
 	photoCredit: testData.slide.credit,
 };
 
+export const Slim = Template.bind({});
+Slim.args = {
+	data: testData.slide,
+	variant: 'slim',
+	photoCredit: testData.slide.credit,
+};
+
 export const Sponsored = Template.bind({});
 Sponsored.args = {
 	data: {

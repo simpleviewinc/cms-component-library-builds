@@ -1,5 +1,4 @@
 import React, { forwardRef } from 'react';
-import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
@@ -50,108 +49,94 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 		})();
 
 		return (
-			<ErrorBoundary name='ClassicBillboard'>
-				<section
-					className={classes}
-					ref={ref}
-					aria-labelledby={`${data._id}_title`}
-					{...otherProps}
-				>
-					<div className={styles['billboard-inner']}>
-						<div className={styles['billboard-details']}>
-							<div
-								className={styles['billboard-content']}
+			<section
+				className={classes}
+				ref={ref}
+				aria-labelledby={`${data._id}_title`}
+				{...otherProps}
+			>
+				<div className={styles['billboard-inner']}>
+					<div className={styles['billboard-details']}>
+						<div className={styles['billboard-content']}>
+							<Text
+								className={styles['billboard-title']}
+								id={`${data._id}_title`}
+								as={`h${heading}`}
+								variant='displayXs'
+								weight='semibold'
 							>
-								<Text
+								{!!subtitle && (
+									<Text
+										className={
+											styles['billboard-subtitle']
+										}
+										variant='slideMeta'
+										as='span'
+									>
+										{subtitle}
+									</Text>
+								)}
+
+								{data.title}
+							</Text>
+
+							{!!data.description?.trim().length && (
+								<div
 									className={
-										styles['billboard-title']
+										styles[
+											'billboard-description-clamp'
+										]
 									}
-									id={`${data._id}_title`}
-									as={`h${heading}`}
-									variant='displayXs'
-									weight='semibold'
 								>
-									{!!subtitle && (
-										<Text
-											className={
-												styles[
-													'billboard-subtitle'
-												]
-											}
-											variant='slideMeta'
-											as='span'
-										>
-											{subtitle}
-										</Text>
-									)}
-
-									{data.title}
-								</Text>
-
-								{!!data.description?.trim().length && (
-									<div
+									<Text
 										className={
 											styles[
-												'billboard-description-clamp'
+												'billboard-description'
 											]
 										}
+										variant='bodySm'
+										weight='medium'
 									>
-										<Text
-											className={
-												styles[
-													'billboard-description'
-												]
-											}
-											variant='bodySm'
-											weight='medium'
-										>
-											{data.description}
-										</Text>
-									</div>
-								)}
-							</div>
-
-							{!!data.link && !hideButtonLink && (
-								<Link
-									to={data.link}
-									size='medium'
-									variant='primary'
-									className={
-										styles['billboard-button']
-									}
-								>
-									{buttonText}
-								</Link>
+										{data.description}
+									</Text>
+								</div>
 							)}
 						</div>
 
-						<div
-							className={styles['billboard-image-outer']}
-						>
-							{!!photoCredit?.trim().length && (
-								<PhotoCredit
-									className={
-										styles['billboard-credit']
-									}
-									hideIcon={hidePhotoCreditIcon}
-									variant='contained'
-									title={photoCredit}
-								/>
-							)}
-							<SlideMedia
-								asset={{
-									defaultSource: {
-										imageUrl: data.asset.thumbnail,
-									},
-									altText: data.asset.altText,
-								}}
-								type={data.asset.type}
-								aria-label={data.title}
-							/>
-						</div>
+						{!!data.link && !hideButtonLink && (
+							<Link
+								to={data.link}
+								size='medium'
+								variant='primary'
+								className={styles['billboard-button']}
+							>
+								{buttonText}
+							</Link>
+						)}
 					</div>
-				</section>
-			</ErrorBoundary>
+
+					<div className={styles['billboard-image-outer']}>
+						{!!photoCredit?.trim().length && (
+							<PhotoCredit
+								className={styles['billboard-credit']}
+								hideIcon={hidePhotoCreditIcon}
+								variant='contained'
+								title={photoCredit}
+							/>
+						)}
+						<SlideMedia
+							asset={{
+								defaultSource: {
+									imageUrl: data.asset.thumbnail,
+								},
+								altText: data.asset.altText,
+							}}
+							type={data.asset.type}
+							aria-label={data.title}
+						/>
+					</div>
+				</div>
+			</section>
 		);
 	},
 );

@@ -4,6 +4,7 @@ import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { DataType } from '../../types/data-types';
 import ClassicBillboard from './variants/ClassicBillboard';
+import SlimBillboard from './variants/SlimBillboard';
 import styles from './Billboard.module.css';
 
 export type BillboardProps = {
@@ -43,7 +44,7 @@ export type BillboardProps = {
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 /**
- * Billboard displays data as a viewport-width image with a text overlay and a button link.
+ * Billboard displays data as a viewport-width image with a text overlay.
  */
 const Billboard = forwardRef<HTMLElement, BillboardProps>(
 	function Billboard(
@@ -60,9 +61,19 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 		});
 
 		switch (variant) {
+			case 'slim':
+				return (
+					<ErrorBoundary name='Slim Billboard'>
+						<SlimBillboard
+							ref={ref}
+							className={classes}
+							{...otherProps}
+						/>
+					</ErrorBoundary>
+				);
 			default:
 				return (
-					<ErrorBoundary name='Billboard'>
+					<ErrorBoundary name='Classic Billboard'>
 						<ClassicBillboard
 							ref={ref}
 							className={classes}

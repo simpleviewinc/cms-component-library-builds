@@ -2,15 +2,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import userEvent from '@testing-library/user-event';
 import Billboard from './Billboard';
 import * as testData from '../../utils/test-data';
 import styles from './Billboard.module.css';
 
 expect.extend(toHaveNoViolations);
-
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
 
 describe('Billboard', () => {
 	it('should not have any testable a11y violations', async () => {
@@ -20,6 +16,20 @@ describe('Billboard', () => {
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
+	});
+
+	it('renders a "classic" billboard by default', () => {
+		render(
+			<Billboard
+				data={testData.slide}
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+
+		expect(
+			billboard.classList.contains(styles['billboard-classic']),
+		).toBeTruthy();
 	});
 
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {
