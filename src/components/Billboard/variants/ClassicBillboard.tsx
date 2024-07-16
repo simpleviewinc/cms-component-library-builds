@@ -3,9 +3,10 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
+import LineClamp from '../../LineClamp';
 import Link from '../../Link';
-import styles from '../Billboard.module.css';
 import BillboardLayoutTemplate from './BillboardLayoutTemplate';
+import styles from '../Billboard.module.css';
 
 export type ClassicBillboardProps = {
 	data: DataType;
@@ -78,10 +79,11 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 					</Text>
 
 					{!!data.description?.trim().length && (
-						<div
+						<LineClamp
 							className={
 								styles['billboard-description-clamp']
 							}
+							maxLine={2}
 						>
 							<Text
 								className={
@@ -92,7 +94,7 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 							>
 								{data.description}
 							</Text>
-						</div>
+						</LineClamp>
 					)}
 				</div>
 
