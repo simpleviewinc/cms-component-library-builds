@@ -3,13 +3,8 @@ import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './Pagination.module.css';
-import Icon from '../../Icon';
 import { Text } from '../../Text';
 import Button from '../../Button';
-
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
 
 export type PaginationProps = {
     /**
@@ -23,7 +18,7 @@ export type PaginationProps = {
 	/**
 	 * Function to be called when the previous/next buttons are clicked.
 	 */
-    onClick: (target: number) => void;
+    onClick?: (target: number) => void;
     /**
      * Aria label attribute for screen readers
      */
@@ -48,9 +43,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
             cssModules: [styles],
         });
 
-        const ariaLabel = props?.['aria-label'];
-        const sanitizedArgs = { ...props };
-        delete sanitizedArgs['aria-label'];
+		const ariaLabel = props?.['aria-label'] || 'Amenity';
+		const sanitizedArgs = { ...props };
+		delete sanitizedArgs['aria-label'];
         const elipsis = '…';
 
         function range(size:number, startAt = 0) {
@@ -77,7 +72,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const buttons: (string|number)[] = getNumbers(currentPage, totalPages);
 
         const variantSmall = (
-            <div className={styles['variant-small']}>
+            <div className={styles['variant-small']} aria-label={ariaLabel} {...sanitizedArgs}>
                 <Button
                     buttonType="button"
                     label="Previous"
@@ -88,9 +83,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => {
-                        onClick(currentPage - 1);
-                    }}
+                    onClick={() => onClick?.(currentPage - 1)}
                   />
                 <Text as='span' variant='textSm'>
                     Pages {currentPage} of {totalPages}
@@ -105,15 +98,13 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={() => {
-                        onClick(currentPage + 1);
-                    }}
+                    onClick={() => onClick?.(currentPage + 1)}
                 />
             </div>
         );
 
         const variantLarge = (
-            <div className={styles['variant-large']}>
+            <div className={styles['variant-large']} aria-label={ariaLabel} {...sanitizedArgs}>
                 <Button
                     buttonType="button"
                     label="Previous"
@@ -124,9 +115,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => {
-                        onClick(currentPage - 1);
-                    }}
+                    onClick={() => onClick?.(currentPage - 1)}
                 >
                     Previous
                 </Button>
@@ -153,7 +142,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                                         className={buttonClasses}
                                         onClick={(e) => {
                                             const target = e.target as HTMLElement;
-                                            onClick(Number(target.textContent));
+                                            onClick?.(Number(target.textContent));
                                         }}
                                     >
                                         {elem}
@@ -175,10 +164,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={(e) => {
-                        console.log(currentPage + 1);
-                        onClick(currentPage + 1);
-                    }}
+                    onClick={() => onClick?.(currentPage + 1)}
                 >
                     Next
                 </Button>

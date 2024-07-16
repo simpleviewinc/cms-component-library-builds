@@ -8,19 +8,11 @@
     display: none;
 }
 
-/* Dekstop */
-:where(.pagination button) {
-    background-color: transparent;
-}
-
-:where(.numbers button) {
-    background-color: transparent;
-}
-
 :where(.pagination button:disabled) {
     opacity: 0.7;
 }
 
+/* Large variant */
 :where(.pagination .numbers) {
     display: flex;
     gap: 2px;
@@ -29,6 +21,7 @@
 :where(.pagination .numbers .page-buttons) {
     border: none;
     padding-inline: 15px;
+    background-color: transparent;
 }
 
 :where(.pagination .numbers .elipsis) {
@@ -40,7 +33,7 @@
     background-color: var(--gray-200);
 }
 
-@container (min-width: 800px) {
+@container (min-width: 834px) {
     :where(.pagination .variant-small) {
         display: none;
     }
