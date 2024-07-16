@@ -11,7 +11,7 @@
 
 :where(.content-wrapper) {
 	display: inline-flex;
-	gap: 1.25rem;
+	gap: .75rem;
 	align-items: flex-start;
 	justify-content: flex-start;
 	max-width: 23.4375rem;
@@ -85,6 +85,7 @@
 @media (min-width: 37.5em) {
 	:where(.icon-tidbit:not(.sm) .content-wrapper) {
 		max-width: 35rem;
+		gap: 1rem;
 	}
 
 	:where(.icon-tidbit:not(.sm) .icon-wrapper) {
