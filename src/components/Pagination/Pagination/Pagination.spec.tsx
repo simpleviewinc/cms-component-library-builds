@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Pagination from './Pagination';
+import styles from './Pagination.module.css';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,11 +13,16 @@ expect.extend(toHaveNoViolations);
 
 describe('Pagination', () => {
     it('should not have any testable a11y violations', async () => {
-        const { container } = render(
-            <Pagination />,
+        const fakeCallback = () => {};
+		const { container } = render(
+            <Pagination
+                currentPage={1}
+                totalPages={10}
+                onClick={fakeCallback}
+                />,
         );
-        const results = await axe(container);
+		const results = await axe(container);
 
-        expect(results).toHaveNoViolations();
-    });
+		expect(results).toHaveNoViolations();
+	});
 });
