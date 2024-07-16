@@ -67,13 +67,11 @@
 	width: 100%;
 	padding-block: var(--padding-block);
 	padding-inline: var(--padding-inline);
-	pointer-events: none;
 }
 
 :where(.billboard .billboard-details) :where(a, button) {
 	position: relative;
 	z-index: var(--layer-4);
-	pointer-events: all;
 }
 
 :where(.billboard .billboard-content) {
