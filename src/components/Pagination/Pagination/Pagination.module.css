@@ -11,18 +11,19 @@
 /* Dekstop */
 :where(.pagination button) {
     background-color: transparent;
-    font-size: 14px;
-    line-height: 1.125;
 }
 
 :where(.numbers button) {
     background-color: transparent;
-    font-size: 14px;
-    line-height: 1.125;
 }
 
 :where(.pagination button:disabled) {
     opacity: 0.5;
+}
+
+:where(.pagination .numbers) {
+    display: flex;
+    gap: 2px;
 }
 
 :where(.pagination .numbers button) {
@@ -40,5 +41,6 @@
 
     :where(.pagination .variant-large) {
         display: flex;
+        gap: 2px;
     }
 }

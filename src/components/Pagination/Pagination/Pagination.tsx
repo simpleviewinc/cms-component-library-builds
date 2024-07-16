@@ -23,7 +23,7 @@ export type PaginationProps = {
 	/**
 	 * Function to be called when the previous/next buttons are clicked.
 	 */
-    onClick: (dir: string) => void;
+    onClick: (target: number) => void;
     /**
      * Aria label attribute for screen readers
      */
@@ -38,8 +38,8 @@ export type PaginationProps = {
 const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
     function Pagination({
         className = '',
-        currentPage = 10,
-        totalPages = 20,
+        currentPage = 1,
+        totalPages = 8,
         onClick,
         ...props
     }, forwardedRef) {
@@ -51,6 +51,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const ariaLabel = props?.['aria-label'];
         const sanitizedArgs = { ...props };
         delete sanitizedArgs['aria-label'];
+        const elipsis = '…';
 
         function range(size:number, startAt = 0) {
             return [...Array(size).keys()].map(i => i + startAt);
@@ -59,23 +60,20 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         function getNumbers(current: number, total: number) {
             if (total < 8) return range(total, 1);
 
-            const elipsis = '...';
-
             // total pages are 8 or more
             let output: (string|number)[] = [];
 
             if (current <= 3) {
-                output = [1, 2, 3, 4, elipsis, total];
+                output = [...range(4, 1), elipsis, total];
             } else if (current >= (total - 3)) {
                 output = [1, elipsis, ...range(3, total - 3), total];
             } else if (current >= 4 && current <= (total - 3)) {
-                const r = range(3, current - 1);
-                output = [1, elipsis, ...r, elipsis, total];
+                const nums = range(3, current - 1);
+                output = [1, elipsis, ...nums, elipsis, total];
             }
             return output;
         }
 
-        // const example = [1, '...', 2, 3, 4, '...', 8];
         const buttons: (string|number)[] = getNumbers(currentPage, totalPages);
 
         const variantSmall = (
@@ -91,85 +89,84 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         appearance: 'solid'
                     }}
                   />
-                <Text
-                    as='span'
-                    variant='textSm'
-                >
+                <Text as='span' variant='textSm'>
                     Pages {currentPage} of {totalPages}
                 </Text>
                 <Button
-                        key={Math.random()}
-                        buttonType="button"
-                        label="This is a label"
-                        size="medium"
-                        variant="secondaryGray"
-                        endIcon={{
-                            name: 'angle-right',
-                            appearance: 'solid'
-                        }}
+                    key={Math.random()}
+                    buttonType="button"
+                    label="This is a label"
+                    size="large"
+                    variant="secondaryGray"
+                    endIcon={{
+                        name: 'angle-right',
+                        appearance: 'solid'
+                    }}
                 />
             </div>
         );
 
         const variantLarge = (
-        <div className={styles['variant-large']}>
-            <button
-            className={styles['previous-button']}
-            aria-label='Previous Slide'
-            data-btn-direction='prev'
-            disabled
-            onClick={(e) => {onClick(e);}}
-        >
-            <Icon
-                className={styles['next-icon']}
-                name='angle-left'
-                appearance='regular'
-                widthType='fixed'
-                iconSize='sm'
-            />
-            <Text
-                className={styles['button-text']}
-                as='span'
-                variant='textSm'>Previous</Text>
-        </button>
+            <div className={styles['variant-large']}>
+                <Button
+                    buttonType="button"
+                    label="Prev"
+                    size="medium"
+                    variant="linkGray"
+                    disabled={currentPage === 1}
+                    startIcon={{
+                        name: 'angle-left',
+                        appearance: 'solid'
+                    }}
+                    onClick={(e) => {
+                        console.log(currentPage - 1);
+                        onClick(currentPage - 1);
+                    }}
+                >
+                    Previous
+                </Button>
 
-        <div className={styles.numbers}>
-            {buttons.map((elem) => {
-                const highlight = elem === currentPage;
-                console.log("hightlihgt", highlight);
-                return (
-                    <Button
-                        key={Math.random()}
-                        buttonType="button"
-                        label="Page number"
-                        size="medium"
-                        variant="secondaryGray"
-                        className={elem === currentPage ? styles['current-page'] : ''}
-                    >
-                        {elem}
-                    </Button>
-                );
-            })}
-        </div>
-        <button
-            className={styles['next-button']}
-            aria-label='Next Slide'
-            data-btn-direction='next'
-            onClick={() => {}}
-        >
-            <Text
-                className={styles['button-text']}
-                as='span'
-                variant='textSm'>Next</Text>
-            <Icon
-                className={styles['next-icon']}
-                name='angle-right'
-                appearance='regular'
-                widthType='fixed'
-                iconSize='sm'
-            />
-        </button>
-        </div>
+                <div className={styles.numbers}>
+                    {buttons.map((elem) => {
+                        const isElipsis = elem === elipsis;
+                        const highlightClass = elem === currentPage ? styles['current-page'] : '';
+
+                        return (
+                            <Button
+                                key={Math.random()}
+                                buttonType="button"
+                                size="large"
+                                variant="secondaryGray"
+                                className={highlightClass}
+                                onClick={(e) => {
+                                    const target = e.target as HTMLElement;
+                                    onClick(Number(target.textContent));
+                                }}
+                            >
+                                {elem}
+                            </Button>
+                        );
+                    })}
+                </div>
+
+                <Button
+                    buttonType="button"
+                    label="Prev"
+                    size="medium"
+                    variant="linkGray"
+                    disabled={totalPages === currentPage}
+                    endIcon={{
+                        name: 'angle-right',
+                        appearance: 'solid'
+                    }}
+                    onClick={(e) => {
+                        console.log(currentPage + 1);
+                        onClick(currentPage + 1);
+                    }}
+                >
+                    Next
+                </Button>
+            </div>
         );
 
         return (
