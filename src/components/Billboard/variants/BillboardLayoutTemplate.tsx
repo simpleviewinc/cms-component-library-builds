@@ -54,6 +54,7 @@ const BillboardLayoutTemplate = forwardRef<
 						/>
 					)}
 					<SlideMedia
+						className={styles['billboard-img-cont']}
 						asset={{
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,

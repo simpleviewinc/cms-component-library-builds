@@ -33,11 +33,12 @@
 	z-index: var(--layer-1);
 }
 
-:where(.billboard) :where(:global(.img-cont), :global(.image)) {
+:where(.billboard)
+	:where(.billboard-img-cont, .billboard-img-cont :global(.image)) {
 	aspect-ratio: var(--billboard-aspect-ratio);
 }
 
-:where(.billboard :global(.img-cont)) {
+:where(.billboard .billboard-img-cont) {
 	--slide-media-bg-override: linear-gradient(
 		180deg,
 		rgba(0, 0, 0, 0) 50%,
