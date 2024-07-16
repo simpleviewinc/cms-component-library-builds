@@ -54,13 +54,14 @@ const AttractionSlide = forwardRef<
 					{listingData.region}
 				</Text>
 			)}
-			{listingData.tripadvisor && listingData.tripadvisor.rating && (
-				<Rating
-					className={styles.rating}
-					rating={listingData.tripadvisor.rating}
-					ratingLink={listingData.tripadvisor.taurl}
-				/>
-			)}
+			{listingData.tripadvisor &&
+				listingData.tripadvisor.rating && (
+					<Rating
+						className={styles.rating}
+						rating={listingData.tripadvisor.rating}
+						ratingLink={listingData.tripadvisor.taurl}
+					/>
+				)}
 			{listingData.recid &&
 				pageLayoutType === 'map' &&
 				onMapButtonClickHandler && (

@@ -48,7 +48,7 @@ const singleImageAsset = [
 		medianame: 'Simpleview Summit',
 		mediadesc: 'Simpleview Summit',
 		mediatype: 'Image',
-	}
+	},
 ];
 
 const multipleImageAssets = [

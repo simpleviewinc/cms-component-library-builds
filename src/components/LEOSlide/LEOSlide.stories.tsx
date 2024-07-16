@@ -1,7 +1,9 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React, { useState } from 'react';
 import LEOSlide, { LEOSlideProps } from './LEOSlide';
-import listingData, { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../utils/test-data/LEO/EventTestData';
 import offerData from '../../utils/test-data/LEO/OfferTestData';
 import { GenerateSourcesProps } from '../../hooks';

@@ -76,12 +76,12 @@ const RestaurantSlide = forwardRef<
 					/>
 				)}
 			{!!listingData.custom?.price !== undefined && (
-					<PriceScale
-						level={listingData.custom?.price.value}
-						variant='textSm'
-						weight='medium'
-					/>
-				)}
+				<PriceScale
+					level={listingData.custom?.price.value}
+					variant='textSm'
+					weight='medium'
+				/>
+			)}
 			{listingData.recid &&
 				pageLayoutType === 'map' &&
 				onMapButtonClickHandler && (

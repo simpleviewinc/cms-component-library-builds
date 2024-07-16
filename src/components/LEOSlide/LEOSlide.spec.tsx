@@ -110,11 +110,7 @@ describe('LEO Slide', () => {
 			slide.querySelectorAll(
 				`${styles['card-title']} a, .img-cont a`,
 			),
-		).every(
-			(a) =>
-				a.getAttribute('href') ===
-				listingData[0].url,
-		);
+		).every((a) => a.getAttribute('href') === listingData[0].url);
 
 		expect(hasLinks).toBeTruthy();
 	});

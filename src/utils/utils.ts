@@ -1,7 +1,10 @@
 // TODO: if we add more exports to this file, remove the comment below
 /* eslint-disable import/prefer-default-export */
 import * as DataTypes from '../types/data-types';
-import { ListingCategoryMap, LEOVariantTypes } from '../types/LEO/LEOSharedTypes';
+import {
+	ListingCategoryMap,
+	LEOVariantTypes,
+} from '../types/LEO/LEOSharedTypes';
 
 export function getVariantType({
 	type,

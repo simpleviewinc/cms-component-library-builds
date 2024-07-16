@@ -79,11 +79,13 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 		});
 		let leoMedia = data.media;
 		if (!data.media && (data as OfferType)) {
-			leoMedia = [{
-				mediaurl: (data as OfferType).mediaurl,
-				mediatype: (data as OfferType).mediatype,
-				mediaid: (data as OfferType).mediaid,
-			}];
+			leoMedia = [
+				{
+					mediaurl: (data as OfferType).mediaurl,
+					mediatype: (data as OfferType).mediatype,
+					mediaid: (data as OfferType).mediaid,
+				},
+			];
 		}
 		return (
 			<ErrorBoundary name='LEO Slide'>

@@ -54,9 +54,7 @@ describe('Restaurant LEO Slide', () => {
 			);
 		const hasRegion =
 			listingData[2].region &&
-			slide.textContent?.includes(
-				listingData[2].region,
-			);
+			slide.textContent?.includes(listingData[2].region);
 		const hasPriceScale = slide.querySelector('.price-scale');
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 

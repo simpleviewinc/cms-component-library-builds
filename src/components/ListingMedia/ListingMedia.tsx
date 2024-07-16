@@ -119,8 +119,12 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 						sources,
 						defaultSource,
 						altText: a.mediadesc,
-						loading: assetFormat.loading ? assetFormat.loading : 'lazy',
-						dimensions: assetFormat.dimensions ? assetFormat.dimensions : 'auto',
+						loading: assetFormat.loading
+							? assetFormat.loading
+							: 'lazy',
+						dimensions: assetFormat.dimensions
+							? assetFormat.dimensions
+							: 'auto',
 						id: `${a.mediaid || a.mediaurl || new Date()}`,
 					};
 				});

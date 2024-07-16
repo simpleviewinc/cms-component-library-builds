@@ -1,5 +1,8 @@
 import React, { forwardRef } from 'react';
-import { SVComponentWithChildren, HeadingType } from '../../types/shared';
+import {
+	SVComponentWithChildren,
+	HeadingType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { ListingType } from '../../types/LEO/ListingType';
 import { EventType } from '../../types/LEO/EventType';
@@ -115,7 +118,7 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 				return (
 					<ErrorBoundary name='Restaurant LEO Slide'>
 						<RestaurantSlide
-							data={(data as ListingType)}
+							data={data as ListingType}
 							{...sharedProps}
 							{...sharedMapProps}
 							imageAspectRatio={[332, 234]}

@@ -54,9 +54,7 @@ describe('Lodging LEO Slide', () => {
 			);
 		const hasRegion =
 			listingData[3].region &&
-			slide.textContent?.includes(
-				listingData[3].region,
-			);
+			slide.textContent?.includes(listingData[3].region);
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
 		const hasFirstThreeAmenities =

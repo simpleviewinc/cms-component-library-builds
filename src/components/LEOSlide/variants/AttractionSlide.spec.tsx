@@ -3,7 +3,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import listingData, { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../utils/test-data/LEO/ListingTestData';
 import { GenerateSourcesProps } from '../../../hooks';
 import styles from './slide.module.css';
 
@@ -47,9 +49,7 @@ describe('Attraction LEO Slide', () => {
 		);
 		const hasRegion =
 			listingData[0].region &&
-			slide.textContent?.includes(
-				listingData[0].region,
-			);
+			slide.textContent?.includes(listingData[0].region);
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
 		expect(hasTitle).toBeTruthy();

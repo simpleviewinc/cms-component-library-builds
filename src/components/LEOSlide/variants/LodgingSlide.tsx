@@ -66,14 +66,16 @@ const LodgingSlide = forwardRef<
 				</Text>
 			)}
 
-			{listingData.tripadvisor && listingData.tripadvisor.rating && (
-				<Rating
-					className={slideStyles.rating}
-					rating={listingData.tripadvisor.rating}
-					ratingLink={listingData.tripadvisor.taurl}
-				/>
-			)}
-			{listingData.recid && pageLayoutType === 'map' &&
+			{listingData.tripadvisor &&
+				listingData.tripadvisor.rating && (
+					<Rating
+						className={slideStyles.rating}
+						rating={listingData.tripadvisor.rating}
+						ratingLink={listingData.tripadvisor.taurl}
+					/>
+				)}
+			{listingData.recid &&
+				pageLayoutType === 'map' &&
 				onMapButtonClickHandler && (
 					<LEOSlideMapButton
 						slideId={`${listingData.recid}`}
