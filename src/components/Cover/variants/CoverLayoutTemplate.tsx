@@ -93,7 +93,7 @@ const CoverLayoutTemplate = forwardRef<
 							  }
 							: undefined
 					}
-					favBtnPadding={sizeVariant === 'md' ? 24 : 32}
+					favBtnPadding={sizeVariant === 'md' ? 20 : 32}
 					link={data.link}
 					aria-label={data.title}
 					aspectRatio={
