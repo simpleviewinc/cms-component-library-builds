@@ -16,6 +16,9 @@ export * from './Pagination/ActiveSlideIndicator';
 export { default as PlayButton } from './PlayButton';
 export * from './PlayButton';
 
+export { default as Billboard } from './Billboard';
+export * from './Billboard';
+
 export { default as Bullet } from './Bullet';
 export * from './Bullet';
 
