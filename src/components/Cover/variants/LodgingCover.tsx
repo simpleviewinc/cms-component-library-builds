@@ -40,7 +40,7 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{data.subcats && data.subcats[0] && (
 					<Text
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>

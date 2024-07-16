@@ -36,11 +36,11 @@ const MediaGalleryCover = forwardRef<
 			className={classes}
 		>
 			{!!data.description?.trim().length && (
-				<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3}>
+				<LineClamp maxLine={sizeVariant === 'md' ? 2 : 3}>
 					<Text
 						className={styles.description}
 						variant={
-							sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'
+							sizeVariant === 'md' ? 'bodyXs' : 'bodyMd'
 						}
 						weight='medium'
 					>

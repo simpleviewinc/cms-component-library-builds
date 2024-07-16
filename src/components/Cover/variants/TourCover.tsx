@@ -38,7 +38,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='p'
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>
@@ -50,7 +50,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						as='div'
 						className={styles['icon-item']}
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>
@@ -58,7 +58,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 							name='clock'
 							appearance='regular'
 							iconSize={
-								sizeVariant === 'sm' ? 'sm' : 'md'
+								sizeVariant === 'md' ? 'sm' : 'md'
 							}
 							widthType='fixed'
 						/>

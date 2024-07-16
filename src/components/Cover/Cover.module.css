@@ -1,7 +1,7 @@
 :where(.cover) {
-	--content-padding-block-top: 24px;
-	--content-padding-block-bottom: 20px;
-	--content-padding-inline: 24px;
+	--content-padding-block-top: 16px;
+	--content-padding-block-bottom: 16px;
+	--content-padding-inline: 20px;
 	--details-gap: 6px;
 
 	position: relative;
@@ -12,7 +12,7 @@
 	color: white;
 }
 
-:where(.cover.md) {
+:where(.cover.lg) {
 	--content-padding-block-top: 32px;
 	--content-padding-block-bottom: 28px;
 	--content-padding-inline: 32px;
@@ -40,7 +40,7 @@
 	transition: transform ease-in-out 200ms;
 }
 
-:where(.cover.md :global(.img-cont)) {
+:where(.cover.lg :global(.img-cont)) {
 	--slide-media-bg-override: linear-gradient(
 		180deg,
 		rgba(0, 0, 0, 0) 50%,
@@ -125,7 +125,7 @@
 	text-shadow: var(--text-shadow-md);
 }
 
-:where(.cover.md .details .cover-title) {
+:where(.cover.lg .details .cover-title) {
 	inline-size: 350px;
 }
 
@@ -146,7 +146,7 @@
 	align-items: center;
 }
 
-:where(.cover.md.cover-event :global(.date-sticker)) {
+:where(.cover.lg.cover-event :global(.date-sticker)) {
 	margin-bottom: 4px;
 }
 

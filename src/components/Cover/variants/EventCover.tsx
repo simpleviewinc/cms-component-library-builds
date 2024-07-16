@@ -48,8 +48,8 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						<Text
 							className={styles.venue}
 							variant={
-								sizeVariant === 'sm'
-									? 'textSm'
+								sizeVariant === 'md'
+									? 'textXs'
 									: 'textMd'
 							}
 							weight='medium'
@@ -62,7 +62,7 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{(!!data.startDate || !!data.endDate) && (
 					<Text
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>

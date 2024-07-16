@@ -37,7 +37,7 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{!!data.region && (
 					<Text
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>
@@ -50,17 +50,17 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						as='div'
 						className={styles['icon-item']}
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>
 						<Icon
 							name='person-hiking'
 							iconSize={
-								sizeVariant === 'sm' ? 'sm' : 'md'
+								sizeVariant === 'md' ? 'sm' : 'md'
 							}
 							widthType={
-								sizeVariant === 'sm'
+								sizeVariant === 'md'
 									? 'fixed'
 									: 'inherit'
 							}

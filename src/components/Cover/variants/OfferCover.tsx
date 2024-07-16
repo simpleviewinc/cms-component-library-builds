@@ -45,8 +45,8 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						<Text
 							className={styles['listing-title']}
 							variant={
-								sizeVariant === 'sm'
-									? 'textSm'
+								sizeVariant === 'md'
+									? 'textXs'
 									: 'textMd'
 							}
 							weight='medium'
@@ -58,7 +58,7 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{(!!data.startDate || !!data.endDate) && (
 					<Text
 						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
+							sizeVariant === 'md' ? 'textXs' : 'textMd'
 						}
 						weight='medium'
 					>

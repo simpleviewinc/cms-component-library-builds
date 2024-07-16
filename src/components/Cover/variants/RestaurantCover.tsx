@@ -42,7 +42,7 @@ const RestaurantCover = forwardRef<
 				sizeVariant === 'md' && (
 					<Text
 						as='p'
-						variant='textMd'
+						variant='textXs'
 						weight='medium'
 					>
 						{data.region.title}
@@ -59,7 +59,7 @@ const RestaurantCover = forwardRef<
 			{!!data.price && (
 				<PriceScale
 					level={data.price.value}
-					variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					variant={sizeVariant === 'md' ? 'textXs' : 'textMd'}
 					weight='medium'
 				/>
 			)}

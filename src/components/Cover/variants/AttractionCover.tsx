@@ -31,7 +31,7 @@ const AttractionCard = forwardRef<
 		>
 			{!!data.region && (
 				<Text
-					variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					variant={sizeVariant === 'md' ? 'textXs' : 'textMd'}
 					weight='medium'
 				>
 					{data.region.title}
