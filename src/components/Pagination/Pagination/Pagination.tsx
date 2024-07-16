@@ -79,28 +79,34 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const variantSmall = (
             <div className={styles['variant-small']}>
                 <Button
-                    key={Math.random()}
                     buttonType="button"
-                    label="This is a label"
+                    label="Previous"
                     size="medium"
                     variant="secondaryGray"
+                    disabled={currentPage === 1}
                     startIcon={{
                         name: 'angle-left',
                         appearance: 'solid'
+                    }}
+                    onClick={() => {
+                        onClick(currentPage - 1);
                     }}
                   />
                 <Text as='span' variant='textSm'>
                     Pages {currentPage} of {totalPages}
                 </Text>
                 <Button
-                    key={Math.random()}
                     buttonType="button"
-                    label="This is a label"
-                    size="large"
+                    label="Next"
+                    size="medium"
                     variant="secondaryGray"
+                    disabled={totalPages === currentPage}
                     endIcon={{
                         name: 'angle-right',
                         appearance: 'solid'
+                    }}
+                    onClick={() => {
+                        onClick(currentPage + 1);
                     }}
                 />
             </div>
@@ -110,7 +116,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
             <div className={styles['variant-large']}>
                 <Button
                     buttonType="button"
-                    label="Prev"
+                    label="Previous"
                     size="medium"
                     variant="linkGray"
                     disabled={currentPage === 1}
@@ -118,8 +124,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={(e) => {
-                        console.log(currentPage - 1);
+                    onClick={() => {
                         onClick(currentPage - 1);
                     }}
                 >
@@ -130,28 +135,39 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                     {buttons.map((elem) => {
                         const isElipsis = elem === elipsis;
                         const highlightClass = elem === currentPage ? styles['current-page'] : '';
+                        const elipsisClass = isElipsis ? styles.elipsis : '';
+                        const buttonClasses = [styles['page-buttons'], highlightClass].filter(e => e).join(' ');
 
                         return (
-                            <Button
-                                key={Math.random()}
-                                buttonType="button"
-                                size="large"
-                                variant="secondaryGray"
-                                className={highlightClass}
-                                onClick={(e) => {
-                                    const target = e.target as HTMLElement;
-                                    onClick(Number(target.textContent));
-                                }}
-                            >
-                                {elem}
-                            </Button>
+                            // eslint-disable-next-line react/jsx-no-useless-fragment
+                            <>
+                                {isElipsis ?
+                                    <Text className={elipsisClass} as='span' variant='textSm'>{elipsis}</Text>
+                                :
+                                    <Button
+                                        key={Math.random()}
+                                        buttonType="button"
+                                        label={elem as string}
+                                        size="medium"
+                                        variant="secondaryGray"
+                                        className={buttonClasses}
+                                        onClick={(e) => {
+                                            const target = e.target as HTMLElement;
+                                            onClick(Number(target.textContent));
+                                        }}
+                                    >
+                                        {elem}
+                                    </Button>
+                                }
+                            </>
                         );
-                    })}
+                        })
+                    }
                 </div>
 
                 <Button
                     buttonType="button"
-                    label="Prev"
+                    label="Next"
                     size="medium"
                     variant="linkGray"
                     disabled={totalPages === currentPage}

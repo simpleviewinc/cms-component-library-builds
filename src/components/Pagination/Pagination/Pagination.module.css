@@ -18,7 +18,7 @@
 }
 
 :where(.pagination button:disabled) {
-    opacity: 0.5;
+    opacity: 0.7;
 }
 
 :where(.pagination .numbers) {
@@ -26,8 +26,14 @@
     gap: 2px;
 }
 
-:where(.pagination .numbers button) {
+:where(.pagination .numbers .page-buttons) {
     border: none;
+    padding-inline: 15px;
+}
+
+:where(.pagination .numbers .elipsis) {
+    margin-inline: 16px;
+    margin-block-start: 8px;
 }
 
 :where(.pagination .numbers .current-page) {
