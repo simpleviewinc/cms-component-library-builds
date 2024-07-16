@@ -2,11 +2,10 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
-import SlideMedia from '../../SlideMedia';
 import { Text } from '../../Text';
-import PhotoCredit from '../../PhotoCredit';
 import Link from '../../Link';
 import styles from '../Billboard.module.css';
+import BillboardLayoutTemplate from './BillboardLayoutTemplate';
 
 export type ClassicBillboardProps = {
 	data: DataType;
@@ -49,94 +48,65 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 		})();
 
 		return (
-			<section
-				className={classes}
+			<BillboardLayoutTemplate
 				ref={ref}
-				aria-labelledby={`${data._id}_title`}
+				data={data}
+				photoCredit={photoCredit}
+				hidePhotoCreditIcon={hidePhotoCreditIcon}
+				className={classes}
 				{...otherProps}
 			>
-				<div className={styles['billboard-inner']}>
-					<div className={styles['billboard-details']}>
-						<div className={styles['billboard-content']}>
+				<div className={styles['billboard-content']}>
+					<Text
+						className={styles['billboard-title']}
+						id={`${data._id}_title`}
+						as={`h${heading}`}
+						variant='displayXs'
+						weight='semibold'
+					>
+						{!!subtitle && (
 							<Text
-								className={styles['billboard-title']}
-								id={`${data._id}_title`}
-								as={`h${heading}`}
-								variant='displayXs'
-								weight='semibold'
+								className={styles['billboard-subtitle']}
+								variant='slideMeta'
+								as='span'
 							>
-								{!!subtitle && (
-									<Text
-										className={
-											styles['billboard-subtitle']
-										}
-										variant='slideMeta'
-										as='span'
-									>
-										{subtitle}
-									</Text>
-								)}
-
-								{data.title}
+								{subtitle}
 							</Text>
+						)}
 
-							{!!data.description?.trim().length && (
-								<div
-									className={
-										styles[
-											'billboard-description-clamp'
-										]
-									}
-								>
-									<Text
-										className={
-											styles[
-												'billboard-description'
-											]
-										}
-										variant='bodySm'
-										weight='medium'
-									>
-										{data.description}
-									</Text>
-								</div>
-							)}
-						</div>
+						{data.title}
+					</Text>
 
-						{!!data.link && !hideButtonLink && (
-							<Link
-								to={data.link}
-								size='medium'
-								variant='primary'
-								className={styles['billboard-button']}
+					{!!data.description?.trim().length && (
+						<div
+							className={
+								styles['billboard-description-clamp']
+							}
+						>
+							<Text
+								className={
+									styles['billboard-description']
+								}
+								variant='bodySm'
+								weight='medium'
 							>
-								{buttonText}
-							</Link>
-						)}
-					</div>
-
-					<div className={styles['billboard-image-outer']}>
-						{!!photoCredit?.trim().length && (
-							<PhotoCredit
-								className={styles['billboard-credit']}
-								hideIcon={hidePhotoCreditIcon}
-								variant='contained'
-								title={photoCredit}
-							/>
-						)}
-						<SlideMedia
-							asset={{
-								defaultSource: {
-									imageUrl: data.asset.thumbnail,
-								},
-								altText: data.asset.altText,
-							}}
-							type={data.asset.type}
-							aria-label={data.title}
-						/>
-					</div>
+								{data.description}
+							</Text>
+						</div>
+					)}
 				</div>
-			</section>
+
+				{!!data.link && !hideButtonLink && (
+					<Link
+						to={data.link}
+						size='medium'
+						variant='primary'
+						className={styles['billboard-button']}
+					>
+						{buttonText}
+					</Link>
+				)}
+			</BillboardLayoutTemplate>
 		);
 	},
 );

@@ -32,6 +32,21 @@ describe('Billboard', () => {
 		).toBeTruthy();
 	});
 
+	it('renders a slim billboard when "variant" is set to "slim"', () => {
+		render(
+			<Billboard
+				data={testData.slide}
+				variant='slim'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+
+		expect(
+			billboard.classList.contains(styles['billboard-slim']),
+		).toBeTruthy();
+	});
+
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {
 		render(
 			<Billboard
