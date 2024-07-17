@@ -37,3 +37,12 @@ Default.argTypes = {
 		},
 	},
 };
+
+export const Light = Template.bind({});
+Light.args = {
+	favoritesData: {
+		type: 'listing',
+		id: '100',
+	},
+	buttonStyle: 'light',
+};

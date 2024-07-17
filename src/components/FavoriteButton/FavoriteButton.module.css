@@ -1,25 +1,53 @@
 :where(.favorite-button) {
+	--fav-button-color: var(--base-white);
+	--fav-button-active-color: var(--error-500);
+	--fav-button-background: rgba(0, 0, 0, 0.5);
+	--fav-button-border: none;
+	--fav-button-transition: 0.3s ease;
+
+	--fav-button-color-hover: var(--base-white);
+	--fav-button-background-hover: rgba(0, 0, 0, 0.7);
+
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	border: 0;
-	border-radius: var(--radius-full);
-	padding: 6.5px 6px 5.5px;
+	padding: 0;
 	margin: 0;
-	width: 2rem;
-	height: 2rem;
-	color: var(--base-white);
-	background: rgba(0, 0, 0, 0.5);
+	width: 32px;
+	aspect-ratio: 1;
+	color: var(--fav-button-color);
+	background-color: var(--fav-button-background);
+	border: var(--fav-button-border);
+	border-radius: var(--radius-circle);
 	backdrop-filter: var(--backdrop-blur-sm);
 	-webkit-backdrop-filter: var(--backdrop-blur-sm);
+	transition: color var(--fav-button-transition),
+		background-color var(--fav-button-transition);
+}
+
+:where(.favorite-button):focus-visible {
+	outline: var(--ring-brand);
+}
+
+:where(.favorite-button.light) {
+	--fav-button-color: var(--gray-800);
+	--fav-button-background: var(--base-white);
+	--fav-button-border: 1px solid var(--gray-300);
+
+	--fav-button-color-hover: var(--gray-800);
+	--fav-button-background-hover: var(--gray-200);
 }
 
 :where(.favorite-button.favorite) {
-	color: var(--error-500);
+	color: var(--fav-button-active-color);
 }
 
 @media (hover: hover) {
 	:where(.favorite-button:hover) {
-		background: rgba(0, 0, 0, 0.7);
+		background-color: var(--fav-button-background-hover);
+	}
+
+	:where(.favorite-button:hover):not(.favorite) {
+		color: var(--fav-button-color-hover);
 	}
 }
