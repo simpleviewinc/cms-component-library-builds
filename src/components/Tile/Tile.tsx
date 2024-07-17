@@ -39,13 +39,15 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 					<Text
 						className={styles['tile-title']}
 						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='textSm'
+						weight='bold'
 					>
 						{data.title}
 					</Text>
 				)}
 
 				<SlideMedia
+					className={styles['tile-img-cont']}
 					asset={{
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
