@@ -140,6 +140,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					}`}
 					style={
 						{
+							'--aspect-ratio': `${assetFormat.defaultSize.aspect}`,
 							'--image-padding': `${favBtnPadding}px`,
 						} as React.CSSProperties
 					}
