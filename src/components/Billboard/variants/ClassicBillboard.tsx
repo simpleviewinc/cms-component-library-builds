@@ -37,6 +37,7 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 		const classes = getClasses({
 			classes: [
 				'billboard-classic',
+				data.isDTN ? 'dtn' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -47,6 +48,25 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 				return data.subtitle;
 			return undefined;
 		})();
+		const description = (
+			<Text
+				className={styles['billboard-description']}
+				variant='bodySm'
+				weight='medium'
+			>
+				{data.description}
+			</Text>
+		);
+		const descriptionRender = data.isDTN ? (
+			description
+		) : (
+			<LineClamp
+				className={styles['billboard-description-clamp']}
+				maxLine={2}
+			>
+				{description}
+			</LineClamp>
+		);
 
 		return (
 			<BillboardLayoutTemplate
@@ -78,24 +98,8 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 						{data.title}
 					</Text>
 
-					{!!data.description?.trim().length && (
-						<LineClamp
-							className={
-								styles['billboard-description-clamp']
-							}
-							maxLine={2}
-						>
-							<Text
-								className={
-									styles['billboard-description']
-								}
-								variant='bodySm'
-								weight='medium'
-							>
-								{data.description}
-							</Text>
-						</LineClamp>
-					)}
+					{!!data.description?.trim().length &&
+						descriptionRender}
 				</div>
 
 				{!!data.link && !hideButtonLink && (

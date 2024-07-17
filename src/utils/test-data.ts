@@ -590,7 +590,7 @@ export const slide: DataType = {
 	type: 'slide',
 	title: 'Default Slide Title',
 	description:
-		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Jaguar shark! So tell me - does it really exist? What do they got in there? King Kong? I gave it a cold? I gave it a virus. A computer virus.",
 	credit: 'Atiba Jefferson',
 	link: {
 		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
