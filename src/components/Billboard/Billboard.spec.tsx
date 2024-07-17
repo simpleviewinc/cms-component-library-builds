@@ -58,7 +58,9 @@ describe('Billboard', () => {
 			/>,
 		);
 		const billboard = screen.getByTestId('test-billboard');
-		const subtitle = billboard.querySelector('.text-slide-meta');
+		const subtitle = billboard.querySelector(
+			`.${styles['billboard-subtitle']}`,
+		);
 
 		expect(subtitle).toHaveTextContent('Sponsored');
 	});
