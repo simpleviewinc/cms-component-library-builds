@@ -131,7 +131,12 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                             // eslint-disable-next-line react/jsx-no-useless-fragment
                             <>
                                 {isElipsis ?
-                                    <Text className={elipsisClass} as='span' variant='textSm'>{elipsis}</Text>
+                                    <Text
+                                        className={elipsisClass}
+                                        key={Math.random()}
+                                        as='span'
+                                        variant='textSm'>{elipsis}
+                                    </Text>
                                 :
                                     <Button
                                         key={Math.random()}
@@ -143,8 +148,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                                         onClick={(e) => {
                                             const target = e.target as HTMLElement;
                                             onClick?.(Number(target.textContent));
-                                        }}
-                                    >
+                                        }}>
                                         {elem}
                                     </Button>
                                 }
