@@ -4,8 +4,8 @@ import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
 import SlideMedia from '../SlideMedia';
 import { Text } from '../Text';
-import styles from './Tile.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tile.module.css';
 
 export type TileProps = {
 	/**

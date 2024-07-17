@@ -2,18 +2,26 @@
 	--content-padding-block: 12px;
 	--content-padding-inline: 8px;
 	--tile-aspect-ratio: 145 / 80;
+	--tile-border-radius: 12px;
 	--slide-media-bg-override: linear-gradient(
 		180deg,
 		rgba(12, 17, 29, 0) 0%,
 		rgba(12, 17, 29, 0.55) 100%
 	);
+	--slide-media-border-radius-override: var(--tile-border-radius);
 
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	color: var(--base-white);
-	border-radius: 12px;
-	overflow: hidden;
+}
+
+:where(.tile :global(.link)) {
+	border-radius: var(--tile-border-radius);
+}
+
+:where(.tile :global(.link)):focus {
+	outline: var(--ring-brand);
 }
 
 :where(.tile .tile-img-cont, .tile .tile-img-cont :global(.image)) {
@@ -27,6 +35,10 @@
 
 :where(.tile .tile-img-cont) {
 	z-index: var(--layer-1);
+}
+
+:where(.tile :global(.image)) {
+	overflow: hidden;
 }
 
 :where(.tile .tile-title) {
@@ -61,8 +73,7 @@
 		--content-padding-block: 28px;
 		--content-padding-inline: 28px;
 		--tile-aspect-ratio: 275 / 150;
-
-		border-radius: 16px;
+		--tile-border-radius: 16px;
 	}
 
 	:where(.tile .tile-title) {
