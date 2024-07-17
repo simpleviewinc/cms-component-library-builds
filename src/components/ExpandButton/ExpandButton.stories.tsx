@@ -7,31 +7,19 @@ export default {
 	component: ExpandButton,
 } as Meta<typeof ExpandButton>;
 
-type ExpandButtonArgs = ExpandButtonProps & {
-	disabled?: boolean;
-};
-
 const buttonArgs: ExpandButtonProps = {
 	icon: {
 		name: 'images',
 	},
 	children: '(52)',
+	disabled: false,
 };
 
-const Template: StoryFn<ExpandButtonArgs> = (
-	args: ExpandButtonArgs,
+const Template: StoryFn<typeof ExpandButton> = (
+	args: ExpandButtonProps,
 ) => {
 	return <ExpandButton {...args} />;
 };
 
 export const Default = Template.bind({});
 Default.args = buttonArgs;
-
-Default.argTypes = {
-	disabled: {
-		control: {
-			type: 'boolean',
-		},
-		defaultValue: false,
-	},
-};
