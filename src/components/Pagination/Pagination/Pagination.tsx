@@ -72,7 +72,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const buttons: (string|number)[] = getNumbers(currentPage, totalPages);
 
         const variantSmall = (
-            <div className={styles['variant-small']} aria-label={ariaLabel} {...sanitizedArgs}>
+            <div className={styles['variant-small']} >
                 <Button
                     buttonType="button"
                     label="Previous"
@@ -104,7 +104,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         );
 
         const variantLarge = (
-            <div className={styles['variant-large']} aria-label={ariaLabel} {...sanitizedArgs}>
+            <div className={styles['variant-large']}>
                 <Button
                     buttonType="button"
                     label="Previous"
@@ -181,6 +181,8 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					ref={forwardedRef}
 					className={classes}
 					{...props}
+                    aria-label={ariaLabel}
+                    {...sanitizedArgs}
 				>
                     {variantSmall}
                     {variantLarge}

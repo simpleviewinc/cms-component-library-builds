@@ -30,7 +30,7 @@
 		"build-storybook": "storybook build -o docs-build -s ./src/stories/assets ./src/styles",
 		"code-quality": "npm run type-check && npm run lint && npm run prettier",
 		"type-check": "tsc --noEmit",
-		"test": "jest",
+		"test": "jest --watch",
 		"test:ci": "jest --ci",
 		"lint": "eslint --ignore-path .gitignore --fix . --ext ts --ext tsx",
 		"prettier": "prettier --write src",

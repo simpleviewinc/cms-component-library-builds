@@ -27,18 +27,45 @@ describe('Pagination', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-    it('should apply the totalPages prop', () => {
+    it('should apply the currentPage and totalPages props', () => {
+        const current = 4;
         const total = 10;
 		render(
             <Pagination
-                currentPage={1}
+                currentPage={current}
                 totalPages={total}
-                data-testid='test-pagination-1'
+                data-testid='test-pagination'
             />
         );
-		const pagination = screen.getByTestId('test-pagination-1');
-        const lastButton = pagination.querySelector('.number button:last-of-type') as HTMLElement;
 
-		expect(lastButton.textContent).toEqual(total.toString);
+		const pagination = screen.getByTestId('test-pagination');
+        const lastButton = pagination.querySelector('.numbers button:last-of-type span') as HTMLElement;
+        const highlight = pagination.querySelector('.numbers .current-page span') as HTMLElement;
+
+		expect(lastButton?.textContent)?.toEqual(total?.toString());
+		expect(highlight?.textContent)?.toEqual(current?.toString());
 	});
+
+    it('should trigger onClick callback for all buttons', async () => {
+        const onClick = jest.fn();
+        const user = userEvent.setup();
+
+        render(
+            <Pagination
+                currentPage={4}
+                totalPages={10}
+                onClick={onClick}
+                data-testid='test-pagination'
+            />
+        );
+
+        const buttons = screen.getAllByRole('button');
+
+        console.log('length', buttons.length);
+        buttons.forEach(async (button) => {
+            await user.click(button);
+            expect(onClick).toHaveBeenCalled();
+        });
+	});
+
 });
