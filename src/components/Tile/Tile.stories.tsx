@@ -3,24 +3,48 @@ import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import { slide } from '../../utils/test-data';
 import Tile, { TileProps } from './Tile';
-import { Panel, PanelColumn } from '../Panel';
 
 export default {
 	title: 'Widgets/Tile',
 	component: Tile,
 } as Meta<typeof Tile>;
 
-const Template: StoryFn<typeof Tile> = (args: TileProps) => {
+type TilePropsWithWidth = TileProps & {
+	width: number;
+};
+
+const Template: StoryFn<TilePropsWithWidth> = (
+	args: TilePropsWithWidth,
+) => {
+	const { width, ...rest } = args;
+
 	return (
-		<Panel style={{ maxWidth: '500px' }}>
-			<PanelColumn size={12}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
+		<div
+			style={{
+				containerType: 'inline-size',
+				maxWidth: `${width}px`,
+			}}
+		>
+			<Tile {...rest} />
+		</div>
 	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	data: slide,
+	width: 500,
+};
+
+Default.argTypes = {
+	width: {
+		control: {
+			type: 'number',
+			min: 100,
+			max: 2000,
+			step: 100,
+		},
+		description:
+			'For Storybook testing only and is not a part of the Tile component. Sets the max-width (px) of the parent container.',
+	},
 };
