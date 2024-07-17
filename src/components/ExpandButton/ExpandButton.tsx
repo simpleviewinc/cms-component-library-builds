@@ -1,9 +1,10 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Icon, { IconProps } from '../Icon';
-import styles from './ExpandButton.module.css';
+import { SVComponentWithChildren } from '../../types/shared';
+import { IconProps } from '../Icon';
+import Button from '../Button';
+import styles from '../Button/Button.module.css';
 
 export type ExpandButtonProps = {
 	/**
@@ -36,23 +37,16 @@ const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(
 
 		return (
 			<ErrorBoundary name='ExpandButton'>
-				<button
-					ref={ref}
+				<Button
 					className={classes}
-					aria-label={ariaLabel}
+					ref={ref}
+					label={ariaLabel}
+					size='small'
+					startIcon={icon && icon}
 					{...sanitizedArgs}
 				>
-					{!!icon && (
-						<Icon
-							{...icon}
-							className={styles['button-icon']}
-							iconSize='md'
-						/>
-					)}
-					<span className={styles['button-text']}>
-						{children}
-					</span>
-				</button>
+					{children}
+				</Button>
 			</ErrorBoundary>
 		);
 	},

@@ -37,7 +37,7 @@ describe('ExpandButton', () => {
 		expect(icon.dataset.icon === 'images').toBeTruthy();
 	});
 
-	it('should not render an icon if icon prop is omitted', () => {
+	it('should not render an icon if "icon" prop is omitted', () => {
 		render(
 			<ExpandButton data-testid='test-button'>(52)</ExpandButton>,
 		);
@@ -47,7 +47,7 @@ describe('ExpandButton', () => {
 		expect(icon).toBeNull();
 	});
 
-	it('should apply the disabled prop', () => {
+	it('should apply the "disabled" prop', () => {
 		render(
 			<ExpandButton
 				icon={{ name: 'images' }}
