@@ -50,7 +50,7 @@ describe('FavoriteButton', () => {
 		render(
 			<FavoriteButton
 				favoritesData={mockFavoritesData}
-				buttonStyle='light'
+				variant='light'
 				data-testid='test-button'
 			/>,
 		);

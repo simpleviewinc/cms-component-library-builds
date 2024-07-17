@@ -21,7 +21,7 @@ export type FavoriteButtonProps = {
 	/**
 	 * Sets the visual style of the button. `'light'` will give the button a light background with a dark icon, `'dark'` a dark background with a light icon. Defaults to `'dark'`.
 	 */
-	buttonStyle?: 'light' | 'dark';
+	variant?: 'light' | 'dark';
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLButtonElement>;
 
@@ -38,7 +38,7 @@ const FavoriteButton = forwardRef<
 	HTMLButtonElement,
 	FavoriteButtonProps
 >(function FavoriteButton(
-	{ favoritesData, buttonStyle = 'dark', className = '', ...args },
+	{ favoritesData, variant = 'dark', className = '', ...args },
 	ref,
 ) {
 	const [localStorageValue, setLocalStorageValue] =
@@ -56,7 +56,7 @@ const FavoriteButton = forwardRef<
 	const classes = getClasses({
 		classes: [
 			'favorite-button',
-			buttonStyle,
+			variant,
 			isFavorite() ? 'favorite' : '',
 			...className.trim().split(' '),
 		],

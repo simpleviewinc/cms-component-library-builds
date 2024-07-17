@@ -21,6 +21,7 @@ Default.args = {
 		type: 'listing',
 		id: '100',
 	},
+	variant: 'dark',
 	'aria-label': '',
 };
 Default.argTypes = {
@@ -36,13 +37,4 @@ Default.argTypes = {
 			},
 		},
 	},
-};
-
-export const Light = Template.bind({});
-Light.args = {
-	favoritesData: {
-		type: 'listing',
-		id: '100',
-	},
-	buttonStyle: 'light',
 };
