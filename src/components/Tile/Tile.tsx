@@ -38,16 +38,14 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 				ref={ref}
 				{...otherProps}
 			>
-				{data.asset.type !== 'video' && (
-					<Text
-						className={styles['tile-title']}
-						as={`h${heading}`}
-						variant='textSm'
-						weight='bold'
-					>
-						{data.title}
-					</Text>
-				)}
+				<Text
+					className={styles['tile-title']}
+					as={`h${heading}`}
+					variant='textSm'
+					weight='bold'
+				>
+					{data.title}
+				</Text>
 
 				<SlideMedia
 					className={styles['tile-img-cont']}
@@ -55,16 +53,8 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
-						videoSource:
-							data.asset.type === 'video'
-								? data.asset.videourl
-								: undefined,
-						videoAltText:
-							data.asset.type === 'video'
-								? data.asset.altText
-								: undefined,
 					}}
-					type={data.asset.type}
+					type='image'
 					link={data.link}
 					aria-label={data.title}
 				/>
