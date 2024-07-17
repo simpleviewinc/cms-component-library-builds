@@ -11,9 +11,9 @@
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
+	color: var(--base-white);
 	border-radius: 12px;
 	overflow: hidden;
-	color: var(--base-white);
 }
 
 :where(.tile .tile-img-cont, .tile .tile-img-cont :global(.image)) {
@@ -38,7 +38,47 @@
 	height: 100%;
 	padding-block: var(--content-padding-block);
 	padding-inline: var(--content-padding-inline);
+	line-height: 1.25;
 	text-align: center;
+	text-shadow: var(--text-shadow-md);
 	color: inherit;
 	pointer-events: none;
+}
+
+@container (min-width: 9.9375em) {
+	:where(.tile) {
+		--content-padding-inline: 12px;
+		--tile-aspect-ratio: 159 / 103;
+	}
+
+	:where(.tile .tile-title) {
+		font-size: var(--font-size-text-lg);
+	}
+}
+
+@container (min-width: 17.1875em) {
+	:where(.tile) {
+		--content-padding-block: 28px;
+		--content-padding-inline: 28px;
+		--tile-aspect-ratio: 275 / 150;
+
+		border-radius: 16px;
+	}
+
+	:where(.tile .tile-title) {
+		font-size: var(--font-size-display-sm);
+		font-weight: var(--font-weight-semibold);
+	}
+}
+
+@container (min-width: 23.4375em) {
+	:where(.tile) {
+		--content-padding-block: 32px;
+		--content-padding-inline: 32px;
+		--tile-aspect-ratio: 375 / 200;
+	}
+
+	:where(.tile .tile-title) {
+		font-size: var(--font-size-display-md);
+	}
 }
