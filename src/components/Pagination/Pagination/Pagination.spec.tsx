@@ -12,7 +12,27 @@ expect.extend(toHaveNoViolations);
 // TODO: Delete all `TODO` comments in file.
 
 describe('Pagination', () => {
-    afterEach(cleanup);
+    it('should trigger onClick callback for number buttons', async () => {
+        const cb = jest.fn();
+        const user = userEvent.setup();
+        const highlight = 5;
+
+        render(
+            <Pagination
+                currentPage={highlight}
+                totalPages={10}
+                onClick={cb}
+                data-testid='test-pagination'
+            />
+        );
+
+        const button = screen.getAllByLabelText(`Pages ${highlight - 1}`)[0] as HTMLElement;
+
+        await user.click(button);
+        expect(cb).toHaveBeenCalledWith(highlight - 1);
+        expect(cb).toHaveBeenCalledTimes(1);
+	});
+
     it('should not have any testable a11y violations', async () => {
         const fakeCallback = () => {};
 		const { container } = render(
@@ -46,25 +66,34 @@ describe('Pagination', () => {
 		expect(highlight?.textContent)?.toEqual(current?.toString());
 	});
 
-    it('should trigger onClick callback for all buttons', async () => {
+    it('should trigger onClick callback for previous and next buttons', async () => {
         const onClick = jest.fn();
         const user = userEvent.setup();
+        const current = 5;
 
         render(
             <Pagination
-                currentPage={4}
+                currentPage={current}
                 totalPages={10}
                 onClick={onClick}
                 data-testid='test-pagination'
             />
         );
 
-        const buttons = screen.getAllByRole('button');
+        const prevButtons = screen.getAllByLabelText('Previous');
 
-        console.log('length', buttons.length);
-        buttons.forEach(async (button) => {
+        prevButtons.forEach(async (button) => {
             await user.click(button);
-            expect(onClick).toHaveBeenCalled();
+            expect(onClick).toHaveBeenCalledWith(current - 1);
+            expect(onClick).toHaveBeenCalledTimes(2);
+        });
+
+        const nextButtons = screen.getAllByLabelText('Next');
+
+        nextButtons.forEach(async (button) => {
+            await user.click(button);
+            expect(onClick).toHaveBeenCalledWith(current + 1);
+            expect(onClick).toHaveBeenCalledTimes(2);
         });
 	});
 

@@ -36,17 +36,43 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         currentPage = 1,
         totalPages = 8,
         onClick,
-        ...props
-    }, forwardedRef) {
+        ...args
+    }, ref) {
         const classes = getClasses({
             classes: ['pagination', ...className.trim().split(' ')],
             cssModules: [styles],
         });
 
-		const ariaLabel = props?.['aria-label'] || 'Amenity';
-		const sanitizedArgs = { ...props };
+		const sanitizedArgs = { ...args };
 		delete sanitizedArgs['aria-label'];
         const elipsis = '…';
+        let currentPageNumber: number = currentPage;
+
+        if (currentPage) {
+            if (currentPage < 1) {
+                if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Pagination: Invalid number: ${currentPage}. Number must be more than 0`,
+					);
+				}
+                currentPageNumber = 1;
+            } else if (currentPage > totalPages) {
+                if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Pagination: Invalid number: ${currentPage}. Number must be less than totalPages:${totalPages}`,
+					);
+				}
+                currentPageNumber = totalPages;
+            }
+		}
 
         function range(size:number, startAt = 0) {
             return [...Array(size).keys()].map(i => i + startAt);
@@ -69,7 +95,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
             return output;
         }
 
-        const buttons: (string|number)[] = getNumbers(currentPage, totalPages);
+        const buttons: (string|number)[] = getNumbers(currentPageNumber, totalPages);
 
         const variantSmall = (
             <div className={styles['variant-small']} >
@@ -78,27 +104,27 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                     label="Previous"
                     size="medium"
                     variant="secondaryGray"
-                    disabled={currentPage === 1}
+                    disabled={currentPageNumber === 1}
                     startIcon={{
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPage - 1)}
+                    onClick={() => onClick?.(currentPageNumber - 1)}
                   />
                 <Text as='span' variant='textSm'>
-                    Pages {currentPage} of {totalPages}
+                    Pages {currentPageNumber} of {totalPages}
                 </Text>
                 <Button
                     buttonType="button"
                     label="Next"
                     size="medium"
                     variant="secondaryGray"
-                    disabled={totalPages === currentPage}
+                    disabled={totalPages === currentPageNumber}
                     endIcon={{
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPage + 1)}
+                    onClick={() => onClick?.(currentPageNumber + 1)}
                 />
             </div>
         );
@@ -110,12 +136,12 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                     label="Previous"
                     size="medium"
                     variant="linkGray"
-                    disabled={currentPage === 1}
+                    disabled={currentPageNumber === 1}
                     startIcon={{
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPage - 1)}
+                    onClick={() => onClick?.(currentPageNumber - 1)}
                 >
                     Previous
                 </Button>
@@ -123,7 +149,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                 <div className={styles.numbers}>
                     {buttons.map((elem) => {
                         const isElipsis = elem === elipsis;
-                        const highlightClass = elem === currentPage ? styles['current-page'] : '';
+                        const highlightClass = elem === currentPageNumber ? styles['current-page'] : '';
                         const elipsisClass = isElipsis ? styles.elipsis : '';
                         const buttonClasses = [styles['page-buttons'], highlightClass].filter(e => e).join(' ');
 
@@ -141,10 +167,11 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                                     <Button
                                         key={Math.random()}
                                         buttonType="button"
-                                        label={elem as string}
+                                        label={`Pages ${elem as string}`}
                                         size="medium"
                                         variant="secondaryGray"
                                         className={buttonClasses}
+                                        disabled={elem === currentPageNumber}
                                         onClick={(e) => {
                                             const target = e.target as HTMLElement;
                                             onClick?.(Number(target.textContent));
@@ -163,12 +190,12 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                     label="Next"
                     size="medium"
                     variant="linkGray"
-                    disabled={totalPages === currentPage}
+                    disabled={totalPages === currentPageNumber}
                     endIcon={{
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPage + 1)}
+                    onClick={() => onClick?.(currentPageNumber + 1)}
                 >
                     Next
                 </Button>
@@ -178,10 +205,8 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         return (
             <ErrorBoundary name='Pagination'>
 				<div
-					ref={forwardedRef}
+					ref={ref}
 					className={classes}
-					{...props}
-                    aria-label={ariaLabel}
                     {...sanitizedArgs}
 				>
                     {variantSmall}

@@ -10,6 +10,7 @@
 
 :where(.pagination button:disabled) {
     opacity: 0.7;
+    cursor: default;
 }
 
 /* Large variant */
@@ -31,6 +32,11 @@
 
 :where(.pagination .numbers .current-page) {
     background-color: var(--gray-200);
+    color: var(--gray-800)
+}
+
+:where(.pagination .numbers .current-page:disabled) {
+    opacity: 1;
 }
 
 @container (min-width: 834px) {
