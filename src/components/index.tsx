@@ -52,6 +52,9 @@ export * from './DifficultySticker';
 export { default as DropdownInput } from './DropdownInput';
 export * from './DropdownInput';
 
+export { default as ExpandButton } from './ExpandButton';
+export * from './ExpandButton';
+
 export { default as FilterBar } from './FilterBar';
 export * from './FilterBar';
 

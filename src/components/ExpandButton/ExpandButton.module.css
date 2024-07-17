@@ -1,0 +1,51 @@
+:where(.expand-button) {
+	--expand-button-text-color: var(--base-white);
+	--expand-button-background: rgba(0, 0, 0, 0.5);
+	--expand-button-transition: 0.3s ease;
+
+	--expand-button-text-color-disabled: rgba(255, 255, 255, 0.5);
+
+	--expand-button-text-color-hover: var(--base-white);
+	--expand-button-background-hover: rgba(0, 0, 0, 0.7);
+
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding-block: 9px;
+	padding-inline: 12px;
+	margin: 0;
+	font-family: var(--font-brand-body);
+	font-weight: var(--font-weight-medium);
+	font-size: var(--font-size-text-sm);
+	line-height: 1.25;
+	text-align: left;
+	text-decoration: none;
+	color: var(--expand-button-text-color);
+	background-color: var(--expand-button-background);
+	backdrop-filter: blur(0);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: color var(--expand-button-transition),
+		background-color var(--expand-button-transition),
+		backdrop-filter var(--expand-button-transition);
+}
+
+:where(.expand-button):focus-visible {
+	outline: var(--ring-brand);
+}
+
+:where(.expand-button):disabled,
+:where(.expand-button.disabled) {
+	color: var(--expand-button-text-color-disabled);
+	cursor: auto;
+	pointer-events: none;
+}
+
+@media (hover: hover) {
+	:where(.expand-button):hover:not(:disabled) {
+		color: var(--expand-button-text-color-hover);
+		background-color: var(--expand-button-background-hover);
+		backdrop-filter: var(--backdrop-blur-md);
+	}
+}
