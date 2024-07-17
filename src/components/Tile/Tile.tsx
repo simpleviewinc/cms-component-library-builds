@@ -19,6 +19,9 @@ export type TileProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Tile component displays data as an image wrapped in an optional link and a simple title overlay.
+ */
 const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 	{ data, heading = 2, className = '', ...otherProps },
 	ref,
