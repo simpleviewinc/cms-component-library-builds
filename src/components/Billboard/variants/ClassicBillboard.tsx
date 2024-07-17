@@ -78,25 +78,30 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 				{...otherProps}
 			>
 				<div className={styles['billboard-content']}>
-					<Text
-						className={styles['billboard-title']}
-						id={`${data._id}_title`}
-						as={`h${heading}`}
-						variant='displayXs'
-						weight='semibold'
+					<hgroup
+						role='group'
+						aria-roledescription='Heading Group'
 					>
 						{!!subtitle && (
 							<Text
 								className={styles['billboard-subtitle']}
-								variant='slideMeta'
-								as='span'
+								variant='textSm'
+								weight='medium'
+								aria-roledescription='subtitle'
 							>
 								{subtitle}
 							</Text>
 						)}
-
-						{data.title}
-					</Text>
+						<Text
+							className={styles['billboard-title']}
+							id={`${data._id}_title`}
+							as={`h${heading}`}
+							variant='displayXs'
+							weight='semibold'
+						>
+							{data.title}
+						</Text>
+					</hgroup>
 
 					{!!data.description?.trim().length &&
 						descriptionRender}
