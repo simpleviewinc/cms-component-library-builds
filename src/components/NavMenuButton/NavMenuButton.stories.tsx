@@ -28,11 +28,20 @@ const Template: StoryFn<typeof NavMenuButton> = ({
 		setMenuOpen !== undefined ? setMenuOpen : storySetMenuOpen;
 
 	return (
-		<NavMenuButton
-			menuOpen={componentMenuOpen}
-			setMenuOpen={componentSetMenuOpen}
-			{...otherProps}
-		/>
+		<div
+			style={{
+				display: 'flex',
+				justifyContent: 'end',
+				padding: '12px',
+				background: 'var(--brand-600)',
+			}}
+		>
+			<NavMenuButton
+				menuOpen={componentMenuOpen}
+				setMenuOpen={componentSetMenuOpen}
+				{...otherProps}
+			/>
+		</div>
 	);
 };
 

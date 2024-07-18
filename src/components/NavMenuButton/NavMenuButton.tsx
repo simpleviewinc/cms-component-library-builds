@@ -2,8 +2,15 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Icon from '../Icon';
+import Icon, { IconProps } from '../Icon';
 import styles from './NavMenuButton.module.css';
+
+export type NavMenuIconProps = Omit<
+	IconProps,
+	'iconSize' | 'customSize' | 'widthType'
+>;
+
+export type NavMenuButtonIconType = React.ReactNode | NavMenuIconProps;
 
 export type NavMenuButtonProps = {
 	/**
@@ -17,11 +24,11 @@ export type NavMenuButtonProps = {
 	/**
 	 * A custom icon for when the `menuOpen` state is `false`
 	 */
-	openIcon?: React.ReactNode;
+	openIcon?: NavMenuButtonIconType;
 	/**
 	 * A custom icon for when the `menuOpen` state is `true`
 	 */
-	closeIcon?: React.ReactNode;
+	closeIcon?: NavMenuButtonIconType;
 	/**
 	 * Option to show or hide the "Menu" text
 	 */
@@ -41,48 +48,8 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 		{
 			menuOpen,
 			setMenuOpen,
-			openIcon = (
-				<svg
-					width='36'
-					height='14'
-					viewBox='0 0 36 14'
-					fill='none'
-					xmlns='http://www.w3.org/2000/svg'
-				>
-					<circle
-						cx='25.835'
-						cy='7'
-						r='5'
-						stroke='white'
-						strokeWidth='2'
-					/>
-					<path
-						d='M1.83496 1H17.835'
-						stroke='white'
-						strokeWidth='2'
-						strokeLinecap='round'
-					/>
-					<path
-						d='M1.83496 7H14.835'
-						stroke='white'
-						strokeWidth='2'
-						strokeLinecap='round'
-					/>
-					<path
-						d='M1.83496 13H17.835'
-						stroke='white'
-						strokeWidth='2'
-						strokeLinecap='round'
-					/>
-					<path
-						d='M29.835 10L34.1651 12.5'
-						stroke='white'
-						strokeWidth='2'
-						strokeLinecap='round'
-					/>
-				</svg>
-			),
-			closeIcon = <Icon name='xmark-large' />,
+			openIcon,
+			closeIcon,
 			hideMenuText = false,
 			className = '',
 			'aria-label': ariaLabel = 'toggle navigation menu',
@@ -97,6 +64,96 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
+		});
+		const defaultCloseIcon = <Icon name='xmark-large' />;
+		const defaultOpenIcon = (
+			<svg
+				width='36'
+				height='14'
+				viewBox='0 0 36 14'
+				fill='none'
+				xmlns='http://www.w3.org/2000/svg'
+			>
+				<circle
+					cx='25.835'
+					cy='7'
+					r='5'
+					stroke='white'
+					strokeWidth='2'
+				/>
+				<path
+					d='M1.83496 1H17.835'
+					stroke='white'
+					strokeWidth='2'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M1.83496 7H14.835'
+					stroke='white'
+					strokeWidth='2'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M1.83496 13H17.835'
+					stroke='white'
+					strokeWidth='2'
+					strokeLinecap='round'
+				/>
+				<path
+					d='M29.835 10L34.1651 12.5'
+					stroke='white'
+					strokeWidth='2'
+					strokeLinecap='round'
+				/>
+			</svg>
+		);
+		const writeIcon = ({
+			iconProp,
+			defaultIcon,
+			outerClassName,
+		}: {
+			iconProp: NavMenuButtonIconType;
+			defaultIcon: React.ReactNode;
+			outerClassName: string;
+		}) => {
+			let returnIcon: React.ReactNode = defaultIcon;
+
+			if (React.isValidElement(iconProp)) {
+				returnIcon = iconProp;
+			}
+			if (
+				typeof iconProp === 'object' &&
+				(iconProp as NavMenuIconProps)?.name
+			) {
+				const { name: iconName, ...otherIconProps } =
+					iconProp as IconProps;
+
+				returnIcon = (
+					<Icon
+						name={iconName}
+						{...otherIconProps}
+					/>
+				);
+			}
+
+			return (
+				<span
+					className={outerClassName}
+					aria-hidden='true'
+				>
+					{returnIcon}
+				</span>
+			);
+		};
+		const closeIconRender = writeIcon({
+			iconProp: closeIcon,
+			defaultIcon: defaultCloseIcon,
+			outerClassName: styles['close-icon'],
+		});
+		const openIconRender = writeIcon({
+			iconProp: openIcon,
+			defaultIcon: defaultOpenIcon,
+			outerClassName: styles['open-icon'],
 		});
 
 		function handleMenuToggle() {
@@ -115,18 +172,8 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 					onClick={handleMenuToggle}
 					{...otherProps}
 				>
-					<span
-						className={styles['close-icon']}
-						aria-hidden='true'
-					>
-						{closeIcon}
-					</span>
-					<span
-						className={styles['open-icon']}
-						aria-hidden='true'
-					>
-						{openIcon}
-					</span>
+					{closeIconRender}
+					{openIconRender}
 					{!hideMenuText && (
 						<span className={styles['menu-text']}>
 							Menu
