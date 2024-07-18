@@ -30,9 +30,9 @@
 	border: 1px solid transparent;
 	transition: border-color 300ms;
 }
-                            
+
 :where(.pagination .numbers .page-buttons:focus) {
-    --ring-brand-white-box-shadow: 0px 0px 0px 2px var(--base-white);
+	--ring-brand-white-box-shadow: 0px 0px 0px 2px var(--base-white);
 }
 
 :where(.pagination .numbers .page-buttons:not(.current-page)):hover {
