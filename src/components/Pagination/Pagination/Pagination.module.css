@@ -1,51 +1,51 @@
 :where(.pagination .variant-small, .pagination .variant-large) {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
 }
 
 :where(.pagination .variant-large) {
-    display: none;
+	display: none;
 }
 
 :where(.pagination button:disabled) {
-    opacity: 0.7;
-    cursor: default;
+	opacity: 0.7;
+	cursor: default;
 }
 
 /* Large variant */
 :where(.pagination .numbers) {
-    display: flex;
-    gap: 2px;
+	display: flex;
+	gap: 2px;
 }
 
 :where(.pagination .numbers .page-buttons) {
-    border: none;
-    padding-inline: 15px;
-    background-color: transparent;
+	border: none;
+	padding-inline: 15px;
+	background-color: transparent;
 }
 
 :where(.pagination .numbers .elipsis) {
-    margin-inline: 16px;
-    margin-block-start: 8px;
+	margin-inline: 16px;
+	margin-block-start: 8px;
 }
 
 :where(.pagination .numbers .current-page) {
-    background-color: var(--gray-200);
-    color: var(--gray-800)
+	background-color: var(--gray-200);
+	color: var(--gray-800);
 }
 
 :where(.pagination .numbers .current-page:disabled) {
-    opacity: 1;
+	opacity: 1;
 }
 
 @container (min-width: 834px) {
-    :where(.pagination .variant-small) {
-        display: none;
-    }
+	:where(.pagination .variant-small) {
+		display: none;
+	}
 
-    :where(.pagination .variant-large) {
-        display: flex;
-        gap: 2px;
-    }
+	:where(.pagination .variant-large) {
+		display: flex;
+		gap: 2px;
+	}
 }

@@ -3,22 +3,24 @@ import { Meta, StoryFn } from '@storybook/react';
 import Pagination, { type PaginationProps } from './Pagination';
 
 export default {
-    title: 'System Assets/Pagination/Pagination',
-    component: Pagination,
+	title: 'System Assets/Pagination/Pagination',
+	component: Pagination,
 } as Meta<typeof Pagination>;
 
 const Template: StoryFn<typeof Pagination> = (
-    args: PaginationProps,
+	args: PaginationProps,
 ) => {
-    return <Pagination {...args} />;
+	return <Pagination {...args} />;
 };
 
 export const Default = Template.bind({});
 Default.args = {
-    totalPages: 3
+	totalPages: 3,
 };
 
-const FunctionalTemplate: StoryFn<typeof Pagination> =  (args: PaginationProps) => {
+const FunctionalTemplate: StoryFn<typeof Pagination> = (
+	args: PaginationProps,
+) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const { handleClick, currentPage, ...restArgs } = {
 		...args,
@@ -28,7 +30,7 @@ const FunctionalTemplate: StoryFn<typeof Pagination> =  (args: PaginationProps) 
 		<div>
 			<Pagination
 				handleClick={setBtnNum}
-                currentPage={btnNum}
+				currentPage={btnNum}
 				{...restArgs}
 			/>
 			{btnNum !== undefined && <p>Selected page: {btnNum}</p>}
@@ -38,6 +40,6 @@ const FunctionalTemplate: StoryFn<typeof Pagination> =  (args: PaginationProps) 
 
 export const Functioning = FunctionalTemplate.bind({});
 Functioning.args = {
-    currentPage: 5,
-    totalPages: 10
+	currentPage: 5,
+	totalPages: 10,
 };
