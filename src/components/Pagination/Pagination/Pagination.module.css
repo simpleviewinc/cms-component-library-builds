@@ -20,15 +20,15 @@
 }
 
 :where(.pagination .numbers .page-buttons) {
-    min-height: 40px;
+	min-height: 40px;
 	min-width: 40px;
-    padding-inline: 15px;
+	padding-inline: 15px;
 	align-items: center;
 	justify-content: center;
 	box-shadow: none;
-    background-color: transparent;
-    border: 1px solid transparent;
-    transition: border-color 300ms;
+	background-color: transparent;
+	border: 1px solid transparent;
+	transition: border-color 300ms;
 }
 
 :where(.pagination .numbers .page-buttons:not(.current-page)):hover {
