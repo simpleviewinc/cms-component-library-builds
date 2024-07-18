@@ -1,20 +1,20 @@
 :where(.card) {
-	--content-padding-block-top-with-tag: 24px;
-	--content-padding-block-top: 20px;
-	--content-padding-block-bottom: 24px;
-	--content-padding-inline: 28px;
+	--content-padding-block-top: 16px;
+	--content-padding-block-top-with-tag: 20px;
+	--content-padding-block-bottom: 20px;
+	--content-padding-inline: 20px;
 	--details-gap: 4px;
+	--card-image-aspect-ratio: 255 / 170;
 
 	position: relative;
 	z-index: var(--layer-2);
-	width: 345px;
-	container-type: inline-size;
+	inline-size: 100%;
 }
 
 :where(.card .card-inner) {
 	display: flex;
 	flex-direction: column-reverse;
-	width: 100%;
+	inline-size: 100%;
 	border-radius: var(--space-4);
 	background: var(--base-white);
 	border: 1px solid var(--gray-300);
@@ -32,12 +32,49 @@
 	z-index: var(--layer-4);
 }
 
-:where(.card :global(.img-cont)) {
+/*----- image -----*/
+
+:where(.card .card-img-cont, .card :global(.image)) {
+	aspect-ratio: var(--card-image-aspect-ratio);
+}
+
+:where(.card .card-img-cont) {
 	z-index: var(--layer-4);
 	border-radius: var(--space-4) var(--space-4) 0 0;
 	pointer-events: none;
 	overflow: hidden;
 }
+
+:where(.card .card-photo-tag) {
+	--image-padding: var(--space-5);
+	position: relative;
+	z-index: var(--layer-5);
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			30px
+	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
+	pointer-events: none;
+}
+
+:where(.card .card-media-tag) {
+	--image-padding: var(--space-5);
+	position: relative;
+	z-index: var(--layer-5);
+	margin-inline-start: calc(
+		var(--image-padding) - var(--content-padding-inline)
+	);
+	margin-block-start: calc(
+		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
+			(26px + (var(--image-padding)))
+	);
+	pointer-events: none;
+}
+
+:where(.card :global(.favorite-button)) {
+	inset: 20px 20px auto auto;
+}
+
+/*----- content -----*/
 
 :where(.card .details) {
 	display: grid;
@@ -120,31 +157,6 @@
 	); /* subtract height of date box from overhang 54px - 12px = 42px */
 }
 
-:where(.card .card-photo-tag) {
-	--image-padding: var(--space-5);
-	position: relative;
-	z-index: var(--layer-5);
-	margin-block-start: calc(
-		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
-			30px
-	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
-	pointer-events: none;
-}
-
-:where(.card .card-media-tag) {
-	--image-padding: var(--space-5);
-	position: relative;
-	z-index: var(--layer-5);
-	margin-inline-start: calc(
-		var(--image-padding) - var(--content-padding-inline)
-	);
-	margin-block-start: calc(
-		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
-			(26px + (var(--image-padding)))
-	);
-	pointer-events: none;
-}
-
 :where(.card.card-media-gallery :global(.sticker)) {
 	--sticker-padding-inline: var(--space-2);
 }
@@ -174,11 +186,11 @@
 	color: var(--_base-color);
 }
 
-@media only screen and (max-width: 375px) {
-	:where(.card) {
-		width: 100%;
-	}
+:where(.card .card-title) {
+	line-height: 1.25;
 }
+
+/*----- media queries -----*/
 
 @media (hover: hover) {
 	:where(.card:hover .card-title) {
@@ -205,5 +217,34 @@
 				.card-title
 		) {
 		text-decoration: none;
+	}
+}
+
+@container (min-width: 18.4375em) {
+	:where(.card) {
+		--card-image-aspect-ratio: 295 / 196;
+	}
+
+	:where(.card .card-title) {
+		font-size: var(--font-size-text-lg);
+	}
+}
+
+@container (min-width: 21.5625em) {
+	:where(.card) {
+		--content-padding-block-top: 20px;
+		--content-padding-block-top-with-tag: 24px;
+		--content-padding-block-bottom: 24px;
+		--content-padding-inline: 28px;
+		--card-image-aspect-ratio: 345 / 230;
+	}
+
+	:where(.card :global(.favorite-button)) {
+		inset: 28px 28px auto auto;
+	}
+
+	:where(.card .card-title) {
+		font-size: var(--font-size-text-xl);
+		line-height: 1.3;
 	}
 }
