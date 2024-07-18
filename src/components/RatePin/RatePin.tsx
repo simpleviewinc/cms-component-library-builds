@@ -2,6 +2,7 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
+import { Text } from '../Text';
 import styles from './RatePin.module.css';
 
 // TODO: Delete `aria-label` and `sanitizedArgs` if not needed
@@ -25,9 +26,9 @@ export type RatePinProps = {
  *
  */
 const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
-    function RatePin({ className = '', ...args }, ref) {
+    function RatePin({ className = '', rate, ...args }, ref) {
         const classes = getClasses({
-            classes: ['component-class-name', ...className.trim().split(' ')],
+            classes: ['rate-pin', ...className.trim().split(' ')],
             cssModules: [styles],
         });
 
@@ -42,7 +43,7 @@ const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
                     className={classes}
                     {...sanitizedArgs}
                 >
-                    Rate Pin
+                    {`$${rate}`}
                 </div>
             </ErrorBoundary>
         );

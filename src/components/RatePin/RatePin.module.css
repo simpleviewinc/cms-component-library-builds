@@ -1,0 +1,33 @@
+:where(.rate-pin) {
+    background-color: var(--base-white);
+    display: inline;
+    border-radius: var(--radius-md);
+    padding: 6px 12px;
+    color: var(--base-black, #fff);
+    position: relative;
+    font-size: var(--font-size-text-sm);
+    font-weight: var(----font-weight-semibold);
+    filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.2));
+    transition: background-color 200ms, color 200ms;
+    &:after {
+        content: '';
+        position: absolute;
+        bottom: -6px;
+        left: 50%;
+        border-left: 13px solid transparent;
+        border-right: 13px solid transparent;
+        border-top: 8px solid var(--base-white);
+        border-radius: 10px;
+        transform: translateX(-50%);
+        transition: border-top 200ms;
+    }
+}
+
+:where(.rate-pin:hover) {
+    background-color: var(--brand-600);
+    color: var(--base-white);
+    &:after {
+        border-top: 8px solid var(--brand-600);
+    }
+}
+
