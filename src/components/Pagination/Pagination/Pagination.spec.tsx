@@ -1,15 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Pagination from './Pagination';
-import styles from './Pagination.module.css';
 
 expect.extend(toHaveNoViolations);
-
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
 
 describe('Pagination', () => {
     it('should trigger onClick callback for number buttons', async () => {
@@ -21,7 +17,7 @@ describe('Pagination', () => {
             <Pagination
                 currentPage={highlight}
                 totalPages={10}
-                onClick={cb}
+                handleClick={cb}
                 data-testid='test-pagination'
             />
         );
@@ -39,7 +35,7 @@ describe('Pagination', () => {
             <Pagination
                 currentPage={1}
                 totalPages={10}
-                onClick={fakeCallback}
+                handleClick={fakeCallback}
                 />,
         );
 		const results = await axe(container);
@@ -75,7 +71,7 @@ describe('Pagination', () => {
             <Pagination
                 currentPage={current}
                 totalPages={10}
-                onClick={onClick}
+                handleClick={onClick}
                 data-testid='test-pagination'
             />
         );

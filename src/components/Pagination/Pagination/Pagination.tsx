@@ -18,7 +18,7 @@ export type PaginationProps = {
 	/**
 	 * Function to be called when the previous/next buttons are clicked.
 	 */
-    onClick?: (target: number) => void;
+    handleClick?: (target: number) => void;
     /**
      * Aria label attribute for screen readers
      */
@@ -26,16 +26,16 @@ export type PaginationProps = {
 } & SVComponent &
     React.HtmlHTMLAttributes<HTMLDivElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
 /*
- *
+ * The pagination component is used to add previous, next, and page number buttons to be able to navigate data such as LEO listings.
+ * This component does not house logic and is just a navigaton piece with a function that will return either a relating number depending on the button clicked.
  */
 const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
     function Pagination({
         className = '',
         currentPage = 1,
-        totalPages = 8,
-        onClick,
+        totalPages = 1,
+        handleClick,
         ...args
     }, ref) {
         const classes = getClasses({
@@ -100,6 +100,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const variantSmall = (
             <div className={styles['variant-small']} >
                 <Button
+                    key='pagination-previous'
                     buttonType="button"
                     label="Previous"
                     size="medium"
@@ -109,12 +110,13 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPageNumber - 1)}
+                    onClick={() => handleClick?.(currentPageNumber - 1)}
                   />
                 <Text as='span' variant='textSm'>
                     Pages {currentPageNumber} of {totalPages}
                 </Text>
                 <Button
+                    key='pagination-next'
                     buttonType="button"
                     label="Next"
                     size="medium"
@@ -124,7 +126,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPageNumber + 1)}
+                    onClick={() => handleClick?.(currentPageNumber + 1)}
                 />
             </div>
         );
@@ -132,6 +134,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
         const variantLarge = (
             <div className={styles['variant-large']}>
                 <Button
+                    key='pagination-previous'
                     buttonType="button"
                     label="Previous"
                     size="medium"
@@ -141,7 +144,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-left',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPageNumber - 1)}
+                    onClick={() => handleClick?.(currentPageNumber - 1)}
                 >
                     Previous
                 </Button>
@@ -171,10 +174,13 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                                         size="medium"
                                         variant="secondaryGray"
                                         className={buttonClasses}
-                                        disabled={elem === currentPageNumber}
+                                        disabled={
+                                            (elem === 1 && currentPage === 1) ||
+                                            (elem === totalPages && currentPage === totalPages)
+                                          }
                                         onClick={(e) => {
                                             const target = e.target as HTMLElement;
-                                            onClick?.(Number(target.textContent));
+                                            handleClick?.(Number(target.textContent));
                                         }}>
                                         {elem}
                                     </Button>
@@ -186,6 +192,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                 </div>
 
                 <Button
+                    key='pagination-next'
                     buttonType="button"
                     label="Next"
                     size="medium"
@@ -195,7 +202,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
                         name: 'angle-right',
                         appearance: 'solid'
                     }}
-                    onClick={() => onClick?.(currentPageNumber + 1)}
+                    onClick={() => handleClick?.(currentPageNumber + 1)}
                 >
                     Next
                 </Button>
