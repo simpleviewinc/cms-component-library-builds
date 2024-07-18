@@ -1,6 +1,7 @@
 :where(.nav-menu-button) {
 	position: relative;
-	display: flex;
+	display: inline-flex;
+	flex-direction: column;
 	align-items: center;
 	justify-content: center;
 	gap: 4px;
@@ -12,30 +13,58 @@
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-size-text-sm);
 	line-height: 1.25;
+	text-align: center;
 	color: var(--base-white);
 	border: none;
-	background: none;
+	border-radius: var(--radius-sm);
+	background-color: var(--brand-600);
 	cursor: pointer;
+}
+
+:where(.nav-menu-button):focus-visible {
+	outline: var(--ring-brand-white);
 }
 
 :where(.nav-menu-button):disabled,
 :where(.nav-menu-button.disabled),
 :where(.nav-menu-button[aria-disabled='true']) {
 	cursor: not-allowed;
-	pointer-events: none;
+}
+
+:where(.nav-menu-button) :where(.close-icon, .open-icon, .menu-text) {
+	inline-size: 100%;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 :where(.nav-menu-button) :where(.close-icon, .open-icon) {
-	transition: opacity 0.3s ease, visibility 0.3s ease;
+	font-size: var(--font-size-text-lg);
+}
+
+:where(.nav-menu-button) :where(.open-icon, .menu-text) {
+	opacity: 1;
+	visibility: visible;
 }
 
 :where(.nav-menu-button .open-icon) {
 	inline-size: 100%;
-	opacity: 1;
 }
 
 :where(.nav-menu-button .close-icon) {
 	position: absolute;
 	inset: 50% auto auto 50%;
 	translate: -50% -50%;
+	opacity: 0;
+	visibility: hidden;
+}
+
+/*----- active button -----*/
+
+:where(.nav-menu-button.active) :where(.open-icon, .menu-text) {
+	opacity: 0;
+	visibility: hidden;
+}
+
+:where(.nav-menu-button.active .close-icon) {
+	opacity: 1;
+	visibility: visible;
 }

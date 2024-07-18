@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Icon, { IconProps } from '../Icon';
+import Icon from '../Icon';
 import styles from './NavMenuButton.module.css';
 
 export type NavMenuButtonProps = {
@@ -85,6 +85,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 			closeIcon = <Icon name='xmark-large' />,
 			hideMenuText = false,
 			className = '',
+			'aria-label': ariaLabel = 'toggle navigation menu',
 			...otherProps
 		},
 		ref,
@@ -98,10 +99,6 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 			cssModules: [styles],
 		});
 
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
-
 		function handleMenuToggle() {
 			setMenuOpen((cur) => !cur);
 		}
@@ -111,20 +108,29 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 				<button
 					ref={ref}
 					className={classes}
+					type='button'
 					aria-label={ariaLabel}
+					aria-haspopup='true'
+					aria-expanded={menuOpen}
 					onClick={handleMenuToggle}
-					{...sanitizedArgs}
+					{...otherProps}
 				>
-					{menuOpen && (
-						<span className='close-icon'>{closeIcon}</span>
-					)}
-					{!menuOpen && (
-						<>
-							<span className='open-icon'>
-								{openIcon}
-							</span>
-							{!hideMenuText && 'Menu'}
-						</>
+					<span
+						className={styles['close-icon']}
+						aria-hidden='true'
+					>
+						{closeIcon}
+					</span>
+					<span
+						className={styles['open-icon']}
+						aria-hidden='true'
+					>
+						{openIcon}
+					</span>
+					{!hideMenuText && (
+						<span className={styles['menu-text']}>
+							Menu
+						</span>
 					)}
 				</button>
 			</ErrorBoundary>
