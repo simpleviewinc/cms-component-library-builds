@@ -1,0 +1,41 @@
+:where(.nav-menu-button) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 4px;
+	min-inline-size: 38px;
+	min-block-size: 40px;
+	padding-block-start: 6px;
+	margin: 0;
+	font-family: var(--font-brand-body);
+	font-weight: var(--font-weight-medium);
+	font-size: var(--font-size-text-sm);
+	line-height: 1.25;
+	color: var(--base-white);
+	border: none;
+	background: none;
+	cursor: pointer;
+}
+
+:where(.nav-menu-button):disabled,
+:where(.nav-menu-button.disabled),
+:where(.nav-menu-button[aria-disabled='true']) {
+	cursor: not-allowed;
+	pointer-events: none;
+}
+
+:where(.nav-menu-button) :where(.close-icon, .open-icon) {
+	transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+:where(.nav-menu-button .open-icon) {
+	inline-size: 100%;
+	opacity: 1;
+}
+
+:where(.nav-menu-button .close-icon) {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -50%;
+}
