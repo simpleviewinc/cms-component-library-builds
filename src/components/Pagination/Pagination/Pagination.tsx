@@ -2,9 +2,9 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import styles from './Pagination.module.css';
 import { Text } from '../../Text';
 import Button from '../../Button';
+import styles from './Pagination.module.css';
 
 export type PaginationProps = {
 	/**
