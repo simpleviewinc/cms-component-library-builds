@@ -1,33 +1,61 @@
+:where(.wrapper) {
+    filter: drop-shadow(0px 2px 6px rgba(16, 24, 40, 0.30));
+}
+
 :where(.rate-pin) {
     background-color: var(--base-white);
     display: inline;
-    border-radius: var(--radius-md);
-    padding: 6px 12px;
+    padding: var(--space-2) var(--space-4);
     color: var(--base-black, #fff);
     position: relative;
     font-size: var(--font-size-text-sm);
-    font-weight: var(----font-weight-semibold);
-    filter: drop-shadow(0px 2px 5px rgba(0, 0, 0, 0.2));
-    transition: background-color 200ms, color 200ms;
-    &:after {
-        content: '';
-        position: absolute;
-        bottom: -6px;
-        left: 50%;
-        border-left: 13px solid transparent;
-        border-right: 13px solid transparent;
-        border-top: 8px solid var(--base-white);
-        border-radius: 10px;
-        transform: translateX(-50%);
-        transition: border-top 200ms;
-    }
+    font-weight: var(--font-weight-semibold);
+    text-align: center;
+  }
+
+:where(.rate-pin) {
+  --a: 115deg; /* angle */
+  --h: 6px;   /* height */
+  --p: 50%;  /* triangle position (0%:left 100%:right) */
+  --r: var(--radius-lg); /* the radius */
+  --b: 2px; /* border width  */
+  --c1: none;
+  --c2: var(--base-white);
+
+  border-radius: var(--r) var(--r) min(var(--r),100% - var(--p) - var(--h)*tan(var(--a)/2)) min(var(--r),var(--p) - var(--h)*tan(var(--a)/2))/var(--r);
+  clip-path: polygon(0 100%,0 0,100% 0,100% 100%,
+    min(100%,var(--p) + var(--h)*tan(var(--a)/2)) 100%,
+    var(--p) calc(100% + var(--h)),
+    max(0%  ,var(--p) - var(--h)*tan(var(--a)/2)) 100%);
+  background: var(--c1);
+  border-image: conic-gradient(var(--c1) 0 0) fill 0/
+    var(--r) max(0%,100% - var(--p) - var(--h)*tan(var(--a)/2)) 0 max(0%,var(--p) - var(--h)*tan(var(--a)/2))/0 0 var(--h) 0;
+  position: relative;
 }
 
-:where(.rate-pin:hover) {
-    background-color: var(--brand-600);
-    color: var(--base-white);
-    &:after {
-        border-top: 8px solid var(--brand-600);
-    }
+.rate-pin:before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  padding: var(--b);
+  border-radius: inherit;
+  clip-path: polygon(0 100%,0 0,100% 0,100% 100%,
+    min(100% - var(--b),var(--p) + var(--h)*tan(var(--a)/2) - var(--b)*tan(45deg - var(--a)/4)) calc(100% - var(--b)),
+    var(--p) calc(100% + var(--h) - var(--b)/sin(var(--a)/2)),
+    max(       var(--b),var(--p) - var(--h)*tan(var(--a)/2) + var(--b)*tan(45deg - var(--a)/4)) calc(100% - var(--b)));
+  background: var(--c2) content-box;
+  border-image: conic-gradient(var(--c2) 0 0) fill 0/
+    var(--r) max(var(--b),100% - var(--p) - var(--h)*tan(var(--a)/2)) 0 max(var(--b),var(--p) - var(--h)*tan(var(--a)/2))/0 0 var(--h) 0;
 }
 
+:where(.rate-pin:focus-visible, .rate-pin:focus) {
+  outline: none !important;
+  --c1: rgba(158, 119, 237, 0.24);
+}
+
+:where(.rate-pin:hover, .rate-pin:active) {
+  --c1: none;
+  --c2: var(--brand-600);
+  color: var(--base-white);
+}

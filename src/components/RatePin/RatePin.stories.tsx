@@ -14,4 +14,6 @@ const Template: StoryFn<typeof RatePin> = (
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+    rate: 288
+};

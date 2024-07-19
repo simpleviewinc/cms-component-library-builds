@@ -2,30 +2,25 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { Text } from '../Text';
 import styles from './RatePin.module.css';
-
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
 
 export type RatePinProps = {
     /**
      * Aria label attribute for screen readers
      */
-    rate: string
+    rate: number
     /**
      * Aria label attribute for screen readers
      */
     'aria-label'?: string;
 } & SVComponent &
-    React.HtmlHTMLAttributes<HTMLDivElement>;
+    React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
-/*
- *
+/**
+ * This is a map rates pin to be used a google map
+ * It takes in a single rate prop as a number and renders it with a "$" as a prefix
  */
-const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
+const RatePin = forwardRef<HTMLButtonElement, RatePinProps>(
     function RatePin({ className = '', rate, ...args }, ref) {
         const classes = getClasses({
             classes: ['rate-pin', ...className.trim().split(' ')],
@@ -38,13 +33,15 @@ const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
 
         return (
             <ErrorBoundary name='RatePin'>
-                <div
-                    ref={ref}
-                    className={classes}
-                    {...sanitizedArgs}
-                >
-                    {`$${rate}`}
-                </div>
+                <article className={styles.wrapper}>
+                    <button
+                        ref={ref}
+                        className={classes}
+                        {...sanitizedArgs}
+                    >
+                        {`$${rate}`}
+                    </button>
+                </article>
             </ErrorBoundary>
         );
     },
