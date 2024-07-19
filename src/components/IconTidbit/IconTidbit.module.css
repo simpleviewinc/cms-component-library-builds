@@ -37,12 +37,8 @@
 	margin-top: 0.25rem;
 }
 
-:where(.icon-tidbit .title) {
-	line-height: 1.25;
-}
-
 :where(.icon-tidbit .description) {
-	line-height: 1.43;
+	line-height: var(--font-lineheight-text-md);
 }
 
 /* Without description */
@@ -71,14 +67,16 @@
 
 	:where(.icon-tidbit .title) {
 		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
 	}
 
 	:where(.icon-tidbit .description) {
 		font-size: var(--font-size-body-md);
-		line-height: 1.5;
+		line-height: var(--font-lineheight-body-md);
 	}
 
 	:where(.icon-tidbit.without-description .title) {
 		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
 	}
 }
