@@ -54,8 +54,10 @@
 	:where(.icon-tile:hover) {
 		color: var(
 			--icon-tile-text-color-hover-override,
-			var(--icon-tile-base-color-hover-override),
-			var(--icon-tile-color)
+			var(
+				--icon-tile-base-color-hover-override,
+				var(--icon-tile-color)
+			)
 		);
 		background-color: var(
 			--icon-tile-background-color-hover-override,
@@ -66,8 +68,10 @@
 	:where(.icon-tile:hover svg) {
 		color: var(
 			--icon-tile-icon-color-hover-override,
-			var(--icon-tile-base-color-hover-override),
-			var(--icon-tile-color)
+			var(
+				--icon-tile-base-color-hover-override,
+				var(--icon-tile-color)
+			)
 		);
 	}
 }
