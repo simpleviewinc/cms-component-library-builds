@@ -8,12 +8,12 @@ export default {
 	component: Card,
 } as Meta<typeof Card>;
 
-type TilePropsWithWidth = CardProps & {
+type CardPropsWithWidth = CardProps & {
 	width: number;
 };
 
-const Template: StoryFn<TilePropsWithWidth> = (
-	args: TilePropsWithWidth,
+const Template: StoryFn<CardPropsWithWidth> = (
+	args: CardPropsWithWidth,
 ) => {
 	const { width, ...rest } = args;
 
