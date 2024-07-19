@@ -26,9 +26,16 @@ export type PaginationProps = {
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-/*
+/**
  * The pagination component is used to add previous, next, and page number buttons to be able to navigate data such as LEO listings.
  * This component does not house logic and is just a navigaton piece with a function that will return either a relating number depending on the button clicked.
+ * CSS Classes for theming:
+ * - `.variant-small`: Target the small variant
+ * - `.variant-large`: Target the large variant
+ * - `.numbers`: This is the div that holds all the pages buttons
+ * - `.page-buttons`: Each page number buttons has this class
+ * - `.current-page`: The active page button
+ * - `.elipsis`: Target the elipsis spans
  */
 const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 	function Pagination(
@@ -98,15 +105,14 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 			return output;
 		}
 
-		const buttons: (string | number)[] = getNumbers(
+		const buttons = getNumbers(
 			currentPageNumber,
 			totalPages,
-		);
+		).map((elem, index) => ({ id: index, value: elem }));
 
 		const variantSmall = (
 			<div className={styles['variant-small']}>
 				<Button
-					key='pagination-previous'
 					buttonType='button'
 					label='Previous'
 					size='medium'
@@ -125,7 +131,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					Pages {currentPageNumber} of {totalPages}
 				</Text>
 				<Button
-					key='pagination-next'
 					buttonType='button'
 					label='Next'
 					size='medium'
@@ -143,7 +148,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		const variantLarge = (
 			<div className={styles['variant-large']}>
 				<Button
-					key='pagination-previous'
 					buttonType='button'
 					label='Previous'
 					size='medium'
@@ -160,9 +164,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 
 				<div className={styles.numbers}>
 					{buttons.map((elem) => {
-						const isElipsis = elem === elipsis;
+						const isElipsis = elem.value === elipsis;
 						const highlightClass =
-							elem === currentPageNumber
+							elem.value === currentPageNumber
 								? styles['current-page']
 								: '';
 						const elipsisClass = isElipsis
@@ -175,55 +179,53 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 							.filter((e) => e)
 							.join(' ');
 
+						if (isElipsis) {
+							return (
+								<Text
+									className={elipsisClass}
+									key={elem.id}
+									as='span'
+									variant='textSm'
+								>
+									{elipsis}
+								</Text>
+							);
+						}
 						return (
-							// eslint-disable-next-line react/jsx-no-useless-fragment
-							<>
-								{isElipsis ? (
-									<Text
-										className={elipsisClass}
-										key={Math.random()}
-										as='span'
-										variant='textSm'
-									>
-										{elipsis}
-									</Text>
-								) : (
-									<Button
-										key={Math.random()}
-										buttonType='button'
-										label={`Pages ${
-											elem as string
-										}`}
-										size='medium'
-										variant='secondaryGray'
-										className={buttonClasses}
-										disabled={
-											(elem === 1 &&
-												currentPage === 1) ||
-											(elem === totalPages &&
-												currentPage ===
-													totalPages)
-										}
-										onClick={(e) => {
-											const target =
-												e.target as HTMLElement;
-											handleClick?.(
-												Number(
-													target.textContent,
-												),
-											);
-										}}
-									>
-										{elem}
-									</Button>
-								)}
-							</>
+							<Button
+								key={elem.id}
+								buttonType='button'
+								label={`Pages ${
+									elem.value as string
+								}`}
+								size='medium'
+								variant='secondaryGray'
+								className={buttonClasses}
+								disabled={
+									(elem.value === 1 &&
+										currentPage === 1) ||
+									(elem.value === totalPages &&
+										currentPage ===
+											totalPages)
+								}
+								onClick={(e) => {
+									const target =
+										e.target as HTMLElement;
+									handleClick?.(
+										Number(
+											target.textContent,
+										),
+									);
+								}}
+							>
+								{elem.value}
+							</Button>
 						);
+
 					})}
 				</div>
 
 				<Button
-					key='pagination-next'
 					buttonType='button'
 					label='Next'
 					size='medium'
