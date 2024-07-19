@@ -4,8 +4,8 @@ import TidbitLayoutTemplate, {
 } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import DateRange from '../../DateRange';
-import styles from '../Tidbit.module.css';
 import { WrapLink } from '../../Link';
+import styles from '../Tidbit.module.css';
 
 const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function EventsTidbit(
