@@ -7,10 +7,25 @@ export default {
 	component: IconTidbit,
 } as Meta<typeof IconTidbit>;
 
-const Template: StoryFn<typeof IconTidbit> = (
-	args: IconTidbitProps,
+type IconTidbitStoryArgs = IconTidbitProps & {
+	width?: number;
+};
+
+const Template: StoryFn<IconTidbitStoryArgs> = (
+	args: IconTidbitStoryArgs,
 ) => {
-	return <IconTidbit {...args} />;
+	const { width = 600, ...rest } = args;
+
+	return (
+		<div
+			style={{
+				containerType: 'inline-size',
+				maxWidth: `${width}px`,
+			}}
+		>
+			<IconTidbit {...rest} />
+		</div>
+	);
 };
 
 export const Icon = Template.bind({});
@@ -21,12 +36,25 @@ Icon.args = {
 	},
 	title: 'Title',
 	description: 'Description',
-	sizeVariant: 'md',
 	heading: 3,
 	iconLabel: 'Paw icon',
 	link: {
 		url: 'https://simpleviewinc.com',
 		target: '_blank',
+	},
+	width: 600,
+};
+
+Icon.argTypes = {
+	width: {
+		control: {
+			type: 'number',
+			min: 300,
+			max: 2000,
+			step: 100,
+		},
+		description:
+			'For Storybook testing only and is not a part of the Icon Tidbit compponent. Sets the max-width (px) of the parent container.',
 	},
 };
 
@@ -35,7 +63,6 @@ Numeral.args = {
 	icon: 13,
 	title: 'Title',
 	description: 'Description',
-	sizeVariant: 'md',
 	heading: 3,
 	iconLabel: 'Number 13',
 	link: {

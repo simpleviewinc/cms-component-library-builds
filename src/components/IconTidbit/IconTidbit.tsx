@@ -22,10 +22,6 @@ export type IconTidbitProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * The size of the icon tidbit
-	 */
-	sizeVariant?: 'sm' | 'md';
-	/**
 	 * The icon (`{ name: string, appearance?: 'solid' | 'regular' | 'brand'}`) or number (0-999) to display
 	 */
 	icon?: IconOpts | IntOpts;
@@ -56,7 +52,6 @@ export type IconTidbitProps = {
 const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 	function IconTidbit(
 		{
-			sizeVariant = 'md',
 			heading = 3,
 			icon,
 			title,
@@ -71,23 +66,17 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 		const classes = getClasses({
 			classes: [
 				'icon-tidbit',
-				sizeVariant,
-				description
+				description?.trim().length
 					? 'with-description'
 					: 'without-description',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
-
-		let titleVariant: keyof typeof TextStyleVariants = 'textLg';
-		if (sizeVariant === 'md') {
-			titleVariant = 'textXl';
-		}
-		if (!description) {
-			titleVariant = 'displaySm';
-		}
-
+		const titleVariant: keyof typeof TextStyleVariants = (() => {
+			if (!description?.trim().length) return 'displayXs';
+			return 'textLg';
+		})();
 		let num: IntOpts | undefined;
 		let iconProps: IconOpts | undefined;
 
@@ -171,11 +160,11 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 									{title}
 								</Text>
 							)}
-							{!!description && (
+							{!!description?.trim().length && (
 								<LineClamp maxLine={2}>
 									<Text
 										as='p'
-										variant='bodyMd'
+										variant='bodySm'
 										weight='regular'
 										className={styles.description}
 									>
