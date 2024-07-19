@@ -9,13 +9,7 @@ import { WrapLink } from '../../Link';
 
 const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function EventsTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -53,7 +47,6 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				heading={heading}
 				metaTextTitle={metaTextTitle}
 				metaTextBody={metaTextBody}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

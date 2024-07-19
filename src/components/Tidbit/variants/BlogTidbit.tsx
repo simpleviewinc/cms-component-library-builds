@@ -7,13 +7,7 @@ import styles from '../Tidbit.module.css';
 
 const BlogTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function BlogTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -29,7 +23,6 @@ const BlogTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				metaTextTitle={metaTextTitle}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

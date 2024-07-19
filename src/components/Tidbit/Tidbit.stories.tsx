@@ -3,20 +3,48 @@ import React from 'react';
 import Tidbit, { TidbitProps } from './Tidbit';
 import * as testData from '../../utils/test-data';
 
+type TidbitStoryArgs = TidbitProps & {
+	width?: number;
+};
+
 export default {
 	title: 'Widgets/Tidbit',
 	component: Tidbit,
-} as Meta<typeof Tidbit>;
+} as Meta<TidbitStoryArgs>;
 
-const Template: StoryFn<typeof Tidbit> = (args: TidbitProps) => {
-	return <Tidbit {...args} />;
+const Template: StoryFn<TidbitStoryArgs> = (args: TidbitStoryArgs) => {
+	const { width = 600, ...rest } = args;
+
+	return (
+		<div
+			style={{
+				containerType: 'inline-size',
+				maxWidth: `${width}px`,
+			}}
+		>
+			<Tidbit {...rest} />
+		</div>
+	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'sm',
+	width: 600,
+};
+
+Default.argTypes = {
+	width: {
+		control: {
+			type: 'number',
+			min: 200,
+			max: 2000,
+			step: 100,
+		},
+		description:
+			'For Storybook testing only and is not a part of the Tidbit compponent. Sets the max-width (px) of the parent container.',
+	},
 };
 
 export const Attraction = Template.bind({});
