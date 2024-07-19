@@ -188,21 +188,6 @@
 	--focus: var(--ring-brand);
 }
 
-:where(.btn.expand-button) {
-	--text-color: var(--base-white);
-	--text-color-hover: var(--base-white);
-	--text-color-disabled: rgba(255, 255, 255, 0.5);
-	--text-color-active: var(--base-white);
-	--bg-color: rgba(0, 0, 0, 0.5);
-	--bg-color-hover: rgba(0, 0, 0, 0.7);
-	--bg-color-disabled: rgba(0, 0, 0, 0.5);
-	--bg-color-active: rgba(0, 0, 0, 0.5);
-	--box-shadow: none;
-
-	border: none;
-	backdrop-filter: blur(0);
-}
-
 :where(.btn.btn-inherit, .link.btn-inherit) {
 	--bg-color: inherit;
 
@@ -454,17 +439,37 @@
 	--text-decoration-link: underline;
 }
 
+:where(.btn.expand-button) {
+	--icon-gap: 8px;
+	--block-padding: 9px;
+	--inline-padding: 12px;
+	--text-color: var(--base-white);
+	--text-color-hover: var(--base-white);
+	--text-color-disabled: rgba(255, 255, 255, 0.5);
+	--text-color-active: var(--base-white);
+	--font-weight: var(--font-weight-medium);
+	--bg-color: rgba(0, 0, 0, 0.5);
+	--bg-color-hover: rgba(0, 0, 0, 0.7);
+	--bg-color-disabled: rgba(0, 0, 0, 0.5);
+	--bg-color-active: rgba(0, 0, 0, 0.5);
+	--border-width: 0px;
+	--box-shadow: none;
+
+	border: none;
+	backdrop-filter: blur(0);
+}
+
 :where(
 		.btn:focus-visible,
 		.btn.btn-focus-visible,
 		.link:focus-visible,
 		.link.btn-focus-visible
 	) {
+	--border-color: var(--border-focus, var(--border, inherit));
+
 	outline: var(--focus);
 	background-color: var(--bg-color-focus, var(--bg-color, inherit));
 	color: var(--text-color-focus, var(--text-color, inherit));
-	--border-color: var(--border-focus, var(--border, inherit));
-	border: 1px solid var(--border-color);
 }
 
 @media (hover: hover) {

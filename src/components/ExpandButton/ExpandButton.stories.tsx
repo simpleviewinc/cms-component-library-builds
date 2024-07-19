@@ -10,6 +10,7 @@ export default {
 const buttonArgs: ExpandButtonProps = {
 	icon: {
 		name: 'images',
+		appearance: 'sharp-regular',
 	},
 	children: '(52)',
 	disabled: false,
