@@ -1,51 +1,99 @@
 :where(.icon-tile) {
-	display: inline-block;
-}
+	--icon-tile-padding-block: 21px;
+	--icon-tile-padding-inline: 8px;
+	--icon-tile-color: var(--gray-950);
 
-:where(.icon-tile a) {
-	display: inline-flex;
+	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	text-align: center;
-	padding: var(
-		--icon-tile-padding-override,
-		1.375rem 1.625rem 1.125rem
-	);
-	border-radius: 16px;
-	aspect-ratio: 197/90;
-	height: var(--icon-tile-height-override, 90px);
-	flex-shrink: 0;
 	gap: 2px;
-	background: var(--icon-tile-background-color-override, #ebeef3);
-	backdrop-filter: blur(2px);
-	/* Note: backdrop-filter has minimal browser support */
+	inline-size: 100%;
+	flex-shrink: 0;
+	padding-block: var(
+		--icon-tile-padding-block-override,
+		var(--icon-tile-padding-block)
+	);
+	padding-inline: var(
+		--icon-tile-padding-inline-override,
+		var(--icon-tile-padding-inline)
+	);
+	text-align: center;
 	text-decoration: none;
+	line-height: 1.25;
+	color: var(
+		--icon-tile-text-color-override,
+		var(--icon-tile-base-color-override, var(--icon-tile-color))
+	);
+	background-color: var(
+		--icon-tile-background-color-override,
+		var(--gray-200)
+	);
+	border-radius: 12px;
+	/* Note: backdrop-filter has minimal browser support */
+	backdrop-filter: blur(2px);
+	transition: color
+			var(--icon-tile-transition-override, 0.1s ease-out),
+		background-color
+			var(--icon-tile-transition-override, 0.1s ease-out);
 }
 
 :where(.icon-tile svg) {
-	font-size: var(--icon-tile-icon-font-size, 1.625rem);
-	line-height: var(--font-lineheight-0);
+	line-height: 1.2;
 	color: var(
 		--icon-tile-icon-color-override,
-		var(--icon-tile-base-color-override, #141416)
+		var(--icon-tile-base-color-override, var(--icon-tile-color))
 	);
 }
 
-:where(.icon-tile p) {
-	color: var(
-		--icon-tile-text-color-override,
-		var(--icon-tile-base-color-override, #141416)
-	);
-	font-family: var(
-		--icon-tile-font-override,
-		var(--font-sans, inherit)
-	);
-	font-style: normal;
-	font-weight: var(
-		--icon-tile-font-weight-override,
-		var(--font-weight-5, 500)
-	);
-	font-size: var(--icon-tile-font-size-override, var(--font-size-1));
-	line-height: var(--font-lineheight-3);
+:where(.icon-tile :global(.text)) {
+	line-height: inherit;
+}
+
+@media (hover: hover) {
+	:where(.icon-tile:hover) {
+		color: var(
+			--icon-tile-text-color-hover-override,
+			var(--icon-tile-base-color-hover-override),
+			var(--icon-tile-color)
+		);
+		background-color: var(
+			--icon-tile-background-color-hover-override,
+			var(--gray-300)
+		);
+	}
+
+	:where(.icon-tile:hover svg) {
+		color: var(
+			--icon-tile-icon-color-hover-override,
+			var(--icon-tile-base-color-hover-override),
+			var(--icon-tile-color)
+		);
+	}
+}
+
+@container (min-width: 10.3125em) {
+	:where(.icon-tile) {
+		--icon-tile-padding-block: 24px;
+		--icon-tile-padding-inline: 20px;
+		--icon-font-size-override: 1.375rem;
+	}
+
+	:where(.icon-tile :global(.text)) {
+		font-size: var(--font-size-text-md);
+	}
+}
+
+@container (min-width: 17.25em) {
+	:where(.icon-tile) {
+		--icon-tile-padding-block: 33px;
+		--icon-tile-padding-inline: 40px;
+		--icon-font-size-override: 2.125rem;
+
+		gap: 4px;
+	}
+
+	:where(.icon-tile :global(.text)) {
+		font-size: var(--font-size-text-xl);
+	}
 }

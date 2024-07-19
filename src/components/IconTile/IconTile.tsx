@@ -32,20 +32,25 @@ const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 
 		return (
 			<ErrorBoundary name='Icon Tile'>
-				<div
+				<WrapLink
+					link={data.link}
 					ref={ref}
 					className={classes}
 					aria-label={data.title}
 					{...props}
 				>
-					<WrapLink link={data.link}>
-						<Icon
-							name={data.icon}
-							appearance={iconAppearance}
-						/>
-						<Text>{data.title}</Text>
-					</WrapLink>
-				</div>
+					<Icon
+						name={data.icon}
+						appearance={iconAppearance}
+						widthType='inherit'
+					/>
+					<Text
+						variant='textXs'
+						weight='semibold'
+					>
+						{data.title}
+					</Text>
+				</WrapLink>
 			</ErrorBoundary>
 		);
 	},
