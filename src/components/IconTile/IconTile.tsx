@@ -5,8 +5,8 @@ import * as DataTypes from '../../types/data-types';
 import Icon, { IconPrefixes } from '../Icon/Icon';
 import { WrapLink } from '../Link';
 import { Text } from '../Text';
-import styles from './IconTile.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './IconTile.module.css';
 
 export type IconTileProps = {
 	/**
