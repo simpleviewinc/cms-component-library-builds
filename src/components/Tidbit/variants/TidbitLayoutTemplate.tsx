@@ -3,6 +3,7 @@ import * as DataTypes from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { Text } from '../../Text';
+import LineClamp from '../../LineClamp';
 import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
 
@@ -83,13 +84,18 @@ const TidbitLayoutTemplate = forwardRef<
 			)}
 
 			{(data.description || data.teaser) && (
-				<Text
-					as='p'
-					variant='bodySm'
-					className={styles['tidbit-description']}
+				<LineClamp
+					className={styles['tidbit-description-clamp']}
+					maxLine={2}
 				>
-					{data.description || data.teaser}
-				</Text>
+					<Text
+						as='p'
+						variant='bodySm'
+						className={styles['tidbit-description']}
+					>
+						{data.description || data.teaser}
+					</Text>
+				</LineClamp>
 			)}
 		</article>
 	);
