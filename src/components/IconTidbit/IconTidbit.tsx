@@ -1,5 +1,4 @@
 import React, { forwardRef } from 'react';
-
 import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -7,7 +6,6 @@ import Icon, { IconProps } from '../Icon/Icon';
 import LineClamp from '../LineClamp';
 import { Text, TextStyleVariants } from '../Text';
 import { LinkAsset, WrapLink } from '../Link';
-
 import styles from './IconTidbit.module.css';
 
 export type IconOpts = Omit<
