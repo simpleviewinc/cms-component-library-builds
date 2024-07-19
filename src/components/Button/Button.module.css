@@ -456,7 +456,7 @@
 	--box-shadow: none;
 
 	border: none;
-	backdrop-filter: blur(0);
+	backdrop-filter: var(--backdrop-blur-md);
 }
 
 :where(
@@ -509,10 +509,6 @@
 				).btn-link.btn-hover
 		) {
 		--text-decoration-link: underline;
-	}
-
-	:where(.btn.expand-btn:hover) {
-		backdrop-filter: var(--backdrop-blur-md);
 	}
 }
 
