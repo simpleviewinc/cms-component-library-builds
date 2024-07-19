@@ -105,10 +105,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 			return output;
 		}
 
-		const buttons = getNumbers(
-			currentPageNumber,
-			totalPages,
-		).map((elem, index) => ({ id: index, value: elem }));
+		const buttons = getNumbers(currentPageNumber, totalPages).map(
+			(elem, index) => ({ id: index, value: elem }),
+		);
 
 		const variantSmall = (
 			<div className={styles['variant-small']}>
@@ -195,9 +194,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 							<Button
 								key={elem.id}
 								buttonType='button'
-								label={`Pages ${
-									elem.value as string
-								}`}
+								label={`Pages ${elem.value as string}`}
 								size='medium'
 								variant='secondaryGray'
 								className={buttonClasses}
@@ -205,23 +202,19 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 									(elem.value === 1 &&
 										currentPage === 1) ||
 									(elem.value === totalPages &&
-										currentPage ===
-											totalPages)
+										currentPage === totalPages)
 								}
 								onClick={(e) => {
 									const target =
 										e.target as HTMLElement;
 									handleClick?.(
-										Number(
-											target.textContent,
-										),
+										Number(target.textContent),
 									);
 								}}
 							>
 								{elem.value}
 							</Button>
 						);
-
 					})}
 				</div>
 
