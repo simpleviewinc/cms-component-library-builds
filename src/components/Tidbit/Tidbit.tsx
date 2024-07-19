@@ -31,6 +31,9 @@ export type TidbitProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Tidbit component renders a subtitle, title, and description with a link, along with any pertinent information specific to the data type, such as trail difficulty or tour length.
+ */
 const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 	{
 		data,
