@@ -10,10 +10,6 @@
 	max-width: var(--max-layout-width);
 }
 
-:where(.tidbit.md) {
-	--max-layout-width: 560px;
-}
-
 :where(.tidbit .tidbit-title > a)::before {
 	content: '';
 	position: absolute;
@@ -32,9 +28,11 @@
 	color: var(--primary-text-color);
 }
 
-:where(.tidbit :global(.text).tidbit-meta-body),
-:where(.tidbit :global(.text).tidbit-meta-title) {
+:where(.tidbit .tidbit-meta-body),
+:where(.tidbit .tidbit-meta-title) {
 	--text-base-color-override: var(--secondary-text-color);
+
+	display: block;
 }
 
 :where(.tidbit .tidbit-description) {
@@ -45,11 +43,6 @@
 	display: flex;
 	align-items: center;
 	gap: 6px;
-}
-
-:where(.tidbit.trail .tidbit-meta-title) {
-	display: flex;
-	align-items: center;
 }
 
 :where(.tidbit :global(.text) .rating) {
@@ -76,26 +69,32 @@
 	background-color: transparent;
 }
 
+/*----- trail -----*/
+
+:where(.tidbit.trail .tidbit-meta-title) {
+	display: flex;
+	align-items: center;
+}
+
 :where(.tidbit.trail .tidbit-difficulty :global(.sticker)) {
 	--sticker-background-color-override: transparent;
 	--sticker-color-override: var(--gray-600);
 	--sticker-font-size-override: var(--font-size-text-sm);
 	--sticker-font-weight-override: var(--font-weight-medium);
 	--sticker-line-height-override: var(--font-lineheight-text-sm);
-	letter-spacing: var(--font-letterspacing-text-sm);
 	--sticker-padding-inline-override: 3px 0;
 	--sticker-padding-block-override: 0;
 	--icon-height-override: 18px;
 	--sticker-gap-override: 4px;
+
+	letter-spacing: var(--font-letterspacing-text-sm);
 }
+
+/*----- media queries -----*/
 
 @media (hover: hover) {
 	:where(.tidbit:hover .tidbit-title > a) {
 		color: inherit;
 		text-decoration: none;
-	}
-
-	:where(.tidbit:hover .tidbit-title) {
-		text-decoration: underline;
 	}
 }
