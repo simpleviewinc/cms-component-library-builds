@@ -97,6 +97,10 @@
 }
 
 @container (min-width: 35em) {
+	:where(.tidbit) {
+		--line-clamp-max-line-override: 3;
+	}
+
 	:where(.tidbit .tidbit-title) {
 		font-size: var(--font-size-text-xl);
 	}
