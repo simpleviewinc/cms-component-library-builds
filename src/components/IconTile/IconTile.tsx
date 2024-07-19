@@ -20,6 +20,9 @@ export type IconTileProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * Icon Tile renders data as a simple tile with a flat background, icon, and some text, all wrapped in an optional link.
+ */
 const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 	function IconTile(
 		{ iconAppearance = 'regular', data, className = '', ...props },
