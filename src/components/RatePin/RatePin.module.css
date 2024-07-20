@@ -1,61 +1,92 @@
 :where(.wrapper) {
-    filter: drop-shadow(0px 2px 6px rgba(16, 24, 40, 0.30));
+	filter: drop-shadow(0px 2px 6px rgba(16, 24, 40, 0.3));
 }
 
 :where(.rate-pin) {
-    background-color: var(--base-white);
-    display: inline;
-    padding: var(--space-2) var(--space-4);
-    color: var(--base-black, #fff);
-    position: relative;
-    font-size: var(--font-size-text-sm);
-    font-weight: var(--font-weight-semibold);
-    text-align: center;
-  }
+	--a: 115deg;
+	/* angle */
+	--h: 6px;
+	/* height */
+	--p: 50%;
+	/* triangle position (0%:left 100%:right) */
+	--r: var(--radius-lg);
+	/* the radius */
+	--b: 2px;
+	/* border width  */
+	--c1: none;
+	--c2: var(--base-white);
 
-:where(.rate-pin) {
-  --a: 115deg; /* angle */
-  --h: 6px;   /* height */
-  --p: 50%;  /* triangle position (0%:left 100%:right) */
-  --r: var(--radius-lg); /* the radius */
-  --b: 2px; /* border width  */
-  --c1: none;
-  --c2: var(--base-white);
+	background-color: var(--base-white);
+	display: inline;
+	padding: var(--space-2) var(--space-4);
+	color: var(--base-black, #fff);
+	position: relative;
+	font-size: var(--font-size-text-sm);
+	font-weight: var(--font-weight-semibold);
+	text-align: center;
+	--ring-brand-white-box-shadow: none;
 
-  border-radius: var(--r) var(--r) min(var(--r),100% - var(--p) - var(--h)*tan(var(--a)/2)) min(var(--r),var(--p) - var(--h)*tan(var(--a)/2))/var(--r);
-  clip-path: polygon(0 100%,0 0,100% 0,100% 100%,
-    min(100%,var(--p) + var(--h)*tan(var(--a)/2)) 100%,
-    var(--p) calc(100% + var(--h)),
-    max(0%  ,var(--p) - var(--h)*tan(var(--a)/2)) 100%);
-  background: var(--c1);
-  border-image: conic-gradient(var(--c1) 0 0) fill 0/
-    var(--r) max(0%,100% - var(--p) - var(--h)*tan(var(--a)/2)) 0 max(0%,var(--p) - var(--h)*tan(var(--a)/2))/0 0 var(--h) 0;
-  position: relative;
+	border-radius: var(--r) var(--r)
+		min(var(--r), 100% - var(--p) - var(--h) * tan(var(--a) / 2))
+		min(var(--r), var(--p) - var(--h) * tan(var(--a) / 2)) /
+		var(--r);
+	clip-path: polygon(
+		0 100%,
+		0 0,
+		100% 0,
+		100% 100%,
+		min(100%, var(--p) + var(--h) * tan(var(--a) / 2)) 100%,
+		var(--p) calc(100% + var(--h)),
+		max(0%, var(--p) - var(--h) * tan(var(--a) / 2)) 100%
+	);
+	background: var(--c1);
+	border-image: conic-gradient(var(--c1) 0 0) fill 0 / var(--r)
+		max(0%, 100% - var(--p) - var(--h) * tan(var(--a) / 2)) 0
+		max(0%, var(--p) - var(--h) * tan(var(--a) / 2)) / 0 0 var(--h)
+		0;
+	position: relative;
 }
 
 .rate-pin:before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  padding: var(--b);
-  border-radius: inherit;
-  clip-path: polygon(0 100%,0 0,100% 0,100% 100%,
-    min(100% - var(--b),var(--p) + var(--h)*tan(var(--a)/2) - var(--b)*tan(45deg - var(--a)/4)) calc(100% - var(--b)),
-    var(--p) calc(100% + var(--h) - var(--b)/sin(var(--a)/2)),
-    max(       var(--b),var(--p) - var(--h)*tan(var(--a)/2) + var(--b)*tan(45deg - var(--a)/4)) calc(100% - var(--b)));
-  background: var(--c2) content-box;
-  border-image: conic-gradient(var(--c2) 0 0) fill 0/
-    var(--r) max(var(--b),100% - var(--p) - var(--h)*tan(var(--a)/2)) 0 max(var(--b),var(--p) - var(--h)*tan(var(--a)/2))/0 0 var(--h) 0;
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	padding: var(--b);
+	border-radius: inherit;
+	clip-path: polygon(
+		0 100%,
+		0 0,
+		100% 0,
+		100% 100%,
+		min(
+				100% - var(--b),
+				var(--p) + var(--h) * tan(var(--a) / 2) - var(--b) *
+					tan(45deg - var(--a) / 4)
+			)
+			calc(100% - var(--b)),
+		var(--p) calc(100% + var(--h) - var(--b) / sin(var(--a) / 2)),
+		max(
+				var(--b),
+				var(--p) - var(--h) * tan(var(--a) / 2) + var(--b) *
+					tan(45deg - var(--a) / 4)
+			)
+			calc(100% - var(--b))
+	);
+	background: var(--c2) content-box;
+	border-image: conic-gradient(var(--c2) 0 0) fill 0 / var(--r)
+		max(var(--b), 100% - var(--p) - var(--h) * tan(var(--a) / 2)) 0
+		max(var(--b), var(--p) - var(--h) * tan(var(--a) / 2)) / 0 0
+		var(--h) 0;
 }
 
-:where(.rate-pin:focus-visible, .rate-pin:focus) {
-  outline: none !important;
-  --c1: rgba(158, 119, 237, 0.24);
+:where(button.rate-pin):focus-visible {
+	--c1: rgba(158, 119, 237, 0.24);
+	outline: none;
 }
 
 :where(.rate-pin:hover, .rate-pin:active) {
-  --c1: none;
-  --c2: var(--brand-600);
-  color: var(--base-white);
+	--c1: none;
+	--c2: var(--brand-600);
+	color: var(--base-white);
 }

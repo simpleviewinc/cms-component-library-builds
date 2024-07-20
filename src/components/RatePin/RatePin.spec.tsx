@@ -7,23 +7,19 @@ import RatePin from './RatePin';
 expect.extend(toHaveNoViolations);
 
 describe('RatePin', () => {
-    it('should not have any testable a11y violations', async () => {
-        const rate = 10;
-        const { container } = render(
-            <RatePin rate={rate} />,
-        );
-        const results = await axe(container);
+	it('should not have any testable a11y violations', async () => {
+		const rate = 10;
+		const { container } = render(<RatePin rate={rate} />);
+		const results = await axe(container);
 
-        expect(results).toHaveNoViolations();
-    });
+		expect(results).toHaveNoViolations();
+	});
 
-    it('should apply the rates prop', () => {
-        const rate = 234;
-        render(
-            <RatePin rate={rate} />
-        );
+	it('should apply the rates prop', () => {
+		const rate = 234;
+		render(<RatePin rate={rate} />);
 
-        const results = screen.getByRole('button');
-        expect(results.textContent).toContain(rate.toString());
-    });
+		const results = screen.getByRole('button');
+		expect(results.textContent).toContain(rate.toString());
+	});
 });
