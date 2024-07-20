@@ -3,7 +3,6 @@ import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
-import DateRange from '../../DateRange';
 import { WrapLink } from '../../Link';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
