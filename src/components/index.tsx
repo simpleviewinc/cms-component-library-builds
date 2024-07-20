@@ -204,3 +204,6 @@ export * from './NavLogo';
 
 export { default as Weather } from './Weather';
 export * from './Weather';
+
+export { default as RatePin } from './RatePin';
+export * from './RatePin';
