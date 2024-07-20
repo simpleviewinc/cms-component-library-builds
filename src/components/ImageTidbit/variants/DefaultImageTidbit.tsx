@@ -4,6 +4,7 @@ import ImageTidbitLayoutTemplate, {
 } from './ImageTidbitLayoutTemplate';
 import PhotoCredit from '../../PhotoCredit';
 import LineClamp from '../../LineClamp';
+import { Text } from '../../Text';
 import { getClasses } from '../../../lib/componentLib';
 import styles from '../ImageTidbit.module.css';
 
@@ -14,7 +15,6 @@ const DefaultImageTidbit = forwardRef<
 	{
 		data,
 		heading = 2,
-		sizeVariant,
 		hidePhotoCredit = false,
 		className = '',
 		...otherProps
@@ -31,15 +31,17 @@ const DefaultImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{data.description && (
 				<LineClamp maxLine={2}>
-					<p className={styles.description}>
+					<Text
+						className={styles.description}
+						variant='bodySm'
+					>
 						{data.description}
-					</p>
+					</Text>
 				</LineClamp>
 			)}
 			{!hidePhotoCredit && data.credit && data.credit !== '' && (

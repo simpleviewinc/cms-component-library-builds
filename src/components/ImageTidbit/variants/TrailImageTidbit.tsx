@@ -4,13 +4,14 @@ import ImageTidbitLayoutTemplate, {
 } from './ImageTidbitLayoutTemplate';
 import Icon from '../../Icon';
 import { getClasses } from '../../../lib/componentLib';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const TrailImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function TrailImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -23,16 +24,17 @@ const TrailImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{!!data.region && (
-				<p
+				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
+					variant='textMd'
+					weight='medium'
 				>
 					{data.region.title}
-				</p>
+				</Text>
 			)}
 			{!!data.distance && (
 				<div
@@ -41,10 +43,14 @@ const TrailImageTidbit = forwardRef<
 					<Icon
 						className={styles['trail-icon']}
 						name='person-hiking'
-						iconSize='sm'
-						widthType='fixed'
+						widthType='inherit'
 					/>
-					<span>{data.distance}</span>
+					<Text
+						as='span'
+						variant='textMd'
+					>
+						{data.distance}
+					</Text>
 				</div>
 			)}
 		</ImageTidbitLayoutTemplate>

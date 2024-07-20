@@ -4,14 +4,15 @@ import ImageTidbitLayoutTemplate, {
 } from './ImageTidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import DateRange from '../../DateRange';
-import styles from '../ImageTidbit.module.css';
 import { WrapLink } from '../../Link';
+import { Text } from '../../Text';
+import styles from '../ImageTidbit.module.css';
 
 const EventImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function EventsImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -24,11 +25,10 @@ const EventImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
-			{data.venue?.title && (
+			{!!data.venue?.title && (
 				<WrapLink
 					className={`${styles['meta-text']} ${styles['venue-wrapper']}`}
 					link={
@@ -40,26 +40,24 @@ const EventImageTidbit = forwardRef<
 							: undefined
 					}
 				>
-					<p
+					<Text
 						className={`${styles['meta-text']} ${styles.venue}`}
+						variant='textSm'
+						weight='medium'
 					>
 						{data.venue.title}
-					</p>
+					</Text>
 				</WrapLink>
 			)}
-			{(data.startDate || data.endDate) && (
-				<div
-					className={`${styles['meta-text']} ${styles['date-range']}`}
+
+			{!!data.cat?.title && (
+				<Text
+					className={`${styles['meta-text']} ${styles.cat}`}
+					variant='textSm'
+					weight='medium'
 				>
-					<DateRange
-						startDate={
-							data.startDate ? data.startDate : undefined
-						}
-						endDate={
-							data.endDate ? data.endDate : undefined
-						}
-					/>
-				</div>
+					{data.cat.title}
+				</Text>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
