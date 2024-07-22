@@ -34,19 +34,6 @@ Default.args = {
 	width: 600,
 };
 
-Default.argTypes = {
-	width: {
-		control: {
-			type: 'number',
-			min: 200,
-			max: 2000,
-			step: 100,
-		},
-		description:
-			'For Storybook testing only and is not a part of the Tidbit compponent. Sets the max-width (px) of the parent container.',
-	},
-};
-
 export const Attraction = Template.bind({});
 Attraction.args = {
 	data: {
@@ -114,3 +101,26 @@ Trail.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 600,
 };
+
+const widthControl = {
+	width: {
+		control: {
+			type: 'number',
+			min: 200,
+			max: 2000,
+			step: 100,
+		},
+		description:
+			'For Storybook testing only and is not a part of the Tidbit compponent. Sets the max-width (px) of the parent container.',
+	},
+};
+
+Default.argTypes = widthControl;
+Attraction.argTypes = widthControl;
+Blog.argTypes = widthControl;
+Event.argTypes = widthControl;
+Lodging.argTypes = widthControl;
+Offer.argTypes = widthControl;
+Restaurant.argTypes = widthControl;
+Tour.argTypes = widthControl;
+Trail.argTypes = widthControl;
