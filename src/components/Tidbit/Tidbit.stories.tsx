@@ -53,12 +53,14 @@ Attraction.args = {
 		...testData.attraction,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Blog = Template.bind({});
 Blog.args = {
 	data: testData.blog,
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Event = Template.bind({});
@@ -67,6 +69,7 @@ Event.args = {
 		...testData.event,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Lodging = Template.bind({});
@@ -75,6 +78,7 @@ Lodging.args = {
 		...testData.accommodation,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Offer = Template.bind({});
@@ -83,6 +87,7 @@ Offer.args = {
 		...testData.offer,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Restaurant = Template.bind({});
@@ -91,6 +96,7 @@ Restaurant.args = {
 		...testData.restaurant,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Tour = Template.bind({});
@@ -99,10 +105,12 @@ Tour.args = {
 		...testData.tour,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };
 
 export const Trail = Template.bind({});
 Trail.args = {
 	data: testData.trail,
 	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 600,
 };

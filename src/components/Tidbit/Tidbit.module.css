@@ -24,7 +24,6 @@
 }
 
 :where(.tidbit .tidbit-title) {
-	line-height: 1.3;
 	color: var(--title-text-color);
 }
 
@@ -90,9 +89,23 @@
 /*----- media queries -----*/
 
 @media (hover: hover) {
-	:where(.tidbit:hover .tidbit-title > a) {
+	:where(.tidbit:hover .tidbit-title > a),
+	:where(.tidbit a.venue:hover),
+	:where(.tidbit a.listing:hover) {
 		color: inherit;
 		text-decoration: underline;
+	}
+
+	:where(
+			.tidbit:hover:has(
+					a.venue:hover,
+					a.listing:hover,
+					a.rating:hover
+				)
+				.tidbit-title
+				> a
+		) {
+		text-decoration: none;
 	}
 }
 
@@ -103,10 +116,11 @@
 
 	:where(.tidbit .tidbit-title) {
 		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
 	}
 
 	:where(.tidbit .tidbit-description) {
 		font-size: var(--font-size-body-md);
-		line-height: 1.5;
+		line-height: var(--font-lineheight-body-md);
 	}
 }

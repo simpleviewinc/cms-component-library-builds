@@ -31,7 +31,10 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		if (data.venue) {
 			if (data.venue.url) {
 				metaTextBody = (
-					<WrapLink link={{ url: data.venue.url }}>
+					<WrapLink
+						link={{ url: data.venue.url }}
+						className={styles.venue}
+					>
 						{data.venue.title}
 					</WrapLink>
 				);

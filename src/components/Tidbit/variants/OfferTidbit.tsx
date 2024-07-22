@@ -22,7 +22,10 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		if (data.listings) {
 			if (data.listings[0].url) {
 				metaTextTitle = (
-					<WrapLink link={{ url: data.listings[0].url }}>
+					<WrapLink
+						link={{ url: data.listings[0].url }}
+						className={styles.listing}
+					>
 						{data.listings[0].title}
 					</WrapLink>
 				);
