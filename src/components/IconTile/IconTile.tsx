@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { SVComponent } from '../../types/shared';
+import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
 import Icon, { IconPrefixes } from '../Icon/Icon';
@@ -14,6 +14,10 @@ export type IconTileProps = {
 	 */
 	iconAppearance?: keyof typeof IconPrefixes;
 	/**
+	 * Determines the heading tag associated with the title.
+	 */
+	heading?: HeadingType;
+	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
 	 */
 	data: DataTypes.DataType;
@@ -25,7 +29,13 @@ export type IconTileProps = {
  */
 const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 	function IconTile(
-		{ iconAppearance = 'regular', data, className = '', ...props },
+		{
+			iconAppearance = 'regular',
+			data,
+			heading = 2,
+			className = '',
+			...props
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -48,8 +58,10 @@ const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 						widthType='inherit'
 					/>
 					<Text
+						as={`h${heading}`}
 						variant='textXs'
 						weight='semibold'
+						className={styles['icon-tile-title']}
 					>
 						{data.title}
 					</Text>

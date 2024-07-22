@@ -1,14 +1,16 @@
 :where(.icon-tile) {
-	--icon-tile-min-height: 80px;
-	--icon-tile-padding-block: 12px;
-	--icon-tile-padding-inline: 8px;
+	--icon-tile-min-height: var(--space-20);
+	--icon-tile-padding-block: var(--space-3);
+	--icon-tile-padding-inline: var(--space-2);
 	--icon-tile-color: var(--gray-950);
+	--icon-tile-border-radius: var(--radius-xl);
+	--icon-tile-gap: var(--space-05);
 
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 2px;
+	gap: var(--icon-tile-gap);
 	inline-size: 100%;
 	min-height: var(--icon-tile-min-height);
 	flex-shrink: 0;
@@ -22,7 +24,6 @@
 	);
 	text-align: center;
 	text-decoration: none;
-	line-height: 1.25;
 	color: var(
 		--icon-tile-text-color-override,
 		var(--icon-tile-base-color-override, var(--icon-tile-color))
@@ -31,7 +32,7 @@
 		--icon-tile-background-color-override,
 		var(--gray-200)
 	);
-	border-radius: 12px;
+	border-radius: var(--icon-tile-border-radius);
 	/* Note: backdrop-filter has minimal browser support */
 	backdrop-filter: blur(2px);
 	transition: color
@@ -46,10 +47,6 @@
 		--icon-tile-icon-color-override,
 		var(--icon-tile-base-color-override, var(--icon-tile-color))
 	);
-}
-
-:where(.icon-tile :global(.text)) {
-	line-height: inherit;
 }
 
 @media (hover: hover) {
@@ -80,28 +77,30 @@
 
 @container (min-width: 10.3125em) {
 	:where(.icon-tile) {
-		--icon-tile-min-height: 94px;
-		--icon-tile-padding-block: 20px;
-		--icon-tile-padding-inline: 20px;
+		--icon-tile-min-height: 5.875rem;
+		--icon-tile-padding-block: var(--space-5);
+		--icon-tile-padding-inline: var(--space-5);
 		--icon-font-size-override: 1.375rem;
 	}
 
-	:where(.icon-tile :global(.text)) {
+	:where(.icon-tile .icon-tile-title) {
 		font-size: var(--font-size-text-md);
+		line-height: var(--font-lineheight-text-md);
 	}
 }
 
 @container (min-width: 17.25em) {
 	:where(.icon-tile) {
-		--icon-tile-min-height: 132px;
-		--icon-tile-padding-block: 20px;
-		--icon-tile-padding-inline: 40px;
+		--icon-tile-min-height: 8.25rem;
+		--icon-tile-padding-block: var(--space-5);
+		--icon-tile-padding-inline: var(--space-10);
+		--icon-tile-border-radius: var(--radius-2xl);
+		--icon-tile-gap: var(--space-1);
 		--icon-font-size-override: 2.125rem;
-
-		gap: 4px;
 	}
 
-	:where(.icon-tile :global(.text)) {
+	:where(.icon-tile .icon-tile-title) {
 		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
 	}
 }
