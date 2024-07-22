@@ -9,10 +9,11 @@
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 6.5px 6px 5.5px;
+	padding: 0;
 	margin: 0;
 	width: 2rem;
 	height: 2rem;
+	line-height: 1;
 	color: var(--fav-button-color);
 	background-color: var(--fav-button-background);
 	border: var(--fav-button-border);
