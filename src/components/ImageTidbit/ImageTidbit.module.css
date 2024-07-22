@@ -95,6 +95,18 @@
 		color: inherit;
 		text-decoration: underline;
 	}
+
+	:where(
+			.image-tidbit:hover:has(
+					.rating a:hover,
+					a.venue-wrapper:hover,
+					:global(.favorite-button):hover,
+					a.listing-venue:hover
+				)
+				a.title-wrapper
+		) {
+		text-decoration: none;
+	}
 }
 
 @container (min-width: 35em) {
