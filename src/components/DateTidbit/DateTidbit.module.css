@@ -39,12 +39,6 @@
 	color: var(--title-color);
 }
 
-@media (hover: hover) {
-	:where(.date-tidbit > a:hover .title) {
-		text-decoration: underline;
-	}
-}
-
 :where(.description) {
 	font-weight: var(--font-weight-regular);
 	color: var(--description-color);
@@ -65,6 +59,12 @@
 }
 
 /* md */
+
+@media (hover: hover) {
+	:where(.date-tidbit > a:hover .title) {
+		text-decoration: underline;
+	}
+}
 
 @media (min-width: 37.5em) {
 	:where(.date-tidbit:not(.sm) .content-wrapper) {

@@ -37,10 +37,6 @@ export type DateTidbitProps = {
 	 */
 	description?: string;
 	/**
-	 * The size of the tidbit (defaults to `sm` on mobile and `md` on tablet/desktop, always `sm` on mobile viewport widths)
-	 */
-	sizeVariant?: 'sm' | 'md';
-	/**
 	 * The link to wrap the tidbit with
 	 */
 	link?: LinkAsset;
@@ -59,7 +55,6 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 			title,
 			description,
 			link,
-			sizeVariant = 'md',
 			heading = 3,
 			className = '',
 			...args
@@ -69,19 +64,12 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 		const classes = getClasses({
 			classes: [
 				'date-tidbit',
-				sizeVariant,
 				!!startDate && !!endDate ? 'with-range' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
-
 		const displayDate = date ?? startDate ?? endDate;
-
-		const dateStickerSizeVariantMap = {
-			sm: 'md',
-			md: 'lg',
-		};
 
 		return (
 			<ErrorBoundary name='DateTidbit'>
@@ -98,22 +86,14 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 							<DateComponent
 								date={displayDate}
 								variant='sticker'
-								sizeVariant={
-									dateStickerSizeVariantMap[
-										sizeVariant
-									] as DateProps['sizeVariant']
-								}
+								sizeVariant='md'
 							/>
 						)}
 						<div className={styles['text-wrapper']}>
 							{!!title && (
 								<Text
 									as={`h${heading}`}
-									variant={
-										sizeVariant === 'sm'
-											? 'textLg'
-											: 'textXl'
-									}
+									variant='textLg'
 									weight='semibold'
 									className={styles.title}
 								>
