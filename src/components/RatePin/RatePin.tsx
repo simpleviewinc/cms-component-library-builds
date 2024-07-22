@@ -12,15 +12,19 @@ export type RatePinProps = {
 	/**
 	 * Aria label attribute for screen readers
 	 */
+	prefix: string;
+	/**
+	 * Aria label attribute for screen readers
+	 */
 	'aria-label'?: string;
 } & SVComponent &
-	React.ButtonHTMLAttributes<HTMLButtonElement>;
+	React.HTMLAttributes<HTMLDivElement>;
 
 /**
  * This is a map rates pin to be used a google map
- * It takes in a single rate prop as a number and renders it with a "$" as a prefix
+ * It takes in a rate prop as a number, and prefix prop for the currency prefix.
  */
-const RatePin = forwardRef<HTMLButtonElement, RatePinProps>(
+const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
 	function RatePin({ className = '', rate, ...args }, ref) {
 		const classes = getClasses({
 			classes: ['rate-pin', ...className.trim().split(' ')],
@@ -34,13 +38,13 @@ const RatePin = forwardRef<HTMLButtonElement, RatePinProps>(
 		return (
 			<ErrorBoundary name='RatePin'>
 				<article className={styles.wrapper}>
-					<button
+					<div
 						ref={ref}
 						className={classes}
 						{...sanitizedArgs}
 					>
 						{`$${rate}`}
-					</button>
+					</div>
 				</article>
 			</ErrorBoundary>
 		);

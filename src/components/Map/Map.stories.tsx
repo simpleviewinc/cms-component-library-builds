@@ -1,6 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Map, { MapProviders, type MapProps } from './Map';
+import RatePin from '../RatePin';
 
 export default {
 	title: 'Widgets/Map',
@@ -58,6 +59,7 @@ const mapMarkers = {
 	mapPinIcon: mapMarkerRegular,
 	locationPinIcon: mapMarkerSolid,
 	svg: mapMarkerCustomSVG,
+	ratePin: <RatePin rate={325} />,
 };
 
 const mapMakerLabels = {
@@ -65,6 +67,7 @@ const mapMakerLabels = {
 	mapPinIcon: 'Map Pin Regular Icon (Font Awesome Icon)',
 	locationPinIcon: 'Location Pin Solid Icon (Font Awesome Icon)',
 	svg: 'Custom SVG (SVG React Component)',
+	ratePin: 'Map Pin with Rate (React Component)'
 };
 
 export const GoogleMaps = Template.bind({});
