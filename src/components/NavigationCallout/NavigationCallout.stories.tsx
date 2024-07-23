@@ -4,7 +4,7 @@ import type { ImageType } from '../Image';
 import NavigationCallout, {
 	type NavigationCalloutProps,
 } from './NavigationCallout';
-import Icon from '../Icon';
+import Icon, { type IconProps } from '../Icon';
 
 const asset: ImageType = {
 	sources: [
@@ -20,7 +20,7 @@ const asset: ImageType = {
 	},
 };
 
-const icon = (
+const icon: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
 		name='helicopter-symbol'
 		appearance='solid'

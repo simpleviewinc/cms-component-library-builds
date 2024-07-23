@@ -25,7 +25,7 @@ const asset = {
 	credits: 'Some credit',
 };
 
-const icon = (
+const icon: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
 		name='helicopter-symbol'
 		appearance='solid'
@@ -76,7 +76,7 @@ describe('NavigationCallout', () => {
 		expect(screen.getByText('buttonLabel')).toBeTruthy();
 	});
 	it('should render the icon', () => {
-		const icon = (
+		const icon: React.FunctionComponentElement<typeof Icon> = (
 			<Icon
 				name='helicopter-symbol'
 				appearance='solid'
