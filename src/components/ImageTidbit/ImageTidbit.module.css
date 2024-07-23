@@ -91,7 +91,11 @@
 /* Media queries */
 
 @media (hover: hover) {
-	:where(.image-tidbit:hover a.title-wrapper) {
+	:where(
+			.image-tidbit:hover a.title-wrapper,
+			.image-tidbit a.venue-wrapper:hover,
+			.image-tidbit a.listing-venue:hover
+		) {
 		color: inherit;
 		text-decoration: underline;
 	}
