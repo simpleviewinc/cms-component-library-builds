@@ -1,0 +1,67 @@
+/*----- default variant (link) -----*/
+
+:where(.social-icons) {
+	position: relative;
+	container-type: 'inline-size';
+	inline-size: 100%;
+}
+
+:where(.social-icons .list, .social-icons .item) {
+	padding: 0;
+	margin: 0;
+}
+
+:where(.social-icons .list) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--space-1);
+	list-style: none;
+}
+
+:where(.social-icons.dark-button-variant .list),
+:where(.social-icons.light-button-variant .list) {
+	gap: var(--space-5);
+}
+
+:where(.social-icons .item) {
+	flex-shrink: 0;
+}
+
+:where(.social-icons .link) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-8);
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+	text-decoration: none;
+	text-align: center;
+	color: var(--social-icon-color-override, var(--base-white));
+}
+
+:where(.social-icons.dark-button-variant .link),
+:where(.social-icons.light-button-variant .link) {
+	width: var(--space-10);
+	border-radius: var(--radius-md);
+}
+
+/*----- dark button variant -----*/
+
+:where(.social-icons.dark-button-variant .link) {
+	background-color: var(
+		--social-icon-background-override,
+		var(--brand-600)
+	);
+}
+
+/*----- light button variant -----*/
+
+:where(.social-icons.light-button-variant .link) {
+	color: var(--social-icon-color-override, var(--brand-600));
+	background-color: var(
+		--social-icon-background-override,
+		var(--base-white)
+	);
+}
