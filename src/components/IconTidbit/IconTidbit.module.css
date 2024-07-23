@@ -38,7 +38,7 @@
 }
 
 :where(.icon-tidbit .description) {
-	line-height: var(--font-lineheight-text-md);
+	color: var(--description-color);
 }
 
 /* Without description */

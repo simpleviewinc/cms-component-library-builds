@@ -35,7 +35,7 @@ Icon.args = {
 		appearance: 'solid',
 	},
 	title: 'Title',
-	description: 'Description',
+	description: `Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Hey, take a look at the earthlings. Goodbye! Hey, take a look at the earthlings. Goodbye! Jaguar shark! So tell me - does it really exist? They're using our own satellites against us. And the clock is ticking.`,
 	heading: 3,
 	iconLabel: 'Paw icon',
 	link: {
@@ -62,7 +62,7 @@ export const Numeral = Template.bind({});
 Numeral.args = {
 	icon: 13,
 	title: 'Title',
-	description: 'Description',
+	description: `Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Hey, take a look at the earthlings. Goodbye! Hey, take a look at the earthlings. Goodbye! Jaguar shark! So tell me - does it really exist? They're using our own satellites against us. And the clock is ticking.`,
 	heading: 3,
 	iconLabel: 'Number 13',
 	link: {
