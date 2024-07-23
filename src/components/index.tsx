@@ -129,6 +129,9 @@ export * from './MapPlaceholder';
 export { default as Marquee } from './Marquee';
 export * from './Marquee';
 
+export { default as NavCallsToAction } from './NavCallsToAction';
+export * from './NavCallsToAction';
+
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
 
