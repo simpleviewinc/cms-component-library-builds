@@ -29,7 +29,7 @@ export type NavigationCalloutProps = {
 	/**
 	 * Icon for the callout
 	 */
-	icon: React.ComponentClass<typeof Icon>;
+	icon: React.FunctionComponentElement<typeof Icon>;
 	/**
 	 * Aria label attribute for screen readers
 	 */
