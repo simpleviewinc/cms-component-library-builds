@@ -7,6 +7,7 @@ import { Text } from '../Text';
 import Link, { LinkAsset } from '../Link';
 import styles from './NavigationCallout.module.css';
 import Icon from '../Icon';
+import SlideMedia from '../SlideMedia';
 
 export type NavigationCalloutProps = {
 	/**
@@ -36,8 +37,7 @@ export type NavigationCalloutProps = {
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
-/*
+/**
  * This component is used to display a callout with an image and text. It is intended for use with the `Navigation` component.
  */
 const NavigationCallout = forwardRef<
@@ -71,7 +71,6 @@ const NavigationCallout = forwardRef<
 				ref={ref}
 				className={classes}
 				{...sanitizedArgs}
-				style={{ width: image.defaultSource.width }}
 			>
 				<div className={styles['img-cont']}>
 					<Image

@@ -2,21 +2,129 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import userEvent from '@testing-library/user-event';
+import Icon from '../Icon';
 import NavigationCallout from './NavigationCallout';
+import '@testing-library/jest-dom';
 
 expect.extend(toHaveNoViolations);
 
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
+const asset = {
+	sources: [
+		{
+			imageUrl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+			minScreenWidth: '330px',
+		},
+	],
+	defaultSource: {
+		imageUrl:
+			'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+		width: 330,
+		height: 455,
+	},
+	credits: 'Some credit',
+};
+
+const icon = (
+	<Icon
+		name='helicopter-symbol'
+		appearance='solid'
+		widthType='inherit'
+		iconSize='custom'
+		style={{ fontSize: '5rem', color: 'white' }}
+	/>
+);
 
 describe('NavigationCallout', () => {
-    it('should not have any testable a11y violations', async () => {
-        const { container } = render(
-            <NavigationCallout title='title' buttonLabel='buttonLabel' buttonUrl='buttonUrl' icon='icon' />,
-        );
-        const results = await axe(container);
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<NavigationCallout
+				title='title'
+				buttonLabel='buttonLabel'
+				buttonUrl='buttonUrl'
+				icon={icon}
+				image={asset}
+			/>,
+		);
+		const results = await axe(container);
 
-        expect(results).toHaveNoViolations();
-    });
+		expect(results).toHaveNoViolations();
+	});
+	it('should render the title', () => {
+		const title = 'Some title';
+		render(
+			<NavigationCallout
+				title={title}
+				buttonLabel='buttonLabel'
+				buttonUrl='buttonUrl'
+				icon={icon}
+				image={asset}
+			/>,
+		);
+		expect(screen.getByText(title)).toBeTruthy();
+	});
+	it('should render the button', () => {
+		render(
+			<NavigationCallout
+				title='title'
+				buttonLabel='buttonLabel'
+				buttonUrl='buttonUrl'
+				icon={icon}
+				image={asset}
+			/>,
+		);
+		expect(screen.getByText('buttonLabel')).toBeTruthy();
+	});
+	it('should render the icon', () => {
+		const icon = (
+			<Icon
+				name='helicopter-symbol'
+				appearance='solid'
+				widthType='inherit'
+				iconSize='custom'
+				style={{ fontSize: '5rem', color: 'white' }}
+				data-testid='icon'
+			/>
+		);
+		render(
+			<NavigationCallout
+				title='title'
+				buttonLabel='buttonLabel'
+				buttonUrl='buttonUrl'
+				icon={icon}
+				image={asset}
+			/>,
+		);
+		expect(screen.getByTestId('icon')).toBeTruthy();
+	});
+	it('should render the image', () => {
+		const altText = 'Some alt text';
+		const image = {
+			sources: [
+				{
+					imageUrl:
+						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					minScreenWidth: '330px',
+				},
+			],
+			defaultSource: {
+				imageUrl:
+					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				width: 330,
+				height: 455,
+			},
+			credits: 'Some credit',
+			altText: altText,
+		};
+		render(
+			<NavigationCallout
+				title='title'
+				buttonLabel='buttonLabel'
+				buttonUrl='buttonUrl'
+				icon={icon}
+				image={image}
+			/>,
+		);
+		expect(screen.getAllByAltText(altText)).toBeTruthy();
+	});
 });

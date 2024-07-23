@@ -1,25 +1,23 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import type { ImageType } from '../Image';
 import NavigationCallout, {
 	type NavigationCalloutProps,
 } from './NavigationCallout';
 import Icon from '../Icon';
 
-const asset = {
+const asset: ImageType = {
 	sources: [
 		{
 			imageUrl:
-				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 			minScreenWidth: '330px',
 		},
 	],
 	defaultSource: {
 		imageUrl:
-			'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_455,q_65,w_330,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-		width: 330,
-		height: 455,
+			'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 	},
-	credits: 'Some credit',
 };
 
 const icon = (
@@ -42,11 +40,42 @@ export default {
 const Template: StoryFn<typeof NavigationCallout> = (
 	args: NavigationCalloutProps,
 ) => {
-	return <NavigationCallout {...args} />;
+	return (
+		<div style={{ width: '330px' }}>
+			<NavigationCallout {...args} />
+		</div>
+	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
+	title: 'Subscript to our newsletter',
+	image: asset,
+	buttonUrl: 'https://simpleviewinc.com',
+	buttonLabel: 'Button label',
+	icon: icon,
+};
+
+const SizeToFit: StoryFn<typeof NavigationCallout> = (
+	args: NavigationCalloutProps,
+) => {
+	return (
+		<div style={{ display: 'flex', gap: '20px' }}>
+			<div style={{ width: '193px', height: '300px' }}>
+				<NavigationCallout {...args} />
+			</div>
+			<div style={{ width: '300px', height: '498px' }}>
+				<NavigationCallout {...args} />
+			</div>
+			<div style={{ width: '330px', height: '455px' }}>
+				<NavigationCallout {...args} />
+			</div>
+		</div>
+	);
+};
+
+export const TakeUpFullWidth = SizeToFit.bind({});
+TakeUpFullWidth.args = {
 	title: 'Subscript to our newsletter',
 	image: asset,
 	buttonUrl: 'https://simpleviewinc.com',
