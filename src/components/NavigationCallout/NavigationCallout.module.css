@@ -56,10 +56,18 @@
 	content: '';
 }
 
-:where(.navigation-callout .read-more) {
+:where(.navigation-callout .read-more, .navigation-callout a.read-more:visited) {
     color: var(--base-white);
     font-size: var(--font-size-text-sm);
     display: inline;
+}
+
+:where(.navigation-callout .read-more):visited {
+    color: var(--base-white);
+}
+
+:where(.navigation-callout .read-more):hover {
+    text-decoration: none;
 }
 
 :where(.navigation-callout .read-more):focus-visible {
