@@ -54,7 +54,10 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 					className={classes}
 					{...otherProps}
 				>
-					<List className={styles.list}>
+					<List
+						className={styles.list}
+						aria-label='social media links'
+					>
 						{validLinks.map((link) => {
 							const siteName =
 								link.social_network.split(/[-_]/)[0];
