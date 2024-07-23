@@ -52,6 +52,20 @@ describe('SocialIcons', () => {
 		expect(items.length !== socialMedia.length).toBeTruthy();
 	});
 
+	it('renders a title', () => {
+		render(
+			<SocialIcons
+				links={socialMedia}
+				title='Test Title'
+				data-testid='social-links'
+			/>,
+		);
+		const socialLinks = screen.getByTestId('social-links');
+		const title = socialLinks.querySelector(`.${styles.title}`);
+
+		expect(title).toHaveTextContent('Test Title');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<SocialIcons links={socialMedia} />,

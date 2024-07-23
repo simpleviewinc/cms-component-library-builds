@@ -1,9 +1,19 @@
-/*----- default variant (link) -----*/
+/*----- general -----*/
 
 :where(.social-icons) {
 	position: relative;
 	container-type: 'inline-size';
 	inline-size: 100%;
+}
+
+:where(.social-icons:has(.title)) {
+	display: flex;
+	align-items: center;
+	gap: 30px;
+}
+
+:where(.social-icons .title) {
+	color: var(--social-icon-title-color-override, var(--base-white));
 }
 
 :where(.social-icons .list, .social-icons .item) {
