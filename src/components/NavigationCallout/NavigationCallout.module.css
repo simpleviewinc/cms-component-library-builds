@@ -62,6 +62,11 @@
     display: inline;
 }
 
+:where(.navigation-callout .read-more):focus-visible {
+    background-color: transparent;
+}
+
+
 :where(.navigation-callout .read-more .arrow-icon) {
     font-size: var_(--font-size-text-sm);
 }
