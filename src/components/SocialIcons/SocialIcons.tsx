@@ -77,6 +77,7 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 													? 'sm'
 													: 'md'
 											}
+											aria-hidden='true'
 											{...link.icon}
 										/>
 									</Link>
