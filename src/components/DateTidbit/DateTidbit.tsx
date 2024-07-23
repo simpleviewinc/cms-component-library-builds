@@ -99,7 +99,12 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 								weight='semibold'
 								className={styles.title}
 							>
-								<WrapLink link={link}>{title}</WrapLink>
+								<WrapLink
+									link={link}
+									className={styles['title-text']}
+								>
+									{title}
+								</WrapLink>
 							</Text>
 						)}
 						{hasDescription &&
@@ -116,25 +121,24 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 								</LineClamp>
 							)}
 						{!!venue && (
-							<WrapLink
-								className={`${styles.venue} ${styles['meta-text']}`}
-								link={
-									venue.url
-										? {
-												url: venue.url,
-												target: '_blank',
-										  }
-										: undefined
-								}
+							<Text
+								variant='textSm'
+								weight='medium'
 							>
-								<Text
-									as='span'
-									variant='textSm'
-									weight='medium'
+								<WrapLink
+									className={`${styles.venue} ${styles['meta-text']}`}
+									link={
+										venue.url
+											? {
+													url: venue.url,
+													target: '_blank',
+											  }
+											: undefined
+									}
 								>
 									{venue.title}
-								</Text>
-							</WrapLink>
+								</WrapLink>
+							</Text>
 						)}
 						{!!category?.title && (
 							<Text

@@ -1,21 +1,22 @@
 :where(.date-tidbit) {
 	--title-color: var(--gray-950);
 	--description-color: var(--gray-600);
+	--date-sticker-width: 4.6875rem;
+	--date-tidbit-gap: var(--space-3);
 
 	position: relative;
 }
 
 :where(.date-tidbit:has(:global(.date-sticker))) {
 	display: grid;
-	grid-template-columns: 4.6875rem minmax(0, 1fr);
-	gap: var(--space-3);
+	grid-template-columns: var(--date-sticker-width) minmax(0, 1fr);
+	gap: var(--date-tidbit-gap);
 	align-items: start;
 }
 
 :where(.date-tidbit :global(.date-sticker)) {
-	flex-shrink: 0;
-	width: 4.6875rem;
-	height: 4.6875rem;
+	width: var(--date-sticker-width);
+	height: var(--date-sticker-width);
 }
 
 :where(.date-tidbit .text-wrapper) {
@@ -29,15 +30,21 @@
 	color: var(--title-color);
 }
 
-:where(.date-tidbit .title > a)::before {
+:where(.date-tidbit a.title-text)::before {
 	position: absolute;
 	inset: 0;
 	z-index: var(--layer-1);
 	content: '';
 }
 
+:where(.date-tidbit a:not(.title-text)) {
+	position: relative;
+	z-index: var(--layer-2);
+}
+
 :where(.date-tidbit .description),
-:where(.date-tidbit .meta-text) {
+:where(.date-tidbit .meta-text),
+:where(.date-tidbit .meta-text :global(.text)) {
 	color: var(--description-color);
 }
 
@@ -46,15 +53,32 @@
 }
 
 @media (hover: hover) {
-	:where(.date-tidbit:hover .title > a) {
+	:where(.date-tidbit:hover a.title-text) {
 		text-decoration: underline;
 	}
 
-	:where(.date-tidbit:hover:has(a.venue:hover) .title > a) {
+	:where(.date-tidbit:hover:has(a.venue:hover) a.title-text) {
 		text-decoration: none;
 	}
 
 	:where(.date-tidbit a.venue:hover) {
 		text-decoration: underline;
+	}
+}
+
+@container (min-width: 35rem) {
+	:where(.date-tidbit) {
+		--date-sticker-width: 5.375rem;
+		--date-tidbit-gap: var(--space-4);
+	}
+
+	:where(.date-tidbit .title) {
+		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
+	}
+
+	:where(.date-tidbit .description) {
+		font-size: var(--font-size-body-md);
+		line-height: var(--font-lineheight-body-md);
 	}
 }

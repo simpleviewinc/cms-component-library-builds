@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { event } from '../../utils/test-data';
 import DateTidbit, { type DateTidbitProps } from './DateTidbit';
 
 type DateTidbitStoryArgs = DateTidbitProps & {
@@ -73,8 +74,11 @@ Event.args = {
 	startDate: '2023-02-13T00:00:00-07:00',
 	endDate: '2023-02-15T00:00:00-07:00',
 	heading: 3,
-	title: 'The 1975 At Their Very Best',
-	description: 'Tucson Musica Hall',
+	title: event.title,
+	venue: event.venue,
+	cat: event.cat,
+	description:
+		'This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. this is the text style for the default tidbit slide.',
 	link: {
 		url: 'https://www.simpleviewinc.com',
 		target: '_blank',
