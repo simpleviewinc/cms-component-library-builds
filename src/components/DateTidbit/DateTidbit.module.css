@@ -1,11 +1,16 @@
-/* Controls */
-
 :where(.date-tidbit) {
 	--title-color: var(--gray-950);
 	--description-color: var(--gray-600);
+
+	position: relative;
 }
 
-/* sm */
+:where(.date-tidbit:has(:global(.date-sticker))) {
+	display: grid;
+	grid-template-columns: 4.6875rem minmax(0, 1fr);
+	gap: var(--space-3);
+	align-items: start;
+}
 
 :where(.date-tidbit :global(.date-sticker)) {
 	flex-shrink: 0;
@@ -13,79 +18,43 @@
 	height: 4.6875rem;
 }
 
-:where(.content-wrapper) {
-	display: inline-flex;
-	gap: 0.75rem;
-	align-items: flex-start;
-	justify-content: flex-start;
-	max-width: 23.4375rem;
-	width: 100%;
-}
-
-:where(.text-wrapper) {
+:where(.date-tidbit .text-wrapper) {
 	display: flex;
 	flex-direction: column;
-	margin-top: 0.25rem;
-	gap: 0.125rem;
-	align-items: flex-start;
-	justify-content: flex-start;
+	gap: var(--space-05);
+	margin-top: var(--space-1);
 }
 
-:where(.title) {
-	font-size: var(--font-size-text-lg);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
-	font-weight: var(--font-weight-semibold);
+:where(.date-tidbit .title) {
 	color: var(--title-color);
 }
 
-:where(.description) {
-	font-weight: var(--font-weight-regular);
-	color: var(--description-color);
-	font-size: var(--font-size-body-sm);
-	line-height: var(--font-lineheight-body-sm);
-	letter-spacing: var(--font-letterspacing-body-sm);
+:where(.date-tidbit .title > a)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-1);
+	content: '';
 }
 
-/* With date range */
-
-:where(.date-tidbit.with-range .description),
-:where(.date-tidbit :global(.date-range)) {
-	font-weight: var(--font-weight-medium);
+:where(.date-tidbit .description),
+:where(.date-tidbit .meta-text) {
 	color: var(--description-color);
-	font-size: var(--font-size-text-sm);
-	line-height: var(--font-lineheight-text-sm);
-	letter-spacing: var(--font-letterspacing-text-sm);
 }
 
-/* md */
+:where(.date-tidbit .meta-text) {
+	display: block;
+}
 
 @media (hover: hover) {
-	:where(.date-tidbit > a:hover .title) {
+	:where(.date-tidbit:hover .title > a) {
 		text-decoration: underline;
 	}
-}
 
-@media (min-width: 37.5em) {
-	:where(.date-tidbit:not(.sm) .content-wrapper) {
-		max-width: 35rem;
-		gap: 1rem;
+	:where(.date-tidbit:hover:has(a.venue:hover) .title > a) {
+		text-decoration: none;
 	}
 
-	:where(.date-tidbit:not(.sm) :global(.date-sticker)) {
-		width: 5.375rem;
-		height: 5.375rem;
-	}
-
-	:where(.date-tidbit:not(.sm) .title) {
-		font-size: var(--font-size-text-xl);
-		line-height: var(--font-lineheight-text-xl);
-		letter-spacing: var(--font-letterspacing-text-xl);
-	}
-
-	:where(.date-tidbit:not(.sm):not(.with-range) .description) {
-		font-size: var(--font-size-body-md);
-		line-height: var(--font-lineheight-body-md);
-		letter-spacing: var(--font-letterspacing-body-md);
+	:where(.date-tidbit a.venue:hover) {
+		text-decoration: underline;
 	}
 }

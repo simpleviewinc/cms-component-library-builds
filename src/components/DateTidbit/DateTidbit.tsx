@@ -1,13 +1,12 @@
 import React, { forwardRef } from 'react';
-
+import { CategoryType } from '../../types/data-types';
 import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
-import DateComponent, { DateProps } from '../Date/DateComponent';
+import DateComponent from '../Date/DateComponent';
 import { Text } from '../Text';
 import LineClamp from '../LineClamp';
-import DateRange from '../DateRange';
 
 import styles from './DateTidbit.module.css';
 
@@ -40,6 +39,14 @@ export type DateTidbitProps = {
 	 * The link to wrap the tidbit with
 	 */
 	link?: LinkAsset;
+	/**
+	 * The venue of the event, if applicable
+	 */
+	venue?: CategoryType;
+	/**
+	 * The event category, if applicable
+	 */
+	cat?: CategoryType;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -55,6 +62,8 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 			title,
 			description,
 			link,
+			venue,
+			cat: category,
 			heading = 3,
 			className = '',
 			...args
@@ -62,14 +71,11 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'date-tidbit',
-				!!startDate && !!endDate ? 'with-range' : '',
-				...className.trim().split(' '),
-			],
+			classes: ['date-tidbit', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const displayDate = date ?? startDate ?? endDate;
+		const hasDescription = !venue && !category;
 
 		return (
 			<ErrorBoundary name='DateTidbit'>
@@ -78,33 +84,30 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 					className={classes}
 					{...args}
 				>
-					<WrapLink
-						className={styles['content-wrapper']}
-						link={link}
-					>
-						{!!displayDate && (
-							<DateComponent
-								date={displayDate}
-								variant='sticker'
-								sizeVariant='md'
-							/>
+					{!!displayDate && (
+						<DateComponent
+							date={displayDate}
+							variant='sticker'
+							sizeVariant='md'
+						/>
+					)}
+					<div className={styles['text-wrapper']}>
+						{!!title && (
+							<Text
+								as={`h${heading}`}
+								variant='textLg'
+								weight='semibold'
+								className={styles.title}
+							>
+								<WrapLink link={link}>{title}</WrapLink>
+							</Text>
 						)}
-						<div className={styles['text-wrapper']}>
-							{!!title && (
-								<Text
-									as={`h${heading}`}
-									variant='textLg'
-									weight='semibold'
-									className={styles.title}
-								>
-									{title}
-								</Text>
-							)}
-							{!!description && (
+						{hasDescription &&
+							!!description?.trim().length && (
 								<LineClamp maxLine={2}>
 									<Text
 										as='p'
-										variant='textSm'
+										variant='bodySm'
 										weight='regular'
 										className={styles.description}
 									>
@@ -112,14 +115,37 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 									</Text>
 								</LineClamp>
 							)}
-							{(!!startDate || !!endDate) && (
-								<DateRange
-									startDate={startDate}
-									endDate={endDate}
-								/>
-							)}
-						</div>
-					</WrapLink>
+						{!!venue && (
+							<WrapLink
+								className={`${styles.venue} ${styles['meta-text']}`}
+								link={
+									venue.url
+										? {
+												url: venue.url,
+												target: '_blank',
+										  }
+										: undefined
+								}
+							>
+								<Text
+									as='span'
+									variant='textSm'
+									weight='medium'
+								>
+									{venue.title}
+								</Text>
+							</WrapLink>
+						)}
+						{!!category?.title && (
+							<Text
+								className={`${styles.category} ${styles['meta-text']}`}
+								variant='textSm'
+								weight='medium'
+							>
+								{category.title}
+							</Text>
+						)}
+					</div>
 				</article>
 			</ErrorBoundary>
 		);
