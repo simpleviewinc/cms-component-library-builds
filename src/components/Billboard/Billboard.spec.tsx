@@ -47,6 +47,26 @@ describe('Billboard', () => {
 		).toBeTruthy();
 	});
 
+	it('renders a carousel billboard when "variant" is set to "carousel"', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+				]}
+				variant='carousel'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+
+		expect(
+			billboard.classList.contains(styles['billboard-carousel']),
+		).toBeTruthy();
+	});
+
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {
 		render(
 			<Billboard
