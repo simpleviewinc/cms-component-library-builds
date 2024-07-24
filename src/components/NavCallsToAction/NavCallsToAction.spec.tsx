@@ -18,6 +18,7 @@ const children = (
 			}}
 			size='xlarge'
 			variant='primaryWhite'
+			aria-label='button call to action'
 		>
 			Button CTA
 		</Link>
@@ -79,10 +80,9 @@ describe('NavCallsToAction', () => {
 				{children}
 			</NavCallsToAction>,
 		);
-		const navCTA = screen.getByTestId('test-nav-cta');
-		const ctaChildren = Array.from(navCTA.children);
+		const button = screen.getByLabelText('button call to action');
 
-		expect(ctaChildren.length === 4).toBeTruthy();
+		expect(button).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {

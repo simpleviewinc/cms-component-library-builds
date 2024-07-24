@@ -109,4 +109,9 @@ Default.argTypes = {
 		description:
 			'For Storybook testing only and is not a part of the Nav Calls to Action compponent. Sets the max-width (px) of the parent container.',
 	},
+	children: {
+		table: {
+			disable: true,
+		},
+	},
 };
