@@ -8,16 +8,17 @@
 	left: 13.334px;
 	transform: translateY(-50%);
 	color: var(--gray-500);
+	pointer-events: none;
 }
 
-:where(.search-input),
-:where(.search-input label) {
+:where(.search-input) {
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
 }
 
 :where(.search-input label) {
+	font-family: var(--font-brand-body);
 	color: var(--gray-700);
 	font-size: var(--font-size-text-sm);
 	font-weight: var(--font-weight-medium);
@@ -29,21 +30,47 @@
 	background-color: var(--base-white);
 	border: 1px solid var(--gray-300);
 	border-radius: var(--radius-md);
-	padding: 9.334px 13.334px;
-	padding-left: 41.334px;
+	padding: 0.625rem 2.875rem 0.625rem 2.625rem;
 	color: var(--gray-900);
+	font-family: var(--font-brand-body);
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-size-text-md);
 	line-height: var(--font-lineheight-text-md);
 }
 
-/* ::placeholder does not work inside of :where */
-.search-input input::placeholder {
+:where(.search-input input)::placeholder {
 	color: var(--gray-400);
 	opacity: 1;
+	font-family: var(--font-brand-body);
 	font-weight: var(--font-weight-regular);
 	font-size: var(--font-size-text-md);
 	line-height: var(--font-lineheight-text-md);
+}
+
+:where(.search-input .cancel-button) {
+	position: absolute;
+	inset: 50% 14px auto auto;
+	translate: 0 -50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-6);
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+	color: var(--gray-500);
+	background: none;
+	border: none;
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+:where(.search-input .cancel-button.active) {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: all;
 }
 
 :where(.search-input input:disabled) {
@@ -52,9 +79,10 @@
 	cursor: not-allowed;
 }
 
-:where(.hint) {
-	align-self: stretch;
+:where(.search-input .hint) {
+	margin-top: var(--space-05);
 	color: var(--gray-600);
+	font-family: var(--font-brand-body);
 	font-size: var(--font-size-text-sm);
 	font-weight: var(--font-weight-regular);
 	line-height: var(--font-lineheight-text-sm);

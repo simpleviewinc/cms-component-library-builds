@@ -1,10 +1,9 @@
-import React, { forwardRef } from 'react';
-
+import React, { forwardRef, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './SearchInput.module.css';
 import Icon from '../Icon';
+import styles from './SearchInput.module.css';
 
 export type SearchInputProps = {
 	/**
@@ -54,10 +53,15 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 		},
 		ref,
 	) {
+		const [inputValue, setInputValue] = useState<string>(
+			args.value ? String(args.value) : '',
+		);
 		const classes = getClasses({
 			classes: ['search-input', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const argsSansValue = { ...args };
+		delete argsSansValue.value;
 
 		if (process.env.NODE_ENV !== 'production') {
 			if (!label) {
@@ -76,6 +80,18 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
+
+		function handleInput(event: React.FormEvent<HTMLInputElement>) {
+			const { target } = event;
+
+			if (!target) return;
+
+			setInputValue((target as HTMLInputElement).value);
+		}
+
+		function handleClearInput() {
+			setInputValue('');
+		}
 
 		return (
 			<ErrorBoundary name='SearchInput'>
@@ -104,8 +120,28 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							placeholder={placeholder}
 							id={ID}
 							name={NAME}
-							{...args}
+							value={inputValue}
+							onInput={handleInput}
+							{...argsSansValue}
 						/>
+						<button
+							className={`${styles['cancel-button']}${
+								inputValue.length
+									? ` ${styles.active}`
+									: ''
+							}`}
+							type='button'
+							aria-label='clear search input'
+							aria-controls={ID}
+							onClick={handleClearInput}
+						>
+							<Icon
+								name='xmark'
+								appearance='regular'
+								iconSize='lg'
+								aria-hidden='true'
+							/>
+						</button>
 					</div>
 					{!!hint && (
 						<span

@@ -21,6 +21,7 @@ Search.args = {
 	hint: 'This is a hint.',
 	placeholder: 'This is placeholder text',
 	labelHidden: false,
+	value: 'default value',
 };
 Search.argTypes = {
 	name: {
