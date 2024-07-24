@@ -44,7 +44,6 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 				{
 					'--social-icon-title-color-override': titleColor,
 					maxWidth: `${width}px`,
-					padding: '1.25rem',
 					backgroundColor: containerBackgroundColor,
 				} as React.CSSProperties
 			}

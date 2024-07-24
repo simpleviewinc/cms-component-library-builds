@@ -4,7 +4,6 @@ import { SocialMediaLinkType } from '../../types/data-types';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link from '../Link';
-import { List, ListItem } from '../List';
 import Icon from '../Icon';
 import { Text } from '../Text';
 import styles from './SocialIcons.module.css';
@@ -81,7 +80,7 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 							{title}
 						</Text>
 					)}
-					<List
+					<ul
 						className={styles.list}
 						aria-label='social media links'
 					>
@@ -90,7 +89,7 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 								link.social_network.split(/[-_]/)[0];
 
 							return (
-								<ListItem
+								<li
 									key={link.id}
 									className={styles.item}
 								>
@@ -111,10 +110,10 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 											{...link.icon}
 										/>
 									</Link>
-								</ListItem>
+								</li>
 							);
 						})}
-					</List>
+					</ul>
 				</div>
 			</ErrorBoundary>
 		);
