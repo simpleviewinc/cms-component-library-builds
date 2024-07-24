@@ -3,6 +3,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import CarouselArrows from './CarouselArrows';
+const { expect, describe, it } = require('@jest/globals');
 
 expect.extend(toHaveNoViolations);
 
@@ -84,5 +85,31 @@ describe('CarouselArrows', () => {
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
+	});
+	it('should set the variant prop', () => {
+		const variants = ['primary', 'outline', 'transparent'];
+
+		render(
+			<>
+				{variants.map((variant) => (
+					<CarouselArrows
+						variant={
+							variant as
+								| 'primary'
+								| 'outline'
+								| 'transparent'
+						}
+						data-testid={variant}
+						key={variant}
+						onButtonClick={() => {}}
+					/>
+				))}
+			</>,
+		);
+
+		variants.forEach((variant) => {
+			const btn = screen.getByTestId(variant);
+			expect(btn).toHaveClass(variant);
+		});
 	});
 });
