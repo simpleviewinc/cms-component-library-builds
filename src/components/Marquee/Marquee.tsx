@@ -1,8 +1,8 @@
 import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Marquee.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Marquee.module.css';
 
 enum MarqueeStyleVariants {
 	variant1 = 'marquee-variant1',
@@ -13,6 +13,11 @@ enum MarqueeStyleVariants {
 	variant6 = 'marquee-variant6',
 	variant7 = 'marquee-variant7',
 	variant8 = 'marquee-variant8',
+	billboard1 = 'billboard-variant1',
+	billboard2 = 'billboard-variant2',
+	billboard3 = 'billboard-variant3',
+	billboard4 = 'billboard-variant4',
+	billboard5 = 'billboard-variant5',
 }
 
 export type MarqueeProps = {
@@ -50,7 +55,6 @@ const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 		<ErrorBoundary name='Marquee'>
 			<Component
 				ref={ref}
-				variant={variant}
 				className={classes}
 				{...otherProps}
 			>
