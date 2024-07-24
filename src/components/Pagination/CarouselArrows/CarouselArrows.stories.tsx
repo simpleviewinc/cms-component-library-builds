@@ -10,8 +10,14 @@ export default {
 } as Meta<typeof CarouselArrows>;
 
 const Template: StoryFn<typeof CarouselArrows> = (args) => {
-	const { size, prevIcon, nextIcon, isNextDisabled, isPrevDisabled } =
-		args;
+	const {
+		size,
+		variant,
+		prevIcon,
+		nextIcon,
+		isNextDisabled,
+		isPrevDisabled,
+	} = args;
 
 	const handleButtonClick = (dir: string) => {
 		// eslint-disable-next-line no-console
@@ -19,22 +25,84 @@ const Template: StoryFn<typeof CarouselArrows> = (args) => {
 	};
 
 	return (
-		<div
-			style={{
-				height: '12rem',
-				padding: '1rem',
-				backgroundColor: '#f4f5f7',
-			}}
-		>
-			<div style={{ width: '6rem' }}>
-				<CarouselArrows
-					size={size}
-					prevIcon={prevIcon}
-					nextIcon={nextIcon}
-					onButtonClick={handleButtonClick}
-					isNextDisabled={isNextDisabled}
-					isPrevDisabled={isPrevDisabled}
-				/>
+		<div style={{ display: 'flex' }}>
+			<div
+				style={{
+					width: '100%',
+					padding: '1rem',
+					backgroundColor: '#fff',
+					height: '12rem',
+				}}
+			>
+				<div
+					style={{
+						width: '6rem',
+						display: 'flex',
+						flexDirection: 'column',
+					}}
+				>
+					<CarouselArrows
+						size={size}
+						variant={variant}
+						prevIcon={prevIcon}
+						nextIcon={nextIcon}
+						onButtonClick={handleButtonClick}
+						isNextDisabled={isNextDisabled}
+						isPrevDisabled={isPrevDisabled}
+					/>
+				</div>
+			</div>
+			<div
+				style={{
+					width: '100%',
+					padding: '1rem',
+					backgroundColor: '#F4F5F7',
+					height: '12rem',
+				}}
+			>
+				<div
+					style={{
+						width: '6rem',
+						display: 'flex',
+						flexDirection: 'column',
+					}}
+				>
+					<CarouselArrows
+						size={size}
+						variant={variant}
+						prevIcon={prevIcon}
+						nextIcon={nextIcon}
+						onButtonClick={handleButtonClick}
+						isNextDisabled={isNextDisabled}
+						isPrevDisabled={isPrevDisabled}
+					/>
+				</div>
+			</div>
+			<div
+				style={{
+					width: '100%',
+					padding: '1rem',
+					backgroundColor: '#000',
+					height: '12rem',
+				}}
+			>
+				<div
+					style={{
+						width: '6rem',
+						display: 'flex',
+						flexDirection: 'column',
+					}}
+				>
+					<CarouselArrows
+						size={size}
+						variant={variant}
+						prevIcon={prevIcon}
+						nextIcon={nextIcon}
+						onButtonClick={handleButtonClick}
+						isNextDisabled={isNextDisabled}
+						isPrevDisabled={isPrevDisabled}
+					/>
+				</div>
 			</div>
 		</div>
 	);
@@ -46,7 +114,7 @@ StandardButtons.args = {
 };
 
 const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
-	const { size, prevIcon, nextIcon } = args;
+	const { size, variant, prevIcon, nextIcon } = args;
 	const backgroundColors = [
 		'#e9d7fe',
 		'#d6bbfb',
@@ -119,6 +187,7 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 			>
 				<CarouselArrows
 					size={size}
+					variant={variant}
 					prevIcon={prevIcon}
 					nextIcon={nextIcon}
 					isPrevDisabled={prevDisabled}
@@ -140,4 +209,5 @@ const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
 export const FunctioningWithDots = FunctionalTemplate.bind({});
 FunctioningWithDots.args = {
 	size: 'small',
+	variant: 'primary',
 };
