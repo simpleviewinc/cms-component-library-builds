@@ -3,6 +3,8 @@ import Billboard from './Billboard';
 export type {
 	BillboardVariant,
 	BillboardProps,
+	BillboardLayoutTemplateProps,
+	BillboardSlideProps,
 	ClassicBillboardProps,
 	SlimBillboardProps,
 	CarouselBillboardProps,
