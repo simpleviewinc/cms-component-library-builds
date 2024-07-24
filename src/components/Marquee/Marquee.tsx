@@ -32,6 +32,9 @@ export type MarqueeProps = {
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Marquee component accepts any children and arranges them into a grid whose layout is determined by the `variant` prop.
+ */
 const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 	{
 		as: Component = 'div',
