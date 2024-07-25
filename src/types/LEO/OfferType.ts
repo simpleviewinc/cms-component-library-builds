@@ -88,4 +88,5 @@ export type OfferType = {
 	redeemendMoment?: string;
 	poststartMoment?: string;
 	postendMoment?: string;
+	couponid?: number;
 };

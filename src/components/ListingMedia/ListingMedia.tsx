@@ -2,21 +2,26 @@ import React, { forwardRef, useState, useEffect } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import Image, { ImageType } from '../Image';
+import { GenerateSourcesProps, useCloudinaryAsset } from '../../hooks';
 import FavoriteButton from '../FavoriteButton';
 import ListingMediaSlider from './ListingMediaSlider';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './ListingMedia.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import { MediaType } from '../../types/LEO/LEOSharedTypes';
 
 export type ListingMediaProps = {
 	/**
-	 * Sets the image
+	 * Sets the image(s)
 	 */
-	asset: ImageType[];
+	asset: MediaType[];
 	/**
-	 * Tuple to set the aspect ratio, `[width, height]`
+	 * Sets the format of all images
 	 */
-	aspectRatio?: [number, number];
+	assetFormat: {
+		loading?: 'lazy' | 'eager';
+		dimensions?: 'auto' | 'unset';
+	} & Omit<GenerateSourcesProps, 'asset'>;
 	/**
 	 * Determines whether to render the Favorites button.
 	 */
@@ -46,7 +51,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 	function ListingMedia(
 		{
 			asset,
-			aspectRatio = [332, 230],
+			assetFormat,
 			hasTripBuilder = false,
 			link = undefined,
 			favBtnPadding = 16,
@@ -57,6 +62,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 		ref,
 	) {
 		const [arrowsVisible, setArrowsVisible] = useState(false);
+		const [assets, setAssets] = useState<ImageType[]>([]);
 		const classes = getClasses({
 			classes: [
 				'listing-img-cont',
@@ -100,6 +106,32 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 			setArrowsVisible(false);
 		};
 
+		const { generateSources } = useCloudinaryAsset();
+		useEffect(() => {
+			if (assetFormat !== undefined) {
+				const formattedAssets = asset.map((a) => {
+					const assetSrc = a.mediaurl;
+					const { defaultSource, sources } = generateSources({
+						asset: assetSrc || '',
+						...assetFormat,
+					});
+					return {
+						sources,
+						defaultSource,
+						altText: a.mediadesc,
+						loading: assetFormat.loading
+							? assetFormat.loading
+							: 'lazy',
+						dimensions: assetFormat.dimensions
+							? assetFormat.dimensions
+							: 'auto',
+						id: `${a.mediaid || a.mediaurl || new Date()}`,
+					};
+				});
+				setAssets(formattedAssets);
+			}
+		}, [assetFormat, asset, generateSources]);
+
 		return (
 			<ErrorBoundary name='Listing Media'>
 				<div
@@ -108,7 +140,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 					}`}
 					style={
 						{
-							'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
+							'--aspect-ratio': `${assetFormat.defaultSize.aspect}`,
 							'--image-padding': `${favBtnPadding}px`,
 						} as React.CSSProperties
 					}
@@ -122,13 +154,11 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 							favoritesData={favoritesData}
 						/>
 					)}
-					{asset.length > 1 ? (
+					{assets.length > 1 && (
 						<ListingMediaSlider>
-							{asset.map((a) => (
+							{assets.map((a) => (
 								<div
-									key={`${
-										a.id || a.defaultSource.imageUrl
-									}`}
+									key={`${a.id}`}
 									data-alt-tag={a.altText}
 								>
 									<WrapLink
@@ -140,7 +170,7 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 										tabIndex={-1}
 									>
 										<Image
-											id={a.id}
+											id={`${a.id}`}
 											className={
 												styles['listing-image']
 											}
@@ -155,7 +185,8 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 								</div>
 							))}
 						</ListingMediaSlider>
-					) : (
+					)}
+					{assets.length === 1 && (
 						<WrapLink
 							className={styles['image-wraplink']}
 							link={link}
@@ -163,12 +194,12 @@ const ListingMedia = forwardRef<HTMLDivElement, ListingMediaProps>(
 							tabIndex={-1}
 						>
 							<Image
-								id={asset[0].id}
 								className={styles['listing-image']}
-								sources={asset[0].sources}
-								defaultSource={asset[0].defaultSource}
-								altText={asset[0].altText}
-								loading={asset[0].loading || 'lazy'}
+								id={`${assets[0].id}`}
+								sources={assets[0].sources}
+								defaultSource={assets[0].defaultSource}
+								altText={assets[0].altText}
+								loading={assets[0].loading || 'lazy'}
 							/>
 						</WrapLink>
 					)}

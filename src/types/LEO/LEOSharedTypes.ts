@@ -44,3 +44,37 @@ export type GeoJson = {
 };
 
 export type BooleanBinaryType = boolean | 0 | 1;
+
+export type ListingCategoryMap = {
+	lodging: number[];
+	restaurant: number[];
+	attraction: number[];
+	tour: number[];
+};
+
+export type LEOVariantTypes =
+	| 'attraction'
+	| 'lodging'
+	| 'restaurant'
+	| 'tour'
+	// | 'trail'
+	| 'event'
+	| 'offer'
+	| 'listing';
+
+export type MediaType = {
+	mediathumbfile?: string;
+	mediaid?: number;
+	mediafile?: string;
+	mediathumburl?: string;
+	mediaurl?: string;
+	sortorder?: number;
+	medianame?: string;
+	mediadesc?: string;
+	mediatype?: string;
+	focal_point?: {
+		x: number;
+		y: number;
+	};
+	mediacopyright?: string;
+};

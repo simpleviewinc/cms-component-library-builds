@@ -113,8 +113,9 @@ const eventData: EventType[] = [
 		zip: '85704',
 		media: [
 			{
-				mediafile: '',
-				mediaurl: '',
+				mediafile: 'original_Concert.jpg',
+				mediaurl:
+					'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/base/Concert_b87bdad9-b2e1-4efb-a699-cfdbfcfee9cf.jpg',
 				sortorder: 1,
 			},
 		],
