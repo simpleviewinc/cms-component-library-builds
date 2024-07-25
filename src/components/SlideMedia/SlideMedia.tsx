@@ -118,6 +118,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						aria-label={ariaLabel || asset.altText}
 					>
 						<Image
+							id={asset.id}
 							className={styles['slide-image']}
 							sources={asset.sources}
 							defaultSource={asset.defaultSource}

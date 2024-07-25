@@ -8,6 +8,7 @@ expect.extend(toHaveNoViolations);
 
 // Arrange
 const dummyData: ImageProps = {
+	id: '138_3_10613',
 	sources: [
 		{
 			imageUrl:
@@ -88,6 +89,7 @@ describe('Image', () => {
 		// Act
 		render(
 			<Image
+				id={dummyData.id}
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}
@@ -103,6 +105,7 @@ describe('Image', () => {
 		// Act
 		render(
 			<Image
+				id={dummyData.id}
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}
@@ -117,6 +120,7 @@ describe('Image', () => {
 		// Act
 		render(
 			<Image
+				id={dummyData.id}
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}
@@ -130,6 +134,7 @@ describe('Image', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Image
+				id={dummyData.id}
 				sources={dummyData.sources}
 				defaultSource={dummyData.defaultSource}
 				altText={dummyData.altText}

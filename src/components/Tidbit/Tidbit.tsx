@@ -28,19 +28,17 @@ export type TidbitProps = {
 	 * Determines the heading tag associated with the title.
 	 */
 	heading?: HeadingType;
-	/**
-	 * Determines the the size of the Tidbit.
-	 */
-	sizeVariant?: 'sm' | 'md';
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Tidbit component renders a subtitle, title, and description with a link, along with any pertinent information specific to the data type, such as trail difficulty or tour length.
+ */
 const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 	{
 		data,
 		listingsCategoryMap,
 		heading = 3,
-		sizeVariant = 'sm',
 		className = '',
 		...otherProps
 	},
@@ -59,7 +57,6 @@ const Tidbit = forwardRef<HTMLElement, TidbitProps>(function Tidbit(
 
 	const sharedProps = {
 		data,
-		sizeVariant,
 		heading,
 		className: classes,
 		ref,

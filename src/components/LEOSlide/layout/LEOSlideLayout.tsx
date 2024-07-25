@@ -115,6 +115,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 							asset={
 								data.media || [
 									{
+										id: data.asset._id,
 										defaultSource: {
 											imageUrl:
 												data.asset.thumbnail,
