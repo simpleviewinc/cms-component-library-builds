@@ -70,6 +70,7 @@ export const Demo: StoryFn<GenerateSourcesProps> = (args) => {
 
 	return (
 		<Image
+			id='demo'
 			sources={sources}
 			defaultSource={defaultSource}
 		/>
