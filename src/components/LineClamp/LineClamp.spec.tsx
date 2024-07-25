@@ -54,9 +54,6 @@ describe('LineClamp', () => {
 		const lineClampElement = screen.getByTestId(
 			'line-clamp-num-lines',
 		);
-		// TS doesn't recognize WebkitLineClamp and believes it should be webkitLineClamp, but that is not what is present in the CSSStyleDeclaration
-		// eslint-disable-next-line
-		// @ts-ignore
 		expect(
 			window
 				.getComputedStyle(lineClampElement)
