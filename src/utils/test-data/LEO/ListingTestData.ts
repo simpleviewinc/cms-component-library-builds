@@ -268,7 +268,7 @@ const listingData: ListingType[] = [
 			price: '$$',
 		},
 		tripadvisor: {
-			rating: 3.5,
+			rating: 4.5,
 			ratingimage:
 				'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-41254-5.svg',
 			reviews: 32,

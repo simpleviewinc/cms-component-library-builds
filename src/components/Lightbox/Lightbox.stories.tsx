@@ -29,6 +29,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 				>
 					<h5>{`Click me, I'm a Lightbox`}</h5>
 					<Image
+						id={mediaGallery.asset._id}
 						defaultSource={{
 							imageUrl: mediaGallery.asset.thumbnail,
 						}}
@@ -66,6 +67,7 @@ WithSingleImage.args = {
 	children: (
 		<div>
 			<Image
+				id={mediaGallery.asset._id}
 				defaultSource={{
 					imageUrl: mediaGallery.asset.thumbnail,
 				}}

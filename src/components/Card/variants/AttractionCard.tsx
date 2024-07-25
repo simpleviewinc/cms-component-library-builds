@@ -57,6 +57,7 @@ const AttractionCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								}}
 							>
 								<Image
+									id='attraction-rating-image'
 									defaultSource={{
 										imageUrl: data.rating.image,
 									}}
