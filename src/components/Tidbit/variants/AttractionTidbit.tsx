@@ -11,7 +11,7 @@ const AttractionTidbit = forwardRef<
 	HTMLElement,
 	TidbitLayoutTemplateProps
 >(function AttractionTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -46,7 +46,6 @@ const AttractionTidbit = forwardRef<
 			heading={heading}
 			metaTextTitle={metaTextTitle}
 			metaTextBody={metaTextBody}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		/>
