@@ -83,6 +83,7 @@ const AttractionPostcard = forwardRef<
 									}}
 								>
 									<Image
+										id='rating-star'
 										defaultSource={{
 											imageUrl: data.rating.image,
 										}}
@@ -99,6 +100,7 @@ const AttractionPostcard = forwardRef<
 
 				<SlideMedia
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
