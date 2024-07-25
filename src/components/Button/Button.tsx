@@ -97,9 +97,14 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			],
 			cssModules: [styles],
 		});
-
-		const iconSize: IconSizeOption =
-			buttonIconSizeMap?.[size] || 'md';
+		const startIconSize: IconSizeOption = (() => {
+			if (startIcon?.iconSize) return startIcon.iconSize;
+			return buttonIconSizeMap?.[size] || 'md';
+		})();
+		const endIconSize: IconSizeOption = (() => {
+			if (endIcon?.iconSize) return endIcon.iconSize;
+			return buttonIconSizeMap?.[size] || 'md';
+		})();
 
 		return (
 			<ErrorBoundary name='Button'>
@@ -120,7 +125,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 									? 'inherit'
 									: 'fixed'
 							}
-							iconSize={iconSize}
+							iconSize={startIconSize}
 						/>
 					)}
 					{children && <span>{children}</span>}
@@ -134,7 +139,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 									? 'inherit'
 									: 'fixed'
 							}
-							iconSize={iconSize}
+							iconSize={endIconSize}
 						/>
 					)}
 				</button>
