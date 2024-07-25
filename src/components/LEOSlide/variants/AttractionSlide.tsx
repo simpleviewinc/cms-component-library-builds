@@ -7,10 +7,11 @@ import { Text } from '../../Text';
 import Rating from '../../Rating';
 import LEOSlideMapButton from './LEOSlideMapButton';
 import styles from '../LEOSlide.module.css';
+import { ListingType } from '../../../types/LEO/ListingType';
 
 const AttractionSlide = forwardRef<
 	HTMLDivElement,
-	LEOSlideMapLayoutProps
+	Omit<LEOSlideMapLayoutProps, 'leoType'>
 >(function AttractionSlide(
 	{
 		data,
@@ -31,38 +32,46 @@ const AttractionSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
+	const listingData = data as ListingType;
+
 	return (
 		<LEOSlideLayout
 			ref={ref}
-			data={data}
+			data={listingData}
 			imageAspectRatio={imageAspectRatio}
 			heading={heading}
+			leoType='attraction'
 			{...otherProps}
 			className={classes}
 		>
-			{data.region && (
+			{listingData.region && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{data.region.title}
+					{listingData.region}
 				</Text>
 			)}
-			{data.rating && (
-				<Rating
-					className={styles.rating}
-					rating={data.rating.rating}
-					ratingLink={data.rating.link}
-				/>
-			)}
-			{pageLayoutType === 'map' && onMapButtonClickHandler && (
-				<LEOSlideMapButton
-					slideId={data._id}
-					onMapButtonClickHandler={onMapButtonClickHandler}
-				/>
-			)}
+			{listingData.tripadvisor &&
+				listingData.tripadvisor.rating && (
+					<Rating
+						className={styles.rating}
+						rating={listingData.tripadvisor.rating}
+						ratingLink={listingData.tripadvisor.taurl}
+					/>
+				)}
+			{listingData.recid &&
+				pageLayoutType === 'map' &&
+				onMapButtonClickHandler && (
+					<LEOSlideMapButton
+						slideId={`${listingData.recid}`}
+						onMapButtonClickHandler={
+							onMapButtonClickHandler
+						}
+					/>
+				)}
 		</LEOSlideLayout>
 	);
 });

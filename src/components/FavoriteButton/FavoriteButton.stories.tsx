@@ -21,6 +21,7 @@ Default.args = {
 		type: 'listing',
 		id: '100',
 	},
+	variant: 'dark',
 	'aria-label': '',
 };
 Default.argTypes = {

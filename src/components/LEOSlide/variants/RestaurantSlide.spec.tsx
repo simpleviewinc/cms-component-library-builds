@@ -3,40 +3,64 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import * as testData from '../../../utils/test-data';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../utils/test-data/LEO/ListingTestData';
+import { GenerateSourcesProps } from '../../../hooks';
 import styles from './RestaurantSlide.module.css';
 
 expect.extend(toHaveNoViolations);
+
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
+	},
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
+		},
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
+		},
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
 
 describe('Restaurant LEO Slide', () => {
 	it('renders restaurant data', () => {
 		render(
 			<LEOSlide
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={listingData[2]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
 		const hasTitle = slide.textContent?.includes(
-			testData.restaurant.title,
+			listingData[2].title,
 		);
 		const hasSubcat =
-			testData.restaurant.subcats?.[0]?.title &&
+			listingData[2].primary_category?.subcatname &&
 			slide.textContent?.includes(
-				testData.restaurant.subcats?.[0]?.title,
+				listingData[2].primary_category.subcatname,
 			);
 		const hasRegion =
-			testData.restaurant.region &&
-			slide.textContent?.includes(
-				testData.restaurant.region.title,
-			);
+			listingData[2].region &&
+			slide.textContent?.includes(listingData[2].region);
 		const hasPriceScale = slide.querySelector('.price-scale');
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
 		const hasFirstThreeAmenities =
-			testData.restaurant.amenities &&
-			testData.restaurant.amenities
+			listingData[2].amenities &&
+			listingData[2].amenities
 				.slice(0, 3)
 				.every(
 					(amenity) =>
@@ -55,8 +79,9 @@ describe('Restaurant LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={{ ...testData.attraction }}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={listingData[2]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);

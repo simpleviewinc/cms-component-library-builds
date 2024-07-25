@@ -5,38 +5,34 @@ import LEOSlideLayout, {
 } from '../layout/LEOSlideLayout';
 import styles from '../LEOSlide.module.css';
 
-const EventSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
-	function EventSlide(
-		{
-			data,
-			heading,
-			imageAspectRatio,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-slide-event',
-				'event',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		return (
-			<LEOSlideLayout
-				ref={ref}
-				data={data}
-				imageAspectRatio={imageAspectRatio}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-			>
-				{/* Add children here */}
-			</LEOSlideLayout>
-		);
-	},
-);
+const EventSlide = forwardRef<
+	HTMLDivElement,
+	Omit<LEOSlideLayoutProps, 'leoType'>
+>(function EventSlide(
+	{ data, heading, imageAspectRatio, className = '', ...otherProps },
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'leo-slide-event',
+			'event',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	return (
+		<LEOSlideLayout
+			ref={ref}
+			data={data}
+			leoType='event'
+			imageAspectRatio={imageAspectRatio}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+		>
+			{/* Add children here */}
+		</LEOSlideLayout>
+	);
+});
 
 export default EventSlide;

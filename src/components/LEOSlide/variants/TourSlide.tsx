@@ -5,78 +5,76 @@ import LEOSlideLayout, {
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
-
+import { ListingType } from '../../../types/LEO/ListingType';
 import styles from '../LEOSlide.module.css';
 
-const TourSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
-	function TourSlide(
-		{
-			data,
-			heading,
-			imageAspectRatio,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-slide-tour',
-				'tour',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		return (
-			<LEOSlideLayout
-				ref={ref}
-				data={data}
-				imageAspectRatio={imageAspectRatio}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-			>
-				{!!data.region?.title && (
+const TourSlide = forwardRef<
+	HTMLDivElement,
+	Omit<LEOSlideLayoutProps, 'leoType'>
+>(function TourSlide(
+	{ data, heading, imageAspectRatio, className = '', ...otherProps },
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'leo-slide-tour',
+			'tour',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const listingData = data as ListingType;
+
+	return (
+		<LEOSlideLayout
+			ref={ref}
+			data={listingData}
+			leoType='tour'
+			imageAspectRatio={imageAspectRatio}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+		>
+			{!!listingData.region && (
+				<Text
+					className={styles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.region}
+				</Text>
+			)}
+			{listingData.primary_category && (
+				<Text
+					className={styles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.primary_category.subcatname}
+				</Text>
+			)}
+			{!!listingData.custom?.time_range && (
+				<div className={styles['meta-wrapper']}>
+					<Icon
+						appearance='regular'
+						iconSize='sm'
+						widthType='fixed'
+						name='clock'
+					/>
 					<Text
 						className={styles['meta-text']}
 						as='p'
 						variant='textSm'
 						weight='medium'
 					>
-						{data.region?.title}
+						{listingData.custom?.time_range}
 					</Text>
-				)}
-				{!!data.subcats?.length && !!data.subcats[0].title && (
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
-				{!!data.time_range && (
-					<div className={styles['meta-wrapper']}>
-						<Icon
-							appearance='regular'
-							iconSize='sm'
-							widthType='fixed'
-							name='clock'
-						/>
-						<Text
-							className={styles['meta-text']}
-							as='p'
-							variant='textSm'
-							weight='medium'
-						>
-							{data.time_range}
-						</Text>
-					</div>
-				)}
-			</LEOSlideLayout>
-		);
-	},
-);
+				</div>
+			)}
+		</LEOSlideLayout>
+	);
+});
 
 export default TourSlide;

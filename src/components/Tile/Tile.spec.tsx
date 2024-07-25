@@ -38,16 +38,17 @@ describe('Tile', () => {
 		expect(hasTitle).toBeTruthy();
 	});
 
-	it('renders a video button', () => {
+	it('does not render a video button even if video data is passed in', () => {
 		render(
 			<Tile
 				data={video}
 				data-testid='test-tile'
 			/>,
 		);
+		const tile = screen.getByTestId('test-tile');
+		const button = tile.querySelector('.play-button');
 
-		const playButton = screen.getByLabelText(/Play Video/s);
-		expect(playButton).toBeInTheDocument();
+		expect(button).toBeNull();
 	});
 
 	it('renders an h3 tag', () => {

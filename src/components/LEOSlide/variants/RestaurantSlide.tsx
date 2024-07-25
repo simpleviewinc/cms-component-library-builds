@@ -10,10 +10,11 @@ import Rating from '../../Rating';
 import PriceScale from '../../PriceScale';
 import slideStyles from '../LEOSlide.module.css';
 import styles from './RestaurantSlide.module.css';
+import { ListingType } from '../../../types/LEO/ListingType';
 
 const RestaurantSlide = forwardRef<
 	HTMLDivElement,
-	LEOSlideMapLayoutProps
+	Omit<LEOSlideMapLayoutProps, 'leoType'>
 >(function RestaurantSlide(
 	{
 		data,
@@ -34,65 +35,77 @@ const RestaurantSlide = forwardRef<
 		],
 		cssModules: [styles, slideStyles],
 	});
+	const listingData = data as ListingType;
+
 	return (
 		<LEOSlideLayout
 			ref={ref}
-			data={data}
+			data={listingData}
+			leoType='restaurant'
 			imageAspectRatio={imageAspectRatio}
 			heading={heading}
 			{...otherProps}
 			className={classes}
 		>
-			{data.subcats && (
+			{listingData.primary_category && (
 				<Text
 					className={slideStyles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{data.subcats[0].title}
+					{listingData.primary_category.subcatname}
 				</Text>
 			)}
-			{data.region && (
+			{listingData.region && (
 				<Text
 					className={slideStyles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{data.region.title}
+					{listingData.region}
 				</Text>
 			)}
-			{data.rating && (
-				<Rating
-					className={slideStyles.rating}
-					rating={data.rating.rating}
-					ratingLink={data.rating.link}
-				/>
-			)}
-			{data.price && (
+			{listingData.tripadvisor &&
+				listingData.tripadvisor.rating && (
+					<Rating
+						className={slideStyles.rating}
+						rating={listingData.tripadvisor.rating}
+						ratingLink={listingData.tripadvisor.taurl}
+					/>
+				)}
+			{!!listingData.custom?.price !== undefined && (
 				<PriceScale
-					level={data.price.value}
+					level={listingData.custom?.price.value}
 					variant='textSm'
 					weight='medium'
 				/>
 			)}
-			{pageLayoutType === 'map' && onMapButtonClickHandler && (
-				<LEOSlideMapButton
-					slideId={data._id}
-					onMapButtonClickHandler={onMapButtonClickHandler}
-				/>
-			)}
-			{data.amenities && (
+			{listingData.recid &&
+				pageLayoutType === 'map' &&
+				onMapButtonClickHandler && (
+					<LEOSlideMapButton
+						slideId={`${listingData.recid}`}
+						onMapButtonClickHandler={
+							onMapButtonClickHandler
+						}
+					/>
+				)}
+			{listingData.amenities && (
 				<div className={styles.amenities}>
-					{data.amenities.slice(0, 3).map(
+					{listingData.amenities.slice(0, 3).map(
 						(amenity) =>
 							amenity.label && (
 								<AmenityLabel
 									aria-hidden='false'
 									key={amenity.fieldid}
 									title={amenity.label}
-									icon={amenity.icon}
+									// icon={
+									// 	amenity.icon
+									// 		? amenity.icon
+									// 		: undefined
+									// }
 								/>
 							),
 					)}

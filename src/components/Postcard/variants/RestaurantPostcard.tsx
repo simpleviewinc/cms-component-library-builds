@@ -80,6 +80,7 @@ const RestaurantPostcard = forwardRef<
 									}}
 								>
 									<Image
+										id='rating-image'
 										defaultSource={{
 											imageUrl: data.rating.image,
 										}}
@@ -96,6 +97,7 @@ const RestaurantPostcard = forwardRef<
 
 				<SlideMedia
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},

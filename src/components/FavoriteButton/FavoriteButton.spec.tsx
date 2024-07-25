@@ -46,6 +46,19 @@ describe('FavoriteButton', () => {
 		expect(button).toBeInTheDocument();
 	});
 
+	it('applies the "light" style', () => {
+		render(
+			<FavoriteButton
+				favoritesData={mockFavoritesData}
+				variant='light'
+				data-testid='test-button'
+			/>,
+		);
+		const button = screen.getByTestId('test-button');
+
+		expect(button.classList.contains('light')).toBeTruthy();
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<FavoriteButton favoritesData={mockFavoritesData} />,

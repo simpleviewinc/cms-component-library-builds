@@ -47,6 +47,7 @@ const NavItemPostcard = forwardRef<HTMLElement, NavItemPostcardProps>(
 
 					<SlideMedia
 						asset={{
+							id: data.asset._id,
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},
