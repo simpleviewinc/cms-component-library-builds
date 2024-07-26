@@ -1,0 +1,112 @@
+import React, { forwardRef, useId, useRef, useEffect } from 'react';
+import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import { useToggle } from '../../hooks';
+import Icon from '../Icon';
+import SearchInput from '../SearchInput';
+import styles from './NavigationSearch.module.css';
+
+export type NavigationSearchProps = SVComponent &
+	React.HtmlHTMLAttributes<HTMLDivElement>;
+
+/**
+ * The Navigation Search component is used in desktop header navigations to hide a search input until the user toggles it.
+ *
+ * CSS variables used:
+ * - `--nav-search-space-bottom`: space below the toggle (🔍) button; used to position the search input container
+ * - `--nav-search-space-right`: space to the right of the toggle (🔍) button; used to position the search input container
+ * - `--search-toggle-color-override`: Overrides the toggle (🔍) button icon color
+ */
+const NavigationSearch = forwardRef<
+	HTMLDivElement,
+	NavigationSearchProps
+>(function NavigationSearch({ className = '', ...otherProps }, ref) {
+	const [isOpen, toggleIsOpen] = useToggle();
+	const classes = getClasses({
+		classes: [
+			'nav-search',
+			isOpen ? 'active' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const searchContainerRef = useRef<HTMLDivElement | null>(null);
+	const searchInputRef = useRef<HTMLInputElement | null>(null);
+	const id = `nav-search-${useId()}`;
+
+	useEffect(() => {
+		const searchContainer = searchContainerRef?.current;
+
+		function handleSearchContainerTransitionEnd() {
+			if (isOpen) searchInputRef?.current?.focus();
+		}
+
+		searchContainer?.addEventListener(
+			'transitionend',
+			handleSearchContainerTransitionEnd,
+		);
+
+		return () => {
+			searchContainer?.removeEventListener(
+				'transitionend',
+				handleSearchContainerTransitionEnd,
+			);
+		};
+	}, [isOpen]);
+
+	function handleNavSearchToggle() {
+		toggleIsOpen();
+	}
+
+	return (
+		<ErrorBoundary name='NavigationSearch'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				<button
+					className={styles['search-toggle']}
+					aria-label={`${isOpen ? 'hide' : 'show'} search`}
+					aria-controls={id}
+					aria-expanded={isOpen}
+					aria-haspopup='true'
+					onClick={handleNavSearchToggle}
+				>
+					<Icon
+						className={styles['open-icon']}
+						name='search'
+						appearance='solid'
+						iconSize='md'
+						aria-hidden='true'
+					/>
+					<Icon
+						className={styles['close-icon']}
+						name='xmark-large'
+						appearance='solid'
+						iconSize='md'
+						aria-hidden='true'
+					/>
+				</button>
+
+				<div
+					className={styles['search-container']}
+					ref={searchContainerRef}
+					id={id}
+				>
+					<SearchInput
+						className={styles['search-input']}
+						ref={searchInputRef}
+						label='Search'
+						name='site-search'
+						placeholder='Search...'
+						labelHidden
+					/>
+				</div>
+			</div>
+		</ErrorBoundary>
+	);
+});
+
+export default NavigationSearch;
