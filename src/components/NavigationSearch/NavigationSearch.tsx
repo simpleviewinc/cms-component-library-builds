@@ -7,7 +7,12 @@ import Icon from '../Icon';
 import SearchInput from '../SearchInput';
 import styles from './NavigationSearch.module.css';
 
-export type NavigationSearchProps = SVComponent &
+export type NavigationSearchProps = {
+	/**
+	 * Custom ref to be applied to the search input. Can be used to grab the input value.
+	 */
+	searchInputRef: React.MutableRefObject<HTMLInputElement | null>;
+} & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -21,7 +26,10 @@ export type NavigationSearchProps = SVComponent &
 const NavigationSearch = forwardRef<
 	HTMLDivElement,
 	NavigationSearchProps
->(function NavigationSearch({ className = '', ...otherProps }, ref) {
+>(function NavigationSearch(
+	{ searchInputRef, className = '', ...otherProps },
+	ref,
+) {
 	const [isOpen, toggleIsOpen] = useToggle();
 	const classes = getClasses({
 		classes: [
@@ -32,7 +40,6 @@ const NavigationSearch = forwardRef<
 		cssModules: [styles],
 	});
 	const searchContainerRef = useRef<HTMLDivElement | null>(null);
-	const searchInputRef = useRef<HTMLInputElement | null>(null);
 	const id = `nav-search-${useId()}`;
 
 	useEffect(() => {
@@ -53,7 +60,7 @@ const NavigationSearch = forwardRef<
 				handleSearchContainerTransitionEnd,
 			);
 		};
-	}, [isOpen]);
+	}, [isOpen, searchInputRef]);
 
 	function handleNavSearchToggle() {
 		toggleIsOpen();
@@ -73,6 +80,7 @@ const NavigationSearch = forwardRef<
 					aria-expanded={isOpen}
 					aria-haspopup='true'
 					onClick={handleNavSearchToggle}
+					type='button'
 				>
 					<Icon
 						className={styles['open-icon']}
