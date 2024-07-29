@@ -90,6 +90,12 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
 		function handleClearInput() {
 			setInputValue('');
+
+			if (!ref) return;
+
+			(
+				ref as React.MutableRefObject<HTMLInputElement>
+			).current.focus();
 		}
 
 		return (

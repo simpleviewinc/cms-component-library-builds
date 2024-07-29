@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import SearchInput, { type SearchInputProps } from './SearchInput';
 
@@ -10,7 +10,14 @@ export default {
 const Template: StoryFn<typeof SearchInput> = (
 	args: SearchInputProps,
 ) => {
-	return <SearchInput {...args} />;
+	const inputRef = useRef<HTMLInputElement | null>(null);
+
+	return (
+		<SearchInput
+			ref={inputRef}
+			{...args}
+		/>
+	);
 };
 
 export const Search = Template.bind({});
@@ -32,6 +39,15 @@ Search.argTypes = {
 	},
 	id: {
 		description: 'The ID attribute of the input element',
+		table: {
+			type: {
+				summary: 'string',
+			},
+		},
+	},
+	value: {
+		description: 'The initial value of the search input',
+		type: { name: 'string', required: false },
 		table: {
 			type: {
 				summary: 'string',
