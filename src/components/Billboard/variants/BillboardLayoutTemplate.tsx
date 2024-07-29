@@ -106,6 +106,7 @@ export const BillboardSlide = forwardRef<
 				<SlideMedia
 					className={styles['billboard-img-cont']}
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
