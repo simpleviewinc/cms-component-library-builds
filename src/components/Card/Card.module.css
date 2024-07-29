@@ -121,23 +121,11 @@
 	display: block;
 }
 
-:where(
-		.card .yelp-rating :global(.image),
-		.card .ta-rating :global(.image),
-		.card .rating :global(.image)
-	) {
+:where(.card .rating svg) {
 	max-height: var(--space-5);
 	width: auto;
 	background: none;
 	object-fit: contain;
-}
-
-:where(.card .yelp-rating),
-:where(.card .ta-rating),
-:where(.card .rating) {
-	height: 20px;
-	display: flex;
-	align-items: center;
 }
 
 :where(.card .card-tag) {

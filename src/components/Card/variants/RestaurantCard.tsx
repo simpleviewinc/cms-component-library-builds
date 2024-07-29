@@ -1,11 +1,10 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
-import { WrapLink } from '../../Link';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
-import Image from '../../Image';
+import Rating from '../../Rating';
 import PriceScale from '../../PriceScale';
 import styles from '../Card.module.css';
 
@@ -50,20 +49,11 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							</Text>
 						)}
 						{!!data.rating && (
-							<WrapLink
+							<Rating
 								className={styles.rating}
-								link={{
-									url: data.rating.link,
-									target: '_blank',
-								}}
-							>
-								<Image
-									defaultSource={{
-										imageUrl: data.rating.image,
-									}}
-									alt={`${data.rating.rating} star rating`}
-								/>
-							</WrapLink>
+								rating={data.rating.rating}
+								ratingLink={data.rating.link}
+							/>
 						)}
 
 						{!!data.price && (

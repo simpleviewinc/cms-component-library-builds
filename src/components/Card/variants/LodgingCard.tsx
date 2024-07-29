@@ -4,8 +4,7 @@ import { Text } from '../../Text';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
-import { WrapLink } from '../../Link';
-import Image from '../../Image';
+import Rating from '../../Rating';
 import styles from '../Card.module.css';
 
 const LodgingCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
@@ -43,20 +42,11 @@ const LodgingCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							)}
 
 						{!!data.rating && (
-							<WrapLink
+							<Rating
 								className={styles.rating}
-								link={{
-									url: data.rating.link,
-									target: '_blank',
-								}}
-							>
-								<Image
-									defaultSource={{
-										imageUrl: data.rating.image,
-									}}
-									alt={`${data.rating.rating} star rating`}
-								/>
-							</WrapLink>
+								rating={data.rating.rating}
+								ratingLink={data.rating.link}
+							/>
 						)}
 					</>
 				)}

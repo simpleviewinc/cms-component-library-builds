@@ -16,11 +16,7 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 			classes: ['card-tour', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.region ||
-			!!data.subcats?.length ||
-			!!data.time_range ||
-			!!data.rating;
+		const hasDetailList = !!data.region || !!data.time_range;
 
 		return (
 			<CardLayoutTemplate
