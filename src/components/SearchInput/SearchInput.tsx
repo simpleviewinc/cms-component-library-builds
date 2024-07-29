@@ -49,19 +49,18 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			placeholder,
 			labelHidden = false,
 			className = '',
-			...args
+			value: argsValue = undefined,
+			...otherProps
 		},
 		ref,
 	) {
 		const [inputValue, setInputValue] = useState<string>(
-			args.value ? String(args.value) : '',
+			argsValue ? String(argsValue) : '',
 		);
 		const classes = getClasses({
 			classes: ['search-input', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const argsSansValue = { ...args };
-		delete argsSansValue.value;
 
 		if (process.env.NODE_ENV !== 'production') {
 			if (!label) {
@@ -122,7 +121,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							name={NAME}
 							value={inputValue}
 							onInput={handleInput}
-							{...argsSansValue}
+							{...otherProps}
 						/>
 						<button
 							className={`${styles['cancel-button']}${
