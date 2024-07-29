@@ -34,7 +34,7 @@
 
 /*----- image -----*/
 
-:where(.card .card-img-cont, .card :global(.image)) {
+:where(.card .card-img-cont, .card .card-img-cont :global(.image)) {
 	aspect-ratio: var(--card-image-aspect-ratio);
 }
 

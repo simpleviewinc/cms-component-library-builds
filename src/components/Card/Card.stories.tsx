@@ -28,18 +28,7 @@ const Template: StoryFn<CardPropsWithWidth> = (
 		</div>
 	);
 };
-
-export const Lodging = Template.bind({});
-Lodging.args = {
-	data: {
-		...testData.accommodation,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 400,
-};
-
-Lodging.argTypes = {
+const widthControl = {
 	width: {
 		control: {
 			type: 'number',
@@ -52,6 +41,17 @@ Lodging.argTypes = {
 	},
 };
 
+export const Lodging = Template.bind({});
+Lodging.args = {
+	data: {
+		...testData.accommodation,
+		hasTripBuilder: true,
+	},
+	listingsCategoryMap: testData.listingsCategoryMap,
+	width: 400,
+};
+Lodging.argTypes = widthControl;
+
 export const Restaurant = Template.bind({});
 Restaurant.args = {
 	data: {
@@ -61,6 +61,7 @@ Restaurant.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Restaurant.argTypes = widthControl;
 
 export const Event = Template.bind({});
 Event.args = {
@@ -71,6 +72,7 @@ Event.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Event.argTypes = widthControl;
 
 export const Tour = Template.bind({});
 Tour.args = {
@@ -81,6 +83,7 @@ Tour.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Tour.argTypes = widthControl;
 
 export const Trail = Template.bind({});
 Trail.args = {
@@ -91,6 +94,7 @@ Trail.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Trail.argTypes = widthControl;
 
 export const Attraction = Template.bind({});
 Attraction.args = {
@@ -101,6 +105,7 @@ Attraction.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Attraction.argTypes = widthControl;
 
 export const Blog = Template.bind({});
 Blog.args = {
@@ -108,6 +113,7 @@ Blog.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Blog.argTypes = widthControl;
 
 export const Offer = Template.bind({});
 Offer.args = {
@@ -118,6 +124,7 @@ Offer.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Offer.argTypes = widthControl;
 
 export const MediaGallery = Template.bind({});
 MediaGallery.args = {
@@ -125,6 +132,7 @@ MediaGallery.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+MediaGallery.argTypes = widthControl;
 
 export const NavItem = Template.bind({});
 NavItem.args = {
@@ -132,6 +140,7 @@ NavItem.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+NavItem.argTypes = widthControl;
 
 export const Sponsored = Template.bind({});
 Sponsored.args = {
@@ -142,6 +151,7 @@ Sponsored.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Sponsored.argTypes = widthControl;
 
 export const Default = Template.bind({});
 Default.args = {
@@ -151,6 +161,7 @@ Default.args = {
 	hidePhotoCreditIcon: false,
 	width: 400,
 };
+Default.argTypes = widthControl;
 
 export const Video = Template.bind({});
 Video.args = {
@@ -158,3 +169,4 @@ Video.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	width: 400,
 };
+Video.argTypes = widthControl;
