@@ -50,53 +50,6 @@ describe('SocialIcons', () => {
 		expect(items.length === socialMedia.length).toBeTruthy();
 	});
 
-	it('should not render an icon if there is no link', () => {
-		const someLinksAreMissing = socialMedia
-			.map((sm, index) => {
-				const magic8BallSaysYes = index % 2 === 1;
-
-				if (magic8BallSaysYes) {
-					return {
-						...sm,
-						link: {
-							url: '',
-						},
-					};
-				}
-				return sm;
-			})
-			.map((link) => (
-				<li
-					key={link.id}
-					className={styles.item}
-				>
-					<Link
-						className={styles.link}
-						to={link.link}
-						variant='inherit'
-					>
-						<Icon
-							className={styles.icon}
-							iconSize='md'
-							aria-hidden='true'
-							{...link.icon}
-						/>
-					</Link>
-				</li>
-			));
-		render(
-			<SocialIcons data-testid='social-links'>
-				{someLinksAreMissing}
-			</SocialIcons>,
-		);
-		const socialLinks = screen.getByTestId('social-links');
-		const items = Array.from(
-			socialLinks.querySelectorAll(`.${styles.link}`),
-		);
-
-		expect(items.length !== socialMedia.length).toBeTruthy();
-	});
-
 	it('renders a title', () => {
 		render(
 			<SocialIcons

@@ -42,48 +42,71 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 			: 'var(--base-white)';
 
 	return (
-		<div
-			style={
-				{
-					'--social-icon-title-color-override': titleColor,
-					maxWidth: `${width}px`,
-					backgroundColor: containerBackgroundColor,
-				} as React.CSSProperties
-			}
-		>
-			<SocialIcons
-				variant={variant}
-				{...rest}
-			>
-				{socialMedia.map((link) => {
-					const siteName =
-						link.social_network.split(/[-_]/)[0];
+		<>
+			<style>
+				{`
+					.social-icons.dark-button-variant .link,
+					.social-icons.light-button-variant .link {
+						width: var(--space-10);
+						border-radius: var(--radius-md);
+					}
 
-					return (
-						<li
-							key={link.id}
-							className={styles.item}
-						>
-							<Link
-								className={styles.link}
-								to={link.link}
-								variant='inherit'
-								aria-label={`visit our ${siteName} page`}
+					.social-icons.dark-button-variant .link {
+						background-color: var(--social-icon-background-override, var(--brand-600));
+					}
+
+					.social-icons.light-button-variant .link {
+						color: var(--social-icon-color-override, var(--brand-600));
+						background-color: var(--social-icon-background-override, var(--base-white));
+					}
+				`}
+			</style>
+			<div
+				style={
+					{
+						'--social-icon-title-color-override':
+							titleColor,
+						maxWidth: `${width}px`,
+						backgroundColor: containerBackgroundColor,
+					} as React.CSSProperties
+				}
+			>
+				<SocialIcons
+					variant={variant}
+					{...rest}
+				>
+					{socialMedia.map((link) => {
+						const siteName =
+							link.social_network.split(/[-_]/)[0];
+
+						return (
+							<li
+								key={link.id}
+								className={styles.item}
 							>
-								<Icon
-									className={styles.icon}
-									iconSize={
-										variant === 'link' ? 'sm' : 'md'
-									}
-									aria-hidden='true'
-									{...link.icon}
-								/>
-							</Link>
-						</li>
-					);
-				})}
-			</SocialIcons>
-		</div>
+								<Link
+									className={styles.link}
+									to={link.link}
+									variant='inherit'
+									aria-label={`visit our ${siteName} page`}
+								>
+									<Icon
+										className={styles.icon}
+										iconSize={
+											variant === 'link'
+												? 'sm'
+												: 'md'
+										}
+										aria-hidden='true'
+										{...link.icon}
+									/>
+								</Link>
+							</li>
+						);
+					})}
+				</SocialIcons>
+			</div>
+		</>
 	);
 };
 
