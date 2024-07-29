@@ -31,33 +31,17 @@ export default {
 const Template: StoryFn<SocialIconsStoryArgs> = (
 	args: SocialIconsStoryArgs,
 ) => {
-	const { width = 400, variant = 'link', ...rest } = args;
-	const containerBackgroundColor =
-		variant === 'light-button' || variant === 'link'
-			? 'var(--brand-600)'
-			: 'var(--base-white)';
-	const titleColor =
-		variant === 'dark-button'
-			? 'var(--brand-600)'
-			: 'var(--base-white)';
+	const { width = 400, ...rest } = args;
 
 	return (
 		<>
 			<style>
 				{`
-					.social-icons.dark-button-variant .link,
-					.social-icons.light-button-variant .link {
+					.social-icons .link {
 						width: var(--space-10);
-						border-radius: var(--radius-md);
-					}
-
-					.social-icons.dark-button-variant .link {
-						background-color: var(--social-icon-background-override, var(--brand-600));
-					}
-
-					.social-icons.light-button-variant .link {
 						color: var(--social-icon-color-override, var(--brand-600));
 						background-color: var(--social-icon-background-override, var(--base-white));
+						border-radius: var(--radius-md);
 					}
 				`}
 			</style>
@@ -65,16 +49,13 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 				style={
 					{
 						'--social-icon-title-color-override':
-							titleColor,
+							'var(--base-white)',
 						maxWidth: `${width}px`,
-						backgroundColor: containerBackgroundColor,
+						backgroundColor: 'var(--brand-600)',
 					} as React.CSSProperties
 				}
 			>
-				<SocialIcons
-					variant={variant}
-					{...rest}
-				>
+				<SocialIcons {...rest}>
 					{socialMedia.map((link) => {
 						const siteName =
 							link.social_network.split(/[-_]/)[0];
@@ -92,11 +73,7 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 								>
 									<Icon
 										className={styles.icon}
-										iconSize={
-											variant === 'link'
-												? 'sm'
-												: 'md'
-										}
+										iconSize='md'
 										aria-hidden='true'
 										{...link.icon}
 									/>

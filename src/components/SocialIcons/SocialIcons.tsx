@@ -17,13 +17,6 @@ export type SocialIconsProps = {
 	 * Heading level for the title. Defaults to `2`
 	 */
 	heading?: HeadingType;
-	/**
-	 * Determines the visual style of each icon
-	 * - `'dark-button'` will display as a button with a brand-colored background
-	 * - `'light-button'` will display as a button with a white background
-	 * - `'link'` (default) will display with no background
-	 */
-	variant?: 'dark-button' | 'light-button' | 'link';
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -41,18 +34,13 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 			children,
 			title = undefined,
 			heading = 2,
-			variant = 'link',
 			className = '',
 			...otherProps
 		},
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'social-icons',
-				`${variant}-variant`,
-				...className.trim().split(' '),
-			],
+			classes: ['social-icons', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
