@@ -95,7 +95,6 @@ Default.argTypes = widthControl;
 
 export const WithTitle = Template.bind({});
 WithTitle.args = {
-	variant: 'light-button',
 	title: 'Follow Us',
 	width: 600,
 };
