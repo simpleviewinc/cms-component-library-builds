@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import NavigationSearch, {
 	type NavigationSearchProps,
 } from './NavigationSearch';
+import { Text } from '../Text';
 import Button from '../Button';
 
 export default {
@@ -13,11 +14,20 @@ export default {
 const Template: StoryFn<NavigationSearchProps> = (
 	args: NavigationSearchProps,
 ) => {
+	const [inputValue, setInputValue] = useState<string>('');
 	const inputRef = useRef<HTMLInputElement | null>(null);
 
 	function readValue() {
-		// eslint-disable-next-line no-alert
-		alert(`search input value: ${inputRef?.current?.value}`);
+		if (!inputRef?.current) return;
+
+		const { value } = inputRef.current as HTMLInputElement;
+
+		if (!value) {
+			setInputValue('');
+			return;
+		}
+
+		setInputValue(`input value: ${value}`);
 	}
 
 	function handleFormSubmit(event: React.FormEvent<HTMLFormElement>) {
@@ -28,9 +38,11 @@ const Template: StoryFn<NavigationSearchProps> = (
 	return (
 		<div
 			style={{
-				minHeight: '9.625rem',
+				minHeight: '11rem',
 			}}
 		>
+			{!!inputValue && <Text>{inputValue}</Text>}
+
 			<form
 				onSubmit={handleFormSubmit}
 				style={
@@ -68,3 +80,6 @@ const Template: StoryFn<NavigationSearchProps> = (
 
 export const Default = Template.bind({});
 Default.args = {};
+Default.argTypes = {
+	searchInputRef: { control: false },
+};
