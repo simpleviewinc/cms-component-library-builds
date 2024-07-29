@@ -5,18 +5,13 @@ import NavigationSearch, {
 } from './NavigationSearch';
 import Button from '../Button';
 
-type NavigationSearchStoryArgs = Omit<
-	NavigationSearchProps,
-	'searchInputRef'
->;
-
 export default {
 	title: 'Widgets/Navigation Search',
 	component: NavigationSearch,
 } as Meta<typeof NavigationSearch>;
 
-const Template: StoryFn<NavigationSearchStoryArgs> = (
-	args: NavigationSearchStoryArgs,
+const Template: StoryFn<NavigationSearchProps> = (
+	args: NavigationSearchProps,
 ) => {
 	const inputRef = useRef<HTMLInputElement | null>(null);
 

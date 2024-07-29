@@ -138,6 +138,9 @@ export * from './Marquee';
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
 
+export { default as NavigationSearch } from './NavigationSearch';
+export * from './NavigationSearch';
+
 export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 

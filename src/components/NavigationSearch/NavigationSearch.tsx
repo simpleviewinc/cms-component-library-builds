@@ -11,7 +11,7 @@ export type NavigationSearchProps = {
 	/**
 	 * Custom ref to be applied to the search input. Can be used to grab the input value.
 	 */
-	searchInputRef: React.MutableRefObject<HTMLInputElement | null>;
+	searchInputRef?: React.MutableRefObject<HTMLInputElement | null>;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -27,7 +27,7 @@ const NavigationSearch = forwardRef<
 	HTMLDivElement,
 	NavigationSearchProps
 >(function NavigationSearch(
-	{ searchInputRef, className = '', ...otherProps },
+	{ searchInputRef = undefined, className = '', ...otherProps },
 	ref,
 ) {
 	const [isOpen, toggleIsOpen] = useToggle();
@@ -61,6 +61,22 @@ const NavigationSearch = forwardRef<
 			);
 		};
 	}, [isOpen, searchInputRef]);
+
+	useEffect(() => {
+		function handleEscape(event: KeyboardEvent) {
+			const escape = event.key === 'Escape';
+
+			if (!escape || !isOpen) return;
+
+			toggleIsOpen();
+		}
+
+		document.addEventListener('keyup', handleEscape);
+
+		return () => {
+			document.removeEventListener('keyup', handleEscape);
+		};
+	}, [isOpen, toggleIsOpen]);
 
 	function handleNavSearchToggle() {
 		toggleIsOpen();
