@@ -2,6 +2,9 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import SocialIcons, { type SocialIconsProps } from './SocialIcons';
 import { socialMedia } from '../../utils/test-data';
+import Link from '../Link';
+import Icon from '../Icon';
+import styles from './SocialIcons.module.css';
 
 type SocialIconsStoryArgs = SocialIconsProps & {
 	width?: number;
@@ -51,21 +54,47 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 			<SocialIcons
 				variant={variant}
 				{...rest}
-			/>
+			>
+				{socialMedia.map((link) => {
+					const siteName =
+						link.social_network.split(/[-_]/)[0];
+
+					return (
+						<li
+							key={link.id}
+							className={styles.item}
+						>
+							<Link
+								className={styles.link}
+								to={link.link}
+								variant='inherit'
+								aria-label={`visit our ${siteName} page`}
+							>
+								<Icon
+									className={styles.icon}
+									iconSize={
+										variant === 'link' ? 'sm' : 'md'
+									}
+									aria-hidden='true'
+									{...link.icon}
+								/>
+							</Link>
+						</li>
+					);
+				})}
+			</SocialIcons>
 		</div>
 	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	links: socialMedia,
 	width: 400,
 };
 Default.argTypes = widthControl;
 
 export const WithTitle = Template.bind({});
 WithTitle.args = {
-	links: socialMedia,
 	variant: 'light-button',
 	title: 'Follow Us',
 	width: 600,

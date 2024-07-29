@@ -1,18 +1,14 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SocialMediaLinkType } from '../../types/data-types';
-import { HeadingType, SVComponent } from '../../types/shared';
+import {
+	HeadingType,
+	SVComponentWithChildren,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Link from '../Link';
-import Icon from '../Icon';
 import { Text } from '../Text';
 import styles from './SocialIcons.module.css';
 
 export type SocialIconsProps = {
-	/**
-	 * An array of links to social media sites
-	 */
-	links: SocialMediaLinkType[];
 	/**
 	 * Optional title
 	 */
@@ -28,7 +24,7 @@ export type SocialIconsProps = {
 	 * - `'link'` (default) will display with no background
 	 */
 	variant?: 'dark-button' | 'light-button' | 'link';
-} & SVComponent &
+} & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -42,7 +38,7 @@ export type SocialIconsProps = {
 const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 	function SocialIcons(
 		{
-			links,
+			children,
 			title = undefined,
 			heading = 2,
 			variant = 'link',
@@ -59,9 +55,6 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 			],
 			cssModules: [styles],
 		});
-		const validLinks = links
-			.slice()
-			.filter((link) => !!link.link.url);
 
 		return (
 			<ErrorBoundary name='SocialIcons'>
@@ -84,35 +77,7 @@ const SocialIcons = forwardRef<HTMLDivElement, SocialIconsProps>(
 						className={styles.list}
 						aria-label='social media links'
 					>
-						{validLinks.map((link) => {
-							const siteName =
-								link.social_network.split(/[-_]/)[0];
-
-							return (
-								<li
-									key={link.id}
-									className={styles.item}
-								>
-									<Link
-										className={styles.link}
-										to={link.link}
-										variant='inherit'
-										aria-label={`visit our ${siteName} page`}
-									>
-										<Icon
-											className={styles.icon}
-											iconSize={
-												variant === 'link'
-													? 'sm'
-													: 'md'
-											}
-											aria-hidden='true'
-											{...link.icon}
-										/>
-									</Link>
-								</li>
-							);
-						})}
+						{children}
 					</ul>
 				</div>
 			</ErrorBoundary>
