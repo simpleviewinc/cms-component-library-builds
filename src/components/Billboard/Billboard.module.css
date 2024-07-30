@@ -143,16 +143,15 @@
 	z-index: var(--layer-1);
 	translate: 0 -50%;
 	display: none;
-	align-items: center;
 	justify-content: space-between;
-	pointer-events: none;
+	width: auto;
 }
 
-:where(.billboard .arrow-button) {
+/* :where(.billboard .arrow-button) {
 	width: var(--space-8);
 	padding: 0;
 	pointer-events: all;
-}
+} */
 
 :where(.billboard .dots) {
 	position: absolute;
@@ -165,7 +164,7 @@
 	pointer-events: none;
 }
 
-:where(.billboard .dot) {
+/* :where(.billboard .dot) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -191,7 +190,7 @@
 
 :where(.billboard .dot.active)::before {
 	background-color: var(--base-white);
-}
+} */
 
 :where(.billboard.billboard-carousel .billboard-inner) {
 	--padding-block: 48px;
@@ -308,9 +307,9 @@
 		left: 18px;
 	}
 
-	:where(.billboard .arrow-button) {
+	/* :where(.billboard .arrow-button) {
 		width: 44px;
-	}
+	} */
 
 	:where(.billboard .dots) {
 		inset: auto 28px 28px;

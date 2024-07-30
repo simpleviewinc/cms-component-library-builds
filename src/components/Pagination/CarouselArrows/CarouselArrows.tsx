@@ -2,8 +2,8 @@ import React, { forwardRef } from 'react';
 import Icon, { IconProps } from '../../Icon';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import styles from './CarouselArrows.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from './CarouselArrows.module.css';
 
 export type CarouselArrowsProps = {
 	/**

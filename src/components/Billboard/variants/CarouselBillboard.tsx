@@ -3,12 +3,13 @@ import { Swiper, SwiperSlide, SwiperProps } from 'swiper/react';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
 import 'swiper/swiper.min.css';
-import IconButton from '../../IconButton';
 import { CarouselBillboardProps } from '../billboard-types';
 import { getClasses } from '../../../lib/componentLib';
 import BillboardLayoutTemplate, {
 	BillboardSlide,
 } from './BillboardLayoutTemplate';
+import CarouselArrows from '../../Pagination/CarouselArrows';
+import ActiveSlideIndicator from '../../Pagination/ActiveSlideIndicator';
 import styles from '../Billboard.module.css';
 
 const CarouselBillboard = forwardRef<
@@ -48,6 +49,11 @@ const CarouselBillboard = forwardRef<
 		className: styles['billboard-slider'],
 	};
 
+	function handleArrowClick(dir: string) {
+		if (dir === 'prev') swiperRef.current?.slidePrev();
+		if (dir === 'next') swiperRef.current?.slideNext();
+	}
+
 	return (
 		<BillboardLayoutTemplate
 			ref={ref}
@@ -65,61 +71,17 @@ const CarouselBillboard = forwardRef<
 			</div>
 			{data.length > 1 && (
 				<>
-					<div className={styles['arrow-buttons']}>
-						<IconButton
-							className={`${styles['arrow-button']} ${styles.prev}`}
-							iconName='angle-left'
-							iconAppearance='solid'
-							label='previous slide'
-							variant='primaryWhite'
-							size='small'
-							iconSize='md'
-							data-nav-direction='prev'
-							type='button'
-							onClick={() =>
-								swiperRef.current?.slidePrev()
-							}
-						/>
-						<IconButton
-							className={`${styles['arrow-button']} ${styles.next}`}
-							iconName='angle-right'
-							iconAppearance='solid'
-							label='next slide'
-							variant='primaryWhite'
-							size='small'
-							iconSize='md'
-							data-nav-direction='next'
-							type='button'
-							onClick={() =>
-								swiperRef.current?.slideNext()
-							}
-						/>
-					</div>
+					<CarouselArrows
+						className={styles['arrow-buttons']}
+						onButtonClick={handleArrowClick}
+					/>
 
-					<div className={styles.dots}>
-						{data.map((_, index) => (
-							<button
-								// the dots are static and will never change order
-								// eslint-disable-next-line react/no-array-index-key
-								key={`billboard-slider-dot-${index}`}
-								className={`${styles.dot}${
-									activeIndex === index
-										? ` ${styles.active}`
-										: ''
-								}`}
-								type='button'
-								aria-label={`jump to slide ${
-									index + 1
-								}`}
-								onClick={() => {
-									swiperRef?.current?.slideTo(
-										index + 1,
-									);
-									setActiveIndex(index);
-								}}
-							/>
-						))}
-					</div>
+					<ActiveSlideIndicator
+						className={styles.dots}
+						totalSlides={data.length}
+						activeSlide={activeIndex}
+						setActiveSlide={setActiveIndex}
+					/>
 				</>
 			)}
 
