@@ -150,3 +150,13 @@ export type SocialMediaLinkType = {
 	 */
 	icon: IconType;
 };
+
+export type NavItem = {
+	id: string;
+	title: string;
+	href: string;
+	folderHref: string;
+	parent_id?: string;
+	new_window?: boolean;
+	sortorder?: number;
+};
