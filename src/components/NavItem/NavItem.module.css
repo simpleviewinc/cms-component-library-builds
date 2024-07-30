@@ -1,0 +1,64 @@
+/*----- nav items -----*/
+
+:where(.nav-item) {
+	position: relative;
+	display: block;
+	inline-size: 100%;
+	padding-block: 0.125rem;
+	padding-inline: 0;
+	margin: 0;
+	list-style: none;
+}
+
+:where(.nav-item-control) {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 32px;
+}
+
+:where(.nav-link) {
+	font-family: var(--font-brand-body);
+	font-weight: var(--font-weight-medium);
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-text-md);
+	text-decoration: none;
+	color: var(--gray-950);
+}
+
+:where(.dropdown-toggle) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-6);
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+	line-height: 1;
+	color: var(--brand-600);
+	background: none;
+	border: none;
+}
+
+:where(.open-icon, .close-icon) {
+	font-size: var(--font-size-text-sm);
+	transition: opacity 0.2s ease;
+}
+
+:where(.open-icon) {
+	opacity: 1;
+}
+
+:where(.close-icon) {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -50%;
+	opacity: 0;
+}
+
+/*----- dropdown menus -----*/
+
+:where(.dropdown-menu) {
+	opacity: ;
+}
