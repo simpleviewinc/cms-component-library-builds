@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import useBuildNavTree from './useBuildNavTree';
 import { rawNavData } from '../../utils/test-data';
-import { Button } from '../../components';
 import { Text } from '../../components/Text';
 
 const Demo = () => {
-	const [navTreePrintout, setNavTreePrintout] = useState<string>('');
 	const navTree = useBuildNavTree({
 		data: rawNavData,
 		args: {
@@ -16,26 +14,23 @@ const Demo = () => {
 		},
 	});
 
-	function handleNavTreePrintout() {
-		// eslint-disable-next-line no-console
-		console.log('nav tree', navTree);
-		setNavTreePrintout(JSON.stringify(navTree, null, '\t'));
-	}
+	// eslint-disable-next-line no-console
+	console.log(navTree);
 
 	return (
-		<>
-			<Button onClick={handleNavTreePrintout}>
-				Build Nav Tree
-			</Button>
-			{!!navTreePrintout && (
-				<>
-					<Text>{navTreePrintout}</Text>
-					<Text weight='bold'>
-						See console to explore resulting object
-					</Text>
-				</>
-			)}
-		</>
+		<div
+			style={{
+				display: 'grid',
+				gridTemplateColumns: 'minmax(0, 1fr)',
+				gap: '2rem',
+			}}
+		>
+			<Text>{JSON.stringify(navTree, null, '\t')}</Text>
+			<Text weight='bold'>
+				Check the console to explore the <code>navTree</code>{' '}
+				object.
+			</Text>
+		</div>
 	);
 };
 

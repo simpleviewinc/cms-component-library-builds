@@ -24,6 +24,9 @@ function calclulateDepths(depth: number, navItem: NavTreeType) {
 	return returnItem;
 }
 
+/**
+ * The `useBuildNavTree` hook returns a fully formatted nav tree object for use in building site navigations
+ */
 export default function useBuildNavTree({
 	data,
 	args,
