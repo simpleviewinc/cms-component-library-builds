@@ -1,14 +1,16 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import TripBuilder, { type TripBuilderProps } from './TripBuilder';
+import TripBuilderCounter, {
+	type TripBuilderCounterProps,
+} from './TripBuilderCounter';
 
 export default {
 	title: 'Widgets/Trip Builder Counter',
-	component: TripBuilder,
-} as Meta<typeof TripBuilder>;
+	component: TripBuilderCounter,
+} as Meta<typeof TripBuilderCounter>;
 
-const Template: StoryFn<typeof TripBuilder> = (
-	args: TripBuilderProps,
+const Template: StoryFn<typeof TripBuilderCounter> = (
+	args: TripBuilderCounterProps,
 ) => {
 	return (
 		<div
@@ -19,7 +21,7 @@ const Template: StoryFn<typeof TripBuilder> = (
 				background: 'var(--brand-600)',
 			}}
 		>
-			<TripBuilder {...args} />
+			<TripBuilderCounter {...args} />
 		</div>
 	);
 };

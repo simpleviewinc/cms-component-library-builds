@@ -199,8 +199,8 @@ export * from './Tidbit';
 export { default as Tile } from './Tile';
 export * from './Tile';
 
-export { default as TripBuilder } from './TripBuilder';
-export * from './TripBuilder';
+export { default as TripBuilderCounter } from './TripBuilderCounter';
+export * from './TripBuilderCounter';
 
 export { default as Video } from './Video';
 export * from './Video';

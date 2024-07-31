@@ -2,15 +2,15 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import TripBuilder from './TripBuilder';
-import styles from './TripBuilder.module.css';
+import TripBuilderCounter from './TripBuilderCounter';
+import styles from './TripBuilderCounter.module.css';
 
 expect.extend(toHaveNoViolations);
 
-describe('TripBuilder', () => {
+describe('TripBuilderCounter', () => {
 	it('should render the correct number of trip items', () => {
 		render(
-			<TripBuilder
+			<TripBuilderCounter
 				numberOfTripBuilderItems={4}
 				data-testid='test-tb'
 			/>,
@@ -22,7 +22,7 @@ describe('TripBuilder', () => {
 
 	it('should apply a custom URL', () => {
 		render(
-			<TripBuilder
+			<TripBuilderCounter
 				numberOfTripBuilderItems={4}
 				tripBuilderPageUrl='/nope/'
 				data-testid='test-tb'
@@ -35,7 +35,7 @@ describe('TripBuilder', () => {
 
 	it('should apply a custom icon', () => {
 		render(
-			<TripBuilder
+			<TripBuilderCounter
 				numberOfTripBuilderItems={4}
 				icon={{
 					name: 'dinosaur',
@@ -53,7 +53,7 @@ describe('TripBuilder', () => {
 
 	it('should apply a custom aria-label', () => {
 		render(
-			<TripBuilder
+			<TripBuilderCounter
 				numberOfTripBuilderItems={4}
 				aria-label='this is a label'
 				data-testid='test-tb'
@@ -67,7 +67,7 @@ describe('TripBuilder', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<TripBuilder />);
+		const { container } = render(<TripBuilderCounter />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
