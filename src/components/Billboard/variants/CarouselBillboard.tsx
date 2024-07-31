@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useRef } from 'react';
+import React, { forwardRef, useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide, SwiperProps } from 'swiper/react';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
@@ -10,7 +10,7 @@ import BillboardLayoutTemplate, {
 } from './BillboardLayoutTemplate';
 import CarouselArrows from '../../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../../Pagination/ActiveSlideIndicator';
-import styles from '../Billboard.module.css';
+import styles from './CarouselBillboard.module.css';
 
 const CarouselBillboard = forwardRef<
 	HTMLElement,
@@ -30,6 +30,7 @@ const CarouselBillboard = forwardRef<
 ) {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const swiperRef = useRef<SwiperType>();
+	const dotsRef = useRef<HTMLDivElement | null>(null);
 	const classes = getClasses({
 		classes: ['billboard-carousel', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -54,6 +55,29 @@ const CarouselBillboard = forwardRef<
 		if (dir === 'next') swiperRef.current?.slideNext();
 	}
 
+	useEffect(() => {
+		const dotsEl = dotsRef?.current;
+
+		if (!dotsEl) return () => {};
+
+		function handleDotsClick(event: MouseEvent) {
+			const target = event.target as HTMLElement;
+
+			if (!target.closest('[data-slide-num]')) return;
+
+			const value = Number(target.dataset.slideNum);
+
+			swiperRef.current?.slideToLoop(value);
+			setActiveIndex(value);
+		}
+
+		dotsEl.addEventListener('click', handleDotsClick);
+
+		return () => {
+			dotsEl.removeEventListener('click', handleDotsClick);
+		};
+	}, []);
+
 	return (
 		<BillboardLayoutTemplate
 			ref={ref}
@@ -77,9 +101,11 @@ const CarouselBillboard = forwardRef<
 					/>
 
 					<ActiveSlideIndicator
+						ref={dotsRef}
 						className={styles.dots}
 						totalSlides={data.length}
 						activeSlide={activeIndex}
+						setActiveSlide={setActiveIndex}
 						size='large'
 					/>
 				</>

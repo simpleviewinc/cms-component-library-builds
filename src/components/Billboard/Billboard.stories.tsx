@@ -34,6 +34,8 @@ Carousel.args = {
 		testData.navItem,
 		testData.blog,
 		testData.accommodation,
+		testData.offer,
+		testData.event,
 	],
 	variant: 'carousel',
 	photoCredit: testData.slide.credit,
