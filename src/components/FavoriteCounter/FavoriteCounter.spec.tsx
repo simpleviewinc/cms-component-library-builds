@@ -2,16 +2,16 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import TripBuilderCounter from './TripBuilderCounter';
-import styles from './TripBuilderCounter.module.css';
+import FavoriteCounter from './FavoriteCounter';
+import styles from './FavoriteCounter.module.css';
 
 expect.extend(toHaveNoViolations);
 
-describe('TripBuilderCounter', () => {
+describe('FavoriteCounter', () => {
 	it('should render the correct number of trip items', () => {
 		render(
-			<TripBuilderCounter
-				numberOfTripBuilderItems={4}
+			<FavoriteCounter
+				numberOfFavorites={4}
 				data-testid='test-tb'
 			/>,
 		);
@@ -22,9 +22,9 @@ describe('TripBuilderCounter', () => {
 
 	it('should apply a custom URL', () => {
 		render(
-			<TripBuilderCounter
-				numberOfTripBuilderItems={4}
-				tripBuilderPageUrl='/nope/'
+			<FavoriteCounter
+				numberOfFavorites={4}
+				favoritesPageUrl='/nope/'
 				data-testid='test-tb'
 			/>,
 		);
@@ -35,8 +35,8 @@ describe('TripBuilderCounter', () => {
 
 	it('should apply a custom icon', () => {
 		render(
-			<TripBuilderCounter
-				numberOfTripBuilderItems={4}
+			<FavoriteCounter
+				numberOfFavorites={4}
 				icon={{
 					name: 'dinosaur',
 				}}
@@ -53,8 +53,8 @@ describe('TripBuilderCounter', () => {
 
 	it('should apply a custom aria-label', () => {
 		render(
-			<TripBuilderCounter
-				numberOfTripBuilderItems={4}
+			<FavoriteCounter
+				numberOfFavorites={4}
 				aria-label='this is a label'
 				data-testid='test-tb'
 			/>,
@@ -67,7 +67,7 @@ describe('TripBuilderCounter', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<TripBuilderCounter />);
+		const { container } = render(<FavoriteCounter />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

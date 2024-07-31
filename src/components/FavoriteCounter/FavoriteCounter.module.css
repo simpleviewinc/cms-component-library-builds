@@ -1,4 +1,4 @@
-:where(.trip-builder-counter) {
+:where(.favorite-counter) {
 	position: relative;
 	display: inline-flex;
 	align-items: center;
@@ -9,25 +9,22 @@
 	text-decoration: none;
 }
 
-:where(.trip-builder-counter:focus-visible) {
+:where(.favorite-counter:focus-visible) {
 	background: none;
 	color: inherit;
 }
 
-:where(.trip-builder-counter .icon) {
+:where(.favorite-counter .icon) {
 	color: var(--base-white);
 }
 
-:where(.trip-builder-counter .text) {
+:where(.favorite-counter .text) {
 	margin-top: 0.0625rem;
 	color: var(--brand-300);
 }
 
 @media (hover: hover) {
-	:where(
-			.trip-builder-counter:hover,
-			.trip-builder-counter:hover .text
-		) {
+	:where(.favorite-counter:hover, .favorite-counter:hover .text) {
 		--text-decoration-link: none;
 
 		text-decoration: none;
