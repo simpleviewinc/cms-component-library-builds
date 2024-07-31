@@ -171,6 +171,20 @@
 	overflow: hidden;
 }
 
+:where(.billboard.billboard-carousel .billboard-button) {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+:where(
+		.billboard.billboard-carousel
+			:global(.swiper-slide-active)
+			.billboard-button
+	) {
+	visibility: visible;
+	pointer-events: all;
+}
+
 :where(.billboard.billboard-carousel :global(.photo-credit)) {
 	display: none;
 }
