@@ -124,7 +124,7 @@ const DropdownMenu = ({
 			<ul className={styles['dropdown-inner']}>
 				{shownChildren.map((child) => {
 					return (
-						<NavItemControl
+						<NavItem
 							key={child.data.id}
 							openIcon={openIcon}
 							closeIcon={closeIcon}
