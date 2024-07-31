@@ -80,7 +80,7 @@ const CarouselBillboard = forwardRef<
 						className={styles.dots}
 						totalSlides={data.length}
 						activeSlide={activeIndex}
-						setActiveSlide={setActiveIndex}
+						size='large'
 					/>
 				</>
 			)}
