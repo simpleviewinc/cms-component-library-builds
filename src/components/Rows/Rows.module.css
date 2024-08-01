@@ -15,6 +15,10 @@
   gap: var(--space-5);
 }
 
+:where(.rows :global(.link)) {
+  margin-block-start: 7px;
+}
+
 :where(.rows .row-wrapper){
   display: var(--rows-display-override, var(--rows-display));
   gap: var(--rows-gap-override, var(--rows-gap));
@@ -36,7 +40,7 @@
 
 /* Desktop */
 @container (min-width: 94.5em) {
-  :where(.rows.tidbit) {
+  :where(.rows) {
       --rows-padding-inline: var(--space-16);
   }
 }

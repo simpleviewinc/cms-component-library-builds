@@ -133,12 +133,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 			console.log('module', module);
 			if (isMounted && module) {
 				setAdditionalStyles(module.default);
-				console.log('this is a test that is working');
-				console.log(
-					'additionalStyles',
-					module.default?.component,
-					module.default?.active,
-				);
+				console.log('Addtional styles are set...');
 			}
 		};
 		fetchStyles();
@@ -222,6 +217,9 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 						{filteredData.map(
 							(datum: DataType, i: number) => (
 								<Component
+									className={`
+                    				${styles.component} 
+									${additionalStyles?.component} `}
 									key={`${datum.type}-${datum.recid}`}
 									listingsCategoryMap={
 										listingsCategoryMap

@@ -6,10 +6,6 @@
   --rows-name-override: tile;
 }
 
-:global(.text) {
-  display: none;
-}
-
 :where(.slide-count-3) {
   --rows-columns-override: repeat(3, 1fr);
 }
@@ -55,7 +51,7 @@
 }
 
 /* Tablet */
-@container (min-width: 37.5em) {
+@container (min-width: 52.12em) {
   :where(.slide-count-2) {
       --rows-columns-override: repeat(2, 1fr);
   }
@@ -80,7 +76,7 @@
 }
 
 /* Desktop */
-@container (min-width: 62.5em) {
+@container (min-width: 94.5em) {
   :where(.rows.tidbit.slide-count-4) {
       --rows-columns-override: repeat(4, 1fr);
   }
