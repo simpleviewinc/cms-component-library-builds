@@ -7,61 +7,38 @@
 	--description-color: var(--gray-600);
 }
 
-/* sm */
-
-:where(.content-wrapper) {
-	display: inline-flex;
-	gap: 1.25rem;
-	align-items: flex-start;
-	justify-content: flex-start;
-	max-width: 23.4375rem;
-	width: 100%;
+:where(.icon-tidbit .content-wrapper) {
+	display: grid;
+	grid-template-columns: 4.6875rem minmax(0, 1fr);
+	align-items: start;
+	gap: var(--space-3);
 }
 
-:where(.icon-wrapper) {
-	width: 4.6875rem;
-	height: 4.6875rem;
+:where(.icon-tidbit .icon-wrapper) {
+	inline-size: 100%;
+	aspect-ratio: 1;
 	display: flex;
-	flex-shrink: 0;
 	justify-content: center;
 	align-items: center;
 	border-radius: var(--radius-xl);
 	background-color: var(--icon-bg-color);
 }
 
-:where(.icon-wrapper :global(.icon)) {
+:where(.icon-tidbit .icon-wrapper :global(.icon)) {
 	color: var(--icon-fg-color);
 }
 
-:where(.text-wrapper) {
+:where(.icon-tidbit .text-wrapper) {
 	display: flex;
 	flex-direction: column;
-	margin-top: 0.25rem;
-	gap: 0.125rem;
 	align-items: flex-start;
 	justify-content: flex-start;
+	gap: 0.125rem;
+	margin-top: 0.25rem;
 }
 
-:where(.title) {
-	font-size: var(--font-size-text-lg);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
-	font-weight: var(--font-weight-semibold);
-	color: var(--title-color);
-}
-
-@media (hover: hover) {
-	:where(.icon-tidbit > a:hover .title) {
-		text-decoration: underline;
-	}
-}
-
-:where(.description) {
-	font-weight: var(--font-weight-regular);
+:where(.icon-tidbit .description) {
 	color: var(--description-color);
-	font-size: var(--font-size-body-sm);
-	line-height: var(--font-lineheight-body-sm);
-	letter-spacing: var(--font-letterspacing-body-sm);
 }
 
 /* Without description */
@@ -74,39 +51,32 @@
 	margin-top: 0;
 }
 
-:where(.icon-tidbit.without-description .title) {
-	font-size: var(--font-size-display-xs);
-	line-height: var(--font-lineheight-display-xs);
-	letter-spacing: var(--font-letterspacing-display-xs);
+/* Media queries */
+
+@media (hover: hover) {
+	:where(.icon-tidbit > a:hover .title) {
+		text-decoration: underline;
+	}
 }
 
-/* md */
-
-@media (min-width: 37.5em) {
-	:where(.icon-tidbit:not(.sm) .content-wrapper) {
-		max-width: 35rem;
+@container (min-width: 35em) {
+	:where(.icon-tidbit .content-wrapper) {
+		grid-template-columns: 5.375rem minmax(0, 1fr);
+		gap: var(--space-4);
 	}
 
-	:where(.icon-tidbit:not(.sm) .icon-wrapper) {
-		width: 5.375rem;
-		height: 5.375rem;
-	}
-
-	:where(.icon-tidbit:not(.sm) .title) {
+	:where(.icon-tidbit .title) {
 		font-size: var(--font-size-text-xl);
 		line-height: var(--font-lineheight-text-xl);
-		letter-spacing: var(--font-letterspacing-text-xl);
 	}
 
-	:where(.icon-tidbit:not(.sm) .description) {
+	:where(.icon-tidbit .description) {
 		font-size: var(--font-size-body-md);
 		line-height: var(--font-lineheight-body-md);
-		letter-spacing: var(--font-letterspacing-body-md);
 	}
 
-	:where(.icon-tidbit.without-description:not(.sm) .title) {
+	:where(.icon-tidbit.without-description .title) {
 		font-size: var(--font-size-display-sm);
 		line-height: var(--font-lineheight-display-sm);
-		letter-spacing: var(--font-letterspacing-display-sm);
 	}
 }

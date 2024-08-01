@@ -64,6 +64,7 @@ const NavLogo: React.FC<NavLogoProps> = ({
 			label={label}
 		>
 			<Image
+				id={img?.id}
 				alt={img?.altText}
 				aria-hidden='true'
 				sources={img?.sources}

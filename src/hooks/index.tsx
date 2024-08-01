@@ -1,5 +1,8 @@
 export { default as useBoundingClientRect } from './useBoundingClientRect';
 
+export { default as useCloudinaryAsset } from './useCloudinaryAsset';
+export * from './useCloudinaryAsset';
+
 export * from './useExpander';
 
 export { default as useLocalStorage } from './useLocalStorage';

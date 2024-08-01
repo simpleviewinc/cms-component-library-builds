@@ -1,97 +1,50 @@
 /* eslint-disable react/no-array-index-key */
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { slide, video } from '../../utils/test-data';
-import Tile from './Tile';
-import { Panel, PanelColumn } from '../Panel';
+import { slide } from '../../utils/test-data';
+import Tile, { TileProps } from './Tile';
 
 export default {
 	title: 'Widgets/Tile',
 	component: Tile,
 } as Meta<typeof Tile>;
 
-export const FullWidth: StoryFn<typeof Tile> = (args) => {
-	return (
-		<Panel>
-			<PanelColumn size={12}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
-	);
-};
-FullWidth.args = {
-	data: slide,
+type TilePropsWithWidth = TileProps & {
+	width: number;
 };
 
-export const HalfWidth: StoryFn<typeof Tile> = (args) => {
+const Template: StoryFn<TilePropsWithWidth> = (
+	args: TilePropsWithWidth,
+) => {
+	const { width, ...rest } = args;
+
 	return (
-		<Panel>
-			<PanelColumn size={6}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={6}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
+		<div
+			style={{
+				containerType: 'inline-size',
+				maxWidth: `${width}px`,
+			}}
+		>
+			<Tile {...rest} />
+		</div>
 	);
-};
-HalfWidth.args = {
-	data: slide,
 };
 
-export const ThirdWidth: StoryFn<typeof Tile> = (args) => {
-	return (
-		<Panel>
-			<PanelColumn size={4}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={4}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={4}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
-	);
-};
-ThirdWidth.args = {
+export const Default = Template.bind({});
+Default.args = {
 	data: slide,
+	width: 500,
 };
 
-export const QuarterWidth: StoryFn<typeof Tile> = (args) => {
-	return (
-		<Panel>
-			<PanelColumn size={3}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={3}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={3}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={3}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
-	);
-};
-QuarterWidth.args = {
-	data: slide,
-};
-
-export const Video: StoryFn<typeof Tile> = (args) => {
-	return (
-		<Panel>
-			<PanelColumn size={6}>
-				<Tile {...args} />
-			</PanelColumn>
-			<PanelColumn size={6}>
-				<Tile {...args} />
-			</PanelColumn>
-		</Panel>
-	);
-};
-Video.args = {
-	data: video,
+Default.argTypes = {
+	width: {
+		control: {
+			type: 'number',
+			min: 100,
+			max: 2000,
+			step: 100,
+		},
+		description:
+			'For Storybook testing only and is not a part of the Tile component. Sets the max-width (px) of the parent container.',
+	},
 };

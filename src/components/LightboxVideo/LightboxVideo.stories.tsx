@@ -37,6 +37,7 @@ const Demo = ({
 				>
 					<h5>{`Click me, I'm a LightboxVideo`}</h5>
 					<Image
+						id={mediaGallery.asset._id}
 						defaultSource={{
 							imageUrl: mediaGallery.asset.thumbnail,
 						}}
