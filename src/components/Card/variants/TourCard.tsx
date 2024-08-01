@@ -37,7 +37,7 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{!!data.region && (
 							<Text
 								className={styles.region}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 							>
 								{data.region.title}
@@ -46,7 +46,7 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{!!data.time_range && (
 							<Text
 								className={styles['time-range']}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 								as='div'
 							>

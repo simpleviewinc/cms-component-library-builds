@@ -34,7 +34,7 @@ const LodgingCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							data.subcats.length > 0 && (
 								<Text
 									className={styles.subcat}
-									variant='textSm'
+									variant='textXs'
 									weight='medium'
 								>
 									{data.subcats[0].title}

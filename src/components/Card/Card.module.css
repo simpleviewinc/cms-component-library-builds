@@ -174,8 +174,11 @@
 	color: var(--_base-color);
 }
 
-:where(.card .card-title) {
-	line-height: 1.25;
+/*----- nav card -----*/
+
+:where(.card.card-nav .card-title) {
+	font-size: var(--font-size-text-xl);
+	line-height: var(--font-lineheight-text-xl);
 }
 
 /*----- media queries -----*/
@@ -213,8 +216,9 @@
 		--card-image-aspect-ratio: 295 / 196;
 	}
 
-	:where(.card .card-title) {
+	:where(.card:not(.card-nav) .card-title) {
 		font-size: var(--font-size-text-lg);
+		line-height: var(--font-lineheight-text-lg);
 	}
 }
 
@@ -233,6 +237,18 @@
 
 	:where(.card .card-title) {
 		font-size: var(--font-size-text-xl);
-		line-height: 1.3;
+		line-height: var(--font-lineheight-text-xl);
+	}
+
+	:where(.card .subcat),
+	:where(.card .region),
+	:where(.card .price-scale),
+	:where(.card .venue),
+	:where(.card .date-range),
+	:where(.card .time-range),
+	:where(.card .listing-title),
+	:where(.card .offer-valid-dates) {
+		font-size: var(--font-size-text-sm);
+		line-height: var(--font-lineheight-text-sm);
 	}
 }

@@ -42,7 +42,7 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{!!data.region && (
 							<Text
 								className={styles.region}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 							>
 								{data.region.title}
@@ -59,7 +59,7 @@ const RestaurantCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{!!data.price && (
 							<PriceScale
 								className={styles['price-scale']}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 								level={data.price.value}
 							/>

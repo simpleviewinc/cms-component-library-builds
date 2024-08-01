@@ -41,7 +41,7 @@ const AttractionCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{!!data.region && (
 							<Text
 								className={styles.region}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 							>
 								{data.region.title}

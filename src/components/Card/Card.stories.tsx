@@ -32,7 +32,7 @@ const widthControl = {
 	width: {
 		control: {
 			type: 'number',
-			min: 100,
+			min: 200,
 			max: 2000,
 			step: 100,
 		},
