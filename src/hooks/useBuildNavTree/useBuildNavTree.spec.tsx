@@ -15,6 +15,23 @@ const correctNavTreeResultForComparison = {
 	shownChildren: [
 		{
 			data: {
+				title: 'Mexican',
+				new_window: true,
+				id: '5ea75ffe5c34192cb9e7788c',
+				href: '/restaurants/mexican/',
+				folderHref: '/restaurants/mexican/',
+				parent_id: '5e74f9e777eca40125f63a9e',
+				sortorder: 0,
+			},
+			shownChildren: [],
+			isLazyLoaded: true,
+			href: '/restaurants/mexican/',
+			target: '_blank',
+			section: 'main',
+			depth: 2,
+		},
+		{
+			data: {
 				title: 'Italian',
 				new_window: false,
 				id: '5ea760095c34192cb9e7789e',
@@ -51,12 +68,14 @@ const correctNavTreeResultForComparison = {
 							href: '/restaurants/italian/pizza/another-level/',
 							target: '_self',
 							section: 'main',
+							depth: 4,
 						},
 					],
 					isLazyLoaded: true,
 					href: '/restaurants/italian/pizza/',
 					target: '_self',
 					section: 'main',
+					depth: 3,
 				},
 				{
 					data: {
@@ -73,6 +92,7 @@ const correctNavTreeResultForComparison = {
 					href: '/restaurants/italian/pasta/',
 					target: '_self',
 					section: 'main',
+					depth: 3,
 				},
 				{
 					data: {
@@ -89,6 +109,7 @@ const correctNavTreeResultForComparison = {
 					href: '/restaurants/italian/cannoli/',
 					target: '_self',
 					section: 'main',
+					depth: 3,
 				},
 				{
 					data: {
@@ -105,28 +126,14 @@ const correctNavTreeResultForComparison = {
 					href: '/restaurants/italian/gelato/',
 					target: '_self',
 					section: 'main',
+					depth: 3,
 				},
 			],
 			isLazyLoaded: true,
 			href: '/restaurants/italian/',
 			target: '_self',
 			section: 'main',
-		},
-		{
-			data: {
-				title: 'Mexican',
-				new_window: true,
-				id: '5ea75ffe5c34192cb9e7788c',
-				href: '/restaurants/mexican/',
-				folderHref: '/restaurants/mexican/',
-				parent_id: '5e74f9e777eca40125f63a9e',
-				sortorder: 0,
-			},
-			shownChildren: [],
-			isLazyLoaded: true,
-			href: '/restaurants/mexican/',
-			target: '_blank',
-			section: 'main',
+			depth: 2,
 		},
 		{
 			data: {
@@ -143,13 +150,14 @@ const correctNavTreeResultForComparison = {
 			href: '/restaurants/nightlife/',
 			target: '_self',
 			section: 'main',
+			depth: 2,
 		},
 	],
 	isLazyLoaded: true,
 	href: '/restaurants/',
 	target: '_self',
-	depth: 1,
 	section: 'main',
+	depth: 1,
 };
 
 describe('useBuildNavTree', () => {
@@ -162,7 +170,6 @@ describe('useBuildNavTree', () => {
 				args: {
 					section: 'main',
 					start: '/restaurants/',
-					depth: 3,
 				},
 			});
 		});

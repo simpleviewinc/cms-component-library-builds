@@ -62,9 +62,6 @@ const argTypes: Partial<ArgTypes<BuildNavTreeArgs>> = {
 				start: {
 					name: 'string',
 				},
-				depth: {
-					name: 'number',
-				},
 			},
 		},
 		description: `Additional arguments for formatting the raw nav data.`,
@@ -105,7 +102,10 @@ export const Demo: StoryFn<BuildNavTreeArgs> = ({
 					{JSON.stringify(navTree, null, '\t')}
 				</Text>
 			</code>
-			<Text weight='bold'>
+			<Text
+				weight='bold'
+				variant='inherit'
+			>
 				Check the console to explore the <code>navTree</code>{' '}
 				object.
 			</Text>
@@ -118,7 +118,6 @@ Demo.args = {
 	args: {
 		section: 'main',
 		start: '/restaurants/',
-		depth: 3,
 	},
 };
 // NOTE: Docs are written here as they are not pulled in automatically from hooks.
