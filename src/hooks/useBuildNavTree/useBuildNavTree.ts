@@ -1,16 +1,26 @@
 import { NavItemResultType, NavTreeType } from '../../types/data-types';
 import { indexArray } from '../../lib/arrayLib';
 
-type BuildNavTreeArgs = {
-	data: {
-		docs: NavItemResultType[];
-	};
+export type BuildNavTreeArgs = {
+	/**
+	 * The raw nav data fetched from the API. Typically `docs` is nested inside a `data` object.
+	 */
+	docs: NavItemResultType[];
+	/**
+	 * Additional arguments for formatting the raw nav data.
+	 * - `section`: The CMS nav section the nav data is fetched from, e.g. `'main'`
+	 * - `start`: The URL path for the top-level ancestor of the nav data, e.g. `'/restaurants/'`
+	 * - `depth`: The depth of the nav data tree, e.g. `3`
+	 */
 	args: {
 		section: string;
 		start: string;
 		depth: number;
 	};
-	callback?: (arg: object) => void;
+	/**
+	 * A callback function to be executed after the nav tree has been constructed. The fully formatted nav tree created in `useBuildNavTree` is passed in as an argument.
+	 */
+	callback?: (arg: NavTreeType) => void;
 };
 
 function calclulateDepths(depth: number, navItem: NavTreeType) {
@@ -28,11 +38,11 @@ function calclulateDepths(depth: number, navItem: NavTreeType) {
  * The `useBuildNavTree` hook returns a fully formatted nav tree object for use in building site navigations
  */
 export default function useBuildNavTree({
-	data,
+	docs,
 	args,
 	callback = () => {},
 }: BuildNavTreeArgs): NavTreeType {
-	const casted: NavTreeType[] = data.docs.map((doc) => ({
+	const casted: NavTreeType[] = docs.map((doc) => ({
 		data: doc,
 		shownChildren: [],
 		isLazyLoaded: true,
@@ -64,17 +74,25 @@ export default function useBuildNavTree({
 	}
 
 	const returnValue = args.start === '/' ? section : rootItem;
-	const shownChildren = returnValue?.shownChildren?.sort((a, b) => {
-		if (a.data.sortorder && b.data.sortorder)
-			return a.data.sortorder - b.data.sortorder;
-		if (a.data.title && b.data.title && a.data.title < b.data.title)
-			return -1;
-		if (a.data.title && b.data.title && a.data.title > b.data.title)
-			return 1;
-		return 0;
-	});
 
-	returnValue.shownChildren = shownChildren;
+	returnValue.shownChildren =
+		returnValue?.shownChildren?.sort((a, b) => {
+			if (a.data.sortorder && b.data.sortorder)
+				return a.data.sortorder - b.data.sortorder;
+			if (
+				a.data.title &&
+				b.data.title &&
+				a.data.title < b.data.title
+			)
+				return -1;
+			if (
+				a.data.title &&
+				b.data.title &&
+				a.data.title > b.data.title
+			)
+				return 1;
+			return 0;
+		}) || [];
 	returnValue.data = returnValue.data || {};
 
 	callback(returnValue);

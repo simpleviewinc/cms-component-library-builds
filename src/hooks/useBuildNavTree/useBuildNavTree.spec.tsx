@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { NavTreeType } from '../../types/data-types';
-import { rawNavData } from '../../utils/test-data';
+import { rawNavData } from '../../utils/test-data/NavTestData';
 import useBuildNavTree from './useBuildNavTree';
 
 const correctNavTreeResultForComparison = {
@@ -158,7 +158,7 @@ describe('useBuildNavTree', () => {
 
 		renderHook(() => {
 			navTree = useBuildNavTree({
-				data: rawNavData,
+				docs: rawNavData.docs,
 				args: {
 					section: 'main',
 					start: '/restaurants/',
