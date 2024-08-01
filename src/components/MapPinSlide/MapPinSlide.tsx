@@ -13,7 +13,7 @@ import ErrorBoundary from '../ErrorBoundary';
 
 export type MapPinSlideProps = {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
+	 * The object representing the data to display. Should be from a listing.
 	 */
 	data: ListingType;
 	/**
