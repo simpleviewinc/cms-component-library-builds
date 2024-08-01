@@ -2,12 +2,11 @@
     --rows-display-override: grid;
     --rows-columns-override: 1fr;
     --rows-rows-override: 1fr;
-    --rows-gap-override: var(--space-5);
  }
 
 :where(.slide-count-3, .slide-count-4, .slide-count-5) {
     --rows-columns-override: 1fr;
-    --rowsgap-override: var(--space-3);
+    --rows-gap-override: var(--space-3);
 }
 
 

@@ -29,7 +29,7 @@ const componentPropsKeys: { [K in keyof ComponentPropsMapping]: (keyof Component
   iconTile: ['heading'],
   postcard: ['heading'],
   imageTidbit: ['heading', 'sizeVariant', 'hidePhotoCredit'],
-  iconTidbit: ['heading'],
+  iconTidbit: ['title', 'icon'],
   dateTidbit: ['title', 'heading', 'sizeVariant', 'description', 'date', 'startDate', 'endDate'],
 };
 

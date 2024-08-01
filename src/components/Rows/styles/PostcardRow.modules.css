@@ -1,0 +1,31 @@
+:where(.rows) {
+    --rows-display-override: grid;
+    --rows-columns-override: 1fr;
+    --rows-rows-override: 1fr;
+    --rows-gap-override: var(--space-5);
+ }
+
+:where(.slide-count-2, .slide-count-3,) {
+    --rows-columns-override: 1fr;
+    --rowsgap-override: var(--space-3);
+}
+
+
+/* Tablet */
+@container (min-width: 52.12em) {
+    :where(.slide-count-2, .slide-count-3) {
+        --rows-columns-override: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Desktop */
+@container (min-width: 94.5em) {
+    :where(.slide-count-2) {
+        --rows-columns-override: repeat(2, minmax(0, 1fr));
+        --rows-rows-override: 1fr;
+    }
+
+    :where(.slide-count-3) {
+        --rows-columns-override: repeat(3, minmax(0, 1fr));
+    }
+}

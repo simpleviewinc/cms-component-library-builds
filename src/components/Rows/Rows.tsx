@@ -120,6 +120,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	) {
 		filteredData = dataArray.slice(0, MaxSlideCount[componentType]);
 	}
+	console.log('filteredData', filteredData);
 	const [additionalStyles, setAdditionalStyles] = useState<{
 		[key: string]: string;
 	} | null>(null);
@@ -169,6 +170,8 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		},
 		componentType,
 	);
+
+	console.log('filteredProps', filteredProps);
 
 	if (!Component) {
 		return <div />;

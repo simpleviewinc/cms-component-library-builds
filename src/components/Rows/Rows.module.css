@@ -13,7 +13,6 @@
   display: flex;
   margin-block-end: var(--space-4);
   gap: var(--space-5);
-  font-size: var(--font-size-display-xs);
 }
 
 :where(.rows .row-wrapper){
@@ -25,14 +24,18 @@
   container-name: var(--rows-name-override, var(--rows-name));
 }
 
-@container (min-width: 37.5em) {
+@container (min-width: 52.12em) {
   :where(.rows) {
       --rows-padding-inline: var(--space-10);
+  }
+
+  :where(.rows .row-title){
+    font-size: var(--font-size-display-sm);
   }
 }
 
 /* Desktop */
-@container (min-width: 62.5em) {
+@container (min-width: 94.5em) {
   :where(.rows.tidbit) {
       --rows-padding-inline: var(--space-16);
   }

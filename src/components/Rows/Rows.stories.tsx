@@ -2,6 +2,7 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Rows, { type RowsProps } from './Rows';
 import * as testData from '../../utils/test-data';
+import { DateTidbitProps } from '../DateTidbit';
 
 export default {
 	title: 'Widgets/Rows',
@@ -21,12 +22,11 @@ Default.args = {
 		{ hasTripBuilder: true, ...testData.restaurant },
 		{ hasTripBuilder: true, ...testData.offer },
 		{ hasTripBuilder: true, ...testData.attraction },
-		// { hasTripBuilder: true, ...testData.event },
-		// testData.blog,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'sm',
 	componentType: 'card',
+	title: 'Row Title',
 	rowTitle: 'Row Title',
 	rowLink: {
 		url: 'www.simpleviewinc.com',
@@ -44,11 +44,11 @@ DefaultCover.args = {
 	dataArray: [
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		testData.blog,
+		// { hasTripBuilder: true, ...testData.restaurant },
+		// { hasTripBuilder: true, ...testData.offer },
+		// { hasTripBuilder: true, ...testData.attraction },
+		// { hasTripBuilder: true, ...testData.event },
+		// testData.blog,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'sm',
@@ -72,14 +72,11 @@ DefaultTidbit.args = {
 		{ hasTripBuilder: true, ...testData.accommodation },
 		{ hasTripBuilder: true, ...testData.restaurant },
 		{ hasTripBuilder: true, ...testData.offer },
-		// { hasTripBuilder: true, ...testData.attraction },
-		// { hasTripBuilder: true, ...testData.event },
-		// testData.blog,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',
 	componentType: 'tidbit',
-	rowTitle: 'This is a cover row',
+	rowTitle: 'This is a tidbit row',
 	rowLink: {
 		url: 'www.simpleviewinc.com',
 		target: '_blank',
@@ -149,10 +146,6 @@ DefaultPostcard.args = {
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
 		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		testData.blog,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',
@@ -197,15 +190,7 @@ const TemplateIconTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultIconTidbit = TemplateIconTidbit.bind({});
 DefaultIconTidbit.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		testData.blog,
-	],
+	dataArray: [testData.slide, testData.slide, testData.slide],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',
 	componentType: 'iconTidbit',
@@ -222,16 +207,14 @@ const TemplateDateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 };
 
 export const DefaultDateTidbit = TemplateDateTidbit.bind({});
+const testDataDate: DateTidbitProps = {
+	startDate: '2023-02-13T21:00:41.525Z',
+	endDate: '2023-02-15T21:00:41.525Z',
+	title: 'This is a date tidbit row',
+	description: 'This is a date tidbit row',
+};
 DefaultDateTidbit.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		testData.blog,
-	],
+	dataArray: [{ ...testData.event }, { ...testData.event }],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',
 	componentType: 'dateTidbit',
