@@ -43,13 +43,13 @@
 	font-weight: var(--font-weight-semibold);
 	line-height: var(--font-lineheight-text-lg);
 	letter-spacing: var(--font-letterspacing-text-lg);
-	z-index: var(--layer-3);
 }
 
 :where(.leo-slide a.slide-wraplink)::before {
 	position: absolute;
 	content: '';
 	inset: 0;
+	z-index: var(--layer-1);
 }
 
 :where(.leo-slide :global(.listing-img-cont)) {
@@ -75,6 +75,11 @@
 	margin-block-start: calc(
 		(var(--content-padding-block) * -1) - 42px
 	);
+}
+
+:where(.leo-slide .content a) {
+	position: relative;
+	z-index: var(--layer-2);
 }
 
 @media (min-width: 37.5em) {
@@ -200,7 +205,16 @@
 }
 
 @media (hover: hover) {
-	.leo-slide:hover .title {
+	:where(.leo-slide:hover .title a),
+	:where(.leo-slide .content a.location:hover) {
 		text-decoration: underline;
+	}
+
+	:where(
+			.leo-slide:hover:has(.content a:hover, button:hover)
+				.title
+				a
+		) {
+		text-decoration: none;
 	}
 }

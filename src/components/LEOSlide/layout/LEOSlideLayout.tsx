@@ -101,21 +101,21 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 									{stickerContent}
 								</span>
 							)}
-							<WrapLink
-								className={styles['slide-wraplink']}
-								link={
-									data.url
-										? { url: data.url }
-										: undefined
-								}
+							<Text
+								as={`h${heading}`}
+								className={styles.title}
 							>
-								<Text
-									as={`h${heading}`}
-									className={styles.title}
+								<WrapLink
+									className={styles['slide-wraplink']}
+									link={
+										data.url
+											? { url: data.url }
+											: undefined
+									}
 								>
 									{data.title}
-								</Text>
-							</WrapLink>
+								</WrapLink>
+							</Text>
 							<div className={styles.content}>
 								{children}
 							</div>

@@ -42,6 +42,14 @@ export type LEOSlideProps = {
 	 * An object with category IDs grouped into macro-categories.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
+	/**
+	 * Optional link to purchase event tickets
+	 */
+	buyTicketsUrl?: string;
+	/**
+	 * Optional link to purchase event ticket upgrades
+	 */
+	ticketUpgradesUrl?: string;
 } & SVComponentWithChildren &
 	Omit<LEOSlideLayoutProps, 'leoType' | 'asset' | 'heading'> &
 	React.HTMLAttributes<HTMLElement>;
@@ -62,6 +70,8 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			hasTripBuilder = false,
 			onMapButtonClickHandler,
 			children,
+			buyTicketsUrl = undefined,
+			ticketUpgradesUrl = undefined,
 			className = '',
 			...otherProps
 		},
@@ -130,6 +140,8 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 					<ErrorBoundary name='Event LEO Slide'>
 						<EventSlide
 							data={data as EventType}
+							buyTicketsUrl={buyTicketsUrl}
+							ticketUpgradesUrl={ticketUpgradesUrl}
 							{...sharedProps}
 						/>
 					</ErrorBoundary>
