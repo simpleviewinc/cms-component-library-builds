@@ -9,6 +9,7 @@ import '@testing-library/jest-dom';
 expect.extend(toHaveNoViolations);
 
 const asset = {
+	id: 'image-id',
 	sources: [
 		{
 			imageUrl:
@@ -100,6 +101,7 @@ describe('NavigationCallout', () => {
 	it('should render the image', () => {
 		const altText = 'Some alt text';
 		const image = {
+			id: 'image-id',
 			sources: [
 				{
 					imageUrl:
@@ -114,7 +116,7 @@ describe('NavigationCallout', () => {
 				height: 455,
 			},
 			credits: 'Some credit',
-			altText: altText,
+			altText,
 		};
 		render(
 			<NavigationCallout

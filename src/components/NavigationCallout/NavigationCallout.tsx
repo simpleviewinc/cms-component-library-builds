@@ -74,6 +74,7 @@ const NavigationCallout = forwardRef<
 			>
 				<div className={styles['img-cont']}>
 					<Image
+						id={image.id}
 						className={styles['image-slide']}
 						sources={image.sources}
 						defaultSource={image.defaultSource}
@@ -96,8 +97,7 @@ const NavigationCallout = forwardRef<
 						{title}
 					</Text>
 					{shouldRenderImage && (
-						<>
-							<Link
+						<Link
 								className={styles['read-more']}
 								to={{ url: buttonUrl }}
 								size='xxlarge'
@@ -112,7 +112,6 @@ const NavigationCallout = forwardRef<
 									iconSize='md'
 								/>
 							</Link>
-						</>
 					)}
 				</div>
 			</article>

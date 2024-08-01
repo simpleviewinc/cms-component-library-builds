@@ -7,6 +7,7 @@ import NavigationCallout, {
 import Icon, { type IconProps } from '../Icon';
 
 const asset: ImageType = {
+	id: 'image-id',
 	sources: [
 		{
 			imageUrl:
@@ -53,7 +54,7 @@ Default.args = {
 	image: asset,
 	buttonUrl: 'https://simpleviewinc.com',
 	buttonLabel: 'Button label',
-	icon: icon,
+	icon,
 };
 
 const SizeToFit: StoryFn<typeof NavigationCallout> = (
@@ -80,5 +81,5 @@ TakeUpFullWidth.args = {
 	image: asset,
 	buttonUrl: 'https://simpleviewinc.com',
 	buttonLabel: 'Button label',
-	icon: icon,
+	icon,
 };
