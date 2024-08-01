@@ -20,7 +20,7 @@ export const Default = Template.bind({});
 Default.args = {
 	data: testData.slide,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	photoCredit: true,
+	hidePhotoCredit: true,
 	hidePhotoCreditIcon: false,
 	sizeVariant: 'md',
 };

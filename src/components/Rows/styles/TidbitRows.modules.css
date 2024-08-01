@@ -1,0 +1,29 @@
+:where(.rows) {
+    --rows-display-override: grid;
+    --rows-columns-override: 1fr;
+    --rows-rows-override: 1fr;
+    --rows-gap-override: var(--space-5);
+    --rows-name-override: tidbit;
+ }
+
+/* Tablet */
+@container (min-width: 37.5em) {
+    :where(.slide-count-2) {
+        --rows-columns-override: repeat(2, 1fr);
+    }
+
+    :where(.slide-count-3) {
+        --rows-columns-override: repeat(3, 1fr);
+    }
+
+    :where(.slide-count-4) {
+        --rows-columns-override: repeat(2, 1fr);
+    }
+}
+
+/* Desktop */
+@container (min-width: 62.5em) {
+    :where(.rows.tidbit.slide-count-4) {
+        --rows-columns-override: repeat(4, 1fr);
+    }
+}
