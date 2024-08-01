@@ -16,11 +16,6 @@
 }
 
 :where(.map-pin-slide :global(.img-cont)) {
-	--slide-media-bg-override: linear-gradient(
-		180deg,
-		rgba(0, 0, 0, 0) 0%,
-		rgba(0, 0, 0, 0.55) 100%
-	);
 	--slide-media-border-radius-override: 0;
 	--slide-media-overflow-override: hidden;
 	width: 135px;
@@ -98,7 +93,7 @@
 	}
 }
 
-@media (min-width: 37.5em) {
+@container (min-width: 37.5em) {
 	:where(.map-pin-slide) {
 		max-width: 300px;
 	}

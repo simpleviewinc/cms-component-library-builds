@@ -38,7 +38,7 @@ const DefaultMapPinSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{defaultContent && (
+			{!!defaultContent && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
 						{defaultContent}

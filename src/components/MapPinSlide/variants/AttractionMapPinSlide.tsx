@@ -31,9 +31,7 @@ const AttractionMapPinSlide = forwardRef<
 		>
 			{!!data.region && (
 				<LineClamp maxLine={2}>
-					<p className={styles['meta-text']}>
-						{data.region.title}
-					</p>
+					<p className={styles['meta-text']}>{data.region}</p>
 				</LineClamp>
 			)}
 		</MapPinSlideLayoutTemplate>
