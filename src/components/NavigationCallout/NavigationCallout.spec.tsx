@@ -26,7 +26,7 @@ const asset = {
 	credits: 'Some credit',
 };
 
-const icon: React.FunctionComponentElement<typeof Icon> = (
+const iconComponent: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
 		name='helicopter-symbol'
 		appearance='solid'
@@ -43,7 +43,7 @@ describe('NavigationCallout', () => {
 				title='title'
 				buttonLabel='buttonLabel'
 				buttonUrl='buttonUrl'
-				icon={icon}
+				icon={iconComponent}
 				image={asset}
 			/>,
 		);
@@ -58,7 +58,7 @@ describe('NavigationCallout', () => {
 				title={title}
 				buttonLabel='buttonLabel'
 				buttonUrl='buttonUrl'
-				icon={icon}
+				icon={iconComponent}
 				image={asset}
 			/>,
 		);
@@ -70,7 +70,7 @@ describe('NavigationCallout', () => {
 				title='title'
 				buttonLabel='buttonLabel'
 				buttonUrl='buttonUrl'
-				icon={icon}
+				icon={iconComponent}
 				image={asset}
 			/>,
 		);
@@ -123,7 +123,7 @@ describe('NavigationCallout', () => {
 				title='title'
 				buttonLabel='buttonLabel'
 				buttonUrl='buttonUrl'
-				icon={icon}
+				icon={iconComponent}
 				image={image}
 			/>,
 		);

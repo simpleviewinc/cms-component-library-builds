@@ -4,7 +4,7 @@ import type { ImageType } from '../Image';
 import NavigationCallout, {
 	type NavigationCalloutProps,
 } from './NavigationCallout';
-import Icon, { type IconProps } from '../Icon';
+import Icon from '../Icon';
 
 const asset: ImageType = {
 	id: 'image-id',
@@ -30,8 +30,6 @@ const icon: React.FunctionComponentElement<typeof Icon> = (
 		style={{ fontSize: '5rem', color: 'white' }}
 	/>
 );
-
-const ariaLabel = 'This is an aria-label';
 
 export default {
 	title: 'Widgets/Navigation Callout',

@@ -1,13 +1,12 @@
-import React, { ReactNode, forwardRef } from 'react';
+import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Image, { ImageType } from '../Image';
 import { Text } from '../Text';
-import Link, { LinkAsset } from '../Link';
+import Link from '../Link';
 import styles from './NavigationCallout.module.css';
 import Icon from '../Icon';
-import SlideMedia from '../SlideMedia';
 
 export type NavigationCalloutProps = {
 	/**
@@ -60,7 +59,6 @@ const NavigationCallout = forwardRef<
 		cssModules: [styles],
 	});
 
-	const ariaLabel = args?.['aria-label'];
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
 	const shouldRenderImage = buttonUrl && buttonLabel;
@@ -98,20 +96,20 @@ const NavigationCallout = forwardRef<
 					</Text>
 					{shouldRenderImage && (
 						<Link
-								className={styles['read-more']}
-								to={{ url: buttonUrl }}
-								size='xxlarge'
-								variant='linkWhite'
-							>
-								{buttonLabel}
-								<Icon
-									className={styles['arrow-icon']}
-									name='angle-right'
-									appearance='solid'
-									widthType='fixed'
-									iconSize='md'
-								/>
-							</Link>
+							className={styles['read-more']}
+							to={{ url: buttonUrl }}
+							size='xxlarge'
+							variant='linkWhite'
+						>
+							{buttonLabel}
+							<Icon
+								className={styles['arrow-icon']}
+								name='angle-right'
+								appearance='solid'
+								widthType='fixed'
+								iconSize='md'
+							/>
+						</Link>
 					)}
 				</div>
 			</article>
