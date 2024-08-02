@@ -204,6 +204,3 @@ export * from './NavLogo';
 
 export { default as Weather } from './Weather';
 export * from './Weather';
-
-export { default as NavigationCallout } from './NavigationCallout';
-export * from './NavigationCallout';

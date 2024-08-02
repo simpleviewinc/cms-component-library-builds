@@ -2,8 +2,8 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { expect, describe, it } from '@jest/globals';
 import CarouselArrows from './CarouselArrows';
-const { expect, describe, it } = require('@jest/globals');
 
 expect.extend(toHaveNoViolations);
 

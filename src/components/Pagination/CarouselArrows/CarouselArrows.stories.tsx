@@ -111,6 +111,7 @@ const Template: StoryFn<typeof CarouselArrows> = (args) => {
 export const StandardButtons = Template.bind({});
 StandardButtons.args = {
 	size: 'small',
+	variant: 'primary',
 };
 
 const FunctionalTemplate: StoryFn<typeof CarouselArrows> = (args) => {
