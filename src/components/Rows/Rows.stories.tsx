@@ -2,7 +2,7 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Rows, { type RowsProps } from './Rows';
 import * as testData from '../../utils/test-data';
-import { DateTidbitProps } from '../DateTidbit';
+// import { DateTidbitProps } from '../DateTidbit';
 
 export default {
 	title: 'Widgets/Rows',
@@ -11,7 +11,25 @@ export default {
 
 // Card
 const Template: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+	return (
+		<Rows
+			dataArray={[
+				testData.slide,
+				{ hasTripBuilder: true, ...testData.accommodation },
+				{ hasTripBuilder: true, ...testData.restaurant },
+				{ hasTripBuilder: true, ...testData.offer },
+				{ hasTripBuilder: true, ...testData.attraction },
+			]}
+			listingsCategoryMap={testData.listingsCategoryMap}
+			componentType='card'
+			rowTitle='Row Title'
+			rowLink={{
+				url: 'www.simpleviewinc.com',
+				target: '_blank',
+			}}
+			data-testid='test-rows'
+		/>
+	);
 };
 
 export const Default = Template.bind({});
@@ -24,7 +42,7 @@ Default.args = {
 		{ hasTripBuilder: true, ...testData.attraction },
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'sm',
+	// sizeVariant: 'sm',
 	componentType: 'card',
 	title: 'Row Title',
 	rowTitle: 'Row Title',
@@ -44,8 +62,8 @@ DefaultCover.args = {
 	dataArray: [
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
-		// { hasTripBuilder: true, ...testData.restaurant },
-		// { hasTripBuilder: true, ...testData.offer },
+		{ hasTripBuilder: true, ...testData.restaurant },
+		{ hasTripBuilder: true, ...testData.offer },
 		// { hasTripBuilder: true, ...testData.attraction },
 		// { hasTripBuilder: true, ...testData.event },
 		// testData.blog,
@@ -180,43 +198,43 @@ DefaultImageTidbit.args = {
 };
 
 // IconTidbit
-const TemplateIconTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
-};
+// const TemplateIconTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
+// 	return <Rows {...args} />;
+// };
 
-export const DefaultIconTidbit = TemplateIconTidbit.bind({});
-DefaultIconTidbit.args = {
-	dataArray: [testData.slide, testData.slide, testData.slide],
-	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
-	componentType: 'iconTidbit',
-	rowTitle: 'This is a icon tidbit row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
-};
+// export const DefaultIconTidbit = TemplateIconTidbit.bind({});
+// DefaultIconTidbit.args = {
+// 	dataArray: [testData.slide, testData.slide, testData.slide],
+// 	listingsCategoryMap: testData.listingsCategoryMap,
+// 	sizeVariant: 'md',
+// 	componentType: 'iconTidbit',
+// 	rowTitle: 'This is a icon tidbit row',
+// 	rowLink: {
+// 		url: 'www.simpleviewinc.com',
+// 		target: '_blank',
+// 	},
+// };
 
 // DateTidbit
-const TemplateDateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
-};
+// const TemplateDateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
+// 	return <Rows {...args} />;
+// };
 
-export const DefaultDateTidbit = TemplateDateTidbit.bind({});
-const testDataDate: DateTidbitProps = {
-	startDate: '2023-02-13T21:00:41.525Z',
-	endDate: '2023-02-15T21:00:41.525Z',
-	title: 'This is a date tidbit row',
-	description: 'This is a date tidbit row',
-};
-DefaultDateTidbit.args = {
-	dataArray: [{ ...testData.event }, { ...testData.event }],
-	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
-	componentType: 'dateTidbit',
-	rowTitle: 'This is a date tidbit row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
-};
+// export const DefaultDateTidbit = TemplateDateTidbit.bind({});
+// const testDataDate: DateTidbitProps = {
+// 	startDate: '2023-02-13T21:00:41.525Z',
+// 	endDate: '2023-02-15T21:00:41.525Z',
+// 	title: 'This is a date tidbit row',
+// 	description: 'This is a date tidbit row',
+// };
+// DefaultDateTidbit.args = {
+// 	dataArray: [{ ...testData.event }, { ...testData.event }],
+// 	listingsCategoryMap: testData.listingsCategoryMap,
+// 	sizeVariant: 'md',
+// 	componentType: 'dateTidbit',
+// 	rowTitle: 'This is a date tidbit row',
+// 	rowLink: {
+// 		url: 'www.simpleviewinc.com',
+// 		target: '_blank',
+// 	},
+// };

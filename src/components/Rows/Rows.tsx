@@ -18,19 +18,9 @@ import { CardProps } from '../Card';
 import { CoverProps } from '../Cover';
 import { TidbitProps } from '../Tidbit';
 import { TileProps } from '../Tile';
+import type { ComponentType } from './types';
 import loadStyles from './RowDynamicModulesImport';
-
-export const componentTypeArray = [
-	'card',
-	'cover',
-	'tidbit',
-	'tile',
-	'iconTile',
-	'postcard',
-	'imageTidbit',
-	'iconTidbit',
-	'dateTidbit',
-] as const;
+import { Tile } from 'google-map-react';
 
 export enum MaxSlideCount {
 	'card' = 5,
@@ -40,9 +30,10 @@ export enum MaxSlideCount {
 	'iconTile' = 7,
 	'postcard' = 3,
 	'imageTidbit' = 3,
-	'iconTidbit' = 3,
-	'dateTidbit' = 3,
+	// 'iconTidbit' = 3,
+	// 'dateTidbit' = 3,
 }
+type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
 export type RowsProps = {
 	dataArray: DataType[];
 	/**
@@ -68,20 +59,12 @@ export type RowsProps = {
 	/**
 	 * The type of component to render
 	 */
-	componentType: (typeof componentTypeArray)[number];
-	/**
-	 * If it is a carousel, it will render all data objects passed in
-	 */
-	isCarousel?: boolean;
-	/**
-	 * This number will determine the number of slides to be displayed if `isCarousel: true`.
-	 */
-	slidesToShowinCarousel?: number;
+	componentType: ComponentType;
 } & SVComponent &
-	CardProps &
-	CoverProps &
-	TidbitProps &
-	TileProps &
+	Optional<CardProps, 'data'> &
+	Optional<CoverProps, 'data'> &
+	Optional<CoverProps, 'data'> &
+	Optional<TileProps, 'data'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /*
@@ -103,24 +86,19 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		dataArray,
 		componentType,
 		sizeVariant,
+		// @typescript-eslint/no-unused-vars
 		hidePhotoCredit: photoCredit,
-		hidePhotoCredit,
 		hidePhotoCreditIcon,
 		listingsCategoryMap,
-		isCarousel = false,
-		slidesToShowinCarousel = 0,
 		...args
 	},
 	ref,
 ) {
-	let filteredData = dataArray;
-	if (
-		!isCarousel &&
-		dataArray.length > MaxSlideCount[componentType]
-	) {
-		filteredData = dataArray.slice(0, MaxSlideCount[componentType]);
-	}
-	console.log('filteredData', filteredData);
+	const filteredData = dataArray.slice(
+		0,
+		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
+	);
+
 	const [additionalStyles, setAdditionalStyles] = useState<{
 		[key: string]: string;
 	} | null>(null);
@@ -130,10 +108,8 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 
 		const fetchStyles = async () => {
 			const module = await loadStyles(componentType);
-			console.log('module', module);
 			if (isMounted && module) {
 				setAdditionalStyles(module.default);
-				console.log('Addtional styles are set...');
 			}
 		};
 		fetchStyles();
@@ -147,7 +123,6 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		classes: [
 			'rows',
 			componentType,
-			isCarousel ? 'carousel' : '',
 			`slide-count-${filteredData.length}`,
 			...className.trim().split(' '),
 		],
@@ -166,8 +141,6 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		componentType,
 	);
 
-	console.log('filteredProps', filteredProps);
-
 	if (!Component) {
 		return <div />;
 	}
@@ -185,7 +158,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 			);
 		}
 	}
-	console.log('styles', styles.component);
+
 	return (
 		<ErrorBoundary name={`Row ${componentType}`}>
 			<Suspense fallback={<div>Loading...</div>}>
@@ -194,7 +167,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 					className={classes}
 					{...args}
 				>
-					<div className={styles.heading}>
+					<div className={styles['row-heading']}>
 						{rowTitle && (
 							<Text
 								className={styles['row-title']}
@@ -214,21 +187,16 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 						)}
 					</div>
 					<div className={styles['row-wrapper']}>
-						{filteredData.map(
-							(datum: DataType, i: number) => (
-								<Component
-									className={`
-                    				${styles.component} 
-									${additionalStyles?.component} `}
-									key={`${datum.type}-${datum.recid}`}
-									listingsCategoryMap={
-										listingsCategoryMap
-									}
-									data={datum}
-									{...filteredProps}
-								/>
-							),
-						)}
+						{filteredData.map((datum: DataType) => (
+							<Component
+								key={`${datum.type}-${datum.recid}`}
+								listingsCategoryMap={
+									listingsCategoryMap
+								}
+								data={datum}
+								{...filteredProps}
+							/>
+						))}
 					</div>
 				</div>
 			</Suspense>

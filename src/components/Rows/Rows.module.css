@@ -1,46 +1,53 @@
-:where(.rows){
-  --rows-display: flex;
-  --rows-columns: repeat(12, 1fr);
-  --rows-rows: repeat(2, 1fr);  
-  --rows-gap: 6px;
-  --rows-name: rows;
-  --rows-padding-inline: var(--space-6);
-  padding-inline: var(--rows-padding-inline-override,var(--rows-padding-inline));
-  overflow: hidden;
+:where(.rows) {
+	--rows-display: flex;
+	--rows-columns: repeat(12, 1fr);
+	--rows-rows: repeat(2, 1fr);
+	--rows-gap: var(--space-3);
+	--rows-name: rows;
+	--rows-padding-inline: var(--space-6);
+	padding-inline: var(
+		--rows-padding-inline-override,
+		var(--rows-padding-inline)
+	);
+	overflow: hidden;
 }
 
-:where(.rows .heading){
-  display: flex;
-  margin-block-end: var(--space-4);
-  gap: var(--space-5);
+:where(.rows .row-heading) {
+	display: flex;
+	margin-block-end: var(--space-4);
+	gap: var(--space-5);
 }
 
-:where(.rows :global(.link)) {
-  margin-block-start: 7px;
+:where(.rows .row-heading :global(.link)) {
+	margin-block-start: var(--space-2);
 }
 
-:where(.rows .row-wrapper){
-  display: var(--rows-display-override, var(--rows-display));
-  gap: var(--rows-gap-override, var(--rows-gap));
-  grid-template-columns: var(--rows-columns-override, var(--rows-columns));
-  grid-template-rows: var(--rows-rows-override, var(--rows-rows));
-  container-type: inline-size;
-  container-name: var(--rows-name-override, var(--rows-name));
+:where(.rows .row-wrapper) {
+	display: var(--rows-display-override, var(--rows-display));
+	gap: var(--rows-gap-override, var(--rows-gap));
+	grid-template-columns: var(
+		--rows-columns-override,
+		var(--rows-columns)
+	);
+	grid-template-rows: var(--rows-rows-override, var(--rows-rows));
+	container-type: inline-size;
+	container-name: var(--rows-name-override, var(--rows-name));
 }
 
 @container (min-width: 52.12em) {
-  :where(.rows) {
-      --rows-padding-inline: var(--space-10);
-  }
+	:where(.rows) {
+		--rows-padding-inline: var(--space-10);
+		--rows-gap: var(--space-4);
+	}
 
-  :where(.rows .row-title){
-    font-size: var(--font-size-display-sm);
-  }
+	:where(.rows :global(.text)) {
+		font-size: var(--font-size-display-sm);
+	}
 }
 
 /* Desktop */
 @container (min-width: 94.5em) {
-  :where(.rows) {
-      --rows-padding-inline: var(--space-16);
-  }
+	:where(.rows) {
+		--rows-padding-inline: var(--space-16);
+	}
 }

@@ -1,97 +1,90 @@
 :where(.rows) {
-    --rows-display-override: grid;
-    --rows-columns-override: 1fr;
-    --rows-rows-override: 1fr;
-    --rows-gap-override: var(--space-5);
-    --rows-name-override: icontile;
-  }
-  
-  :where(.slide-count-3) {
-    --rows-columns-override: repeat(3, 1fr);
-  }
-  
-  :where(.slide-count-4) {
-    --rows-columns-override: repeat(2, 1fr);
-    --rows-rows-override: repeat(2, 1fr);
-  }
-  
-  :where(.slide-count-5) {
-    --rows-columns-override: repeat(3, 1fr);
-    --rows-rows-override: repeat(2, 1fr);
-  }
-  
-  :where(.slide-count-6) {
-    --rows-columns-override: repeat(3, 1fr);
-    --rows-rows-override: repeat(3, 1fr);
-  }
-  
-  :where(.slide-count-7) {
-    --rows-columns-override: repeat(12, minmax(0, 1fr));
-    --rows-rows-override: minmax(min-content, 1fr);
-    --rows-gap-override: 12px;
-  }
+	--rows-display-override: grid;
+	--rows-columns-override: 3fr;
+	--rows-rows-override: 1fr;
+}
 
-  :where(.wrapper a) {
-    min-width: 0;
-  }
-  
-  :where(.slide-count-7 a:nth-child(-n+3)) {
-    grid-row-start: 1;
-    grid-column: span 4;
-  }
-  
-  :where(.slide-count-7 a:nth-child(n+4):nth-child(-n+5)) {
-    grid-row-start: 2;
-    grid-column: span 6;
-  }
-  
-  :where(.slide-count-7 a:nth-child(n+6):nth-child(-n+7)) {
-    grid-row-start: 3;
-    grid-column: span 6;
-  }
-  
-  /* Tablet */
-  @container (min-width: 52.12em) {
-    :where(.slide-count-2) {
-        --rows-columns-override: repeat(2, 1fr);
-    }
-  
-    :where(.slide-count-3) {
-        --rows-columns-override: none;
-    }
-  
-    :where(.slide-count-4) {
-        --rows-columns-override: repeat(2, 1fr);
-    }
+:where(.iconTile.slide-count-4) {
+	--rows-columns-override: repeat(2, 1fr);
+	--rows-rows-override: repeat(2, 1fr);
+}
 
-    :where(.slide-count-7) {
-        --rows-rows-override: repeat(2, 1fr);
-      }
-  
-    :where(.slide-count-7 a:nth-child(-n+4)) {
-      grid-row-start: 1;
-      grid-column: span 3;
-    }
-  
-    :where(.slide-count-7 a:nth-child(n+5):nth-child(-n+7)) {
-      grid-row-start: 2;
-      grid-column: span 4;
-    }
-  }
-  
-  /* Desktop */
-  @container (min-width: 94.5em) {
-    :where(.rows.tidbit.slide-count-4) {
-        --rows-columns-override: repeat(4, 1fr);
-    }
-  
-    :where(.slide-count-7) {
-      --rows-rows-override: 1fr;
-      --rows-columns-override: repeat(7, minmax(0, 1fr));
-    }
-  
-    :where(.slide-count-7 a:nth-child(-n+7)) {
-      grid-row-start: 1;
-      grid-column: span 1;
-    }
-  }
+:where(.iconTile.slide-count-5) {
+	--rows-columns-override: repeat(3, 1fr);
+	--rows-rows-override: repeat(2, 1fr);
+}
+
+:where(.iconTile.slide-count-6) {
+	--rows-columns-override: repeat(3, 1fr);
+	--rows-rows-override: repeat(3, 1fr);
+}
+
+:where(.iconTile.slide-count-7) {
+	--rows-columns-override: repeat(12, minmax(0, 1fr));
+	--rows-rows-override: minmax(min-content, 1fr);
+}
+
+:where(.wrapper a) {
+	min-width: 0;
+}
+
+:where(.iconTile.slide-count-7 a:nth-child(-n + 3)) {
+	grid-row-start: 1;
+	grid-column: span 4;
+}
+
+:where(.iconTile.slide-count-7 a:nth-child(n + 4):nth-child(-n + 5)) {
+	grid-row-start: 2;
+	grid-column: span 6;
+}
+
+:where(.iconTile.slide-count-7 a:nth-child(n + 6):nth-child(-n + 7)) {
+	grid-row-start: 3;
+	grid-column: span 6;
+}
+
+@container (min-width: 52.12em) {
+	:where(.iconTile.slide-count-2) {
+		--rows-columns-override: repeat(2, 1fr);
+	}
+
+	:where(.iconTile.slide-count-3) {
+		--rows-columns-override: none;
+	}
+
+	:where(.iconTile.slide-count-4) {
+		--rows-columns-override: repeat(2, 1fr);
+	}
+
+	:where(.iconTile.slide-count-7) {
+		--rows-rows-override: repeat(2, 1fr);
+	}
+
+	:where(.iconTile.slide-count-7 a:nth-child(-n + 4)) {
+		grid-row-start: 1;
+		grid-column: span 3;
+	}
+
+	:where(
+			.iconTile.slide-count-7 a:nth-child(n + 5):nth-child(-n + 7)
+		) {
+		grid-row-start: 2;
+		grid-column: span 4;
+	}
+}
+
+@container (min-width: 94.5em) {
+	:where(.rows.tidbit.iconTile.slide-count-4) {
+		--rows-columns-override: repeat(4, 1fr);
+	}
+
+	:where(.iconTile.slide-count-7) {
+		--rows-rows-override: 1fr;
+		--rows-columns-override: repeat(7, minmax(0, 1fr));
+	}
+
+	:where(.iconTile.slide-count-7 a:nth-child(-n + 7)) {
+		grid-row-start: 1;
+		grid-column: span 1;
+	}
+}
