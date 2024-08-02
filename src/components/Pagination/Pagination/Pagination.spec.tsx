@@ -12,6 +12,7 @@ describe('Pagination', () => {
 		const cb = jest.fn();
 		const user = userEvent.setup();
 		const highlight = 5;
+		const total = 10;
 
 		render(
 			<Pagination
@@ -22,12 +23,12 @@ describe('Pagination', () => {
 			/>,
 		);
 
-		const button = screen.getAllByLabelText(
-			`Pages ${highlight - 1}`,
-		)[0] as HTMLElement;
+		const button = screen.getByRole('button', {
+			name: 'last page',
+		});
 
 		await user.click(button);
-		expect(cb).toHaveBeenCalledWith(highlight - 1);
+		expect(cb).toHaveBeenCalledWith(total);
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
@@ -56,12 +57,16 @@ describe('Pagination', () => {
 			/>,
 		);
 
-		const pagination = screen.getByTestId('test-pagination');
-		const lastButton = pagination.querySelector(
-			'.numbers button:last-of-type span',
-		) as HTMLElement;
-		const highlight = pagination.querySelector(
-			'.numbers .current-page span',
+		const lastButton = screen.getByRole('button', {
+			name: 'last page',
+		});
+
+		const currentButton = screen.getByRole('button', {
+			current: 'page',
+		});
+
+		const highlight = currentButton.querySelector(
+			'span',
 		) as HTMLElement;
 
 		expect(lastButton?.textContent)?.toEqual(total?.toString());

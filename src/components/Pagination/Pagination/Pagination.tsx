@@ -129,7 +129,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		const variantSmall = (
 			<nav
 				className={styles['variant-small']}
-				aria-label={ariaLabel}
+				aria-label={`${ariaLabel} - mobile`}
 			>
 				<Button
 					buttonType='button'
@@ -169,7 +169,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		const variantLarge = (
 			<nav
 				className={styles['variant-large']}
-				aria-label={ariaLabel}
+				aria-label={`${ariaLabel} - desktop`}
 			>
 				<Button
 					buttonType='button'
@@ -213,14 +213,16 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 
 						if (isElipsis) {
 							return (
-								<Text
-									className={elipsisClass}
-									key={elem.id}
-									as='span'
-									variant='textSm'
-								>
-									{elipsis}
-								</Text>
+								<li key={elem.id}>
+									<Text
+										className={elipsisClass}
+										key={elem.id}
+										as='span'
+										variant='textSm'
+									>
+										{elipsis}
+									</Text>
+								</li>
 							);
 						}
 						return (
