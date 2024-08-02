@@ -154,6 +154,7 @@ const CardLayoutTemplate = forwardRef<
 
 				<SlideMedia
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},

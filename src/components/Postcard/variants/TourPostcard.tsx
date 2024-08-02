@@ -95,6 +95,7 @@ const TourPostcard = forwardRef<HTMLElement, TourPostcardProps>(
 										}}
 									>
 										<Image
+											id='rating-image'
 											defaultSource={{
 												imageUrl:
 													data.rating.image,
@@ -109,6 +110,7 @@ const TourPostcard = forwardRef<HTMLElement, TourPostcardProps>(
 
 					<SlideMedia
 						asset={{
+							id: data.asset._id,
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},

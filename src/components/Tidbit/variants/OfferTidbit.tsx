@@ -9,13 +9,7 @@ import styles from '../Tidbit.module.css';
 
 const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function OfferTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -28,7 +22,10 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		if (data.listings) {
 			if (data.listings[0].url) {
 				metaTextTitle = (
-					<WrapLink link={{ url: data.listings[0].url }}>
+					<WrapLink
+						link={{ url: data.listings[0].url }}
+						className={styles.listing}
+					>
 						{data.listings[0].title}
 					</WrapLink>
 				);
@@ -51,7 +48,6 @@ const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				heading={heading}
 				metaTextTitle={metaTextTitle}
 				metaTextBody={metaTextBody}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

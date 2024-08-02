@@ -1,51 +1,106 @@
 :where(.icon-tile) {
-	display: inline-block;
-}
+	--icon-tile-min-height: var(--space-20);
+	--icon-tile-padding-block: var(--space-3);
+	--icon-tile-padding-inline: var(--space-2);
+	--icon-tile-color: var(--gray-950);
+	--icon-tile-border-radius: var(--radius-xl);
+	--icon-tile-gap: var(--space-05);
 
-:where(.icon-tile a) {
-	display: inline-flex;
+	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	text-align: center;
-	padding: var(
-		--icon-tile-padding-override,
-		1.375rem 1.625rem 1.125rem
-	);
-	border-radius: 16px;
-	aspect-ratio: 197/90;
-	height: var(--icon-tile-height-override, 90px);
+	gap: var(--icon-tile-gap);
+	inline-size: 100%;
+	min-height: var(--icon-tile-min-height);
 	flex-shrink: 0;
-	gap: 2px;
-	background: var(--icon-tile-background-color-override, #ebeef3);
-	backdrop-filter: blur(2px);
-	/* Note: backdrop-filter has minimal browser support */
+	padding-block: var(
+		--icon-tile-padding-block-override,
+		var(--icon-tile-padding-block)
+	);
+	padding-inline: var(
+		--icon-tile-padding-inline-override,
+		var(--icon-tile-padding-inline)
+	);
+	text-align: center;
 	text-decoration: none;
+	color: var(
+		--icon-tile-text-color-override,
+		var(--icon-tile-base-color-override, var(--icon-tile-color))
+	);
+	background-color: var(
+		--icon-tile-background-color-override,
+		var(--gray-200)
+	);
+	border-radius: var(--icon-tile-border-radius);
+	/* Note: backdrop-filter has minimal browser support */
+	backdrop-filter: blur(2px);
+	transition: color
+			var(--icon-tile-transition-override, 0.1s ease-out),
+		background-color
+			var(--icon-tile-transition-override, 0.1s ease-out);
 }
 
 :where(.icon-tile svg) {
-	font-size: var(--icon-tile-icon-font-size, 1.625rem);
-	line-height: var(--font-lineheight-0);
+	line-height: 1.2;
 	color: var(
 		--icon-tile-icon-color-override,
-		var(--icon-tile-base-color-override, #141416)
+		var(--icon-tile-base-color-override, var(--icon-tile-color))
 	);
 }
 
-:where(.icon-tile p) {
-	color: var(
-		--icon-tile-text-color-override,
-		var(--icon-tile-base-color-override, #141416)
-	);
-	font-family: var(
-		--icon-tile-font-override,
-		var(--font-sans, inherit)
-	);
-	font-style: normal;
-	font-weight: var(
-		--icon-tile-font-weight-override,
-		var(--font-weight-5, 500)
-	);
-	font-size: var(--icon-tile-font-size-override, var(--font-size-1));
-	line-height: var(--font-lineheight-3);
+@media (hover: hover) {
+	:where(.icon-tile:hover) {
+		color: var(
+			--icon-tile-text-color-hover-override,
+			var(
+				--icon-tile-base-color-hover-override,
+				var(--icon-tile-color)
+			)
+		);
+		background-color: var(
+			--icon-tile-background-color-hover-override,
+			var(--gray-300)
+		);
+	}
+
+	:where(.icon-tile:hover svg) {
+		color: var(
+			--icon-tile-icon-color-hover-override,
+			var(
+				--icon-tile-base-color-hover-override,
+				var(--icon-tile-color)
+			)
+		);
+	}
+}
+
+@container (min-width: 10.3125em) {
+	:where(.icon-tile) {
+		--icon-tile-min-height: 5.875rem;
+		--icon-tile-padding-block: var(--space-5);
+		--icon-tile-padding-inline: var(--space-5);
+		--icon-font-size-override: 1.375rem;
+	}
+
+	:where(.icon-tile .icon-tile-title) {
+		font-size: var(--font-size-text-md);
+		line-height: var(--font-lineheight-text-md);
+	}
+}
+
+@container (min-width: 17.25em) {
+	:where(.icon-tile) {
+		--icon-tile-min-height: 8.25rem;
+		--icon-tile-padding-block: var(--space-5);
+		--icon-tile-padding-inline: var(--space-10);
+		--icon-tile-border-radius: var(--radius-2xl);
+		--icon-tile-gap: var(--space-1);
+		--icon-font-size-override: 2.125rem;
+	}
+
+	:where(.icon-tile .icon-tile-title) {
+		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
+	}
 }

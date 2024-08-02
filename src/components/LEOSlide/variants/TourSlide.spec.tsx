@@ -3,32 +3,62 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import * as testData from '../../../utils/test-data';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../utils/test-data/LEO/ListingTestData';
+import { GenerateSourcesProps } from '../../../hooks';
 
 expect.extend(toHaveNoViolations);
+
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
+	},
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
+		},
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
+		},
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
 
 describe('TourSlide', () => {
 	it('renders tour data', () => {
 		render(
 			<LEOSlide
-				data={testData.tour}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={listingData[1]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
 		const hasTitle = slide.textContent?.includes(
-			testData.tour.title,
+			listingData[1].title,
 		);
 		const hasRegion =
-			testData.tour.region &&
-			slide.textContent?.includes(testData.tour.region.title);
+			listingData[1].region &&
+			slide.textContent?.includes(listingData[1].region);
 		const hasFirstSubcat =
-			testData.tour.subcats?.[0]?.title &&
-			slide.textContent?.includes(testData.tour.subcats[0].title);
+			listingData[1].primary_category?.subcatname &&
+			slide.textContent?.includes(
+				listingData[1].primary_category.subcatname,
+			);
 		const hasTimeRange =
-			testData.tour.time_range &&
-			slide.textContent?.includes(testData.tour.time_range);
+			listingData[1].custom?.time_range &&
+			slide.textContent?.includes(
+				listingData[1].custom?.time_range,
+			);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
@@ -39,8 +69,9 @@ describe('TourSlide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={testData.tour}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={listingData[1]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);

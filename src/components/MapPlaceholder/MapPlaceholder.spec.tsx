@@ -8,6 +8,7 @@ import MapPlaceholder from './MapPlaceholder';
 expect.extend(toHaveNoViolations);
 
 const image = {
+	id: 'map-placeholder',
 	altText: 'Map Placeholder',
 	defaultSource: {
 		imageUrl:

@@ -67,6 +67,7 @@ AccommodationShort.args = {
 	children: (
 		<div>
 			<Image
+				id={accommodation.asset._id}
 				defaultSource={{
 					imageUrl: accommodation.asset.thumbnail,
 				}}
@@ -92,6 +93,7 @@ AccommodationShort.args = {
 					}}
 				>
 					<Image
+						id='rating-image'
 						style={{ marginBottom: '10px' }}
 						defaultSource={{
 							imageUrl: accommodation.rating.image,
@@ -109,6 +111,7 @@ AccommodationLong.args = {
 	children: (
 		<div>
 			<Image
+				id={accommodation.asset._id}
 				defaultSource={{
 					imageUrl: accommodation.asset.thumbnail,
 				}}
@@ -134,6 +137,7 @@ AccommodationLong.args = {
 					}}
 				>
 					<Image
+						id='rating-image'
 						style={{ marginBottom: '10px' }}
 						defaultSource={{
 							imageUrl: accommodation.rating.image,
