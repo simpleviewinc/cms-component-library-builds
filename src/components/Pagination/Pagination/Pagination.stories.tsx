@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Pagination, { type PaginationProps } from './Pagination';
 
@@ -26,6 +26,11 @@ const FunctionalTemplate: StoryFn<typeof Pagination> = (
 		...args,
 	};
 	const [btnNum, setBtnNum] = useState<number>(1);
+
+	useEffect(() => {
+		setBtnNum(args.currentPage || 1);
+	}, [args.currentPage]);
+
 	return (
 		<div>
 			<Pagination
