@@ -55,14 +55,14 @@
 }
 
 /* outline */
-:where(.carousel-arrows.outline button) {	
+:where(.carousel-arrows.outline button) {
 	border: 1px solid var(--gray-300);
 }
 
 :where(
-	.carousel-arrows.outline button[disabled],
-	.carousel-arrows.outline button[aria-disabled='true']	
-) {	
+		.carousel-arrows.outline button[disabled],
+		.carousel-arrows.outline button[aria-disabled='true']
+	) {
 	color: var(--gray-50);
 	border: 1px solid var(--gray-200);
 }
@@ -76,20 +76,20 @@
 }
 
 /* transparent */
-:where(.carousel-arrows.transparent button) {	
+:where(.carousel-arrows.transparent button) {
 	background-color: rgb(255, 255, 255, 0.15);
 	color: var(--base-white);
 }
 
-:where(.carousel-arrows.transparent button):focus-visible {	
+:where(.carousel-arrows.transparent button):focus-visible {
 	outline: var(--ring-white);
 }
 
 :where(
-	.carousel-arrows.transparent button[disabled],
-	.carousel-arrows.transparent button[aria-disabled='true']	
-) {	
-	background-color: rgb(255, 255, 255, 0.40);
+		.carousel-arrows.transparent button[disabled],
+		.carousel-arrows.transparent button[aria-disabled='true']
+	) {
+	background-color: rgb(255, 255, 255, 0.4);
 }
 
 :where(
@@ -105,7 +105,7 @@
 		background-color: var(--base-white);
 	}
 
-	:where(.carousel-arrows.transparent button):hover {	
+	:where(.carousel-arrows.transparent button):hover {
 		background-color: rgb(255, 255, 255, 0.25);
 	}
 }
