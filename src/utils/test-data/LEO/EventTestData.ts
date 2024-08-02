@@ -181,6 +181,33 @@ const eventData: EventType[] = [
 		absolute_url:
 			'http://simpleviewinc.com/event/simpleview-event-1/200',
 		teaser: 'A test teaser for an event for the CMS component Library',
+		ticketmaster: {
+			minPrice: "15.00",
+      maxPrice: "15.00",
+      currency: "USD",
+			onsaleStartDateTime: "1900-01-01T06:00:00Z",
+			onsaleEndDateTime: "2024-08-02T02:30:00Z",
+			classificationSegmentId: "KZFzniwnSyZfZ7v7nJ",
+			classificationSegment: "Music",
+			classificationGenreId: "KnvZfZ7vAvl",
+			classificationGenre: "Other",
+			classificationSubGenreId: "KZazBEonSMnZfZ7vk1I",
+			classificationSubGenre: "Other",
+			eventStatus: "onsale",
+			transactable: "false",
+			hotEvent: "false",
+			apiOnSaleStartDateTime: "1900-01-01T07:00:00Z",
+			attractions: [
+				{
+					attractionId: "K8vZ9171Ckf",
+					attractionName: "Test Ticketmaster Event Name",
+					attractionUrl: "https://ticketmaster.com",
+					attractionImageUrl: "https://s1.ticketm.net/dam/a/728/ce7906b8-cea8-4be5-8214-37c69d054728_SOURCE"
+				}
+			],
+			pleaseNote: "This event is 18 and over. Any ticket holder unable to present valid identification indicating that they are at least 18 years of age will not be admitted to this event, and will not be eligible for a refund.",
+		},
+		linkUrl: "https://ticketmaster.com",
 	},
 ];
 
