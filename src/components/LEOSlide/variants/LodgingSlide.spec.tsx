@@ -3,39 +3,63 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import * as testData from '../../../utils/test-data';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../utils/test-data/LEO/ListingTestData';
+import { GenerateSourcesProps } from '../../../hooks';
 import styles from './slide.module.css';
 
 expect.extend(toHaveNoViolations);
+
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
+	},
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
+		},
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
+		},
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
 
 describe('Lodging LEO Slide', () => {
 	it('renders lodging data', () => {
 		render(
 			<LEOSlide
-				data={testData.accommodation}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={listingData[3]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
 		const hasTitle = slide.textContent?.includes(
-			testData.accommodation.title,
+			listingData[3].title,
 		);
 		const hasSubcat =
-			testData.accommodation.subcats?.[0]?.title &&
+			listingData[3].primary_category?.subcatname &&
 			slide.textContent?.includes(
-				testData.accommodation.subcats?.[0]?.title,
+				listingData[3].primary_category.subcatname,
 			);
 		const hasRegion =
-			testData.accommodation.region &&
-			slide.textContent?.includes(
-				testData.accommodation.region.title,
-			);
+			listingData[3].region &&
+			slide.textContent?.includes(listingData[3].region);
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
 		const hasFirstThreeAmenities =
-			testData.accommodation.amenities &&
-			testData.accommodation.amenities
+			listingData[3].amenities &&
+			listingData[3].amenities
 				.slice(0, 3)
 				.every(
 					(amenity) =>
@@ -53,8 +77,9 @@ describe('Lodging LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={{ ...testData.accommodation }}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				data={{ ...listingData[3] }}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
 			/>,
 		);

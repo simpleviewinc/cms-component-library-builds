@@ -64,6 +64,7 @@
 }
 
 :where(.listing-img-cont .image-wraplink) {
+	display: block;
 	z-index: var(--layer-2);
 	border-radius: var(
 		--listing-media-border-radius-override,

@@ -186,6 +186,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					return (
 						<SwiperSlide key={item._id}>
 							<Image
+								id={item._id}
 								defaultSource={{
 									imageUrl: item.source,
 								}}
@@ -232,6 +233,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					return (
 						<SwiperSlide key={item._id}>
 							<Image
+								id={item._id}
 								defaultSource={{
 									imageUrl: item.source,
 								}}
@@ -245,6 +247,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							key={item._id}
 						>
 							<Image
+								id={item._id}
 								defaultSource={{
 									imageUrl: item.defaultImage,
 								}}

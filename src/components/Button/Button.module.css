@@ -23,7 +23,9 @@
 	color: var(--text-color);
 	cursor: pointer;
 	box-shadow: var(--box-shadow, none);
-	transition: color 200ms linear, background-color 200ms linear;
+	transition: color var(--button-transition-override, 200ms linear),
+		background-color var(--button-transition-override, 200ms linear),
+		backdrop-filter var(--button-transition-override, 200ms linear);
 }
 
 :where(.btn .icon, .link .icon) {
@@ -184,6 +186,26 @@
 	--bg-color-focus: rgba(255, 255, 255, 0.1);
 	--border-focus: var(--brand-400);
 	--focus: var(--ring-brand);
+}
+
+:where(.btn.expand-button) {
+	--icon-gap: 8px;
+	--block-padding: 9px;
+	--inline-padding: 12px;
+	--text-color: var(--base-white);
+	--text-color-hover: var(--base-white);
+	--text-color-disabled: rgba(255, 255, 255, 0.5);
+	--text-color-active: var(--base-white);
+	--font-weight: var(--font-weight-medium);
+	--bg-color: rgba(0, 0, 0, 0.5);
+	--bg-color-hover: rgba(0, 0, 0, 0.7);
+	--bg-color-disabled: rgba(0, 0, 0, 0.5);
+	--bg-color-active: rgba(0, 0, 0, 0.5);
+	--border-width: 0px;
+	--box-shadow: none;
+
+	border: none;
+	backdrop-filter: var(--backdrop-blur-md);
 }
 
 :where(.btn.btn-inherit, .link.btn-inherit) {
@@ -443,11 +465,11 @@
 		.link:focus-visible,
 		.link.btn-focus-visible
 	) {
+	--border-color: var(--border-focus, var(--border, inherit));
+
 	outline: var(--focus);
 	background-color: var(--bg-color-focus, var(--bg-color, inherit));
 	color: var(--text-color-focus, var(--text-color, inherit));
-	--border-color: var(--border-focus, var(--border, inherit));
-	border: 1px solid var(--border-color);
 }
 
 @media (hover: hover) {

@@ -78,6 +78,7 @@ const AccommodationPostcard = forwardRef<
 									}}
 								>
 									<Image
+										id='rating-image'
 										defaultSource={{
 											imageUrl: data.rating.image,
 										}}
@@ -91,6 +92,7 @@ const AccommodationPostcard = forwardRef<
 
 				<SlideMedia
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},

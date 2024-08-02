@@ -42,6 +42,7 @@ export type RatingType = {
 };
 
 export type AssetType = {
+	_id: string;
 	type: 'image' | 'video';
 	thumbnail: string;
 	videourl?: string;

@@ -22,6 +22,7 @@ const Logo = () => {
 	return (
 		<NavLogo
 			asset={{
+				id: 'logo',
 				defaultSource: {
 					imageUrl: logoUrl,
 				},
