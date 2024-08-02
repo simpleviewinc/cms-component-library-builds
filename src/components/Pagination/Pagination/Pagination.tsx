@@ -86,6 +86,21 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 			}
 		}
 
+		if (totalPages) {
+			if (totalPages < 0) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Pagination: Invalid number: ${currentPage}. Number must be more than 0`,
+					);
+				}
+				totalPages = 0;
+			}
+		}
+
 		function range(size: number, startAt = 0) {
 			return [...Array(size).keys()].map((i) => i + startAt);
 		}
@@ -121,7 +136,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					label='Previous'
 					size='medium'
 					variant='secondaryGray'
-					disabled={currentPageNumber === 1}
+					disabled={
+						currentPageNumber === 1 || totalPages <= 1
+					}
 					startIcon={{
 						name: 'angle-left',
 						appearance: 'solid',
@@ -139,7 +156,10 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					label='Next'
 					size='medium'
 					variant='secondaryGray'
-					disabled={totalPages === currentPageNumber}
+					disabled={
+						totalPages === currentPageNumber ||
+						totalPages <= 1
+					}
 					endIcon={{
 						name: 'angle-right',
 						appearance: 'solid',
@@ -159,7 +179,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					label='Previous'
 					size='medium'
 					variant='linkGray'
-					disabled={currentPageNumber === 1}
+					disabled={
+						currentPageNumber === 1 || totalPages <= 1
+					}
 					startIcon={{
 						name: 'angle-left',
 						appearance: 'solid',
@@ -172,7 +194,8 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					{buttons.map((elem) => {
 						const isElipsis = elem.value === elipsis;
 						const isCurrentPage =
-							elem.value === currentPageNumber;
+							elem.value === currentPageNumber ||
+							(elem.value === 1 && currentPageNumber < 1);
 						const highlightClass = isCurrentPage
 							? styles['current-page']
 							: '';
@@ -215,9 +238,10 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 									className={buttonClasses}
 									disabled={
 										(elem.value === 1 &&
-											currentPage === 1) ||
+											currentPageNumber === 1) ||
 										(elem.value === totalPages &&
-											currentPage === totalPages)
+											currentPageNumber ===
+												totalPages)
 									}
 									onClick={(e) => {
 										const target =
@@ -241,7 +265,10 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					label='Next'
 					size='medium'
 					variant='linkGray'
-					disabled={totalPages === currentPageNumber}
+					disabled={
+						totalPages === currentPageNumber ||
+						totalPages <= 1
+					}
 					endIcon={{
 						name: 'angle-right',
 						appearance: 'solid',
