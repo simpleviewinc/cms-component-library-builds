@@ -10,7 +10,12 @@
 
 :where(.pagination button:disabled) {
 	opacity: 0.7;
-	cursor: default;
+}
+
+:where(.pagination ul, .pagination li) {
+	list-style: none;
+	padding: 0;
+	margin: 0;
 }
 
 /* Large variant */

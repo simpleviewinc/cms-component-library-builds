@@ -42,4 +42,5 @@ export const Functioning = FunctionalTemplate.bind({});
 Functioning.args = {
 	currentPage: 5,
 	totalPages: 10,
+	'aria-label': 'Pagination',
 };

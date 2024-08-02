@@ -53,8 +53,10 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 			cssModules: [styles],
 		});
 
+		const ariaLabel = args?.['aria-label'] || 'Pagination';
 		const sanitizedArgs = { ...args };
 		delete sanitizedArgs['aria-label'];
+
 		const elipsis = '…';
 		let currentPageNumber: number = currentPage;
 
@@ -110,7 +112,10 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		);
 
 		const variantSmall = (
-			<div className={styles['variant-small']}>
+			<nav
+				className={styles['variant-small']}
+				aria-label={ariaLabel}
+			>
 				<Button
 					buttonType='button'
 					label='Previous'
@@ -127,7 +132,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					as='span'
 					variant='textSm'
 				>
-					Pages {currentPageNumber} of {totalPages}
+					Page {currentPageNumber} of {totalPages}
 				</Text>
 				<Button
 					buttonType='button'
@@ -141,11 +146,14 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					}}
 					onClick={() => handleClick?.(currentPageNumber + 1)}
 				/>
-			</div>
+			</nav>
 		);
 
 		const variantLarge = (
-			<div className={styles['variant-large']}>
+			<nav
+				className={styles['variant-large']}
+				aria-label={ariaLabel}
+			>
 				<Button
 					buttonType='button'
 					label='Previous'
@@ -160,14 +168,14 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 				>
 					Previous
 				</Button>
-
-				<div className={styles.numbers}>
+				<ul className={styles.numbers}>
 					{buttons.map((elem) => {
 						const isElipsis = elem.value === elipsis;
-						const highlightClass =
-							elem.value === currentPageNumber
-								? styles['current-page']
-								: '';
+						const isCurrentPage =
+							elem.value === currentPageNumber;
+						const highlightClass = isCurrentPage
+							? styles['current-page']
+							: '';
 						const elipsisClass = isElipsis
 							? styles.elipsis
 							: '';
@@ -177,6 +185,13 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 						]
 							.filter((e) => e)
 							.join(' ');
+						let label = `page ${elem.value as string}`;
+
+						if (elem.value === 1) {
+							label = 'first page';
+						} else if (elem.value === totalPages) {
+							label = 'last page';
+						}
 
 						if (isElipsis) {
 							return (
@@ -191,33 +206,37 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 							);
 						}
 						return (
-							<Button
-								key={elem.id}
-								buttonType='button'
-								label={`Pages ${elem.value as string}`}
-								size='medium'
-								variant='secondaryGray'
-								className={buttonClasses}
-								disabled={
-									(elem.value === 1 &&
-										currentPage === 1) ||
-									(elem.value === totalPages &&
-										currentPage === totalPages)
-								}
-								onClick={(e) => {
-									const target =
-										e.target as HTMLElement;
-									handleClick?.(
-										Number(target.textContent),
-									);
-								}}
-							>
-								{elem.value}
-							</Button>
+							<li>
+								<Button
+									key={elem.id}
+									buttonType='button'
+									label={label}
+									size='medium'
+									variant='secondaryGray'
+									className={buttonClasses}
+									disabled={
+										(elem.value === 1 &&
+											currentPage === 1) ||
+										(elem.value === totalPages &&
+											currentPage === totalPages)
+									}
+									onClick={(e) => {
+										const target =
+											e.target as HTMLElement;
+										handleClick?.(
+											Number(target.textContent),
+										);
+									}}
+									{...(isCurrentPage
+										? { 'aria-current': 'page' }
+										: null)}
+								>
+									{elem.value}
+								</Button>
+							</li>
 						);
 					})}
-				</div>
-
+				</ul>
 				<Button
 					buttonType='button'
 					label='Next'
@@ -232,7 +251,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 				>
 					Next
 				</Button>
-			</div>
+			</nav>
 		);
 
 		return (
