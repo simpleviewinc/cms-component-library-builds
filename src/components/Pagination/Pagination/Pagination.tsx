@@ -113,7 +113,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 
 			if (current <= 3) {
 				output = [...range(4, 1), elipsis, total];
-			} else if (current >= total - 3) {
+			} else if (current >= total - 2) {
 				output = [1, elipsis, ...range(3, total - 3), total];
 			} else if (current >= 4 && current <= total - 3) {
 				const nums = range(3, current - 1);
@@ -233,15 +233,15 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 									size='medium'
 									variant='secondaryGray'
 									className={buttonClasses}
-									disabled={
-										(elem.value === 1 &&
-											currentPage === 1) ||
-										(elem.value === totalPages &&
-											currentPage === totalPages)
-									}
 									onClick={(e) => {
 										const target =
 											e.target as HTMLElement;
+										if (
+											currentPage ===
+											Number(target.textContent)
+										) {
+											return;
+										}
 										handleClick?.(
 											Number(target.textContent),
 										);
