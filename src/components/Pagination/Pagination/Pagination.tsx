@@ -206,9 +206,8 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 							);
 						}
 						return (
-							<li>
+							<li key={elem.id}>
 								<Button
-									key={elem.id}
 									buttonType='button'
 									label={label}
 									size='medium'

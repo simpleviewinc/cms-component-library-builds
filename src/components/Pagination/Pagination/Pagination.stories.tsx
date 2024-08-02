@@ -28,8 +28,8 @@ const FunctionalTemplate: StoryFn<typeof Pagination> = (
 	const [btnNum, setBtnNum] = useState<number>(1);
 
 	useEffect(() => {
-		setBtnNum(args.currentPage || 1);
-	}, [args.currentPage]);
+		setBtnNum(currentPage || 1);
+	}, [currentPage]);
 
 	return (
 		<div>
