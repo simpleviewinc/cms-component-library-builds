@@ -237,3 +237,6 @@ export * from './NavigationCallout';
 
 export { default as Pagination } from './Pagination/Pagination';
 export * from './Pagination/Pagination';
+
+export { default as ButtonGroup } from './ButtonGroup';
+export * from './ButtonGroup';
