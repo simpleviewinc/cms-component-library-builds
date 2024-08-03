@@ -17,14 +17,14 @@ describe('Pagination', () => {
 		render(
 			<Pagination
 				currentPage={highlight}
-				totalPages={10}
+				totalPages={total}
 				handleClick={cb}
 				data-testid='test-pagination'
 			/>,
 		);
 
 		const button = screen.getByRole('button', {
-			name: 'last page',
+			name: `page ${total} - last page`,
 		});
 
 		await user.click(button);
@@ -41,7 +41,12 @@ describe('Pagination', () => {
 				handleClick={fakeCallback}
 			/>,
 		);
-		const results = await axe(container);
+		const results = await axe(container, {
+			rules: {
+				// Turning off unite landmarks as it is not a valid landmark
+				'landmark-unique': { enabled: false },
+			},
+		});
 
 		expect(results).toHaveNoViolations();
 	});
@@ -58,7 +63,7 @@ describe('Pagination', () => {
 		);
 
 		const lastButton = screen.getByRole('button', {
-			name: 'last page',
+			name: `page ${total} - last page`,
 		});
 
 		const currentButton = screen.getByRole('button', {

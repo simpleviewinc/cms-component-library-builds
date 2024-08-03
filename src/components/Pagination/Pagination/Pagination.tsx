@@ -129,14 +129,14 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		const variantSmall = (
 			<nav
 				className={styles['variant-small']}
-				aria-label={`${ariaLabel} - mobile`}
+				aria-label={`${ariaLabel}`}
 			>
 				<Button
 					buttonType='button'
 					label='Previous'
 					size='medium'
 					variant='secondaryGray'
-					disabled={currentPage === 1 || totalPages <= 1}
+					disabled={currentPage <= 1 || totalPages <= 1}
 					startIcon={{
 						name: 'angle-left',
 						appearance: 'solid',
@@ -169,14 +169,14 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 		const variantLarge = (
 			<nav
 				className={styles['variant-large']}
-				aria-label={`${ariaLabel} - desktop`}
+				aria-label={`${ariaLabel}`}
 			>
 				<Button
 					buttonType='button'
 					label='Previous'
 					size='medium'
 					variant='linkGray'
-					disabled={currentPage === 1 || totalPages <= 1}
+					disabled={currentPage <= 1 || totalPages <= 1}
 					startIcon={{
 						name: 'angle-left',
 						appearance: 'solid',
@@ -206,9 +206,9 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 						let label = `page ${elem.value as string}`;
 
 						if (elem.value === 1) {
-							label = 'first page';
+							label += ' - first page';
 						} else if (elem.value === totalPages) {
-							label = 'last page';
+							label += ' - last page';
 						}
 
 						if (isElipsis) {
