@@ -43,7 +43,8 @@ describe('Pagination', () => {
 		);
 		const results = await axe(container, {
 			rules: {
-				// Turning off unite landmarks as it is not a valid landmark
+				// Turning off unique landmarks as we have mobile and desktop pagination
+				// that show in the screen one at a time and require the same aria label
 				'landmark-unique': { enabled: false },
 			},
 		});

@@ -58,7 +58,7 @@
 	opacity: 1;
 }
 
-@container (min-width: 834px) {
+@container (min-width: 37.5em) {
 	:where(.pagination .variant-small) {
 		display: none;
 	}
