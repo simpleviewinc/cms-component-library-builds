@@ -73,8 +73,7 @@
 	justify-items: start;
 	gap: 12px;
 	width: 100%;
-	padding-block: var(--padding-block);
-	padding-inline: var(--padding-inline);
+	padding: var(--padding-inline) var(--padding-inline) var(--padding-block);
 }
 
 :where(.billboard .billboard-details) :where(a, button) {
@@ -105,7 +104,7 @@
 }
 
 :where(.billboard .billboard-title) {
-	line-height: 1.25;
+	line-height: var(--font-lineheight-1);
 }
 
 :where(.billboard .billboard-description-clamp) {
