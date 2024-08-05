@@ -3,6 +3,7 @@ import React, {
 	Suspense,
 	useEffect,
 	useState,
+	useId,
 } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
@@ -20,7 +21,6 @@ import { TidbitProps } from '../Tidbit';
 import { TileProps } from '../Tile';
 import type { ComponentType } from './types';
 import loadStyles from './RowDynamicModulesImport';
-import { Tile } from 'google-map-react';
 
 export enum MaxSlideCount {
 	'card' = 5,
@@ -65,6 +65,7 @@ export type RowsProps = {
 	Optional<CoverProps, 'data'> &
 	Optional<CoverProps, 'data'> &
 	Optional<TileProps, 'data'> &
+	Optional<TidbitProps, 'data'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /*
@@ -86,7 +87,6 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		dataArray,
 		componentType,
 		sizeVariant,
-		// @typescript-eslint/no-unused-vars
 		hidePhotoCredit: photoCredit,
 		hidePhotoCreditIcon,
 		listingsCategoryMap,
@@ -98,7 +98,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		0,
 		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
 	);
-
+	const ID = useId();
 	const [additionalStyles, setAdditionalStyles] = useState<{
 		[key: string]: string;
 	} | null>(null);
@@ -161,35 +161,35 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 
 	return (
 		<ErrorBoundary name={`Row ${componentType}`}>
-			<Suspense fallback={<div>Loading...</div>}>
-				<div
-					ref={ref}
-					className={classes}
-					{...args}
-				>
-					<div className={styles['row-heading']}>
-						{rowTitle && (
-							<Text
-								className={styles['row-title']}
-								as={`h${rowHeading}`}
-								variant='displayXs'
-								weight='semibold'
-							>
-								{rowTitle}
-							</Text>
-						)}
-						{rowLink && buttonLabel && (
-							<WrapLink link={rowLink}>
-								<Button {...buttonDetails}>
-									{buttonLabel}
-								</Button>
-							</WrapLink>
-						)}
-					</div>
+			<div
+				ref={ref}
+				className={classes}
+				{...args}
+			>
+				<div className={styles['row-heading']}>
+					{rowTitle && (
+						<Text
+							className={styles['row-title']}
+							as={`h${rowHeading}`}
+							variant='displayXs'
+							weight='semibold'
+						>
+							{rowTitle}
+						</Text>
+					)}
+					{rowLink && buttonLabel && (
+						<WrapLink link={rowLink}>
+							<Button {...buttonDetails}>
+								{buttonLabel}
+							</Button>
+						</WrapLink>
+					)}
+				</div>
+				<Suspense fallback={<div>Loading...</div>}>
 					<div className={styles['row-wrapper']}>
 						{filteredData.map((datum: DataType) => (
 							<Component
-								key={`${datum.type}-${datum.recid}`}
+								key={`${ID}-${datum.type}-${datum.recid}`}
 								listingsCategoryMap={
 									listingsCategoryMap
 								}
@@ -198,8 +198,8 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 							/>
 						))}
 					</div>
-				</div>
-			</Suspense>
+				</Suspense>
+			</div>
 		</ErrorBoundary>
 	);
 });
