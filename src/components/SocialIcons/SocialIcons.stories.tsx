@@ -31,7 +31,7 @@ export default {
 const Template: StoryFn<SocialIconsStoryArgs> = (
 	args: SocialIconsStoryArgs,
 ) => {
-	const { width = 400, ...rest } = args;
+	const { width = 400, children, ...rest } = args;
 
 	return (
 		<>
@@ -56,40 +56,42 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 				}
 			>
 				<SocialIcons {...rest}>
-					{socialMedia.map((link) => {
-						const siteName =
-							link.social_network.split(/[-_]/)[0];
-
-						return (
-							<li
-								key={link.id}
-								className={styles.item}
-							>
-								<Link
-									className={styles.link}
-									to={link.link}
-									variant='inherit'
-									aria-label={`visit our ${siteName} page`}
-								>
-									<Icon
-										className={styles.icon}
-										iconSize='md'
-										aria-hidden='true'
-										{...link.icon}
-									/>
-								</Link>
-							</li>
-						);
-					})}
+					{children}
 				</SocialIcons>
 			</div>
 		</>
 	);
 };
 
+const defaultStorySocials = (socialMedia.map((link) => {
+	const siteName =
+		link.social_network.split(/[-_]/)[0];
+	return (
+		<li
+			key={link.id}
+			className={styles.item}
+		>
+			<Link
+				className={styles.link}
+				to={link.link}
+				variant='inherit'
+				aria-label={`visit our ${siteName} page`}
+			>
+				<Icon
+					className={styles.icon}
+					iconSize='md'
+					aria-hidden='true'
+					{...link.icon}
+				/>
+			</Link>
+		</li>
+	);
+}));
+
 export const Default = Template.bind({});
 Default.args = {
 	width: 400,
+	children: defaultStorySocials
 };
 Default.argTypes = widthControl;
 
@@ -97,5 +99,6 @@ export const WithTitle = Template.bind({});
 WithTitle.args = {
 	title: 'Follow Us',
 	width: 600,
+	children: defaultStorySocials,
 };
 WithTitle.argTypes = widthControl;
