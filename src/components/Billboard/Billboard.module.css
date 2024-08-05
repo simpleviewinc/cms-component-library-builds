@@ -117,6 +117,13 @@
 /*=====----- SLIM VARIANT -----=====*/
 /*==================================*/
 
+:where(.billboard.billboard-slim, 
+.billboard.billboard-slim .billboard-img-cont,
+.billboard.billboard-slim .billboard-img-cont img) {
+	min-height: 130px;
+	max-height: 130px;
+}
+
 :where(.billboard.billboard-slim .billboard-inner) {
 	--billboard-aspect-ratio: 39 / 13;
 }
@@ -162,10 +169,18 @@
 	:where(.billboard.billboard-slim .billboard-inner) {
 		--padding-block: 20px;
 		--billboard-aspect-ratio: 834 / 193;
+		max-height: unset;
 	}
 
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-md);
+	}
+
+	:where(.billboard.billboard-slim, 
+	.billboard.billboard-slim .billboard-img-cont,
+	.billboard.billboard-slim .billboard-img-cont img) {
+		min-height: unset;
+		max-height: unset;
 	}
 }
 
