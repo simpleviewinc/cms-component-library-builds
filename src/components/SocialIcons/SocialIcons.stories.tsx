@@ -55,17 +55,14 @@ const Template: StoryFn<SocialIconsStoryArgs> = (
 					} as React.CSSProperties
 				}
 			>
-				<SocialIcons {...rest}>
-					{children}
-				</SocialIcons>
+				<SocialIcons {...rest}>{children}</SocialIcons>
 			</div>
 		</>
 	);
 };
 
-const defaultStorySocials = (socialMedia.map((link) => {
-	const siteName =
-		link.social_network.split(/[-_]/)[0];
+const defaultStorySocials = socialMedia.map((link) => {
+	const siteName = link.social_network.split(/[-_]/)[0];
 	return (
 		<li
 			key={link.id}
@@ -86,12 +83,12 @@ const defaultStorySocials = (socialMedia.map((link) => {
 			</Link>
 		</li>
 	);
-}));
+});
 
 export const Default = Template.bind({});
 Default.args = {
 	width: 400,
-	children: defaultStorySocials
+	children: defaultStorySocials,
 };
 Default.argTypes = widthControl;
 
