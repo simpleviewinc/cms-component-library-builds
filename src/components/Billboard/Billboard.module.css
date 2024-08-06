@@ -174,6 +174,8 @@
 
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-md);
+		line-height: var(--font-lineheight-display-md);
+		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
 	:where(.billboard.billboard-slim, 
@@ -201,7 +203,7 @@
 	}
 
 	:where(.billboard .billboard-description) {
-		font-size: var(--font-szie-body-md);
+		font-size: var(--font-size-body-md);
 		line-height: var(--font-lineheight-body-md);
 	}
 
@@ -214,5 +216,7 @@
 
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-xl);
+		line-height: var(--font-lineheight-display-xl);
+		letter-spacing: var(--font-letterspacing-display-xl);
 	}
 }
