@@ -132,7 +132,8 @@
 }
 
 :where(.billboard.billboard-slim .billboard-details) {
-	padding: var(--padding-inline) var(--padding-inline) var(--padding-block);
+	padding: var(--padding-inline) var(--padding-inline)
+		var(--padding-block);
 }
 
 /*===================================*/
