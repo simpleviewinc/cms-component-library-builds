@@ -20,6 +20,9 @@ import { CoverProps } from '../Cover';
 import { TidbitProps } from '../Tidbit';
 import { TileProps } from '../Tile';
 import type { ComponentType } from './types';
+import { IconTileProps } from '../IconTile';
+import { PostcardProps } from '../Postcard';
+import { ImageTidbitProps } from '../ImageTidbit';
 import loadStyles from './RowDynamicModulesImport';
 
 export enum MaxSlideCount {
@@ -63,13 +66,17 @@ export type RowsProps = {
 } & SVComponent &
 	Optional<CardProps, 'data'> &
 	Optional<CoverProps, 'data'> &
-	Optional<CoverProps, 'data'> &
-	Optional<TileProps, 'data'> &
 	Optional<TidbitProps, 'data'> &
+	Optional<TileProps, 'data'> &
+	Optional<IconTileProps, 'data'> &
+	Optional<PostcardProps, 'data'> &
+	Optional<ImageTidbitProps, 'data'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-/*
- * Row component test
+/**
+ * Takes an array of data and renders it as a row of components
+ * of given componentType. It also can optionally render a heading area
+ * with title and button.
  */
 const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	{
@@ -87,7 +94,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		dataArray,
 		componentType,
 		sizeVariant,
-		hidePhotoCredit: photoCredit,
+		hidePhotoCredit,
 		hidePhotoCreditIcon,
 		listingsCategoryMap,
 		...args
@@ -135,7 +142,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	const filteredProps = useFilteredProps(
 		{
 			sizeVariant,
-			hidePhotoCredit: photoCredit,
+			hidePhotoCredit,
 			hidePhotoCreditIcon,
 		},
 		componentType,
@@ -159,6 +166,11 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		}
 	}
 
+	const rowWrapperClasses = [
+		styles['row-wrapper'],
+		additionalStyles?.['row-wrapper'],
+	];
+
 	return (
 		<ErrorBoundary name={`Row ${componentType}`}>
 			<div
@@ -166,8 +178,8 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				className={classes}
 				{...args}
 			>
-				<div className={styles['row-heading']}>
-					{rowTitle && (
+				{rowTitle && (
+					<div className={styles['row-heading']}>
 						<Text
 							className={styles['row-title']}
 							as={`h${rowHeading}`}
@@ -176,17 +188,18 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 						>
 							{rowTitle}
 						</Text>
-					)}
-					{rowLink && buttonLabel && (
-						<WrapLink link={rowLink}>
-							<Button {...buttonDetails}>
-								{buttonLabel}
-							</Button>
-						</WrapLink>
-					)}
-				</div>
+						{rowLink && buttonLabel && (
+							<WrapLink link={rowLink}>
+								<Button {...buttonDetails}>
+									{buttonLabel}
+								</Button>
+							</WrapLink>
+						)}
+					</div>
+				)}
+
 				<Suspense fallback={<div>Loading...</div>}>
-					<div className={styles['row-wrapper']}>
+					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
 							<Component
 								key={`${ID}-${datum.type}-${datum.recid}`}

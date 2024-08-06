@@ -3,25 +3,26 @@
 	--rows-columns-override: 1fr;
 	--rows-rows-override: 1fr;
 	--rows-columns-override: 1fr;
+	--rows-name-override: CardRow;
 }
 
-@container (min-width: 52.12em) {
-	:where(.card.slide-count-3, .card.slide-count-5) {
+@container CardRow (min-width: 52.12em) {
+	:where(.card.slide-count-3 .row-wrapper, .card.slide-count-5 .row-wrapper) {
 		--rows-columns-override: repeat(3, minmax(0, 1fr));
 	}
 
-	:where(.slide-count-4) {
+	:where(.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@container (min-width: 94.5em) {
-	:where(.card.slide-count-4) {
+@container CardRow (min-width: 94.5em) {
+	:where(.card.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(4, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
 	}
 
-	:where(.card.slide-count-5) {
+	:where(.card.slide-count-5 .row-wrapper) {
 		--rows-columns-override: repeat(5, minmax(0, 1fr));
 	}
 }

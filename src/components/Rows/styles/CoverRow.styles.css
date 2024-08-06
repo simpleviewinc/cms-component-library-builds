@@ -1,31 +1,36 @@
 :where(.rows) {
 	--rows-display-override: grid;
 	--rows-columns-override: 1fr;
-	--rows-rows-override: 1fr;
+	--rows-rows-override: unset;
+	--rows-name-override: CoverRow;
 }
 
-@container (min-width: 52.12em) {
+:where(.row-wrapper) {
+	background-color: blue;
+}
+
+@container CoverRow (min-width: 52.12em) {
 	:where(
-			.cover.slide-count-2,
-			.cover.slide-count-3,
-			.cover.slide-count-4
+			.cover.slide-count-2 .row-wrapper,
+			.cover.slide-count-3 .row-wrapper,
+			.cover.slide-count-4 .row-wrapper,
 		) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@container (min-width: 94.5em) {
-	:where(.cover.slide-count-2) {
+@container CoverRow (min-width: 94.5em) {
+	:where(.cover.slide-count-2 .row-wrapper) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
 	}
 
-	:where(.cover.slide-count-3) {
+	:where(.cover.slide-count-3 .row-wrapper) {
 		--rows-columns-override: repeat(3, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
 	}
 
-	:where(.cover.slide-count-4) {
+	:where(.cover.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(4, minmax(0, 1fr));
 	}
 }

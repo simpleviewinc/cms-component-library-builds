@@ -11,25 +11,7 @@ export default {
 
 // Card
 const Template: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return (
-		<Rows
-			dataArray={[
-				testData.slide,
-				{ hasTripBuilder: true, ...testData.accommodation },
-				{ hasTripBuilder: true, ...testData.restaurant },
-				{ hasTripBuilder: true, ...testData.offer },
-				{ hasTripBuilder: true, ...testData.attraction },
-			]}
-			listingsCategoryMap={testData.listingsCategoryMap}
-			componentType='card'
-			rowTitle='Row Title'
-			rowLink={{
-				url: 'www.simpleviewinc.com',
-				target: '_blank',
-			}}
-			data-testid='test-rows'
-		/>
-	);
+	return <Rows {...args} />;
 };
 
 export const Default = Template.bind({});
@@ -63,13 +45,12 @@ DefaultCover.args = {
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
 		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
+		// { hasTripBuilder: true, ...testData.offer },
 		// { hasTripBuilder: true, ...testData.attraction },
 		// { hasTripBuilder: true, ...testData.event },
 		// testData.blog,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'sm',
 	componentType: 'cover',
 	rowTitle: 'This is a cover row',
 	rowLink: {
@@ -113,9 +94,9 @@ DefaultTile.args = {
 		{ hasTripBuilder: true, ...testData.accommodation },
 		{ hasTripBuilder: true, ...testData.restaurant },
 		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		{ hasTripBuilder: true, ...testData.event },
+		// { hasTripBuilder: true, ...testData.attraction },
+		// { hasTripBuilder: true, ...testData.event },
+		// { hasTripBuilder: true, ...testData.event },
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 6,
@@ -163,7 +144,7 @@ DefaultPostcard.args = {
 	dataArray: [
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
+		// { hasTripBuilder: true, ...testData.restaurant },
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',
@@ -185,7 +166,7 @@ DefaultImageTidbit.args = {
 	dataArray: [
 		testData.slide,
 		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
+		// { hasTripBuilder: true, ...testData.restaurant },
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'md',

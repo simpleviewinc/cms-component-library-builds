@@ -2,25 +2,25 @@
 	--rows-display-override: grid;
 	--rows-columns-override: 1fr;
 	--rows-rows-override: 1fr;
+	--rows-name-override: TidbitRow;
 }
 
-@container (min-width: 52.12em) {
-	:where(.tidbit.slide-count-2) {
+@container TidbitRow (min-width: 52.12em) {
+	:where(.tidbit.slide-count-2 .row-wrapper) {
 		--rows-columns-override: repeat(2, 1fr);
 	}
 
-	:where(.tidbit.slide-count-3) {
+	:where(.tidbit.slide-count-3 .row-wrapper) {
 		--rows-columns-override: repeat(3, 1fr);
 	}
 
-	:where(.tidbit.slide-count-4) {
+	:where(.tidbit.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(2, 1fr);
 	}
 }
 
-@container (min-width: 94.5em) {
-	:where(.tidbit.slide-count-4) {
+@container TidbitRow (min-width: 94.5em) {
+	:where(.tidbit.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(4, 1fr);
-		background-color: blue;
 	}
 }

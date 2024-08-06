@@ -10,6 +10,8 @@
 		var(--rows-padding-inline)
 	);
 	overflow: hidden;
+	container-type: inline-size;
+	container-name: var(--rows-name-override, var(--rows-name));
 }
 
 :where(.rows .row-heading) {
@@ -30,14 +32,13 @@
 		var(--rows-columns)
 	);
 	grid-template-rows: var(--rows-rows-override, var(--rows-rows));
-	container-type: inline-size;
-	container-name: var(--rows-name-override, var(--rows-name));
 }
 
 @container (min-width: 52.12em) {
 	:where(.rows) {
 		--rows-padding-inline: var(--space-10);
 		--rows-gap: var(--space-4);
+		--rows-columns-override: min-max(min-content, 1fr);
 	}
 
 	:where(.rows :global(.text)) {

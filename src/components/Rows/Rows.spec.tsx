@@ -26,7 +26,6 @@ jest.mock('../ImageTidbit', () => createMockComponent('imagetidbit'));
 // add/remove as needed
 
 describe('Rows', () => {
-
 	afterEach(() => {
 		jest.clearAllMocks();
 	});
@@ -95,7 +94,7 @@ describe('Rows', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		// eslint-disable-next-line testing-library/no-unnecessary-act
-		const awaittedContainer  = await act(async () => {
+		const awaittedContainer = await act(async () => {
 			const { container } = render(
 				<Rows
 					dataArray={[testData.slide]}
