@@ -73,7 +73,8 @@
 	justify-items: start;
 	gap: 12px;
 	width: 100%;
-	padding: var(--padding-inline) var(--padding-inline) var(--padding-block);
+	padding: var(--padding-inline) var(--padding-inline)
+		var(--padding-block);
 }
 
 :where(.billboard .billboard-details) :where(a, button) {
@@ -117,9 +118,11 @@
 /*=====----- SLIM VARIANT -----=====*/
 /*==================================*/
 
-:where(.billboard.billboard-slim, 
-.billboard.billboard-slim .billboard-img-cont,
-.billboard.billboard-slim .billboard-img-cont img) {
+:where(
+		.billboard.billboard-slim,
+		.billboard.billboard-slim .billboard-img-cont,
+		.billboard.billboard-slim .billboard-img-cont img
+	) {
 	min-height: 130px;
 	max-height: 130px;
 }
@@ -164,7 +167,7 @@
 		display: -webkit-box;
 	}
 
-	/*----- slim variant -----*/   
+	/*----- slim variant -----*/
 
 	:where(.billboard.billboard-slim .billboard-inner) {
 		--padding-block: 20px;
@@ -178,9 +181,11 @@
 		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
-	:where(.billboard.billboard-slim, 
-	.billboard.billboard-slim .billboard-img-cont,
-	.billboard.billboard-slim .billboard-img-cont img) {
+	:where(
+			.billboard.billboard-slim,
+			.billboard.billboard-slim .billboard-img-cont,
+			.billboard.billboard-slim .billboard-img-cont img
+		) {
 		min-height: unset;
 		max-height: unset;
 	}
