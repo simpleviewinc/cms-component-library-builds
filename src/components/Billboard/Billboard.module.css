@@ -164,7 +164,7 @@
 		display: -webkit-box;
 	}
 
-	/*----- slim variant -----*/
+	/*----- slim variant -----*/   
 
 	:where(.billboard.billboard-slim .billboard-inner) {
 		--padding-block: 20px;
