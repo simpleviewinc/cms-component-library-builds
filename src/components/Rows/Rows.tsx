@@ -106,6 +106,9 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	},
 	ref,
 ) {
+	if (dataArray.length === 0) {
+		return null;
+	}
 	const filteredData = dataArray.slice(
 		0,
 		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
@@ -186,7 +189,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				{rowTitle && (
 					<div className={styles['row-heading']}>
 						<Text
-							className={`${styles['row-title']  } cats`}
+							className={`${styles['row-title']}`}
 							as={`h${rowHeading}`}
 							variant='displayXs'
 							weight='semibold'
