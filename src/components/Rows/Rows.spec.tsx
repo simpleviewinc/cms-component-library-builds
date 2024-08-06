@@ -4,6 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Rows from './Rows';
 import * as testData from '../../utils/test-data';
+import type { ComponentType } from './types';
 
 expect.extend(toHaveNoViolations);
 
@@ -30,7 +31,8 @@ describe('Rows', () => {
 		jest.clearAllMocks();
 	});
 
-	it('should render row title', async () => {
+	// test that the rowLInk get's properly added to the card
+	it('should render row link, name and button', async () => {
 		// eslint-disable-next-line testing-library/no-unnecessary-act
 		await act(async () => {
 			render(
@@ -45,18 +47,108 @@ describe('Rows', () => {
 					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					rowTitle='Row Title'
+					rowButtonName='Row Title'
 					rowLink={{
-						url: 'www.simpleviewinc.com',
-						target: '_blank',
+						to: {
+							url: 'www.simpleviewinc.com',
+							target: '_blank',
+						},
 					}}
 					data-testid='test-rows'
 				/>,
 			);
 		});
 
-		const card = await screen.findByTestId('test-rows');
-		const hasTitle = card.textContent?.includes('Row Title');
-		expect(hasTitle).toBeTruthy();
+		const link = await screen.findByRole('link', {
+			name: 'Row Title',
+		});
+
+		expect(link).toBeInTheDocument();
+		expect(link).toHaveAttribute('href', 'www.simpleviewinc.com');
+		expect(link.querySelector('svg')).toHaveClass(
+			'fa-chevron-right',
+		);
+	});
+
+	// test that each componentType renders, using a loop
+	it('should render each componentType', async () => {
+		const componentTypes: ComponentType[] = [
+			'card',
+			'cover',
+			'tidbit',
+			'tile',
+			'iconTile',
+			'postcard',
+			'imageTidbit',
+		];
+		componentTypes.forEach(async (componentType) => {
+			const testDataID = `test-rows-${componentType as string}`;
+			// eslint-disable-next-line testing-library/no-unnecessary-act
+			await act(async () => {
+				render(
+					<Rows
+						dataArray={[
+							testData.slide,
+							{
+								hasTripBuilder: true,
+								...testData.accommodation,
+							},
+						]}
+						listingsCategoryMap={
+							testData.listingsCategoryMap
+						}
+						componentType={componentType as ComponentType}
+						rowTitle='Row Title'
+						rowLink={{
+							to: {
+								url: 'www.simpleviewinc.com',
+								target: '_blank',
+							},
+						}}
+						data-testid={testDataID}
+					/>,
+				);
+			});
+
+			// find by className
+			const test = await screen.findByTestId(testDataID);
+			expect(test).toHaveClass(componentType);
+		});
+	});
+
+	it('should render row title and heading', async () => {
+		// eslint-disable-next-line testing-library/no-unnecessary-act
+		const rowHeadingLevel = 3;
+		const title = 'Row Title';
+		render(
+			<Rows
+				dataArray={[
+					testData.slide,
+					{
+						hasTripBuilder: true,
+						...testData.accommodation,
+					},
+				]}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				componentType='card'
+				rowTitle={title}
+				rowLink={{
+					to: {
+						url: 'www.simpleviewinc.com',
+						target: '_blank',
+					},
+				}}
+				rowHeading={rowHeadingLevel}
+				data-testid='test-rows'
+			/>,
+		);
+
+		// This is testing implicitly that the heading is rendered at the right level
+		const heading = await screen.findByRole('heading', {
+			level: rowHeadingLevel,
+			name: title,
+		});
+		expect(heading).toBeInTheDocument();
 	});
 
 	it('should dynamically render a card', async () => {
@@ -75,8 +167,10 @@ describe('Rows', () => {
 					componentType='card'
 					rowTitle='Row Title'
 					rowLink={{
-						url: 'www.simpleviewinc.com',
-						target: '_blank',
+						to: {
+							url: 'www.simpleviewinc.com',
+							target: '_blank',
+						},
 					}}
 					data-testid='test-rows'
 				/>,
@@ -103,8 +197,10 @@ describe('Rows', () => {
 					title='Row Title'
 					rowTitle='Row Title'
 					rowLink={{
-						url: 'www.simpleviewinc.com',
-						target: '_blank',
+						to: {
+							url: 'www.simpleviewinc.com',
+							target: '_blank',
+						},
 					}}
 				/>,
 			);

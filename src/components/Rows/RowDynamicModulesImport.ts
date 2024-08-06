@@ -7,7 +7,7 @@ const loadStyles = async (type: ComponentType) => {
 			module = await import('./styles/CardRow.modules.css');
 			break;
 		case 'cover':
-			module = await import('./styles/CoverRow.styles.css');
+			module = await import('./styles/CoverRow.modules.css');
 			break;
 		case 'tidbit':
 			module = await import('./styles/TidbitRows.modules.css');

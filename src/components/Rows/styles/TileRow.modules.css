@@ -2,11 +2,7 @@
 	--rows-display-override: grid;
 	--rows-columns-override: 1fr;
 	--rows-rows-override: 1fr;
-	--rows-name-override: rowTile;
-}
-
-:global(.text) {
-	display: none;
+	--rows-name-override: TileRow;
 }
 
 :where(.tile.slide-count-3) {
@@ -57,7 +53,7 @@
 	grid-column: span 6;
 }
 
-@container rowTile (min-width: 52.12em) {
+@container TileRow (min-width: 52.12em) {
 	:where(.tile.slide-count-3 .row-wrapper, .tile.slide-count-4 .row-wrapper, .tile.slide-count-5 .row-wrapper) {	
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
@@ -87,7 +83,7 @@
 	}
 }
 
-@container rowTile (min-width: 94.5em) {
+@container TileRow (min-width: 94.5em) {
 	:where(.tile.slide-count-6 .row-wrapper) {
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;

@@ -2,7 +2,25 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Rows, { type RowsProps } from './Rows';
 import * as testData from '../../utils/test-data';
-// import { DateTidbitProps } from '../DateTidbit';
+import { LinkProps } from '../Link';
+import { DataType } from '../../types/data-types';
+
+const data: DataType[] = [
+	testData.slide,
+	{ hasTripBuilder: true, ...testData.accommodation },
+	{ hasTripBuilder: true, ...testData.restaurant },
+	{ hasTripBuilder: true, ...testData.offer },
+	{ hasTripBuilder: true, ...testData.attraction },
+	{ hasTripBuilder: true, ...testData.event },
+	{ hasTripBuilder: true, ...testData.bookDirect },
+];
+
+const link: LinkProps = {
+	to: {
+		url: 'www.simpleviewinc.com',
+		target: '_blank',
+	},
+};
 
 export default {
 	title: 'Widgets/Rows',
@@ -16,22 +34,11 @@ const Template: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const Default = Template.bind({});
 Default.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-	],
+	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
-	// sizeVariant: 'sm',
 	componentType: 'card',
-	title: 'Row Title',
-	rowTitle: 'Row Title',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Card Row Title',
+	rowLink: link,
 };
 
 // Cover
@@ -41,22 +48,13 @@ const TemplateCover: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultCover = TemplateCover.bind({});
 DefaultCover.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		// { hasTripBuilder: true, ...testData.offer },
-		// { hasTripBuilder: true, ...testData.attraction },
-		// { hasTripBuilder: true, ...testData.event },
-		// testData.blog,
-	],
+	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
+	heading: 4,
+	sizeVariant: 'sm',
 	componentType: 'cover',
-	rowTitle: 'This is a cover row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Cover Row Title',
+	rowLink: link,
 };
 
 // Tidbit
@@ -66,20 +64,12 @@ const TemplateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultTidbit = TemplateTidbit.bind({});
 DefaultTidbit.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-	],
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
+	heading: 4,
 	componentType: 'tidbit',
-	rowTitle: 'This is a tidbit row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Tidbit Row Title',
+	rowLink: link,
 };
 
 // Tile
@@ -89,23 +79,11 @@ const TemplateTile: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultTile = TemplateTile.bind({});
 DefaultTile.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		// { hasTripBuilder: true, ...testData.attraction },
-		// { hasTripBuilder: true, ...testData.event },
-		// { hasTripBuilder: true, ...testData.event },
-	],
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.slice(0, 5),
 	heading: 6,
 	componentType: 'tile',
-	rowTitle: 'This is a tile row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Tile Row Title',
+	rowLink: link,
 };
 
 // IconTile
@@ -115,23 +93,11 @@ const TemplateIconTile: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultIconTile = TemplateIconTile.bind({});
 DefaultIconTile.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		{ hasTripBuilder: true, ...testData.restaurant },
-		{ hasTripBuilder: true, ...testData.offer },
-		{ hasTripBuilder: true, ...testData.attraction },
-		{ hasTripBuilder: true, ...testData.event },
-		{ hasTripBuilder: true, ...testData.event },
-	],
+	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
 	componentType: 'iconTile',
-	rowTitle: 'Row Title',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Icon Tile Row Title',
+	rowLink: link,
 };
 
 // Postcard
@@ -141,19 +107,11 @@ const TemplatePostcard: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultPostcard = TemplatePostcard.bind({});
 DefaultPostcard.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		// { hasTripBuilder: true, ...testData.restaurant },
-	],
+	dataArray: data.slice(0, 2),
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
 	componentType: 'postcard',
-	rowTitle: 'This is a postcard row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Postcard Row Title',
+	rowLink: link,
 };
 
 // ImageTidbit
@@ -163,59 +121,10 @@ const TemplateImageTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 
 export const DefaultImageTidbit = TemplateImageTidbit.bind({});
 DefaultImageTidbit.args = {
-	dataArray: [
-		testData.slide,
-		{ hasTripBuilder: true, ...testData.accommodation },
-		// { hasTripBuilder: true, ...testData.restaurant },
-	],
+	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'md',
+	sizeVariant: 'sm',
 	componentType: 'imageTidbit',
-	rowTitle: 'This is a image tidbit row',
-	rowLink: {
-		url: 'www.simpleviewinc.com',
-		target: '_blank',
-	},
+	rowTitle: 'Image Tidbit Row Title',
+	rowLink: link,
 };
-
-// IconTidbit
-// const TemplateIconTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-// 	return <Rows {...args} />;
-// };
-
-// export const DefaultIconTidbit = TemplateIconTidbit.bind({});
-// DefaultIconTidbit.args = {
-// 	dataArray: [testData.slide, testData.slide, testData.slide],
-// 	listingsCategoryMap: testData.listingsCategoryMap,
-// 	sizeVariant: 'md',
-// 	componentType: 'iconTidbit',
-// 	rowTitle: 'This is a icon tidbit row',
-// 	rowLink: {
-// 		url: 'www.simpleviewinc.com',
-// 		target: '_blank',
-// 	},
-// };
-
-// DateTidbit
-// const TemplateDateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-// 	return <Rows {...args} />;
-// };
-
-// export const DefaultDateTidbit = TemplateDateTidbit.bind({});
-// const testDataDate: DateTidbitProps = {
-// 	startDate: '2023-02-13T21:00:41.525Z',
-// 	endDate: '2023-02-15T21:00:41.525Z',
-// 	title: 'This is a date tidbit row',
-// 	description: 'This is a date tidbit row',
-// };
-// DefaultDateTidbit.args = {
-// 	dataArray: [{ ...testData.event }, { ...testData.event }],
-// 	listingsCategoryMap: testData.listingsCategoryMap,
-// 	sizeVariant: 'md',
-// 	componentType: 'dateTidbit',
-// 	rowTitle: 'This is a date tidbit row',
-// 	rowLink: {
-// 		url: 'www.simpleviewinc.com',
-// 		target: '_blank',
-// 	},
-// };

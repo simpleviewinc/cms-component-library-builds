@@ -7,13 +7,11 @@ import React, {
 } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
-import styles from './Rows.module.css';
 import { getClasses } from '../../lib/componentLib';
 import { DataType } from '../../types/data-types';
 import loadRowComponent from './RowDynamicImports';
 import useFilteredProps from './RowFilteredProps';
-import { LinkAsset, WrapLink } from '../Link';
-import Button, { ButtonProps } from '../Button';
+import Link, { LinkProps } from '../Link';
 import { Text } from '../Text';
 import { CardProps } from '../Card';
 import { CoverProps } from '../Cover';
@@ -24,6 +22,8 @@ import { IconTileProps } from '../IconTile';
 import { PostcardProps } from '../Postcard';
 import { ImageTidbitProps } from '../ImageTidbit';
 import loadStyles from './RowDynamicModulesImport';
+import Icon, { IconProps } from '../Icon';
+import styles from './Rows.module.css';
 
 export enum MaxSlideCount {
 	'card' = 5,
@@ -38,23 +38,26 @@ export enum MaxSlideCount {
 }
 type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
 export type RowsProps = {
+	/**
+	 * The data array to render
+	 */
 	dataArray: DataType[];
 	/**
-	 * The array of object representing the data to display. Could be from a slide or a feed.
+	 * The title for the heading area
 	 */
 	rowTitle?: string;
 	/**
-	 * The array of object representing the data to display. Could be from a slide or a feed.
+	 * The view all button name for the heding area
 	 */
-	rowLink?: LinkAsset;
+	rowButtonName?: string;
 	/**
-	 * The button label
+	 * The link props for the view all button
 	 */
-	rowButtonLabel?: string;
+	rowLink?: LinkProps;
 	/**
-	 * The button props
+	 * The end icon for the view all button
 	 */
-	buttonDetails?: ButtonProps;
+	rowLinkEndIcon?: IconProps;
 	/**
 	 * The heading of the row component
 	 */
@@ -83,14 +86,16 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		className = '',
 		rowTitle,
 		rowHeading = 2,
-		rowLink,
-		buttonDetails = {
+		rowLink: linkDetails = {
 			size: 'small',
-			endIcon: { name: 'chevron-right', appearance: 'regular' },
-			label: 'View All',
 			variant: 'linkGray',
 		},
-		rowButtonLabel: buttonLabel = 'View All',
+		rowLinkEndIcon = {
+			name: 'chevron-right',
+			appearance: 'solid',
+			iconSize: 'sm',
+		},
+		rowButtonName: buttonLabel = 'View All',
 		dataArray,
 		componentType,
 		sizeVariant,
@@ -181,19 +186,23 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				{rowTitle && (
 					<div className={styles['row-heading']}>
 						<Text
-							className={styles['row-title']}
+							className={`${styles['row-title']  } cats`}
 							as={`h${rowHeading}`}
 							variant='displayXs'
 							weight='semibold'
 						>
 							{rowTitle}
 						</Text>
-						{rowLink && buttonLabel && (
-							<WrapLink link={rowLink}>
-								<Button {...buttonDetails}>
-									{buttonLabel}
-								</Button>
-							</WrapLink>
+						{linkDetails.to && (
+							<Link
+								{...linkDetails}
+								to={linkDetails.to}
+							>
+								{buttonLabel}
+								{rowLinkEndIcon && (
+									<Icon {...rowLinkEndIcon} />
+								)}
+							</Link>
 						)}
 					</div>
 				)}

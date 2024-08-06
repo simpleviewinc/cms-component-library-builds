@@ -17,11 +17,11 @@
 :where(.rows .row-heading) {
 	display: flex;
 	margin-block-end: var(--space-4);
-	gap: var(--space-5);
+	gap: var(--space-4);
 }
 
 :where(.rows .row-heading :global(.link)) {
-	margin-block-start: var(--space-2);
+	margin-block-start: 6px;
 }
 
 :where(.rows .row-wrapper) {
@@ -41,7 +41,7 @@
 		--rows-columns-override: min-max(min-content, 1fr);
 	}
 
-	:where(.rows :global(.text)) {
+	:where(.rows .row-title) {
 		font-size: var(--font-size-display-sm);
 	}
 }
