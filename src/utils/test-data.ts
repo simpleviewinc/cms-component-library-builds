@@ -16,6 +16,7 @@ export const accommodation: DataType = {
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	asset: {
+		_id: 'K239854BH6',
 		type: 'image',
 		altText:
 			'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
@@ -102,6 +103,7 @@ export const bookDirect: DataType = {
 	description:
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	asset: {
+		_id: 'K239854BH7',
 		type: 'image',
 		altText:
 			'The Hilton El Conquistador Golf Resort and Spa in Oro Valley',
@@ -218,6 +220,7 @@ export const restaurant: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/contigo-latin-kitchen/2' },
 	asset: {
+		_id: 'K239854BH8',
 		type: 'image',
 		altText:
 			'Contigo Latin Kitchen at La Paloma Golf Resort and Spa',
@@ -322,6 +325,7 @@ export const attraction: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/topgolf/3' },
 	asset: {
+		_id: 'ASDNFO234U10',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1550707227-6140ec0a5044?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2748&q=80',
@@ -377,6 +381,7 @@ export const tour: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/listing/mexican-food-tour/4' },
 	asset: {
+		_id: '0824093498HI',
 		type: 'image',
 		altText: 'Mexican Food Tour',
 		thumbnail:
@@ -424,6 +429,7 @@ export const event: DataType = {
 		url: '/event/the-1975-at-their-very-best-featuring-phoebe-bridgers/1',
 	},
 	asset: {
+		_id: '4088354HUG35',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
@@ -454,6 +460,7 @@ export const blog: DataType = {
 		url: '/blog/post/11-best-brunch-spots-around-tucson-eastside',
 	},
 	asset: {
+		_id: '092454Y89H',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
@@ -482,6 +489,7 @@ export const trail: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/trails/romero-pools/1' },
 	asset: {
+		_id: '82498GH485',
 		type: 'image',
 		altText: 'Romero Pools Tour',
 		thumbnail:
@@ -528,6 +536,7 @@ export const offer: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/coupon/kids-eat-free-on-mondays/1' },
 	asset: {
+		_id: '835448N48FG9',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1533777419517-3e4017e2e15a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=4140&q=80',
@@ -557,6 +566,7 @@ export const navItem: DataType = {
 		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	link: { url: '/things-to-do' },
 	asset: {
+		_id: '58080H8F4CN9',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1470565931308-9bdbacb80c60?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2976&q=80',
@@ -576,6 +586,7 @@ export const video: DataType = {
 		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
 	},
 	asset: {
+		_id: '5388VGH8CW',
 		type: 'video',
 		videourl: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
 		thumbnail:
@@ -596,6 +607,7 @@ export const slide: DataType = {
 		url: '/blog/posts/11-best-brunch-spots-around-tucson-eastside',
 	},
 	asset: {
+		_id: '54893HV849',
 		type: 'image',
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
@@ -614,6 +626,7 @@ export const mediaGallery: DataType = {
 	credit: 'Lamar Jackson',
 	link: { url: '/media-gallery/album/1' },
 	asset: {
+		_id: '4283498HGV5',
 		type: 'image',
 		altText: 'Media Gallery Image taken by Lamar Jackson',
 		thumbnail:

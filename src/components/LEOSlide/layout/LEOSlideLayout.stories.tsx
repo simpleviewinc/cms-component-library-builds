@@ -3,58 +3,36 @@ import React from 'react';
 import LEOSlideLayout, { LEOSlideLayoutProps } from './LEOSlideLayout';
 import DateComponent from '../../Date';
 import { Text } from '../../Text';
-import Icon from '../../Icon';
 import Rating from '../../Rating';
 import DateRange from '../../DateRange';
-import * as testData from '../../../utils/test-data';
-import DifficultySticker from '../../DifficultySticker';
+import listingData from '../../../utils/test-data/LEO/ListingTestData';
+import eventData from '../../../utils/test-data/LEO/EventTestData';
+// import offerData from '../../../utils/test-data/LEO/OfferTestData';
+import { GenerateSourcesProps } from '../../../hooks';
 import Sticker from '../../Sticker';
 import Button from '../../Button';
 
-const asset = [
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
-		},
-		altText: 'alt text 1',
-		id: '1',
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
 	},
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
 		},
-		altText: 'alt text 2',
-		id: '2',
-	},
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
 		},
-		altText: 'alt text 3',
-		id: '3',
-	},
-];
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
 
 export default {
 	title: 'Widgets/LEO Slide Layout',
@@ -74,43 +52,38 @@ const Template: StoryFn<typeof LEOSlideLayout> = (
 
 export const Standard = Template.bind({});
 Standard.args = {
-	data: {
-		...testData.attraction,
-		media: asset,
-	},
+	data: listingData[0],
+	assetFormat,
 	heading: 3,
 };
 
 export const Attraction = Template.bind({});
 Attraction.args = {
 	className: 'attraction',
-	data: {
-		...testData.attraction,
-		hasTripBuilder: true,
-		media: asset,
-	},
+	data: listingData[0],
+	assetFormat,
+	hasTripBuilder: true,
 	heading: 3,
-	imageAspectRatio: [332, 230],
 	children: (
 		<>
-			{testData.attraction.region && (
+			{listingData[0].region && (
 				<Text
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{testData.attraction.region.title}
+					{listingData[0].region}
 				</Text>
 			)}
-			{testData.attraction.rating && (
+			{listingData[1].tripadvisor?.rating && (
 				<Text
 					as='div'
 					variant='textSm'
 					weight='medium'
 				>
 					<Rating
-						rating={testData.attraction.rating.rating}
-						ratingLink={testData.attraction.rating.link}
+						rating={listingData[1].tripadvisor?.rating}
+						ratingLink={listingData[1].tripadvisor?.taurl}
 					/>
 				</Text>
 			)}
@@ -121,34 +94,31 @@ Attraction.args = {
 export const Event = Template.bind({});
 Event.args = {
 	className: 'event',
-	data: {
-		...testData.event,
-		media: [asset[0]],
-	},
+	data: eventData[0],
+	assetFormat,
 	heading: 3,
-	imageAspectRatio: [332, 230],
-	contentLeft: testData.event.nextDate && (
+	contentLeft: eventData[0].nextDate && (
 		<DateComponent
 			variant='stickerVertical'
 			sizeVariant='lg'
-			date={testData.event.nextDate}
+			date={eventData[0].nextDate}
 		/>
 	),
-	stickerContent: testData.event.nextDate && (
+	stickerContent: eventData[0].nextDate && (
 		<DateComponent
 			variant='sticker'
-			date={testData.event.nextDate}
+			date={eventData[0].nextDate}
 		/>
 	),
 	children: (
 		<>
-			{testData.event.venue && (
+			{eventData[0].host && (
 				<Text
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{testData.event.venue.title}
+					{eventData[0].host.title}
 				</Text>
 			)}
 			<Text
@@ -158,63 +128,16 @@ Event.args = {
 			>
 				<DateRange
 					startDate={
-						testData.event.startDate
-							? testData.event.startDate
+						eventData[0].startDate
+							? eventData[0].startDate
 							: undefined
 					}
 					endDate={
-						testData.event.endDate
-							? testData.event.endDate
+						eventData[0].endDate
+							? eventData[0].endDate
 							: undefined
 					}
 				/>
-			</Text>
-		</>
-	),
-};
-
-export const Trail = Template.bind({});
-Trail.args = {
-	className: 'trail',
-	data: {
-		...testData.trail,
-		media: asset,
-	},
-	heading: 3,
-	imageAspectRatio: [332, 230],
-	stickerContent: testData.trail.difficulty && (
-		<DifficultySticker level={testData.trail.difficulty} />
-	),
-	children: (
-		<>
-			{testData.trail.region && (
-				<Text
-					as='p'
-					variant='textSm'
-					weight='medium'
-				>
-					{testData.trail.region.title}
-				</Text>
-			)}
-			<Text
-				as='p'
-				variant='textSm'
-				weight='medium'
-			>
-				{testData.trail.tags && testData.trail.tags[0].title}
-			</Text>
-			<Text
-				as='div'
-				variant='textSm'
-				weight='medium'
-				style={{ display: 'flex', alignItems: 'center' }}
-			>
-				<Icon
-					name='person-hiking'
-					iconSize='sm'
-					widthType='fixed'
-				/>
-				{testData.trail.distance}
 			</Text>
 		</>
 	),
@@ -223,12 +146,9 @@ Trail.args = {
 export const RightContent = Template.bind({});
 RightContent.args = {
 	className: 'tour',
-	data: {
-		...testData.tour,
-		media: asset,
-	},
+	data: listingData[1],
+	assetFormat,
 	heading: 3,
-	imageAspectRatio: [332, 230],
 	contentRight: (
 		<div
 			style={{
@@ -251,24 +171,24 @@ RightContent.args = {
 	),
 	children: (
 		<>
-			{testData.tour.region && (
+			{listingData[1].region && (
 				<Text
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{testData.tour.region.title}
+					{listingData[1].region}
 				</Text>
 			)}
-			{testData.tour.rating && (
+			{listingData[1].tripadvisor?.rating && (
 				<Text
 					as='div'
 					variant='textSm'
 					weight='medium'
 				>
 					<Rating
-						rating={testData.tour.rating.rating}
-						ratingLink={testData.tour.rating.link}
+						rating={listingData[1].tripadvisor?.rating}
+						ratingLink={listingData[1].tripadvisor?.taurl}
 					/>
 				</Text>
 			)}

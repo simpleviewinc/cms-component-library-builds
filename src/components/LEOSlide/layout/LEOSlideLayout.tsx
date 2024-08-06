@@ -4,9 +4,11 @@ import {
 	SVComponentWithChildren,
 	HeadingType,
 } from '../../../types/shared';
-import * as DataTypes from '../../../types/data-types';
+import { ListingType } from '../../../types/LEO/ListingType';
+import { EventType } from '../../../types/LEO/EventType';
+import { OfferType } from '../../../types/LEO/OfferType';
 import { WrapLink } from '../../Link';
-import ListingMedia from '../../ListingMedia';
+import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
 import { Text } from '../../Text';
 import styles from './LEOSlideLayout.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
@@ -15,7 +17,7 @@ export type LEOSlideLayoutProps = {
 	/**
 	 * The object representing the data to display. Could be from a slide or a feed.
 	 */
-	data: DataTypes.DataType;
+	data: ListingType | EventType | OfferType;
 	/**
 	 * Determines the heading tag in the Slide's title.
 	 */
@@ -36,7 +38,12 @@ export type LEOSlideLayoutProps = {
 	 * A sticker, such as a date or difficulty, that sits above the children in the large variant and shifts it's placement higher when in small variant or when the large variant viewport has a mobile viewport.
 	 */
 	stickerContent?: React.ReactNode;
+	/**
+	 * The type of LEO slide being rendered
+	 */
+	leoType: string;
 } & SVComponentWithChildren &
+	Omit<ListingMediaProps, 'asset' | ' link' | ' favoritesData'> &
 	React.HTMLAttributes<HTMLDivElement>;
 
 export type LEOSlideMapLayoutProps = {
@@ -53,10 +60,12 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 	function LEOSlideLayout(
 		{
 			data,
-			imageAspectRatio = [332, 230],
+			assetFormat,
 			contentLeft,
 			contentRight,
 			stickerContent,
+			leoType,
+			hasTripBuilder,
 			heading,
 			className = '',
 			children,
@@ -68,7 +77,16 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			classes: ['leo-slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-
+		let leoMedia = data.media;
+		if (!data.media && (data as OfferType)) {
+			leoMedia = [
+				{
+					mediaurl: (data as OfferType).mediaurl,
+					mediatype: (data as OfferType).mediatype,
+					mediaid: (data as OfferType).mediaid,
+				},
+			];
+		}
 		return (
 			<ErrorBoundary name='LEO Slide'>
 				<div
@@ -85,7 +103,11 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 							)}
 							<WrapLink
 								className={styles['slide-wraplink']}
-								link={data.link}
+								link={
+									data.url
+										? { url: data.url }
+										: undefined
+								}
 							>
 								<Text
 									as={`h${heading}`}
@@ -110,31 +132,28 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 								{contentLeft}
 							</span>
 						)}
-						<ListingMedia
-							className={styles.media}
-							asset={
-								data.media || [
-									{
-										defaultSource: {
-											imageUrl:
-												data.asset.thumbnail,
-										},
-									},
-								]
-							}
-							favBtnPadding={16}
-							favoritesData={
-								data.recid
-									? {
-											type: data.type,
-											id: data.recid,
-									  }
-									: undefined
-							}
-							link={data.link}
-							hasTripBuilder={data.hasTripBuilder}
-							aspectRatio={imageAspectRatio}
-						/>
+						{leoMedia && (
+							<ListingMedia
+								className={styles.media}
+								asset={leoMedia}
+								assetFormat={assetFormat}
+								favBtnPadding={16}
+								favoritesData={
+									data.recid
+										? {
+												type: leoType,
+												id: data.recid,
+										  }
+										: undefined
+								}
+								link={
+									data.url
+										? { url: data.url }
+										: undefined
+								}
+								hasTripBuilder={hasTripBuilder}
+							/>
+						)}
 					</div>
 				</div>
 			</ErrorBoundary>

@@ -2,56 +2,37 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import * as testData from '../../../utils/test-data';
+import listingData from '../../../utils/test-data/LEO/ListingTestData';
+import eventData from '../../../utils/test-data/LEO/EventTestData';
 import DateComponent from '../../Date';
 import LEOSlideLayout from './LEOSlideLayout';
+import { GenerateSourcesProps } from '../../../hooks';
 
 expect.extend(toHaveNoViolations);
 
-const imageAssets = [
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=375&auto=format&fit=crop',
-		},
-		altText: 'alt text 1',
-		id: '1',
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 768,
+		aspect: 332 / 230,
 	},
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 2160,
+			aspect: 332 / 230,
 		},
-		altText: 'alt text 2',
-		id: '2',
-	},
-	{
-		sources: [
-			{
-				imageUrl:
-					'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
-			},
-		],
-		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+		{
+			minScreenWidth: '768px',
+			width: 1024,
+			aspect: 332 / 230,
 		},
-		altText: 'alt text 3',
-		id: '3',
-	},
-];
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
+
+const imageAssets = listingData[0].media || [];
 
 const LEOChildren = (
 	<>
@@ -76,20 +57,20 @@ const LEOChildren = (
 	</>
 );
 
-const leftContent = testData.event.nextDate && (
+const leftContent = eventData[0].nextDate && (
 	<DateComponent
 		variant='stickerVertical'
 		sizeVariant='lg'
-		date={testData.event.nextDate}
+		date={eventData[0].nextDate}
 		data-testid='test-leo-slide-left-content'
 	/>
 );
 
-const stickerContent = testData.event.nextDate && (
+const stickerContent = eventData[0].nextDate && (
 	<DateComponent
 		variant='stickerVertical'
 		sizeVariant='lg'
-		date={testData.event.nextDate}
+		date={eventData[0].nextDate}
 		data-testid='test-leo-slide-sticker-content'
 	/>
 );
@@ -98,12 +79,11 @@ describe('LEO Slide', () => {
 	it('should render with children', () => {
 		render(
 			<LEOSlideLayout
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-					media: imageAssets,
-				}}
+				data={listingData[0]}
+				assetFormat={assetFormat}
+				hasTripBuilder
 				heading={3}
+				leoType='attraction'
 				data-testid='test-slide'
 			>
 				{LEOChildren}
@@ -124,11 +104,10 @@ describe('LEO Slide', () => {
 	it('should render with sticker', () => {
 		render(
 			<LEOSlideLayout
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-					media: imageAssets,
-				}}
+				data={listingData[0]}
+				assetFormat={assetFormat}
+				leoType='attraction'
+				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
 				stickerContent={stickerContent}
@@ -145,11 +124,10 @@ describe('LEO Slide', () => {
 	it('should render with content left of image', () => {
 		render(
 			<LEOSlideLayout
-				data={{
-					...testData.event,
-					hasTripBuilder: true,
-					media: imageAssets,
-				}}
+				data={eventData[0]}
+				assetFormat={assetFormat}
+				leoType='event'
+				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
 				contentLeft={leftContent}
@@ -166,11 +144,10 @@ describe('LEO Slide', () => {
 	it('should render with images', () => {
 		render(
 			<LEOSlideLayout
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-					media: imageAssets,
-				}}
+				data={listingData[0]}
+				assetFormat={assetFormat}
+				leoType='attraction'
+				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
 			>
@@ -196,11 +173,10 @@ describe('LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlideLayout
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-					media: imageAssets,
-				}}
+				data={listingData[0]}
+				assetFormat={assetFormat}
+				leoType='attraction'
+				hasTripBuilder
 				heading={3}
 				data-testid='test-card'
 			>

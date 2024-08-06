@@ -8,13 +8,7 @@ import styles from '../Tidbit.module.css';
 
 const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function TourTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -39,7 +33,6 @@ const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				metaTextBody={metaTextBody}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

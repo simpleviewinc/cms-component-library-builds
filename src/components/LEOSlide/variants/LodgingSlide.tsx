@@ -9,92 +9,98 @@ import { Text } from '../../Text';
 import Rating from '../../Rating';
 import slideStyles from '../LEOSlide.module.css';
 import styles from './LodgingSlide.module.css';
+import { ListingType } from '../../../types/LEO/ListingType';
 
-const LodgingSlide = forwardRef<HTMLDivElement, LEOSlideMapLayoutProps>(
-	function LodgingSlide(
-		{
-			data,
-			heading,
-			imageAspectRatio,
-			pageLayoutType,
-			onMapButtonClickHandler,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-slide-lodging',
-				'lodging',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		return (
-			<LEOSlideLayout
-				ref={ref}
-				data={data}
-				imageAspectRatio={imageAspectRatio}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-			>
-				{data.region && (
-					<Text
-						className={slideStyles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.region.title}
-					</Text>
-				)}
-				{data.subcats && (
-					<Text
-						className={slideStyles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
+const LodgingSlide = forwardRef<
+	HTMLDivElement,
+	Omit<LEOSlideMapLayoutProps, 'leoType'>
+>(function LodgingSlide(
+	{
+		data,
+		heading,
+		imageAspectRatio,
+		pageLayoutType,
+		onMapButtonClickHandler,
+		className = '',
+		...otherProps
+	},
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'leo-slide-lodging',
+			'lodging',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const listingData = data as ListingType;
+	return (
+		<LEOSlideLayout
+			ref={ref}
+			data={listingData}
+			leoType='lodging'
+			imageAspectRatio={imageAspectRatio}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+		>
+			{listingData.region && (
+				<Text
+					className={slideStyles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.region}
+				</Text>
+			)}
+			{listingData.primary_category && (
+				<Text
+					className={slideStyles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.primary_category.subcatname}
+				</Text>
+			)}
 
-				{data.rating && (
+			{listingData.tripadvisor &&
+				listingData.tripadvisor.rating && (
 					<Rating
 						className={slideStyles.rating}
-						rating={data.rating.rating}
-						ratingLink={data.rating.link}
+						rating={listingData.tripadvisor.rating}
+						ratingLink={listingData.tripadvisor.taurl}
 					/>
 				)}
-				{pageLayoutType === 'map' &&
-					onMapButtonClickHandler && (
-						<LEOSlideMapButton
-							slideId={data._id}
-							onMapButtonClickHandler={
-								onMapButtonClickHandler
-							}
-						/>
-					)}
-				{data.amenities && (
-					<div className={styles.amenities}>
-						{data.amenities.slice(0, 3).map(
-							(amenity) =>
-								amenity.label && (
-									<AmenityLabel
-										aria-hidden='false'
-										key={amenity.fieldid}
-										title={amenity.label}
-										icon={amenity.icon}
-									/>
-								),
-						)}
-					</div>
+			{listingData.recid &&
+				pageLayoutType === 'map' &&
+				onMapButtonClickHandler && (
+					<LEOSlideMapButton
+						slideId={`${listingData.recid}`}
+						onMapButtonClickHandler={
+							onMapButtonClickHandler
+						}
+					/>
 				)}
-			</LEOSlideLayout>
-		);
-	},
-);
+			{listingData.amenities && (
+				<div className={styles.amenities}>
+					{listingData.amenities.slice(0, 3).map(
+						(amenity) =>
+							amenity.label && (
+								<AmenityLabel
+									aria-hidden='false'
+									key={amenity.fieldid}
+									title={amenity.label}
+									// icon={amenity.icon ? amenity.icon : undefined}
+								/>
+							),
+					)}
+				</div>
+			)}
+		</LEOSlideLayout>
+	);
+});
 
 export default LodgingSlide;

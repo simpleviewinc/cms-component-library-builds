@@ -59,6 +59,7 @@ const Logo = () => {
 	return (
 		<NavLogo
 			asset={{
+				id: 'logo',
 				defaultSource: {
 					imageUrl:
 						'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',

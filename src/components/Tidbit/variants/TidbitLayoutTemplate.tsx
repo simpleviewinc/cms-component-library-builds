@@ -17,10 +17,6 @@ export type TidbitLayoutTemplateProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * Determines the the size of the Tidbit.
-	 */
-	sizeVariant?: 'sm' | 'md';
-	/**
 	 * Sets the meta text above the title. This can be text or a component.
 	 */
 	metaTextTitle?: React.ReactNode;
@@ -38,7 +34,6 @@ const TidbitLayoutTemplate = forwardRef<
 	{
 		data,
 		heading = 2,
-		sizeVariant = 'sm',
 		metaTextTitle,
 		metaTextBody,
 		className = '',
@@ -47,11 +42,7 @@ const TidbitLayoutTemplate = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'tidbit',
-			sizeVariant,
-			...className.trim().split(' '),
-		],
+		classes: ['tidbit', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
@@ -62,22 +53,20 @@ const TidbitLayoutTemplate = forwardRef<
 			{...otherProps}
 		>
 			{metaTextTitle && (
-				<LineClamp maxLine={1}>
-					<Text
-						as='span'
-						variant='textSm'
-						weight='medium'
-						className={styles['tidbit-meta-title']}
-					>
-						{metaTextTitle}
-					</Text>
-				</LineClamp>
+				<Text
+					as='span'
+					variant='textSm'
+					weight='medium'
+					className={styles['tidbit-meta-title']}
+				>
+					{metaTextTitle}
+				</Text>
 			)}
 
 			<Text
 				className={styles['tidbit-title']}
 				as={`h${heading}`}
-				variant={sizeVariant === 'sm' ? 'textLg' : 'textXl'}
+				variant='textLg'
 				weight='semibold'
 			>
 				<WrapLink link={data.link}>{data.title}</WrapLink>
@@ -95,12 +84,13 @@ const TidbitLayoutTemplate = forwardRef<
 			)}
 
 			{(data.description || data.teaser) && (
-				<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3}>
+				<LineClamp
+					className={styles['tidbit-description-clamp']}
+					maxLine={2}
+				>
 					<Text
 						as='p'
-						variant={
-							sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'
-						}
+						variant='bodySm'
 						className={styles['tidbit-description']}
 					>
 						{data.description || data.teaser}
