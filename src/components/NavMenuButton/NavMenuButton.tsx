@@ -107,6 +107,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 				/>
 			</svg>
 		);
+		let returnIconClass = '';
 		const writeIcon = ({
 			iconProp,
 			defaultIcon,
@@ -120,6 +121,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 
 			if (React.isValidElement(iconProp)) {
 				returnIcon = iconProp;
+				returnIconClass = 'custom-svg';
 			}
 			if (
 				typeof iconProp === 'object' &&
@@ -127,6 +129,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 			) {
 				const { name: iconName, ...otherIconProps } =
 					iconProp as IconProps;
+				returnIconClass = 'fa-icon';
 
 				returnIcon = (
 					<Icon
@@ -138,7 +141,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 
 			return (
 				<span
-					className={outerClassName}
+					className={`${outerClassName} ${styles[returnIconClass]}`}
 					aria-hidden='true'
 				>
 					{returnIcon}
