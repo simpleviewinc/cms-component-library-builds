@@ -8,7 +8,7 @@ import { SVComponent } from '../../types/shared';
 import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
-import usePopover from '../../hooks/usePopover';
+// import usePopover from '../../hooks/usePopover';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type TagListProps = {
@@ -34,7 +34,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		const overflowRef = useRef<HTMLUListElement>(null);
 		const toggleRef = useRef<HTMLButtonElement>(null);
 		const [expanded, toggleExpanded] = useToggle();
-		const popover = usePopover(toggleRef);
+		// const popover = usePopover(toggleRef);
 
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
@@ -94,7 +94,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 								aria-expanded={expanded}
 								onClick={toggleExpanded}
 							/>
-							{popover(
+							{/* {popover(
 								<ul
 									ref={overflowRef}
 									className={styles['dropdown-menu']}
@@ -112,7 +112,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 										</li>
 									))}
 								</ul>,
-							)}
+							)} */}
 						</li>
 					)}
 				</ul>

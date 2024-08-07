@@ -1,19 +1,10 @@
-import {
-	renderHook,
-	render,
-	screen,
-	prettyDOM,
-} from '@testing-library/react';
-import React, { HTMLAttributes } from 'react';
+import { renderHook, render, screen } from '@testing-library/react';
+import React from 'react';
 import usePopover from './usePopover';
 
 describe('usePopover', () => {
 	// should set the use ref
 	it('should set refs for trigger and popover', async () => {
-		const useRefSpy = jest
-			.spyOn(React, 'useRef')
-			.mockReturnValueOnce({ current: null });
-
 		const { result } = renderHook(() =>
 			usePopover({
 				position: 'bottom',
@@ -21,14 +12,16 @@ describe('usePopover', () => {
 				dismiss: 'manual',
 			}),
 		);
-		const [popover, trigger, id] = result.current;
+		const [popover, trigger] = result.current;
 
 		render(
 			<div>
 				<button
 					{...trigger}
 					data-testid='popover-trigger'
-				></button>
+				>
+					Test
+				</button>
 				<div
 					{...popover}
 					data-testid='popover-container'
@@ -55,6 +48,7 @@ describe('usePopover', () => {
 			}),
 		);
 
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		const [popover, trigger] = result.current;
 
 		expect(trigger).toBeTruthy();
@@ -73,7 +67,7 @@ describe('usePopover', () => {
 			}),
 		);
 
-		const [popover, trigger] = result.current;
+		const [popover] = result.current;
 
 		expect(popover.className).toEqual('popover');
 		expect(popover.role).toEqual('dialog');
@@ -91,9 +85,9 @@ describe('usePopover', () => {
 			}),
 		);
 
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		const [popover, trigger, id] = result.current;
 
-		console.log(result.current);
 		expect(id).toBeTruthy();
 		expect(id).not.toBeUndefined();
 	});

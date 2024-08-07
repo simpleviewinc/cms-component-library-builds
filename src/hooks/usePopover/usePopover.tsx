@@ -1,4 +1,4 @@
-import React, {
+import {
 	useRef,
 	CSSProperties,
 	useState,
@@ -14,8 +14,10 @@ type PopoverArgs = {
 	dismiss?: 'manual' | 'auto';
 };
 
-function wait(amount = 20) {
-	return new Promise((resolve) => setTimeout(resolve, amount));
+async function wait(amount = 20) {
+	return new Promise((resolve) => {
+		setTimeout(resolve, amount);
+	});
 }
 
 export default function usePopover<T, K>({
@@ -68,8 +70,7 @@ export default function usePopover<T, K>({
 		if (!wrapperRef.current || !triggerRef.current) {
 			return;
 		}
-		wrapperRef.current?.addEventListener('beforetoggle', (e) => {
-			console.log('beforetoggle', e.target);
+		wrapperRef.current?.addEventListener('beforetoggle', () => {
 			setToggle((prev) => !prev);
 		});
 	}, []);
@@ -80,13 +81,13 @@ export default function usePopover<T, K>({
 		}
 		if (isOpen) {
 			(async () => {
-				const position = await setPopoverPosition(
+				const newPosition = await setPopoverPosition(
 					triggerRef,
 					wrapperRef,
 				);
 				setAnchor((prev) => ({
 					...prev,
-					...position,
+					...newPosition,
 					opacity: 1,
 				}));
 			})();
@@ -107,7 +108,7 @@ export default function usePopover<T, K>({
 
 	const popover: HTMLAttributes<K> = {
 		popover: dismiss,
-		id: id,
+		id,
 		className: 'popover',
 		role,
 		style: {

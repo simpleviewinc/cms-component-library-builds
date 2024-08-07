@@ -1,7 +1,6 @@
-import React, { HTMLAttributes, useRef } from 'react';
+import React, { HTMLAttributes } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
-import useToggle from '../useToggle';
 
 export type DemoProps = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
@@ -90,8 +89,8 @@ const Demo = ({
 					>
 						X
 					</Button>
-					It's a UNIX system! I know this!
-				</article>{' '}
+					It&apos;s a UNIX system&rsquo; I know this&rsquo;
+				</article>
 			</div>
 			<div
 				className='second-button'
@@ -111,8 +110,8 @@ const Demo = ({
 					>
 						X
 					</Button>
-					What's to be scared about? It's just a little hiccup
-					in the power...
+					What&#039;s to be scared about? It&#039;s just a
+					little hiccup in the power...
 				</article>
 			</div>
 		</div>
