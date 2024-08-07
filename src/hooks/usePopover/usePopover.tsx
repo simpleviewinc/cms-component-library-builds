@@ -21,7 +21,7 @@ function wait(amount = 20) {
 export default function usePopover<T, K>({
 	position = 'bottom',
 	gap = 5,
-	dismiss = 'auto',
+	dismiss = 'manual',
 }: PopoverArgs = {}): any {
 	const triggerRef = useRef<HTMLElement>(null);
 	const wrapperRef = useRef<HTMLDivElement>(null);

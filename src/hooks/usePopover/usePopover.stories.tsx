@@ -25,6 +25,9 @@ const closeButtonStyle = {
 	height: '30px',
 };
 
+const description = `This is a hook that uses the Popover API to create
+a floating element that can be toggled by a button. You can set the position, gap, and dismiss behavior of the popover.`;
+
 // Extending the HTMLButtonElement with the popovertarget prop
 interface HTMLButtonPopover extends HTMLAttributes<HTMLButtonElement> {
 	popovertarget: string;
@@ -37,7 +40,7 @@ const Button: React.FC<HTMLButtonPopover> = ({ ...props }) => {
 const Demo = ({
 	position = 'bottom',
 	gap = 5,
-	dismiss = 'auto',
+	dismiss = 'manual',
 }: DemoProps) => {
 	const [popover, trigger, id] = usePopover<
 		HTMLButtonPopover,
@@ -119,6 +122,13 @@ const Demo = ({
 const meta: Meta = {
 	title: 'Hooks/Use Popover',
 	component: Demo,
+	parameters: {
+		docs: {
+			description: {
+				component: description,
+			},
+		},
+	},
 };
 
 export default meta;
