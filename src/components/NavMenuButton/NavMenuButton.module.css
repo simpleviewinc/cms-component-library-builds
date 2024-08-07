@@ -70,7 +70,6 @@
 	visibility: visible;
 }
 
-
 /*----- handle no rendered icons -----*/
 
 :where(.nav-menu-button .fa-icon:not(:has(svg))) {
