@@ -3,15 +3,22 @@ import React from 'react';
 import usePopover from './usePopover';
 
 describe('usePopover', () => {
-	it('should render a popover in the DOM', () => {
-		const C = () => {
-			const popver = usePopover({
-				current: document.createElement('button'),
-			});
-			return <div>{popver(<div>hello world</div>)}</div>;
-		};
-		render(<C />);
+	it('should render the popover', () => {
+		render(
+			<div>
+				<button>Click me</button>
+				<div {...usePopover()} />
+			</div>,
+		);
 
-		expect(screen.getByText('hello world')).toBeInTheDocument();
+		expect(screen.getByRole('button')).toHaveAttribute(
+			'popovertarget',
+		);
+		expect(screen.getByRole('dialog')).toHaveAttribute(
+			'aria-haspopup',
+		);
+		expect(screen.getByRole('dialog')).toHaveAttribute(
+			'aria-expanded',
+		);
 	});
 });

@@ -1,36 +1,31 @@
 import React, {
 	useRef,
 	CSSProperties,
-	useLayoutEffect,
 	useState,
 	useEffect,
-	HTMLAttributes,
 	useId,
+	AriaAttributes,
+	HTMLAttributes,
 } from 'react';
-import { createPortal } from 'react-dom';
-import useBoundingClientRect from '../useBoundingClientRect';
-import useToggle from '../useToggle';
-import { wrap } from 'cheerio/lib/api/manipulation';
-import { set } from 'date-fns';
-import { is } from 'cheerio/lib/api/traversing';
-import { event } from '../../utils/test-data';
-import { el } from 'date-fns/locale';
 
 type PopoverArgs = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
 	gap?: number;
+	dismiss?: 'manual' | 'auto';
 };
 
-function wait(amount = 50) {
+function wait(amount = 20) {
 	return new Promise((resolve) => setTimeout(resolve, amount));
 }
 
-export default function usePopover<T>({
-	position = 'top',
-	gap = 4,
+export default function usePopover<T, K>({
+	position = 'bottom',
+	gap = 5,
+	dismiss = 'auto',
 }: PopoverArgs = {}): any {
 	const triggerRef = useRef<HTMLElement>(null);
 	const wrapperRef = useRef<HTMLDivElement>(null);
+	const role: AriaAttributes['aria-haspopup'] = 'dialog';
 	const id = useId();
 
 	const [isOpen, setToggle] = useState(false);
@@ -79,7 +74,6 @@ export default function usePopover<T>({
 		});
 	}, []);
 
-	// when position changes, we need to reposition the popover
 	useEffect(() => {
 		if (!wrapperRef.current || !triggerRef.current) {
 			return;
@@ -102,17 +96,20 @@ export default function usePopover<T>({
 				opacity: 0,
 			}));
 		}
-	}, [position, isOpen]);
+	}, [position, isOpen, gap]);
 
-	const trigger: any = {
+	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,
 		popovertarget: id,
-	};
+		'aria-haspopup': role,
+		'aria-expanded': isOpen,
+	} as HTMLAttributes<T>;
 
-	const popover: any = {
-		popover: 'true',
+	const popover: HTMLAttributes<K> = {
+		popover: dismiss,
 		id: id,
 		className: 'popover',
+		role,
 		style: {
 			position: 'absolute',
 			zIndex: 100,
@@ -120,7 +117,7 @@ export default function usePopover<T>({
 			...anchor,
 		},
 		ref: wrapperRef,
-	};
+	} as HTMLAttributes<K>;
 
 	return [popover, trigger, id];
 }

@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { HTMLAttributes, useRef } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
 import useToggle from '../useToggle';
@@ -6,35 +6,112 @@ import useToggle from '../useToggle';
 export type DemoProps = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
 	gap?: number;
+	dismiss?: 'manual' | 'auto';
 };
 
-const Demo = ({ position = 'top', gap = 10 }: DemoProps) => {
-	const [popover, trigger, id] = usePopover({
+const popOverStyles = {
+	width: '200px',
+	backgroundColor: 'white',
+	borderRadius: '4px',
+	border: '1px solid lightgray',
+	padding: '10px',
+};
+
+const closeButtonStyle = {
+	display: 'block',
+	borderRadius: '4px',
+	marginInlineStart: 'auto',
+	minWidth: '30px',
+	height: '30px',
+};
+
+// Extending the HTMLButtonElement with the popovertarget prop
+interface HTMLButtonPopover extends HTMLAttributes<HTMLButtonElement> {
+	popovertarget: string;
+}
+
+const Button: React.FC<HTMLButtonPopover> = ({ ...props }) => {
+	return <button {...props} />;
+};
+
+const Demo = ({
+	position = 'bottom',
+	gap = 5,
+	dismiss = 'auto',
+}: DemoProps) => {
+	const [popover, trigger, id] = usePopover<
+		HTMLButtonPopover,
+		HTMLDivElement
+	>({
 		position,
 		gap,
+		dismiss,
+	});
+
+	const [popover2, trigger2, id2] = usePopover<
+		HTMLButtonPopover,
+		HTMLDivElement
+	>({
+		position,
+		gap,
+		dismiss,
 	});
 
 	return (
 		<div
 			style={{
 				display: 'flex',
+				flexDirection: 'column',
+				gap: '30px',
 				justifyContent: 'center',
 			}}
 		>
-			<button {...trigger}>Toggle Popover</button>
-			<article
-				{...popover}
-				style={{
-					width: '200px',
-					height: '100px',
-					backgroundColor: 'lightgray',
-					borderRadius: '4px',
-					...popover.style,
-				}}
+			<div className='first-button'>
+				<button {...trigger}>Toggle Popover</button>
+				<article
+					{...popover}
+					style={{
+						...popOverStyles,
+						...popover.style,
+					}}
+				>
+					<Button
+						style={{
+							display: 'block',
+							borderRadius: '4px',
+							marginInlineStart: 'auto',
+							minWidth: '30px',
+							height: '30px',
+						}}
+						popovertarget={id}
+					>
+						X
+					</Button>
+					It's a UNIX system! I know this!
+				</article>{' '}
+			</div>
+			<div
+				className='second-button'
+				style={{ alignSelf: 'flex-end' }}
 			>
-				<button popovertarget={id}>Close</button>
-				hello world! fsdfsd
-			</article>
+				<button {...trigger2}>Toggle Popover</button>
+				<article
+					{...popover2}
+					style={{
+						...popOverStyles,
+						...popover2.style,
+					}}
+				>
+					<Button
+						style={closeButtonStyle}
+						popovertarget={id2}
+					>
+						X
+					</Button>
+					What's to be scared about? It's just a little hiccup
+					in the power...
+				</article>
+			</div>
 		</div>
 	);
 };
@@ -57,7 +134,15 @@ Default.argTypes = {
 		options: ['top', 'bottom', 'left', 'right'],
 		table: {
 			type: { summary: 'select' },
-			defaultValue: { summary: 'top' },
+			defaultValue: { summary: 'bottom' },
+		},
+	},
+	dismiss: {
+		control: 'select',
+		options: ['manual', 'auto'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'manual' },
 		},
 	},
 };
