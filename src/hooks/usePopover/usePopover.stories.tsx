@@ -3,23 +3,38 @@ import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
 import useToggle from '../useToggle';
 
-const Demo = () => {
-	const ref = useRef<HTMLButtonElement>(null);
-	const [state, toggle] = useToggle(true);
-	const popover = usePopover(ref);
+export type DemoProps = {
+	position?: 'top' | 'bottom' | 'left' | 'right';
+	gap?: number;
+};
+
+const Demo = ({ position = 'top', gap = 10 }: DemoProps) => {
+	const [popover, trigger, id] = usePopover({
+		position,
+		gap,
+	});
+
 	return (
-		<div>
-			<button
-				ref={ref}
-				onClick={toggle}
+		<div
+			style={{
+				display: 'flex',
+				justifyContent: 'center',
+			}}
+		>
+			<button {...trigger}>Toggle Popover</button>
+			<article
+				{...popover}
+				style={{
+					width: '200px',
+					height: '100px',
+					backgroundColor: 'lightgray',
+					borderRadius: '4px',
+					...popover.style,
+				}}
 			>
-				Toggle Popover
-			</button>
-			{popover(
-				<p style={{ display: state ? 'block' : 'none' }}>
-					hello world!
-				</p>,
-			)}
+				<button popovertarget={id}>Close</button>
+				hello world! fsdfsd
+			</article>
 		</div>
 	);
 };
@@ -33,4 +48,16 @@ export default meta;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	gap: 10,
+};
+Default.argTypes = {
+	position: {
+		control: 'select',
+		options: ['top', 'bottom', 'left', 'right'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'top' },
+		},
+	},
+};
