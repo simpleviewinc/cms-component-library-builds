@@ -37,10 +37,6 @@
 	overflow: hidden;
 }
 
-:where(.billboard-carousel :global(.photo-credit)) {
-	display: none;
-}
-
 @container (min-width: 37.5em) {
 	:where(.billboard .arrow-buttons) {
 		display: flex;
