@@ -6,16 +6,7 @@ import LEOSlideLayout, {
 import { Text } from '../../Text';
 import styles from '../LEOSlide.module.css';
 import { OfferType } from '../../../types/LEO/OfferType';
-
-// convert string to date
-function convertDate(date: string, locale: string = 'en-US') {
-	const dateParts = new Date(date);
-	return dateParts.toLocaleDateString(locale, {
-		month: 'short',
-		day: 'numeric',
-		year: 'numeric',
-	});
-}
+import OfferDateValid from '../../OfferDateValid';
 
 const OfferSlide = forwardRef<
 	HTMLDivElement,
@@ -56,18 +47,17 @@ const OfferSlide = forwardRef<
 				</Text>
 			)}
 			{!!listingData.redeemstart && !!listingData.redeemend && (
-				<div className={styles['meta-wrapper']}>
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{`Valid: ${convertDate(
-							listingData.redeemstart,
-						)} - ${convertDate(listingData.redeemend)}`}
-					</Text>
-				</div>
+				<Text
+					className={styles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					<OfferDateValid
+						startDate={listingData.redeemstart}
+						endDate={listingData.redeemend}
+					/>
+				</Text>
 			)}
 		</LEOSlideLayout>
 	);
