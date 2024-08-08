@@ -6,7 +6,7 @@
 }
 
 
-@container CoverRow (min-width: 52.12em) {
+@container CoverRow (min-width: 37.5rem) {
 	:where(
 			.cover.slide-count-2 .row-wrapper,
 			.cover.slide-count-3 .row-wrapper,
@@ -16,7 +16,7 @@
 	}
 }
 
-@container CoverRow (min-width: 94.5em) {
+@container CoverRow (min-width: 62.5rem) {
 	:where(.cover.slide-count-2 .row-wrapper) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 		--rows-rows-override: 1fr;

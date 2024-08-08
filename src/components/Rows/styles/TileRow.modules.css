@@ -53,7 +53,7 @@
 	grid-column: span 6;
 }
 
-@container TileRow (min-width: 52.12em) {
+@container TileRow (min-width: 37.5rem) {
 	:where(.tile.slide-count-3 .row-wrapper, .tile.slide-count-4 .row-wrapper, .tile.slide-count-5 .row-wrapper) {	
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
@@ -83,7 +83,7 @@
 	}
 }
 
-@container TileRow (min-width: 94.5em) {
+@container TileRow (min-width: 62.5rem) {
 	:where(.tile.slide-count-6 .row-wrapper) {
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;

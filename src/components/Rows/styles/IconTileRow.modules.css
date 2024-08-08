@@ -48,7 +48,7 @@
 	grid-column: span 6;
 }
 
-@container IconTileRow (min-width: 52.12em) {
+@container IconTileRow (min-width: 37.5rem) {
 	:where(.iconTile.slide-count-3 .row-wrapper, .iconTile.slide-count-4 .row-wrapper, .iconTile.slide-count-5 .row-wrapper, .iconTile.slide-count-6 .row-wrapper) {
 		--rows-columns-override: repeat(auto-fit, minmax(100px, 1fr));
 		--rows-rows-override: 1fr;
@@ -77,7 +77,7 @@
 	}
 }
 
-@container IconTileRow (min-width: 94.5em) {
+@container IconTileRow (min-width: 62.5rem) {
 	:where(.iconTile.slide-count-7 .row-wrapper) {
 		--rows-columns-override: repeat(7, minmax(0, 1fr));
 		--rows-rows-override: minmax(min-content, 1fr);

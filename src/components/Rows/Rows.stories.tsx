@@ -32,8 +32,8 @@ const Template: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const Default = Template.bind({});
-Default.args = {
+export const CardRow = Template.bind({});
+CardRow.args = {
 	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'card',
@@ -46,8 +46,8 @@ const TemplateCover: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultCover = TemplateCover.bind({});
-DefaultCover.args = {
+export const CoverRow = TemplateCover.bind({});
+CoverRow.args = {
 	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
@@ -62,8 +62,8 @@ const TemplateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultTidbit = TemplateTidbit.bind({});
-DefaultTidbit.args = {
+export const TidbitRow = TemplateTidbit.bind({});
+TidbitRow.args = {
 	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
@@ -77,8 +77,8 @@ const TemplateTile: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultTile = TemplateTile.bind({});
-DefaultTile.args = {
+export const TileRow = TemplateTile.bind({});
+TileRow.args = {
 	dataArray: data.slice(0, 5),
 	heading: 6,
 	componentType: 'tile',
@@ -91,8 +91,8 @@ const TemplateIconTile: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultIconTile = TemplateIconTile.bind({});
-DefaultIconTile.args = {
+export const IconTileRow = TemplateIconTile.bind({});
+IconTileRow.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTile',
@@ -105,8 +105,8 @@ const TemplatePostcard: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultPostcard = TemplatePostcard.bind({});
-DefaultPostcard.args = {
+export const PostcardRow = TemplatePostcard.bind({});
+PostcardRow.args = {
 	dataArray: data.slice(0, 2),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'postcard',
@@ -119,8 +119,8 @@ const TemplateImageTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
 	return <Rows {...args} />;
 };
 
-export const DefaultImageTidbit = TemplateImageTidbit.bind({});
-DefaultImageTidbit.args = {
+export const ImageTidbitRow = TemplateImageTidbit.bind({});
+ImageTidbitRow.args = {
 	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	sizeVariant: 'sm',

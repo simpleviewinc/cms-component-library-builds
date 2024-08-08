@@ -5,7 +5,7 @@
 	--rows-name-override: TidbitRow;
 }
 
-@container TidbitRow (min-width: 52.12em) {
+@container TidbitRow (min-width: 37.5rem) {
 	:where(.tidbit.slide-count-2 .row-wrapper) {
 		--rows-columns-override: repeat(2, 1fr);
 	}
@@ -19,7 +19,7 @@
 	}
 }
 
-@container TidbitRow (min-width: 94.5em) {
+@container TidbitRow (min-width: 62.5rem) {
 	:where(.tidbit.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(4, 1fr);
 	}

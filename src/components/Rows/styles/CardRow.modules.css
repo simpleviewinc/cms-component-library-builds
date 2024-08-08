@@ -6,7 +6,7 @@
 	--rows-name-override: CardRow;
 }
 
-@container CardRow (min-width: 52.12em) {
+@container CardRow (min-width: 37.5rem) {
 	:where(.card.slide-count-3 .row-wrapper, .card.slide-count-5 .row-wrapper) {
 		--rows-columns-override: repeat(3, minmax(0, 1fr));
 	}
@@ -16,7 +16,7 @@
 	}
 }
 
-@container CardRow (min-width: 94.5em) {
+@container CardRow (min-width: 62.5rem) {
 	:where(.card.slide-count-4 .row-wrapper) {
 		--rows-columns-override: repeat(4, minmax(0, 1fr));
 		--rows-rows-override: 1fr;

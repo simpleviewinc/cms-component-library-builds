@@ -34,7 +34,7 @@
 	grid-template-rows: var(--rows-rows-override, var(--rows-rows));
 }
 
-@container (min-width: 52.12em) {
+@container (min-width: 37.5rem) {
 	:where(.rows) {
 		--rows-padding-inline: var(--space-10);
 		--rows-gap: var(--space-4);
@@ -47,8 +47,8 @@
 }
 
 /* Desktop */
-@container (min-width: 94.5em) {
+@container (min-width: 62.5rem) {
 	:where(.rows) {
-		--rows-padding-inline: var(--space-16);
+		--rows-padding-inline: 3.75rem;
 	}
 }

@@ -10,7 +10,6 @@ import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { DataType } from '../../types/data-types';
 import loadRowComponent from './RowDynamicImports';
-import useFilteredProps from './RowFilteredProps';
 import Link, { LinkProps } from '../Link';
 import { Text } from '../Text';
 import { CardProps } from '../Card';
@@ -67,7 +66,7 @@ export type RowsProps = {
 	 */
 	componentType: ComponentType;
 } & SVComponent &
-	Optional<CardProps, 'data'> &
+	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
 	Optional<CoverProps, 'data'> &
 	Optional<TidbitProps, 'data'> &
 	Optional<TileProps, 'data'> &
@@ -98,21 +97,11 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		rowButtonName: buttonLabel = 'View All',
 		dataArray,
 		componentType,
-		sizeVariant,
-		hidePhotoCredit,
-		hidePhotoCreditIcon,
 		listingsCategoryMap,
 		...args
 	},
 	ref,
 ) {
-	if (dataArray.length === 0) {
-		return null;
-	}
-	const filteredData = dataArray.slice(
-		0,
-		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
-	);
 	const ID = useId();
 	const [additionalStyles, setAdditionalStyles] = useState<{
 		[key: string]: string;
@@ -134,6 +123,15 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		};
 	}, [componentType]);
 
+	if (dataArray.length === 0) {
+		return null;
+	}
+
+	const filteredData = dataArray.slice(
+		0,
+		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
+	);
+
 	const classes = getClasses({
 		classes: [
 			'rows',
@@ -147,14 +145,14 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	});
 
 	const Component = loadRowComponent(componentType);
-	const filteredProps = useFilteredProps(
-		{
-			sizeVariant,
-			hidePhotoCredit,
-			hidePhotoCreditIcon,
-		},
-		componentType,
-	);
+	// const filteredProps = useFilteredProps(
+	// 	{
+	// 		sizeVariant,
+	// 		hidePhotoCredit,
+	// 		hidePhotoCreditIcon,
+	// 	},
+	// 	componentType,
+	// );
 
 	if (!Component) {
 		return <div />;
@@ -218,8 +216,9 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 								listingsCategoryMap={
 									listingsCategoryMap
 								}
+								photoCredit={datum.credit}
 								data={datum}
-								{...filteredProps}
+								{...args}
 							/>
 						))}
 					</div>
