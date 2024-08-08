@@ -3,7 +3,19 @@ import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
+import { Text } from '../../Text';
 import styles from '../LEOSlide.module.css';
+import { OfferType } from '../../../types/LEO/OfferType';
+
+// convert string to date
+function convertDate(date: string, locale: string = 'en-US') {
+	const dateParts = new Date(date);
+	return dateParts.toLocaleDateString(locale, {
+		month: 'short',
+		day: 'numeric',
+		year: 'numeric',
+	});
+}
 
 const OfferSlide = forwardRef<
 	HTMLDivElement,
@@ -20,6 +32,9 @@ const OfferSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
+
+	const listingData = data as OfferType;
+
 	return (
 		<LEOSlideLayout
 			ref={ref}
@@ -30,7 +45,30 @@ const OfferSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{/* Add children here */}
+			{!!listingData.categories && (
+				<Text
+					className={styles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.categories[0].categoryname}
+				</Text>
+			)}
+			{!!listingData.redeemstart && !!listingData.redeemend && (
+				<div className={styles['meta-wrapper']}>
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{`Valid: ${convertDate(
+							listingData.redeemstart,
+						)} - ${convertDate(listingData.redeemend)}`}
+					</Text>
+				</div>
+			)}
 		</LEOSlideLayout>
 	);
 });

@@ -27,6 +27,20 @@ const offerData: OfferType[] = [
 		mediaurl:
 			'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/067_3_10018_jpeg_2ecce0c5-253d-4ae5-8dcc-134becc759cf.jpg',
 		mediaid: 600,
+		media: [
+			{ 
+				mediaurl: 'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/067_3_10018_jpeg_2ecce0c5-253d-4ae5-8dcc-134becc759cf.jpg',
+				medianame: 'Test Offer',
+				mediatype: 'Image',
+				sortorder: 1,
+			},
+			{ 
+				mediaurl: 'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/067_3_10018_jpeg_2ecce0c5-253d-4ae5-8dcc-134becc759cf.jpg',
+				medianame: 'Test Offer',
+				mediatype: 'Image',
+				sortorder: 1,
+			},
+		],
 		source: 'crm',
 		personas_ids: [''],
 		filter_tags: [''],
