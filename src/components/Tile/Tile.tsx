@@ -4,8 +4,8 @@ import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
 import SlideMedia from '../SlideMedia';
 import { Text } from '../Text';
-import styles from './Tile.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tile.module.css';
 
 export type TileProps = {
 	/**
@@ -19,6 +19,9 @@ export type TileProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Tile component displays data as an image wrapped in an optional link and a simple title overlay.
+ */
 const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 	{ data, heading = 2, className = '', ...otherProps },
 	ref,
@@ -35,31 +38,24 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 				ref={ref}
 				{...otherProps}
 			>
-				{data.asset.type !== 'video' && (
-					<Text
-						className={styles['tile-title']}
-						as={`h${heading}`}
-						variant={`heading${heading}`}
-					>
-						{data.title}
-					</Text>
-				)}
+				<Text
+					className={styles['tile-title']}
+					as={`h${heading}`}
+					variant='textSm'
+					weight='bold'
+				>
+					{data.title}
+				</Text>
 
 				<SlideMedia
+					className={styles['tile-img-cont']}
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
-						videoSource:
-							data.asset.type === 'video'
-								? data.asset.videourl
-								: undefined,
-						videoAltText:
-							data.asset.type === 'video'
-								? data.asset.altText
-								: undefined,
 					}}
-					type={data.asset.type}
+					type='image'
 					link={data.link}
 					aria-label={data.title}
 				/>

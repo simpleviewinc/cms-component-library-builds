@@ -31,10 +31,6 @@ export type ImageTidbitProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * Determines the the size of the Image Tidbit.
-	 */
-	sizeVariant?: 'sm' | 'md';
-	/**
 	 * An option to hide or display the photo credit for the Default slide variant only.
 	 */
 	hidePhotoCredit?: boolean;
@@ -50,7 +46,6 @@ const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(
 			data,
 			listingsCategoryMap,
 			heading = 3,
-			sizeVariant = 'sm',
 			className = '',
 			hidePhotoCredit,
 			...otherProps
@@ -74,7 +69,6 @@ const ImageTidbit = forwardRef<HTMLElement, ImageTidbitProps>(
 
 		const sharedProps = {
 			data,
-			sizeVariant,
 			heading,
 			className: classes,
 			ref,

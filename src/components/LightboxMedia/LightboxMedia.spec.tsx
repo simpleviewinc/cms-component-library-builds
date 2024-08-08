@@ -31,7 +31,7 @@ export type DemoProps = {
 describe('LightboxMedia', () => {
 	const Demo = ({
 		type = 'image',
-		media = { defaultSource: { imageUrl: '' } },
+		media = { id: '1', defaultSource: { imageUrl: '' } },
 	}: DemoProps) => {
 		const [lightBoxOpen, setLightBoxOpen] = useState<
 			boolean | boolean[]
@@ -52,6 +52,7 @@ describe('LightboxMedia', () => {
 					>
 						<h5>{`Click me, I'm a LightboxMedia Component`}</h5>
 						<Image
+							id={mediaGallery.asset._id}
 							defaultSource={{
 								imageUrl: mediaGallery.asset.thumbnail,
 							}}
@@ -74,6 +75,7 @@ describe('LightboxMedia', () => {
 			<Demo
 				type='image'
 				media={{
+					id: '1',
 					defaultSource: { imageUrl: '' },
 				}}
 			/>,
@@ -108,6 +110,7 @@ describe('LightboxMedia', () => {
 			<Demo
 				type='image'
 				media={{
+					id: '1',
 					defaultSource: { imageUrl: testUrl },
 					credit: testCredit,
 					caption: testCaption,
@@ -166,6 +169,7 @@ describe('LightboxMedia', () => {
 			<Demo
 				type='image'
 				media={{
+					id: '1',
 					defaultSource: { imageUrl: '' },
 				}}
 			/>,

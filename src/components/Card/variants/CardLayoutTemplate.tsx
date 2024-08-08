@@ -155,6 +155,7 @@ const CardLayoutTemplate = forwardRef<
 				<SlideMedia
 					className={styles['card-img-cont']}
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},

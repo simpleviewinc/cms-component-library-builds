@@ -25,6 +25,7 @@ const Template: StoryFn<typeof MapPlaceholderComponent> = (
 export const MapPlaceholder = Template.bind({});
 MapPlaceholder.args = {
 	placeholderImage: {
+		id: 'placeholder',
 		altText: 'Map Placeholder',
 		defaultSource: {
 			imageUrl:

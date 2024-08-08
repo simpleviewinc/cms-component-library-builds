@@ -7,7 +7,7 @@ import {
 } from '../../../types/shared';
 import SlideMedia from '../../SlideMedia';
 import DateComponent from '../../Date';
-import { Text } from '../../Text';
+import { Text, TextStyleVariants } from '../../Text';
 import { WrapLink } from '../../Link';
 import styles from '../ImageTidbit.module.css';
 
@@ -21,9 +21,9 @@ export type ImageTidbitLayoutTemplateProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * Determines the the size of the ImageTidbit.
+	 * Determines the size of the title, which will be larger for nav items
 	 */
-	sizeVariant?: 'sm' | 'md';
+	titleSize?: keyof typeof TextStyleVariants;
 	/**
 	 * An option for the Default slide variant to hide or display the photo credit.
 	 */
@@ -38,7 +38,7 @@ const ImageTidbitLayoutTemplate = forwardRef<
 	{
 		data,
 		heading = 2,
-		sizeVariant = 'sm',
+		titleSize = 'textLg',
 		children,
 		className = '',
 		...otherProps
@@ -46,16 +46,9 @@ const ImageTidbitLayoutTemplate = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'image-tidbit',
-			sizeVariant,
-			...className.trim().split(' '),
-		],
+		classes: ['image-tidbit', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-
-	const eventImageAspectRatio: [number, number] =
-		sizeVariant === 'sm' ? [100, 64] : [125, 87];
 
 	return (
 		<article
@@ -71,11 +64,7 @@ const ImageTidbitLayoutTemplate = forwardRef<
 					<Text
 						className={styles.title}
 						as={`h${heading}`}
-						variant={
-							sizeVariant === 'sm'
-								? 'textLg'
-								: 'displayXs'
-						}
+						variant={titleSize}
 						weight='semibold'
 					>
 						{data.title}
@@ -87,20 +76,18 @@ const ImageTidbitLayoutTemplate = forwardRef<
 				{data.nextDate && (
 					<DateComponent
 						className={styles['date-sticker']}
-						sizeVariant={sizeVariant}
 						variant='stickerHorizontal'
 						date={data.nextDate}
 					/>
 				)}
 				<SlideMedia
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},
 					}}
-					aspectRatio={
-						data.nextDate ? eventImageAspectRatio : [1, 1]
-					}
+					aspectRatio={[1, 1]}
 					type={data.asset.type}
 					favBtnPadding={8}
 					hasTripBuilder={data.hasTripBuilder}

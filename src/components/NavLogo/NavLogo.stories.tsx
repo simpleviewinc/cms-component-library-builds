@@ -17,12 +17,14 @@ export const Standard = Template.bind({});
 Standard.args = {
 	link: { url: '/', target: '_self' },
 	asset: {
+		id: 'logo',
 		defaultSource: {
 			imageUrl:
 				'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
 		},
 		altText: 'Simpleview Logo',
 		loading: 'eager',
+		credit: 'Simpleview',
 	},
 };
 

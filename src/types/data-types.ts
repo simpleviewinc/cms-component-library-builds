@@ -42,6 +42,7 @@ export type RatingType = {
 };
 
 export type AssetType = {
+	_id: string;
 	type: 'image' | 'video';
 	thumbnail: string;
 	videourl?: string;
@@ -129,4 +130,23 @@ export type DataType = {
 	media?: ImageType[];
 	booking?: BookingType;
 	amenities?: AmenitiesType[];
+};
+
+export type SocialMediaLinkType = {
+	/**
+	 * Name of the social media site, e.g. "Facebook" or "Instagram"
+	 */
+	social_network: string;
+	/**
+	 * Unique ID
+	 */
+	id: string;
+	/**
+	 * Link to the social media site
+	 */
+	link: LinkAsset;
+	/**
+	 * Social media brand logo or icon
+	 */
+	icon: IconType;
 };
