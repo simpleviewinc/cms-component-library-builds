@@ -141,6 +141,9 @@ export * from './NavCallsToAction';
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
 
+export { default as NavMenuButton } from './NavMenuButton';
+export * from './NavMenuButton';
+
 export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 
