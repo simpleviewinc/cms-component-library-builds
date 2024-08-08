@@ -14,17 +14,11 @@ type PopoverArgs = {
 	dismiss?: 'manual' | 'auto';
 };
 
-async function wait(amount = 20) {
-	return new Promise((resolve) => {
-		setTimeout(resolve, amount);
-	});
-}
-
-export default function usePopover<T, K>({
+export default function usePopover<K, T>({
 	position = 'bottom',
 	gap = 5,
 	dismiss = 'manual',
-}: PopoverArgs = {}): any {
+}: PopoverArgs = {}): [HTMLAttributes<K>, HTMLAttributes<T>, string] {
 	const triggerRef = useRef<HTMLElement>(null);
 	const wrapperRef = useRef<HTMLDivElement>(null);
 	const role: AriaAttributes['aria-haspopup'] = 'dialog';
@@ -33,36 +27,47 @@ export default function usePopover<T, K>({
 	const [isOpen, setToggle] = useState(false);
 	const [anchor, setAnchor] = useState<CSSProperties>({});
 
-	async function setPopoverPosition(trigger: any, wrapper: any) {
-		await wait(50);
+	function setPopoverPosition(
+		trigger: React.RefObject<HTMLElement>,
+		wrapper: React.RefObject<HTMLElement>,
+		gapSpace: number,
+	): CSSProperties {
 		const tr = trigger?.current?.getBoundingClientRect();
 		const wr = wrapper?.current?.getBoundingClientRect();
 		const scroll = window.scrollY;
 
+		if (!tr || !wr) {
+			return {};
+		}
+
 		let cssSettings = {};
 		if (position === 'top') {
 			cssSettings = {
-				insetBlockStart: tr.y - wr.height - gap + scroll,
+				insetBlockStart: tr.y - wr.height - gapSpace + scroll,
 				insetInlineStart: tr.left - wr.width / 2 + tr.width / 2,
 			};
 		} else if (position === 'bottom') {
 			cssSettings = {
-				insetBlockStart: tr.bottom + gap + scroll,
+				insetBlockStart: tr.bottom + gapSpace + scroll,
 				insetInlineStart: tr.left - wr.width / 2 + tr.width / 2,
 			};
 		} else if (position === 'left') {
 			cssSettings = {
 				insetBlockStart:
 					tr.top - wr.height / 2 + tr.height / 2 + scroll,
-				insetInlineStart: tr.left - wr.width - gap,
+				insetInlineStart: tr.left - wr.width - gapSpace,
 			};
 		} else if (position === 'right') {
 			cssSettings = {
 				insetBlockStart:
 					tr.top - wr.height / 2 + tr.height / 2 + scroll,
-				insetInlineStart: tr.left + tr.width + gap,
+				insetInlineStart: tr.left + tr.width + gapSpace,
 			};
 		}
+
+		requestAnimationFrame(() => {
+			setPopoverPosition(trigger, wrapper, gap);
+		});
 		return cssSettings;
 	}
 
@@ -81,9 +86,10 @@ export default function usePopover<T, K>({
 		}
 		if (isOpen) {
 			(async () => {
-				const newPosition = await setPopoverPosition(
+				const newPosition = setPopoverPosition(
 					triggerRef,
 					wrapperRef,
+					gap,
 				);
 				setAnchor((prev) => ({
 					...prev,

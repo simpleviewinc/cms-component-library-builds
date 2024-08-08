@@ -1,6 +1,11 @@
 import { renderHook, render, screen } from '@testing-library/react';
-import React from 'react';
+import React, { AriaAttributes } from 'react';
 import usePopover from './usePopover';
+
+type HTMLDivPopover = HTMLElement & {
+	popover?: string;
+	role?: AriaAttributes['aria-haspopup'];
+};
 
 describe('usePopover', () => {
 	// should set the use ref
@@ -67,13 +72,13 @@ describe('usePopover', () => {
 			}),
 		);
 
-		const [popover] = result.current;
+		const [popover] = result.current as unknown as [HTMLDivPopover];
 
 		expect(popover.className).toEqual('popover');
 		expect(popover.role).toEqual('dialog');
-		expect(popover.style.position).toEqual('absolute');
-		expect(popover.style.opacity).toEqual(0);
-		expect(popover.popover).toEqual(dismiss);
+		expect(popover?.style?.position).toEqual('absolute');
+		expect(popover?.style?.opacity).toEqual(0);
+		expect(popover?.popover).toEqual(dismiss);
 	});
 
 	it('should return an id', () => {

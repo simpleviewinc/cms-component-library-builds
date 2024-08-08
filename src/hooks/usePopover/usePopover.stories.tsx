@@ -1,6 +1,7 @@
-import React, { HTMLAttributes } from 'react';
+import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
+import { SVComponentWithChildren } from '../../types/shared';
 
 export type DemoProps = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
@@ -27,10 +28,10 @@ const closeButtonStyle = {
 const description = `This is a hook that uses the Popover API to create
 a floating element that can be toggled by a button. You can set the position, gap, and dismiss behavior of the popover.`;
 
-// Extending the HTMLButtonElement with the popovertarget prop
-interface HTMLButtonPopover extends HTMLAttributes<HTMLButtonElement> {
-	popovertarget: string;
-}
+type HTMLButtonPopover = {
+	popovertarget?: string;
+} & SVComponentWithChildren &
+	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const Button: React.FC<HTMLButtonPopover> = ({ ...props }) => {
 	return <button {...props} />;
@@ -41,18 +42,17 @@ const Demo = ({
 	gap = 5,
 	dismiss = 'manual',
 }: DemoProps) => {
-	const [popover, trigger, id] = usePopover<
-		HTMLButtonPopover,
-		HTMLDivElement
-	>({
-		position,
-		gap,
-		dismiss,
-	});
+	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
+		{
+			position,
+			gap,
+			dismiss,
+		},
+	);
 
 	const [popover2, trigger2, id2] = usePopover<
-		HTMLButtonPopover,
-		HTMLDivElement
+		HTMLElement,
+		HTMLElement
 	>({
 		position,
 		gap,
@@ -78,13 +78,7 @@ const Demo = ({
 					}}
 				>
 					<Button
-						style={{
-							display: 'block',
-							borderRadius: '4px',
-							marginInlineStart: 'auto',
-							minWidth: '30px',
-							height: '30px',
-						}}
+						style={closeButtonStyle}
 						popovertarget={id}
 					>
 						X
@@ -134,11 +128,19 @@ export default meta;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});
-Default.args = {
-	gap: 10,
-};
 Default.argTypes = {
+	gap: {
+		description: 'The gap between the popover and the trigger.',
+		control: 'number',
+		defaultValue: 5,
+		table: {
+			type: { summary: 'number' },
+			defaultValue: { summary: 5 },
+		},
+	},
 	position: {
+		description:
+			'The position of the popover relative to the trigger.',
 		control: 'select',
 		options: ['top', 'bottom', 'left', 'right'],
 		table: {
@@ -147,6 +149,7 @@ Default.argTypes = {
 		},
 	},
 	dismiss: {
+		description: 'The dismiss behavior of the popover.',
 		control: 'select',
 		options: ['manual', 'auto'],
 		table: {
