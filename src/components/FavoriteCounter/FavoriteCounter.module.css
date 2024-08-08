@@ -1,0 +1,32 @@
+:where(.favorite-counter) {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	min-height: var(--space-6);
+	min-width: var(--space-6);
+	text-decoration: none;
+}
+
+:where(.favorite-counter:focus-visible) {
+	background: none;
+	color: inherit;
+}
+
+:where(.favorite-counter .icon) {
+	color: var(--base-white);
+}
+
+:where(.favorite-counter .text) {
+	margin-top: 0.0625rem;
+	color: var(--brand-300);
+}
+
+@media (hover: hover) {
+	:where(.favorite-counter:hover, .favorite-counter:hover .text) {
+		--text-decoration-link: none;
+
+		text-decoration: none;
+	}
+}

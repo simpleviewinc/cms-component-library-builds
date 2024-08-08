@@ -1,0 +1,15 @@
+:where(.nav-calls-to-action) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-3) var(--space-5);
+	container-type: inline-size;
+	inline-size: 100%;
+	padding: var(--space-6);
+	color: var(--nav-cta-color-override, var(--base-white));
+	background-color: var(
+		--nav-cta-background-override,
+		var(--brand-700)
+	);
+}

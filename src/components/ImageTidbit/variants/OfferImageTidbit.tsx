@@ -5,13 +5,14 @@ import ImageTidbitLayoutTemplate, {
 import { getClasses } from '../../../lib/componentLib';
 import OfferDateValid from '../../OfferDateValid/OfferDateValid';
 import { WrapLink } from '../../Link';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const OfferImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function OfferImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -24,7 +25,6 @@ const OfferImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
@@ -40,11 +40,13 @@ const OfferImageTidbit = forwardRef<
 							: undefined
 					}
 				>
-					<p
+					<Text
 						className={`${styles['meta-text']} ${styles.venue}`}
+						variant='textSm'
+						weight='medium'
 					>
 						{data.listings[0].title}
-					</p>
+					</Text>
 				</WrapLink>
 			)}
 			{(data.startDate || !!data.endDate) && (
