@@ -179,6 +179,9 @@ export * from './SlideMedia';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
+export { default as SocialIcons } from './SocialIcons';
+export * from './SocialIcons';
+
 export { default as Sticker } from './Sticker';
 export * from './Sticker';
 

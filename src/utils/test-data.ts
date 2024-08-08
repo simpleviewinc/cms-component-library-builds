@@ -1,4 +1,8 @@
-import { DataType, CategoryMap } from '../types/data-types';
+import {
+	DataType,
+	CategoryMap,
+	SocialMediaLinkType,
+} from '../types/data-types';
 import { WeatherAPIResponse } from '../types/weather';
 
 export const listingsCategoryMap: CategoryMap = {
@@ -790,3 +794,78 @@ export const weather: WeatherAPIResponse = {
 		],
 	},
 };
+
+export const socialMedia: SocialMediaLinkType[] = [
+	{
+		social_network: 'facebook',
+		id: 'facebook-test-123',
+		link: {
+			url: 'https://www.facebook.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'facebook-f',
+			appearance: 'brands',
+		},
+	},
+	{
+		social_network: 'x',
+		id: 'x-test-123',
+		link: {
+			url: 'https://www.x.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'x-twitter',
+			appearance: 'brands',
+		},
+	},
+	{
+		social_network: 'youtube',
+		id: 'youtube-test-123',
+		link: {
+			url: 'https://www.youtube.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'youtube',
+			appearance: 'brands',
+		},
+	},
+	{
+		social_network: 'instagram',
+		id: 'instagram-test-123',
+		link: {
+			url: 'https://www.instagram.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'instagram',
+			appearance: 'brands',
+		},
+	},
+	{
+		social_network: 'tiktok',
+		id: 'tiktok-test-123',
+		link: {
+			url: 'https://www.tiktok.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'tiktok',
+			appearance: 'brands',
+		},
+	},
+	{
+		social_network: 'snapchat',
+		id: 'snapchat-test-123',
+		link: {
+			url: 'https://www.snapchat.com/',
+			target: '_blank',
+		},
+		icon: {
+			name: 'snapchat',
+			appearance: 'brands',
+		},
+	},
+];
