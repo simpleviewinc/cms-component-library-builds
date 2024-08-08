@@ -42,7 +42,7 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							>
 								<Text
 									className={styles.venue}
-									variant='textSm'
+									variant='textXs'
 									weight='medium'
 								>
 									{data.venue.title}
@@ -52,7 +52,7 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{(!!data.startDate || !!data.endDate) && (
 							<Text
 								className={styles['date-range']}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 							>
 								<DateRange
