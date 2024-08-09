@@ -4,7 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Rows from './Rows';
 import * as testData from '../../utils/test-data';
-import type { ComponentType } from './types';
+import type { RowComponentType } from './types';
 
 expect.extend(toHaveNoViolations);
 
@@ -72,7 +72,7 @@ describe('Rows', () => {
 
 	// test that each componentType renders, using a loop
 	it('should render each componentType', async () => {
-		const componentTypes: ComponentType[] = [
+		const componentTypes: RowComponentType[] = [
 			'card',
 			'cover',
 			'tidbit',
@@ -97,7 +97,9 @@ describe('Rows', () => {
 						listingsCategoryMap={
 							testData.listingsCategoryMap
 						}
-						componentType={componentType as ComponentType}
+						componentType={
+							componentType as RowComponentType
+						}
 						rowTitle='Row Title'
 						rowLink={{
 							to: {

@@ -7,7 +7,10 @@
 }
 
 @container ImageTidbitRow (min-width: 37.5rem) {
-	:where(.imageTidbit.slide-count-2 .row-wrapper, .imageTidbit.slide-count-3 .row-wrapper) {
+	:where(
+			.imageTidbit.slide-count-2 .row-wrapper,
+			.imageTidbit.slide-count-3 .row-wrapper
+		) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 	}
 }

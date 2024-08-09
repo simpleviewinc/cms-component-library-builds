@@ -7,7 +7,10 @@
 }
 
 @container PostcardRow (min-width: 37.5rem) {
-	:where(.postcard.slide-count-2 .row-wrapper, .postcard.slide-count-3 .row-wrapper) {
+	:where(
+			.postcard.slide-count-2 .row-wrapper,
+			.postcard.slide-count-3 .row-wrapper
+		) {
 		--rows-columns-override: repeat(2, minmax(0, 1fr));
 	}
 }

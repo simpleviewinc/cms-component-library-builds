@@ -1,6 +1,6 @@
-import type { ComponentType } from './types';
+import type { RowComponentType } from './types';
 
-const loadStyles = async (type: ComponentType) => {
+const loadStyles = async (type: RowComponentType) => {
 	let module;
 	switch (type) {
 		case 'card':

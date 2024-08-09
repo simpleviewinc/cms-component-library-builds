@@ -1,10 +1,10 @@
-export type ComponentType =
+export type RowComponentType =
 	| 'card'
 	| 'cover'
 	| 'tidbit'
 	| 'tile'
 	| 'iconTile'
 	| 'postcard'
-	| 'imageTidbit'
-	| 'iconTidbit'
-	| 'dateTidbit';
+	| 'imageTidbit';
+// | 'iconTidbit'
+// | 'dateTidbit';

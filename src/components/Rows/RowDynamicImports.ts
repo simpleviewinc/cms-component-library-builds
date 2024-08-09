@@ -1,7 +1,7 @@
 import { lazy } from 'react';
-import type { ComponentType } from './types';
+import type { RowComponentType } from './types';
 
-const loadRowComponent = (type: ComponentType) => {
+const loadRowComponent = (type: RowComponentType) => {
 	switch (type) {
 		case 'card':
 			return lazy(() => import('../Card'));

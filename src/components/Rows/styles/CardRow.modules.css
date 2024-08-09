@@ -7,7 +7,10 @@
 }
 
 @container CardRow (min-width: 37.5rem) {
-	:where(.card.slide-count-3 .row-wrapper, .card.slide-count-5 .row-wrapper) {
+	:where(
+			.card.slide-count-3 .row-wrapper,
+			.card.slide-count-5 .row-wrapper
+		) {
 		--rows-columns-override: repeat(3, minmax(0, 1fr));
 	}
 

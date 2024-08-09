@@ -23,7 +23,11 @@
 	grid-column: span 4;
 }
 
-:where(.tile.slide-count-5 .row-wrapper article:nth-child(n + 4):nth-child(-n + 5)) {
+:where(
+		.tile.slide-count-5
+			.row-wrapper
+			article:nth-child(n + 4):nth-child(-n + 5)
+	) {
 	grid-row-start: 2;
 	grid-column: span 6;
 }
@@ -31,7 +35,7 @@
 :where(.tile.slide-count-6) {
 	--rows-columns-override: repeat(3, 1fr);
 	--rows-rows-override: repeat(3, 1fr);
-} 
+}
 
 :where(.tile.slide-count-7) {
 	--rows-columns-override: repeat(12, 1fr);
@@ -43,18 +47,30 @@
 	grid-column: span 4;
 }
 
-:where(.tile.slide-count-7 .row-wrapper article:nth-child(n + 4):nth-child(-n + 5)) {
+:where(
+		.tile.slide-count-7
+			.row-wrapper
+			article:nth-child(n + 4):nth-child(-n + 5)
+	) {
 	grid-row-start: 2;
 	grid-column: span 6;
 }
 
-:where(.tile.slide-count-7 .row-wrapper article:nth-child(n + 6):nth-child(-n + 7)) {
+:where(
+		.tile.slide-count-7
+			.row-wrapper
+			article:nth-child(n + 6):nth-child(-n + 7)
+	) {
 	grid-row-start: 3;
 	grid-column: span 6;
 }
 
 @container TileRow (min-width: 37.5rem) {
-	:where(.tile.slide-count-3 .row-wrapper, .tile.slide-count-4 .row-wrapper, .tile.slide-count-5 .row-wrapper) {	
+	:where(
+			.tile.slide-count-3 .row-wrapper,
+			.tile.slide-count-4 .row-wrapper,
+			.tile.slide-count-5 .row-wrapper
+		) {
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
 	}
@@ -67,7 +83,7 @@
 	:where(.tile.slide-count-6 .row-wrapper) {
 		--rows-columns-override: repeat(3, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
-	} 
+	}
 
 	:where(.tile.slide-count-7 article:nth-child(-n + 4)) {
 		grid-row-start: 1;
@@ -87,7 +103,7 @@
 	:where(.tile.slide-count-6 .row-wrapper) {
 		--rows-columns-override: repeat(auto-fit, minmax(0, 1fr));
 		--rows-rows-override: 1fr;
-	} 
+	}
 
 	:where(.tile.slide-count-7 .row-wrapper) {
 		--rows-rows-override: 1fr;

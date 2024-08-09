@@ -16,7 +16,7 @@ import { CardProps } from '../Card';
 import { CoverProps } from '../Cover';
 import { TidbitProps } from '../Tidbit';
 import { TileProps } from '../Tile';
-import type { ComponentType } from './types';
+import type { RowComponentType } from './types';
 import { IconTileProps } from '../IconTile';
 import { PostcardProps } from '../Postcard';
 import { ImageTidbitProps } from '../ImageTidbit';
@@ -64,7 +64,7 @@ export type RowsProps = {
 	/**
 	 * The type of component to render
 	 */
-	componentType: ComponentType;
+	componentType: RowComponentType;
 } & SVComponent &
 	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
 	Optional<CoverProps, 'data'> &
@@ -123,14 +123,20 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		};
 	}, [componentType]);
 
-	if (dataArray.length === 0) {
-		return null;
-	}
-
 	const filteredData = dataArray.slice(
 		0,
 		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
 	);
+
+	const Component = loadRowComponent(componentType);
+
+	if (
+		!Component ||
+		filteredData.length === 0 ||
+		dataArray.length === 0
+	) {
+		return <div />;
+	}
 
 	const classes = getClasses({
 		classes: [
@@ -144,19 +150,6 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 			: [styles],
 	});
 
-	const Component = loadRowComponent(componentType);
-	// const filteredProps = useFilteredProps(
-	// 	{
-	// 		sizeVariant,
-	// 		hidePhotoCredit,
-	// 		hidePhotoCreditIcon,
-	// 	},
-	// 	componentType,
-	// );
-
-	if (!Component) {
-		return <div />;
-	}
 	if (process.env.NODE_ENV !== 'production') {
 		if (!Component) {
 			// eslint-disable-next-line no-console
@@ -175,6 +168,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	const rowWrapperClasses = [
 		styles['row-wrapper'],
 		additionalStyles?.['row-wrapper'],
+		styles['container-wrapper'],
 	];
 
 	return (

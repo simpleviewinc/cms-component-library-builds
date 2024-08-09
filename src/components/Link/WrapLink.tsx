@@ -19,10 +19,12 @@ export type WrapLinkProps = {
 const WrapLink = forwardRef<
 	HTMLSpanElement | HTMLAnchorElement,
 	WrapLinkProps
->(function WrapLink(
-	{ children, link = undefined, className = '', ...args },
-	ref,
-) {
+>(function WrapLink({
+	children,
+	link = undefined,
+	className = '',
+	...args
+}) {
 	const ariaLabel = args?.['aria-label'];
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
