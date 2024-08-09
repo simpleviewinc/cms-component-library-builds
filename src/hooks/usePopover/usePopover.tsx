@@ -8,8 +8,9 @@ import {
 	HTMLAttributes,
 } from 'react';
 
-type PopoverArgs = {
+export type PopoverArgs = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
+	alignment?: 'start' | 'center' | 'end';
 	gap?: number;
 	dismiss?: 'manual' | 'auto';
 };
@@ -17,6 +18,7 @@ type PopoverArgs = {
 export default function usePopover<K, T>({
 	position = 'bottom',
 	gap = 5,
+	alignment = 'center',
 	dismiss = 'manual',
 }: PopoverArgs = {}): [HTMLAttributes<K>, HTMLAttributes<T>, string] {
 	const triggerRef = useRef<HTMLElement>(null);
@@ -40,27 +42,41 @@ export default function usePopover<K, T>({
 			return {};
 		}
 
+		const alignPositions = {
+			start: {
+				horizontal: tr.left,
+				vertical: tr.top,
+			},
+			center: {
+				horizontal: tr.left - wr.width / 2 + tr.width / 2,
+				vertical:
+					tr.top - wr.height / 2 + tr.height / 2 + scroll,
+			},
+			end: {
+				horizontal: tr.left + tr.width,
+				vertical: tr.top + tr.height,
+			},
+		};
+
 		let cssSettings = {};
 		if (position === 'top') {
 			cssSettings = {
 				insetBlockStart: tr.y - wr.height - gapSpace + scroll,
-				insetInlineStart: tr.left - wr.width / 2 + tr.width / 2,
+				insetInlineStart: alignPositions[alignment].horizontal,
 			};
 		} else if (position === 'bottom') {
 			cssSettings = {
 				insetBlockStart: tr.bottom + gapSpace + scroll,
-				insetInlineStart: tr.left - wr.width / 2 + tr.width / 2,
+				insetInlineStart: alignPositions[alignment].horizontal,
 			};
 		} else if (position === 'left') {
 			cssSettings = {
-				insetBlockStart:
-					tr.top - wr.height / 2 + tr.height / 2 + scroll,
+				insetBlockStart: alignPositions[alignment].vertical,
 				insetInlineStart: tr.left - wr.width - gapSpace,
 			};
 		} else if (position === 'right') {
 			cssSettings = {
-				insetBlockStart:
-					tr.top - wr.height / 2 + tr.height / 2 + scroll,
+				insetBlockStart: alignPositions[alignment].vertical,
 				insetInlineStart: tr.left + tr.width + gapSpace,
 			};
 		}
@@ -103,7 +119,7 @@ export default function usePopover<K, T>({
 				opacity: 0,
 			}));
 		}
-	}, [position, isOpen, gap]);
+	}, [position, isOpen, gap, alignment]);
 
 	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,

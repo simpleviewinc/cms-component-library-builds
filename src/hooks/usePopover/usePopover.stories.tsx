@@ -2,12 +2,7 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import usePopover from './usePopover';
 import { SVComponentWithChildren } from '../../types/shared';
-
-export type DemoProps = {
-	position?: 'top' | 'bottom' | 'left' | 'right';
-	gap?: number;
-	dismiss?: 'manual' | 'auto';
-};
+import type { PopoverArgs } from './usePopover';
 
 const popOverStyles = {
 	width: '200px',
@@ -39,14 +34,16 @@ const Button: React.FC<HTMLButtonPopover> = ({ ...props }) => {
 
 const Demo = ({
 	position = 'bottom',
+	alignment = 'center',
 	gap = 5,
 	dismiss = 'manual',
-}: DemoProps) => {
+}: PopoverArgs) => {
 	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
 		{
 			position,
 			gap,
 			dismiss,
+			alignment,
 		},
 	);
 
@@ -146,6 +143,16 @@ Default.argTypes = {
 		table: {
 			type: { summary: 'select' },
 			defaultValue: { summary: 'bottom' },
+		},
+	},
+	alignment: {
+		description:
+			'The alignment of the popover relative to the trigger.',
+		control: 'select',
+		options: ['start', 'center', 'end'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'center' },
 		},
 	},
 	dismiss: {
