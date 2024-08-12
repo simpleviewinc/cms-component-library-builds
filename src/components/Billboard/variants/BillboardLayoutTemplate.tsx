@@ -180,7 +180,7 @@ export const BillboardSlide = forwardRef<
 						descriptionRender}
 				</div>
 
-				{!!data.link && !hideButtonLink && (
+				{!!data.link && !!data.link.url && !hideButtonLink && (
 					<Link
 						to={data.link}
 						size='medium'
