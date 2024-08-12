@@ -809,7 +809,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 		},
 	},
 	{
-		social_network: 'x',
+		social_network: 'x-twitter',
 		id: 'x-test-123',
 		link: {
 			url: 'https://www.x.com/',
