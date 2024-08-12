@@ -82,7 +82,7 @@ const SocialIcon = forwardRef<
 		// handle edge cases where only name is passed.
 		if (customIcon.widthType === undefined) {
 			dispayedIcon.widthType = 'fixed';
-		};
+		}
 		if (customIcon.appearance === undefined) {
 			dispayedIcon.appearance = 'brands';
 		}

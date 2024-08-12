@@ -45,7 +45,9 @@ const Template: StoryFn<SocialIconContainerStoryArgs> = (
 				} as React.CSSProperties
 			}
 		>
-			<SocialIconContainer {...rest}>{children}</SocialIconContainer>
+			<SocialIconContainer {...rest}>
+				{children}
+			</SocialIconContainer>
 		</div>
 	);
 };

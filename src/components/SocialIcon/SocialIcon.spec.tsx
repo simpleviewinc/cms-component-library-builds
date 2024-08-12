@@ -33,8 +33,14 @@ describe('SocialIcons', () => {
 			/>,
 		);
 		const socialIcon = screen.getByTestId('social-icon');
-		const iconClassName = SocialTypes[socialMedia[0].social_network as keyof typeof SocialTypes];
-		const icon = socialIcon.querySelector(`[data-icon=${iconClassName}]`);
+		const iconClassName =
+			SocialTypes[
+				socialMedia[0]
+					.social_network as keyof typeof SocialTypes
+			];
+		const icon = socialIcon.querySelector(
+			`[data-icon=${iconClassName}]`,
+		);
 
 		expect(icon).toBeInTheDocument();
 	});
@@ -68,7 +74,10 @@ describe('SocialIcons', () => {
 		const socialIcon = screen.getByTestId('social-icon');
 
 		expect(socialIcon).toBeInTheDocument();
-		expect(socialIcon).toHaveAttribute('href', socialMedia[0].link.url);
+		expect(socialIcon).toHaveAttribute(
+			'href',
+			socialMedia[0].link.url,
+		);
 	});
 
 	it('should not have any testable a11y violations', async () => {
