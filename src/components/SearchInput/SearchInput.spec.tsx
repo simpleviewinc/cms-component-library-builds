@@ -1,6 +1,7 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import SearchInput from './SearchInput';
 
@@ -69,6 +70,46 @@ describe('SearchInput', () => {
 		const input = screen.getByText('Test Input');
 
 		expect(input).toHaveClass('sr-only');
+	});
+
+	it('should apply an initial value to the input if one is passed in', () => {
+		render(
+			<SearchInput
+				label='Test Input'
+				name='test-input'
+				value='test value'
+				data-testid='test-input'
+			/>,
+		);
+		const input = screen.getByTestId(
+			'test-input',
+		) as HTMLInputElement;
+
+		expect(input.value === 'test value').toBeTruthy();
+	});
+
+	it('should clear the input when the cancel button is clicked', async () => {
+		const user = userEvent.setup();
+		render(
+			<SearchInput
+				label='Test Input'
+				name='test-input'
+				value='test value'
+				data-testid='test-input'
+			/>,
+		);
+		const input = screen.getByTestId(
+			'test-input',
+		) as HTMLInputElement;
+		const cancelButton = screen.getByLabelText(
+			'clear search input',
+		);
+
+		await user.click(cancelButton);
+
+		await waitFor(() => {
+			expect(input.value === '').toBeTruthy();
+		});
 	});
 
 	it('should not have any testable a11y violations', async () => {

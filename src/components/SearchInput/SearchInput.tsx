@@ -1,10 +1,9 @@
-import React, { forwardRef } from 'react';
-
+import React, { forwardRef, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './SearchInput.module.css';
 import Icon from '../Icon';
+import styles from './SearchInput.module.css';
 
 export type SearchInputProps = {
 	/**
@@ -50,10 +49,14 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			placeholder,
 			labelHidden = false,
 			className = '',
-			...args
+			value: argsValue = undefined,
+			...otherProps
 		},
 		ref,
 	) {
+		const [inputValue, setInputValue] = useState<string>(
+			argsValue ? String(argsValue) : '',
+		);
 		const classes = getClasses({
 			classes: ['search-input', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -76,6 +79,24 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
 		const NAME = name || `input-${Math.random()}`;
 		const ID = id || NAME;
+
+		function handleInput(event: React.FormEvent<HTMLInputElement>) {
+			const { target } = event;
+
+			if (!target) return;
+
+			setInputValue((target as HTMLInputElement).value);
+		}
+
+		function handleClearInput() {
+			setInputValue('');
+
+			if (!ref) return;
+
+			(
+				ref as React.MutableRefObject<HTMLInputElement>
+			).current.focus();
+		}
 
 		return (
 			<ErrorBoundary name='SearchInput'>
@@ -104,8 +125,28 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							placeholder={placeholder}
 							id={ID}
 							name={NAME}
-							{...args}
+							value={inputValue}
+							onInput={handleInput}
+							{...otherProps}
 						/>
+						<button
+							className={`${styles['cancel-button']}${
+								inputValue.length
+									? ` ${styles.active}`
+									: ''
+							}`}
+							type='button'
+							aria-label='clear search input'
+							aria-controls={ID}
+							onClick={handleClearInput}
+						>
+							<Icon
+								name='xmark'
+								appearance='regular'
+								iconSize='lg'
+								aria-hidden='true'
+							/>
+						</button>
 					</div>
 					{!!hint && (
 						<span

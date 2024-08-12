@@ -1,0 +1,62 @@
+/*----- general -----*/
+
+:where(.social-icons) {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 30px;
+	container-type: inline-size;
+	inline-size: 100%;
+	padding-block: var(--space-5);
+	padding-inline: var(--space-6);
+}
+
+:where(.social-icons .title) {
+	color: var(--social-icon-title-color-override, var(--base-white));
+}
+
+:where(.social-icons .list, .social-icons .item) {
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+:where(.social-icons .list) {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	flex: 1 0 0;
+	gap: var(--space-5);
+	list-style: none;
+}
+
+:where(.social-icons .item) {
+	flex-shrink: 0;
+}
+
+:where(.social-icons .link) {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--space-8);
+	aspect-ratio: 1;
+	padding: 0;
+	margin: 0;
+	text-decoration: none;
+	text-align: center;
+	color: var(--social-icon-color-override, var(--base-white));
+}
+
+/*----- media queries -----*/
+
+@container (min-width: 37.5em) {
+	:where(.social-icons .list) {
+		justify-content: center;
+	}
+
+	:where(.social-icons:has(.title) .list) {
+		justify-content: space-between;
+	}
+}
