@@ -12,40 +12,83 @@ const Template: StoryFn<typeof ButtonGroup> = (
 	args: ButtonGroupProps,
 ) => {
 	return (
-		<ButtonGroup {...args}>
-			<Button
-				buttonType='button'
-				endIcon={{
-					appearance: 'regular',
-					name: 'angle-right',
-				}}
-				label='This is a label'
-				size='medium'
-				startIcon={{
-					appearance: 'solid',
-					name: 'dinosaur',
-				}}
-				variant='primary'
-			>
-				Button 1
-			</Button>
-			<Button
-				buttonType='button'
-				endIcon={{
-					appearance: 'regular',
-					name: 'angle-right',
-				}}
-				label='This is a label'
-				size='medium'
-				startIcon={{
-					appearance: 'solid',
-					name: 'dinosaur',
-				}}
-				variant='primary'
-			>
-				Button 2
-			</Button>
-		</ButtonGroup>
+		<section
+			style={{
+				display: 'flex',
+				flexDirection: 'column',
+				gap: '2rem',
+			}}
+		>
+			<div>
+				<ButtonGroup {...args}>
+					<Button
+						buttonType='button'
+						label='This is a label'
+						size='medium'
+						startIcon={{
+							appearance: 'solid',
+							name: 'dinosaur',
+						}}
+						variant='primary'
+					>
+						Button 1
+					</Button>
+					<Button
+						buttonType='button'
+						label='This is a label'
+						size='medium'
+						startIcon={{
+							appearance: 'solid',
+							name: 'dinosaur',
+						}}
+						variant='primary'
+					>
+						Button 2
+					</Button>
+				</ButtonGroup>
+			</div>
+			<div>
+				<ButtonGroup {...args}>
+					<Button
+						buttonType='button'
+						label='This is a label'
+						size='large'
+						startIcon={{
+							appearance: 'solid',
+							name: 'dinosaur',
+						}}
+						variant='primary'
+					>
+						Label
+					</Button>
+					<Button
+						buttonType='button'
+						label='This is a label'
+						size='large'
+						startIcon={{
+							appearance: 'solid',
+							name: 'dinosaur',
+						}}
+						variant='primary'
+					>
+						Aria Label
+					</Button>
+					<Button
+						disabled
+						buttonType='button'
+						label='This is a label'
+						size='large'
+						startIcon={{
+							appearance: 'solid',
+							name: 'dinosaur',
+						}}
+						variant='primary'
+					>
+						Disabled
+					</Button>
+				</ButtonGroup>
+			</div>
+		</section>
 	);
 };
 
