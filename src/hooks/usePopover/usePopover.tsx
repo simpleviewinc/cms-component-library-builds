@@ -14,6 +14,9 @@ export type PopoverArgs = {
 	gap?: number;
 	dismiss?: 'manual' | 'auto';
 };
+async function waitForAnimationFrame() {
+	return new Promise((resolve) => requestAnimationFrame(resolve));
+}
 
 export default function usePopover<K, T>({
 	position = 'bottom',
@@ -29,64 +32,6 @@ export default function usePopover<K, T>({
 	const [isOpen, setToggle] = useState(false);
 	const [anchor, setAnchor] = useState<CSSProperties>({});
 
-	function setPopoverPosition(
-		trigger: React.RefObject<HTMLElement>,
-		wrapper: React.RefObject<HTMLElement>,
-		gapSpace: number,
-	): CSSProperties {
-		const tr = trigger?.current?.getBoundingClientRect();
-		const wr = wrapper?.current?.getBoundingClientRect();
-		const scroll = window.scrollY;
-
-		if (!tr || !wr) {
-			return {};
-		}
-
-		const alignPositions = {
-			start: {
-				horizontal: tr.left,
-				vertical: tr.top,
-			},
-			center: {
-				horizontal: tr.left - wr.width / 2 + tr.width / 2,
-				vertical:
-					tr.top - wr.height / 2 + tr.height / 2 + scroll,
-			},
-			end: {
-				horizontal: tr.left + tr.width,
-				vertical: tr.top + tr.height,
-			},
-		};
-
-		let cssSettings = {};
-		if (position === 'top') {
-			cssSettings = {
-				insetBlockStart: tr.y - wr.height - gapSpace + scroll,
-				insetInlineStart: alignPositions[alignment].horizontal,
-			};
-		} else if (position === 'bottom') {
-			cssSettings = {
-				insetBlockStart: tr.bottom + gapSpace + scroll,
-				insetInlineStart: alignPositions[alignment].horizontal,
-			};
-		} else if (position === 'left') {
-			cssSettings = {
-				insetBlockStart: alignPositions[alignment].vertical,
-				insetInlineStart: tr.left - wr.width - gapSpace,
-			};
-		} else if (position === 'right') {
-			cssSettings = {
-				insetBlockStart: alignPositions[alignment].vertical,
-				insetInlineStart: tr.left + tr.width + gapSpace,
-			};
-		}
-
-		requestAnimationFrame(() => {
-			setPopoverPosition(trigger, wrapper, gap);
-		});
-		return cssSettings;
-	}
-
 	useEffect(() => {
 		if (!wrapperRef.current || !triggerRef.current) {
 			return;
@@ -100,9 +45,71 @@ export default function usePopover<K, T>({
 		if (!wrapperRef.current || !triggerRef.current) {
 			return;
 		}
+
+		async function setPopoverPosition(
+			trigger: React.RefObject<HTMLElement>,
+			wrapper: React.RefObject<HTMLElement>,
+			gapSpace: number,
+		): Promise<CSSProperties> {
+			await waitForAnimationFrame();
+
+			const tr = trigger?.current?.getBoundingClientRect();
+			const wr = wrapper?.current?.getBoundingClientRect();
+
+			const scroll = window.scrollY;
+
+			if (!tr || !wr) {
+				return {};
+			}
+
+			const alignPositions = {
+				start: {
+					horizontal: tr.left,
+					vertical: tr.top,
+				},
+				center: {
+					horizontal: tr.left - wr.width / 2 + tr.width / 2,
+					vertical:
+						tr.top - wr.height / 2 + tr.height / 2 + scroll,
+				},
+				end: {
+					horizontal: tr.right - wr.width,
+					vertical: tr.bottom - wr.height,
+				},
+			};
+
+			let cssSettings = {};
+			if (position === 'top') {
+				cssSettings = {
+					insetBlockStart:
+						tr.y - wr.height - gapSpace + scroll,
+					insetInlineStart:
+						alignPositions[alignment].horizontal,
+				};
+			} else if (position === 'bottom') {
+				cssSettings = {
+					insetBlockStart: tr.bottom + gapSpace + scroll,
+					insetInlineStart:
+						alignPositions[alignment].horizontal,
+				};
+			} else if (position === 'left') {
+				cssSettings = {
+					insetBlockStart: alignPositions[alignment].vertical,
+					insetInlineStart: tr.left - wr.width - gapSpace,
+				};
+			} else if (position === 'right') {
+				cssSettings = {
+					insetBlockStart: alignPositions[alignment].vertical,
+					insetInlineStart: tr.left + tr.width + gapSpace,
+				};
+			}
+
+			return cssSettings;
+		}
+
 		if (isOpen) {
 			(async () => {
-				const newPosition = setPopoverPosition(
+				const newPosition = await setPopoverPosition(
 					triggerRef,
 					wrapperRef,
 					gap,

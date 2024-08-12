@@ -54,6 +54,7 @@ const Demo = ({
 		position,
 		gap,
 		dismiss,
+		alignment,
 	});
 
 	return (
