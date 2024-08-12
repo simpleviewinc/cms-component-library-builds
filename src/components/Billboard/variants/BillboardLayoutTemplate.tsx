@@ -180,16 +180,19 @@ export const BillboardSlide = forwardRef<
 						descriptionRender}
 				</div>
 
-				{!!data.link && !!data.link.url && !hideButtonLink && (buttonText !== '') && (
-					<Link
-						to={data.link}
-						size='medium'
-						variant='primary'
-						className={styles['billboard-button']}
-					>
-						{buttonText}
-					</Link>
-				)}
+				{!!data.link &&
+					!!data.link.url &&
+					!hideButtonLink &&
+					buttonText !== '' && (
+						<Link
+							to={data.link}
+							size='medium'
+							variant='primary'
+							className={styles['billboard-button']}
+						>
+							{buttonText}
+						</Link>
+					)}
 			</div>
 
 			{imageRender}
