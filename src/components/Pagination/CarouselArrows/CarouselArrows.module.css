@@ -41,7 +41,7 @@
 		.carousel-arrows button[disabled],
 		.carousel-arrows button[aria-disabled='true']
 	) {
-	background-color: rgba(255, 255, 255, 0.4);
+	background-color: rgba(255, 255, 255, 0.5);
 	pointer-events: none;
 	cursor: default;
 }
@@ -52,6 +52,10 @@
 	) {
 	color: var(--base-black);
 	opacity: 0.4;
+}
+
+:where(.carousel-arrows.primary button):focus-visible {
+	outline-color: rgb(158,119, 237, 0.24);
 }
 
 /* outline */
@@ -86,18 +90,11 @@
 }
 
 :where(
-		.carousel-arrows.transparent button[disabled],
-		.carousel-arrows.transparent button[aria-disabled='true']
-	) {
-	background-color: rgb(255, 255, 255, 0.4);
-}
-
-:where(
 		.carousel-arrows.transparent button[disabled] svg,
 		.casoursel-arrows.transparent button[aria-disabled='true'] svg
 	) {
-	color: var(--gray-300);
-	opacity: 1;
+	color: var(--base-white);
+	opacity: 0.4;
 }
 
 @media (hover: hover) {
