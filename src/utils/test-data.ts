@@ -620,7 +620,7 @@ export const slide: DataType = {
 	},
 	icon: 'sprinkler',
 	subtitle: 'Subtitle',
-	ctaLabel: 'CTA Label'
+	ctaLabel: 'CTA Label',
 };
 
 export const mediaGallery: DataType = {
