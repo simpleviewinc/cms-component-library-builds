@@ -55,7 +55,7 @@
 }
 
 :where(.carousel-arrows.primary button):focus-visible {
-	outline-color: rgb(158,119, 237, 0.24);
+	outline-color: rgb(158, 119, 237, 0.24);
 }
 
 /* outline */
