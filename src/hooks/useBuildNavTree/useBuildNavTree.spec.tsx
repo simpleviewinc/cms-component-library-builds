@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
-import { NavTreeType } from '../../types/data-types';
-import { rawNavData } from '../../utils/test-data/NavTestData';
+import { NavTreeType } from '../../types/navigation/NavigationType';
+import { rawNavData } from '../../utils/test-data/navigation/NavTestData';
 import useBuildNavTree from './useBuildNavTree';
 
 const correctNavTreeResultForComparison = {

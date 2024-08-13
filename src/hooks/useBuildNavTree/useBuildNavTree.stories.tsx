@@ -1,7 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import useBuildNavTree, { BuildNavTreeArgs } from './useBuildNavTree';
-import { rawNavData } from '../../utils/test-data/NavTestData';
+import { rawNavData } from '../../utils/test-data/navigation/NavTestData';
 import { Text } from '../../components/Text';
 
 export const Demo: StoryFn<BuildNavTreeArgs> = ({

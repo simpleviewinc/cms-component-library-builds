@@ -1,4 +1,4 @@
-import { NavTreeType } from '../../types/data-types';
+import { NavTreeType } from '../../../types/navigation/NavigationType';
 
 export const rawNavData = {
 	docs: [

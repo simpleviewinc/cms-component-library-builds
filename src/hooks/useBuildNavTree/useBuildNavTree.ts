@@ -1,4 +1,7 @@
-import { NavItemResultType, NavTreeType } from '../../types/data-types';
+import {
+	NavItemResultType,
+	NavTreeType,
+} from '../../types/navigation/NavigationType';
 import { indexArray } from '../../lib/arrayLib';
 
 export type BuildNavTreeArgs = {
