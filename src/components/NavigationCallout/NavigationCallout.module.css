@@ -82,7 +82,8 @@
 }
 
 :where(.navigation-callout .read-more .arrow-icon) {
-	font-size: var_(--font-size-text-sm);
+	font-size: var(--font-size-text-sm);
+	margin-block-start: -2px;
 }
 
 @container navigation-callout (width >= 300px) {

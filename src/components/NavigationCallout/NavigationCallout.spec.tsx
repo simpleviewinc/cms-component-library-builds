@@ -62,7 +62,7 @@ describe('NavigationCallout', () => {
 				image={asset}
 			/>,
 		);
-		expect(screen.getByText(title)).toBeTruthy();
+		expect(screen.getByText(title)).toBeVisible();
 	});
 	it('should render the button', () => {
 		render(
@@ -74,7 +74,7 @@ describe('NavigationCallout', () => {
 				image={asset}
 			/>,
 		);
-		expect(screen.getByText('buttonLabel')).toBeTruthy();
+		expect(screen.getByText('buttonLabel')).toBeVisible();
 	});
 	it('should render the icon', () => {
 		const icon: React.FunctionComponentElement<typeof Icon> = (
@@ -96,7 +96,7 @@ describe('NavigationCallout', () => {
 				image={asset}
 			/>,
 		);
-		expect(screen.getByTestId('icon')).toBeTruthy();
+		expect(screen.getByTestId('icon')).toBeVisible();
 	});
 	it('should render the image', () => {
 		const altText = 'Some alt text';
@@ -127,6 +127,8 @@ describe('NavigationCallout', () => {
 				image={image}
 			/>,
 		);
-		expect(screen.getAllByAltText(altText)).toBeTruthy();
+		expect(
+			screen.getByRole('img', { name: altText }),
+		).toBeVisible();
 	});
 });

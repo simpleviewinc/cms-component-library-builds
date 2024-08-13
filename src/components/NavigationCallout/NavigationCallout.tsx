@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Image, { ImageType } from '../Image';
 import { Text } from '../Text';
@@ -9,6 +9,10 @@ import styles from './NavigationCallout.module.css';
 import Icon from '../Icon';
 
 export type NavigationCalloutProps = {
+	/**
+	 * Optional heading for the callout
+	 */
+	heading?: HeadingType;
 	/**
 	 * Title for the callout
 	 */
@@ -28,11 +32,7 @@ export type NavigationCalloutProps = {
 	/**
 	 * Icon for the callout
 	 */
-	icon: React.FunctionComponentElement<typeof Icon>;
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
+	icon: React.ReactNode;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -45,6 +45,7 @@ const NavigationCallout = forwardRef<
 >(function NavigationCallout(
 	{
 		className = '',
+		heading = 3,
 		title,
 		image,
 		buttonLabel,
@@ -59,42 +60,45 @@ const NavigationCallout = forwardRef<
 		cssModules: [styles],
 	});
 
-	const sanitizedArgs = { ...args };
-	delete sanitizedArgs['aria-label'];
-	const shouldRenderImage = buttonUrl && buttonLabel;
+	const shouldRenderButton = buttonUrl && buttonLabel;
 
 	return (
 		<ErrorBoundary name='NavigationCallout'>
 			<article
 				ref={ref}
 				className={classes}
-				{...sanitizedArgs}
+				{...args}
 			>
-				<div className={styles['img-cont']}>
-					<Image
-						id={image.id}
-						className={styles['image-slide']}
-						sources={image.sources}
-						defaultSource={image.defaultSource}
-						altText={image?.altText}
-						loading={image.loading}
-					/>
-				</div>
+				{image?.id && (
+					<div className={styles['img-cont']}>
+						<Image
+							id={image.id}
+							className={styles['image-slide']}
+							sources={image.sources}
+							defaultSource={image.defaultSource}
+							altText={image?.altText}
+							loading={image.loading}
+						/>
+					</div>
+				)}
 				<div className={styles.content}>
 					{icon && (
 						<div className={styles['icon-container']}>
 							{icon}
 						</div>
 					)}
-					<Text
-						as='h3'
-						variant='textLg'
-						weight='bold'
-						className={styles.title}
-					>
-						{title}
-					</Text>
-					{shouldRenderImage && (
+					{title && (
+						<Text
+							as={`h${heading}`}
+							variant='textLg'
+							weight='bold'
+							className={styles.title}
+						>
+							{title}
+						</Text>
+					)}
+
+					{shouldRenderButton && (
 						<Link
 							className={styles['read-more']}
 							to={{ url: buttonUrl }}

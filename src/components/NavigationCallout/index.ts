@@ -1,4 +1,2 @@
-import NavigationCallout from './NavigationCallout';
-
-export type { NavigationCalloutProps } from './NavigationCallout';
-export default NavigationCallout;
+export { default } from './NavigationCallout';
+export * from './NavigationCallout';
