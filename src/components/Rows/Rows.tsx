@@ -206,6 +206,9 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
 							<Component
+								className={
+									styles['component-container']
+								}
 								key={`${ID}-${datum.type}-${datum.recid}`}
 								listingsCategoryMap={
 									listingsCategoryMap
