@@ -7,6 +7,7 @@ import {
 	AriaAttributes,
 	HTMLAttributes,
 } from 'react';
+import { debounce } from 'lodash';
 
 export type PopoverArgs = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
@@ -37,14 +38,39 @@ export default function usePopover<K, T>({
 
 	const [isOpen, setToggle] = useState(false);
 	const [anchor, setAnchor] = useState<CSSProperties>({});
+	// Trigger state change from resize event
+	const [resize, setResize] = useState(false);
 
 	useEffect(() => {
 		if (!wrapperRef.current || !triggerRef.current) {
-			return;
+			return undefined;
 		}
-		wrapperRef.current?.addEventListener('beforetoggle', () => {
+
+		async function handleResize() {
+			if (wrapperRef?.current?.matches(':popover-open')) {
+				setResize((prev) => !prev);
+			}
+		}
+		function handleToggle() {
 			setToggle((prev) => !prev);
-		});
+		}
+
+		wrapperRef.current?.addEventListener(
+			'beforetoggle',
+			handleToggle,
+		);
+
+		const debounceResize = debounce(handleResize, 100);
+		['resize', 'orientationchange'].forEach((event) =>
+			window.addEventListener(event, debounceResize),
+		);
+
+		return () => {
+			window.removeEventListener('beforetoggle', handleToggle);
+			['resize', 'orientationchange'].forEach((event) =>
+				window.removeEventListener(event, debounceResize),
+			);
+		};
 	}, []);
 
 	useEffect(() => {
@@ -132,7 +158,7 @@ export default function usePopover<K, T>({
 				opacity: 0,
 			}));
 		}
-	}, [position, isOpen, gap, alignment]);
+	}, [position, isOpen, gap, alignment, resize]);
 
 	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,
