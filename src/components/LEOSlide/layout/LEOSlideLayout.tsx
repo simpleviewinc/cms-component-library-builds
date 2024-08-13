@@ -51,6 +51,8 @@ export type LEOSlideMapLayoutProps = {
 	onMapButtonClickHandler?: React.Dispatch<
 		React.SetStateAction<string>
 	>;
+	rateLabel?: string;
+	numberOfDeals?: number;
 } & LEOSlideLayoutProps;
 
 /**

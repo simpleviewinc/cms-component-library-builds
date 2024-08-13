@@ -40,6 +40,7 @@ describe('Lodging LEO Slide', () => {
 				data={listingData[3]}
 				assetFormat={assetFormat}
 				listingsCategoryMap={listingsCategoryMapping}
+				numberOfDeals={4}
 				data-testid='test-slide'
 			/>,
 		);
@@ -66,12 +67,20 @@ describe('Lodging LEO Slide', () => {
 						amenity.label &&
 						slide.textContent?.includes(amenity.label),
 				);
+		const hasBookingData =
+			listingData[3].booking_full?.suppliers?.[0]?.redirect_url &&
+			slide
+				.querySelector(`.${styles['booking-sticker-link']}`)
+				?.getAttribute('href') ===
+				listingData[3].booking_full.suppliers?.[0]
+					?.redirect_url;
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasSubcat).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasRating).toBeTruthy();
 		expect(hasFirstThreeAmenities).toBeTruthy();
+		expect(hasBookingData).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {

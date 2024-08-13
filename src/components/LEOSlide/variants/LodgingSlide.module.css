@@ -19,6 +19,54 @@
 	letter-spacing: var(--font-letterspacing-text-lg);
 }
 
+:where(.leo-slide-lodging .booking-content) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+:where(.leo-slide-lodging .booking-sticker-link) {
+	display: block;
+	order: 1;
+	margin-inline: calc(var(--content-padding-inline) * -1);
+}
+
+:where(.leo-slide-lodging .booking-sticker) {
+	--sticker-gap-override: 0.375rem;
+	--sticker-padding-block-override: var(--space-3);
+	--sticker-font-weight-override: var(--font-weight-medium);
+	--sticker-font-size-override: var(--font-size-text-sm);
+	--sticker-color-override: var(--success-950);
+	--sticker-background-color-override: var(--success-100);
+	--icon-font-size-override: var(--font-size-text-sm);
+
+	display: flex;
+}
+
+:where(.leo-slide-lodging .booking-sticker :global(.icon):first-child) {
+	color: var(--success-500);
+}
+
+:where(.leo-slide-lodging .booking-rates-wrapper) {
+	display: flex;
+	justify-content: space-between;
+	align-items: end;
+	padding-block-end: var(--space-5);
+}
+
+:where(.leo-slide-lodging .average) {
+	color: var(--gray-600);
+}
+
+@media (hover: hover) {
+	:where(.leo-slide-lodging .booking-sticker-link:hover) {
+		text-decoration: none;
+	}
+
+	:where(.leo-slide-lodging .booking-sticker-link:hover span) {
+		--text-decoration-link: none;
+	}
+}
+
 @media (min-width: 37.5em) {
 	:where(.leo-slide-lodging:not(:global(.sm))) {
 		--content-padding-block-override: unset;
@@ -47,7 +95,41 @@
 		display: none;
 	}
 
-	:where(.leo-slide-lodging:not(:global(.sm)) .avg) {
+	:where(.leo-slide-lodging:not(:global(.sm)) .booking-content) {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .booking-sticker-link) {
+		display: flex;
+		justify-content: center;
+		order: unset;
+		margin-inline: 0;
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .booking-sticker) {
+		--sticker-gap-override: var(--space-1);
+		--sticker-padding-block-override: var(--space-05);
+		--sticker-font-weight-override: var(--font-weight-semibold);
+		--sticker-font-size-override: var(--font-size-body-xs);
+		--icon-font-size-override: var(--font-size-text-tiny);
+
+		display: inline-flex;
+	}
+
+	:where(
+			.leo-slide-lodging:not(:global(.sm)) .booking-rates-wrapper
+		) {
+		flex-direction: column;
+		justify-content: center;
+		align-items: stretch;
+		gap: var(--space-2);
+		padding-block-end: 0;
+		text-align: center;
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .average) {
 		font-size: var(--font-size-text-xs);
 		line-height: var(--font-lineheight-text-xs);
 		letter-spacing: var(--font-letterspacing-text-xs);

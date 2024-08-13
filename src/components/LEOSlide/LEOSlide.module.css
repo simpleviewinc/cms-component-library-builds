@@ -47,6 +47,11 @@
 	letter-spacing: var(--font-letterspacing-text-lg);
 }
 
+:where(.leo-slide .flex-wrapper a:not(.slide-wraplink)) {
+	position: relative;
+	z-index: var(--layer-3);
+}
+
 :where(.leo-slide a.slide-wraplink)::before {
 	position: absolute;
 	content: '';
@@ -194,9 +199,9 @@
 	:where(.leo-slide:not(.sm) .content-right) {
 		display: flex;
 		flex-direction: row;
-		max-width: 144px;
-		padding-inline: 10px;
-		margin-block: 24px;
+		flex-basis: 9rem;
+		padding-inline: var(--space-5);
+		margin-block: var(--space-6);
 		border-left: 1px solid var(--gray-300);
 	}
 

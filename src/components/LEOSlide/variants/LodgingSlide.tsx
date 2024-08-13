@@ -7,8 +7,10 @@ import LEOSlideMapButton from './LEOSlideMapButton';
 import AmenityLabel from '../../AmenityLabel';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
-import slideStyles from '../LEOSlide.module.css';
 import { ListingType } from '../../../types/LEO/ListingType';
+import Sticker from '../../Sticker';
+import Link from '../../Link';
+import slideStyles from '../LEOSlide.module.css';
 import styles from './LodgingSlide.module.css';
 
 const LodgingSlide = forwardRef<
@@ -21,6 +23,8 @@ const LodgingSlide = forwardRef<
 		imageAspectRatio,
 		pageLayoutType,
 		onMapButtonClickHandler,
+		rateLabel,
+		numberOfDeals,
 		className = '',
 		...otherProps
 	},
@@ -35,15 +39,81 @@ const LodgingSlide = forwardRef<
 		cssModules: [styles],
 	});
 	const listingData = data as ListingType;
+	const bookDirectInfo = listingData.booking_full ? (
+		<div className={styles['booking-content']}>
+			{!!listingData.booking_full?.suppliers?.[0]?.redirect_url &&
+				!!numberOfDeals &&
+				numberOfDeals > 0 && (
+					<Link
+						className={styles['booking-sticker-link']}
+						to={{
+							url: listingData.booking_full.suppliers[0]
+								.redirect_url,
+						}}
+						variant='link'
+					>
+						<Sticker
+							className={styles['booking-sticker']}
+							endIcon={{ name: 'angle-right' }}
+							startIcon={{ name: 'tag' }}
+							size='medium'
+							title={`${numberOfDeals} Deal${
+								numberOfDeals > 1 ? 's' : ''
+							}`}
+						/>
+					</Link>
+				)}
+			{(!!listingData.booking_price_avg ||
+				!!listingData.booking_full?.suppliers?.[0]
+					?.redirect_url) && (
+				<div className={styles['booking-rates-wrapper']}>
+					{!!listingData.booking_price_avg && (
+						<div className={styles['booking-rate']}>
+							<Text
+								className={styles.average}
+								variant='textTiny'
+								weight='medium'
+							>
+								{rateLabel}
+							</Text>
+							<Text
+								className={styles.price}
+								variant='textXl'
+								weight='bold'
+							>
+								$
+								{listingData.booking_price_avg?.toLocaleString()}
+							</Text>
+						</div>
+					)}
+					{!!listingData.booking_full?.suppliers?.[0]
+						?.redirect_url && (
+						<Link
+							to={{
+								url: listingData.booking_full
+									?.suppliers?.[0].redirect_url,
+							}}
+							size='small'
+							variant='primary'
+						>
+							View Rates
+						</Link>
+					)}
+				</div>
+			)}
+		</div>
+	) : null;
+
 	return (
 		<LEOSlideLayout
 			ref={ref}
+			className={classes}
 			data={listingData}
 			leoType='lodging'
 			imageAspectRatio={imageAspectRatio}
 			heading={heading}
+			contentRight={bookDirectInfo}
 			{...otherProps}
-			className={classes}
 		>
 			{listingData.region && (
 				<Text
@@ -93,7 +163,6 @@ const LodgingSlide = forwardRef<
 									aria-hidden='false'
 									key={amenity.fieldid}
 									title={amenity.label}
-									// icon={amenity.icon ? amenity.icon : undefined}
 								/>
 							),
 					)}

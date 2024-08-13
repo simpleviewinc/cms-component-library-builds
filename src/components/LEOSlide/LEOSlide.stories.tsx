@@ -57,6 +57,8 @@ Lodging.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	numberOfDeals: 4,
+	pageLayoutType: 'map',
 };
 
 export const Restaurant = Template.bind({});
