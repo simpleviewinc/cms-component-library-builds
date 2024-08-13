@@ -15,7 +15,13 @@ export type PopoverArgs = {
 	dismiss?: 'manual' | 'auto';
 };
 async function waitForAnimationFrame() {
-	return new Promise((resolve) => requestAnimationFrame(resolve));
+	return new Promise((resolve, reject) => {
+		try {
+			requestAnimationFrame(resolve);
+		} catch (e) {
+			reject();
+		}
+	});
 }
 
 export default function usePopover<K, T>({
