@@ -101,7 +101,7 @@
 	}
 }
 
-@container (min-width: 37.5em) {
+@media (min-width: 37.5em) {
 	:where(.map-pin-slide) {
 		max-width: 300px;
 	}

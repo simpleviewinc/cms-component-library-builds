@@ -104,6 +104,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 								`${data.title}`,
 						}}
 						type='image'
+						aspectRatio={[1, 1]}
 					/>
 				)}
 		</div>
