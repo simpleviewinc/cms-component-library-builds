@@ -50,7 +50,7 @@ const Template: StoryFn<typeof NavigationCallout> = (
 	args: NavigationCalloutProps,
 ) => {
 	return (
-		<div>
+		<div style={{ maxWidth: '330.5px', aspectRatio: '660/910' }}>
 			<NavigationCallout {...args} />
 		</div>
 	);
@@ -58,7 +58,7 @@ const Template: StoryFn<typeof NavigationCallout> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	title: 'Subscript to our newsletter',
+	title: 'Subscribe To Our Newsletter',
 	image: asset,
 	buttonUrl: 'https://simpleviewinc.com',
 	buttonLabel: 'Button label',

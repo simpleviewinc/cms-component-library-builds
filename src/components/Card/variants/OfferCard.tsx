@@ -46,7 +46,7 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 							>
 								<Text
 									className={styles['listing-title']}
-									variant='textSm'
+									variant='textXs'
 									weight='medium'
 								>
 									{data.listings[0].title}
@@ -56,7 +56,7 @@ const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 						{(!!data.startDate || !!data.endDate) && (
 							<Text
 								className={styles['offer-valid-dates']}
-								variant='textSm'
+								variant='textXs'
 								weight='medium'
 							>
 								<OfferDateValid
