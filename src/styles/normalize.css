@@ -80,7 +80,7 @@
 	color: var(--brand, var(--link));
 }
 
-:where(a[href]:visited) {
+:where(a[href]):visited {
 	color: var(--link-visited);
 }
 

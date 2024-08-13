@@ -73,7 +73,6 @@ Event.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
-	buyTicketsUrl: 'https://www.simpleviewinc.com/',
 	ticketUpgradesUrl: 'https://www.simpleviewinc.com/',
 };
 

@@ -33,15 +33,14 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 };
 
 describe('Event LEO Slide', () => {
+	const ticketUpgradeLink = 'https://www.simpleviewinc.com/';
 	it('renders event data', () => {
-		const ticketLinks = 'https://www.simpleviewinc.com/';
 		render(
 			<LEOSlide
 				data={eventData[0]}
 				assetFormat={assetFormat}
 				listingsCategoryMap={listingsCategoryMapping}
-				buyTicketsUrl={ticketLinks}
-				ticketUpgradesUrl={ticketLinks}
+				ticketUpgradesUrl={ticketUpgradeLink}
 				data-testid='test-leo-slide'
 			/>,
 		);
@@ -74,12 +73,13 @@ describe('Event LEO Slide', () => {
 		expect(hasCategory).toBeTruthy();
 		expect(
 			hasTicketsLink &&
-				hasTicketsLink.getAttribute('href') === ticketLinks,
+				hasTicketsLink.getAttribute('href') ===
+					eventData[0].linkUrl,
 		).toBeTruthy();
 		expect(
 			hasTicketUpgradesLink &&
 				hasTicketUpgradesLink.getAttribute('href') ===
-					ticketLinks,
+					ticketUpgradeLink,
 		).toBeTruthy();
 	});
 

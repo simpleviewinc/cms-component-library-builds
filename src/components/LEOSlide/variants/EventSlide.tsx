@@ -11,8 +11,9 @@ import Icon from '../../Icon';
 import styles from '../LEOSlide.module.css';
 
 type EventSlideProps = Omit<LEOSlideLayoutProps, 'leoType'> & {
-	buyTicketsUrl?: string;
+	buyTicketsLabel?: string;
 	ticketUpgradesUrl?: string;
+	ticketUpgradesLabel?: string;
 };
 
 const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
@@ -21,8 +22,9 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 			data,
 			heading,
 			imageAspectRatio,
-			buyTicketsUrl = undefined,
+			buyTicketsLabel,
 			ticketUpgradesUrl = undefined,
+			ticketUpgradesLabel,
 			className = '',
 			...otherProps
 		},
@@ -115,6 +117,7 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 				);
 			return null;
 		})();
+		const buyTicketsUrl = typedData.linkUrl || typedData.linkurl;
 
 		return (
 			<LEOSlideLayout
@@ -153,7 +156,7 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 								size='small'
 								variant='primary'
 							>
-								Buy Tickets
+								{buyTicketsLabel}
 							</Link>
 						)}
 
@@ -169,7 +172,7 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 								size='medium'
 								variant='link'
 							>
-								Ticket Upgrades
+								{ticketUpgradesLabel}
 								<Icon
 									name='angle-right'
 									iconSize='sm'
