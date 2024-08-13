@@ -46,7 +46,7 @@ export default function usePopover<K, T>({
 			return undefined;
 		}
 
-		async function handleResize() {
+		function handleResize() {
 			if (wrapperRef?.current?.matches(':popover-open')) {
 				setResize((prev) => !prev);
 			}
