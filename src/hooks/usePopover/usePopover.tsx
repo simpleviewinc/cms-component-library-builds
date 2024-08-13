@@ -29,10 +29,10 @@ export default function usePopover<K, T>({
 	position = 'bottom',
 	gap = 5,
 	alignment = 'center',
-	dismiss = 'manual',
+	dismiss = 'auto',
 }: PopoverArgs = {}): [HTMLAttributes<K>, HTMLAttributes<T>, string] {
-	const triggerRef = useRef<HTMLElement>(null);
-	const wrapperRef = useRef<HTMLDivElement>(null);
+	const triggerRef = useRef<T>(null);
+	const wrapperRef = useRef<K>(null);
 	const role: AriaAttributes['aria-haspopup'] = 'dialog';
 	const id = useId();
 
@@ -46,8 +46,10 @@ export default function usePopover<K, T>({
 			return undefined;
 		}
 
+		const wrapperElem = wrapperRef?.current as unknown as Element;
+
 		function handleResize() {
-			if (wrapperRef?.current?.matches(':popover-open')) {
+			if (wrapperElem?.matches(':popover-open')) {
 				setResize((prev) => !prev);
 			}
 		}
@@ -55,10 +57,7 @@ export default function usePopover<K, T>({
 			setToggle((prev) => !prev);
 		}
 
-		wrapperRef.current?.addEventListener(
-			'beforetoggle',
-			handleToggle,
-		);
+		wrapperElem?.addEventListener('beforetoggle', handleToggle);
 
 		const debounceResize = debounce(handleResize, 100);
 		['resize', 'orientationchange'].forEach((event) =>
@@ -79,14 +78,17 @@ export default function usePopover<K, T>({
 		}
 
 		async function setPopoverPosition(
-			trigger: React.RefObject<HTMLElement>,
-			wrapper: React.RefObject<HTMLElement>,
+			trigger: React.RefObject<T>,
+			wrapper: React.RefObject<K>,
 			gapSpace: number,
 		): Promise<CSSProperties> {
 			await waitForAnimationFrame();
 
-			const tr = trigger?.current?.getBoundingClientRect();
-			const wr = wrapper?.current?.getBoundingClientRect();
+			const triggerElem = trigger?.current as Element;
+			const wrapperElem = wrapper?.current as Element;
+
+			const tr = triggerElem?.getBoundingClientRect();
+			const wr = wrapperElem?.getBoundingClientRect();
 
 			const scroll = window.scrollY;
 

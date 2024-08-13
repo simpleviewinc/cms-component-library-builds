@@ -81,7 +81,8 @@ const Demo = ({
 					>
 						X
 					</Button>
-					It&apos;s a UNIX system&rsquo; I know this&rsquo;
+					Lorem ipsum dolor sit amet, consectetur adipiscing
+					elit,
 				</article>
 			</div>
 			<div
@@ -102,8 +103,8 @@ const Demo = ({
 					>
 						X
 					</Button>
-					What&#039;s to be scared about? It&#039;s just a
-					little hiccup in the power...
+					Lorem ipsum dolor sit amet, consectetur adipiscing
+					elit,
 				</article>
 			</div>
 		</div>

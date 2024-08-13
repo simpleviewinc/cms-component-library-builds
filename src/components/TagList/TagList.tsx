@@ -1,14 +1,12 @@
-import React, { forwardRef, useRef } from 'react';
+import React, { forwardRef } from 'react';
 // import { createPortal } from 'react-dom';
 import IconButton from '../IconButton';
 import Tag, { TagProps } from '../Tag';
-import useToggle from '../../hooks/useToggle';
-import useOnClickOutside from '../../hooks/useOnClickOutside';
 import { SVComponent } from '../../types/shared';
 import styles from './TagList.module.css';
 import tagStyles from '../Tag/Tag.module.css';
 import { getClasses } from '../../lib/componentLib';
-// import usePopover from '../../hooks/usePopover';
+import usePopover from '../../hooks/usePopover';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type TagListProps = {
@@ -31,28 +29,18 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		{ className = '', tags, itemsToShow = 2, ...props },
 		ref,
 	) {
-		const overflowRef = useRef<HTMLUListElement>(null);
-		const toggleRef = useRef<HTMLButtonElement>(null);
-		const [expanded, toggleExpanded] = useToggle();
-		// const popover = usePopover(toggleRef);
+		const [popover, trigger] = usePopover<
+			HTMLUListElement,
+			HTMLElement
+		>({
+			position: 'bottom',
+			gap: 2,
+			alignment: 'start',
+			dismiss: 'auto',
+		});
 
 		const showableTags = tags.slice(0, itemsToShow);
 		const overflowTags = tags.slice(itemsToShow);
-
-		useOnClickOutside(
-			overflowRef,
-			(event: MouseEvent | TouchEvent) => {
-				const target = event.target as Node;
-				if (
-					!toggleRef.current ||
-					!toggleRef?.current.contains(target)
-				) {
-					if (expanded) {
-						toggleExpanded();
-					}
-				}
-			},
-		);
 
 		const classes = getClasses({
 			classes: ['taglist', ...className.trim().split(' ')],
@@ -84,35 +72,31 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					{overflowTags.length > 0 && (
 						<li className={styles.dropdown}>
 							<IconButton
-								ref={toggleRef}
 								className={dropdownToggleClasses}
 								iconName='ellipsis'
 								variant='inherit'
-								label={`${
-									expanded ? 'hide' : 'show'
-								} more tags`}
-								aria-expanded={expanded}
-								onClick={toggleExpanded}
+								label='more tags'
+								{...trigger}
 							/>
-							{/* {popover(
-								<ul
-									ref={overflowRef}
-									className={styles['dropdown-menu']}
-									data-dropdown-expanded={expanded}
-								>
-									{overflowTags.map((tag) => (
-										<li
-											key={tag.title}
-											data-placement='overflow'
-										>
-											<Tag
-												title={tag.title}
-												link={tag.link}
-											/>
-										</li>
-									))}
-								</ul>,
-							)} */}
+							<ul
+								{...popover}
+								className={[
+									styles['dropdown-menu'],
+									popover.className,
+								].join(' ')}
+							>
+								{overflowTags.map((tag) => (
+									<li
+										key={tag.title}
+										data-placement='overflow'
+									>
+										<Tag
+											title={tag.title}
+											link={tag.link}
+										/>
+									</li>
+								))}
+							</ul>
 						</li>
 					)}
 				</ul>
