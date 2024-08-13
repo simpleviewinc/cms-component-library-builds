@@ -49,11 +49,7 @@ describe('LEO Module', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(
-			<LEOModule
-				type='listings'
-			/>,
-		);
+		const { container } = render(<LEOModule type='listings' />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

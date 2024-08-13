@@ -17,14 +17,7 @@ export type LEOModuleProps = {
  */
 
 const LEOModule = forwardRef<HTMLDivElement, LEOModuleProps>(
-	function LEOModule(
-		{
-			type,
-			className = '',
-			...args
-		},
-		ref,
-	) {
+	function LEOModule({ type, className = '', ...args }, ref) {
 		const classes = getClasses({
 			classes: [
 				'leo-module',
