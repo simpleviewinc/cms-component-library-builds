@@ -60,7 +60,7 @@ const NavigationCallout = forwardRef<
 		cssModules: [styles],
 	});
 
-	const shouldRenderButton = buttonUrl && buttonLabel;
+	const shouldRenderButton = !!buttonUrl && !!buttonLabel;
 
 	return (
 		<ErrorBoundary name='NavigationCallout'>
@@ -69,7 +69,7 @@ const NavigationCallout = forwardRef<
 				className={classes}
 				{...args}
 			>
-				{image?.id && (
+				{!!image?.id && (
 					<div className={styles['img-cont']}>
 						<Image
 							id={image.id}
@@ -82,12 +82,12 @@ const NavigationCallout = forwardRef<
 					</div>
 				)}
 				<div className={styles.content}>
-					{icon && (
+					{!!icon && (
 						<div className={styles['icon-container']}>
 							{icon}
 						</div>
 					)}
-					{title && (
+					{!!title && (
 						<Text
 							as={`h${heading}`}
 							variant='textLg'
@@ -97,7 +97,6 @@ const NavigationCallout = forwardRef<
 							{title}
 						</Text>
 					)}
-
 					{shouldRenderButton && (
 						<Link
 							className={styles['read-more']}
