@@ -4,12 +4,7 @@ import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './ButtonGroup.module.css';
 
-export type ButtonGroupProps = {
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
-} & SVComponentWithChildren &
+export type ButtonGroupProps = SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -23,18 +18,13 @@ const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
 			cssModules: [styles],
 		});
 
-		const ariaLabel = args?.['aria-label'] || 'Button Group';
-		const sanitizedArgs = { ...args };
-		delete sanitizedArgs['aria-label'];
-
 		return (
 			<ErrorBoundary name='ButtonGroup'>
 				<div
 					ref={ref}
 					className={classes}
-					aria-label={ariaLabel}
-					{...sanitizedArgs}
 					role='group'
+					{...args}
 				>
 					{children}
 				</div>

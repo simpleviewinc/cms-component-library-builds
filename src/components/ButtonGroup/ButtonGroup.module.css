@@ -1,10 +1,10 @@
 :where(.button-group) {
-	--button-group-gap: var(--space-20);
+	--button-group-gap: 86px;
 	display: inline-flex;
 	background-color: var(--brand-600);
 	gap: var(--button-group-gap);
 	border-radius: var(--radius-md);
-	padding: var(--space-3) var(--space-10);
+	padding: 12px 43px;
 	position: relative;
 }
 
@@ -14,7 +14,6 @@
 	padding: 0;
 	border-radius: unset;
 }
-
 
 :where(.button-group) > button:focus-visible {
 	outline: none;
@@ -28,7 +27,6 @@
 	display: none;
 }
 
-
 :where(.button-group) > button:disabled {
 	opacity: 0.4;
 }
@@ -40,11 +38,10 @@
 }
 
 :where(.button-group) > button:not(:last-of-type):after {
-	content: "";
+	content: '';
 	display: block;
 	width: 1px;
-	height: 125%;
+	height: 145%;
 	background-color: var(--brand-500);
-	transform: translateX(calc( var(--button-group-gap) / 2));
+	transform: translateX(calc(var(--button-group-gap) / 2));
 }
-

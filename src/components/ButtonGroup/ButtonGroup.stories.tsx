@@ -47,47 +47,6 @@ const Template: StoryFn<typeof ButtonGroup> = (
 					</Button>
 				</ButtonGroup>
 			</div>
-			<div>
-				<ButtonGroup {...args}>
-					<Button
-						buttonType='button'
-						label='This is a label'
-						size='large'
-						startIcon={{
-							appearance: 'solid',
-							name: 'dinosaur',
-						}}
-						variant='primary'
-					>
-						Label
-					</Button>
-					<Button
-						buttonType='button'
-						label='This is a label'
-						size='large'
-						startIcon={{
-							appearance: 'solid',
-							name: 'dinosaur',
-						}}
-						variant='primary'
-					>
-						Aria Label
-					</Button>
-					<Button
-						disabled
-						buttonType='button'
-						label='This is a label'
-						size='large'
-						startIcon={{
-							appearance: 'solid',
-							name: 'dinosaur',
-						}}
-						variant='primary'
-					>
-						Disabled
-					</Button>
-				</ButtonGroup>
-			</div>
 		</section>
 	);
 };
