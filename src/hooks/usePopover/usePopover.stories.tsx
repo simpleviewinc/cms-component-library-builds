@@ -36,7 +36,7 @@ const Demo = ({
 	position = 'bottom',
 	alignment = 'center',
 	gap = 5,
-	dismiss = 'manual',
+	dismiss = 'auto',
 }: PopoverArgs) => {
 	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
 		{
@@ -163,7 +163,7 @@ Default.argTypes = {
 		options: ['manual', 'auto'],
 		table: {
 			type: { summary: 'select' },
-			defaultValue: { summary: 'manual' },
+			defaultValue: { summary: 'auto' },
 		},
 	},
 };

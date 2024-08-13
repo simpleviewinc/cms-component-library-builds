@@ -30,8 +30,9 @@
 	line-height: 1;
 }
 
-:where(.dropdown-menu) {
+:where(.dropdown-menu)[popover]:popover-open {
 	--gap: 4px;
+	display: flex;
 	flex-wrap: wrap;
 	padding-block: var(--taglist-dropdown-padding-block-override, 8px);
 	padding-inline: var(
