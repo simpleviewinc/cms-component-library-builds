@@ -27,20 +27,6 @@ const offerData: OfferType[] = [
 		mediaurl:
 			'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/067_3_10018_jpeg_2ecce0c5-253d-4ae5-8dcc-134becc759cf.jpg',
 		mediaid: 600,
-		media: [
-			{
-				mediaurl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/067_3_10018_jpeg_2ecce0c5-253d-4ae5-8dcc-134becc759cf.jpg',
-				medianame: 'Test Offer',
-				mediatype: 'Image',
-			},
-			{
-				mediaurl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/rc/3171_TranquiloGolfCourseatFourSeasonsResortOrlando_2030_38ed10b0_c6e4_42f8_8411_514ad2404d6a_fff09f2f-f9a3-40e6-9789-7c9972b3fcb3.jpg',
-				medianame: 'Test Offer 2',
-				mediatype: 'Image',
-			},
-		],
 		source: 'crm',
 		personas_ids: [''],
 		filter_tags: [''],

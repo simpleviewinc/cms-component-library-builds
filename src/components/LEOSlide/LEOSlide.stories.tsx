@@ -86,10 +86,6 @@ Tour.args = {
 
 export const Offer = Template.bind({});
 
-delete offerData[0].mediatype;
-delete offerData[0].mediaurl;
-delete offerData[0].mediaid;
-
 Offer.args = {
 	data: offerData[0],
 	assetFormat,

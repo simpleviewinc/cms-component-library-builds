@@ -4,9 +4,9 @@ import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
-import styles from '../LEOSlide.module.css';
 import { OfferType } from '../../../types/LEO/OfferType';
 import OfferDateValid from '../../OfferDateValid';
+import styles from '../LEOSlide.module.css';
 
 const OfferSlide = forwardRef<
 	HTMLDivElement,
