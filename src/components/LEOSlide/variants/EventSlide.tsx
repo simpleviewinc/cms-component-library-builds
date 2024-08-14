@@ -39,6 +39,9 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 			],
 			cssModules: [styles],
 		});
+		const buyTicketsButtonText = buyTicketsLabel || 'Buy Tickets';
+		const ticketUpgradesButtonText =
+			ticketUpgradesLabel || 'Ticket Upgrades';
 		const contentLeft = !!typedData.nextDate && (
 			<DateComponent
 				className={styles['date-sticker-left']}
@@ -156,7 +159,7 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 								size='small'
 								variant='primary'
 							>
-								{buyTicketsLabel}
+								{buyTicketsButtonText}
 							</Link>
 						)}
 
@@ -172,7 +175,7 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 								size='medium'
 								variant='link'
 							>
-								{ticketUpgradesLabel}
+								{ticketUpgradesButtonText}
 								<Icon
 									name='angle-right'
 									iconSize='sm'

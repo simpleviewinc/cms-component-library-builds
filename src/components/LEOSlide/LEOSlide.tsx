@@ -43,7 +43,7 @@ export type LEOSlideProps = {
 	 */
 	listingsCategoryMap: ListingCategoryMap;
 	/**
-	 * Option to add custom label to "Buy Tickets" button. Defaults to "Buy Tickets".
+	 * Option to add custom label to "Buy Tickets" button
 	 */
 	buyTicketsLabel?: string;
 	/**
@@ -51,7 +51,7 @@ export type LEOSlideProps = {
 	 */
 	ticketUpgradesUrl?: string;
 	/**
-	 * Option to add custom label to "Ticket Upgrades" button. Defaults to "Ticket Upgrades".
+	 * Option to add custom label to "Ticket Upgrades" button
 	 */
 	ticketUpgradesLabel?: string;
 } & SVComponentWithChildren &
@@ -61,7 +61,6 @@ export type LEOSlideProps = {
 /**
  * The LEO Slide displays data for LEO layouts with an image with a text
  */
-
 const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 	function LEOSlide(
 		{
