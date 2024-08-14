@@ -227,8 +227,12 @@ describe('Billboard', () => {
 		);
 		const billboard = screen.getByTestId('test-billboard');
 		const marquee = billboard.querySelector('.marquee');
+		const slides = Array.from(
+			billboard.querySelectorAll(`.${styles['billboard-slide']}`),
+		);
 
 		expect(marquee?.classList.contains('billboard5')).toBeTruthy();
+		expect(slides.length === 5).toBeTruthy();
 	});
 
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {

@@ -6,8 +6,8 @@ import ClassicBillboard from './variants/ClassicBillboard';
 import SlimBillboard from './variants/SlimBillboard';
 import CarouselBillboard from './variants/CarouselBillboard';
 import VideoBillboard from './variants/VideoBillboard';
-import styles from './Billboard.module.css';
 import MosaicBillboard from './variants/MosaicBillboard';
+import styles from './Billboard.module.css';
 
 /**
  * Billboard displays data as a viewport-width image with a text overlay.
