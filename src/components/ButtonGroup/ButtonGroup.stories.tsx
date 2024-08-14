@@ -11,6 +11,7 @@ export default {
 const Template: StoryFn<typeof ButtonGroup> = (
 	args: ButtonGroupProps,
 ) => {
+	const { children, ...restArgs } = args;
 	return (
 		<section
 			style={{
@@ -20,32 +21,7 @@ const Template: StoryFn<typeof ButtonGroup> = (
 			}}
 		>
 			<div>
-				<ButtonGroup {...args}>
-					<Button
-						buttonType='button'
-						label='This is a label'
-						size='medium'
-						startIcon={{
-							appearance: 'solid',
-							name: 'dinosaur',
-						}}
-						variant='primary'
-					>
-						Button 1
-					</Button>
-					<Button
-						buttonType='button'
-						label='This is a label'
-						size='medium'
-						startIcon={{
-							appearance: 'solid',
-							name: 'dinosaur',
-						}}
-						variant='primary'
-					>
-						Button 2
-					</Button>
-				</ButtonGroup>
+				<ButtonGroup {...restArgs}>{children}</ButtonGroup>
 			</div>
 		</section>
 	);
@@ -54,4 +30,38 @@ const Template: StoryFn<typeof ButtonGroup> = (
 export const Default = Template.bind({});
 Default.args = {
 	'aria-label': 'Button Group Label',
+	children: (
+		<>
+			<Button
+				key='Button1'
+				buttonType='button'
+				label='This is a label'
+				size='medium'
+				startIcon={{
+					appearance: 'solid',
+					name: 'dinosaur',
+				}}
+				variant='secondary'
+				// eslint-disable-next-line no-console
+				onClick={() => console.log('Button 1 clicked')}
+			>
+				Button 1
+			</Button>
+			<Button
+				key='Button2'
+				buttonType='button'
+				label='This is a label'
+				size='medium'
+				startIcon={{
+					appearance: 'solid',
+					name: 'dinosaur',
+				}}
+				variant='primary'
+				// eslint-disable-next-line no-console
+				onClick={() => console.log('Button 2 clicked')}
+			>
+				Button 2
+			</Button>
+		</>
+	),
 };
