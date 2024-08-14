@@ -286,6 +286,7 @@
 
 	:where(.billboard .billboard-title) {
 		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
 	}
 
 	:where(.billboard .billboard-description-clamp) {
@@ -302,6 +303,7 @@
 
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-md);
+		line-height: var(--font-lineheight-display-md);
 	}
 
 	/*----- video variant -----*/
@@ -359,10 +361,12 @@
 
 	:where(.billboard .billboard-subtitle) {
 		font-size: var(--font-size-text-md);
+		line-height: var(--font-lineheight-text-md);
 	}
 
 	:where(.billboard .billboard-title) {
 		font-size: var(--font-size-display-md);
+		line-height: var(--font-lineheight-display-md);
 	}
 
 	:where(.billboard .billboard-description) {

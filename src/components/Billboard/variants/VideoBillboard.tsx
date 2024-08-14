@@ -10,6 +10,7 @@ const VideoBillboard = forwardRef<HTMLElement, VideoBillboardProps>(
 	function VideoBillboard(
 		{
 			data,
+			titleID,
 			heading = 1,
 			photoCredit = undefined,
 			hidePhotoCreditIcon = false,
@@ -34,12 +35,13 @@ const VideoBillboard = forwardRef<HTMLElement, VideoBillboardProps>(
 		return (
 			<BillboardLayoutTemplate
 				ref={ref}
-				data={data}
+				titleID={titleID}
 				className={classes}
 				{...otherProps}
 			>
 				<BillboardSlide
 					data={data}
+					titleID={titleID}
 					heading={heading}
 					photoCredit={photoCredit}
 					hidePhotoCreditIcon={hidePhotoCreditIcon}

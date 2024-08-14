@@ -76,13 +76,16 @@ export type BillboardProps = {
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 export type BillboardLayoutTemplateProps = {
-	data?: DataType;
-	isCarousel?: boolean;
+	titleID: string;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 export type BillboardSlideProps = {
 	data: DataType;
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID?: string;
 	heading?: HeadingType;
 	photoCredit?: string;
 	hidePhotoCreditIcon?: boolean;
@@ -97,6 +100,10 @@ export type BillboardSlideProps = {
 
 export type ClassicBillboardProps = {
 	data: DataType;
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
 	heading?: HeadingType;
 	photoCredit?: string;
 	hidePhotoCreditIcon?: boolean;
@@ -108,6 +115,10 @@ export type ClassicBillboardProps = {
 
 export type SlimBillboardProps = {
 	data: DataType;
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
 	heading?: HeadingType;
 	photoCredit?: string;
 	hidePhotoCreditIcon?: boolean;
@@ -119,6 +130,10 @@ export type CarouselBillboardProps = {
 	 * An array of slide data to feed into the slideshow
 	 */
 	data: DataType[];
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
 	/**
 	 * For the Carousel Billboard, `heading` only applies to the first slide. Defaults to `2`.
 	 */
@@ -132,6 +147,10 @@ export type CarouselBillboardProps = {
 
 export type VideoBillboardProps = {
 	data: DataType;
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
 	heading?: HeadingType;
 	photoCredit?: string;
 	hidePhotoCreditIcon?: boolean;

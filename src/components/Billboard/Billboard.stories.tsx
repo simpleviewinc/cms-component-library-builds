@@ -40,6 +40,9 @@ Video.args = {
 		url: 'https://cdn.glitch.me/cf562e80-be8c-4e9a-9127-9c9274ecf553%2FSimpleview%202014%20Overview.mp4',
 	},
 };
+Video.parameters = {
+	layout: 'fullscreen',
+};
 
 export const Carousel = Template.bind({});
 Carousel.args = {

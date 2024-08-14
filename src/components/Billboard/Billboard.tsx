@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { getClasses } from '../../lib/componentLib';
 import { BillboardProps } from './billboard-types';
@@ -27,6 +27,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 			classes: ['billboard', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const titleID = useId();
 		const firstDatum = Array.isArray(data) ? data[0] : data;
 		const dataArray = Array.isArray(data) ? data : [data];
 		const propsSansPhotoCredit = { ...otherProps };
@@ -40,6 +41,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							ref={ref}
 							className={classes}
 							data={firstDatum}
+							titleID={titleID}
 							{...otherProps}
 						/>
 					</ErrorBoundary>
@@ -51,6 +53,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							ref={ref}
 							className={classes}
 							data={dataArray}
+							titleID={titleID}
 							{...propsSansPhotoCredit}
 						/>
 					</ErrorBoundary>
@@ -62,6 +65,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							ref={ref}
 							className={classes}
 							data={firstDatum}
+							titleID={titleID}
 							titleGraphic={titleGraphic}
 							video={video}
 							{...otherProps}
@@ -75,6 +79,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							ref={ref}
 							className={classes}
 							data={firstDatum}
+							titleID={titleID}
 							{...otherProps}
 						/>
 					</ErrorBoundary>

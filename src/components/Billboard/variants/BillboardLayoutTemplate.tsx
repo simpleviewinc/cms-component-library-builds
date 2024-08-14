@@ -16,13 +16,7 @@ const BillboardLayoutTemplate = forwardRef<
 	HTMLElement,
 	BillboardLayoutTemplateProps
 >(function BillboardLayoutTemplate(
-	{
-		data,
-		children,
-		isCarousel = false,
-		className = '',
-		...otherProps
-	},
+	{ titleID, children, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -34,11 +28,7 @@ const BillboardLayoutTemplate = forwardRef<
 		<section
 			className={classes}
 			ref={ref}
-			aria-labelledby={
-				!isCarousel && !!data?._id
-					? `${data._id}_title`
-					: undefined
-			}
+			aria-labelledby={`${titleID}_title`}
 			{...otherProps}
 		>
 			<div className={styles['billboard-inner']}>{children}</div>
@@ -52,6 +42,7 @@ export const BillboardSlide = forwardRef<
 >(function BillboardSlide(
 	{
 		data,
+		titleID = undefined,
 		heading = 1,
 		photoCredit = undefined,
 		hidePhotoCreditIcon = false,
@@ -185,7 +176,7 @@ export const BillboardSlide = forwardRef<
 				<div className={styles['billboard-details']}>
 					<Text
 						className={styles['billboard-title']}
-						id={`${data._id}_title`}
+						id={`${titleID}_title`}
 						as={`h${heading}`}
 						variant='displayXs'
 						weight='semibold'
@@ -237,7 +228,9 @@ export const BillboardSlide = forwardRef<
 						)}
 						<Text
 							className={styles['billboard-title']}
-							id={`${data._id}_title`}
+							id={
+								titleID ? `${titleID}_title` : undefined
+							}
 							as={`h${heading}`}
 							variant={
 								variant === 'video'
