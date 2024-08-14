@@ -11,7 +11,7 @@ export enum SocialTypes {
 	'instagram' = 'instagram',
 	'snapchat' = 'snapchat',
 	'tiktok' = 'tiktok',
-	'x-twitter' = 'x-twitter',
+	'twitter-x' = 'x-twitter',
 	'youtube' = 'youtube',
 	'linkedin' = 'linkedin',
 	'reddit' = 'reddit',
