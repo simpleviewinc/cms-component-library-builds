@@ -7,6 +7,7 @@ import SlimBillboard from './variants/SlimBillboard';
 import CarouselBillboard from './variants/CarouselBillboard';
 import VideoBillboard from './variants/VideoBillboard';
 import styles from './Billboard.module.css';
+import MosaicBillboard from './variants/MosaicBillboard';
 
 /**
  * Billboard displays data as a viewport-width image with a text overlay.
@@ -69,6 +70,17 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							titleGraphic={titleGraphic}
 							video={video}
 							{...otherProps}
+						/>
+					</ErrorBoundary>
+				);
+			case 'mosaic':
+				return (
+					<ErrorBoundary name='Mosaic Billboard'>
+						<MosaicBillboard
+							ref={ref}
+							className={classes}
+							data={dataArray}
+							{...propsSansPhotoCredit}
 						/>
 					</ErrorBoundary>
 				);

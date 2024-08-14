@@ -58,6 +58,21 @@ Carousel.args = {
 	photoCredit: testData.slide.credit,
 };
 
+export const Mosaic = Template.bind({});
+Mosaic.args = {
+	data: [
+		testData.slide,
+		testData.blog,
+		{
+			...testData.accommodation,
+			isDTN: false,
+		},
+		testData.offer,
+		testData.event,
+	],
+	variant: 'mosaic',
+};
+
 export const Sponsored = Template.bind({});
 Sponsored.args = {
 	data: {

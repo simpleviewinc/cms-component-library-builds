@@ -261,6 +261,22 @@
 		var(--padding-block);
 }
 
+/*====================================*/
+/*=====----- MOSAIC VARIANT -----=====*/
+/*====================================*/
+
+:where(.billboard-mosaic):where(.grid-3, .grid-4, .grid-5)
+	:where(.slide-2, .slide-3, .slide-4, .slide-5) {
+	--billboard-aspect-ratio: 390 / 225;
+}
+
+:where(.billboard-mosaic):where(.grid-3, .grid-4, .grid-5)
+	:where(.slide-2, .slide-3, .slide-4, .slide-5)
+	:where(.billboard-title) {
+	font-size: var(--font-size-text-xl);
+	line-height: var(--font-lineheight-text-xl);
+}
+
 /*===================================*/
 /*=====----- MEDIA QUERIES -----=====*/
 /*===================================*/
@@ -299,6 +315,7 @@
 	:where(.billboard.billboard-slim .billboard-inner) {
 		--padding-block: 20px;
 		--billboard-aspect-ratio: 834 / 193;
+
 		max-height: unset;
 	}
 
@@ -330,6 +347,7 @@
 	:where(.billboard-carousel .billboard-inner) {
 		--padding-inline: 60px;
 		--billboard-aspect-ratio: 834 / 413;
+
 		line-height: var(--font-lineheight-display-md);
 		letter-spacing: var(--font-letterspacing-display-md);
 	}
@@ -345,6 +363,51 @@
 
 	:where(.billboard.billboard-slim .billboard-details) {
 		padding-top: 0;
+	}
+
+	/*----- mosaic variant -----*/
+
+	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
+		--padding-block: 16px;
+		--padding-inline: 24px;
+		--billboard-aspect-ratio: 415 / 373;
+	}
+
+	:where(.billboard-mosaic.grid-3 .billboard-inner) {
+		--billboard-aspect-ratio: 829 / 966;
+	}
+
+	:where(.billboard-mosaic.grid-3) :where(.slide-2, .slide-3),
+	:where(.billboard-mosaic.grid-4)
+		:where(.billboard-inner, .slide-2, .slide-3, .slide-4) {
+		--billboard-aspect-ratio: 829 / 479;
+	}
+
+	:where(.billboard-mosaic.grid-5)
+		:where(.billboard-inner, .slide-2) {
+		--billboard-aspect-ratio: 829 / 679;
+	}
+
+	:where(.billboard-mosaic.grid-5)
+		:where(.slide-3, .slide-4, .slide-5) {
+		--billboard-aspect-ratio: 829 / 450;
+	}
+
+	:where(.billboard-mosaic:not(.grid-1) .billboard-title) {
+		font-size: var(--font-size-display-xs);
+		line-height: var(--font-lineheight-display-xs);
+	}
+
+	:where(.billboard-mosaic.grid-3)
+		:where(.slide-2, .slide-3)
+		:where(.billboard-title),
+	:where(.billboard-mosaic):where(.grid-4, .grid-5)
+		:where(.billboard-title),
+	:where(.billboard-mosaic):where(.grid-4, .grid-5)
+		:where(.slide-2, .slide-3, .slide-4, .slide-5)
+		:where(.billboard-title) {
+		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
 	}
 }
 
@@ -411,5 +474,67 @@
 	:where(.billboard-carousel .billboard-inner) {
 		--padding-block: 80px;
 		--padding-inline: 80px;
+	}
+
+	/*----- mosaic variant -----*/
+
+	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
+		--padding-block: 40px;
+		--padding-inline: 60px;
+		--billboard-aspect-ratio: 754 / 750;
+	}
+
+	:where(.billboard-mosaic):where(.grid-3, .grid-4, .grid-5)
+		:where(.slide-2, .slide-3, .slide-4, .slide-5) {
+		--padding-block: 28px;
+		--padding-inline: 32px;
+	}
+
+	:where(.billboard-mosaic.grid-3) :where(.slide-2, .slide-3) {
+		--billboard-aspect-ratio: 754 / 373;
+	}
+
+	:where(.billboard-mosaic):where(.grid-4, .grid-5)
+		:where(.billboard-inner) {
+		--billboard-aspect-ratio: 65 / 75;
+	}
+
+	:where(.billboard-mosaic.grid-4 .slide-2) {
+		--billboard-aspect-ratio: 858 / 430;
+	}
+
+	:where(.billboard-mosaic.grid-4) :where(.slide-3, .slide-4) {
+		--billboard-aspect-ratio: 427 / 316;
+	}
+
+	:where(.billboard-mosaic.grid-5)
+		:where(.slide-2, .slide-3, .slide-4, .slide-5) {
+		--billboard-aspect-ratio: 427 / 373;
+	}
+
+	:where(.billboard-mosaic:not(.grid-1) .billboard-title) {
+		font-size: var(--font-size-display-md);
+		line-height: var(--font-lineheight-display-md);
+		letter-spacing: var(--font-letterspacing-display-md);
+	}
+
+	:where(.billboard-mosaic.grid-3)
+		:where(.slide-2, .slide-3)
+		:where(.billboard-title),
+	:where(.billboard-mosaic.grid-4 .slide-2 .billboard-title) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: none;
+	}
+
+	:where(.billboard-mosaic.grid-4)
+		:where(.slide-3, .slide-4)
+		:where(.billboard-title),
+	:where(.billboard-mosaic.grid-5)
+		:where(.slide-2, .slide-3, .slide-4, .slide-5)
+		:where(.billboard-title) {
+		font-size: var(--font-size-display-xs);
+		line-height: var(--font-lineheight-display-xs);
+		letter-spacing: none;
 	}
 }
