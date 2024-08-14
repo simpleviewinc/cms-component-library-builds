@@ -61,24 +61,25 @@ describe('Offer LEO Slide', () => {
 		const hasCategory =
 			category && slide.textContent?.includes(category);
 
-		const range =
-			convertStringToDate(offerData[0].redeemstart) +
-			' ' +
-			convertStringToDate(offerData[0].redeemend);
+		const start = convertStringToDate(offerData[0].redeemstart);
+		const end = convertStringToDate(offerData[0].redeemend);
 
-		const hasDataRange =
-			offerData[1].custom?.time_range &&
-			slide.textContent?.includes(range);
+		const times = Array.from(
+			slide.querySelectorAll('[datetime]'),
+		).map((el) => {
+			return el.textContent;
+		});
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
-		expect(hasDataRange).toBeTruthy();
+		expect(times[0]).toEqual(start);
+		expect(times[1]).toEqual(end);
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={offerData[2]}
+				data={offerData[0]}
 				assetFormat={assetFormat}
 				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-slide'
