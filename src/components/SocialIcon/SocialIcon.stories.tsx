@@ -25,14 +25,14 @@ Default.args = {
 	socialName: socialMedia[0]
 		.social_network as keyof typeof SocialTypes,
 	sizeVariant: 'sm',
-	to: socialMedia[0].link,
+	link: socialMedia[0].link,
 };
 
 export const CustomSocial = Template.bind({});
 CustomSocial.args = {
 	socialName: 'custom',
 	sizeVariant: 'sm',
-	to: {
+	link: {
 		url: 'www.pinterest.com',
 		target: '_blank',
 	},

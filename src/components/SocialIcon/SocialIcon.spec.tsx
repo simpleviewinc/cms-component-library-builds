@@ -68,7 +68,7 @@ describe('SocialIcons', () => {
 					socialMedia[0]
 						.social_network as keyof typeof SocialTypes
 				}
-				to={socialMedia[0].link}
+				link={socialMedia[0].link}
 			/>,
 		);
 		const socialIcon = screen.getByTestId('social-icon');

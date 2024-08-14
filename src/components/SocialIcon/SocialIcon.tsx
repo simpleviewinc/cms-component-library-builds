@@ -30,7 +30,7 @@ export type SocialIconProps = {
 	/**
 	 * The social link for the icon.
 	 */
-	to?: LinkAsset;
+	link?: LinkAsset;
 	/**
 	 * The 'custom' socials icon to display
 	 */
@@ -58,7 +58,7 @@ const SocialIcon = forwardRef<
 	{
 		socialName,
 		sizeVariant = 'sm',
-		to,
+		link,
 		customIcon,
 		className = '',
 		...otherProps
@@ -90,13 +90,15 @@ const SocialIcon = forwardRef<
 			dispayedIcon.iconSize =
 				sizeVariant === 'lg' ? 'xl' : sizeVariant;
 		}
-		const domainName =
-			to &&
-			to?.url
-				.replace(/^https?:\/\//, '')
-				.replace(/^www\./, '')
-				.split('.')[0];
-		ariaLabel = domainName;
+		if (link && link.url) {
+			const domainName =
+				link &&
+				link?.url
+					.replace(/^https?:\/\//, '')
+					.replace(/^www\./, '')
+					.split('.')[0];
+			ariaLabel = domainName;
+		}
 	} else if (socialName !== 'custom') {
 		dispayedIcon = {
 			name: SocialTypes[socialName],
@@ -113,7 +115,7 @@ const SocialIcon = forwardRef<
 			<WrapLink
 				ref={ref}
 				className={classes}
-				link={to}
+				link={link?.url ? link : null}
 				aria-label={`visit our ${ariaLabel} page`}
 				{...otherProps}
 			>
