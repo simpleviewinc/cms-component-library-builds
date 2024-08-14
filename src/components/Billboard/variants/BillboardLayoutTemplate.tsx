@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState, useRef, useEffect } from 'react';
 import {
 	BillboardSlideProps,
 	BillboardLayoutTemplateProps,
@@ -8,6 +8,7 @@ import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import PhotoCredit from '../../PhotoCredit';
 import SlideMedia from '../../SlideMedia';
+import Image from '../../Image';
 import Link from '../../Link';
 import styles from '../Billboard.module.css';
 
@@ -58,13 +59,21 @@ export const BillboardSlide = forwardRef<
 		buttonText = 'Learn More',
 		hideSubtitle = false,
 		variant = 'classic',
+		titleGraphic = undefined,
+		video = undefined,
 		className = '',
 		...otherProps
 	},
 	ref,
 ) {
+	const [videoReady, setVideoReady] = useState<boolean>(false);
+	const playerRef = useRef<HTMLVideoElement | null>(null);
 	const classes = getClasses({
-		classes: ['billboard-slide', ...className.trim().split(' ')],
+		classes: [
+			'billboard-slide',
+			videoReady ? 'video-loaded' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	const subtitle = (() => {
@@ -116,8 +125,55 @@ export const BillboardSlide = forwardRef<
 					aria-label={data.title}
 				/>
 			)}
+			{variant === 'video' && !!video && (
+				<div className={styles['video-outer']}>
+					<video
+						ref={playerRef}
+						className={styles['billboard-video-player']}
+						autoPlay
+						loop
+						muted
+						playsInline
+					>
+						<source
+							src={video.url}
+							type='video/mp4'
+						/>
+
+						{!!video.tracks?.length &&
+							video.tracks.map((track) => {
+								return (
+									<track
+										key={`track-${track.srclang}`}
+										label={track.label}
+										kind={track.kind}
+										srcLang={track.srclang}
+										src={track.src}
+										default={track.isDefault}
+									/>
+								);
+							})}
+					</video>
+				</div>
+			)}
 		</div>
 	);
+
+	useEffect(() => {
+		const vidRef = playerRef?.current;
+
+		if (!vidRef) return () => {};
+
+		function handleVideoLoad() {
+			setVideoReady(true);
+		}
+
+		vidRef.addEventListener('loadeddata', handleVideoLoad);
+
+		return () => {
+			vidRef.removeEventListener('loadeddata', handleVideoLoad);
+		};
+	}, []);
 
 	if (variant === 'slim') {
 		return (
@@ -151,6 +207,16 @@ export const BillboardSlide = forwardRef<
 		>
 			<div className={styles['billboard-details']}>
 				<div className={styles['billboard-content']}>
+					{variant === 'video' && !!titleGraphic && (
+						<Image
+							className={styles['title-graphic']}
+							defaultSource={{
+								imageUrl: titleGraphic.url,
+							}}
+							id={titleGraphic.id}
+							aria-hidden='true'
+						/>
+					)}
 					<hgroup
 						role='group'
 						aria-roledescription='Heading Group'
@@ -158,7 +224,11 @@ export const BillboardSlide = forwardRef<
 						{!!subtitle && (
 							<Text
 								className={styles['billboard-subtitle']}
-								variant='textSm'
+								variant={
+									variant === 'video'
+										? 'textMd'
+										: 'textSm'
+								}
 								weight='medium'
 								aria-roledescription='subtitle'
 							>
@@ -169,7 +239,11 @@ export const BillboardSlide = forwardRef<
 							className={styles['billboard-title']}
 							id={`${data._id}_title`}
 							as={`h${heading}`}
-							variant='displayXs'
+							variant={
+								variant === 'video'
+									? 'displaySm'
+									: 'displayXs'
+							}
 							weight='semibold'
 						>
 							{data.title}

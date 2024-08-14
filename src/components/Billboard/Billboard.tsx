@@ -5,6 +5,7 @@ import { BillboardProps } from './billboard-types';
 import ClassicBillboard from './variants/ClassicBillboard';
 import SlimBillboard from './variants/SlimBillboard';
 import CarouselBillboard from './variants/CarouselBillboard';
+import VideoBillboard from './variants/VideoBillboard';
 import styles from './Billboard.module.css';
 
 /**
@@ -12,7 +13,14 @@ import styles from './Billboard.module.css';
  */
 const Billboard = forwardRef<HTMLElement, BillboardProps>(
 	function Billboard(
-		{ data, variant = 'classic', className = '', ...otherProps },
+		{
+			data,
+			variant = 'classic',
+			titleGraphic = undefined,
+			video = undefined,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -44,6 +52,19 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							className={classes}
 							data={dataArray}
 							{...propsSansPhotoCredit}
+						/>
+					</ErrorBoundary>
+				);
+			case 'video':
+				return (
+					<ErrorBoundary name='Video Billboard'>
+						<VideoBillboard
+							ref={ref}
+							className={classes}
+							data={firstDatum}
+							titleGraphic={titleGraphic}
+							video={video}
+							{...otherProps}
 						/>
 					</ErrorBoundary>
 				);
