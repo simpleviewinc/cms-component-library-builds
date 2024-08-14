@@ -63,7 +63,7 @@ const defaultStorySocials = socialMedia.map((item) => {
 					item.social_network as keyof typeof SocialTypes
 				}
 				sizeVariant='md'
-				to={item.link}
+				link={item.link}
 			/>
 		</li>
 	);

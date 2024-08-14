@@ -33,7 +33,7 @@ CustomSocial.args = {
 	socialName: 'custom',
 	sizeVariant: 'sm',
 	link: {
-		url: 'www.pinterest.com',
+		url: 'http://www.pinterest.com',
 		target: '_blank',
 	},
 	customIcon: {
