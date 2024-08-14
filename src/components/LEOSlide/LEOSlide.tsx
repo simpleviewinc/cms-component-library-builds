@@ -55,11 +55,11 @@ export type LEOSlideProps = {
 	 */
 	ticketUpgradesLabel?: string;
 	/**
-	 * Option to set the "Starting At" rate label text for items with booking data. Defaults to "Starting At".
+	 * Only used in lodging variants that have booking data. Option to set the "Starting At" rate label text
 	 */
 	rateLabel?: string;
 	/**
-	 * Option to set the number of deals on the "Deals" sticker
+	 * Only used in lodging variants that have booking data. Option to set the number of deals on the "Deals" sticker
 	 */
 	numberOfDeals?: number;
 } & SVComponentWithChildren &

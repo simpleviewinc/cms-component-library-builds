@@ -30,15 +30,16 @@ const LodgingSlide = forwardRef<
 	},
 	ref,
 ) {
+	const listingData = data as ListingType;
 	const classes = getClasses({
 		classes: [
 			'leo-slide-lodging',
 			'lodging',
+			listingData.booking_full ? 'booking' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
-	const listingData = data as ListingType;
 	const bookDirectInfo = listingData.booking_full ? (
 		<div className={styles['booking-content']}>
 			{!!listingData.booking_full?.suppliers?.[0]?.redirect_url &&
