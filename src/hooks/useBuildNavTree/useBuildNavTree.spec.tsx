@@ -165,7 +165,9 @@ describe('useBuildNavTree', () => {
 		let navTree: NavTreeType | null | undefined;
 
 		renderHook(() => {
-			navTree = useBuildNavTree({
+			const buildNavTree = useBuildNavTree();
+
+			navTree = buildNavTree({
 				docs: rawNavData.docs,
 				args: {
 					section: 'main',

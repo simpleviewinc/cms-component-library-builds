@@ -35,14 +35,11 @@ function calculateDepths(depth: number, navItem: NavTreeType) {
 	return returnItem;
 }
 
-/**
- * The `useBuildNavTree` hook returns a fully formatted nav tree object for use in building site navigations
- */
-export default function useBuildNavTree({
+function buildNavTree({
 	docs,
 	args,
 	callback = () => {},
-}: BuildNavTreeArgs): NavTreeType {
+}: BuildNavTreeArgs) {
 	const section: NavTreeType = {
 		shownChildren: [],
 		data: {},
@@ -89,4 +86,11 @@ export default function useBuildNavTree({
 	callback(returnValue);
 
 	return returnValue;
+}
+
+/**
+ * The `useBuildNavTree` hook returns a function which creates a fully formatted nav tree object for use in building site navigations
+ */
+export default function useBuildNavTree() {
+	return buildNavTree;
 }

@@ -9,7 +9,8 @@ export const Demo: StoryFn<BuildNavTreeArgs> = ({
 	args,
 	callback = () => {},
 }: BuildNavTreeArgs) => {
-	const navTree = useBuildNavTree({
+	const buildNavTree = useBuildNavTree();
+	const navTree = buildNavTree({
 		docs,
 		args,
 		callback,

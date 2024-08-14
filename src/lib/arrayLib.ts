@@ -1,4 +1,10 @@
 /* eslint-disable import/prefer-default-export */
+
+/*
+	ArrayLib functions have been copied and refactored from cms-core.
+	Visit this page for documentation: https://simpleviewtools.atlassian.net/wiki/spaces/TECHCMS3/pages/35390252/arrayLib
+*/
+
 type IndexArrayReturnType = {
 	[index: string]: {
 		[index: string]: any;
