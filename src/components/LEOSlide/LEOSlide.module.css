@@ -54,9 +54,9 @@
 
 :where(.leo-slide a.slide-wraplink)::before {
 	position: absolute;
-	content: '';
-	inset: 0;
 	z-index: var(--layer-1);
+	inset: 0;
+	content: '';
 }
 
 :where(.leo-slide :global(.listing-img-cont)) {
@@ -161,12 +161,17 @@
 
 @media (min-width: 37.5em) {
 	:where(.leo-slide:not(.sm)) {
-		max-width: var(--leo-slide-max-width-override, 100%);
-		width: 100%;
-		flex-direction: row-reverse;
-		justify-content: flex-end;
-		height: 230px;
 		--content-padding-block: var(--space-6) var(--space-5);
+
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		width: 100%;
+		max-width: var(--leo-slide-max-width-override, 100%);
+		min-height: 230px;
+	}
+
+	:where(.leo-slide:not(.sm) .image-wrapper) {
+		order: -1;
 	}
 
 	:where(.leo-slide:not(.sm) :global(.listing-img-cont)) {
@@ -174,32 +179,30 @@
 	}
 
 	:where(.leo-slide:not(.sm).restaurant) {
-		height: 234px;
+		min-height: 234px;
 	}
 
 	:where(.leo-slide:not(.sm).viator) {
-		height: 225px;
+		min-height: 225px;
 	}
 
 	:where(.leo-slide:not(.sm).book-direct) {
-		height: 242px;
+		min-height: 242px;
 	}
 
 	:where(.leo-slide:not(.sm) .content-wrapper) {
-		flex-grow: 1;
 		justify-content: center;
 	}
 
-	:where(.leo-slide:not(.sm) .flex-wrapper) {
-		display: flex;
-		width: 100%;
-		justify-content: space-between;
+	:where(.leo-slide:not(.sm):has(.content-right) .flex-wrapper) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 144px;
 	}
 
 	:where(.leo-slide:not(.sm) .content-right) {
 		display: flex;
 		flex-direction: row;
-		flex-basis: 9rem;
+		inline-size: 100%;
 		padding-inline: var(--space-5);
 		margin-block: var(--space-6);
 		border-left: 1px solid var(--gray-300);
@@ -282,14 +285,21 @@
 }
 
 @media (hover: hover) {
-	:where(.leo-slide:hover a.slide-wraplink),
-	:where(.leo-slide .content a.location:hover) {
+	:where(.leo-slide:hover a.slide-wraplink .title),
+	:where(
+			.leo-slide
+				.flex-wrapper
+				a:not(:global(.btn-primary), :global(.btn-link)):hover
+		) {
 		text-decoration: underline;
 	}
 
 	:where(
-			.leo-slide:hover:has(.content a:hover, button:hover)
-				a.slide-wraplink
+			.leo-slide:hover:has(
+					.flex-wrapper a:not(.a.slide-wraplink):hover,
+					button:hover
+				)
+				.title
 		) {
 		text-decoration: none;
 	}

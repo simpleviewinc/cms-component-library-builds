@@ -57,6 +57,14 @@ Lodging.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+};
+
+export const BookDirect = Template.bind({});
+BookDirect.args = {
+	data: listingData[4],
+	assetFormat,
+	hasTripBuilder: true,
+	listingsCategoryMap: listingsCategoryMapping,
 	numberOfDeals: 4,
 	pageLayoutType: 'map',
 };
@@ -94,16 +102,6 @@ Offer.args = {
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 };
-
-// export const BookDirect = Template.bind({});
-// BookDirect.args = {
-// 	data: {
-// 		...testData.accommodation,
-// 	},
-// 	hasTripBuilder: true,
-// 	listingsCategoryMap: listingsCategoryMapping,
-// 	imageAspectRatio: [332, 242],
-// };
 
 // export const Viator = Template.bind({});
 // Viator.args = {
