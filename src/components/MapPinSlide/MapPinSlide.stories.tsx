@@ -37,6 +37,16 @@ Restaurant.args = {
 
 export const Lodging = Template.bind({});
 Lodging.args = {
+	data: {
+		...listingData[3],
+		booking_full: undefined,
+		booking_price_avg: undefined,
+	},
+	listingsCategoryMap: listingsCategoryMapping,
+};
+
+export const BookDirect = Template.bind({});
+BookDirect.args = {
 	data: listingData[3],
 	listingsCategoryMap: listingsCategoryMapping,
 };
