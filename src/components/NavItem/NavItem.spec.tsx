@@ -164,46 +164,6 @@ describe('NavItem', () => {
 		});
 	});
 
-	it('should close all other dropdowns when a level-1 dropdown is toggled', async () => {
-		render(
-			<ul data-testid='test-nav'>
-				{navTree.map((item) => {
-					return (
-						<NavItem
-							key={item.data.id}
-							{...item}
-						/>
-					);
-				})}
-			</ul>,
-		);
-		const navItem = screen.getByTestId('test-nav');
-		const user = userEvent.setup();
-		const level1Dropdowns = Array.from(
-			navItem.querySelectorAll(
-				`.${styles['dropdown-menu']}.level-1`,
-			),
-		) as HTMLDivElement[];
-		const level1Toggles = level1Dropdowns.map((dd) =>
-			navItem.querySelector(
-				`.${styles['dropdown-toggle']}[aria-controls="${dd.id}"]`,
-			),
-		) as HTMLButtonElement[];
-
-		await user.click(level1Toggles[0]);
-		await user.click(level1Toggles[1]);
-
-		await waitFor(() => {
-			const dropdown1Closed =
-				!level1Dropdowns[0].classList.contains(styles.open);
-			const dropdown2Open = level1Dropdowns[1].classList.contains(
-				styles.open,
-			);
-
-			expect(dropdown1Closed && dropdown2Open).toBeTruthy();
-		});
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<ul>

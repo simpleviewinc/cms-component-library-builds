@@ -69,6 +69,7 @@ const NavItem = ({
 	target = undefined,
 	shownChildren = undefined,
 	isLazyLoaded = false,
+	isShown = true,
 	className = '',
 	...otherProps
 }: NavItemProps) => {
@@ -139,6 +140,14 @@ const NavItem = ({
 		],
 		cssModules: [styles],
 	});
+	const dropdownInnerClasses = getClasses({
+		classes: [
+			'dropdown-inner',
+			`level-${depth}`,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 	const dropdownToggleClasses = getClasses({
 		classes: [
 			'dropdown-toggle',
@@ -172,14 +181,14 @@ const NavItem = ({
 
 		if (dropdownOpen) {
 			dropdown.style.height = `${dropdownInner?.offsetHeight}px`;
-			dropdown.classList.add(styles.open);
+			dropdown.classList.add(styles.open, 'open');
 		} else {
 			dropdown.style.height = `${dropdown.offsetHeight}px`;
-			dropdown.classList.remove(styles.opened);
+			dropdown.classList.remove(styles.opened, 'opened');
 
 			setTimeout(() => {
 				dropdown.style.height = '';
-				dropdown.classList.remove(styles.open);
+				dropdown.classList.remove(styles.open, 'open');
 			}, 50);
 		}
 
@@ -196,6 +205,8 @@ const NavItem = ({
 			<li
 				className={classes}
 				data-level={depth}
+				data-lazy-loaded={isLazyLoaded}
+				data-is-shown={isShown}
 				{...otherProps}
 			>
 				<div className={navItemControlClasses}>
@@ -252,10 +263,11 @@ const NavItem = ({
 						ref={dropdownRef}
 						className={dropdownMenuClasses}
 						id={`dropdown-${data.id}`}
+						data-level={depth}
 					>
 						<ul
 							ref={dropdownInnerRef}
-							className={styles['dropdown-inner']}
+							className={dropdownInnerClasses}
 						>
 							{shownChildren.map((child) => {
 								return (

@@ -1,6 +1,7 @@
 import NavItem from './NavItem';
 
 export type {
+	NavItemIconType,
 	NavItemType,
 	NavItemProps,
 	NavItemControlProps,

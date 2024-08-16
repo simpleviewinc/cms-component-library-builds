@@ -1,0 +1,82 @@
+:where(.combo-nav) {
+	position: relative;
+	z-index: var(--layer-1);
+	block-size: 100%;
+	inline-size: 100%;
+	padding: var(--space-10);
+	background: var(--base-white);
+}
+
+:where(.combo-nav .combo-nav-inner) {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 60px;
+	max-width: 708px;
+}
+
+:where(.combo-nav) :global(.nav-item, .dropdown-menu.level-1) {
+	width: calc(50% - 40px);
+}
+
+:where(.combo-nav .nav-list) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-5);
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+:where(.combo-nav :global(.nav-item)) {
+	position: static;
+}
+
+:where(.combo-nav :global(.nav-item-control.level-1)) {
+	--icon-font-size-override: 1.375rem;
+
+	justify-content: start;
+	gap: var(--space-5);
+}
+
+:where(.combo-nav :global(.dropdown-menu)) {
+	--icon-font-size-override: var(--font-size-text-lg);
+}
+
+:where(.combo-nav :global(.dropdown-menu.level-1)) {
+	position: absolute;
+	inset: 0 0 0 auto;
+	height: auto !important;
+	overflow-y: auto;
+	overflow-x: hidden;
+}
+
+:where(.combo-nav :global(.dropdown-inner)) {
+	gap: var(--space-4);
+	padding-block: var(--space-4) 0;
+	padding-inline: var(--space-5) 0;
+}
+
+:where(.combo-nav :global(.dropdown-inner.level-1)) {
+	padding: 0;
+}
+
+/*----- secondary nav -----*/
+
+:where(.combo-nav .nav-list.secondary),
+:where(.combo-nav .nav-list.secondary :global(.dropdown-inner)) {
+	gap: var(--space-3);
+}
+
+:where(
+		.combo-nav
+			.nav-list.secondary
+			:global(.nav-item-control.level-1)
+	) {
+	--icon-font-size-override: var(--font-size-text-lg);
+}
+
+:where(.combo-nav .nav-list.secondary :global(.nav-link.level-1)) {
+	font-size: var(--font-size-text-xl);
+	line-height: var(--font-lineheight-text-xl);
+}
