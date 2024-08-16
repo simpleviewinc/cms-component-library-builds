@@ -1,5 +1,4 @@
 import React, { forwardRef, useEffect, useState } from 'react';
-import { da } from 'date-fns/locale';
 import ErrorBoundary from '../../ErrorBoundary';
 import {
 	HeadingType,
@@ -18,9 +17,6 @@ import {
 import { ImageType } from '../../Image';
 import PhotoCredit from '../../PhotoCredit';
 import styles from './PostcardLayout.module.css';
-
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Delete all `TODO` comments in file.
 
 export type PostcardLayoutProps = {
 	/**
@@ -54,6 +50,10 @@ export type PostcardLayoutProps = {
 	/**
 	 * Subtitle displayed
 	 */
+	/**
+	 * Component or information displayed to displaay on top of the picture.
+	 */
+	pictureContent?: React.ReactNode;
 	subtitle?: React.ReactNode;
 	/**
 	 * Aria label attribute for screen readers
@@ -62,13 +62,11 @@ export type PostcardLayoutProps = {
 		loading?: 'lazy' | 'eager';
 		dimensions?: 'auto' | 'unset';
 	} & Omit<GenerateSourcesProps, 'asset'>;
-	'aria-label'?: string;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
-/*
- *
+/**
+ * The `PostcardLayout` component handles the layout of the Postcards.
  */
 const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 	function PostcardLayout(
@@ -80,6 +78,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			hasTripBuilder,
 			showPhotoCredit,
 			contentLeft,
+			pictureContent,
 			subtitle,
 			assetFormat,
 			className = '',
@@ -91,17 +90,13 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 		const classes = getClasses({
 			classes: [
 				'postcard-layout',
+				slideType,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
 		});
 
 		const [assets, setAssets] = useState<ImageType>();
-
-		// const ariaLabel = args?.['aria-label'];
-		const sanitizedArgs = { ...args };
-		delete sanitizedArgs['aria-label'];
-
 		const { generateSources } = useCloudinaryAsset();
 
 		useEffect(() => {
@@ -137,27 +132,31 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 				<div
 					ref={ref}
 					className={classes}
-					{...sanitizedArgs}
+					{...args}
 				>
 					<div className={styles['content-wrapper']}>
 						{!!subtitle && <div>{subtitle}</div>}
-						<Text
-							className={styles.title}
-							as={`h${heading}`}
-							variant='textMd'
-							weight='semibold'
+						<WrapLink
+							link={data.link || undefined}
+							className={styles['slide-wraplink']}
 						>
-							<WrapLink
-								link={data.link}
-								className={styles['card-link']}
+							<Text
+								className={styles.title}
+								as={`h${heading}`}
+								variant='textMd'
+								weight='semibold'
 							>
 								{data.title}
-							</WrapLink>
-						</Text>
-						<div className={styles.details}>{children}</div>
+							</Text>
+						</WrapLink>
+						<div className={styles.content}>{children}</div>
 					</div>
-
 					<div className={styles['image-wrapper']}>
+						{!!pictureContent && (
+							<div className={styles['picture-content']}>
+								{pictureContent}
+							</div>
+						)}
 						{showPhotoCredit && (
 							<PhotoCredit
 								variant='contained'
@@ -168,8 +167,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 							<SlideMedia
 								className={styles.media}
 								asset={assets as ImageType}
-								aspectRatio={imageAspectRatio}
-								favBtnPadding={16}
+								favBtnPadding={12}
 								favoritesData={
 									data.recid
 										? {
@@ -184,10 +182,14 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 							/>
 						)}
 					</div>
+
 					{!!contentLeft && (
-						<div className={styles['content-left']}>
-							{contentLeft}
-						</div>
+						<WrapLink
+							className={styles['content-left']}
+							link={data.link || undefined}
+						>
+							<div>{contentLeft}</div>
+						</WrapLink>
 					)}
 				</div>
 			</ErrorBoundary>

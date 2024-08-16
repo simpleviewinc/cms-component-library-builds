@@ -4,10 +4,34 @@
 	display: flex;
 	flex-direction: row-reverse;
 	width: 100%;
+	height: 125px;
 	overflow: clip;
 	border-radius: var(--radius-2xl);
-	height: 125px;
 	border: 1px var(--gray-300) solid;
+}
+
+/* 12,16,28 */
+
+:where(.postcard-layout .image-wrapper) {
+	position: relative;
+	max-width: var(--space-24);
+	background-color: lightgray;
+	min-width: var(--postcard-layout-width);
+}
+
+:where(.postcard-layout .image-wrapper :global(.img-cont)) {
+	aspect-ratio: 100/125;
+}
+
+:where(.postcard-layout .image-wrapper .picture-content) {
+	position: absolute;
+	inset: 0;
+	z-index: 20;
+	pointer-events: none;
+}
+
+:where(.postcard-layout .image-wrapper :global(.img-cont .favorite-button)) {
+	z-index: 100;
 }
 
 :where(.postcard-layout .content-wrapper) {
@@ -17,14 +41,25 @@
 	gap: var(--size-1);
 	padding: var(--space-5) var(--space-4); 
 	flex: 1;
-}
-
-:where(.postcard-layout .image-wrapper) {
 	position: relative;
+
 }
 
 :where(.postcard-layout .content-wrapper .title) {
 	font-size: var(--postcard-layout-title-font-size);
+}
+
+:where(.postcard-layout a.slide-wraplink)::before {
+	position: absolute;
+	content: '';
+	inset: 0;
+	z-index: var(--layer-3);
+}
+
+@media (hover:hover) {
+	:where(.postcard-layout:hover .title) {
+		text-decoration: underline;
+	}
 }
 
 :where(.postcard-layout .image-wrapper :global(.photo-credit)) {
@@ -32,16 +67,26 @@
 }
 
 
-:where(.postcard-layout .image-wrapper) {
-	max-width: var(--space-24);
-	background-color: lightgray;
-	min-width: var(--postcard-layout-width);
-}
-
 @container (min-width: 37.5rem) {
 	:where(.postcard-layout) {
 		--postcard-layout-width: 225px;
 		height: 225px;
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
+		aspect-ratio: 1/1;
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.img-cont .favorite-button)) {
+		--image-padding: var(--space-4);
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.photo-credit)) {
+		position: absolute;
+		display: block;
+		bottom: var(--space-4);
+		right: var(--space-6);
+		z-index: 20;
 	}
 
 	:where(.postcard-layout .content-wrapper) {
@@ -52,18 +97,6 @@
 	:where(.postcard-layout .content-wrapper .title) {
 		--postcard-layout-title-font-size: var(--font-size-text-xl);
 	}
-
-	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
-		--aspect-ratio: 1/1 !important;
-	}
-
-	:where(.postcard-layout .image-wrapper :global(.photo-credit)) {
-		position: absolute;
-		display: block;
-		bottom: var(--space-4);
-		right: var(--space-6);
-		z-index: 20;
-	}
 }
 
 @container (min-width: 62.5rem) {
@@ -72,16 +105,20 @@
 		height: 250px;
 	}
 
-	:where(.postcard-layout .content-wrapper .title) {
-		--postcard-layout-title-font-size: var(--font-size-display-xs);
-	}
-
 	:where(.postcard-layout .content-wrapper) {
 		gap: var(--space-1);
 	}
 
+	:where(.postcard-layout .content-wrapper .title) {
+		--postcard-layout-title-font-size: var(--font-size-display-xs);
+	}
+
 	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
-		--aspect-ratio: 375/250 !important;
+		aspect-ratio: 375/250;
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.img-cont .favorite-button)) {
+		--image-padding: 28px;
 	}
 }
 
