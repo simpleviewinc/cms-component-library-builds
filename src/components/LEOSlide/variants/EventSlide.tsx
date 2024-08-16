@@ -120,7 +120,6 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 				);
 			return null;
 		})();
-		const buyTicketsUrl = typedData.linkUrl || typedData.linkurl;
 
 		return (
 			<LEOSlideLayout
@@ -147,21 +146,25 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 						</Text>
 					)}
 
-				{(!!buyTicketsUrl || !!ticketUpgradesUrl) && (
+				{((!!typedData.linkUrl && !!typedData.ticketmaster) ||
+					!!ticketUpgradesUrl) && (
 					<footer className={styles['buttons-row']}>
-						{!!buyTicketsUrl && (
-							<Link
-								className={styles['buy-tickets-button']}
-								to={{
-									url: buyTicketsUrl,
-									target: '_blank',
-								}}
-								size='small'
-								variant='primary'
-							>
-								{buyTicketsButtonText}
-							</Link>
-						)}
+						{!!typedData.linkUrl &&
+							!!typedData.ticketmaster && (
+								<Link
+									className={
+										styles['buy-tickets-button']
+									}
+									to={{
+										url: typedData.linkUrl,
+										target: '_blank',
+									}}
+									size='small'
+									variant='primary'
+								>
+									{buyTicketsButtonText}
+								</Link>
+							)}
 
 						{!!ticketUpgradesUrl && (
 							<Link

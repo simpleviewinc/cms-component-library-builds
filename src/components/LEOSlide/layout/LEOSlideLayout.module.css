@@ -39,6 +39,8 @@
 }
 
 :where(.leo-slide .content-wrapper .title) {
+	position: relative;
+	z-index: var(--layer-2);
 	font-size: var(--font-size-text-lg);
 	font-weight: var(--font-weight-semibold);
 	line-height: var(--font-lineheight-text-lg);
@@ -59,11 +61,14 @@
 }
 
 :where(.leo-slide.event .image-wrapper .left-content) {
+	position: relative;
 	display: none;
 }
 
 :where(.leo-slide .content-wrapper .sticker) {
+	position: relative;
 	display: unset;
+	align-self: start;
 	z-index: var(--layer-3);
 	margin-block-start: calc(
 		(var(--content-padding-block) * -1) - 12px
@@ -80,6 +85,23 @@
 :where(.leo-slide .content a) {
 	position: relative;
 	z-index: var(--layer-2);
+}
+
+/* This is outside :where() to override the global .sr-only styles */
+.leo-slide:has(:global(.date-sticker))
+	:is(.sticker, .left-content)
+	:global(.sr-only) {
+	inset: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	clip: unset;
+	white-space: normal;
+	text-align: center;
+	opacity: 0;
 }
 
 @media (min-width: 37.5em) {
@@ -205,15 +227,14 @@
 }
 
 @media (hover: hover) {
-	:where(.leo-slide:hover .title a),
+	:where(.leo-slide:hover a.slide-wraplink),
 	:where(.leo-slide .content a.location:hover) {
 		text-decoration: underline;
 	}
 
 	:where(
 			.leo-slide:hover:has(.content a:hover, button:hover)
-				.title
-				a
+				a.slide-wraplink
 		) {
 		text-decoration: none;
 	}

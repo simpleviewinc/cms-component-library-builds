@@ -10,8 +10,8 @@ import { OfferType } from '../../../types/LEO/OfferType';
 import { WrapLink } from '../../Link';
 import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
 import { Text } from '../../Text';
-import styles from './LEOSlideLayout.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from './LEOSlideLayout.module.css';
 
 export type LEOSlideLayoutProps = {
 	/**
@@ -101,21 +101,21 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 									{stickerContent}
 								</span>
 							)}
-							<Text
-								as={`h${heading}`}
-								className={styles.title}
+							<WrapLink
+								className={styles['slide-wraplink']}
+								link={
+									data.url
+										? { url: data.url }
+										: undefined
+								}
 							>
-								<WrapLink
-									className={styles['slide-wraplink']}
-									link={
-										data.url
-											? { url: data.url }
-											: undefined
-									}
+								<Text
+									as={`h${heading}`}
+									className={styles.title}
 								>
 									{data.title}
-								</WrapLink>
-							</Text>
+								</Text>
+							</WrapLink>
 							<div className={styles.content}>
 								{children}
 							</div>

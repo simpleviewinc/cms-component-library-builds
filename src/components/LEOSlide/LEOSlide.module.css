@@ -3,8 +3,16 @@
 	width: fit-content;
 }
 
-:where(.leo-slide .meta-text) {
+:where(.leo-slide) :where(.meta-text, .location, .category) {
 	color: var(--gray-600);
+}
+
+:where(.location) {
+	align-self: start;
+}
+
+:where(.location :global(.text)) {
+	color: inherit;
 }
 
 :where(.leo-slide .meta-wrapper) {
@@ -34,4 +42,8 @@
 
 :where(.leo-slide.lg .buttons-row) {
 	justify-content: start;
+}
+
+:where(.leo-slide .date-sticker) {
+	position: relative;
 }
