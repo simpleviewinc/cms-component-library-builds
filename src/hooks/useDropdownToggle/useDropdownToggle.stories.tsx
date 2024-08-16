@@ -146,14 +146,36 @@ export const Demo = () => {
 	);
 };
 
+const description = `
+The \`useDropdownToggle\` hook tracks and updates dropdown states in a navigation with submenus.
+					
+The hook returns three items: \`openDropdowns\`, \`handleToggleDropdown\`, and \`setOpenDropdowns\`. Their utilities are outlined below.
+
+#### **\`openDropdowns: string[]\`**
+An array of dropdown IDs, each of whose dropdown is currently open.
+
+#### **\`handleToggleDropdown: (ids: string[], depth: number) => void\`**
+A function to toggle dropdowns.
+
+\`ids\` is an array of dropdown IDs which should contain the following:
+
+- The toggled dropdown's ID
+- The IDs of any descendant dropdowns that should be affected (optional). Descendant dropdown IDs are typically passed in when the top-level dropdown is being closed and all its descendant dropdowns should also be closed.
+
+\`depth\` is the depth in the nav tree of the toggled dropdown.
+
+#### **\`setOpenDropdowns: React.Dispatch<React.SetStateAction<string[] | null>>\`**
+
+The state setter function for \`openDropdowns\`. This is not always needed, but it's there just in case.
+`;
+
 const meta: Meta = {
 	title: 'Hooks/Use Dropdown Toggle',
 	component: Demo,
 	parameters: {
 		docs: {
 			description: {
-				component:
-					'The `useDropdownToggle` hook tracks and updates dropdown states in a navigation with submenus.',
+				component: description,
 			},
 		},
 	},
