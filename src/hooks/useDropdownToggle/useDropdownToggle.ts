@@ -1,7 +1,3 @@
-/*
-	This hook is demoed in Nav Item (System Assets / Nav Item)
-*/
-
 import { useState } from 'react';
 
 export default function useDropdownToggle() {

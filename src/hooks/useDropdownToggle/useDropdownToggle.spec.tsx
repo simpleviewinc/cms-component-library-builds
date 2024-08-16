@@ -1,17 +1,7 @@
 import { renderHook, act } from '@testing-library/react';
 import useDropdownToggle from './useDropdownToggle';
 
-const ids = [
-	'abc',
-	'def',
-	'ghi',
-	'jkl',
-	'mno',
-	'pqr',
-	'stu',
-	'vwx',
-	'yz',
-];
+const ids = ['abc', 'def', 'ghi', 'jkl'];
 
 describe('useDropdownToggle', () => {
 	it('should open the selected dropdown', () => {
