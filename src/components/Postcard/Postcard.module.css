@@ -80,7 +80,7 @@
 /*=====----- CONTENT -----=====*/
 /*=============================*/
 
-:where(.postcard .details, .postcard .postcard-header) {
+/* :where(.postcard .details, .postcard .postcard-header) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
@@ -98,7 +98,7 @@
 		var(--content-side-padding)
 	);
 	z-index: 2;
-}
+} */
 
 /*----- tags -----*/
 
@@ -205,9 +205,9 @@
 		min-height: 275px;
 	}
 
-	:where(.postcard .details) {
+	/* :where(.postcard .details) {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-	}
+	} */
 }

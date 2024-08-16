@@ -3,11 +3,39 @@ import React from 'react';
 import Postcard, { PostcardProps } from './Postcard';
 import { Panel, PanelColumn } from '../Panel';
 import * as testData from '../../utils/test-data';
+import { GenerateSourcesProps } from '../../hooks';
 
 export default {
 	title: 'Widgets/Postcard',
 	component: Postcard,
 } as Meta<typeof Postcard>;
+
+const cloudinaryUrl =
+	'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg';
+
+testData.slide.asset.thumbnail = cloudinaryUrl;
+
+const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+	defaultSize: {
+		width: 120,
+		aspect: 100 / 125,
+	},
+	sizes: [
+		{
+			minScreenWidth: '1024px',
+			width: 400,
+			aspect: 375 / 250,
+		},
+		{
+			minScreenWidth: '600px',
+			width: 250,
+			aspect: 225 / 225,
+		},
+	],
+	defaultFormat: 'jpg',
+	formats: ['avif', 'webp', 'jpg'],
+	gravity: { x: 1100, y: 600 },
+};
 
 // eslint-disable-next-line prefer-destructuring
 const listingsCategoryMap = testData.listingsCategoryMap;
@@ -109,6 +137,7 @@ export const Slide = Template.bind({});
 Slide.args = {
 	data: testData.slide,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Video = Template.bind({});

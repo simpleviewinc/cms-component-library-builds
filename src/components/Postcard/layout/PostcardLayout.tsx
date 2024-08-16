@@ -48,12 +48,12 @@ export type PostcardLayoutProps = {
 	 */
 	contentLeft?: React.ReactNode;
 	/**
-	 * Subtitle displayed
-	 */
-	/**
 	 * Component or information displayed to displaay on top of the picture.
 	 */
-	pictureContent?: React.ReactNode;
+	stickerOverlay?: React.ReactNode;
+	/**
+	 * Subtitle displayed
+	 */
 	subtitle?: React.ReactNode;
 	/**
 	 * Aria label attribute for screen readers
@@ -73,12 +73,11 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 		{
 			data,
 			heading,
-			imageAspectRatio,
 			slideType,
 			hasTripBuilder,
 			showPhotoCredit,
 			contentLeft,
-			pictureContent,
+			stickerOverlay: pictureContent,
 			subtitle,
 			assetFormat,
 			className = '',
@@ -134,6 +133,15 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 					className={classes}
 					{...args}
 				>
+					{true && (
+						<Text
+							as='span'
+							variant='slideSponsored'
+							className={styles.sponsored}
+						>
+							Sponsored
+						</Text>
+					)}
 					<div className={styles['content-wrapper']}>
 						{!!subtitle && <div>{subtitle}</div>}
 						<WrapLink
@@ -150,6 +158,13 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 							</Text>
 						</WrapLink>
 						<div className={styles.content}>{children}</div>
+						{showPhotoCredit && (
+							<PhotoCredit
+								variant='uncontained'
+								hideIcon
+								title={data.credit}
+							/>
+						)}
 					</div>
 					<div className={styles['image-wrapper']}>
 						{!!pictureContent && (
@@ -157,7 +172,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								{pictureContent}
 							</div>
 						)}
-						{showPhotoCredit && (
+						{showPhotoCredit && data.credit && (
 							<PhotoCredit
 								variant='contained'
 								title={data.credit}
@@ -188,7 +203,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 							className={styles['content-left']}
 							link={data.link || undefined}
 						>
-							<div>{contentLeft}</div>
+							{contentLeft}
 						</WrapLink>
 					)}
 				</div>
