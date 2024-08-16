@@ -11,6 +11,7 @@ const MosaicBillboard = forwardRef<HTMLElement, MosaicBillboardProps>(
 	function MosaicBillboard(
 		{
 			data,
+			titleID,
 			heading = 1,
 			hideSubtitle = false,
 			className = '',
@@ -33,8 +34,8 @@ const MosaicBillboard = forwardRef<HTMLElement, MosaicBillboardProps>(
 		return (
 			<BillboardLayoutTemplate
 				ref={ref}
+				titleID={titleID}
 				className={classes}
-				isCarousel
 				{...otherProps}
 			>
 				<Marquee variant={marqueeLayout}>
@@ -42,6 +43,9 @@ const MosaicBillboard = forwardRef<HTMLElement, MosaicBillboardProps>(
 						return (
 							<BillboardSlide
 								key={item._id}
+								titleID={
+									index === 0 ? titleID : undefined
+								}
 								data={item}
 								heading={index === 0 ? heading : 2}
 								hideButtonLink

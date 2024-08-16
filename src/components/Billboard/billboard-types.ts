@@ -169,6 +169,10 @@ export type MosaicBillboardProps = {
 	 * An array of slide data to feed into the slideshow. Allows up to 5 to be rendered.
 	 */
 	data: DataType[];
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
 	heading?: HeadingType;
 	hideSubtitle?: boolean;
 } & SVComponent &

@@ -80,6 +80,7 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							ref={ref}
 							className={classes}
 							data={dataArray}
+							titleID={titleID}
 							{...propsSansPhotoCredit}
 						/>
 					</ErrorBoundary>
