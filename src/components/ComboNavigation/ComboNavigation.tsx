@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { NavTreeType } from '../../types/data-types';
+import { NavTreeType } from '../../types/navigation/NavigationType';
 import NavItem from '../NavItem';
 import { IconProps } from '../Icon';
 import styles from './ComboNavigation.module.css';

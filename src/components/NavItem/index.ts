@@ -4,5 +4,6 @@ export type {
 	NavItemType,
 	NavItemProps,
 	NavItemControlProps,
+	DropdownMenuProps,
 } from './NavItem';
 export default NavItem;
