@@ -62,7 +62,7 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 		});
 
 		switch (dataType) {
-			case 'lodging':
+			case 'accommodation':
 				return (
 					<ErrorBoundary name='Lodging Postcard'>
 						<LodgingPostcard

@@ -1,6 +1,6 @@
 export type VariantTypes =
-	| 'accommodation'
-    | 'attraction'
+	| 'lodging'
+	| 'attraction'
 	| 'blog'
 	| 'event'
 	| 'mediagallery'

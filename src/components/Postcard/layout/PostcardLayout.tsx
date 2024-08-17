@@ -144,21 +144,23 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 					)}
 					<div className={styles['content-wrapper']}>
 						{!!subtitle && <div>{subtitle}</div>}
-						<WrapLink
-							link={data.link || undefined}
-							className={styles['slide-wraplink']}
-						>
-							<Text
-								className={styles.title}
-								as={`h${heading}`}
-								variant='textMd'
-								weight='semibold'
+						{!!data.title && (
+							<WrapLink
+								link={data.link || undefined}
+								className={styles['slide-wraplink']}
 							>
-								{data.title}
-							</Text>
-						</WrapLink>
+								<Text
+									className={styles.title}
+									as={`h${heading}`}
+									variant='textMd'
+									weight='semibold'
+								>
+									{data.title}
+								</Text>
+							</WrapLink>
+						)}
 						<div className={styles.content}>{children}</div>
-						{showPhotoCredit && (
+						{showPhotoCredit && data.credit && (
 							<PhotoCredit
 								variant='uncontained'
 								hideIcon
@@ -191,6 +193,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 										  }
 										: undefined
 								}
+								aria-label={data.title}
 								type={data.asset.type}
 								hasTripBuilder={hasTripBuilder}
 								link={data.link}
