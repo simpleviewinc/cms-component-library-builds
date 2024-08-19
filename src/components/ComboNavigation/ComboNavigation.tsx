@@ -9,7 +9,7 @@ import styles from './ComboNavigation.module.css';
 
 export type ComboNavigationProps = {
 	/**
-	 * A tree of nav items and their descendants, structured by the `useBuildNavTree` hook
+	 * A tree of nav items and their descendants. `items` are structured by the `useBuildNavTree` hook
 	 */
 	navLists: {
 		id: string;

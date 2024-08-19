@@ -39,6 +39,8 @@
 	gap: var(--space-5);
 }
 
+/*----- dropdown menus -----*/
+
 :where(.combo-nav :global(.dropdown-menu)) {
 	--icon-font-size-override: var(--font-size-text-lg);
 }

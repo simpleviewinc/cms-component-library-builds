@@ -2,7 +2,6 @@ import {
 	DataType,
 	CategoryMap,
 	SocialMediaLinkType,
-	NavTreeType,
 } from '../types/data-types';
 import { WeatherAPIResponse } from '../types/weather';
 

@@ -42,7 +42,11 @@ function buildNavTree({
 }: BuildNavTreeArgs) {
 	const section: NavTreeType = {
 		shownChildren: [],
-		data: {},
+		data: {
+			id:
+				docs.find((doc) => doc.folderHref === args.start)?.id ??
+				docs[0].id,
+		},
 	};
 	const casted: NavTreeType[] = docs.map((doc) => {
 		return {

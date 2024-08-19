@@ -47,7 +47,7 @@ export type DropdownMenuProps = Omit<NavItemType, 'href' | 'section'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
- * The Nav Item component renders list items for various site navigations
+ * The Nav Item component renders list items for various site navigations.
  */
 const NavItem = ({
 	data,
@@ -243,13 +243,13 @@ const NavItem = ({
 							}
 						>
 							<Icon
-								className={styles['open-icon']}
+								className={`${styles['open-icon']} open-icon`}
 								{...openIcon}
 								widthType='inherit'
 								aria-hidden='true'
 							/>
 							<Icon
-								className={styles['close-icon']}
+								className={`${styles['close-icon']} close-icon`}
 								{...closeIcon}
 								widthType='inherit'
 								aria-hidden='true'

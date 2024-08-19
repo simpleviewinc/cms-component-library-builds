@@ -34,6 +34,9 @@ export * from './Pagination/CarouselArrows';
 export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
 
+export { default as ComboNavigation } from './ComboNavigation';
+export * from './ComboNavigation';
+
 export { default as Cover } from './Cover';
 export * from './Cover';
 
@@ -140,6 +143,9 @@ export * from './NavCallsToAction';
 
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
+
+export { default as NavItem } from './NavItem';
+export * from './NavItem';
 
 export { default as NavMenuButton } from './NavMenuButton';
 export * from './NavMenuButton';
