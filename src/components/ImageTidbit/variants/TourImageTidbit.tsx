@@ -4,13 +4,14 @@ import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
 import Icon from '../../Icon';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const TourImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function TourImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -23,16 +24,17 @@ const TourImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{data.region && data.region.title && (
-				<p
+				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
+					variant='textMd'
+					weight='medium'
 				>
 					{data.region.title}
-				</p>
+				</Text>
 			)}
 			{data.time_range && (
 				<span
@@ -41,11 +43,17 @@ const TourImageTidbit = forwardRef<
 					<Icon
 						className={styles['time-range-icon']}
 						appearance='regular'
-						iconSize='sm'
 						name='clock'
-						widthType='fixed'
+						iconSize='sm'
+						widthType='inherit'
 					/>
-					<span>{data.time_range}</span>
+					<Text
+						as='span'
+						variant='textSm'
+						weight='medium'
+					>
+						{data.time_range}
+					</Text>
 				</span>
 			)}
 		</ImageTidbitLayoutTemplate>

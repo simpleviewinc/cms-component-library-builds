@@ -1,0 +1,81 @@
+:where(.nav-menu-button) {
+	--block-padding: 6px;
+	position: relative;
+	display: inline-flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 2px;
+	min-inline-size: 38px;
+	min-block-size: 40px;
+	padding-block-end: var(--block-padding-end, revert);
+	padding-block-start: var(--block-padding);
+	margin: 0;
+	font-family: var(--font-brand-body);
+	font-weight: var(--font-weight-medium);
+	font-size: var(--font-size-text-sm);
+	line-height: 1.25;
+	text-align: center;
+	color: var(--base-white);
+	border: none;
+	background-color: transparent;
+	cursor: pointer;
+}
+
+:where(.nav-menu-button):focus-visible {
+	outline: var(--ring-brand-white);
+}
+
+:where(.nav-menu-button):disabled,
+:where(.nav-menu-button.disabled),
+:where(.nav-menu-button[aria-disabled='true']) {
+	cursor: not-allowed;
+}
+
+:where(.nav-menu-button) :where(.close-icon, .open-icon, .menu-text) {
+	inline-size: 100%;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+:where(.nav-menu-button) :where(.close-icon, .open-icon) {
+	font-size: var(--font-size-text-lg);
+}
+
+:where(.nav-menu-button) :where(.open-icon, .menu-text) {
+	opacity: 1;
+	visibility: visible;
+}
+
+:where(.nav-menu-button .open-icon) {
+	inline-size: 100%;
+}
+
+:where(.nav-menu-button .close-icon) {
+	position: absolute;
+	inset: 50% auto auto 50%;
+	translate: -50% -50%;
+	opacity: 0;
+	visibility: hidden;
+}
+
+/*----- active button -----*/
+
+:where(.nav-menu-button.active) :where(.open-icon, .menu-text) {
+	opacity: 0;
+	visibility: hidden;
+}
+
+:where(.nav-menu-button.active .close-icon) {
+	opacity: 1;
+	visibility: visible;
+}
+
+/*----- handle no rendered icons -----*/
+
+:where(.nav-menu-button .fa-icon:not(:has(svg))) {
+	display: none;
+}
+
+:where(.nav-menu-button .fa-icon:not(:has(svg)) + .menu-text) {
+	margin-top: calc(-0.5 * var(--block-padding));
+}
