@@ -108,19 +108,13 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	} | null>(null);
 
 	useEffect(() => {
-		let isMounted = true;
-
 		const fetchStyles = async () => {
 			const module = await loadStyles(componentType);
-			if (isMounted && module) {
+			if (module) {
 				setAdditionalStyles(module.default);
 			}
 		};
 		fetchStyles();
-
-		return () => {
-			isMounted = false;
-		};
 	}, [componentType]);
 
 	const filteredData = dataArray.slice(
@@ -150,7 +144,10 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 			: [styles],
 	});
 
-	if (process.env.NODE_ENV !== 'production') {
+	if (
+		typeof process !== 'undefined' &&
+		process?.env?.NODE_ENV !== 'production'
+	) {
 		if (!Component) {
 			// eslint-disable-next-line no-console
 			console.warn(
@@ -178,7 +175,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				className={classes}
 				{...args}
 			>
-				{rowTitle && (
+				{!!rowTitle && (
 					<div className={styles['row-heading']}>
 						<Text
 							className={`${styles['row-title']}`}
@@ -188,7 +185,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 						>
 							{rowTitle}
 						</Text>
-						{linkDetails.to && (
+						{!!linkDetails.to && (
 							<Link
 								{...linkDetails}
 								to={linkDetails.to}
@@ -202,7 +199,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 					</div>
 				)}
 
-				<Suspense fallback={<div>Loading...</div>}>
+				<Suspense fallback={<div />}>
 					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
 							<Component
