@@ -61,32 +61,38 @@ describe('NavItem', () => {
 		).toBeTruthy();
 	});
 
-	it('should open a dropdown menu when the toggle button is clicked', async () => {
+	it('should render custom "open" and "close" icons', () => {
 		render(
 			<ul>
 				<NavItem
 					{...navTree[3]}
+					openIcon={{
+						name: 'dinosaur',
+						appearance: 'solid',
+					}}
+					closeIcon={{
+						name: 'abacus',
+						appearance: 'solid',
+					}}
 					data-testid='test-nav-item'
 				/>
 			</ul>,
 		);
 		const navItem = screen.getByTestId('test-nav-item');
-		const user = userEvent.setup();
-		const dropdownToggle = navItem.querySelector(
-			`.${styles['dropdown-toggle']}`,
-		) as HTMLButtonElement;
-		const dropdown = navItem.querySelector(
-			`#${dropdownToggle.getAttribute('aria-controls')}`,
-		);
+		const openIconIsDinosaur =
+			navItem
+				.querySelector(`.${styles['open-icon']} svg`)
+				?.getAttribute('data-icon') === 'dinosaur';
+		const closeIconIsAbacus =
+			navItem
+				.querySelector(`.${styles['close-icon']} svg`)
+				?.getAttribute('data-icon') === 'abacus';
 
-		await user.click(dropdownToggle);
-
-		await waitFor(() => {
-			expect(dropdown?.classList.contains(styles.open));
-		});
+		expect(openIconIsDinosaur).toBeTruthy();
+		expect(closeIconIsAbacus).toBeTruthy();
 	});
 
-	it('should close a dropdown when the toggle button is clicked and the dropdown is already open', async () => {
+	it('should open a dropdown menu when the toggle button is clicked', async () => {
 		render(
 			<ul>
 				<NavItem
@@ -105,10 +111,34 @@ describe('NavItem', () => {
 		) as HTMLDivElement;
 
 		await user.click(dropdownToggle);
+
+		await waitFor(() => {
+			expect(dropdown).toBeVisible();
+		});
+	});
+
+	it('should close a dropdown when the toggle button is clicked and the dropdown is already open', async () => {
+		render(
+			<ul>
+				<NavItem
+					{...navTree[3]}
+					data-testid='test-nav-item'
+				/>
+			</ul>,
+		);
+		const navItem = screen.getByTestId('test-nav-item');
+		const user = userEvent.setup();
+		const dropdownToggle = navItem.querySelector(
+			`.${styles['dropdown-toggle']}`,
+		) as HTMLButtonElement;
+
+		await user.click(dropdownToggle);
 		await user.click(dropdownToggle);
 
 		await waitFor(() => {
-			expect(!dropdown.classList.contains(styles.open));
+			expect(
+				dropdownToggle.classList.contains(styles.active),
+			).toBeFalsy();
 		});
 	});
 
@@ -148,18 +178,17 @@ describe('NavItem', () => {
 		await user.click(dropdownToggleLevel1);
 
 		await waitFor(() => {
-			const dropdown1Closed = !dropdownLevel1.classList.contains(
-				styles.open,
-			);
-			const dropdown2Closed = !dropdownLevel2.classList.contains(
-				styles.open,
-			);
-			const dropdown3Closed = !dropdownLevel3.classList.contains(
-				styles.open,
-			);
+			const dropdownToggle1Inactive =
+				!dropdownToggleLevel1.classList.contains(styles.active);
+			const dropdownToggle2Inactive =
+				!dropdownToggleLevel2.classList.contains(styles.active);
+			const dropdownToggle3Inactive =
+				!dropdownToggleLevel3.classList.contains(styles.active);
 
 			expect(
-				dropdown1Closed && dropdown2Closed && dropdown3Closed,
+				dropdownToggle1Inactive &&
+					dropdownToggle2Inactive &&
+					dropdownToggle3Inactive,
 			).toBeTruthy();
 		});
 	});

@@ -157,6 +157,24 @@ const NavItem = ({
 		cssModules: [styles],
 	});
 
+	function handleToggleKeydown(event: React.KeyboardEvent) {
+		if (
+			(event.key === 'ArrowUp' || event.key === 'Escape') &&
+			dropdownOpen
+		) {
+			event.preventDefault();
+			toggleDropdownOpen(
+				actualDepth === 1 ? thisAndAllDescendantIDs : [data.id],
+				actualDepth,
+			);
+		}
+
+		if (event.key === 'ArrowDown' && !dropdownOpen) {
+			event.preventDefault();
+			toggleDropdownOpen([data.id], actualDepth);
+		}
+	}
+
 	/*
 		dropdown height transitions
 		have to handle these in an effect so that dropdown heights are continuously adjusted as nested dropdowns are opened
@@ -241,6 +259,7 @@ const NavItem = ({
 									actualDepth,
 								)
 							}
+							onKeyDown={handleToggleKeydown}
 						>
 							<Icon
 								className={`${styles['open-icon']} open-icon`}
