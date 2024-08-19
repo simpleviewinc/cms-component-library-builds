@@ -21,10 +21,7 @@ const AccommodationPostcard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'postcard-accommodation',
-			...className.trim().split(' '),
-		],
+		classes: ['postcard-lodging', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	return (

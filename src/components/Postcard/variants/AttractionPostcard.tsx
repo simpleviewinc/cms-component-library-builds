@@ -27,8 +27,6 @@ const AttractionPostcard = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	// const hasDetailList =
-	// 	!!data.region || !!data.subcats?.length || !!data.rating;
 
 	return (
 		<article

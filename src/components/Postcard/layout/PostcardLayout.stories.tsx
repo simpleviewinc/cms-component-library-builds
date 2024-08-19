@@ -35,9 +35,6 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 	gravity: { x: 1100, y: 600 },
 };
 
-// const loremText =
-// 'Lorem ipsum odor amet, consectetuer adipiscing elit. Nascetur hac suspendisse senectus vehicula facilisis fringilla. Condimentum elit magna parturient lectus nam volutpat vivamus';
-
 const loremText =
 	'Lorem ipsum odor amet, consectetuer adipiscing elit. nam volutpat vivamus';
 

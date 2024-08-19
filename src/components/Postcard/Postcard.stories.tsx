@@ -55,13 +55,14 @@ const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	);
 };
 
-export const Accommodation = Template.bind({});
-Accommodation.args = {
+export const Lodging = Template.bind({});
+Lodging.args = {
 	data: {
 		...testData.accommodation,
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Restaurant = Template.bind({});
@@ -71,6 +72,7 @@ Restaurant.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Event = Template.bind({});
@@ -80,6 +82,7 @@ Event.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Tour = Template.bind({});
@@ -89,12 +92,14 @@ Tour.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Trail = Template.bind({});
 Trail.args = {
 	data: testData.trail,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Attraction = Template.bind({});
@@ -104,12 +109,14 @@ Attraction.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Blog = Template.bind({});
 Blog.args = {
 	data: testData.blog,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Offer = Template.bind({});
@@ -119,18 +126,21 @@ Offer.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const MediaGallery = Template.bind({});
 MediaGallery.args = {
 	data: testData.mediaGallery,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const NavItem = Template.bind({});
 NavItem.args = {
 	data: testData.navItem,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const Slide = Template.bind({});
@@ -144,6 +154,7 @@ export const Video = Template.bind({});
 Video.args = {
 	data: testData.video,
 	listingsCategoryMap,
+	assetFormat,
 };
 
 export const TwoAcross: StoryFn<typeof Postcard> = (args) => {
