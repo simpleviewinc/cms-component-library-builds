@@ -1,0 +1,23 @@
+:where(.counter) {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+    gap: 40px;
+}
+
+/* TODO: add :where() to the following selectors */
+.counter :global(.text-input) label {
+    display: none;
+    background-color: red;
+}
+
+:where(.counter input) {
+    width: 45px;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    background: none;
+}
