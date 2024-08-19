@@ -96,11 +96,11 @@
 	color: inherit;
 }
 
-:where(.billboard) :where(.billboard-title, .billboard-description) {
+:where(.billboard .billboard-title) {
 	text-shadow: var(--text-shadow-md);
 }
 
-:where(.billboard .billboard-subtitle) {
+:where(.billboard) :where(.billboard-subtitle, .billboard-description) {
 	text-shadow: var(--text-shadow-sm);
 }
 
@@ -136,7 +136,8 @@
 /*===================================*/
 
 :where(.billboard.billboard-video) {
-	block-size: 100vh;
+	width: 100%;
+	height: 100svh;
 	overflow: hidden;
 }
 

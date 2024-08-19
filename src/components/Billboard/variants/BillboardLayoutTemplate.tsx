@@ -57,6 +57,9 @@ export const BillboardSlide = forwardRef<
 	},
 	ref,
 ) {
+	const [videoSource, setVideoSource] = useState<string | null>(null);
+	const [videoFailedToLoad, setVideoFailedToLoad] =
+		useState<boolean>(false);
 	const [videoReady, setVideoReady] = useState<boolean>(false);
 	const playerRef = useRef<HTMLVideoElement | null>(null);
 	const classes = getClasses({
@@ -111,6 +114,7 @@ export const BillboardSlide = forwardRef<
 							imageUrl: data.asset.thumbnail,
 						},
 						altText: data.asset.altText,
+						loading: 'eager',
 					}}
 					type={data.asset.type}
 					aria-label={data.title}
@@ -126,12 +130,15 @@ export const BillboardSlide = forwardRef<
 						muted
 						playsInline
 					>
-						<source
-							src={video.url}
-							type='video/mp4'
-						/>
+						{!!videoSource && (
+							<source
+								src={videoSource}
+								type='video/mp4'
+							/>
+						)}
 
 						{!!video.tracks?.length &&
+							!!videoSource &&
 							video.tracks.map((track) => {
 								return (
 									<track
@@ -152,19 +159,42 @@ export const BillboardSlide = forwardRef<
 
 	useEffect(() => {
 		const vidRef = playerRef?.current;
+		let timeout: ReturnType<typeof setTimeout>;
 
-		if (!vidRef) return () => {};
+		if (
+			!vidRef ||
+			variant !== 'video' ||
+			!video?.url ||
+			videoFailedToLoad
+		)
+			return () => {};
+
+		if (!videoSource) {
+			setVideoSource(video.url);
+			return () => {};
+		}
+
+		vidRef.load();
 
 		function handleVideoLoad() {
+			if (timeout) clearTimeout(timeout);
 			setVideoReady(true);
 		}
 
-		vidRef.addEventListener('loadeddata', handleVideoLoad);
+		vidRef.addEventListener('canplaythrough', handleVideoLoad);
+
+		timeout = setTimeout(() => {
+			setVideoSource(null);
+			setVideoFailedToLoad(true);
+		}, 10000); // give it 10 seconds
 
 		return () => {
-			vidRef.removeEventListener('loadeddata', handleVideoLoad);
+			vidRef.removeEventListener(
+				'canplaythrough',
+				handleVideoLoad,
+			);
 		};
-	}, []);
+	}, [videoSource, variant, video?.url, videoFailedToLoad]);
 
 	if (variant === 'slim') {
 		return (
