@@ -2,16 +2,15 @@
 	--button-group-gap: 86px;
 	display: inline-flex;
 	background-color: var(--brand-600);
-	gap: var(--button-group-gap);
 	border-radius: var(--radius-md);
-	padding: 12px 43px;
+	padding: 0;
 	position: relative;
 }
 
 :where(.button-group) > button {
 	color: var(--base-white);
 	background-color: transparent;
-	padding: 0;
+	padding: 12px calc(var(--button-group-gap) / 2);
 	border-radius: unset;
 	box-shadow: none;
 }
