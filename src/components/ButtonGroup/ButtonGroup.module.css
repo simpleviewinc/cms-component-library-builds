@@ -44,4 +44,5 @@
 	height: 145%;
 	background-color: var(--brand-500);
 	transform: translateX(calc(var(--button-group-gap) / 2));
+	pointer-events: none;
 }
