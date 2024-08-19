@@ -8,6 +8,7 @@
 }
 
 :where(.button-group) > button {
+	--icon-gap-override: var(--space-2);
 	color: var(--base-white);
 	background-color: transparent;
 	padding: 12px calc(var(--button-group-gap) / 2);
@@ -43,6 +44,10 @@
 	width: 1px;
 	height: 145%;
 	background-color: var(--brand-500);
-	transform: translateX(calc(var(--button-group-gap) / 2));
+	transform: translateX(calc((var(--button-group-gap) / 2) + 1px));
 	pointer-events: none;
+}
+
+:where(.button-group) > button:not(:last-of-type) {
+	margin-right: 1px;
 }

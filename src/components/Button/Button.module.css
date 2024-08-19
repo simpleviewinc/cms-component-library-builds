@@ -7,7 +7,7 @@
 	--border-width: 1px;
 
 	display: inline-flex;
-	gap: var(--icon-gap);
+	gap: var(--icon-gap-override, var(--icon-gap));
 	align-items: center;
 	margin: 0;
 	padding-inline: var(--inline-padding);
