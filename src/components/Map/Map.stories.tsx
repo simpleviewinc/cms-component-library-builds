@@ -1,6 +1,8 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import listingData from '../../utils/test-data/LEO/ListingTestData';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../utils/test-data/LEO/ListingTestData';
 import Map, { MapProviders, type MapProps } from './Map';
 
 export default {
@@ -73,6 +75,7 @@ GoogleMaps.args = {
 	provider: MapProviders.google,
 	defaultSelectedPOI: listingData[0].recid,
 	pois: [listingData[0], listingData[1]],
+	listingsCategoryMap: listingsCategoryMapping,
 };
 GoogleMaps.parameters = {
 	layout: 'fullscreen',

@@ -28,8 +28,9 @@ describe('GoogleMapProvider', () => {
 				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
+		const { title } = listingData[0];
 
-		expect(screen.getByText(/Simpleview HQ/i)).toBeInTheDocument();
+		expect(screen.getByText(title)).toBeInTheDocument();
 	});
 
 	it('executes the `onPOISelectHandler` callback', async () => {
@@ -44,10 +45,9 @@ describe('GoogleMapProvider', () => {
 				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
+		const label = `Show information about ${pois[0].title}`;
 
-		await user.click(
-			screen.getByLabelText(/Show information about Simpleview/i),
-		);
+		await user.click(screen.getByLabelText(label));
 
 		expect(cb).toHaveBeenCalledTimes(1);
 	});

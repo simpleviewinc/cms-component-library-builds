@@ -2,8 +2,8 @@ import React from 'react';
 import { POI } from '../types';
 import { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
 import MapPinSlide from '../../MapPinSlide';
-import styles from './GoogleMapMarker.module.css';
 import { ListingType } from '../../../types/LEO/ListingType';
+import styles from './GoogleMapMarker.module.css';
 
 export type MarkerProps = {
 	// eslint-disable-next-line react/no-unused-prop-types
@@ -78,10 +78,12 @@ const Marker = ({
 				<span aria-hidden='true'>{icon}</span>
 			</button>
 			{selectedPOI === data.recid ? (
-				<MapPinSlide
-					data={data}
-					listingsCategoryMap={listingsCategoryMap}
-				/>
+				<div className={styles.info}>
+					<MapPinSlide
+						data={data}
+						listingsCategoryMap={listingsCategoryMap}
+					/>
+				</div>
 			) : null}
 		</div>
 	);
