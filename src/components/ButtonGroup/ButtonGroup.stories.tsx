@@ -36,7 +36,7 @@ Default.args = {
 				key='Button1'
 				buttonType='button'
 				label='This is a label'
-				size='medium'
+				size='large'
 				startIcon={{
 					appearance: 'solid',
 					name: 'dinosaur',
@@ -51,7 +51,7 @@ Default.args = {
 				key='Button2'
 				buttonType='button'
 				label='This is a label'
-				size='medium'
+				size='large'
 				startIcon={{
 					appearance: 'solid',
 					name: 'dinosaur',
