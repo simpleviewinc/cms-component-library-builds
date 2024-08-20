@@ -2,7 +2,9 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
-
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../utils/test-data/LEO/ListingTestData';
 import Map, { MapProviders } from '../Map';
 import { POI } from '../types';
 
@@ -14,34 +16,7 @@ NOTE: The `onPanHandler` is not testable with jsdom, mouse drag events are only 
 			See: https://testing-library.com/docs/example-drag/
 */
 
-const pois: POI[] = [
-	{
-		id: '1',
-		title: 'Simpleview',
-		description: 'Simpleview HQ',
-		link: {
-			url: 'https://simpleviewinc.com',
-			target: '_blank',
-		},
-		loc: {
-			lat: 32.369251,
-			long: -110.967392,
-		},
-	},
-	{
-		id: '2',
-		title: 'Visit Tucson',
-		description: 'Visit Tucson Administation Office',
-		link: {
-			url: 'https://www.visittucson.org',
-			target: '_blank',
-		},
-		loc: {
-			lat: 32.22276,
-			long: -110.97297,
-		},
-	},
-];
+const pois: POI[] = [listingData[0], listingData[1]];
 
 describe('GoogleMapProvider', () => {
 	it('shows a default selected POI', () => {
@@ -49,7 +24,8 @@ describe('GoogleMapProvider', () => {
 			<Map
 				provider={MapProviders.google}
 				pois={pois}
-				defaultSelectedPOI='1'
+				defaultSelectedPOI={listingData[0].recid}
+				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 
@@ -65,6 +41,7 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				onPOISelectHandler={cb}
 				pois={pois}
+				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 
@@ -80,7 +57,8 @@ describe('GoogleMapProvider', () => {
 			<Map
 				provider={MapProviders.google}
 				pois={pois}
-				defaultSelectedPOI='1'
+				defaultSelectedPOI={listingData[0].recid}
+				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 		const results = await axe(container);

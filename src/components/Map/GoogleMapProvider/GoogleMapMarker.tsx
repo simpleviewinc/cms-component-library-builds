@@ -1,9 +1,9 @@
 import React from 'react';
-
-import styles from './GoogleMapMarker.module.css';
-import Link, { LinkAsset } from '../../Link';
 import { POI } from '../types';
-import Icon from '../../Icon';
+import { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
+import MapPinSlide from '../../MapPinSlide';
+import styles from './GoogleMapMarker.module.css';
+import { ListingType } from '../../../types/LEO/ListingType';
 
 export type MarkerProps = {
 	// eslint-disable-next-line react/no-unused-prop-types
@@ -11,39 +11,35 @@ export type MarkerProps = {
 	// eslint-disable-next-line react/no-unused-prop-types
 	lng: number;
 	icon: React.ReactNode;
-	id: string;
-	title?: string;
-	description?: string;
-	link?: LinkAsset;
-	selectedPOI: POI['id'] | undefined;
+	data: ListingType;
+	selectedPOI: POI['recid'] | undefined;
 	setSelectedPOI: React.Dispatch<
-		React.SetStateAction<POI['id'] | undefined>
+		React.SetStateAction<POI['recid'] | undefined>
 	>;
-	handler: (_id: string) => void;
+	listingsCategoryMap: ListingCategoryMap;
+	handler: (_id: POI['recid']) => void;
 } & React.HTMLAttributes<HTMLElement>;
 
 const Marker = ({
-	id,
-	title,
-	description,
 	icon,
-	handler,
-	link,
+	data,
 	selectedPOI,
 	setSelectedPOI,
+	listingsCategoryMap,
+	handler,
 }: MarkerProps) => {
 	const markerRef = React.useRef<HTMLDivElement>(null);
 	const btnRef = React.useRef<HTMLButtonElement>(null);
 
 	function handleClick() {
-		if (selectedPOI === id) {
+		if (selectedPOI === data.recid) {
 			setSelectedPOI(undefined);
 			btnRef.current?.focus();
 			return;
 		}
 
-		setSelectedPOI(id);
-		handler(id);
+		setSelectedPOI(data.recid);
+		handler(data.recid);
 	}
 
 	React.useEffect(() => {
@@ -58,55 +54,34 @@ const Marker = ({
 			}
 		}
 
-		if (selectedPOI === id) {
+		if (selectedPOI === data.recid) {
 			document.addEventListener('keydown', handleEscape);
 		}
 
 		return () =>
 			document.removeEventListener('keydown', handleEscape);
-	}, [id, btnRef, markerRef, selectedPOI, setSelectedPOI]);
+	}, [data.recid, btnRef, markerRef, selectedPOI, setSelectedPOI]);
 
 	return (
 		<div
 			ref={markerRef}
 			className={`${styles.marker} ${
-				selectedPOI === id && styles.active
+				selectedPOI === data.recid && styles.active
 			}`}
 		>
 			<button
 				ref={btnRef}
-				aria-label={`Show information about ${title}`}
+				aria-label={`Show information about ${data.title}`}
 				className={styles.btn}
 				onClick={handleClick}
 			>
 				<span aria-hidden='true'>{icon}</span>
 			</button>
-			{selectedPOI === id ? (
-				<article className={styles.info}>
-					<button
-						aria-label={`Hide information about ${title}`}
-						className={styles.close}
-						onClick={handleClick}
-					>
-						<span aria-hidden='true'>
-							<Icon name='times' />
-						</span>
-					</button>
-					<h1 className={styles.title}>{title}</h1>
-					<p className={styles.description}>{description}</p>
-					{!!link && (
-						<Link
-							to={link}
-							className={styles.link}
-						>
-							Details
-						</Link>
-					)}
-					<span
-						className={styles.arrow}
-						aria-hidden='true'
-					/>
-				</article>
+			{selectedPOI === data.recid ? (
+				<MapPinSlide
+					data={data}
+					listingsCategoryMap={listingsCategoryMap}
+				/>
 			) : null}
 		</div>
 	);
