@@ -9,7 +9,14 @@ export default {
 
 const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 	return (
-		<div style={{ padding: '1rem', width: '300px' }}>
+		<div
+			style={{
+				padding: '28px',
+				width: '212px',
+				border: '1px solid var(--gray-200)',
+				borderRadius: '1rem',
+			}}
+		>
 			<Counter {...args} />
 		</div>
 	);

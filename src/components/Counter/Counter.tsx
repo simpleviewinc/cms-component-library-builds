@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -6,15 +6,9 @@ import TextInput from '../TextInput';
 import Button from '../Button';
 import styles from './Counter.module.css';
 
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
-
 export type CounterProps = {
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
+	/** Maximum value of the counter */
+	max?: number;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -22,47 +16,87 @@ export type CounterProps = {
  * A component that displays a counter.
  */
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
-	function Counter({ className = '', ...args }, ref) {
+	function Counter({ max = 99, className = '', ...args }, ref) {
 		const classes = getClasses({
 			classes: ['counter', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
-		// const ariaLabel = args?.['aria-label'];
-		const sanitizedArgs = { ...args };
-		delete sanitizedArgs['aria-label'];
+		const [qty, setQty] = useState<number>(0);
+
+		function handleDecrement() {
+			if (qty <= 0) return;
+			setQty(qty - 1);
+		}
+
+		function handleIncrement() {
+			if (qty >= max) return;
+			setQty(qty + 1);
+		}
+
+		function handleInput(
+			event: React.ChangeEvent<HTMLInputElement>,
+		) {
+			const v = +event.target.value;
+			if (v <= 0) setQty(0);
+			else if (v >= max) setQty(max);
+			else setQty(v);
+		}
+
+		function handleFocus(
+			event: React.FocusEvent<HTMLInputElement, Element>,
+		) {
+			const input = event.target as HTMLInputElement;
+			input.value = '';
+		}
+
+		function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
+			const v = event.target.value;
+			if (v === '') {
+				const input = event.target as HTMLInputElement;
+				input.value = qty.toString();
+				setQty(qty);
+			}
+		}
 
 		return (
 			<ErrorBoundary name='Counter'>
 				<div
 					ref={ref}
 					className={classes}
-					{...sanitizedArgs}
+					{...args}
 				>
 					<Button
 						buttonType='button'
-						label='This is a label'
-						size='medium'
+						label='Minus button'
 						startIcon={{
 							appearance: 'solid',
 							name: 'minus',
 						}}
 						variant='primary'
+						onClick={handleDecrement}
+						disabled={qty <= 0}
 					/>
 					<TextInput
 						id='text-input-example'
 						name='text-input-example'
 						label='This is a label'
+						value={qty}
+						onChange={(e) => handleInput(e)}
+						onFocus={(e) => handleFocus(e)}
+						onBlur={(e) => handleBlur(e)}
+						type='number'
 					/>
 					<Button
 						buttonType='button'
-						label='This is a label'
-						size='medium'
+						label='Plus button'
 						startIcon={{
 							appearance: 'solid',
 							name: 'plus',
 						}}
 						variant='primary'
+						onClick={handleIncrement}
+						disabled={qty >= max}
 					/>
 				</div>
 			</ErrorBoundary>

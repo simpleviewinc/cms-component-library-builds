@@ -3,21 +3,43 @@
 	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
-    gap: 40px;
+    gap: var(--space-6);
 }
 
-/* TODO: add :where() to the following selectors */
-.counter :global(.text-input) label {
+:where(.counter :global(.text-input) label) {
     display: none;
-    background-color: red;
 }
 
 :where(.counter input) {
-    width: 45px;
+    width: 100%;
     height: 100%;
     padding: 0;
     margin: 0;
     border: none;
     outline: none;
     background: none;
+    text-align: center;
+}
+
+:where(.counter button svg) {
+    width: 16px;
+    height: 16px;
+}
+
+:where(.counter button) {
+    /* border-radius: var(--border-radius-md); */
+    padding: var(--space-2);
+    height: 36px;
+    width: 36px;
+}
+
+:where(input::-webkit-outer-spin-button),
+:where(input::-webkit-inner-spin-button) {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+:where(input[type=number]) {
+    -moz-appearance:textfield; /* Firefox */
 }
