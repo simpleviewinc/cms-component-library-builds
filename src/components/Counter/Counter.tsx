@@ -7,8 +7,14 @@ import Button from '../Button';
 import styles from './Counter.module.css';
 
 export type CounterProps = {
-	/** Maximum value of the counter */
+	/**
+	 * Maximum value of the counter
+	 */
 	max?: number;
+	/**
+	 * Initial value of the counter
+	 */
+	startValue?: number;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -16,13 +22,16 @@ export type CounterProps = {
  * A component that displays a counter.
  */
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
-	function Counter({ max = 99, className = '', ...args }, ref) {
+	function Counter(
+		{ max = 99, startValue = 0, className = '', ...args },
+		ref,
+	) {
 		const classes = getClasses({
 			classes: ['counter', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
-		const [qty, setQty] = useState<number>(0);
+		const [qty, setQty] = useState<number>(startValue);
 
 		function handleDecrement() {
 			if (qty <= 0) return;
@@ -78,9 +87,8 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						disabled={qty <= 0}
 					/>
 					<TextInput
-						id='text-input-example'
-						name='text-input-example'
-						label='This is a label'
+						name='counter-input'
+						label='Counter'
 						value={qty}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
