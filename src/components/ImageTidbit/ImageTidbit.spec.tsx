@@ -5,7 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageTidbit from './ImageTidbit';
 import * as testData from '../../utils/test-data';
-import styles from './Card.module.css';
+import styles from './ImageTidbit.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
 expect.extend(toHaveNoViolations);
@@ -116,9 +116,9 @@ describe('ImageTidbit', () => {
 			imagetidbit.textContent?.includes(
 				testData.event.venue.title,
 			);
-		const hasCategory = !!imagetidbit.querySelector(
-			`.${styles.cat}`,
-		);
+		const hasCategory =
+			!!testData.event.cat &&
+			imagetidbit.textContent?.includes(testData.event.cat.title);
 		const hasDateSticker =
 			!!imagetidbit.querySelector(`.date-sticker`);
 
