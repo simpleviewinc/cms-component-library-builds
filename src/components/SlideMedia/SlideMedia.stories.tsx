@@ -1,9 +1,7 @@
 import { Meta, StoryFn } from '@storybook/react';
-import React, { useId } from 'react';
-import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
+import React from 'react';
 import { LinkAsset } from '../Link';
 import SlideMedia, { SlideMediaProps } from './SlideMedia';
-import { Text } from '../Text';
 
 const asset = {
 	id: '1',
@@ -39,55 +37,6 @@ const Template: StoryFn<typeof SlideMedia> = (
 		<div style={{ maxWidth: '375px', overflow: 'hidden' }}>
 			<SlideMedia {...args} />
 		</div>
-	);
-};
-const MultipleAspectRatiosTemplate: StoryFn<typeof SlideMedia> = () => {
-	const id = useId();
-	const { generateSources } = useCloudinaryAsset();
-	const defaultAspect: [number, number] = [2, 3];
-	const imageArgs: GenerateSourcesProps = {
-		asset: 'crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
-		defaultSize: {
-			width: 768,
-			aspect: defaultAspect[0] / defaultAspect[1],
-		},
-		sizes: [
-			{
-				minScreenWidth: '1024px',
-				width: 2160,
-				aspect: 3 / 1,
-			},
-			{
-				minScreenWidth: '768px',
-				width: 1024,
-				aspect: 16 / 9,
-			},
-		],
-		cloudName: 'simpleview',
-		defaultFormat: 'jpg',
-		formats: ['avif', 'webp', 'jpg'],
-		gravity: { x: 1100, y: 600 },
-	};
-	const { defaultSource, sources } = generateSources(imageArgs);
-
-	return (
-		<>
-			<Text weight='bold'>
-				Resize the viewport to see different image ratios.
-			</Text>
-			<SlideMedia
-				style={{
-					overflow: 'hidden',
-				}}
-				asset={{
-					id,
-					defaultSource,
-					sources,
-				}}
-				type='image'
-				aspectRatio={defaultAspect}
-			/>
-		</>
 	);
 };
 
@@ -129,6 +78,3 @@ Video.args = {
 	playButtonSize: 'large',
 	favBtnPadding: 16,
 };
-
-export const WithMultipleAspectRatios =
-	MultipleAspectRatiosTemplate.bind({});

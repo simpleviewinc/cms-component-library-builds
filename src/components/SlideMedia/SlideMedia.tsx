@@ -118,22 +118,15 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		});
 		const aspectRatioStyles = (() => {
 			const selector = `:where(.${styles['img-cont']}[data-id="${id}"])`;
-			let string = `${selector} {
-							--aspect-ratio: ${aspectRatio[0]} / ${aspectRatio[1]}
-						}`;
+			let string = `${selector} { --aspect-ratio: ${aspectRatio[0]} / ${aspectRatio[1]} }`;
 
 			if (sourcesWithDimensions.length) {
-				string += '\n';
 				string += sourcesWithDimensions
 					.map(
 						(src) =>
-							`@media (min-width: ${src.minScreenWidth}) {
-						${selector} {
-							--aspect-ratio: ${src.width} / ${src.height};
-						}
-					}`,
+							`@media (min-width: ${src.minScreenWidth}) { ${selector} { --aspect-ratio: ${src.width} / ${src.height}; } }`,
 					)
-					.join('\n');
+					.join('');
 			}
 
 			return string;
