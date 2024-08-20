@@ -1,11 +1,10 @@
 import React, { forwardRef } from 'react';
-
-import styles from './MapPlaceholder.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Button, { ButtonProps } from '../Button';
 import Image, { ImageProps } from '../Image';
+import styles from './MapPlaceholder.module.css';
 
 export type MapPlaceholderProps = {
 	/**
@@ -44,7 +43,7 @@ const MapPlaceholder = forwardRef<
 			appearance: 'solid',
 		},
 		placeholderImage,
-		aspectRatio = [3, 2],
+		aspectRatio = [626, 980],
 		children,
 		className = '',
 		...args
