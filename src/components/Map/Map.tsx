@@ -53,6 +53,14 @@ export type MapProps = {
 	 * Defaults to `''`. This is the access key for the map provider. This should be set in environment variables and not stored in git repositories.
 	 */
 	apiKey?: string;
+	/**
+	 * Option to set the width of the map container
+	 */
+	width?: string;
+	/**
+	 * Option to set the height of the map container
+	 */
+	height?: string;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -63,6 +71,8 @@ export type MapProps = {
  * - `--icon-size`: The size of the POI marker icon. [`45px`]
  * - `--icon-color`: The color of the POI marker icon (applies only to FontAwesome icons). [`var(--brand-500)`]
  * - `--info-window-pointer-size`: The size of the pointer arrow on the top of the info window. [`10px`]
+ * - `--map-width-override`: The width of the map container [`100%`]
+ * - `--map-height-override`: The height of the map container [`100svh`]
  */
 
 const Map: React.FC<MapProps> = ({
@@ -75,6 +85,8 @@ const Map: React.FC<MapProps> = ({
 	defaultSelectedPOI = '',
 	apiKey = '',
 	markerIcon,
+	width = '100%',
+	height = '100svh',
 }) => {
 	let MapProvider: React.ReactNode;
 
@@ -128,6 +140,8 @@ const Map: React.FC<MapProps> = ({
 					}
 					markerIcon={marker}
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
+					width={width}
+					height={height}
 				/>
 			);
 	}

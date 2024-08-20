@@ -38,6 +38,14 @@ export type GoogleMapProps = {
 	 * Defaults to `''`. This is the access key for the map provider. This should be set in the environment variables.
 	 */
 	apiKey?: string;
+	/**
+	 * Option to set the width of the map container
+	 */
+	width?: string;
+	/**
+	 * Option to set the height of the map container
+	 */
+	height?: string;
 } & React.HTMLAttributes<HTMLElement>;
 
 const GoogleMapProvider: React.FC<GoogleMapProps> = ({
@@ -49,6 +57,9 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	markerIcon,
 	onPOISelectHandler = () => {},
 	defaultSelectedPOI,
+	width = '100%',
+	height = '100svh',
+	...otherProps
 }) => {
 	const [selectedPOI, setSelectedPOI] = React.useState<
 		POI['id'] | undefined
@@ -99,7 +110,17 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	}
 
 	return (
-		<div className={styles.container}>
+		<div
+			className={styles.container}
+			style={
+				{
+					'--map-width': width,
+					'--map-height': height,
+					...otherProps.style,
+				} as React.CSSProperties
+			}
+			{...otherProps}
+		>
 			<GoogleMap
 				bootstrapURLKeys={{ key: apiKey }}
 				defaultCenter={{
