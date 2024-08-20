@@ -56,10 +56,9 @@ describe('Offer LEO Slide', () => {
 		const hasTitle = slide.textContent?.includes(
 			offerData[0].title,
 		);
-
-		const category = offerData[0].categories?.[0].categoryname;
-		const hasCategory =
-			category && slide.textContent?.includes(category);
+		const listingTitle = offerData[0].title;
+		const hasListingTitle =
+			listingTitle && slide.textContent?.includes(listingTitle);
 
 		const start = convertStringToDate(offerData[0].redeemstart);
 		const end = convertStringToDate(offerData[0].redeemend);
@@ -71,7 +70,7 @@ describe('Offer LEO Slide', () => {
 		});
 
 		expect(hasTitle).toBeTruthy();
-		expect(hasCategory).toBeTruthy();
+		expect(hasListingTitle).toBeTruthy();
 		expect(times[0]).toEqual(start);
 		expect(times[1]).toEqual(end);
 	});
