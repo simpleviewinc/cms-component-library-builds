@@ -6,6 +6,7 @@ import LEOSlideLayout, {
 import { Text } from '../../Text';
 import { OfferType } from '../../../types/LEO/OfferType';
 import OfferDateValid from '../../OfferDateValid';
+import { WrapLink } from '../../Link';
 import styles from '../LEOSlide.module.css';
 
 const OfferSlide = forwardRef<
@@ -36,15 +37,26 @@ const OfferSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{!!listingData.categories && (
-				<Text
-					className={styles['meta-text']}
-					as='p'
-					variant='textSm'
-					weight='medium'
+			{!!listingData.listings?.length && (
+				<WrapLink
+					className={styles.location}
+					link={
+						listingData.listings[0].url
+							? {
+									url: listingData.listings[0].url,
+							  }
+							: undefined
+					}
 				>
-					{listingData.categories[0].categoryname}
-				</Text>
+					<Text
+						className={styles['meta-text']}
+						as='p'
+						variant='textSm'
+						weight='medium'
+					>
+						{listingData.listings[0].title}
+					</Text>
+				</WrapLink>
 			)}
 			{!!listingData.redeemstart && !!listingData.redeemend && (
 				<Text
