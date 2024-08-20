@@ -16,6 +16,8 @@ export type ImageType = {
 		imageUrl: string;
 		minScreenWidth?: string;
 		imageFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
+		width?: number;
+		height?: number;
 	}[];
 	/**
 	 * Sets the default `<img>` tag `src`, along with `width` and `height`, if they are provided

@@ -103,6 +103,8 @@ function generateSources({
 				}),
 				imageFormat: format,
 				minScreenWidth: size.minScreenWidth,
+				width: size.width,
+				height: Math.round(size.width / size.aspect),
 			});
 		});
 		sources.push({
@@ -114,6 +116,8 @@ function generateSources({
 				gravity,
 			}),
 			imageFormat: format,
+			width: defaultSize.width,
+			height: Math.round(defaultSize.width / defaultSize.aspect),
 		});
 	});
 
