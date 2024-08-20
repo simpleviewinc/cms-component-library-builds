@@ -4,7 +4,6 @@ import { Text } from '../../Text';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
-import DateRange from '../../DateRange';
 import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
 
