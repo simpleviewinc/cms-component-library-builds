@@ -1,6 +1,7 @@
 :where(.button-group) {
 	--button-group-gap: 86px;
-	display: inline-flex;
+	display: inline-grid;
+	grid-template-columns: repeat(2, minmax(max-content, 9.6875rem));
 	background-color: var(--brand-600);
 	border-radius: var(--radius-md);
 	padding: 0;
@@ -9,10 +10,14 @@
 
 :where(.button-group) > button {
 	--icon-gap-override: var(--space-2);
-	color: var(--base-white);
+
+	position: relative;
+	justify-content: center;
+	padding-block: var(--space-3);
 	font-weight: var(--font-weight-semibold);
+	color: var(--base-white);
 	background-color: transparent;
-	padding: 12px calc(var(--button-group-gap) / 2);
+	border: none;
 	border-radius: unset;
 	box-shadow: none;
 }
@@ -39,16 +44,13 @@
 	}
 }
 
-:where(.button-group) > button:not(:last-of-type):after {
-	content: '';
+:where(.button-group) > button:not(:last-child):after {
+	position: absolute;
+	inset: var(--space-2) 0 var(--space-2) auto;
+	translate: -50% 0;
 	display: block;
 	width: 1px;
-	height: 145%;
+	content: '';
 	background-color: var(--brand-500);
-	transform: translateX(calc((var(--button-group-gap) / 2) + 1px));
 	pointer-events: none;
-}
-
-:where(.button-group) > button:not(:last-of-type) {
-	margin-right: 1px;
 }
