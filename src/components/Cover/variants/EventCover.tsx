@@ -4,9 +4,8 @@ import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
 } from './CoverLayoutTemplate';
 import { Text } from '../../Text';
-import DateRange from '../../DateRange';
-import styles from '../Cover.module.css';
 import { WrapLink } from '../../Link';
+import styles from '../Cover.module.css';
 
 const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function EventCover(
@@ -23,6 +22,13 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			classes: ['cover-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const category = (() => {
+			if (data.primary_cat) return data.primary_cat;
+			if (data.cat) return data.cat;
+			if (data.cats?.length) return data.cats[0];
+			if (data.subcats?.length) return data.subcats[0];
+			return null;
+		})();
 
 		return (
 			<CoverLayoutTemplate
@@ -59,17 +65,14 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					</WrapLink>
 				)}
 
-				{(!!data.startDate || !!data.endDate) && (
+				{!!category && (
 					<Text
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						className={styles.cat}
+						as='p'
+						variant='textXs'
 						weight='medium'
 					>
-						<DateRange
-							startDate={data.startDate}
-							endDate={data.endDate}
-						/>
+						{category.title}
 					</Text>
 				)}
 			</CoverLayoutTemplate>

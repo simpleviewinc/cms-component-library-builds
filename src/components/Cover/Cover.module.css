@@ -70,16 +70,6 @@
 	transition: opacity ease-out 200ms;
 }
 
-@media (hover: hover) {
-	:where(.cover:hover :global(.img-cont))::before {
-		opacity: 1;
-	}
-
-	:where(.cover:hover :global(.img-cont img)) {
-		transform: scale(1.03);
-	}
-}
-
 :where(.cover .sponsored) {
 	position: absolute;
 	inset: -4px auto auto;
@@ -159,6 +149,14 @@
 }
 
 @media (hover: hover) {
+	:where(.cover:hover :global(.img-cont))::before {
+		opacity: 1;
+	}
+
+	:where(.cover:hover :global(.img-cont img)) {
+		transform: scale(1.03);
+	}
+
 	:where(.cover:hover .cover-title) {
 		text-decoration: underline;
 	}
@@ -175,5 +173,12 @@
 		),
 	:where(.cover.cover-event:hover :has(.venue:hover) .cover-title) {
 		text-decoration: none;
+	}
+}
+
+@container (min-width: 36.25em) {
+	:where(.cover .cat) {
+		font-size: var(--font-size-text-md);
+		line-height: var(--font-lineheight-text-md);
 	}
 }
