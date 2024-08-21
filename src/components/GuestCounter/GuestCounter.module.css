@@ -1,5 +1,4 @@
-:where(.guest-counter) {
-	display: flex;
+:where(.guest-counter :global(.popover)[popover]) {
 	flex-direction: column;
 	gap: var(--space-5);
     width: 212px;
@@ -7,6 +6,10 @@
     border: 1px solid var(--gray-300);
     box-shadow: var(--shadow-2xl);
     border-radius: var(--radius-2xl);
+}
+
+:where(.guest-counter :global(.popover):popover-open) {
+    display: flex;
 }
 
 :where(.guest-counter-header) {
