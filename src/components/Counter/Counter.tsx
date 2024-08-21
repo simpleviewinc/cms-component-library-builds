@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -10,11 +10,15 @@ export type CounterProps = {
 	/**
 	 * Maximum value of the counter
 	 */
-	max?: number;
+	max?: string;
 	/**
 	 * Initial value of the counter
 	 */
-	startValue?: number;
+	value?: string;
+	/**
+	 * Function to be called when the previous/next buttons are clicked.
+	 */
+	handleClick?: (target: string) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -23,7 +27,7 @@ export type CounterProps = {
  */
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
 	function Counter(
-		{ max = 99, startValue = 0, className = '', ...args },
+		{ max = 99, value = 0, handleClick, className = '', ...args },
 		ref,
 	) {
 		const classes = getClasses({
@@ -31,25 +35,15 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			cssModules: [styles],
 		});
 
-		const [qty, setQty] = useState<number>(startValue);
-
-		function handleDecrement() {
-			if (qty <= 0) return;
-			setQty(qty - 1);
-		}
-
-		function handleIncrement() {
-			if (qty >= max) return;
-			setQty(qty + 1);
-		}
-
 		function handleInput(
 			event: React.ChangeEvent<HTMLInputElement>,
 		) {
-			const v = +event.target.value;
-			if (v <= 0) setQty(0);
-			else if (v >= max) setQty(max);
-			else setQty(v);
+			const input = event.target as HTMLInputElement;
+
+			if (+input.value >= +max) input.value = max.toString();
+			if (+input.value < 0) input.value = value.toString() || '0';
+
+			handleClick?.(input.value);
 		}
 
 		function handleFocus(
@@ -60,11 +54,11 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		}
 
 		function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
-			const v = event.target.value;
-			if (v === '') {
-				const input = event.target as HTMLInputElement;
-				input.value = qty.toString();
-				setQty(qty);
+			const input = event.target as HTMLInputElement;
+			if (input.value === '') {
+				input.value = value.toString() || '0';
+			} else {
+				handleClick?.(input.value);
 			}
 		}
 
@@ -83,17 +77,21 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 							name: 'minus',
 						}}
 						variant='primary'
-						onClick={handleDecrement}
-						disabled={qty <= 0}
+						onClick={() => {
+							const val = +value - 1;
+							handleClick?.(val.toString());
+						}}
+						disabled={+value <= 0}
 					/>
 					<TextInput
 						name='counter-input'
 						label='Counter'
-						value={qty}
+						value={value}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
 						type='number'
+						min='0'
 					/>
 					<Button
 						buttonType='button'
@@ -103,8 +101,11 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 							name: 'plus',
 						}}
 						variant='primary'
-						onClick={handleIncrement}
-						disabled={qty >= max}
+						onClick={() => {
+							const val = +value + 1;
+							handleClick?.(val.toString());
+						}}
+						disabled={+value >= +max}
 					/>
 				</div>
 			</ErrorBoundary>

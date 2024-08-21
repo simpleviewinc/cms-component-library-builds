@@ -8,61 +8,72 @@ import Counter from './Counter';
 expect.extend(toHaveNoViolations);
 
 describe('Counter', () => {
-	it('it should not exceed the max value of the counter', async () => {
+	it('should trigger handleClick callback when the input value is changed', async () => {
+		const cb = jest.fn();
+		const startValue = '10';
+
 		render(
 			<Counter
-				max={10}
-				startValue={9}
+				value={startValue}
+				handleClick={cb}
 			/>,
 		);
 
 		const user = userEvent.setup();
 
-		const plusButton = screen.getByRole('button', {
-			name: 'Plus button',
-		});
-
-		await user.click(plusButton);
-		await user.click(plusButton);
-
 		const input = screen.getByLabelText('Counter');
 
-		expect(input).toHaveValue(10);
+		await user.type(input, '6');
+
+		expect(cb).toHaveBeenCalledWith('6');
+		expect(cb).toHaveBeenCalledTimes(1);
 	});
-	it('it should change the counter value when you click the minus button', async () => {
-		const startValue = 10;
-		render(<Counter startValue={10} />);
+
+	it('should trigger handleClick callback when the minus button is clicked', async () => {
+		const cb = jest.fn();
+		const startValue = '10';
+
+		render(
+			<Counter
+				value={startValue}
+				handleClick={cb}
+			/>,
+		);
 
 		const user = userEvent.setup();
-
 		const minusButton = screen.getByRole('button', {
 			name: 'Minus button',
 		});
 
 		await user.click(minusButton);
 
-		const input = screen.getByLabelText('Counter');
-
-		expect(input).toHaveValue(startValue - 1);
+		expect(cb).toHaveBeenCalledWith('9');
+		expect(cb).toHaveBeenCalledTimes(1);
 	});
-	it('it should change the counter value when you click the plus button', async () => {
-		const startValue = 10;
-		render(<Counter startValue={10} />);
+
+	it('should trigger handleClick callback when the plus button is clicked', async () => {
+		const cb = jest.fn();
+		const startValue = '10';
+
+		render(
+			<Counter
+				value={startValue}
+				handleClick={cb}
+			/>,
+		);
 
 		const user = userEvent.setup();
-
 		const plusButton = screen.getByRole('button', {
 			name: 'Plus button',
 		});
 
 		await user.click(plusButton);
 
-		const input = screen.getByLabelText('Counter');
-
-		expect(input).toHaveValue(startValue + 1);
+		expect(cb).toHaveBeenCalledWith('11');
+		expect(cb).toHaveBeenCalledTimes(1);
 	});
 	it('it should render the start value of the counter', () => {
-		render(<Counter startValue={10} />);
+		render(<Counter value='10' />);
 
 		const input = screen.getByLabelText('Counter');
 
