@@ -35,7 +35,7 @@ export type CoverProps = {
 	 */
 	sizeVariant?: 'sm' | 'md';
 	/**
-	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
+	 * Option to hide the photo credit sticker. Credit will not show if no string is passed in the data array. Photo credit is only visible in the Default variant.
 	 */
 	hidePhotoCredit?: boolean;
 	/**
@@ -55,7 +55,7 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 		listingsCategoryMap,
 		sizeVariant = 'md',
 		heading = 2,
-		hidePhotoCredit: photoCredit = false,
+		hidePhotoCredit = false,
 		hidePhotoCreditIcon = false,
 		className = '',
 		...otherProps
@@ -151,7 +151,7 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 			return (
 				<ErrorBoundary name='Slide Cover'>
 					<DefaultCover
-						photoCredit={photoCredit}
+						photoCredit={hidePhotoCredit}
 						hidePhotoCreditIcon={hidePhotoCreditIcon}
 						{...sharedProps}
 					/>
