@@ -135,8 +135,14 @@ export * from './MapPlaceholder';
 export { default as Marquee } from './Marquee';
 export * from './Marquee';
 
+export { default as NavCallsToAction } from './NavCallsToAction';
+export * from './NavCallsToAction';
+
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
+
+export { default as NavMenuButton } from './NavMenuButton';
+export * from './NavMenuButton';
 
 export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
@@ -176,6 +182,9 @@ export * from './SlideMedia';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
+export { default as SocialIcons } from './SocialIcons';
+export * from './SocialIcons';
+
 export { default as Sticker } from './Sticker';
 export * from './Sticker';
 
@@ -199,6 +208,9 @@ export * from './Tidbit';
 export { default as Tile } from './Tile';
 export * from './Tile';
 
+export { default as FavoriteCounter } from './FavoriteCounter';
+export * from './FavoriteCounter';
+
 export { default as Video } from './Video';
 export * from './Video';
 
@@ -216,3 +228,6 @@ export * from './Counter';
 
 export { default as GuestCounter } from './GuestCounter';
 export * from './GuestCounter';
+
+export { default as Pagination } from './Pagination/Pagination';
+export * from './Pagination/Pagination';

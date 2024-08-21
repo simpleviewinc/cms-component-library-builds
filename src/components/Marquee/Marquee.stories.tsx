@@ -16,6 +16,11 @@ const slideCountMap = {
 	variant6: 10,
 	variant7: 6,
 	variant8: 10,
+	billboard1: 1,
+	billboard2: 2,
+	billboard3: 3,
+	billboard4: 4,
+	billboard5: 5,
 };
 const defaultVariant = 'variant1';
 
@@ -100,4 +105,29 @@ Variant7.args = {
 export const Variant8 = Template.bind({});
 Variant8.args = {
 	variant: 'variant8',
+};
+
+export const Billboard1 = Template.bind({});
+Billboard1.args = {
+	variant: 'billboard1',
+};
+
+export const Billboard2 = Template.bind({});
+Billboard2.args = {
+	variant: 'billboard2',
+};
+
+export const Billboard3 = Template.bind({});
+Billboard3.args = {
+	variant: 'billboard3',
+};
+
+export const Billboard4 = Template.bind({});
+Billboard4.args = {
+	variant: 'billboard4',
+};
+
+export const Billboard5 = Template.bind({});
+Billboard5.args = {
+	variant: 'billboard5',
 };

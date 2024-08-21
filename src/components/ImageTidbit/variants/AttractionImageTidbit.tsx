@@ -4,13 +4,14 @@ import ImageTidbitLayoutTemplate, {
 } from './ImageTidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import Rating from '../../Rating';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const AttractionImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function AttractionImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -23,16 +24,17 @@ const AttractionImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{data.region && data.region.title && (
-				<p
+				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
+					variant='textSm'
+					weight='medium'
 				>
 					{data.region.title}
-				</p>
+				</Text>
 			)}
 			{data.rating && (
 				<Rating

@@ -5,13 +5,14 @@ import ImageTidbitLayoutTemplate, {
 import { getClasses } from '../../../lib/componentLib';
 import PriceScale from '../../PriceScale';
 import Rating from '../../Rating';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const RestaurantImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function RestaurantImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -24,21 +25,22 @@ const RestaurantImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{data.subcats && (
-				<p
+				<Text
 					className={`${styles['meta-text']} ${styles.category}`}
+					variant='textSm'
+					weight='medium'
 				>
 					{data.subcats[0].title}
-				</p>
+				</Text>
 			)}
 			{data.price && (
 				<PriceScale
 					className={styles['price-scale']}
-					variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					variant='textSm'
 					weight='medium'
 					level={data.price.value}
 				/>
