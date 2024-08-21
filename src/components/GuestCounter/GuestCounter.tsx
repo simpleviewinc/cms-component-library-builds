@@ -5,14 +5,9 @@ import { getClasses } from '../../lib/componentLib';
 import Counter from '../Counter';
 import { Text } from '../Text';
 import Button from '../Button';
-import styles from './GuestCounter.module.css';
 import IconButton from '../IconButton';
 import { usePopover } from '../../hooks';
-
-interface ButtonProps
-	extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-	popovertarget?: string;
-}
+import styles from './GuestCounter.module.css';
 
 export type GuestCounterProps = {
 	/**
@@ -27,10 +22,6 @@ export type GuestCounterProps = {
 	 * Function to be called when the update button is clicked.
 	 */
 	handleUpdate?: (target: string) => void;
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -81,13 +72,17 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							appearance: 'regular',
 							name: 'user',
 						}}
+						label='Trigger button'
 						variant='secondaryGray'
 						className={styles['trigger-button']}
 						{...trigger}
 					>
 						{counterValue}
 					</Button>
-					<div {...popover}>
+					<div
+						{...popover}
+						aria-label='Guest counter'
+					>
 						<div className={styles['popover-header']}>
 							<Text variant='textMd'>Guests</Text>
 							<IconButton

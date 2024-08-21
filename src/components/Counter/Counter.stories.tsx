@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Counter, { type CounterProps } from './Counter';
 
@@ -8,11 +8,17 @@ export default {
 } as Meta<typeof Counter>;
 
 const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
-	const [value, setValue] = React.useState('0');
+	const { value, ...rest } = args;
+	const [stateValue, setStateValue] = React.useState('0');
 
 	function handleClick(newValue: string) {
-		setValue(() => newValue);
+		setStateValue(() => newValue);
 	}
+
+	useEffect(() => {
+		if (!value) return;
+		setStateValue(value);
+	}, [value]);
 
 	return (
 		<div
@@ -25,8 +31,8 @@ const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 		>
 			<Counter
 				handleClick={handleClick}
-				value={value}
-				{...args}
+				value={stateValue}
+				{...rest}
 			/>
 		</div>
 	);
@@ -34,5 +40,6 @@ const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 
 export const Default = Template.bind({});
 Default.args = {
+	value: '0',
 	max: '15',
 };

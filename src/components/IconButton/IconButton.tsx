@@ -37,6 +37,10 @@ export type IconButtonProps = {
 	 * Sets the visual size of the button.
 	 */
 	size?: keyof typeof LinkButtonSizes;
+	/**
+	 * Sets the `popovertarget` attribute for the button
+	 */
+	popovertarget?: string;
 } & SVComponent &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 

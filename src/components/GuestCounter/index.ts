@@ -1,2 +1,2 @@
-export { default as GuestCounter } from './GuestCounter';
+export { default } from './GuestCounter';
 export * from './GuestCounter';
