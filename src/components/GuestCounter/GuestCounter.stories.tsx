@@ -10,20 +10,15 @@ export default {
 const Template: StoryFn<typeof GuestCounter> = (
 	args: GuestCounterProps,
 ) => {
-	const [value, setValue] = React.useState('0');
-
-	function handleClick(newValue: string) {
-		setValue(() => newValue);
-	}
-
 	return (
-		<GuestCounter
-			handleClick={handleClick}
-			value={value}
-			{...args}
-		/>
+		<div style={{ display: 'flex', justifyContent: 'center' }}>
+			<GuestCounter {...args} />
+		</div>
 	);
 };
 
 export const Default = Template.bind({});
-Default.args = {};
+Default.args = {
+	value: '0',
+	max: '99',
+};

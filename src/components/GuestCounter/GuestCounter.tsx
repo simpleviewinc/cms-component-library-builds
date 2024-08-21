@@ -9,6 +9,11 @@ import styles from './GuestCounter.module.css';
 import IconButton from '../IconButton';
 import { usePopover } from '../../hooks';
 
+interface ButtonProps
+	extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+	popovertarget?: string;
+}
+
 export type GuestCounterProps = {
 	/**
 	 * Maximum value of the counter
@@ -19,9 +24,9 @@ export type GuestCounterProps = {
 	 */
 	value?: string;
 	/**
-	 * Function to be called when the previous/next buttons are clicked.
+	 * Function to be called when the update button is clicked.
 	 */
-	handleClick?: (target: string) => void;
+	handleUpdate?: (target: string) => void;
 	/**
 	 * Aria label attribute for screen readers
 	 */
@@ -37,7 +42,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 		{
 			max = '99',
 			value = '0',
-			handleClick,
+			handleUpdate,
 			className = '',
 			...args
 		},
@@ -48,15 +53,21 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			HTMLElement
 		>({
 			position: 'bottom',
-			gap: 5,
+			gap: 12,
 			dismiss: 'auto',
-			alignment: 'start',
+			alignment: 'end',
 		});
 
 		const classes = getClasses({
 			classes: ['guest-counter', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+
+		const [counterValue, setCounterValue] = React.useState(value);
+
+		function handleClick(newValue: string) {
+			setCounterValue(() => newValue);
+		}
 
 		return (
 			<ErrorBoundary name='GuestCounter'>
@@ -65,9 +76,19 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 					className={classes}
 					{...args}
 				>
-					<button {...trigger}>Hello</button>
+					<Button
+						startIcon={{
+							appearance: 'regular',
+							name: 'user',
+						}}
+						variant='secondaryGray'
+						className={styles['trigger-button']}
+						{...trigger}
+					>
+						{counterValue}
+					</Button>
 					<div {...popover}>
-						<div className={styles['guest-counter-header']}>
+						<div className={styles['popover-header']}>
 							<Text variant='textMd'>Guests</Text>
 							<IconButton
 								className={styles['close-button']}
@@ -79,14 +100,16 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						</div>
 						<Counter
 							max={max}
-							value={value}
+							value={counterValue}
 							handleClick={handleClick}
 						/>
 						<Button
 							className={styles['update-button']}
-							label='Join'
+							label='Update'
 							variant='secondaryGray'
+							size='small'
 							popovertarget={id}
+							onClick={() => handleUpdate?.(counterValue)}
 						>
 							Update
 						</Button>

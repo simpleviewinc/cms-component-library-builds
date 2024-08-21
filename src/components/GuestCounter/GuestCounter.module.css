@@ -1,3 +1,9 @@
+:where(.guest-counter .trigger-button) {
+    padding: 10px 20px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
 :where(.guest-counter :global(.popover)[popover]) {
 	flex-direction: column;
 	gap: var(--space-5);
@@ -12,7 +18,7 @@
     display: flex;
 }
 
-:where(.guest-counter-header) {
+:where(.popover-header) {
     display: flex;
     flex-direction: row;
     align-items: center;
@@ -21,11 +27,15 @@
 }
 
 :where(.guest-counter .close-button) {
+    position: absolute;
+    right: 20px;
     width: 30px;
     height: 30px;
     padding: 0;
+    margin-inline-start: -8px;
 }
 
 :where(.guest-counter .update-button) {
     display: inline;
+    padding-block: 9px;
 }
