@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState, useRef, useEffect } from 'react';
 import {
 	BillboardSlideProps,
 	BillboardLayoutTemplateProps,
@@ -8,6 +8,7 @@ import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import PhotoCredit from '../../PhotoCredit';
 import SlideMedia from '../../SlideMedia';
+import Image from '../../Image';
 import Link from '../../Link';
 import styles from '../Billboard.module.css';
 
@@ -15,13 +16,7 @@ const BillboardLayoutTemplate = forwardRef<
 	HTMLElement,
 	BillboardLayoutTemplateProps
 >(function BillboardLayoutTemplate(
-	{
-		data,
-		children,
-		isCarousel = false,
-		className = '',
-		...otherProps
-	},
+	{ titleID, children, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -33,11 +28,7 @@ const BillboardLayoutTemplate = forwardRef<
 		<section
 			className={classes}
 			ref={ref}
-			aria-labelledby={
-				!isCarousel && !!data?._id
-					? `${data._id}_title`
-					: undefined
-			}
+			aria-labelledby={`${titleID}_title`}
 			{...otherProps}
 		>
 			<div className={styles['billboard-inner']}>{children}</div>
@@ -51,6 +42,7 @@ export const BillboardSlide = forwardRef<
 >(function BillboardSlide(
 	{
 		data,
+		titleID = undefined,
 		heading = 1,
 		photoCredit = undefined,
 		hidePhotoCreditIcon = false,
@@ -58,13 +50,24 @@ export const BillboardSlide = forwardRef<
 		buttonText = 'Learn More',
 		hideSubtitle = false,
 		variant = 'classic',
+		titleGraphic = undefined,
+		video = undefined,
 		className = '',
 		...otherProps
 	},
 	ref,
 ) {
+	const [videoSource, setVideoSource] = useState<string | null>(null);
+	const [videoFailedToLoad, setVideoFailedToLoad] =
+		useState<boolean>(false);
+	const [videoReady, setVideoReady] = useState<boolean>(false);
+	const playerRef = useRef<HTMLVideoElement | null>(null);
 	const classes = getClasses({
-		classes: ['billboard-slide', ...className.trim().split(' ')],
+		classes: [
+			'billboard-slide',
+			videoReady ? 'video-loaded' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 	const subtitle = (() => {
@@ -111,13 +114,87 @@ export const BillboardSlide = forwardRef<
 							imageUrl: data.asset.thumbnail,
 						},
 						altText: data.asset.altText,
+						loading: 'eager',
 					}}
 					type={data.asset.type}
 					aria-label={data.title}
 				/>
 			)}
+			{variant === 'video' && !!video && (
+				<div className={styles['video-outer']}>
+					<video
+						ref={playerRef}
+						className={styles['billboard-video-player']}
+						autoPlay
+						loop
+						muted
+						playsInline
+					>
+						{!!videoSource && (
+							<source
+								src={videoSource}
+								type='video/mp4'
+							/>
+						)}
+
+						{!!video.tracks?.length &&
+							!!videoSource &&
+							video.tracks.map((track) => {
+								return (
+									<track
+										key={`track-${track.srclang}`}
+										label={track.label}
+										kind={track.kind}
+										srcLang={track.srclang}
+										src={track.src}
+										default={track.isDefault}
+									/>
+								);
+							})}
+					</video>
+				</div>
+			)}
 		</div>
 	);
+
+	useEffect(() => {
+		const vidRef = playerRef?.current;
+		let timeout: ReturnType<typeof setTimeout>;
+
+		if (
+			!vidRef ||
+			variant !== 'video' ||
+			!video?.url ||
+			videoFailedToLoad
+		)
+			return () => {};
+
+		if (!videoSource) {
+			setVideoSource(video.url);
+			return () => {};
+		}
+
+		vidRef.load();
+
+		function handleVideoLoad() {
+			if (timeout) clearTimeout(timeout);
+			setVideoReady(true);
+		}
+
+		vidRef.addEventListener('canplaythrough', handleVideoLoad);
+
+		timeout = setTimeout(() => {
+			setVideoSource(null);
+			setVideoFailedToLoad(true);
+		}, 10000); // give it 10 seconds
+
+		return () => {
+			vidRef.removeEventListener(
+				'canplaythrough',
+				handleVideoLoad,
+			);
+		};
+	}, [videoSource, variant, video?.url, videoFailedToLoad]);
 
 	if (variant === 'slim') {
 		return (
@@ -129,7 +206,7 @@ export const BillboardSlide = forwardRef<
 				<div className={styles['billboard-details']}>
 					<Text
 						className={styles['billboard-title']}
-						id={`${data._id}_title`}
+						id={`${titleID}_title`}
 						as={`h${heading}`}
 						variant='displayXs'
 						weight='semibold'
@@ -151,6 +228,16 @@ export const BillboardSlide = forwardRef<
 		>
 			<div className={styles['billboard-details']}>
 				<div className={styles['billboard-content']}>
+					{variant === 'video' && !!titleGraphic && (
+						<Image
+							className={styles['title-graphic']}
+							defaultSource={{
+								imageUrl: titleGraphic.url,
+							}}
+							id={titleGraphic.id}
+							aria-hidden='true'
+						/>
+					)}
 					<hgroup
 						role='group'
 						aria-roledescription='Heading Group'
@@ -158,7 +245,11 @@ export const BillboardSlide = forwardRef<
 						{!!subtitle && (
 							<Text
 								className={styles['billboard-subtitle']}
-								variant='textSm'
+								variant={
+									variant === 'video'
+										? 'textMd'
+										: 'textSm'
+								}
 								weight='medium'
 								aria-roledescription='subtitle'
 							>
@@ -167,9 +258,15 @@ export const BillboardSlide = forwardRef<
 						)}
 						<Text
 							className={styles['billboard-title']}
-							id={`${data._id}_title`}
+							id={
+								titleID ? `${titleID}_title` : undefined
+							}
 							as={`h${heading}`}
-							variant='displayXs'
+							variant={
+								variant === 'video'
+									? 'displaySm'
+									: 'displayXs'
+							}
 							weight='semibold'
 						>
 							{data.title}

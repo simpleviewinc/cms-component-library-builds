@@ -18,6 +18,7 @@ const CarouselBillboard = forwardRef<
 >(function CarouselBillboard(
 	{
 		data,
+		titleID,
 		heading = 2,
 		hidePhotoCreditIcon = false,
 		hideButtonLink = false,
@@ -82,7 +83,7 @@ const CarouselBillboard = forwardRef<
 		<BillboardLayoutTemplate
 			ref={ref}
 			className={classes}
-			isCarousel
+			titleID={titleID}
 			{...otherProps}
 		>
 			<div
@@ -117,6 +118,9 @@ const CarouselBillboard = forwardRef<
 						<SwiperSlide key={item._id}>
 							<BillboardSlide
 								data={item}
+								titleID={
+									index === 0 ? titleID : undefined
+								}
 								heading={index === 0 ? heading : 2}
 								photoCredit={item.credit}
 								hidePhotoCreditIcon={

@@ -10,6 +10,7 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 	function ClassicBillboard(
 		{
 			data,
+			titleID,
 			heading = 1,
 			photoCredit = undefined,
 			hidePhotoCreditIcon = false,
@@ -33,12 +34,13 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 		return (
 			<BillboardLayoutTemplate
 				ref={ref}
-				data={data}
+				titleID={titleID}
 				className={classes}
 				{...otherProps}
 			>
 				<BillboardSlide
 					data={data}
+					titleID={titleID}
 					heading={heading}
 					photoCredit={photoCredit}
 					hidePhotoCreditIcon={hidePhotoCreditIcon}

@@ -10,6 +10,7 @@ const SlimBillboard = forwardRef<HTMLElement, SlimBillboardProps>(
 	function SlimBillboard(
 		{
 			data,
+			titleID,
 			heading = 1,
 			photoCredit = undefined,
 			hidePhotoCreditIcon = false,
@@ -26,12 +27,13 @@ const SlimBillboard = forwardRef<HTMLElement, SlimBillboardProps>(
 		return (
 			<BillboardLayoutTemplate
 				ref={ref}
-				data={data}
+				titleID={titleID}
 				className={classes}
 				{...otherProps}
 			>
 				<BillboardSlide
 					data={data}
+					titleID={titleID}
 					heading={heading}
 					photoCredit={photoCredit}
 					hidePhotoCreditIcon={hidePhotoCreditIcon}
