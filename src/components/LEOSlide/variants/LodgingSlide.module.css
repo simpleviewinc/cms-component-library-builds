@@ -53,6 +53,10 @@
 	padding-block-end: var(--space-5);
 }
 
+:where(.leo-slide-lodging .booking-rate) {
+	text-align: center;
+}
+
 :where(.leo-slide-lodging .average) {
 	color: var(--gray-600);
 }
