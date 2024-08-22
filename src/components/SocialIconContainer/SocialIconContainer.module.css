@@ -36,19 +36,6 @@
 	flex-shrink: 0;
 }
 
-:where(.social-icons .link) {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: var(--space-8);
-	aspect-ratio: 1;
-	padding: 0;
-	margin: 0;
-	text-decoration: none;
-	text-align: center;
-	color: var(--social-icon-color-override, var(--base-white));
-}
-
 /*----- media queries -----*/
 
 @container (min-width: 37.5em) {

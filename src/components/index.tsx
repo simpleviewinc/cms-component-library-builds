@@ -185,8 +185,11 @@ export * from './SlideMedia';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
-export { default as SocialIcons } from './SocialIcons';
-export * from './SocialIcons';
+export { default as SocialIcon } from './SocialIcon';
+export * from './SocialIcon';
+
+export { default as SocialIconContainer } from './SocialIconContainer';
+export * from './SocialIconContainer';
 
 export { default as Sticker } from './Sticker';
 export * from './Sticker';
