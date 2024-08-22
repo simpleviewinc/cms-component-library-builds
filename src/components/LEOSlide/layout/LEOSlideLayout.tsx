@@ -11,7 +11,7 @@ import { WrapLink } from '../../Link';
 import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
 import { Text } from '../../Text';
 import ErrorBoundary from '../../ErrorBoundary';
-import styles from './LEOSlideLayout.module.css';
+import styles from '../LEOSlide.module.css';
 
 export type LEOSlideLayoutProps = {
 	/**
