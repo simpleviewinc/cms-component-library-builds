@@ -111,7 +111,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 
 	return (
 		<div
-			className={styles.container}
+			className={`${styles.container} map-container`}
 			style={
 				{
 					'--map-width': width,
