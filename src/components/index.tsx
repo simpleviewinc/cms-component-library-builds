@@ -141,6 +141,9 @@ export * from './NavCallsToAction';
 export { default as Navigation } from './Navigation';
 export * from './Navigation';
 
+export { default as NavigationSearch } from './NavigationSearch';
+export * from './NavigationSearch';
+
 export { default as NavMenuButton } from './NavMenuButton';
 export * from './NavMenuButton';
 
