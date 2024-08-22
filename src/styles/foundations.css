@@ -118,6 +118,14 @@
 	--space-400: 100rem;
 	--space-480: 120rem;
 
+	/* CONTENT WIDTHS */
+
+	--width-compact: 600px;
+	--width-content: 900px;
+	--width-image-box: 1080px;
+	--width-feature: 1440px;
+	--width-double: 1800px;
+
 	/* FONT WEIGHT */
 	--font-weight-thin: 100;
 	--font-weight-extralight: 200;
