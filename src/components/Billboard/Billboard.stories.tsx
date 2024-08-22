@@ -1,6 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import Billboard, { type BillboardProps } from './Billboard';
+import Billboard from './Billboard';
+import { BillboardProps } from './billboard-types';
 import * as testData from '../../utils/test-data';
 
 export default {
@@ -23,6 +24,20 @@ export const Slim = Template.bind({});
 Slim.args = {
 	data: testData.slide,
 	variant: 'slim',
+	photoCredit: testData.slide.credit,
+};
+
+export const Carousel = Template.bind({});
+Carousel.args = {
+	data: [
+		testData.slide,
+		testData.navItem,
+		testData.blog,
+		testData.accommodation,
+		testData.offer,
+		testData.event,
+	],
+	variant: 'carousel',
 	photoCredit: testData.slide.credit,
 };
 

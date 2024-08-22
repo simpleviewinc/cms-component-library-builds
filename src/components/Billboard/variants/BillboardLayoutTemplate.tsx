@@ -1,17 +1,15 @@
 import React, { forwardRef } from 'react';
-import { SVComponentWithChildren } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
+import {
+	BillboardSlideProps,
+	BillboardLayoutTemplateProps,
+} from '../billboard-types';
 import { getClasses } from '../../../lib/componentLib';
+import { Text } from '../../Text';
+import LineClamp from '../../LineClamp';
 import PhotoCredit from '../../PhotoCredit';
 import SlideMedia from '../../SlideMedia';
+import Link from '../../Link';
 import styles from '../Billboard.module.css';
-
-export type BillboardLayoutTemplateProps = {
-	data: DataType;
-	photoCredit?: string;
-	hidePhotoCreditIcon?: boolean;
-} & SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLElement>;
 
 const BillboardLayoutTemplate = forwardRef<
 	HTMLElement,
@@ -20,8 +18,7 @@ const BillboardLayoutTemplate = forwardRef<
 	{
 		data,
 		children,
-		photoCredit = undefined,
-		hidePhotoCreditIcon = false,
+		isCarousel = false,
 		className = '',
 		...otherProps
 	},
@@ -36,38 +33,170 @@ const BillboardLayoutTemplate = forwardRef<
 		<section
 			className={classes}
 			ref={ref}
-			aria-labelledby={`${data._id}_title`}
+			aria-labelledby={
+				!isCarousel && !!data?._id
+					? `${data._id}_title`
+					: undefined
+			}
 			{...otherProps}
 		>
-			<div className={styles['billboard-inner']}>
+			<div className={styles['billboard-inner']}>{children}</div>
+		</section>
+	);
+});
+
+export const BillboardSlide = forwardRef<
+	HTMLElement | HTMLDivElement,
+	BillboardSlideProps
+>(function BillboardSlide(
+	{
+		data,
+		heading = 1,
+		photoCredit = undefined,
+		hidePhotoCreditIcon = false,
+		hideButtonLink = false,
+		buttonText = 'Learn More',
+		hideSubtitle = false,
+		variant = 'classic',
+		className = '',
+		...otherProps
+	},
+	ref,
+) {
+	const classes = getClasses({
+		classes: ['billboard-slide', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	const subtitle = (() => {
+		if (data.isDTN) return 'Sponsored';
+		if (data.subtitle?.trim().length && !hideSubtitle)
+			return data.subtitle;
+		return undefined;
+	})();
+	const description = (
+		<Text
+			className={styles['billboard-description']}
+			variant='bodySm'
+			weight='medium'
+		>
+			{data.description}
+		</Text>
+	);
+	const descriptionRender = data.isDTN ? (
+		description
+	) : (
+		<LineClamp
+			className={styles['billboard-description-clamp']}
+			maxLine={2}
+		>
+			{description}
+		</LineClamp>
+	);
+	const imageRender = (
+		<div className={styles['billboard-image-outer']}>
+			{!!photoCredit?.trim().length && (
+				<PhotoCredit
+					className={styles['billboard-credit']}
+					hideIcon={hidePhotoCreditIcon}
+					variant='contained'
+					title={photoCredit}
+				/>
+			)}
+			{!!data?.asset && (
+				<SlideMedia
+					className={styles['billboard-img-cont']}
+					asset={{
+						id: data.asset._id,
+						defaultSource: {
+							imageUrl: data.asset.thumbnail,
+						},
+						altText: data.asset.altText,
+					}}
+					type={data.asset.type}
+					aria-label={data.title}
+				/>
+			)}
+		</div>
+	);
+
+	if (variant === 'slim') {
+		return (
+			<div
+				ref={ref as React.ForwardedRef<HTMLDivElement>}
+				className={classes}
+				{...otherProps}
+			>
 				<div className={styles['billboard-details']}>
-					{children}
+					<Text
+						className={styles['billboard-title']}
+						id={`${data._id}_title`}
+						as={`h${heading}`}
+						variant='displayXs'
+						weight='semibold'
+					>
+						{data.title}
+					</Text>
 				</div>
 
-				<div className={styles['billboard-image-outer']}>
-					{!!photoCredit?.trim().length && (
-						<PhotoCredit
-							className={styles['billboard-credit']}
-							hideIcon={hidePhotoCreditIcon}
-							variant='contained'
-							title={photoCredit}
-						/>
-					)}
-					<SlideMedia
-						className={styles['billboard-img-cont']}
-						asset={{
-							id: data.asset._id,
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText,
-						}}
-						type={data.asset.type}
-						aria-label={data.title}
-					/>
-				</div>
+				{imageRender}
 			</div>
-		</section>
+		);
+	}
+
+	return (
+		<article
+			ref={ref}
+			className={classes}
+			{...otherProps}
+		>
+			<div className={styles['billboard-details']}>
+				<div className={styles['billboard-content']}>
+					<hgroup
+						role='group'
+						aria-roledescription='Heading Group'
+					>
+						{!!subtitle && (
+							<Text
+								className={styles['billboard-subtitle']}
+								variant='textSm'
+								weight='medium'
+								aria-roledescription='subtitle'
+							>
+								{subtitle}
+							</Text>
+						)}
+						<Text
+							className={styles['billboard-title']}
+							id={`${data._id}_title`}
+							as={`h${heading}`}
+							variant='displayXs'
+							weight='semibold'
+						>
+							{data.title}
+						</Text>
+					</hgroup>
+
+					{!!data.description?.trim().length &&
+						descriptionRender}
+				</div>
+
+				{!!data.link &&
+					!!data.link.url &&
+					!hideButtonLink &&
+					buttonText !== '' && (
+						<Link
+							to={data.link}
+							size='medium'
+							variant='primary'
+							className={styles['billboard-button']}
+						>
+							{buttonText}
+						</Link>
+					)}
+			</div>
+
+			{imageRender}
+		</article>
 	);
 });
 

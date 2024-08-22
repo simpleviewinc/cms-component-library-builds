@@ -24,8 +24,6 @@
 	--billboard-aspect-ratio: 39 / 35;
 	--line-clamp-max-line-override: 2;
 
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
 	inline-size: 100%;
 	block-size: 100%;
 }
@@ -37,6 +35,14 @@
 	min-block-size: 600px;
 }
 
+:where(.billboard .billboard-slide) {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	inline-size: 100%;
+	block-size: 100%;
+}
+
 /*----- image -----*/
 
 :where(.billboard) :where(.billboard-details, .billboard-image-outer) {
@@ -45,7 +51,7 @@
 }
 
 :where(.billboard .billboard-image-outer) {
-	z-index: var(--layer-1);
+	z-index: 1;
 }
 
 :where(.billboard)
@@ -58,14 +64,14 @@
 :where(.billboard :global(.photo-credit)) {
 	position: absolute;
 	inset: auto var(--padding-inline) var(--padding-block) auto;
-	z-index: var(--layer-2);
+	z-index: 12;
 	pointer-events: none;
 }
 
 /*----- content -----*/
 
 :where(.billboard .billboard-details) {
-	z-index: var(--layer-2);
+	z-index: 4;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: end;
@@ -75,11 +81,6 @@
 	width: 100%;
 	padding-inline: var(--padding-inline);
 	padding-block: var(--padding-block);
-}
-
-:where(.billboard .billboard-details) :where(a, button) {
-	position: relative;
-	z-index: var(--layer-4);
 }
 
 :where(.billboard .billboard-content) {
@@ -131,6 +132,28 @@
 	inset: 10px 10px auto auto;
 }
 
+/*======================================*/
+/*=====----- CAROUSEL VARIANT -----=====*/
+/*======================================*/
+
+:where(.billboard-carousel .billboard-inner) {
+	--padding-block: 48px;
+}
+
+:where(.billboard-carousel .billboard-button) {
+	visibility: hidden;
+	pointer-events: none;
+}
+
+:where(
+		.billboard-carousel
+			:global(.swiper-slide-active)
+			.billboard-button
+	) {
+	visibility: visible;
+	pointer-events: all;
+}
+
 :where(.billboard.billboard-slim .billboard-details) {
 	padding: var(--padding-inline) var(--padding-inline)
 		var(--padding-block);
@@ -178,6 +201,13 @@
 
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-md);
+	}
+
+	/*----- carousel variant -----*/
+
+	:where(.billboard-carousel .billboard-inner) {
+		--padding-inline: 60px;
+		--billboard-aspect-ratio: 834 / 413;
 		line-height: var(--font-lineheight-display-md);
 		letter-spacing: var(--font-letterspacing-display-md);
 	}
@@ -197,11 +227,15 @@
 }
 
 @container (min-width: 62.5em) {
+	:where(.billboard, .billboard.dtn, .billboard.carousel)
+		:where(.billboard-inner) {
+		--billboard-aspect-ratio: 1512 / 750;
+		--line-clamp-max-line-override: 3;
+	}
+
 	:where(.billboard, .billboard.dtn) :where(.billboard-inner) {
 		--padding-block: 40px;
 		--padding-inline: 60px;
-		--billboard-aspect-ratio: 1512 / 750;
-		--line-clamp-max-line-override: 3;
 	}
 
 	:where(.billboard .billboard-subtitle) {
@@ -228,5 +262,12 @@
 		font-size: var(--font-size-display-xl);
 		line-height: var(--font-lineheight-display-xl);
 		letter-spacing: var(--font-letterspacing-display-xl);
+	}
+
+	/*----- carousel variant -----*/
+
+	:where(.billboard-carousel .billboard-inner) {
+		--padding-block: 80px;
+		--padding-inline: 80px;
 	}
 }
