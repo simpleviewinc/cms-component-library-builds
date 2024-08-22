@@ -12,7 +12,7 @@ const MosaicBillboard = forwardRef<HTMLElement, MosaicBillboardProps>(
 		{
 			data,
 			titleID,
-			heading = 1,
+			heading = 2,
 			hideSubtitle = false,
 			className = '',
 			...otherProps
@@ -47,7 +47,7 @@ const MosaicBillboard = forwardRef<HTMLElement, MosaicBillboardProps>(
 									index === 0 ? titleID : undefined
 								}
 								data={item}
-								heading={index === 0 ? heading : 2}
+								heading={heading}
 								hideButtonLink
 								hideSubtitle={hideSubtitle}
 								hideDescription

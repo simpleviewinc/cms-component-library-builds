@@ -275,6 +275,7 @@
 	:where(.billboard-title) {
 	font-size: var(--font-size-text-xl);
 	line-height: var(--font-lineheight-text-xl);
+	letter-spacing: var(--font-letterspacing-text-xl);
 }
 
 /*===================================*/
@@ -304,6 +305,7 @@
 	:where(.billboard .billboard-title) {
 		font-size: var(--font-size-display-sm);
 		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
 	}
 
 	:where(.billboard .billboard-description-clamp) {
@@ -322,6 +324,7 @@
 	:where(.billboard.billboard-slim .billboard-title) {
 		font-size: var(--font-size-display-md);
 		line-height: var(--font-lineheight-display-md);
+		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
 	/*----- video variant -----*/
@@ -347,9 +350,6 @@
 	:where(.billboard-carousel .billboard-inner) {
 		--padding-inline: 60px;
 		--billboard-aspect-ratio: 834 / 413;
-
-		line-height: var(--font-lineheight-display-md);
-		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
 	:where(
@@ -366,6 +366,10 @@
 	}
 
 	/*----- mosaic variant -----*/
+
+	:where(.billboard-mosaic.grid-1 .billboard-inner) {
+		--billboard-aspect-ratio: 834 / 373;
+	}
 
 	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
 		--padding-block: 16px;
@@ -396,6 +400,7 @@
 	:where(.billboard-mosaic:not(.grid-1) .billboard-title) {
 		font-size: var(--font-size-display-xs);
 		line-height: var(--font-lineheight-display-xs);
+		letter-spacing: var(--font-letterspacing-display-xs);
 	}
 
 	:where(.billboard-mosaic.grid-3)
@@ -408,6 +413,7 @@
 		:where(.billboard-title) {
 		font-size: var(--font-size-text-xl);
 		line-height: var(--font-lineheight-text-xl);
+		letter-spacing: var(--font-letterspacing-text-xl);
 	}
 }
 
@@ -426,16 +432,19 @@
 	:where(.billboard .billboard-subtitle) {
 		font-size: var(--font-size-text-md);
 		line-height: var(--font-lineheight-text-md);
+		letter-spacing: var(--font-letterspacing-text-md);
 	}
 
 	:where(.billboard .billboard-title) {
 		font-size: var(--font-size-display-md);
 		line-height: var(--font-lineheight-display-md);
+		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
 	:where(.billboard .billboard-description) {
 		font-size: var(--font-size-body-md);
 		line-height: var(--font-lineheight-body-md);
+		letter-spacing: var(--font-letterspacing-body-md);
 	}
 
 	/*----- slim variant -----*/
@@ -477,6 +486,10 @@
 	}
 
 	/*----- mosaic variant -----*/
+
+	:where(.billboard-mosaic.grid-1 .billboard-inner) {
+		--billboard-aspect-ratio: 252 / 125;
+	}
 
 	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
 		--padding-block: 40px;
@@ -524,7 +537,7 @@
 	:where(.billboard-mosaic.grid-4 .slide-2 .billboard-title) {
 		font-size: var(--font-size-display-sm);
 		line-height: var(--font-lineheight-display-sm);
-		letter-spacing: none;
+		letter-spacing: var(--font-letterspacing-display-sm);
 	}
 
 	:where(.billboard-mosaic.grid-4)
@@ -535,6 +548,6 @@
 		:where(.billboard-title) {
 		font-size: var(--font-size-display-xs);
 		line-height: var(--font-lineheight-display-xs);
-		letter-spacing: none;
+		letter-spacing: var(--font-letterspacing-display-xs);
 	}
 }

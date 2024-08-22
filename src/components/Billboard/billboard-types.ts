@@ -39,7 +39,7 @@ export type BillboardProps = {
 	 */
 	variant?: BillboardVariant;
 	/**
-	 * Determines the heading tag in the content section. For the Carousel and Mosaic Billboards, this setting only applies to the first slide, the rest of which will have `2`-level headings.
+	 * Determines the heading tag in the content section. For the Carousel and Mosaic Billboards, this setting only applies to the first slide, the rest of which will have `[heading + 1]`-level headings. For example, if `1` is passed in, the first slide will have an `h1` heading, and the rest will have `h2`s.
 	 */
 	heading?: HeadingType;
 	/**
