@@ -2,7 +2,7 @@
 	position: relative;
 	--icon-size: 50px;
 	--icon-color: var(--brand-500);
-	--info-window-pointer-size: 10px;
+	--info-window-offset: 10px;
 }
 
 :where(.btn) {
@@ -62,9 +62,7 @@
 
 :where(.info) {
 	position: absolute;
-	bottom: calc(
-		(var(--icon-size) / 2) + var(--info-window-pointer-size)
-	);
+	bottom: calc((var(--icon-size) / 2) + var(--info-window-offset));
 	left: 50%;
 	translate: -50% 0;
 	width: max-content;

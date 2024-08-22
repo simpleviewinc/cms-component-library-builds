@@ -67,7 +67,7 @@ export type MapProps = {
  * CSS Custom Properties:
  * - `--icon-size`: The size of the POI marker icon. [`45px`]
  * - `--icon-color`: The color of the POI marker icon (applies only to FontAwesome icons). [`var(--brand-500)`]
- * - `--info-window-pointer-size`: The size of the pointer arrow on the top of the info window. [`10px`]
+ * - `--info-window-offset`: The gap between the POI marker icon and the info window. [`10px`]
  */
 
 const Map: React.FC<MapProps> = ({
