@@ -1,10 +1,8 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import LEOSlideLayout, { LEOSlideLayoutProps } from './LEOSlideLayout';
-import DateComponent from '../../Date';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
-import DateRange from '../../DateRange';
 import listingData from '../../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../../utils/test-data/LEO/EventTestData';
 // import offerData from '../../../utils/test-data/LEO/OfferTestData';
@@ -97,50 +95,6 @@ Event.args = {
 	data: eventData[0],
 	assetFormat,
 	heading: 3,
-	contentLeft: eventData[0].nextDate && (
-		<DateComponent
-			variant='stickerVertical'
-			sizeVariant='lg'
-			date={eventData[0].nextDate}
-		/>
-	),
-	stickerContent: eventData[0].nextDate && (
-		<DateComponent
-			variant='sticker'
-			date={eventData[0].nextDate}
-		/>
-	),
-	children: (
-		<>
-			{eventData[0].host && (
-				<Text
-					as='p'
-					variant='textSm'
-					weight='medium'
-				>
-					{eventData[0].host.title}
-				</Text>
-			)}
-			<Text
-				as='p'
-				variant='textSm'
-				weight='medium'
-			>
-				<DateRange
-					startDate={
-						eventData[0].startDate
-							? eventData[0].startDate
-							: undefined
-					}
-					endDate={
-						eventData[0].endDate
-							? eventData[0].endDate
-							: undefined
-					}
-				/>
-			</Text>
-		</>
-	),
 };
 
 export const RightContent = Template.bind({});

@@ -10,8 +10,8 @@ import { OfferType } from '../../../types/LEO/OfferType';
 import { WrapLink } from '../../Link';
 import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
 import { Text } from '../../Text';
-import styles from './LEOSlideLayout.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from './LEOSlideLayout.module.css';
 
 export type LEOSlideLayoutProps = {
 	/**

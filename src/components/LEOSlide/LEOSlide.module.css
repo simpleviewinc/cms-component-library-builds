@@ -3,8 +3,16 @@
 	width: fit-content;
 }
 
-:where(.leo-slide .meta-text) {
+:where(.leo-slide) :where(.meta-text, .location, .category) {
 	color: var(--gray-600);
+}
+
+:where(.location) {
+	align-self: start;
+}
+
+:where(.location :global(.text)) {
+	color: inherit;
 }
 
 :where(.leo-slide .meta-wrapper) {
@@ -21,4 +29,21 @@
 :where(.leo-slide .rating) {
 	z-index: var(--layer-3);
 	width: fit-content;
+}
+
+:where(.leo-slide .buttons-row) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-8);
+	margin-top: var(--space-3);
+}
+
+:where(.leo-slide.lg .buttons-row) {
+	justify-content: start;
+}
+
+:where(.leo-slide .date-sticker) {
+	position: relative;
 }

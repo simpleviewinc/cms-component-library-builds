@@ -166,8 +166,9 @@ export type EventType = {
 			attractionName?: string;
 			attractionUrl?: string;
 			attractionImageUrl?: string;
-		};
+		}[];
 	};
+	linkUrl?: string; // this is a ticketmaster link
 	etix?: {
 		activityType?: string;
 		category?: string;
