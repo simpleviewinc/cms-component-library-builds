@@ -1,9 +1,12 @@
 import { Meta, StoryFn } from '@storybook/react';
-import React, { useId } from 'react';
+import React from 'react';
 import { LinkAsset } from '../Link';
 import SlideMedia, { SlideMediaProps } from './SlideMedia';
-import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
 import { Text } from '../Text';
+
+type SlideMediaStoryArgs = SlideMediaProps & {
+	helpText?: string;
+};
 
 const asset = {
 	id: '1',
@@ -30,94 +33,20 @@ const link: LinkAsset = {
 export default {
 	title: 'System Assets/Slide Media',
 	component: SlideMedia,
-} as Meta<typeof SlideMedia>;
+} as Meta<SlideMediaStoryArgs>;
 
-const Template: StoryFn<typeof SlideMedia> = (
-	args: SlideMediaProps,
+const Template: StoryFn<SlideMediaStoryArgs> = (
+	args: SlideMediaStoryArgs,
 ) => {
+	const { style, helpText, ...rest } = args;
+
 	return (
-		<div style={{ maxWidth: '375px', overflow: 'hidden' }}>
-			<SlideMedia {...args} />
+		<div style={style}>
+			{!!helpText?.trim().length && (
+				<Text weight='bold'>{helpText}</Text>
+			)}
+			<SlideMedia {...rest} />
 		</div>
-	);
-};
-
-const MultipleAspectRatiosTemplate: StoryFn<typeof SlideMedia> = (
-	args: SlideMediaProps,
-) => {
-	const id = useId();
-	const { generateSources } = useCloudinaryAsset();
-	const {
-		asset: templateAsset,
-		aspectRatio = [2, 3],
-		type = 'image',
-	} = args;
-	const orderedSources = templateAsset.sources?.sort((a, b) => {
-		const screenWidthA = a.minScreenWidth
-			? parseInt(a.minScreenWidth, 10)
-			: 0;
-		const screenWidthB = b.minScreenWidth
-			? parseInt(b.minScreenWidth, 10)
-			: 0;
-
-		if (screenWidthA < screenWidthB) return -1;
-		if (screenWidthA > screenWidthB) return 1;
-		return 0;
-	});
-	const imageArgs: GenerateSourcesProps = {
-		asset: templateAsset.defaultSource.imageUrl,
-		defaultSize: {
-			width: templateAsset.defaultSource.width || 768,
-			aspect: aspectRatio[0] / aspectRatio[1],
-		},
-		sizes: orderedSources
-			? (orderedSources.map((src, index) => ({
-					minScreenWidth: src.minScreenWidth,
-					width: src.width,
-					aspect: (() => {
-						if (src.width && src.height)
-							return src.width / src.height;
-						if (index === 0) return 3 / 1;
-						return 16 / 9;
-					})(),
-			  })) as GenerateSourcesProps['sizes'])
-			: [
-					{
-						minScreenWidth: '1024px',
-						width: 2160,
-						aspect: 3 / 1,
-					},
-					{
-						minScreenWidth: '768px',
-						width: 1024,
-						aspect: 16 / 9,
-					},
-			  ],
-		cloudName: 'simpleview',
-		defaultFormat: 'jpg',
-		formats: ['avif', 'webp', 'jpg'],
-		gravity: { x: 1100, y: 600 },
-	};
-	const { defaultSource, sources } = generateSources(imageArgs);
-
-	return (
-		<>
-			<Text weight='bold'>
-				Resize the viewport to see different image ratios.
-			</Text>
-			<SlideMedia
-				style={{
-					overflow: 'hidden',
-				}}
-				asset={{
-					id,
-					defaultSource,
-					sources,
-				}}
-				type={type}
-				aspectRatio={aspectRatio}
-			/>
-		</>
 	);
 };
 
@@ -131,6 +60,17 @@ Default.args = {
 	hasTripBuilder: false,
 	playButtonSize: 'large',
 	favBtnPadding: 16,
+	style: {
+		maxWidth: '375px',
+		overflow: 'hidden',
+	},
+};
+Default.argTypes = {
+	helpText: {
+		table: {
+			disable: true,
+		},
+	},
 };
 
 export const WithTripBuilder = Template.bind({});
@@ -147,6 +87,17 @@ WithTripBuilder.args = {
 		type: 'listing',
 		id: 123,
 	},
+	style: {
+		maxWidth: '375px',
+		overflow: 'hidden',
+	},
+};
+WithTripBuilder.argTypes = {
+	helpText: {
+		table: {
+			disable: true,
+		},
+	},
 };
 
 export const Video = Template.bind({});
@@ -158,30 +109,110 @@ Video.args = {
 	aspectRatio: [3, 2],
 	playButtonSize: 'large',
 	favBtnPadding: 16,
+	style: {
+		maxWidth: '375px',
+		overflow: 'hidden',
+	},
+};
+Video.argTypes = {
+	helpText: {
+		table: {
+			disable: true,
+		},
+	},
 };
 
-export const WithMultipleAspectRatios =
-	MultipleAspectRatiosTemplate.bind({});
-MultipleAspectRatiosTemplate.args = {
+export const WithMultipleAspectRatios = Template.bind({});
+WithMultipleAspectRatios.args = {
+	style: {
+		overflow: 'hidden',
+	},
+	helpText: 'Resize the viewport to see different image ratios.',
 	asset: {
 		id: asset.id,
 		defaultSource: {
-			imageUrl: asset.defaultSource.imageUrl,
+			imageUrl:
+				'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_jpg/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
 			width: 768,
+			height: 512,
 		},
 		sources: [
 			{
-				imageUrl: asset.defaultSource.imageUrl,
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'avif',
 				minScreenWidth: '1024px',
 				width: 2160,
-				height: 720,
+				height: 926,
 			},
 			{
-				imageUrl: asset.defaultSource.imageUrl,
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'avif',
 				minScreenWidth: '768px',
 				width: 1024,
 				height: 576,
 			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'avif',
+				width: 768,
+				height: 512,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'webp',
+				minScreenWidth: '1024px',
+				width: 2160,
+				height: 926,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'webp',
+				minScreenWidth: '768px',
+				width: 1024,
+				height: 576,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_webp/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'webp',
+				width: 768,
+				height: 512,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_jpg/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'jpg',
+				minScreenWidth: '1024px',
+				width: 2160,
+				height: 926,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_jpg/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'jpg',
+				minScreenWidth: '768px',
+				width: 1024,
+				height: 576,
+			},
+			{
+				imageUrl:
+					'https://res.cloudinary.com/simpleview/image/upload/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_avif/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_webp/q_65/c_fill,g_xy_center,h_926,w_2160,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_576,w_1024,x_1100,y_600/f_jpg/q_65/c_fill,g_xy_center,h_512,w_768,x_1100,y_600/f_jpg/q_65/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3?_a=DATAdtAAZAA0',
+				imageFormat: 'jpg',
+				width: 768,
+				height: 512,
+			},
 		],
+	},
+};
+WithMultipleAspectRatios.argTypes = {
+	helpText: {
+		table: {
+			disable: true,
+		},
 	},
 };

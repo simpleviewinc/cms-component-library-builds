@@ -76,6 +76,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		ref,
 	) {
 		const id = useId();
+		const actualID = `slide-media-${id}`;
 		const classes = getClasses({
 			classes: ['img-cont', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -117,7 +118,9 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 			return 0;
 		});
 		const aspectRatioStyles = (() => {
-			const selector = `:where(.${styles['img-cont']}#${id})`;
+			const selector = `:where(.${
+				styles['img-cont']
+			}#${actualID.replaceAll(':', '\\:')})`;
 			let string = `${selector} { --aspect-ratio: ${aspectRatio[0]} / ${aspectRatio[1]} }`;
 
 			if (sourcesWithDimensions.length) {
@@ -160,7 +163,7 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 						} as React.CSSProperties
 					}
 					ref={ref}
-					id={`slide-media-${id}`}
+					id={actualID}
 					{...sanitizedArgs}
 				>
 					<WrapLink
