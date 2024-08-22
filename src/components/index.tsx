@@ -94,6 +94,9 @@ export * from './Intro';
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
 
+export { default as LEOModule } from './LEOModule';
+export * from './LEOModule';
+
 export { default as LEOSlide } from './LEOSlide';
 export * from './LEOSlide';
 
