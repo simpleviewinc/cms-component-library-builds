@@ -61,6 +61,10 @@
 	color: var(--gray-600);
 }
 
+:where(.leo-slide-lodging .view-rates-button) {
+	--block-padding: 0.5725rem;
+}
+
 @media (hover: hover) {
 	:where(.leo-slide-lodging .booking-sticker-link:hover) {
 		text-decoration: none;
@@ -114,7 +118,7 @@
 
 	:where(.leo-slide-lodging:not(:global(.sm)) .booking-sticker) {
 		--sticker-gap-override: var(--space-1);
-		--sticker-padding-block-override: var(--space-05);
+		--sticker-padding-block-override: 0.1875rem;
 		--sticker-font-weight-override: var(--font-weight-semibold);
 		--sticker-font-size-override: var(--font-size-body-xs);
 		--icon-font-size-override: var(--font-size-text-tiny);

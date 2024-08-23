@@ -90,6 +90,7 @@ const LodgingSlide = forwardRef<
 					{!!listingData.booking_full?.suppliers?.[0]
 						?.redirect_url && (
 						<Link
+							className={styles['view-rates-button']}
 							to={{
 								url: listingData.booking_full
 									?.suppliers?.[0].redirect_url,
