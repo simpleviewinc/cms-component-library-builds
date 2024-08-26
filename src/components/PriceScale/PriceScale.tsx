@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { Text } from '../Text';
@@ -49,10 +49,43 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 			classes: ['price-scale', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const guid = Date.now();
+		const guid = useId();
 		const actualLevel = (() => {
-			if (level < 1) return 1;
-			if (level > 5) return 5;
+			const consoleWarning = (val: number) =>
+				`Price Scale value must be a whole number between 1 and 5. Got invalid value (${level}); using ${val} instead.`;
+
+			if (level < 1) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(consoleWarning(1));
+				}
+				return 1;
+			}
+			if (level > 5) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(consoleWarning(5));
+				}
+				return 5;
+			}
+			if (![1, 2, 3, 4, 5].some((num) => num === level)) {
+				const roundedLevel = Math.round(level);
+
+				if (
+					typeof process !== 'undefined' &&
+					process.env.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(consoleWarning(roundedLevel));
+				}
+				return roundedLevel;
+			}
 			return level;
 		})();
 		let iterator = 0;
@@ -70,8 +103,9 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 					aria-label={screenReaderText}
 					{...props}
 				>
-					{[...new Array(actualLevel)].map((_) => {
+					{[...new Array(actualLevel)].map(() => {
 						iterator++;
+
 						return (
 							<span
 								key={`${guid}-${iterator}`}
@@ -82,7 +116,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 							</span>
 						);
 					})}
-					{[...new Array(5 - actualLevel)].map((_) => {
+					{[...new Array(5 - actualLevel)].map(() => {
 						iterator++;
 
 						return (
