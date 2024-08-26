@@ -50,9 +50,14 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 			cssModules: [styles],
 		});
 		const guid = Date.now();
+		const actualLevel = (() => {
+			if (level < 1) return 1;
+			if (level > 5) return 5;
+			return level;
+		})();
 		let iterator = 0;
 
-		const screenReaderText = `Price range: ${level} out of 5 ${sign}`;
+		const screenReaderText = `Price range: ${actualLevel} out of 5 ${sign}`;
 		return (
 			<ErrorBoundary name='PriceScale'>
 				<Text
@@ -65,7 +70,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 					aria-label={screenReaderText}
 					{...props}
 				>
-					{[...new Array(level)].map((_) => {
+					{[...new Array(actualLevel)].map((_) => {
 						iterator++;
 						return (
 							<span
@@ -77,7 +82,7 @@ const PriceScale = forwardRef<HTMLSpanElement, PriceScaleProps>(
 							</span>
 						);
 					})}
-					{[...new Array(5 - level)].map((_) => {
+					{[...new Array(5 - actualLevel)].map((_) => {
 						iterator++;
 
 						return (
