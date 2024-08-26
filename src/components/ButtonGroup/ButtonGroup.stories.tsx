@@ -60,7 +60,7 @@ Default.args = {
 				// eslint-disable-next-line no-console
 				onClick={() => console.log('Button 2 clicked')}
 			>
-				Button 2
+				A Button With A Long Label
 			</Button>
 		</>
 	),

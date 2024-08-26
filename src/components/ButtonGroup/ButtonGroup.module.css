@@ -1,7 +1,8 @@
 :where(.button-group) {
 	--button-group-gap: 86px;
 	display: inline-grid;
-	grid-template-columns: repeat(2, minmax(max-content, 9.6875rem));
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	max-width: 100%;
 	background-color: var(--brand-600);
 	border-radius: var(--radius-md);
 	padding: 0;
@@ -38,12 +39,6 @@
 	opacity: 0.4;
 }
 
-@media (hover: hover) {
-	:where(.button-group) > button {
-		border: none;
-	}
-}
-
 :where(.button-group) > button:not(:last-child):after {
 	position: absolute;
 	inset: var(--space-2) 0 var(--space-2) auto;
@@ -53,4 +48,10 @@
 	content: '';
 	background-color: var(--brand-500);
 	pointer-events: none;
+}
+
+@media (hover: hover) {
+	:where(.button-group) > button {
+		border: none;
+	}
 }
