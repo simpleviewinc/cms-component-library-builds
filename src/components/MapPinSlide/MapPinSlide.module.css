@@ -16,11 +16,6 @@
 }
 
 :where(.map-pin-slide :global(.img-cont)) {
-	--slide-media-bg-override: linear-gradient(
-		180deg,
-		rgba(0, 0, 0, 0) 0%,
-		rgba(0, 0, 0, 0.55) 100%
-	);
 	--slide-media-border-radius-override: 0;
 	--slide-media-overflow-override: hidden;
 	width: 135px;
@@ -93,8 +88,16 @@
 }
 
 @media (hover: hover) {
-	:where(.map-pin-slide:hover .map-pin-slide-title) {
+	:where(.map-pin-slide:hover a.wrap-link),
+	:where(.map-pin-slide .details a:hover) {
 		text-decoration: underline;
+	}
+
+	:where(
+			.map-pin-slide:hover:has(.details a:hover:not(.wrap-link))
+				a.wrap-link
+		) {
+		text-decoration: none;
 	}
 }
 

@@ -2,14 +2,18 @@ import React, { forwardRef } from 'react';
 import Icon, { IconProps } from '../../Icon';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import styles from './CarouselArrows.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from './CarouselArrows.module.css';
 
 export type CarouselArrowsProps = {
 	/**
 	 * Sets the visual size of the button.
 	 */
 	size?: 'small' | 'large';
+	/**
+	 * Sets the visual style of the button
+	 */
+	variant?: 'primary' | 'outline' | 'transparent';
 	/**
 	 * Takes an HTML element or React Element that renders out an icon in the `previous` button.
 	 */
@@ -41,6 +45,7 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 		{
 			className = '',
 			size = 'small',
+			variant = 'primary',
 			prevIcon = {
 				name: 'angle-left',
 			},
@@ -58,6 +63,7 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			classes: [
 				'carousel-arrows',
 				size,
+				variant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],

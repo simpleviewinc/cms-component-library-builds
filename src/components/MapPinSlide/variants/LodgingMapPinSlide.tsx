@@ -16,9 +16,7 @@ const LodgingMapPinSlide = forwardRef<
 	const classes = getClasses({
 		classes: [
 			'map-pin-slide-accommodation',
-			data.booking && data.booking.booking_price_avg
-				? 'booking'
-				: '',
+			data.booking_price_avg ? 'booking' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -33,18 +31,18 @@ const LodgingMapPinSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{data.booking && data.booking.booking_price_avg && (
+			{!!data.booking_price_avg && (
 				<p className={styles['meta-text-booking']}>
 					<span className={styles['average-price']}>
-						${data.booking.booking_price_avg}
+						${data.booking_price_avg}
 					</span>{' '}
 					avg. rate
 				</p>
 			)}
-			{data.subcats && data.subcats[0] && (
+			{!!data.primary_category && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
-						{data.subcats[0].title}
+						{data.primary_category.subcatname}
 					</p>
 				</LineClamp>
 			)}

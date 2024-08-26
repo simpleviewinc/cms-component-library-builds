@@ -1,0 +1,108 @@
+:where(.navigation-callout) {
+	--slide-media-bg-override: linear-gradient(
+		180deg,
+		rgba(0, 0, 0, 0) 50%,
+		rgba(0, 0, 0, 0.6) 100%
+	);
+	position: relative;
+	height: 100%;
+	width: 100%;
+	container-name: navigation-callout;
+	container-type: inline-size;
+}
+
+:where(.navigation-callout .img-cont) {
+	height: 100%;
+}
+
+:where(.navigation-callout .img-cont)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--slide-media-bg-override, transparent);
+}
+
+:where(.navigation-callout img) {
+	height: 100%;
+	object-fit: cover;
+}
+
+:where(.navigation-callout .content) {
+	position: absolute;
+	height: 100%;
+	inset: 0;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	justify-content: end;
+	padding: var(--space-5) var(--space-8);
+	z-index: var(--layer-2);
+}
+
+:where(.navigation-callout .icon-container svg) {
+	margin-block-end: var(--space-6);
+}
+
+:where(.navigation-callout .title) {
+	text-shadow: var(--shadow-sm);
+	color: var(--base-white);
+	font-size: var(--font-size-text-lg);
+	font-style: normal;
+	font-weight: var(--font-weight-bold);
+	line-height: 1.2;
+	margin-block-end: var(--space-3);
+}
+
+:where(.navigation-callout .read-more)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
+}
+
+:where(
+		.navigation-callout .read-more,
+		.navigation-callout a.read-more:visited
+	) {
+	color: var(--base-white);
+	font-size: var(--font-size-text-sm);
+	display: inline;
+}
+
+:where(.navigation-callout .read-more):visited {
+	color: var(--base-white);
+}
+
+:where(.navigation-callout .read-more):hover {
+	text-decoration: none;
+}
+
+:where(.navigation-callout .read-more):focus-visible {
+	background-color: transparent;
+}
+
+:where(.navigation-callout .read-more .arrow-icon) {
+	font-size: var(--font-size-text-sm);
+	margin-block-start: -2px;
+}
+
+@container navigation-callout (width >= 300px) {
+	:where(.navigation-callout .title) {
+		font-size: var(--font-size-display-sm);
+		margin-block-end: var(--space-3);
+	}
+
+	:where(.navigation-callout .read-more) {
+		font-size: var(--font-size-text-md);
+	}
+
+	:where(.navigation-callout .read-more .arrow-icon) {
+		font-size: var(--font-size-text-xl);
+	}
+}
+
+@container navigation-callout (width >= 330px) {
+	:where(.navigation-callout .title) {
+		margin-block-end: var(--space-3);
+	}
+}
