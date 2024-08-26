@@ -8,10 +8,10 @@ export default {
 } as Meta<typeof Counter>;
 
 const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
-	const { value, ...rest } = args;
-	const [stateValue, setStateValue] = React.useState('0');
+	const { initialValue: value, ...rest } = args;
+	const [stateValue, setStateValue] = React.useState(0);
 
-	function handleClick(newValue: string) {
+	function handleUpdate(newValue: number) {
 		setStateValue(() => newValue);
 	}
 
@@ -30,9 +30,9 @@ const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 			}}
 		>
 			<Counter
-				handleClick={handleClick}
-				value={stateValue}
+				initialValue={stateValue}
 				{...rest}
+				onValueChange={handleUpdate}
 			/>
 		</div>
 	);
@@ -40,6 +40,6 @@ const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 
 export const Default = Template.bind({});
 Default.args = {
-	value: '0',
-	max: '15',
+	initialValue: 0,
+	max: 15,
 };

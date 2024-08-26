@@ -18,7 +18,7 @@
 	display: flex;
 }
 
-:where(.popover-header) {
+:where(.guest-counter .popover-header) {
 	display: flex;
 	flex-direction: row;
 	align-items: center;

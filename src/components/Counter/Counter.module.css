@@ -6,10 +6,6 @@
 	gap: var(--space-6);
 }
 
-:where(.counter :global(.text-input) label) {
-	display: none;
-}
-
 :where(.counter input) {
 	width: 100%;
 	height: 100%;
@@ -32,12 +28,12 @@
 	width: 36px;
 }
 
-:where(input::-webkit-outer-spin-button),
-:where(input::-webkit-inner-spin-button) {
+:where(.counter) input::-webkit-outer-spin-button,
+:where(.counter) input::-webkit-inner-spin-button {
 	-webkit-appearance: none;
 	margin: 0;
 }
 
-:where(input[type='number']) {
+:where(.counter) input[type='number'] {
 	-moz-appearance: textfield; /* Firefox */
 }

@@ -10,15 +10,15 @@ export type CounterProps = {
 	/**
 	 * Maximum value of the counter
 	 */
-	max?: string;
+	max?: number;
 	/**
 	 * Initial value of the counter
 	 */
-	value?: string;
+	initialValue?: number;
 	/**
-	 * Function to be called when the previous/next buttons are clicked.
+	 * Function to be called when the previous/next buttons are clicked or the input value is changed.
 	 */
-	handleClick?: (target: string) => void;
+	onValueChange?: (target: number) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -27,7 +27,13 @@ export type CounterProps = {
  */
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
 	function Counter(
-		{ max = 99, value = 0, handleClick, className = '', ...args },
+		{
+			max = 99,
+			initialValue = 0,
+			onValueChange,
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -40,10 +46,11 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		) {
 			const input = event.target as HTMLInputElement;
 
-			if (+input.value >= +max) input.value = max.toString();
-			if (+input.value < 0) input.value = value.toString() || '0';
+			if (+input.value >= max) input.value = max.toString();
+			if (+input.value < 0)
+				input.value = initialValue.toString() || '0';
 
-			handleClick?.(input.value);
+			onValueChange?.(+input.value);
 		}
 
 		function handleFocus(
@@ -56,9 +63,9 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
 			const input = event.target as HTMLInputElement;
 			if (input.value === '') {
-				input.value = value.toString() || '0';
+				input.value = initialValue.toString() || '0';
 			} else {
-				handleClick?.(input.value);
+				onValueChange?.(+input.value);
 			}
 		}
 
@@ -78,15 +85,16 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							const val = +value - 1;
-							handleClick?.(val.toString());
+							const val = initialValue - 1;
+							onValueChange?.(val);
 						}}
-						disabled={+value <= 0}
+						disabled={+initialValue <= 0}
 					/>
 					<TextInput
+						labelHidden
 						name='counter-input'
 						label='Counter'
-						value={value}
+						value={initialValue}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
@@ -102,10 +110,10 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							const val = +value + 1;
-							handleClick?.(val.toString());
+							const val = initialValue + 1;
+							onValueChange?.(val);
 						}}
-						disabled={+value >= +max}
+						disabled={initialValue >= max}
 					/>
 				</div>
 			</ErrorBoundary>

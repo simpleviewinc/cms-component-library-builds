@@ -8,14 +8,14 @@ import Counter from './Counter';
 expect.extend(toHaveNoViolations);
 
 describe('Counter', () => {
-	it('should trigger handleClick callback when the input value is changed', async () => {
+	it('should trigger onValueChange callback when the input value is changed', async () => {
 		const cb = jest.fn();
-		const startValue = '10';
+		const startValue = 10;
 
 		render(
 			<Counter
-				value={startValue}
-				handleClick={cb}
+				initialValue={startValue}
+				onValueChange={cb}
 			/>,
 		);
 
@@ -25,18 +25,18 @@ describe('Counter', () => {
 
 		await user.type(input, '6');
 
-		expect(cb).toHaveBeenCalledWith('6');
+		expect(cb).toHaveBeenCalledWith(6);
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
-	it('should trigger handleClick callback when the minus button is clicked', async () => {
+	it('should trigger onValueChange callback when the minus button is clicked', async () => {
 		const cb = jest.fn();
-		const startValue = '10';
+		const startValue = 10;
 
 		render(
 			<Counter
-				value={startValue}
-				handleClick={cb}
+				initialValue={startValue}
+				onValueChange={cb}
 			/>,
 		);
 
@@ -47,18 +47,18 @@ describe('Counter', () => {
 
 		await user.click(minusButton);
 
-		expect(cb).toHaveBeenCalledWith('9');
+		expect(cb).toHaveBeenCalledWith(9);
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
-	it('should trigger handleClick callback when the plus button is clicked', async () => {
+	it('should trigger onValueChange callback when the plus button is clicked', async () => {
 		const cb = jest.fn();
-		const startValue = '10';
+		const startValue = 10;
 
 		render(
 			<Counter
-				value={startValue}
-				handleClick={cb}
+				initialValue={startValue}
+				onValueChange={cb}
 			/>,
 		);
 
@@ -69,11 +69,11 @@ describe('Counter', () => {
 
 		await user.click(plusButton);
 
-		expect(cb).toHaveBeenCalledWith('11');
+		expect(cb).toHaveBeenCalledWith(11);
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 	it('it should render the start value of the counter', () => {
-		render(<Counter value='10' />);
+		render(<Counter initialValue={10} />);
 
 		const input = screen.getByLabelText('Counter');
 
