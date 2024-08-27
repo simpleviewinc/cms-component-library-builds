@@ -22,7 +22,7 @@
 
 :where(.rating.white.tripAdvisor:has(.ta-rating-image))::before,
 :where(.rating.white .ta-logo-wrap) {
-	width: 36px;
+	width: 26px;
 	aspect-ratio: 1;
 	background: var(--base-white);
 	border-radius: var(--radius-full);
@@ -30,9 +30,10 @@
 
 :where(.rating.white.tripAdvisor:has(.ta-rating-image))::before {
 	position: absolute;
-	inset: 50% auto auto -2px;
+	inset: 50% auto auto 6px;
 	z-index: -1;
 	translate: 0 -50%;
+
 	content: '';
 	pointer-events: none;
 }
@@ -44,8 +45,9 @@
 	flex-shrink: 0;
 }
 
-:where(.rating.tripAdvisor :global(.icon)) {
-	--icon-font-size-override: var(--font-size-text-xl);
+:where(.rating.white .ta-logo-wrap svg) {
+	width: auto;
+	height: 13px;
 }
 
 :where(.rating.tripAdvisor :global(.icon))::after {
@@ -89,11 +91,6 @@
 :where(.rating.custom.star .rating-icons),
 :where(.rating.viator .rating-icons) {
 	gap: 0;
-}
-
-:where(.rating.white .ta-logo-wrap svg) {
-	width: auto;
-	height: 20px;
 }
 
 :where(.rating .ta-rating-image) {

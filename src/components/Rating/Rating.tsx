@@ -127,7 +127,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 					defaultSource={{
 						imageUrl: tripadvisorRatingImageUrl,
 					}}
-					altText={`tripadvisor rating: ${rating} out of 5`}
+					altText={`Tripadvisor traveler rating: ${rating} out of 5`}
 					id={imageID}
 				/>
 			);
