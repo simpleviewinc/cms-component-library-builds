@@ -24,3 +24,9 @@ export type NavTreeType = {
 	isLazyLoaded?: boolean;
 	shownChildren?: NavTreeType[];
 };
+
+export type NavListType = {
+	id: string;
+	items: NavTreeType[];
+	type?: 'primary' | 'secondary';
+};

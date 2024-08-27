@@ -2,20 +2,16 @@ import React, { forwardRef, useEffect } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { NavTreeType } from '../../types/navigation/NavigationType';
+import { NavListType } from '../../types/navigation/NavigationType';
 import NavItem, { NavItemIconType } from '../NavItem';
-import useDropdownToggle from '../../hooks/useDropdownToggle';
+import { useDropdownToggle } from '../../hooks';
 import styles from './ComboNavigation.module.css';
 
 export type ComboNavigationProps = {
 	/**
 	 * A tree of nav items and their descendants. `items` are structured by the `useBuildNavTree` hook
 	 */
-	navLists: {
-		id: string;
-		items: NavTreeType[];
-		type?: 'primary' | 'secondary';
-	}[];
+	navLists: NavListType[];
 	/**
 	 * State variable which tells whether the site navigation is open or closed. When this changes to `false`, all dropdown menus are automatically closed.
 	 */
@@ -32,7 +28,7 @@ export type ComboNavigationProps = {
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 /**
- * The Combo Navigation component provides a tree of navigation items for a desktop navigation. The tree can go up to 4 levels deep.
+ * The Combo Navigation component provides a tree of navigation items for a desktop navigation
  */
 const ComboNavigation = forwardRef<HTMLElement, ComboNavigationProps>(
 	function ComboNavigation(
