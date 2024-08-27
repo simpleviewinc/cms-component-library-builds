@@ -154,7 +154,7 @@
 	}
 }
 
-@container(min-width: 64em) {
+@container (min-width: 64em) {
 	:where(.cover) {
 		--content-padding-block-top: 32px;
 		--content-padding-block-bottom: 28px;
