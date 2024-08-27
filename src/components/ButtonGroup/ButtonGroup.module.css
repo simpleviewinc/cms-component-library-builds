@@ -1,7 +1,7 @@
 :where(.button-group) {
 	--button-group-gap: 86px;
 	display: grid;
-	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 	max-width: 100%;
 	background-color: var(--brand-600);
 	border-radius: var(--radius-md);
