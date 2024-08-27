@@ -2,11 +2,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import SocialIcons from './SocialIcons';
+import SocialIconContainer from './SocialIconContainer';
 import { socialMedia } from '../../utils/test-data';
 import Link from '../Link';
 import Icon from '../Icon';
-import styles from './SocialIcons.module.css';
+import styles from './SocialIconContainer.module.css';
 
 const links = socialMedia.map((link) => {
 	const siteName = link.social_network.split(/[-_]/)[0];
@@ -38,9 +38,9 @@ expect.extend(toHaveNoViolations);
 describe('SocialIcons', () => {
 	it('should render each link', () => {
 		render(
-			<SocialIcons data-testid='social-links'>
+			<SocialIconContainer data-testid='social-links'>
 				{links}
-			</SocialIcons>,
+			</SocialIconContainer>,
 		);
 		const socialLinks = screen.getByTestId('social-links');
 		const items = Array.from(
@@ -52,12 +52,12 @@ describe('SocialIcons', () => {
 
 	it('renders a title', () => {
 		render(
-			<SocialIcons
+			<SocialIconContainer
 				title='Test Title'
 				data-testid='social-links'
 			>
 				{links}
-			</SocialIcons>,
+			</SocialIconContainer>,
 		);
 		const socialLinks = screen.getByTestId('social-links');
 		const title = socialLinks.querySelector(`.${styles.title}`);
@@ -67,7 +67,7 @@ describe('SocialIcons', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<SocialIcons>{links}</SocialIcons>,
+			<SocialIconContainer>{links}</SocialIconContainer>,
 		);
 		const results = await axe(container);
 

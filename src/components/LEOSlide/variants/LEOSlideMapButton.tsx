@@ -2,8 +2,8 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import Button from '../../Button';
 import { SVComponent } from '../../../types/shared';
-import styles from '../LEOSlide.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from '../LEOSlide.module.css';
 
 export type LEOMapButtonProps = {
 	onMapButtonClickHandler: React.Dispatch<

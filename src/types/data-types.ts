@@ -130,6 +130,7 @@ export type DataType = {
 	media?: ImageType[];
 	booking?: BookingType;
 	amenities?: AmenitiesType[];
+	ctaLabel?: string;
 };
 
 export type SocialMediaLinkType = {

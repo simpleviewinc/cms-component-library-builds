@@ -97,6 +97,9 @@ export * from './Intro';
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
 
+export { default as LEOModule } from './LEOModule';
+export * from './LEOModule';
+
 export { default as LEOSlide } from './LEOSlide';
 export * from './LEOSlide';
 
@@ -147,6 +150,9 @@ export * from './Navigation';
 export { default as NavItem } from './NavItem';
 export * from './NavItem';
 
+export { default as NavigationSearch } from './NavigationSearch';
+export * from './NavigationSearch';
+
 export { default as NavMenuButton } from './NavMenuButton';
 export * from './NavMenuButton';
 
@@ -188,8 +194,11 @@ export * from './SlideMedia';
 export { default as Slider } from './Slider';
 export * from './Slider';
 
-export { default as SocialIcons } from './SocialIcons';
-export * from './SocialIcons';
+export { default as SocialIcon } from './SocialIcon';
+export * from './SocialIcon';
+
+export { default as SocialIconContainer } from './SocialIconContainer';
+export * from './SocialIconContainer';
 
 export { default as Sticker } from './Sticker';
 export * from './Sticker';
@@ -228,6 +237,9 @@ export * from './NavLogo';
 
 export { default as Weather } from './Weather';
 export * from './Weather';
+
+export { default as NavigationCallout } from './NavigationCallout';
+export * from './NavigationCallout';
 
 export { default as Pagination } from './Pagination/Pagination';
 export * from './Pagination/Pagination';
