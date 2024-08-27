@@ -19,12 +19,10 @@ export type WrapLinkProps = {
 const WrapLink = forwardRef<
 	HTMLSpanElement | HTMLAnchorElement,
 	WrapLinkProps
->(function WrapLink({
-	children,
-	link = undefined,
-	className = '',
-	...args
-}) {
+>(function WrapLink(
+	{ children, link = undefined, className = '', ...args },
+	ref,
+) {
 	const ariaLabel = args?.['aria-label'];
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
@@ -32,6 +30,7 @@ const WrapLink = forwardRef<
 	if (link) {
 		return (
 			<Link
+				ref={ref as React.ForwardedRef<HTMLAnchorElement>}
 				className={className}
 				variant='inherit'
 				to={link}
@@ -45,6 +44,7 @@ const WrapLink = forwardRef<
 
 	return (
 		<span
+			ref={ref as React.ForwardedRef<HTMLSpanElement>}
 			className={className}
 			{...sanitizedArgs}
 		>

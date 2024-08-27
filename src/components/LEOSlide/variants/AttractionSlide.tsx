@@ -6,8 +6,8 @@ import LEOSlideLayout, {
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import LEOSlideMapButton from './LEOSlideMapButton';
-import styles from '../LEOSlide.module.css';
 import { ListingType } from '../../../types/LEO/ListingType';
+import styles from '../LEOSlide.module.css';
 
 const AttractionSlide = forwardRef<
 	HTMLDivElement,
