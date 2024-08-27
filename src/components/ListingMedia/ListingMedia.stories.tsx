@@ -99,7 +99,6 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 					<Rating
 						className='rating'
 						rating={4}
-						colorVariant='black'
 						ratingType='tripAdvisor'
 						ratingLink='http://google.com'
 					/>

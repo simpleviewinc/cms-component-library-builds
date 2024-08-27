@@ -1,11 +1,11 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Icon, { IconProps } from '../Icon';
 import { WrapLink } from '../Link';
-import TripAdvisorIconBlack from './TripAdvisorIconBlack';
-import TripAdvisorIconWhite from './TripAdvisorIconWhite';
 import ErrorBoundary from '../ErrorBoundary';
+import Image from '../Image';
+import TripAdvisorIconBlack from './TripAdvisorIconBlack';
 import styles from './Rating.module.css';
 
 export type RatingProps = {
@@ -18,9 +18,13 @@ export type RatingProps = {
 	 */
 	ratingType?: 'tripAdvisor' | 'viator' | 'custom';
 	/**
-	 * Sets the tripAdvisor or Viator color variant.
+	 * Sets the color variant
 	 */
 	colorVariant?: 'black' | 'white';
+	/**
+	 * Sets the rating image for Tripadvisor ratings
+	 */
+	tripadvisorRatingImageUrl?: string;
 	/**
 	 * Sets the icon shape for the `custom` rating type.
 	 */
@@ -48,6 +52,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		rating,
 		ratingType = 'tripAdvisor',
 		colorVariant = 'black',
+		tripadvisorRatingImageUrl = undefined,
 		totalRatings = undefined,
 		ratingLink,
 		customIconShape,
@@ -57,6 +62,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	},
 	ref,
 ) {
+	const imageID = useId();
 	const classes = getClasses({
 		classes: [
 			'rating',
@@ -114,6 +120,19 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			: 'circle';
 
 	const renderStars = () => {
+		if (ratingType === 'tripAdvisor' && tripadvisorRatingImageUrl) {
+			return (
+				<Image
+					className={styles['ta-rating-image']}
+					defaultSource={{
+						imageUrl: tripadvisorRatingImageUrl,
+					}}
+					altText={`tripadvisor rating: ${rating} out of 5`}
+					id={imageID}
+				/>
+			);
+		}
+
 		const ratings = [];
 		const guid = Date.now();
 		const sharedIconProps: Partial<IconProps> = {
@@ -198,15 +217,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 							: undefined
 					}
 				>
-					{ratingType === 'tripAdvisor' && (
-						<span>
-							{colorVariant === 'black' ? (
+					{ratingType === 'tripAdvisor' &&
+						!tripadvisorRatingImageUrl && (
+							<span className={styles['ta-logo-wrap']}>
 								<TripAdvisorIconBlack />
-							) : (
-								<TripAdvisorIconWhite />
-							)}
-						</span>
-					)}
+							</span>
+						)}
 					{showCustomLeadingImage && customLeadingImage}
 					<span className={styles['rating-icons']}>
 						{renderStars()}

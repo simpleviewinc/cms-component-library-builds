@@ -41,8 +41,7 @@ const LodgingImageTidbit = forwardRef<
 					className={styles.rating}
 					rating={data.rating.rating}
 					ratingLink={data.rating.link}
-					ratingType='tripAdvisor'
-					colorVariant='black'
+					tripadvisorRatingImageUrl={data.rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>

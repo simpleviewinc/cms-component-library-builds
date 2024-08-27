@@ -52,6 +52,9 @@ const AttractionCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								className={styles.rating}
 								rating={data.rating.rating}
 								ratingLink={data.rating.link}
+								tripadvisorRatingImageUrl={
+									data.rating.image
+								}
 							/>
 						)}
 					</>
