@@ -4,24 +4,16 @@ import { SVComponent, HeadingType } from '../../../types/shared';
 import { DataType } from '../../../types/data-types';
 import PostcardLayout from '../layout/PostcardLayout';
 import styles from '../Postcard.module.css';
-import { GenerateSourcesProps } from '../../../hooks';
 
 export type TrailPostcardProps = {
 	data: DataType;
 	heading?: HeadingType;
-	assetFormat: Omit<GenerateSourcesProps, 'asset'>;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
 const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 	function TrailPostcard(
-		{
-			data,
-			heading = 2,
-			assetFormat,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -41,7 +33,6 @@ const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 					slideType='trail'
 					hasTripBuilder={data.hasTripBuilder || false}
 					showPhotoCredit
-					assetFormat={assetFormat}
 				>
 					{/* detials */}
 				</PostcardLayout>

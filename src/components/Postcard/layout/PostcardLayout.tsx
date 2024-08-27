@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useState } from 'react';
+import React, { forwardRef } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import {
 	HeadingType,
@@ -10,11 +10,6 @@ import { VariantTypes } from '../types';
 import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
 import SlideMedia from '../../SlideMedia';
-import {
-	GenerateSourcesProps,
-	useCloudinaryAsset,
-} from '../../../hooks';
-import { ImageType } from '../../Image';
 import PhotoCredit from '../../PhotoCredit';
 import styles from './PostcardLayout.module.css';
 
@@ -55,13 +50,6 @@ export type PostcardLayoutProps = {
 	 * Subtitle displayed
 	 */
 	subtitle?: React.ReactNode;
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	assetFormat: {
-		loading?: 'lazy' | 'eager';
-		dimensions?: 'auto' | 'unset';
-	} & Omit<GenerateSourcesProps, 'asset'>;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -79,7 +67,6 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			contentLeft,
 			stickerOverlay: pictureContent,
 			subtitle,
-			assetFormat,
 			className = '',
 			children,
 			...args
@@ -94,37 +81,6 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			],
 			cssModules: [styles],
 		});
-
-		const [assets, setAssets] = useState<ImageType>();
-		const { generateSources } = useCloudinaryAsset();
-
-		useEffect(() => {
-			const assetSrc = data.asset.thumbnail;
-			const { defaultSource, sources } = generateSources({
-				asset: assetSrc || '',
-				...assetFormat,
-			});
-			if (!sources?.length) {
-				return;
-			}
-			const formattedAssets: ImageType = {
-				sources,
-				defaultSource,
-				altText: '',
-				loading: assetFormat.loading
-					? assetFormat.loading
-					: 'lazy',
-				dimensions: assetFormat.dimensions
-					? assetFormat.dimensions
-					: 'auto',
-				id: `id${new Date()}`,
-			};
-			setAssets(formattedAssets);
-		}, [assetFormat, data.asset, generateSources]);
-
-		if (!assets) {
-			return null;
-		}
 
 		return (
 			<ErrorBoundary name='PostcardLayout'>
@@ -183,7 +139,20 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 						{!!data.asset && (
 							<SlideMedia
 								className={styles.media}
-								asset={assets as ImageType}
+								asset={{
+									id: data.asset._id,
+									defaultSource: {
+										imageUrl: data.asset.thumbnail,
+									},
+									videoSource:
+										data.asset.type === 'video'
+											? data.asset.videourl
+											: undefined,
+									videoAltText:
+										data.asset.type === 'video'
+											? data.asset.altText
+											: undefined,
+								}}
 								favBtnPadding={12}
 								favoritesData={
 									data.recid

@@ -16,7 +16,6 @@ import TrailPostcard from './variants/TrailPostcard';
 import { getVariantType } from '../../utils/utils';
 import styles from './Postcard.module.css';
 import ErrorBoundary from '../ErrorBoundary';
-import { GenerateSourcesProps } from '../../hooks';
 
 export type PostcardProps = {
 	/**
@@ -31,7 +30,6 @@ export type PostcardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
-	assetFormat: Omit<GenerateSourcesProps, 'asset'>;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -42,7 +40,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 			listingsCategoryMap,
 			heading = 2,
 			className = '',
-			assetFormat,
 			...otherProps
 		},
 		ref,
@@ -68,7 +65,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<LodgingPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -81,7 +77,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<RestaurantPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -94,7 +89,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<AttractionPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -107,7 +101,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<TourPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -120,7 +113,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<TrailPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -133,7 +125,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<EventPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -146,7 +137,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<BlogPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -159,7 +149,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<OfferPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -172,7 +161,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<MediaGalleryPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -185,7 +173,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<NavItemPostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
@@ -198,7 +185,6 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 						<SlidePostcard
 							data={data}
 							heading={heading}
-							assetFormat={assetFormat}
 							className={classes}
 							ref={ref}
 							{...otherProps}
