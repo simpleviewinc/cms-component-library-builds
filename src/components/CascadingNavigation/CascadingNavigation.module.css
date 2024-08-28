@@ -1,0 +1,138 @@
+/*===========================================*/
+/*=====----- DEFAULT (PRIMARY) NAV -----=====*/
+/*===========================================*/
+
+:where(.cascading-nav) {
+	--padding-vertical: var(--padding-vertical-override, 26px);
+	--padding-horizontal: var(--padding-horizontal-override, 40px);
+	--top-level-gap: var(--top-level-gap-override, 24px);
+	--dropdown-padding-vertical: var(
+		--dropdown-padding-vertical-override,
+		40px
+	);
+	--dropdown-padding-horizontal: var(
+		--dropdown-padding-horizontal-override,
+		40px
+	);
+
+	position: relative;
+}
+
+:where(.cascading-nav .nav-list) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px 0;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+:where(.cascading-nav :global(.nav-item)) {
+	inline-size: auto;
+}
+
+:where(.cascading-nav :global(.nav-item.level-1)) {
+	padding: var(--padding-vertical) calc(var(--top-level-gap) / 2);
+}
+
+:where(.cascading-nav :global(.nav-item.level-1):first-child) {
+	padding-left: var(--padding-horizontal);
+}
+
+:where(.cascading-nav :global(.nav-item.level-1):last-child) {
+	padding-right: var(--padding-horizontal);
+}
+
+:where(.cascading-nav :global(.nav-item-control)) {
+	gap: var(--space-1);
+}
+
+:where(.cascading-nav :global(.nav-link)) {
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+	color: var(--gray-950);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)) {
+	font-weight: var(--font-weight-medium);
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+	color: var(--base-white);
+}
+
+/*----- dropdown menus -----*/
+
+:where(.cascading-nav :global(.dropdown-menu)) {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: var(--layer-2);
+	width: 315px;
+	height: auto;
+	padding: var(--dropdown-padding-vertical) 0;
+	background: var(--base-white);
+	border: 1px solid var(--gray-200);
+	overflow: visible;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+:where(.cascading-nav :global(.dropdown-inner)) {
+	gap: var(--space-4);
+	padding: 0;
+}
+
+:where(.cascading-nav :global(.dropdown-menu .dropdown-menu)) {
+	top: calc(var(--dropdown-padding-vertical) * -1);
+	left: 100%;
+}
+
+:where(.cascading-nav :global(.dropdown-menu .nav-item)) {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	inline-size: 100%;
+	min-block-size: var(--space-6);
+	padding: 0 var(--dropdown-padding-horizontal);
+}
+
+:where(.cascading-nav :global(.dropdown-menu .nav-link)) {
+	flex-grow: 1;
+}
+
+/*
+:where(
+		.cascading-nav
+			:global(.nav-item.level-1):nth-last-child(-n + 3)
+			> :global(.dropdown-menu)
+	) {
+	left: auto;
+	right: 0;
+}
+
+:where(
+		.cascading-nav
+			:global(.nav-item.level-1):nth-last-child(-n + 3)
+			:global(.dropdown-menu .dropdown-menu)
+	) {
+	left: auto;
+	right: 100%;
+}
+*/
+
+/*===================================*/
+/*=====----- SECONDARY NAV -----=====*/
+/*===================================*/
+
+:where(.cascading-nav.secondary) {
+	--padding-vertical: var(--padding-vertical-override, 16px);
+}
+
+:where(.cascading-nav.secondary :global(.nav-link)),
+:where(.cascading-nav.secondary :global(.nav-link.level-1)) {
+	font-size: var(--font-size-text-sm);
+	line-height: var(--font-lineheight-text-sm);
+	letter-spacing: var(--font-letterspacing-text-sm);
+}

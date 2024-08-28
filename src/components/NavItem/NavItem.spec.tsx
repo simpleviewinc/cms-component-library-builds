@@ -1,12 +1,18 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen, waitFor } from '@testing-library/react';
+import {
+	render,
+	screen,
+	waitFor,
+	fireEvent,
+} from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import NavItem from './NavItem';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
-import styles from './NavItem.module.css';
 import { NavTreeType } from '../../types/navigation/NavigationType';
+import { useDropdownToggle } from '../../hooks';
+import styles from './NavItem.module.css';
 
 const restaurantNavItemAndAllDescendants = (() => {
 	const baseItem = navTree[3];
@@ -34,6 +40,21 @@ const restaurantNavItemAndAllDescendants = (() => {
 
 	return returnArray;
 })();
+
+const FocusDemo = () => {
+	const { setOpenDropdowns } = useDropdownToggle();
+
+	return (
+		<ul>
+			<NavItem
+				{...navTree[3]}
+				data-testid='test-nav-item'
+				revealDropdownsOnHover
+				setOpenDropdowns={setOpenDropdowns}
+			/>
+		</ul>
+	);
+};
 
 expect.extend(toHaveNoViolations);
 
@@ -190,6 +211,67 @@ describe('NavItem', () => {
 					dropdownToggle2Inactive &&
 					dropdownToggle3Inactive,
 			).toBeTruthy();
+		});
+	});
+
+	it('should render a dropdown indicator instead of a dropdown toggle if "useDropdownIndicators" is true', () => {
+		render(
+			<ul>
+				<NavItem
+					{...navTree[3]}
+					data-testid='test-nav-item'
+					useDropdownIndicators
+				/>
+			</ul>,
+		);
+		const navItem = screen.getByTestId('test-nav-item');
+		const dropdownToggle = Array.from(
+			navItem.querySelectorAll('.dropdown-toggle'),
+		);
+		const dropdownIndicator = Array.from(
+			navItem.querySelectorAll('.dropdown-indicator'),
+		);
+
+		expect(dropdownToggle.length === 0).toBeTruthy();
+		expect(dropdownIndicator.length > 0).toBeTruthy();
+	});
+
+	it('should reveal a dropdown menu on hover if "revealDropdownsOnHover" is true', async () => {
+		render(
+			<ul>
+				<NavItem
+					{...navTree[3]}
+					data-testid='test-nav-item'
+					revealDropdownsOnHover
+				/>
+			</ul>,
+		);
+		const navItem = screen.getByTestId('test-nav-item');
+		const dropdown = navItem.querySelector(
+			'.dropdown-menu',
+		) as HTMLDivElement;
+		const user = userEvent.setup();
+
+		await user.hover(dropdown);
+		await waitFor(() => {
+			expect(dropdown).toBeVisible();
+		});
+	});
+
+	it('should reveal a dropdown on focus if "revealDropdownsOnHover" is true', async () => {
+		render(<FocusDemo />);
+		const navItem = screen.getByTestId('test-nav-item');
+		const navLink = navItem.querySelector(
+			'.nav-link',
+		) as HTMLAnchorElement;
+		const dropdown = navItem.querySelector(
+			'.dropdown-menu',
+		) as HTMLDivElement;
+
+		fireEvent(navLink, new FocusEvent('focus'));
+
+		await waitFor(() => {
+			expect(dropdown).toBeVisible();
 		});
 	});
 

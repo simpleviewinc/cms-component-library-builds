@@ -16,8 +16,8 @@ export type NavItemResultType = {
 
 export type NavTreeType = {
 	data: NavItemResultType;
+	href: string;
 	isShown?: boolean;
-	href?: string;
 	depth?: number;
 	section?: string;
 	target?: LinkAsset['target'];

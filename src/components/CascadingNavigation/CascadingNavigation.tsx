@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useRef, useEffect } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -8,7 +8,7 @@ import NavItem from '../NavItem';
 import styles from './CascadingNavigation.module.css';
 
 export type CascadingNavigationProps = {
-	navLists: NavListType[];
+	navList: NavListType;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -19,50 +19,77 @@ const CascadingNavigation = forwardRef<
 	HTMLElement,
 	CascadingNavigationProps
 >(function CascadingNavigation(
-	{ navLists, className = '', ...otherProps },
+	{ navList, className = '', ...otherProps },
 	ref,
 ) {
-	const { openDropdowns, handleToggleDropdown } = useDropdownToggle();
+	const navID = `cascading-nav-${navList.id}`;
+	const { openDropdowns, handleToggleDropdown, setOpenDropdowns } =
+		useDropdownToggle();
 	const classes = getClasses({
-		classes: ['cascading-nav', ...className.trim().split(' ')],
+		classes: [
+			'cascading-nav',
+			navList.type || 'primary',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
+
+	/*
+		Check if the navigation has focus
+		If it no longer does, close all dropdowns
+	*/
+	useEffect(() => {
+		function handleNavUnfocus(event: FocusEvent) {
+			const target = event.target as HTMLElement;
+
+			if (!target.closest(`#${navID}`)) setOpenDropdowns(null);
+		}
+
+		function handleDocumentUnfocus() {
+			setTimeout(() => {
+				if (!document.hasFocus()) setOpenDropdowns(null);
+			}, 1000);
+		}
+
+		document.addEventListener('focusin', handleNavUnfocus);
+		document.addEventListener('focusout', handleDocumentUnfocus);
+
+		return () => {
+			document.removeEventListener('focusin', handleNavUnfocus);
+			document.removeEventListener(
+				'focusout',
+				handleDocumentUnfocus,
+			);
+		};
+	}, [navID, setOpenDropdowns]);
 
 	return (
 		<ErrorBoundary name='CascadingNavigation'>
 			<nav
 				ref={ref}
+				id={navID}
 				className={classes}
 				{...otherProps}
 			>
-				{navLists.map((list) => {
-					const listClasses = getClasses({
-						classes: ['nav-list', list.type || 'primary'],
-						cssModules: [styles],
-					});
-
-					return (
-						<ul
-							key={list.id}
-							className={listClasses}
-						>
-							{list.items.map((item) => {
-								return (
-									<NavItem
-										key={item.data.id}
-										hideDropdownToggles
-										openDropdowns={openDropdowns}
-										toggleDropdownOpen={
-											handleToggleDropdown
-										}
-										useDropdownIndicators
-										{...item}
-									/>
-								);
-							})}
-						</ul>
-					);
-				})}
+				<ul className={`${styles['nav-list']} nav-list`}>
+					{navList.items.map((item) => {
+						return (
+							<NavItem
+								key={item.data.id}
+								hideDropdownToggles
+								openDropdowns={openDropdowns}
+								toggleDropdownOpen={
+									handleToggleDropdown
+								}
+								setOpenDropdowns={setOpenDropdowns}
+								useDropdownIndicators
+								useDropdownHeightTransitions={false}
+								revealDropdownsOnHover
+								{...item}
+							/>
+						);
+					})}
+				</ul>
 			</nav>
 		</ErrorBoundary>
 	);

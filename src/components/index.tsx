@@ -31,6 +31,9 @@ export * from './Card';
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 
+export { default as CascadingNavigation } from './CascadingNavigation';
+export * from './CascadingNavigation';
+
 export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
 
