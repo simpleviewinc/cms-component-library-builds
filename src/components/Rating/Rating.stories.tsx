@@ -18,7 +18,7 @@ Standard.args = {
 	ratingType: 'tripAdvisor',
 	totalRatings: 2725,
 	ratingLink: accommodation.rating!.link,
-	tripadvisorRatingImageUrl: accommodation.rating!.image,
+	tripAdvisorRatingImageUrl: accommodation.rating!.image,
 };
 Standard.argTypes = {
 	rating: {

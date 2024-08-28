@@ -38,6 +38,9 @@ describe('Rating', () => {
 					<Rating
 						rating={1}
 						ratingType={variant}
+						tripAdvisorRatingImageUrl={
+							accommodation.rating!.image
+						}
 						data-testid={variant}
 						key={variant}
 					/>
@@ -79,6 +82,9 @@ describe('Rating', () => {
 				<Rating
 					rating={4}
 					ratingType='tripAdvisor'
+					tripAdvisorRatingImageUrl={
+						accommodation.rating!.image
+					}
 					customLeadingImage={
 						<img
 							src='custom-image.jpg'
@@ -144,6 +150,7 @@ describe('Rating', () => {
 			<Rating
 				rating={4}
 				ratingType='tripAdvisor'
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
 				totalRatings={totalRatingCount}
 				data-testid='test-rating-ta'
 			/>,
@@ -185,7 +192,7 @@ describe('Rating', () => {
 		});
 	});
 
-	it('should render circles when "custom" is "circle"', () => {
+	it('should render circles when "customIconShape" is "circle"', () => {
 		render(
 			<Rating
 				rating={4}
@@ -232,11 +239,11 @@ describe('Rating', () => {
 		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
 	});
 
-	it('should render an image as a rating instead of icons when "ratingType" is set to "tripAdvisor" and "tripadvisorRatingImageUrl" is set', () => {
+	it('should render an image as a rating instead of icons when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is set', () => {
 		render(
 			<Rating
 				rating={accommodation.rating!.rating}
-				tripadvisorRatingImageUrl={accommodation.rating!.image}
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
 				data-testid='test-rating'
 			/>,
 		);
@@ -246,6 +253,37 @@ describe('Rating', () => {
 		);
 
 		expect(ratingImage).toBeTruthy();
+	});
+
+	it('should not render the Tripadvisor rating image when "tripAdvisorRatingImageUrl" is set but "ratingType" is not "tripAdvisor"', () => {
+		render(
+			<Rating
+				rating={accommodation.rating!.rating}
+				ratingType='custom'
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
+				data-testid='test-rating'
+			/>,
+		);
+		const rating = screen.getByTestId('test-rating');
+		const ratingImage = rating.querySelector(
+			`.${styles['ta-rating-image']}`,
+		);
+
+		expect(ratingImage).toBeNull();
+	});
+
+	it('should render nothing when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is not set', () => {
+		render(
+			<Rating
+				rating={accommodation.rating!.rating}
+				data-testid='test-rating'
+			/>,
+		);
+		const rating = document.querySelector(
+			'[data-testid="test-rating"]',
+		);
+
+		expect(rating).toBeNull();
 	});
 
 	it('should not have any testable a11y violations', async () => {

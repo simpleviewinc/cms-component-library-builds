@@ -5,7 +5,6 @@ import Icon, { IconProps } from '../Icon';
 import { WrapLink } from '../Link';
 import ErrorBoundary from '../ErrorBoundary';
 import Image from '../Image';
-import TripAdvisorIconBlack from './TripAdvisorIconBlack';
 import styles from './Rating.module.css';
 
 export type RatingProps = {
@@ -18,13 +17,13 @@ export type RatingProps = {
 	 */
 	ratingType?: 'tripAdvisor' | 'viator' | 'custom';
 	/**
-	 * Sets the color variant
+	 * Sets the color variant. Not used if `ratingType` is set to `'tripAdvisor'`
 	 */
 	colorVariant?: 'black' | 'white';
 	/**
 	 * Sets the rating image for Tripadvisor ratings
 	 */
-	tripadvisorRatingImageUrl?: string;
+	tripAdvisorRatingImageUrl?: string;
 	/**
 	 * Sets the icon shape for the `custom` rating type.
 	 */
@@ -52,7 +51,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		rating,
 		ratingType = 'tripAdvisor',
 		colorVariant = 'black',
-		tripadvisorRatingImageUrl = undefined,
+		tripAdvisorRatingImageUrl = undefined,
 		totalRatings = undefined,
 		ratingLink,
 		customIconShape,
@@ -120,12 +119,12 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			: 'circle';
 
 	const renderStars = () => {
-		if (ratingType === 'tripAdvisor' && tripadvisorRatingImageUrl) {
+		if (ratingType === 'tripAdvisor' && tripAdvisorRatingImageUrl) {
 			return (
 				<Image
 					className={styles['ta-rating-image']}
 					defaultSource={{
-						imageUrl: tripadvisorRatingImageUrl,
+						imageUrl: tripAdvisorRatingImageUrl,
 					}}
 					altText={`Tripadvisor traveler rating: ${rating} out of 5`}
 					id={imageID}
@@ -195,6 +194,16 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
 	if (ratingType === 'viator') ariaLabel += ' with Viator';
 
+	if (ratingType === 'tripAdvisor' && !tripAdvisorRatingImageUrl) {
+		if (process.env.NODE_ENV !== 'production') {
+			// eslint-disable-next-line no-console
+			console.error(
+				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
+			);
+			return null;
+		}
+	}
+
 	return (
 		<ErrorBoundary name='Rating'>
 			<div
@@ -217,12 +226,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 							: undefined
 					}
 				>
-					{ratingType === 'tripAdvisor' &&
-						!tripadvisorRatingImageUrl && (
-							<span className={styles['ta-logo-wrap']}>
-								<TripAdvisorIconBlack />
-							</span>
-						)}
 					{showCustomLeadingImage && customLeadingImage}
 					<span className={styles['rating-icons']}>
 						{renderStars()}

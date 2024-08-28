@@ -41,7 +41,7 @@ const AttractionImageTidbit = forwardRef<
 					className={styles.rating}
 					rating={data.rating.rating}
 					ratingLink={data.rating.link}
-					tripadvisorRatingImageUrl={data.rating.image}
+					tripAdvisorRatingImageUrl={data.rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>

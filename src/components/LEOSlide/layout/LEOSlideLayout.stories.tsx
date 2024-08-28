@@ -82,7 +82,7 @@ Attraction.args = {
 					<Rating
 						rating={listingData[1].tripadvisor?.rating}
 						ratingLink={listingData[1].tripadvisor?.taurl}
-						tripadvisorRatingImageUrl={
+						tripAdvisorRatingImageUrl={
 							listingData[1].tripadvisor?.ratingimage
 						}
 					/>
@@ -146,7 +146,7 @@ RightContent.args = {
 					<Rating
 						rating={listingData[1].tripadvisor?.rating}
 						ratingLink={listingData[1].tripadvisor?.taurl}
-						tripadvisorRatingImageUrl={
+						tripAdvisorRatingImageUrl={
 							listingData[1].tripadvisor?.ratingimage
 						}
 					/>

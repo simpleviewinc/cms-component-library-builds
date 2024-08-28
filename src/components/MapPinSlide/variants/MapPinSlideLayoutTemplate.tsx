@@ -44,7 +44,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 			return {
 				rating: data.tripadvisor.rating,
 				ratingLink: data.tripadvisor.taurl,
-				tripadvisorRatingImageUrl: data.tripadvisor.ratingimage,
+				tripAdvisorRatingImageUrl: data.tripadvisor.ratingimage,
 			};
 		if (data.yelp?.rating)
 			return {

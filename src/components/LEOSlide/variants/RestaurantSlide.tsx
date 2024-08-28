@@ -73,7 +73,7 @@ const RestaurantSlide = forwardRef<
 						className={slideStyles.rating}
 						rating={listingData.tripadvisor.rating}
 						ratingLink={listingData.tripadvisor.taurl}
-						tripadvisorRatingImageUrl={
+						tripAdvisorRatingImageUrl={
 							listingData.tripadvisor.ratingimage
 						}
 					/>
