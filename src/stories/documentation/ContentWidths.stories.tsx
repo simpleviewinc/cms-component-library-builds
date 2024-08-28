@@ -5,16 +5,6 @@ export default {
 	title: 'Universal Styles/Content Widths',
 };
 
-type OperatorType = '+' | '-' | '*';
-
-function doTheMath(operator: OperatorType, numbers: number[]): number {
-	if (operator === '+')
-		return numbers.reduce((prev, cur) => prev + cur, 0);
-	if (operator === '-')
-		return numbers.reduce((prev, cur) => prev - cur);
-	return numbers.reduce((prev, cur) => prev * cur, 1);
-}
-
 function parseNumber(CSSVariable: string) {
 	const htmlElement = document.querySelector(
 		'html',
@@ -22,81 +12,6 @@ function parseNumber(CSSVariable: string) {
 	const computedStyles = window
 		.getComputedStyle(htmlElement)
 		.getPropertyValue(CSSVariable);
-
-	if (computedStyles.includes('calc')) {
-		const operation = computedStyles.split(' ').map((val) => {
-			const returnVal = val
-				.trim()
-				.replace(/\s/g, '')
-				.replace('rem', '')
-				.replace('calc(', '')
-				.replace('))', ')');
-
-			return returnVal;
-		});
-		const parens = (() => {
-			const indexes: number[] = [];
-			const numbers: number[] = [];
-			let insideParens = false;
-			let operator: OperatorType = '*';
-
-			operation.forEach((op, index) => {
-				if (op.includes('(')) {
-					numbers.push(Number(op.replace('(', '')));
-					indexes.push(index);
-					insideParens = true;
-					return;
-				}
-
-				if (insideParens) {
-					indexes.push(index);
-
-					if (
-						Number.isNaN(Number(op.replace(/\(|\)/g, '')))
-					) {
-						operator = op as OperatorType;
-						return;
-					}
-
-					if (op.includes(')')) {
-						numbers.push(Number(op.replace(')', '')));
-						insideParens = false;
-						return;
-					}
-
-					numbers.push(Number(op));
-				}
-			});
-
-			return {
-				indexes,
-				numbers,
-				operator,
-			};
-		})();
-		const operationSansParens = structuredClone(operation).filter(
-			(_, index) => !parens.indexes.some((ind) => ind === index),
-		);
-		const parenValue = doTheMath(parens.operator, parens.numbers);
-		const finalValue = (() => {
-			const numbers: number[] = operationSansParens
-				.filter(
-					(op) =>
-						!Number.isNaN(op) &&
-						op !== '+' &&
-						op !== '-' &&
-						op !== '*',
-				)
-				.map((val) => Number(val));
-			const operator = operationSansParens.find(
-				(op) => op === '+' || op === '-' || op === '*',
-			) as OperatorType;
-
-			return doTheMath(operator, [...numbers, parenValue]);
-		})();
-
-		return finalValue;
-	}
 
 	return parseFloat(computedStyles);
 }
