@@ -2,10 +2,10 @@ import type { LinkAsset } from '../../components';
 
 export type NavItemResultType = {
 	id: string;
+	title: string;
+	href: string;
 	label?: string;
 	name?: string;
-	title?: string;
-	href?: string;
 	folderHref?: string;
 	section?: string;
 	isSection?: boolean;

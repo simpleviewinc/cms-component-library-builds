@@ -40,13 +40,16 @@ function buildNavTree({
 	args,
 	callback = () => {},
 }: BuildNavTreeArgs) {
+	const topDoc =
+		docs.find((doc) => doc.folderHref === args.start) ?? docs[0];
 	const section: NavTreeType = {
 		shownChildren: [],
 		data: {
-			id:
-				docs.find((doc) => doc.folderHref === args.start)?.id ??
-				docs[0].id,
+			id: topDoc.id,
+			title: topDoc.title,
+			href: topDoc.href,
 		},
+		href: topDoc.href,
 	};
 	const casted: NavTreeType[] = docs.map((doc) => {
 		return {
