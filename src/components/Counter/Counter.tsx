@@ -14,11 +14,11 @@ export type CounterProps = {
 	/**
 	 * Initial value of the counter
 	 */
-	initialValue?: number;
+	value?: number | string;
 	/**
 	 * Function to be called when the previous/next buttons are clicked or the input value is changed.
 	 */
-	onValueChange?: (target: number) => void;
+	onValueChange?: (target: number | string) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -28,8 +28,8 @@ export type CounterProps = {
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
 	function Counter(
 		{
-			max = 99,
-			initialValue = 0,
+			max: maxProp = 99,
+			value: valueProp = 0,
 			onValueChange,
 			className = '',
 			...args
@@ -41,16 +41,86 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			cssModules: [styles],
 		});
 
+		let value = valueProp;
+		let max = maxProp;
+
+		if (maxProp) {
+			if (typeof maxProp !== 'number') {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${maxProp}. max prop must be a number`,
+					);
+				}
+				max = 99;
+			}
+			if (maxProp < 1) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${maxProp}. max prop must be more than 0`,
+					);
+				}
+				max = 1;
+			}
+		}
+
+		if (valueProp) {
+			if (
+				typeof valueProp !== 'number' &&
+				Number.isNaN(+valueProp)
+			) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${valueProp}. value prop must be a number`,
+					);
+				}
+				value = 0;
+			}
+			if (+valueProp < 0) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${valueProp}. value prop must be more than 0`,
+					);
+				}
+				value = 0;
+			} else if (+valueProp > max) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${valueProp}. value prop must be less than max prop:${max}`,
+					);
+				}
+				value = max;
+			}
+		}
+
 		function handleInput(
 			event: React.ChangeEvent<HTMLInputElement>,
 		) {
 			const input = event.target as HTMLInputElement;
 
 			if (+input.value >= max) input.value = max.toString();
-			if (+input.value < 0)
-				input.value = initialValue.toString() || '0';
+			if (+input.value < 0) input.value = value.toString() || '0';
 
-			onValueChange?.(+input.value);
+			onValueChange?.(input.value);
 		}
 
 		function handleFocus(
@@ -63,9 +133,9 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
 			const input = event.target as HTMLInputElement;
 			if (input.value === '') {
-				input.value = initialValue.toString() || '0';
+				input.value = value.toString() || '0';
 			} else {
-				onValueChange?.(+input.value);
+				onValueChange?.(input.value);
 			}
 		}
 
@@ -85,21 +155,22 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							const val = initialValue - 1;
+							const val = +value - 1;
 							onValueChange?.(val);
 						}}
-						disabled={+initialValue <= 0}
+						disabled={+value <= 0}
 					/>
 					<TextInput
 						labelHidden
 						name='counter-input'
 						label='Counter'
-						value={initialValue}
+						value={value}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
 						type='number'
 						min='0'
+						max={max.toString()}
 					/>
 					<Button
 						buttonType='button'
@@ -110,10 +181,10 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							const val = initialValue + 1;
+							const val = +value + 1;
 							onValueChange?.(val);
 						}}
-						disabled={initialValue >= max}
+						disabled={+value >= max || +value < 0}
 					/>
 				</div>
 			</ErrorBoundary>

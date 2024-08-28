@@ -14,7 +14,7 @@ describe('Counter', () => {
 
 		render(
 			<Counter
-				initialValue={startValue}
+				value={startValue}
 				onValueChange={cb}
 			/>,
 		);
@@ -25,7 +25,7 @@ describe('Counter', () => {
 
 		await user.type(input, '6');
 
-		expect(cb).toHaveBeenCalledWith(6);
+		expect(cb).toHaveBeenCalledWith('6');
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
@@ -35,7 +35,7 @@ describe('Counter', () => {
 
 		render(
 			<Counter
-				initialValue={startValue}
+				value={startValue}
 				onValueChange={cb}
 			/>,
 		);
@@ -57,7 +57,7 @@ describe('Counter', () => {
 
 		render(
 			<Counter
-				initialValue={startValue}
+				value={startValue}
 				onValueChange={cb}
 			/>,
 		);
@@ -73,7 +73,7 @@ describe('Counter', () => {
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 	it('it should render the start value of the counter', () => {
-		render(<Counter initialValue={10} />);
+		render(<Counter value={10} />);
 
 		const input = screen.getByLabelText('Counter');
 

@@ -17,11 +17,11 @@ export type GuestCounterProps = {
 	/**
 	 * Initial value of the counter
 	 */
-	initialValue?: number;
+	value?: number | string;
 	/**
 	 * Function to be called when the value is updated.
 	 */
-	onValueChange?: (target: number) => void;
+	onValueChange?: (target: number | string) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -30,13 +30,7 @@ export type GuestCounterProps = {
  */
 const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 	function GuestCounter(
-		{
-			max = 99,
-			initialValue = 0,
-			onValueChange,
-			className = '',
-			...args
-		},
+		{ max = 99, value = 0, onValueChange, className = '', ...args },
 		ref,
 	) {
 		const [popover, trigger, id] = usePopover<
@@ -54,7 +48,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			cssModules: [styles],
 		});
 
-		function handleClick(newValue: number) {
+		function handleClick(newValue: number | string) {
 			onValueChange?.(newValue);
 		}
 
@@ -75,7 +69,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						className={styles['trigger-button']}
 						{...trigger}
 					>
-						{initialValue}
+						{value}
 					</Button>
 					<div
 						{...popover}
@@ -93,7 +87,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						</div>
 						<Counter
 							max={max}
-							initialValue={initialValue}
+							value={value}
 							onValueChange={handleClick}
 						/>
 						<Button

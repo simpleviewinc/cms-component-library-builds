@@ -10,22 +10,24 @@ export default {
 const Template: StoryFn<typeof GuestCounter> = (
 	args: GuestCounterProps,
 ) => {
-	const { initialValue, ...rest } = args;
-	const [stateValue, setStateValue] = React.useState(0);
+	const { value, ...rest } = args;
+	const [stateValue, setStateValue] = React.useState<string | number>(
+		0,
+	);
 
-	function handleClick(newValue: number) {
+	function handleClick(newValue: number | string) {
 		setStateValue(() => newValue);
 	}
 
 	useEffect(() => {
-		if (!initialValue) return;
-		setStateValue(initialValue);
-	}, [initialValue]);
+		if (value === undefined) return;
+		setStateValue(value);
+	}, [value]);
 
 	return (
 		<div style={{ display: 'flex', justifyContent: 'center' }}>
 			<GuestCounter
-				initialValue={stateValue}
+				value={stateValue}
 				{...rest}
 				onValueChange={handleClick}
 			/>
@@ -35,6 +37,6 @@ const Template: StoryFn<typeof GuestCounter> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	initialValue: 0,
+	value: 0,
 	max: 99,
 };
