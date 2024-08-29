@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -17,11 +17,11 @@ export type GuestCounterProps = {
 	/**
 	 * Initial value of the counter
 	 */
-	value?: number | string;
+	value?: number;
 	/**
 	 * Function to be called when the value is updated.
 	 */
-	onValueChange?: (target: number | string) => void;
+	onValueChange?: (target: number) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -43,12 +43,15 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			alignment: 'end',
 		});
 
+		const [valueState, setValueState] = useState<number>(value);
+
 		const classes = getClasses({
 			classes: ['guest-counter', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
-		function handleClick(newValue: number | string) {
+		function handleClick(newValue: number) {
+			setValueState(newValue);
 			onValueChange?.(newValue);
 		}
 
@@ -69,7 +72,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						className={styles['trigger-button']}
 						{...trigger}
 					>
-						{value}
+						{valueState}
 					</Button>
 					<div
 						{...popover}

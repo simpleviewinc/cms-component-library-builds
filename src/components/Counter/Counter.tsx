@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -14,11 +14,11 @@ export type CounterProps = {
 	/**
 	 * Initial value of the counter
 	 */
-	value?: number | string;
+	value?: number;
 	/**
 	 * Function to be called when the previous/next buttons are clicked or the input value is changed.
 	 */
-	onValueChange?: (target: number | string) => void;
+	onValueChange?: (target: number) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -41,8 +41,13 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			cssModules: [styles],
 		});
 
-		let value = valueProp;
 		let max = maxProp;
+		let value = valueProp;
+
+		const [valueState, setValueState] = useState<number | string>(
+			value,
+		);
+		const [maxState, setMaxState] = useState<number>(max);
 
 		if (maxProp) {
 			if (typeof maxProp !== 'number') {
@@ -117,10 +122,11 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		) {
 			const input = event.target as HTMLInputElement;
 
+			if (Number.isNaN(Number(input.value)) || +input.value < 0)
+				input.value = valueState.toString() || '0';
 			if (+input.value >= max) input.value = max.toString();
-			if (+input.value < 0) input.value = value.toString() || '0';
-
-			onValueChange?.(input.value);
+			setValueState(input.value);
+			onValueChange?.(+input.value);
 		}
 
 		function handleFocus(
@@ -136,11 +142,16 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 				input.value === '' ||
 				Number.isNaN(Number(input.value))
 			) {
-				input.value = value.toString() || '0';
-			} else {
-				onValueChange?.(input.value);
+				input.value = valueState.toString() || '0';
 			}
+			onValueChange?.(+input.value);
 		}
+
+		useEffect(() => {
+			if (value === undefined || max === undefined) return;
+			setValueState(value);
+			setMaxState(max);
+		}, [value, max]);
 
 		return (
 			<ErrorBoundary name='Counter'>
@@ -159,16 +170,16 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						variant='primary'
 						onClick={() => {
 							if (Number.isNaN(Number(value))) return;
-							const val = +value - 1;
-							onValueChange?.(val);
+							setValueState((curr) => +curr - 1);
+							onValueChange?.(+valueState - 1);
 						}}
-						disabled={+value <= 0}
+						disabled={+valueState <= 0}
 					/>
 					<TextInput
 						labelHidden
 						name='counter-input'
 						label='Counter'
-						value={value}
+						value={valueState}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
@@ -186,10 +197,10 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						variant='primary'
 						onClick={() => {
 							if (Number.isNaN(Number(value))) return;
-							const val = +value + 1;
-							onValueChange?.(val);
+							setValueState((curr) => +curr + 1);
+							onValueChange?.(+valueState + 1);
 						}}
-						disabled={+value >= max}
+						disabled={+valueState >= maxState}
 					/>
 				</div>
 			</ErrorBoundary>

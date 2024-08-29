@@ -25,7 +25,7 @@ describe('Counter', () => {
 
 		await user.type(input, '6');
 
-		expect(cb).toHaveBeenCalledWith('6');
+		expect(cb).toHaveBeenCalledWith(6);
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 
