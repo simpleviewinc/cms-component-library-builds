@@ -146,7 +146,6 @@ const NavItem = ({
 	const actualDepth = depth ?? 1;
 	const dropdownRef = useRef<HTMLDivElement | null>(null);
 	const dropdownInnerRef = useRef<HTMLUListElement | null>(null);
-	// const navLinkRef = useRef<HTMLAnchorElement | null>(null);
 	const classes = getClasses({
 		classes: [
 			'nav-item',
@@ -172,6 +171,7 @@ const NavItem = ({
 	const dropdownMenuClasses = getClasses({
 		classes: [
 			'dropdown-menu',
+			!useDropdownHeightTransitions ? 'no-height-transition' : '',
 			!useDropdownHeightTransitions && dropdownOpen ? 'open' : '',
 			revealDropdownsOnHover && positionDropdownsLeft
 				? 'position-left'

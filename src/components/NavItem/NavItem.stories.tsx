@@ -9,7 +9,8 @@ type DemoProps = {
 };
 
 const Demo = ({ items }: DemoProps) => {
-	const { openDropdowns, handleToggleDropdown } = useDropdownToggle();
+	const { openDropdowns, handleToggleDropdown, setOpenDropdowns } =
+		useDropdownToggle();
 
 	return (
 		<ul
@@ -28,6 +29,8 @@ const Demo = ({ items }: DemoProps) => {
 						key={item.data.id}
 						openDropdowns={openDropdowns}
 						toggleDropdownOpen={handleToggleDropdown}
+						setOpenDropdowns={setOpenDropdowns}
+						useDropdownHeightTransitions={false}
 						{...item}
 					/>
 				);

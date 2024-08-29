@@ -95,6 +95,11 @@
 		visibility 0.2s ease;
 }
 
+:where(.dropdown-menu.no-height-transition) {
+	display: none;
+	height: auto;
+}
+
 :where(.dropdown-menu:not(.open), .dropdown-menu:not(.open) *) {
 	pointer-events: none;
 }
@@ -114,6 +119,13 @@
 :where(.dropdown-menu.open, .dropdown-menu:global(.open)) {
 	opacity: 1;
 	visibility: visible;
+}
+
+:where(
+		.dropdown-menu.no-height-transition.open,
+		.dropdown-menu.no-height-transition:global(.open)
+	) {
+	display: block;
 }
 
 :where(.dropdown-menu.opened) {

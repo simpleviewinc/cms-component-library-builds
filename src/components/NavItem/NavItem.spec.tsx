@@ -51,7 +51,6 @@ const Demo = (args: Omit<NavItemProps, 'data' | 'href'>) => {
 			<NavItem
 				{...navTree[3]}
 				data-testid='test-nav-item'
-				revealDropdownsOnHover
 				openDropdowns={openDropdowns}
 				toggleDropdownOpen={handleToggleDropdown}
 				setOpenDropdowns={setOpenDropdowns}
@@ -129,7 +128,7 @@ describe('NavItem', () => {
 	});
 
 	it('should close a dropdown when the toggle button is clicked and the dropdown is already open', async () => {
-		render(<Demo openDropdowns={[navTree[3].data.id]} />);
+		render(<Demo />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const user = userEvent.setup();
 		const dropdownToggle = navItem.querySelector(
@@ -139,12 +138,20 @@ describe('NavItem', () => {
 			`#${dropdownToggle.getAttribute('aria-controls')}`,
 		) as HTMLDivElement;
 
-		expect(dropdown.classList.contains('open')).toBeTruthy();
+		await user.click(dropdownToggle);
+
+		await waitFor(() => {
+			expect(
+				dropdown.classList.contains(styles.open),
+			).toBeTruthy();
+		});
 
 		await user.click(dropdownToggle);
 
 		await waitFor(() => {
-			expect(dropdown.classList.contains('open')).toBeFalsy();
+			expect(
+				dropdown.classList.contains(styles.open),
+			).toBeFalsy();
 		});
 	});
 
@@ -177,13 +184,19 @@ describe('NavItem', () => {
 		await user.click(dropdownToggleLevel1);
 
 		await waitFor(() => {
-			expect(dropdownLevel1).not.toBeVisible();
-		});
-		await waitFor(() => {
-			expect(dropdownLevel2).not.toBeVisible();
-		});
-		await waitFor(() => {
-			expect(dropdownLevel3).not.toBeVisible();
+			const dropdown1Closed = !dropdownLevel1.classList.contains(
+				styles.open,
+			);
+			const dropdown2Closed = !dropdownLevel2.classList.contains(
+				styles.open,
+			);
+			const dropdown3Closed = !dropdownLevel3.classList.contains(
+				styles.open,
+			);
+
+			expect(
+				dropdown1Closed && dropdown2Closed && dropdown3Closed,
+			).toBeTruthy();
 		});
 	});
 
@@ -232,8 +245,13 @@ describe('NavItem', () => {
 		});
 	});
 
-	it('should position dropdown menus on the left if "positionDropdownsLeft" is true', () => {
-		render(<Demo positionDropdownsLeft />);
+	it('should position dropdown menus on the left if "positionDropdownsLeft" and "revealDropdownsOnHover" is true', () => {
+		render(
+			<Demo
+				revealDropdownsOnHover
+				positionDropdownsLeft
+			/>,
+		);
 		const navItem = screen.getByTestId('test-nav-item');
 		const dropdown = navItem.querySelector('.dropdown-menu');
 
