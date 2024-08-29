@@ -132,7 +132,10 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 
 		function handleBlur(event: React.FocusEvent<HTMLInputElement>) {
 			const input = event.target as HTMLInputElement;
-			if (input.value === '') {
+			if (
+				input.value === '' ||
+				Number.isNaN(Number(input.value))
+			) {
 				input.value = value.toString() || '0';
 			} else {
 				onValueChange?.(input.value);
@@ -155,6 +158,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
+							if (Number.isNaN(Number(value))) return;
 							const val = +value - 1;
 							onValueChange?.(val);
 						}}
@@ -181,10 +185,11 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
+							if (Number.isNaN(Number(value))) return;
 							const val = +value + 1;
 							onValueChange?.(val);
 						}}
-						disabled={+value >= max || +value < 0}
+						disabled={+value >= max}
 					/>
 				</div>
 			</ErrorBoundary>
