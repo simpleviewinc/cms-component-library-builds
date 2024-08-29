@@ -2,7 +2,10 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import PostcardLayout from '../layout/PostcardLayout';
+import { Text } from '../../Text';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
+import OfferDateValid from '../../OfferDateValid';
 import styles from '../Postcard.module.css';
 
 export type OfferPostcardProps = {
@@ -20,6 +23,10 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 			classes: ['postcard-offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const hasDetailList =
+			!!data.listings?.length ||
+			!!data.startDate ||
+			!!data.endDate;
 
 		return (
 			<article
@@ -27,15 +34,68 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<PostcardLayout
-					data={data}
-					heading={heading}
-					slideType='offer'
-					hasTripBuilder={data.hasTripBuilder || false}
-					showPhotoCredit
-				>
-					{/* detials */}
-				</PostcardLayout>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+
+				<div className={styles['postcard-inner']}>
+					<div className={styles.details}>
+						<Text
+							className={styles['postcard-title']}
+							as={`h${heading}`}
+							variant='slideTitle'
+						>
+							<WrapLink link={data.link}>
+								{data.title}
+							</WrapLink>
+						</Text>
+						{hasDetailList && (
+							<>
+								{!!data.listings?.length && (
+									<Text variant='slideMeta'>
+										{data.listings[0].title}
+									</Text>
+								)}
+								{(!!data.startDate ||
+									!!data.endDate) && (
+									<Text variant='slideMeta'>
+										<OfferDateValid
+											startDate={data.startDate}
+											endDate={data.endDate}
+										/>
+									</Text>
+								)}
+							</>
+						)}
+					</div>
+
+					<SlideMedia
+						asset={{
+							id: data.asset._id,
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText || data.title,
+						}}
+						type={data.asset.type}
+						link={data.link}
+						hasTripBuilder={data.hasTripBuilder}
+						favoritesData={
+							data.recid
+								? {
+										type: data.type,
+										id: data.recid,
+								  }
+								: undefined
+						}
+					/>
+				</div>
 			</article>
 		);
 	},

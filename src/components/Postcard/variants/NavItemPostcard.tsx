@@ -2,8 +2,10 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
+import { Text } from '../../Text';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
 import styles from '../Postcard.module.css';
-import PostcardLayout from '../layout/PostcardLayout';
 
 export type NavItemPostcardProps = {
 	data: DataType;
@@ -30,15 +32,31 @@ const NavItemPostcard = forwardRef<HTMLElement, NavItemPostcardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<PostcardLayout
-					data={data}
-					heading={heading}
-					slideType='navItem'
-					hasTripBuilder={data.hasTripBuilder || false}
-					showPhotoCredit
-				>
-					{/* detials */}
-				</PostcardLayout>
+				<div className={styles['postcard-inner']}>
+					<div className={styles.details}>
+						<Text
+							className={styles['postcard-title']}
+							as={`h${heading}`}
+							variant='slideTitle'
+						>
+							<WrapLink link={data.link}>
+								{data.title}
+							</WrapLink>
+						</Text>
+					</div>
+
+					<SlideMedia
+						asset={{
+							id: data.asset._id,
+							defaultSource: {
+								imageUrl: data.asset.thumbnail,
+							},
+							altText: data.asset.altText || data.title,
+						}}
+						type={data.asset.type}
+						link={data.link}
+					/>
+				</div>
 			</article>
 		);
 	},

@@ -2,7 +2,12 @@ import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { DataType } from '../../../types/data-types';
 import { SVComponent, HeadingType } from '../../../types/shared';
-import PostcardLayout from '../layout/PostcardLayout';
+import { Text } from '../../Text';
+import SlideMedia from '../../SlideMedia';
+import { WrapLink } from '../../Link';
+// eslint-disable-next-line import/no-named-default
+import { default as SVDate } from '../../Date';
+import DateRange from '../../DateRange';
 import styles from '../Postcard.module.css';
 
 export type EventPostcardProps = {
@@ -20,6 +25,8 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 			classes: ['postcard-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const hasDetailList =
+			!!data.venue || !!data.startDate || !!data.endDate;
 
 		return (
 			<article
@@ -27,15 +34,77 @@ const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
 				ref={ref}
 				{...otherProps}
 			>
-				<PostcardLayout
-					data={data}
-					heading={heading}
-					slideType='event'
-					hasTripBuilder={data.hasTripBuilder || false}
-					showPhotoCredit
-				>
-					{/* detials */}
-				</PostcardLayout>
+				{!!data.isDTN && (
+					<Text
+						as='span'
+						variant='slideSponsored'
+						className={styles.sponsored}
+					>
+						Sponsored
+					</Text>
+				)}
+				<div className={styles['postcard-inner']}>
+					<div className={styles.details}>
+						<Text
+							className={styles['postcard-title']}
+							as={`h${heading}`}
+							variant='slideTitle'
+						>
+							<WrapLink link={data.link}>
+								{data.title}
+							</WrapLink>
+						</Text>
+						{hasDetailList && (
+							<>
+								{!!data.venue && (
+									<Text variant='slideMeta'>
+										{data.venue.title}
+									</Text>
+								)}
+								{(!!data.startDate ||
+									!!data.endDate) && (
+									<Text variant='slideMeta'>
+										<DateRange
+											startDate={data.startDate}
+											endDate={data.endDate}
+										/>
+									</Text>
+								)}
+							</>
+						)}
+					</div>
+
+					<div className={styles['event-img-cont']}>
+						{!!data.nextDate && (
+							<SVDate
+								className={styles['date-box']}
+								variant='sticker'
+								date={data.nextDate}
+							/>
+						)}
+						<SlideMedia
+							asset={{
+								id: data.asset._id,
+								defaultSource: {
+									imageUrl: data.asset.thumbnail,
+								},
+								altText:
+									data.asset.altText || data.title,
+							}}
+							type={data.asset.type}
+							link={data.link}
+							hasTripBuilder={data.hasTripBuilder}
+							favoritesData={
+								data.recid
+									? {
+											type: data.type,
+											id: data.recid,
+									  }
+									: undefined
+							}
+						/>
+					</div>
+				</div>
 			</article>
 		);
 	},

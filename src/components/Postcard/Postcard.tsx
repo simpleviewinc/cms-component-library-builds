@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import LodgingPostcard from './variants/LodgingPostcard';
+import AccommodationPostcard from './variants/AccommodationPostcard';
 import AttractionPostcard from './variants/AttractionPostcard';
 import BlogPostcard from './variants/BlogPostcard';
 import EventPostcard from './variants/EventPostcard';
@@ -61,8 +61,8 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 		switch (dataType) {
 			case 'accommodation':
 				return (
-					<ErrorBoundary name='Lodging Postcard'>
-						<LodgingPostcard
+					<ErrorBoundary name='Accommodation Postcard'>
+						<AccommodationPostcard
 							data={data}
 							heading={heading}
 							className={classes}

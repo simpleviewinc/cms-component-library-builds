@@ -1,3 +1,4 @@
-export { default } from './Postcard';
-export type { VariantTypes } from './types';
-export * from './Postcard';
+import Postcard from './Postcard';
+
+export type { PostcardProps } from './Postcard';
+export default Postcard;
