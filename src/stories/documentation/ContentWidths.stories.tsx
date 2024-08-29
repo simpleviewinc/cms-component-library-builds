@@ -17,67 +17,37 @@ function parseNumber(CSSVariable: string) {
 }
 
 export const ContentWidths = () => {
-	const widthCompact = parseNumber('--width-compact');
-	const widthContent = parseNumber('--width-content');
-	const widthImageBox = parseNumber('--width-media');
-	const widthFeature = parseNumber('--width-feature');
-	const widthDouble = parseNumber('--width-double');
 	const widths = [
-		{
-			name: 'width-compact',
-			sizeRem: widthCompact,
-			sizePx: Number(widthCompact) * 16,
-		},
-		{
-			name: 'width-compact-with-margin',
-			size: `${widthCompact}rem - (var(--page-margin) * 2)`,
-		},
-		{
-			name: 'width-content',
-			sizeRem: widthContent,
-			sizePx: Number(widthContent) * 16,
-		},
-		{
-			name: 'width-content-with-margin',
-			size: `${widthContent}rem - (var(--page-margin) * 2)`,
-		},
-		{
-			name: 'width-media',
-			sizeRem: widthImageBox,
-			sizePx: Number(widthImageBox) * 16,
-		},
-		{
-			name: 'width-media-with-margin',
-			size: `${widthImageBox}rem - (var(--page-margin) * 2)`,
-		},
-		{
-			name: 'width-feature',
-			sizeRem: widthFeature,
-			sizePx: Number(widthFeature) * 16,
-		},
-		{
-			name: 'width-feature-with-margin',
-			size: `${widthFeature}rem - (var(--page-margin) * 2)`,
-		},
-		{
-			name: 'width-double',
-			sizeRem: widthDouble,
-			sizePx: Number(widthDouble) * 16,
-		},
-		{
-			name: 'width-double-with-margin',
-			size: `${widthDouble}rem - (var(--page-margin) * 2)`,
-		},
-		{
-			name: 'width-max-content',
-			size: `100% - (var(--page-margin) * 2)`,
-		},
-	];
+		'width-compact',
+		'width-text',
+		'width-media',
+		'width-content',
+		'width-feature',
+		'width-double',
+	]
+		.map((width) => {
+			const widthRem = parseNumber(`--${width}`);
+			const widthPx = widthRem * 16;
+
+			return [
+				{
+					name: width,
+					sizeRem: widthRem,
+					sizePx: widthPx,
+				},
+				{
+					name: `${width}-with-margin`,
+					size: `${widthRem}rem + (var(--page-margin) * 2)`,
+				},
+			];
+		})
+		.flat();
 	const divStyle = {
 		display: 'flex',
 		flexDirection: 'column',
 		alignItems: 'center',
 		justifyContent: 'center',
+		width: '100%',
 		height: '200px',
 		margin: '0 auto',
 		background: 'var(--gray-200)',
@@ -137,12 +107,7 @@ export const ContentWidths = () => {
 						key={width.name}
 						style={{
 							...divStyle,
-							width: width.size
-								? 'var(--width-max-content)'
-								: '100%',
-							maxWidth: width.size
-								? `var(--${width.name})`
-								: `${width.sizePx}px`,
+							maxWidth: `var(--${width.name})`,
 						}}
 					>
 						<Text weight='bold'>--{width.name}</Text>
