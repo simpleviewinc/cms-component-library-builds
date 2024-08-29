@@ -73,50 +73,11 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		],
 		cssModules: [styles],
 	});
-
-	if (process.env.NODE_ENV !== 'production') {
-		if (
-			!rating ||
-			typeof rating !== 'number' ||
-			Number.isNaN(rating)
-		) {
-			// eslint-disable-next-line no-console
-			console.error(
-				`The Rating component requires, and will not display without, a valid number greater than zero for the rating value.`,
-			);
-			return null;
-		}
-		if (rating <= 0) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`The rating value must be greater that 0. The rating will be set to ${
-					ratingType === 'tripAdvisor' ? '1' : '0.5'
-				}.`,
-			);
-		}
-		if (rating > 5) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`The rating value must not be greater than 5. The rating will be set to 5.`,
-			);
-		}
-		if (
-			ratingType === 'tripAdvisor' &&
-			!tripAdvisorRatingImageUrl
-		) {
-			// eslint-disable-next-line no-console
-			console.error(
-				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
-			);
-			return null;
-		}
-	}
 	const sanitizedRating = (() => {
 		if (rating < 1) return ratingType === 'tripAdvisor' ? 1 : 0.5; // there should never be a rating lower than 1 for Tripadvisor or lower than 0.5 for others
 		if (rating > 5) return 5; // there should never be a rating greater than 5
 		return Math.round(rating / 0.5) * 0.5;
 	})();
-
 	const fullRatings = Math.floor(sanitizedRating);
 	const remainingEmptyRatings = Math.max(
 		0,
@@ -128,6 +89,13 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		(ratingType === 'custom' && customIconShape === 'star')
 			? 'star'
 			: 'circle';
+	const showCustomLeadingImage =
+		ratingType === 'custom' && customLeadingImage !== undefined;
+	const showTotalRating = Boolean(
+		ratingType !== 'tripAdvisor' &&
+			totalRatings &&
+			totalRatings > 0,
+	);
 
 	const renderStars = () => {
 		if (ratingType === 'tripAdvisor' && tripAdvisorRatingImageUrl) {
@@ -192,17 +160,54 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		return ratings;
 	};
 
-	const showCustomLeadingImage =
-		ratingType === 'custom' && customLeadingImage !== undefined;
-	const showTotalRating = Boolean(
-		ratingType !== 'tripAdvisor' &&
-			totalRatings &&
-			totalRatings > 0,
-	);
-
 	let ariaLabel = `${rating} rating`;
 	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
 	if (ratingType === 'viator') ariaLabel += ' with Viator';
+
+	if (process.env.NODE_ENV !== 'production') {
+		if (
+			!rating ||
+			typeof rating !== 'number' ||
+			Number.isNaN(rating)
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				`The Rating component requires, and will not display without, a valid number greater than zero for the rating value.`,
+			);
+		}
+		if (rating <= 0) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`The rating value must be greater that 0. The rating will be set to ${
+					ratingType === 'tripAdvisor' ? '1' : '0.5'
+				}.`,
+			);
+		}
+		if (rating > 5) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`The rating value must not be greater than 5. The rating will be set to 5.`,
+			);
+		}
+		if (
+			ratingType === 'tripAdvisor' &&
+			!tripAdvisorRatingImageUrl
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
+			);
+		}
+	}
+
+	if (
+		!rating ||
+		typeof rating !== 'number' ||
+		Number.isNaN(rating) ||
+		(ratingType === 'tripAdvisor' && !tripAdvisorRatingImageUrl)
+	) {
+		return null;
+	}
 
 	return (
 		<ErrorBoundary name='Rating'>
