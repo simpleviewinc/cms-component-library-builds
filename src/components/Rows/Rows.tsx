@@ -210,7 +210,6 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 								listingsCategoryMap={
 									listingsCategoryMap
 								}
-								photoCredit={datum.credit}
 								data={datum}
 								{...args}
 							/>
