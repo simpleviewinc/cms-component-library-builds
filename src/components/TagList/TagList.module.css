@@ -1,9 +1,9 @@
 :where(.taglist) {
 	--gap: 4px;
+	display: flex;
 }
 
 :where(.taglist, .dropdown-menu) {
-	display: flex;
 	gap: var(--taglist-gap-override, var(--gap));
 	align-items: center;
 	margin: 0;
@@ -30,8 +30,9 @@
 	line-height: 1;
 }
 
-:where(.dropdown-menu) {
+:where(.dropdown-menu)[popover]:popover-open {
 	--gap: 4px;
+	display: flex;
 	flex-wrap: wrap;
 	padding-block: var(--taglist-dropdown-padding-block-override, 8px);
 	padding-inline: var(
@@ -51,8 +52,4 @@
 :where(.dropdown-menu li) {
 	margin: 0;
 	padding: 0;
-}
-
-:where(.dropdown-menu[data-dropdown-expanded='false']) {
-	display: none;
 }

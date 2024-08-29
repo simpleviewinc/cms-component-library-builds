@@ -1,0 +1,36 @@
+:where(.social-icon) {
+	--social-icon-background: var(--base-white);
+	--social-icon-color: var(--brand-600);
+	--social-icon-border-radius: 0.5rem;
+	--social-icon-aspect-ratio: 1/1;
+
+	display: inline-flex;
+	background-color: var(
+		--social-icon-background-override,
+		var(--social-icon-background)
+	);
+	color: var(--social-icon-color-override, var(--social-icon-color));
+	border-radius: var(
+		--social-icon-border-radius-override,
+		var(--social-icon-border-radius)
+	);
+	justify-content: center;
+	align-items: center;
+	flex-shrink: 0;
+	aspect-ratio: var(
+		--social-icon-aspect-ratio-override,
+		var(--social-icon-aspect-ratio)
+	);
+}
+
+:where(.social-icon.sm) {
+	width: var(--social-icon-width-override, 2rem);
+}
+
+:where(.social-icon.md) {
+	width: var(--social-icon-width-override, 2.5rem);
+}
+
+:where(.social-icon.lg) {
+	width: var(--social-icon-width-override, 3.75rem);
+}

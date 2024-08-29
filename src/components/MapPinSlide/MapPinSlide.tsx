@@ -1,24 +1,25 @@
 import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
+import { ListingType } from '../../types/LEO/ListingType';
+import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import LodgingMapPinSlide from './variants/LodgingMapPinSlide';
 import AttractionMapPinSlide from './variants/AttractionMapPinSlide';
 import RestaurantMapPinSlide from './variants/RestaurantMapPinSlide';
 import DefaultMapPinSlide from './variants/DefaultMapPinSlide';
-import { getVariantType } from '../../utils/utils';
+import { getListingVariantType } from '../../utils/utils';
 import styles from './MapPinSlide.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type MapPinSlideProps = {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
+	 * The object representing the data to display. Should be from a listing.
 	 */
-	data: DataTypes.DataType;
+	data: ListingType;
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
+	listingsCategoryMap: ListingCategoryMap;
 	/**
 	 * Determines the heading tag in the MapPinSlide's content section.
 	 */
@@ -50,10 +51,12 @@ const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
 			classes: ['map-pin-slide', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const dataType = getVariantType({
-			type: data.type,
+		const dataType = getListingVariantType({
+			isListing: true,
+			isEvent: false,
+			isOffer: false,
 			listingsCategoryMap,
-			primaryCategory: data.primary_cat,
+			primaryCategory: data.primary_category?.catid,
 		});
 
 		const sharedProps = {
@@ -65,7 +68,7 @@ const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
 		};
 
 		switch (dataType) {
-			case 'accommodation':
+			case 'lodging':
 				return (
 					<ErrorBoundary name='Lodging Map Pin Slide'>
 						<LodgingMapPinSlide {...sharedProps} />

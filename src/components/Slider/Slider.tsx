@@ -96,7 +96,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 						data-nav-direction='prev'
 						aria-label='Previous Slide'
 						type='button'
-						className={styles['nav-button']}
+						className={`${styles['nav-button']} slider-nav-button prev`}
 						onClick={() => swiperRef.current?.slidePrev()}
 					>
 						<i
@@ -140,7 +140,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 						data-nav-direction='next'
 						aria-label='Next Slide'
 						type='button'
-						className={styles['nav-button']}
+						className={`${styles['nav-button']} slider-nav-button next`}
 						onClick={() => swiperRef.current?.slideNext()}
 					>
 						<i

@@ -83,7 +83,9 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		if (rating <= 0) {
 			// eslint-disable-next-line no-console
 			console.warn(
-				`The rating value must be greater that 0. The rating will be set to the 0.5.`,
+				`The rating value must be greater that 0. The rating will be set to ${
+					ratingType === 'tripAdvisor' ? '1' : '0.5'
+				}.`,
 			);
 		}
 		if (rating > 5) {
@@ -93,13 +95,11 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			);
 		}
 	}
-
-	function roundToClosestRating(num: number) {
-		if (num <= 0.5) return 0.5; // there should never be a rating lower than 0.5
-		if (num > 5) return 5; // there should never be a rating greater than 5
-		return Math.round(num / 0.5) * 0.5;
-	}
-	const sanitizedRating = roundToClosestRating(rating);
+	const sanitizedRating = (() => {
+		if (rating < 1) return ratingType === 'tripAdvisor' ? 1 : 0.5; // there should never be a rating lower than 1 for Tripadvisor or lower than 0.5 for others
+		if (rating > 5) return 5; // there should never be a rating greater than 5
+		return Math.round(rating / 0.5) * 0.5;
+	})();
 
 	const fullRatings = Math.floor(sanitizedRating);
 	const remainingEmptyRatings = Math.max(

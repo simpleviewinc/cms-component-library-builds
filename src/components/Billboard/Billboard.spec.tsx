@@ -47,6 +47,64 @@ describe('Billboard', () => {
 		).toBeTruthy();
 	});
 
+	it('renders a video billboard when "variant" is set to "video"', () => {
+		const vid =
+			'https://cdn.glitch.me/cf562e80-be8c-4e9a-9127-9c9274ecf553%2FSimpleview%202014%20Overview.mp4';
+		const trackSrc = '/not/actual/captions.vtt';
+		render(
+			<Billboard
+				data={testData.video}
+				variant='video'
+				video={{
+					url: vid,
+					tracks: [
+						{
+							label: 'English',
+							kind: 'subtitles',
+							srclang: 'en',
+							src: trackSrc,
+							isDefault: true,
+						},
+					],
+				}}
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const hasVideo =
+			billboard
+				.querySelector(
+					`.${styles['billboard-video-player']} source`,
+				)
+				?.getAttribute('src') === vid;
+		const hasTracks =
+			billboard.querySelector('track')?.getAttribute('src') ===
+			trackSrc;
+
+		expect(hasVideo).toBeTruthy();
+		expect(hasTracks).toBeTruthy();
+	});
+
+	it('renders a carousel billboard when "variant" is set to "carousel"', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+				]}
+				variant='carousel'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+
+		expect(
+			billboard.classList.contains(styles['billboard-carousel']),
+		).toBeTruthy();
+	});
+
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {
 		render(
 			<Billboard

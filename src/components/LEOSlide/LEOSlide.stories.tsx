@@ -73,6 +73,7 @@ Event.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	ticketUpgradesUrl: 'https://www.simpleviewinc.com/',
 };
 
 export const Tour = Template.bind({});
@@ -84,6 +85,7 @@ Tour.args = {
 };
 
 export const Offer = Template.bind({});
+
 Offer.args = {
 	data: offerData[0],
 	assetFormat,
