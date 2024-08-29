@@ -30,7 +30,6 @@ const Demo = ({ items }: DemoProps) => {
 						openDropdowns={openDropdowns}
 						toggleDropdownOpen={handleToggleDropdown}
 						setOpenDropdowns={setOpenDropdowns}
-						useDropdownHeightTransitions={false}
 						{...item}
 					/>
 				);

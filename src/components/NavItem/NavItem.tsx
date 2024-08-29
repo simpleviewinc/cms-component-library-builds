@@ -238,6 +238,16 @@ const NavItem = ({
 		}
 	}
 
+	function handleNavLinkKeydown(event: React.KeyboardEvent) {
+		if (event.key === 'Escape' && dropdownOpen) {
+			event.preventDefault();
+			toggleDropdownOpen(
+				actualDepth === 1 ? thisAndAllDescendantIDs : [data.id],
+				actualDepth,
+			);
+		}
+	}
+
 	/*
 		dropdown height transitions
 		have to handle these in an effect so that dropdown heights are continuously adjusted as nested dropdowns are opened
@@ -305,6 +315,7 @@ const NavItem = ({
 							target,
 						}}
 						onFocus={handleNavLinkFocus}
+						onKeyDown={handleNavLinkKeydown}
 					>
 						{data.title}
 					</Link>

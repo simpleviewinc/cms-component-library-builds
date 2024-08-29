@@ -26,8 +26,7 @@ const Template: StoryFn<typeof CascadingNavigation> = (
 	return (
 		<div
 			style={{
-				display: 'grid',
-				gridTemplateColumns: '304px minmax(0, 1fr)',
+				display: 'flex',
 				marginBottom: '500px',
 				background: backgroundColor,
 			}}
@@ -37,6 +36,7 @@ const Template: StoryFn<typeof CascadingNavigation> = (
 					display: 'flex',
 					alignItems: 'center',
 					justifyContent: 'center',
+					flexBasis: '304px',
 					background: 'var(--brand-800)',
 				}}
 			>
@@ -47,7 +47,10 @@ const Template: StoryFn<typeof CascadingNavigation> = (
 					Logo Here
 				</Text>
 			</div>
-			<CascadingNavigation {...args} />
+			<CascadingNavigation
+				style={{ flexShrink: 0 }}
+				{...args}
+			/>
 		</div>
 	);
 };

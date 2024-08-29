@@ -13,7 +13,7 @@ export type CascadingNavigationProps = {
 	 */
 	navList: NavListType;
 	/**
-	 * If this is set to `true`, the final three nav items' dropdown menus will be positioned left instead of right
+	 * If this is set to `true`, the final three nav items' dropdown menus will be positioned left instead of right. This will have no effect if there are only three or fewer nav items.
 	 */
 	positionRightmostDropdownsOnLeft?: boolean;
 } & SVComponent &
@@ -87,6 +87,7 @@ const CascadingNavigation = forwardRef<
 					{navList.items.map((item, index) => {
 						const positionLeft =
 							positionRightmostDropdownsOnLeft &&
+							navList.items.length > 3 &&
 							navList.items.length - index <= 3;
 
 						return (
