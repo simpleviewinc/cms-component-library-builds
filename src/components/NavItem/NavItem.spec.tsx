@@ -5,10 +5,11 @@ import {
 	screen,
 	waitFor,
 	fireEvent,
+	cleanup,
 } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
-import NavItem from './NavItem';
+import NavItem, { NavItemProps } from './NavItem';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
 import { NavTreeType } from '../../types/navigation/NavigationType';
 import { useDropdownToggle } from '../../hooks';
@@ -41,8 +42,9 @@ const restaurantNavItemAndAllDescendants = (() => {
 	return returnArray;
 })();
 
-const FocusDemo = () => {
-	const { setOpenDropdowns } = useDropdownToggle();
+const Demo = (args: Omit<NavItemProps, 'data' | 'href'>) => {
+	const { openDropdowns, handleToggleDropdown, setOpenDropdowns } =
+		useDropdownToggle();
 
 	return (
 		<ul>
@@ -50,7 +52,11 @@ const FocusDemo = () => {
 				{...navTree[3]}
 				data-testid='test-nav-item'
 				revealDropdownsOnHover
+				openDropdowns={openDropdowns}
+				toggleDropdownOpen={handleToggleDropdown}
 				setOpenDropdowns={setOpenDropdowns}
+				useDropdownHeightTransitions={false}
+				{...args}
 			/>
 		</ul>
 	);
@@ -59,15 +65,10 @@ const FocusDemo = () => {
 expect.extend(toHaveNoViolations);
 
 describe('NavItem', () => {
+	afterEach(cleanup);
+
 	it('should render all nav items in tree', () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-				/>
-			</ul>,
-		);
+		render(<Demo />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const navItems = [
 			navItem,
@@ -84,20 +85,16 @@ describe('NavItem', () => {
 
 	it('should render custom "open" and "close" icons', () => {
 		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					openIcon={{
-						name: 'dinosaur',
-						appearance: 'solid',
-					}}
-					closeIcon={{
-						name: 'abacus',
-						appearance: 'solid',
-					}}
-					data-testid='test-nav-item'
-				/>
-			</ul>,
+			<Demo
+				openIcon={{
+					name: 'dinosaur',
+					appearance: 'solid',
+				}}
+				closeIcon={{
+					name: 'abacus',
+					appearance: 'solid',
+				}}
+			/>,
 		);
 		const navItem = screen.getByTestId('test-nav-item');
 		const openIconIsDinosaur =
@@ -114,14 +111,7 @@ describe('NavItem', () => {
 	});
 
 	it('should open a dropdown menu when the toggle button is clicked', async () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-				/>
-			</ul>,
-		);
+		render(<Demo />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const user = userEvent.setup();
 		const dropdownToggle = navItem.querySelector(
@@ -139,39 +129,27 @@ describe('NavItem', () => {
 	});
 
 	it('should close a dropdown when the toggle button is clicked and the dropdown is already open', async () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-				/>
-			</ul>,
-		);
+		render(<Demo openDropdowns={[navTree[3].data.id]} />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const user = userEvent.setup();
 		const dropdownToggle = navItem.querySelector(
 			`.${styles['dropdown-toggle']}`,
 		) as HTMLButtonElement;
+		const dropdown = navItem.querySelector(
+			`#${dropdownToggle.getAttribute('aria-controls')}`,
+		) as HTMLDivElement;
 
-		await user.click(dropdownToggle);
+		expect(dropdown.classList.contains('open')).toBeTruthy();
+
 		await user.click(dropdownToggle);
 
 		await waitFor(() => {
-			expect(
-				dropdownToggle.classList.contains(styles.active),
-			).toBeFalsy();
+			expect(dropdown.classList.contains('open')).toBeFalsy();
 		});
 	});
 
 	it('should close all descendant dropdowns when the top-level toggle is clicked', async () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-				/>
-			</ul>,
-		);
+		render(<Demo />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const user = userEvent.setup();
 		const dropdownToggleLevel1 = navItem.querySelector(
@@ -199,31 +177,18 @@ describe('NavItem', () => {
 		await user.click(dropdownToggleLevel1);
 
 		await waitFor(() => {
-			const dropdownToggle1Inactive =
-				!dropdownToggleLevel1.classList.contains(styles.active);
-			const dropdownToggle2Inactive =
-				!dropdownToggleLevel2.classList.contains(styles.active);
-			const dropdownToggle3Inactive =
-				!dropdownToggleLevel3.classList.contains(styles.active);
-
-			expect(
-				dropdownToggle1Inactive &&
-					dropdownToggle2Inactive &&
-					dropdownToggle3Inactive,
-			).toBeTruthy();
+			expect(dropdownLevel1).not.toBeVisible();
+		});
+		await waitFor(() => {
+			expect(dropdownLevel2).not.toBeVisible();
+		});
+		await waitFor(() => {
+			expect(dropdownLevel3).not.toBeVisible();
 		});
 	});
 
 	it('should render a dropdown indicator instead of a dropdown toggle if "useDropdownIndicators" is true', () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-					useDropdownIndicators
-				/>
-			</ul>,
-		);
+		render(<Demo useDropdownIndicators />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const dropdownToggle = Array.from(
 			navItem.querySelectorAll('.dropdown-toggle'),
@@ -237,15 +202,7 @@ describe('NavItem', () => {
 	});
 
 	it('should reveal a dropdown menu on hover if "revealDropdownsOnHover" is true', async () => {
-		render(
-			<ul>
-				<NavItem
-					{...navTree[3]}
-					data-testid='test-nav-item'
-					revealDropdownsOnHover
-				/>
-			</ul>,
-		);
+		render(<Demo revealDropdownsOnHover />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const dropdown = navItem.querySelector(
 			'.dropdown-menu',
@@ -259,7 +216,7 @@ describe('NavItem', () => {
 	});
 
 	it('should reveal a dropdown on focus if "revealDropdownsOnHover" is true', async () => {
-		render(<FocusDemo />);
+		render(<Demo revealDropdownsOnHover />);
 		const navItem = screen.getByTestId('test-nav-item');
 		const navLink = navItem.querySelector(
 			'.nav-link',
@@ -273,6 +230,16 @@ describe('NavItem', () => {
 		await waitFor(() => {
 			expect(dropdown).toBeVisible();
 		});
+	});
+
+	it('should position dropdown menus on the left if "positionDropdownsLeft" is true', () => {
+		render(<Demo positionDropdownsLeft />);
+		const navItem = screen.getByTestId('test-nav-item');
+		const dropdown = navItem.querySelector('.dropdown-menu');
+
+		expect(
+			dropdown?.classList.contains('position-left'),
+		).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {

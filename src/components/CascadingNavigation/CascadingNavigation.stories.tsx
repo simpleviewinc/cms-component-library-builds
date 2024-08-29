@@ -7,6 +7,7 @@ import {
 import CascadingNavigation, {
 	type CascadingNavigationProps,
 } from './CascadingNavigation';
+import { Text } from '../Text';
 
 export default {
 	title: 'Widgets/Cascading Navigation',
@@ -25,10 +26,27 @@ const Template: StoryFn<typeof CascadingNavigation> = (
 	return (
 		<div
 			style={{
+				display: 'grid',
+				gridTemplateColumns: '304px minmax(0, 1fr)',
 				marginBottom: '500px',
 				background: backgroundColor,
 			}}
 		>
+			<div
+				style={{
+					display: 'flex',
+					alignItems: 'center',
+					justifyContent: 'center',
+					background: 'var(--brand-800)',
+				}}
+			>
+				<Text
+					style={{ color: 'var(--base-white)' }}
+					weight='bold'
+				>
+					Logo Here
+				</Text>
+			</div>
 			<CascadingNavigation {...args} />
 		</div>
 	);

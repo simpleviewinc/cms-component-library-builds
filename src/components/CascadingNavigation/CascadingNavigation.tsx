@@ -8,7 +8,14 @@ import NavItem from '../NavItem';
 import styles from './CascadingNavigation.module.css';
 
 export type CascadingNavigationProps = {
+	/**
+	 * An object with nav items and their descendants. `items` are structured by the `useBuildNavTree` hook
+	 */
 	navList: NavListType;
+	/**
+	 * If this is set to `true`, the final three nav items' dropdown menus will be positioned left instead of right
+	 */
+	positionRightmostDropdownsOnLeft?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -19,7 +26,12 @@ const CascadingNavigation = forwardRef<
 	HTMLElement,
 	CascadingNavigationProps
 >(function CascadingNavigation(
-	{ navList, className = '', ...otherProps },
+	{
+		navList,
+		positionRightmostDropdownsOnLeft = true,
+		className = '',
+		...otherProps
+	},
 	ref,
 ) {
 	const navID = `cascading-nav-${navList.id}`;
@@ -72,7 +84,11 @@ const CascadingNavigation = forwardRef<
 				{...otherProps}
 			>
 				<ul className={`${styles['nav-list']} nav-list`}>
-					{navList.items.map((item) => {
+					{navList.items.map((item, index) => {
+						const positionLeft =
+							positionRightmostDropdownsOnLeft &&
+							navList.items.length - index <= 3;
+
 						return (
 							<NavItem
 								key={item.data.id}
@@ -85,6 +101,7 @@ const CascadingNavigation = forwardRef<
 								useDropdownIndicators
 								useDropdownHeightTransitions={false}
 								revealDropdownsOnHover
+								positionDropdownsLeft={positionLeft}
 								{...item}
 							/>
 						);

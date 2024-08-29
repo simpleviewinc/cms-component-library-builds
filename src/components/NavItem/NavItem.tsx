@@ -58,6 +58,10 @@ export type NavItemType = NavTreeType & {
 	 * Option to make dropdowns appear on hover
 	 */
 	revealDropdownsOnHover?: boolean;
+	/**
+	 * Option to make dropdowns of depth 2 or greater appear to the left instead of the right if `revealDropdownsOnHover` is `true`
+	 */
+	positionDropdownsLeft?: boolean;
 };
 
 export type NavItemProps = NavItemType &
@@ -102,6 +106,7 @@ const NavItem = ({
 		iconSize: 'sm',
 	},
 	revealDropdownsOnHover = false,
+	positionDropdownsLeft = false,
 	target = undefined,
 	shownChildren = undefined,
 	isLazyLoaded = false,
@@ -168,6 +173,9 @@ const NavItem = ({
 		classes: [
 			'dropdown-menu',
 			!useDropdownHeightTransitions && dropdownOpen ? 'open' : '',
+			revealDropdownsOnHover && positionDropdownsLeft
+				? 'position-left'
+				: '',
 			`level-${depth}`,
 		],
 		cssModules: [styles],
@@ -381,6 +389,9 @@ const NavItem = ({
 										}
 										revealDropdownsOnHover={
 											revealDropdownsOnHover
+										}
+										positionDropdownsLeft={
+											positionDropdownsLeft
 										}
 										{...child}
 									/>

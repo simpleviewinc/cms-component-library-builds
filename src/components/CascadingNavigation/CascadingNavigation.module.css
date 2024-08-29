@@ -87,6 +87,7 @@
 :where(.cascading-nav :global(.dropdown-menu .dropdown-menu)) {
 	top: calc(var(--dropdown-padding-vertical) * -1);
 	left: 100%;
+	width: 292px;
 }
 
 :where(.cascading-nav :global(.dropdown-menu .nav-item)) {
@@ -102,25 +103,15 @@
 	flex-grow: 1;
 }
 
-/*
-:where(
-		.cascading-nav
-			:global(.nav-item.level-1):nth-last-child(-n + 3)
-			> :global(.dropdown-menu)
-	) {
-	left: auto;
-	right: 0;
-}
+/*----- dropdowns positioned on left -----*/
 
 :where(
 		.cascading-nav
-			:global(.nav-item.level-1):nth-last-child(-n + 3)
-			:global(.dropdown-menu .dropdown-menu)
+			:global(.dropdown-menu.position-left .dropdown-menu)
 	) {
 	left: auto;
 	right: 100%;
 }
-*/
 
 /*===================================*/
 /*=====----- SECONDARY NAV -----=====*/
