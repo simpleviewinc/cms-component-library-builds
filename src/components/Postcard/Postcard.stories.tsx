@@ -9,11 +9,6 @@ export default {
 	component: Postcard,
 } as Meta<typeof Postcard>;
 
-// const cloudinaryUrl =
-// 	'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg';
-
-// testData.slide.asset.thumbnail = cloudinaryUrl;
-
 // eslint-disable-next-line prefer-destructuring
 const listingsCategoryMap = testData.listingsCategoryMap;
 
@@ -32,8 +27,8 @@ const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	);
 };
 
-export const Lodging = Template.bind({});
-Lodging.args = {
+export const Accommodation = Template.bind({});
+Accommodation.args = {
 	data: {
 		...testData.accommodation,
 		hasTripBuilder: true,
