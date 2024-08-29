@@ -21,7 +21,7 @@ export type RatingProps = {
 	 */
 	colorVariant?: 'black' | 'white';
 	/**
-	 * Sets the rating image for Tripadvisor ratings
+	 * Sets the rating image for Tripadvisor ratings. Required if `ratingType` is set to `'tripAdvisor'`
 	 */
 	tripAdvisorRatingImageUrl?: string;
 	/**
@@ -62,6 +62,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	ref,
 ) {
 	const imageID = useId();
+	const iconID = useId();
 	const classes = getClasses({
 		classes: [
 			'rating',
@@ -99,6 +100,16 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 				`The rating value must not be greater than 5. The rating will be set to 5.`,
 			);
 		}
+		if (
+			ratingType === 'tripAdvisor' &&
+			!tripAdvisorRatingImageUrl
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
+			);
+			return null;
+		}
 	}
 	const sanitizedRating = (() => {
 		if (rating < 1) return ratingType === 'tripAdvisor' ? 1 : 0.5; // there should never be a rating lower than 1 for Tripadvisor or lower than 0.5 for others
@@ -133,7 +144,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		}
 
 		const ratings = [];
-		const guid = Date.now();
 		const sharedIconProps: Partial<IconProps> = {
 			iconSize: iconShape === 'star' ? 'md' : 'sm',
 			widthType: 'inherit',
@@ -146,7 +156,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 					appearance={
 						iconShape === 'star' ? 'sharp-solid' : 'solid'
 					}
-					key={`${guid}-${i}`}
+					key={`${iconID}-${i}`}
 					{...sharedIconProps}
 				/>,
 			);
@@ -160,7 +170,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 							? 'sharp-regular'
 							: 'regular'
 					}
-					key={`${guid}-half`}
+					key={`${iconID}-half`}
 					{...sharedIconProps}
 				/>,
 			);
@@ -174,7 +184,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 							? 'sharp-regular'
 							: 'regular'
 					}
-					key={`${guid}-${i}-empty`}
+					key={`${iconID}-${i}-empty`}
 					{...sharedIconProps}
 				/>,
 			);
@@ -193,16 +203,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	let ariaLabel = `${rating} rating`;
 	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
 	if (ratingType === 'viator') ariaLabel += ' with Viator';
-
-	if (ratingType === 'tripAdvisor' && !tripAdvisorRatingImageUrl) {
-		if (process.env.NODE_ENV !== 'production') {
-			// eslint-disable-next-line no-console
-			console.error(
-				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
-			);
-			return null;
-		}
-	}
 
 	return (
 		<ErrorBoundary name='Rating'>
