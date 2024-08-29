@@ -54,7 +54,7 @@ const MobileNavigation = forwardRef<HTMLElement, MobileNavigationProps>(
 			openDropdowns,
 			handleToggleDropdown,
 			setOpenDropdowns,
-		} = useDropdownToggle();
+		} = useDropdownToggle(false);
 		const classes = getClasses({
 			classes: ['mobile-nav', ...className.trim().split(' ')],
 			cssModules: [styles],

@@ -1,6 +1,8 @@
 import { useState } from 'react';
 
-export default function useDropdownToggle() {
+export default function useDropdownToggle(
+	closeOtherOpenDropdownsWhenTopLevelDropdownIsOpened = true,
+) {
 	const [openDropdowns, setOpenDropdowns] = useState<string[] | null>(
 		null,
 	);
@@ -13,7 +15,10 @@ export default function useDropdownToggle() {
 				ids.some((id) => curID === id),
 			);
 
-			if (depth === 1) {
+			if (
+				depth === 1 &&
+				closeOtherOpenDropdownsWhenTopLevelDropdownIsOpened
+			) {
 				if (toggledDropdownIsCurrentlyOpen) return null;
 				return ids;
 			}
