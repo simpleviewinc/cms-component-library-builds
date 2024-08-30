@@ -1,0 +1,122 @@
+import React, { forwardRef } from 'react';
+import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import WidgetImageType from '../../types/Widgets/ImageType';
+import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
+import Image from '../Image/Image';
+import PhotoCredit from '../PhotoCredit';
+import { Text } from '../Text';
+import styles from './ImageBox.module.css';
+
+export type ImageBoxProps = {
+	/**
+	 * The image to be rendered
+	 */
+	image: WidgetImageType;
+	/**
+	 * An optional caption to be displayed below the image
+	 */
+	caption?: string;
+	/**
+	 * Option to show or hide the image credit
+	 */
+	showCredits?: boolean;
+	/**
+	 * Option to show or hide the image credit icon
+	 */
+	hidePhotoCreditIcon?: boolean;
+	/**
+	 * The aspect ratio the image should be cropped to
+	 */
+	aspectRatio?: '3:2' | '16:9';
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLElement>;
+
+/**
+ * The Image Box componet renders an image with an optional photo credit and caption.
+ */
+const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
+	function ImageBox(
+		{
+			image,
+			caption = undefined,
+			showCredits = true,
+			hidePhotoCreditIcon = false,
+			aspectRatio = '3:2',
+			className = '',
+			...otherProps
+		},
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['image-box', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+		const aspect = aspectRatio === '3:2' ? 3 / 2 : 16 / 9;
+		const generateSourcesArgs: GenerateSourcesProps = {
+			asset:
+				image.resource_raw.public_id ||
+				image.resource_raw.secure_url,
+			defaultSize: {
+				width: 600,
+				aspect,
+			},
+			sizes: [
+				{
+					minScreenWidth: '1000px',
+					width: 1400,
+					aspect,
+				},
+				{
+					minScreenWidth: '600px',
+					width: 1000,
+					aspect,
+				},
+			],
+			defaultFormat: image.resource_raw.format || 'jpg',
+			gravity: image.focal_point,
+		};
+		const { generateSources } = useCloudinaryAsset();
+		const { defaultSource, sources } = generateSources(
+			generateSourcesArgs,
+		);
+
+		return (
+			<ErrorBoundary name='ImageBox'>
+				<figure
+					ref={ref}
+					className={classes}
+					{...otherProps}
+				>
+					<div className={styles['image-box-inner']}>
+						<div className={styles['image-container']}>
+							<Image
+								sources={sources}
+								defaultSource={defaultSource}
+								altText={image.alt_text}
+								id={image._id}
+							/>
+							{!!image.credits && showCredits && (
+								<PhotoCredit
+									title={image.credits}
+									hideIcon={hidePhotoCreditIcon}
+								/>
+							)}
+						</div>
+
+						{!!caption?.trim().length && (
+							<figcaption className={styles.caption}>
+								<Text variant='textTiny'>
+									{caption.trim()}
+								</Text>
+							</figcaption>
+						)}
+					</div>
+				</figure>
+			</ErrorBoundary>
+		);
+	},
+);
+
+export default ImageBox;
