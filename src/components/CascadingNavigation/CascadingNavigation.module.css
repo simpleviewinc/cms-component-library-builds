@@ -44,7 +44,29 @@
 }
 
 :where(.cascading-nav :global(.nav-item-control)) {
+	position: relative;
 	gap: var(--space-1);
+}
+
+:where(
+		.cascading-nav
+			:global(.nav-item-control.level-1)
+			:global(.dropdown-toggle)
+	) {
+	position: absolute;
+	inset: 0 0 auto auto;
+	translate: 100% 0;
+	color: var(--base-white);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+:where(
+		.cascading-nav
+			:global(.nav-item-control.level-1)
+			:global(.dropdown-toggle)
+	):focus {
+	opacity: 1;
 }
 
 :where(.cascading-nav :global(.nav-link)) {
@@ -60,6 +82,11 @@
 	line-height: var(--font-lineheight-text-lg);
 	letter-spacing: var(--font-letterspacing-text-lg);
 	color: var(--base-white);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)):focus-visible,
+:where(.cascading-nav :global(.dropdown-toggle.level-1)):focus-visible {
+	outline: var(--ring-brand-white);
 }
 
 /*----- dropdown menus -----*/
@@ -101,6 +128,12 @@
 
 :where(.cascading-nav :global(.dropdown-menu .nav-link)) {
 	flex-grow: 1;
+}
+
+:where(
+		.cascading-nav :global(.dropdown-menu) :global(.dropdown-toggle)
+	) {
+	color: var(--gray-500);
 }
 
 /*----- dropdowns positioned on left -----*/

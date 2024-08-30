@@ -109,6 +109,51 @@ describe('NavItem', () => {
 		expect(closeIconIsAbacus).toBeTruthy();
 	});
 
+	it('should render custom "open" and "close" icons inside dropdown menus', () => {
+		render(
+			<Demo
+				openIconInsideDropdownMenus={{
+					name: 'dinosaur',
+					appearance: 'solid',
+				}}
+				closeIconInsideDropdownMenus={{
+					name: 'abacus',
+					appearance: 'solid',
+				}}
+			/>,
+		);
+		const navItem = screen.getByTestId('test-nav-item');
+		const level1OpenIconIsDefault =
+			navItem
+				.querySelector(
+					`.dropdown-toggle.level-1 .${styles['open-icon']} svg`,
+				)
+				?.getAttribute('data-icon') === 'circle-plus';
+		const level1CloseIconIsDefault =
+			navItem
+				.querySelector(
+					`.dropdown-toggle.level-1 .${styles['close-icon']} svg`,
+				)
+				?.getAttribute('data-icon') === 'circle-minus';
+		const openIconInsideDropdownMenuIsDinosaur =
+			navItem
+				.querySelector(
+					`.dropdown-toggle.level-2 .${styles['open-icon']} svg`,
+				)
+				?.getAttribute('data-icon') === 'dinosaur';
+		const closeIconInsideDropdownMenuIsAbacus =
+			navItem
+				.querySelector(
+					`.dropdown-toggle.level-2 .${styles['close-icon']} svg`,
+				)
+				?.getAttribute('data-icon') === 'abacus';
+
+		expect(level1OpenIconIsDefault).toBeTruthy();
+		expect(level1CloseIconIsDefault).toBeTruthy();
+		expect(openIconInsideDropdownMenuIsDinosaur).toBeTruthy();
+		expect(closeIconInsideDropdownMenuIsAbacus).toBeTruthy();
+	});
+
 	it('should open a dropdown menu when the toggle button is clicked', async () => {
 		render(<Demo />);
 		const navItem = screen.getByTestId('test-nav-item');
@@ -198,20 +243,6 @@ describe('NavItem', () => {
 				dropdown1Closed && dropdown2Closed && dropdown3Closed,
 			).toBeTruthy();
 		});
-	});
-
-	it('should render a dropdown indicator instead of a dropdown toggle if "useDropdownIndicators" is true', () => {
-		render(<Demo useDropdownIndicators />);
-		const navItem = screen.getByTestId('test-nav-item');
-		const dropdownToggle = Array.from(
-			navItem.querySelectorAll('.dropdown-toggle'),
-		);
-		const dropdownIndicator = Array.from(
-			navItem.querySelectorAll('.dropdown-indicator'),
-		);
-
-		expect(dropdownToggle.length === 0).toBeTruthy();
-		expect(dropdownIndicator.length > 0).toBeTruthy();
 	});
 
 	it('should reveal a dropdown menu on hover if "revealDropdownsOnHover" is true', async () => {

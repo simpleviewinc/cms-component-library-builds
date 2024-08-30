@@ -93,14 +93,32 @@ const CascadingNavigation = forwardRef<
 						return (
 							<NavItem
 								key={item.data.id}
-								hideDropdownToggles
 								openDropdowns={openDropdowns}
 								toggleDropdownOpen={
 									handleToggleDropdown
 								}
 								setOpenDropdowns={setOpenDropdowns}
-								useDropdownIndicators
 								useDropdownHeightTransitions={false}
+								openIcon={{
+									name: 'angle-down',
+									appearance: 'solid',
+									iconSize: 'md',
+								}}
+								closeIcon={{
+									name: 'angle-up',
+									appearance: 'solid',
+									iconSize: 'md',
+								}}
+								openIconInsideDropdownMenus={{
+									name: 'angle-right',
+									appearance: 'solid',
+									iconSize: 'sm',
+								}}
+								closeIconInsideDropdownMenus={{
+									name: 'angle-right',
+									appearance: 'solid',
+									iconSize: 'sm',
+								}}
 								revealDropdownsOnHover
 								positionDropdownsLeft={positionLeft}
 								{...item}
