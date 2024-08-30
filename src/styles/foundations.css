@@ -118,6 +118,35 @@
 	--space-400: 100rem;
 	--space-480: 120rem;
 
+	/* CONTENT WIDTHS */
+	--page-margin: 1.5rem;
+
+	--width-compact: 37.5rem;
+	--width-text: 56.25rem;
+	--width-media: 67.5rem;
+	--width-content: 87rem;
+	--width-feature: 90rem;
+	--width-double: 112.5rem;
+
+	--width-compact-with-margin: calc(
+		var(--width-compact) + (var(--page-margin) * 2)
+	);
+	--width-text-with-margin: calc(
+		var(--width-text) + (var(--page-margin) * 2)
+	);
+	--width-media-with-margin: calc(
+		var(--width-media) + (var(--page-margin) * 2)
+	);
+	--width-content-with-margin: calc(
+		var(--width-content) + (var(--page-margin) * 2)
+	);
+	--width-feature-with-margin: calc(
+		var(--width-feature) + (var(--page-margin) * 2)
+	);
+	--width-double-with-margin: calc(
+		var(--width-double) + (var(--page-margin) * 2)
+	);
+
 	/* FONT WEIGHT */
 	--font-weight-thin: 100;
 	--font-weight-extralight: 200;
@@ -326,5 +355,17 @@
 	:where(html) {
 		/* --error-500 at 24% opacity */
 		--ring-error: 4px solid #f044383d;
+	}
+}
+
+@media (min-width: 37.5em) {
+	:where(html) {
+		--page-margin: 2.5rem;
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(html) {
+		--page-margin: 3.75rem;
 	}
 }
