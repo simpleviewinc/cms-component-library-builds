@@ -1,0 +1,15 @@
+:where(.button-widget) {
+	display: flex;
+	inline-size: 100%;
+	max-inline-size: var(--width-text-with-margin);
+	padding-inline: var(--page-margin);
+	margin-inline: auto;
+}
+
+:where(.button-widget.align-center) {
+	justify-content: center;
+}
+
+:where(.button-widget.align-right) {
+	justify-content: end;
+}

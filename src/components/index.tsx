@@ -25,6 +25,9 @@ export * from './Bullet';
 export { default as Button } from './Button';
 export * from './Button';
 
+export { default as ButtonWidget } from './ButtonWidget';
+export * from './ButtonWidget';
+
 export { default as Card } from './Card';
 export * from './Card';
 
