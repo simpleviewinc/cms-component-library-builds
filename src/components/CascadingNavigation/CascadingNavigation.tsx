@@ -13,7 +13,7 @@ export type CascadingNavigationProps = {
 	 */
 	navList: NavListType;
 	/**
-	 * If this is set to `true`, the final three nav items' dropdown menus will be positioned left instead of right. This will have no effect if there are only three or fewer nav items.
+	 * If this is set to `true`, the final three nav items' dropdown menus at depth 2 or greater will be positioned left instead of right. This will have no effect if there are only three or fewer nav items.
 	 */
 	positionRightmostDropdownsOnLeft?: boolean;
 } & SVComponent &
@@ -93,14 +93,32 @@ const CascadingNavigation = forwardRef<
 						return (
 							<NavItem
 								key={item.data.id}
-								hideDropdownToggles
 								openDropdowns={openDropdowns}
 								toggleDropdownOpen={
 									handleToggleDropdown
 								}
 								setOpenDropdowns={setOpenDropdowns}
-								useDropdownIndicators
 								useDropdownHeightTransitions={false}
+								openIcon={{
+									name: 'angle-down',
+									appearance: 'solid',
+									iconSize: 'md',
+								}}
+								closeIcon={{
+									name: 'angle-up',
+									appearance: 'solid',
+									iconSize: 'md',
+								}}
+								openIconInsideDropdownMenus={{
+									name: 'angle-right',
+									appearance: 'solid',
+									iconSize: 'sm',
+								}}
+								closeIconInsideDropdownMenus={{
+									name: 'angle-right',
+									appearance: 'solid',
+									iconSize: 'sm',
+								}}
 								revealDropdownsOnHover
 								positionDropdownsLeft={positionLeft}
 								{...item}

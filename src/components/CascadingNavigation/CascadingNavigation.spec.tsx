@@ -1,11 +1,6 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import {
-	render,
-	screen,
-	waitFor,
-	fireEvent,
-} from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
@@ -66,28 +61,6 @@ describe('CascadingNavigation', () => {
 		const user = userEvent.setup();
 
 		await user.hover(navItem);
-		await waitFor(() => {
-			expect(dropdown).toBeVisible();
-		});
-	});
-
-	it('should reveal a dropdown on focus', async () => {
-		render(
-			<CascadingNavigation
-				navList={{
-					id: 'nav-tree-1',
-					items: navTree,
-				}}
-				data-testid='test-nav'
-			/>,
-		);
-		const nav = screen.getByTestId('test-nav');
-		const navLink = nav.querySelector(
-			'.nav-link',
-		) as HTMLAnchorElement;
-		const dropdown = nav.querySelector('.dropdown-menu');
-
-		fireEvent(navLink, new FocusEvent('focus'));
 		await waitFor(() => {
 			expect(dropdown).toBeVisible();
 		});

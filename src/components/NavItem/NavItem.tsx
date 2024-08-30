@@ -43,19 +43,15 @@ export type NavItemType = NavTreeType & {
 	 */
 	closeIcon?: NavItemIconType;
 	/**
-	 * Option to hide dropdown toggle buttons
+	 * Option to use a different "open" icon for dropdown toggle buttons inside dropdown menus
 	 */
-	hideDropdownToggles?: boolean;
+	openIconInsideDropdownMenus?: NavItemIconType;
 	/**
-	 * Option to use dropdown indicators instead of dropdown toggle buttons, the difference being that indicators are not button elements and are not clickable
+	 * Option to use a different "close" icon for dropdown toggle buttons inside dropdown menus
 	 */
-	useDropdownIndicators?: boolean;
+	closeIconInsideDropdownMenus?: NavItemIconType;
 	/**
-	 * Option to set the dropdown indicator icons
-	 */
-	dropdownIndicatorIcon?: NavItemIconType;
-	/**
-	 * Option to make dropdowns appear on hover
+	 * Option to make dropdown menus appear on hover
 	 */
 	revealDropdownsOnHover?: boolean;
 	/**
@@ -89,22 +85,17 @@ const NavItem = ({
 	setOpenDropdowns = () => {},
 	useDropdownHeightTransitions = true,
 	openIcon = {
-		name: 'plus-circle',
+		name: 'circle-plus',
 		appearance: 'solid',
 		iconSize: 'md',
 	},
 	closeIcon = {
-		name: 'minus-circle',
+		name: 'circle-minus',
 		appearance: 'regular',
 		iconSize: 'md',
 	},
-	hideDropdownToggles = false,
-	useDropdownIndicators = false,
-	dropdownIndicatorIcon = {
-		name: 'angle-right',
-		appearance: 'solid',
-		iconSize: 'sm',
-	},
+	openIconInsideDropdownMenus = undefined,
+	closeIconInsideDropdownMenus = undefined,
 	revealDropdownsOnHover = false,
 	positionDropdownsLeft = false,
 	target = undefined,
@@ -185,11 +176,11 @@ const NavItem = ({
 		cssModules: [styles],
 	});
 	const dropdownToggleClasses = getClasses({
-		classes: ['dropdown-toggle', dropdownOpen ? 'active' : ''],
-		cssModules: [styles],
-	});
-	const dropdownIndicatorClasses = getClasses({
-		classes: ['dropdown-indicator', dropdownOpen ? 'active' : ''],
+		classes: [
+			'dropdown-toggle',
+			`level-${depth}`,
+			dropdownOpen ? 'active' : '',
+		],
 		cssModules: [styles],
 	});
 
@@ -224,28 +215,6 @@ const NavItem = ({
 		if (!revealDropdownsOnHover) return;
 
 		toggleDropdownOpen([data.id], actualDepth);
-	}
-
-	function handleNavLinkFocus() {
-		if (dropdownOpen || !revealDropdownsOnHover) return;
-
-		if (actualDepth === 1) setOpenDropdowns([data.id]);
-		else {
-			setOpenDropdowns((cur) => {
-				if (cur === null) return [data.id];
-				return [...cur, data.id];
-			});
-		}
-	}
-
-	function handleNavLinkKeydown(event: React.KeyboardEvent) {
-		if (event.key === 'Escape' && dropdownOpen) {
-			event.preventDefault();
-			toggleDropdownOpen(
-				actualDepth === 1 ? thisAndAllDescendantIDs : [data.id],
-				actualDepth,
-			);
-		}
 	}
 
 	/*
@@ -314,51 +283,35 @@ const NavItem = ({
 							url: href,
 							target,
 						}}
-						onFocus={handleNavLinkFocus}
-						onKeyDown={handleNavLinkKeydown}
 					>
 						{data.title}
 					</Link>
 
-					{!!shownChildren?.length &&
-					useDropdownIndicators ? (
-						<span
-							className={dropdownIndicatorClasses}
-							aria-hidden='true'
+					{!!shownChildren?.length && (
+						<button
+							className={dropdownToggleClasses}
+							aria-label={`${
+								dropdownOpen ? 'close' : 'open'
+							} submenu`}
+							aria-haspopup='true'
+							aria-expanded={dropdownOpen}
+							aria-controls={`dropdown-${data.id}`}
+							onClick={handleToggleClick}
+							onKeyDown={handleToggleKeydown}
 						>
 							<Icon
-								{...dropdownIndicatorIcon}
+								className={`${styles['open-icon']} open-icon`}
+								{...openIcon}
 								widthType='inherit'
+								aria-hidden='true'
 							/>
-						</span>
-					) : (
-						!!shownChildren?.length &&
-						!hideDropdownToggles && (
-							<button
-								className={dropdownToggleClasses}
-								aria-label={`${
-									dropdownOpen ? 'close' : 'open'
-								} submenu`}
-								aria-haspopup='true'
-								aria-expanded={dropdownOpen}
-								aria-controls={`dropdown-${data.id}`}
-								onClick={handleToggleClick}
-								onKeyDown={handleToggleKeydown}
-							>
-								<Icon
-									className={`${styles['open-icon']} open-icon`}
-									{...openIcon}
-									widthType='inherit'
-									aria-hidden='true'
-								/>
-								<Icon
-									className={`${styles['close-icon']} close-icon`}
-									{...closeIcon}
-									widthType='inherit'
-									aria-hidden='true'
-								/>
-							</button>
-						)
+							<Icon
+								className={`${styles['close-icon']} close-icon`}
+								{...closeIcon}
+								widthType='inherit'
+								aria-hidden='true'
+							/>
+						</button>
 					)}
 				</div>
 
@@ -377,8 +330,14 @@ const NavItem = ({
 								return (
 									<NavItem
 										key={child.data.id}
-										openIcon={openIcon}
-										closeIcon={closeIcon}
+										openIcon={
+											openIconInsideDropdownMenus ||
+											openIcon
+										}
+										closeIcon={
+											closeIconInsideDropdownMenus ||
+											closeIcon
+										}
 										openDropdowns={openDropdowns}
 										toggleDropdownOpen={
 											toggleDropdownOpen
@@ -388,15 +347,6 @@ const NavItem = ({
 										}
 										useDropdownHeightTransitions={
 											useDropdownHeightTransitions
-										}
-										hideDropdownToggles={
-											hideDropdownToggles
-										}
-										useDropdownIndicators={
-											useDropdownIndicators
-										}
-										dropdownIndicatorIcon={
-											dropdownIndicatorIcon
 										}
 										revealDropdownsOnHover={
 											revealDropdownsOnHover

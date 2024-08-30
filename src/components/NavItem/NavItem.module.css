@@ -42,7 +42,7 @@
 	color: var(--gray-950);
 }
 
-:where(.dropdown-toggle, .dropdown-indicator) {
+:where(.dropdown-toggle) {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -59,14 +59,6 @@
 	color: var(--brand-600);
 	background: none;
 	border: none;
-}
-
-:where(.dropdown-indicator) {
-	color: var(--gray-500);
-}
-
-:where(.nav-item-control.level-1 .dropdown-indicator) {
-	display: none;
 }
 
 :where(.open-icon, .close-icon) {
