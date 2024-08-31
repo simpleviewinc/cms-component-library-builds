@@ -13,7 +13,7 @@ export type GuestCounterProps = {
 	/**
 	 * Maximum value of the counter
 	 */
-	max?: number;
+	maxValue?: number;
 	/**
 	 * Initial value of the counter
 	 */
@@ -30,7 +30,13 @@ export type GuestCounterProps = {
  */
 const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 	function GuestCounter(
-		{ max = 99, value = 0, onValueChange, className = '', ...args },
+		{
+			maxValue = 99,
+			value = 1,
+			onValueChange,
+			className = '',
+			...args
+		},
 		ref,
 	) {
 		const [popover, trigger, id] = usePopover<
@@ -89,7 +95,8 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							/>
 						</div>
 						<Counter
-							max={max}
+							minValue={1}
+							maxValue={maxValue}
 							value={value}
 							onValueChange={handleClick}
 						/>

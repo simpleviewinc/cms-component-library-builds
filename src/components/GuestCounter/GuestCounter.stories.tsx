@@ -19,6 +19,6 @@ const Template: StoryFn<typeof GuestCounter> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	value: 0,
-	max: 99,
+	value: 1,
+	maxValue: 99,
 };

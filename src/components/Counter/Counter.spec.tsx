@@ -8,6 +8,35 @@ import Counter from './Counter';
 expect.extend(toHaveNoViolations);
 
 describe('Counter', () => {
+	it('should set the minValue', () => {
+		render(
+			<Counter
+				minValue={1}
+				value={1}
+			/>,
+		);
+
+		const minusButton = screen.getByRole('button', {
+			name: 'Minus button',
+		});
+
+		expect(minusButton).toHaveAttribute('disabled');
+	});
+
+	it('should set the maxValue', () => {
+		render(
+			<Counter
+				maxValue={10}
+				value={10}
+			/>,
+		);
+
+		const plusButton = screen.getByRole('button', {
+			name: 'Plus button',
+		});
+		expect(plusButton).toHaveAttribute('disabled');
+	});
+
 	it('should trigger onValueChange callback when the input value is changed', async () => {
 		const cb = jest.fn();
 		const startValue = 10;

@@ -25,5 +25,6 @@ const Template: StoryFn<typeof Counter> = (args: CounterProps) => {
 export const Default = Template.bind({});
 Default.args = {
 	value: 4,
-	max: 15,
+	maxValue: 15,
+	minValue: 0,
 };

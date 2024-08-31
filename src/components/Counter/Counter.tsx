@@ -8,9 +8,13 @@ import styles from './Counter.module.css';
 
 export type CounterProps = {
 	/**
+	 * Minimum value of the counter
+	 */
+	minValue?: number;
+	/**
 	 * Maximum value of the counter
 	 */
-	max?: number;
+	maxValue?: number;
 	/**
 	 * Initial value of the counter
 	 */
@@ -28,8 +32,9 @@ export type CounterProps = {
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
 	function Counter(
 		{
-			max: maxProp = 99,
-			value: valueProp = 0,
+			minValue = 0,
+			maxValue: maxProp = 99,
+			value: valueProp = 1,
 			onValueChange,
 			className = '',
 			...args
@@ -90,9 +95,9 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						`Counter: Invalid number: ${valueProp}. value prop must be a number`,
 					);
 				}
-				value = 0;
+				value = minValue;
 			}
-			if (+valueProp < 0) {
+			if (+valueProp < minValue) {
 				if (
 					typeof process !== 'undefined' &&
 					process.env?.NODE_ENV !== 'production'
@@ -102,7 +107,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						`Counter: Invalid number: ${valueProp}. value prop must be more than 0`,
 					);
 				}
-				value = 0;
+				value = minValue;
 			} else if (+valueProp > max) {
 				if (
 					typeof process !== 'undefined' &&
@@ -122,8 +127,12 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		) {
 			const input = event.target as HTMLInputElement;
 
-			if (Number.isNaN(Number(input.value)) || +input.value < 0)
-				input.value = valueState.toString() || '0';
+			if (
+				Number.isNaN(Number(input.value)) ||
+				+input.value < minValue
+			)
+				input.value =
+					valueState.toString() || minValue.toString();
 			if (+input.value >= max) input.value = max.toString();
 			setValueState(input.value);
 			onValueChange?.(+input.value);
@@ -142,7 +151,8 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 				input.value === '' ||
 				Number.isNaN(Number(input.value))
 			) {
-				input.value = valueState.toString() || '0';
+				input.value =
+					valueState.toString() || minValue.toString();
 			}
 			onValueChange?.(+input.value);
 		}
@@ -173,7 +183,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 							setValueState((curr) => +curr - 1);
 							onValueChange?.(+valueState - 1);
 						}}
-						disabled={+valueState <= 0}
+						disabled={+valueState <= minValue}
 					/>
 					<TextInput
 						labelHidden
@@ -184,7 +194,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
 						type='number'
-						min='0'
+						min={minValue.toString()}
 						max={max.toString()}
 					/>
 					<Button
