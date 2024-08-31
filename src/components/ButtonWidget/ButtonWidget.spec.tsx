@@ -62,33 +62,6 @@ describe('ButtonWidget', () => {
 		expect(widget.classList.contains('align-right')).toBeTruthy();
 	});
 
-	it('should render custom icons', () => {
-		render(
-			<ButtonWidget
-				{...props}
-				startIcon={{
-					name: 'dinosaur',
-				}}
-				endIcon={{
-					name: 'magnifying-glass',
-				}}
-				data-testid='test-button-widget'
-			/>,
-		);
-		const widget = screen.getByTestId('test-button-widget');
-		const startIconIsCorrect =
-			widget
-				.querySelector(`.${styles['start-icon']} svg`)
-				?.getAttribute('data-icon') === 'dinosaur';
-		const endIconIsCorrect =
-			widget
-				.querySelector(`.${styles['end-icon']} svg`)
-				?.getAttribute('data-icon') === 'magnifying-glass';
-
-		expect(startIconIsCorrect).toBeTruthy();
-		expect(endIconIsCorrect).toBeTruthy();
-	});
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<ButtonWidget {...props} />);
 		const results = await axe(container);

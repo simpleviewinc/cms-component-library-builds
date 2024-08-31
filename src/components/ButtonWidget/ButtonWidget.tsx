@@ -3,7 +3,6 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link, { LinkProps } from '../Link';
-import Icon, { IconProps } from '../Icon';
 import styles from './ButtonWidget.module.css';
 
 export type ButtonWidgetProps = {
@@ -20,14 +19,6 @@ export type ButtonWidgetProps = {
 	 */
 	alignment?: 'left' | 'center' | 'right';
 	/**
-	 * Option to add an icon to the left of the button text
-	 */
-	startIcon?: IconProps;
-	/**
-	 * Option to add an icon to the right of the button text
-	 */
-	endIcon?: IconProps;
-	/**
 	 * Aria label attribute for screen readers
 	 */
 	'aria-label'?: string;
@@ -43,8 +34,6 @@ const ButtonWidget = forwardRef<HTMLDivElement, ButtonWidgetProps>(
 			link,
 			buttonText,
 			alignment = 'left',
-			startIcon = undefined,
-			endIcon = undefined,
 			className = '',
 			...otherProps
 		},
@@ -75,19 +64,7 @@ const ButtonWidget = forwardRef<HTMLDivElement, ButtonWidgetProps>(
 						{...link}
 						aria-label={ariaLabel}
 					>
-						{!!startIcon && (
-							<Icon
-								className={styles['start-icon']}
-								{...startIcon}
-							/>
-						)}
 						{buttonText}
-						{!!endIcon && (
-							<Icon
-								className={styles['end-icon']}
-								{...endIcon}
-							/>
-						)}
 					</Link>
 				</div>
 			</ErrorBoundary>
