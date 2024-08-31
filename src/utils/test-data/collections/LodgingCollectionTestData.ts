@@ -1,6 +1,6 @@
-import { LodgingCollectionType } from '../../../types/collections/LodgingCollectionType';
+import { ListingCollectionType } from '../../../types/collections/ListingCollectionType';
 
-const lodgingCollectionTestData: LodgingCollectionType[] = [
+const lodgingCollectionTestData: ListingCollectionType[] = [
 	{
 		_id: '66abedc8101dde8ca9a453e5',
 		recid: 44774,
@@ -10,7 +10,7 @@ const lodgingCollectionTestData: LodgingCollectionType[] = [
 			subcatid: 1870,
 			subcatname: 'Hotels',
 			catname: 'Hotels',
-			catid: 1571,
+			catid: 26, // changed this to match listingsCategoryMapping in ListingTestData.ts
 		},
 		region: {
 			id: 1,
@@ -334,7 +334,7 @@ const lodgingCollectionTestData: LodgingCollectionType[] = [
 			subcatid: 71,
 			subcatname: 'Luxury Resorts',
 			catname: 'Hotels',
-			catid: 1571,
+			catid: 26, // changed this to match listingsCategoryMapping in ListingTestData.ts
 		},
 		region: {
 			id: 83,
@@ -507,7 +507,7 @@ const lodgingCollectionTestData: LodgingCollectionType[] = [
 			subcatid: 1870,
 			subcatname: 'Hotels',
 			catname: 'Hotels',
-			catid: 1571,
+			catid: 26, // changed this to match listingsCategoryMapping in ListingTestData.ts
 		},
 		city: 'Liverpool',
 		acctid: 125475,
@@ -537,7 +537,7 @@ const lodgingCollectionTestData: LodgingCollectionType[] = [
 			subcatid: 1961,
 			subcatname: 'Resort \u0026 Spa',
 			catname: 'Hotels',
-			catid: 1571,
+			catid: 26, // changed this to match listingsCategoryMapping in ListingTestData.ts
 		},
 		region: {
 			id: 82,
@@ -678,7 +678,7 @@ const lodgingCollectionTestData: LodgingCollectionType[] = [
 			subcatid: 50,
 			subcatname: 'Guest Ranches',
 			catname: 'Hotels',
-			catid: 1571,
+			catid: 26, // changed this to match listingsCategoryMapping in ListingTestData.ts
 		},
 		amenities: [
 			{

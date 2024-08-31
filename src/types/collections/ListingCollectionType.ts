@@ -1,8 +1,16 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
-export type LodgingCollectionType = {
+import WidgetImageType from '../Widgets/ImageType';
+
+export type ListingCollectionType = {
+	[index: string]: any;
 	_id: string;
-	recid: number;
+	recid: number | string;
 	title: string;
+	isDTN?: boolean;
+	isdtn?: boolean;
+	icon?: any;
+	time_range?: string | number;
+	jrs_booking_id?: string | number;
 	primary_category?: {
 		primary?: boolean;
 		subcatid?: number;
@@ -15,6 +23,7 @@ export type LodgingCollectionType = {
 		title: string;
 	};
 	amenities?: {
+		icon?: any;
 		listid?: number;
 		tabshortname?: string;
 		amenitytabid?: number;
@@ -45,12 +54,7 @@ export type LodgingCollectionType = {
 	phone?: string;
 	asset?: {
 		type: 'image' | 'video';
-		resource: {
-			raw: {
-				resource_type: 'image' | 'video';
-				format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
-				public_id?: string;
-			};
-		};
+		resource: WidgetImageType['resource'];
 	};
+	booking?: any;
 };
