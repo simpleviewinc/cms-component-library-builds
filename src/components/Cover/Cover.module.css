@@ -3,6 +3,7 @@
 	--content-padding-block-bottom: 12px;
 	--content-padding-inline: 16px;
 	--details-gap: 2px;
+	--cover-image-aspect-ratio: 328 / 200;
 
 	position: relative;
 	width: 100%;
