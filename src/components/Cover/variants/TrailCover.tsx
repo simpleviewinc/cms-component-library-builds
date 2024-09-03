@@ -9,12 +9,7 @@ import styles from '../Cover.module.css';
 
 const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function TrailCover(
-		{
-			data,
-			heading = 2,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({

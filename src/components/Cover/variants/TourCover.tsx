@@ -9,12 +9,7 @@ import styles from '../Cover.module.css';
 
 const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function TourCover(
-		{
-			data,
-			heading = 2,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({

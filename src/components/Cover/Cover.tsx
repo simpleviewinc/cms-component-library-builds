@@ -58,11 +58,7 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'cover',
-			'slide',
-			...className.trim().split(' '),
-		],
+		classes: ['cover', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const dataType = getVariantType({

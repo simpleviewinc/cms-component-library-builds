@@ -12,12 +12,7 @@ const RestaurantCover = forwardRef<
 	HTMLElement,
 	CoverLayoutTemplateProps
 >(function RestaurantCover(
-	{
-		data,
-		heading = 2,
-		className = '',
-		...otherProps
-	},
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -35,7 +30,7 @@ const RestaurantCover = forwardRef<
 			className={classes}
 			{...otherProps}
 		>
-			{!!data.region && data.region.title &&
+			{!!data.region && data.region.title && (
 				<Text
 					as='p'
 					variant='textXs'
@@ -43,7 +38,7 @@ const RestaurantCover = forwardRef<
 				>
 					{data.region.title}
 				</Text>
-			}
+			)}
 			{!!data.rating && (
 				<Rating
 					rating={data.rating.rating}

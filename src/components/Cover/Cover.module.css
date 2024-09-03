@@ -152,7 +152,7 @@
 	:where(.cover.cover-event:hover :has(.venue:hover) .cover-title) {
 		text-decoration: none;
 	}
-	
+
 	:where(.cover:hover :global(.img-cont))::before {
 		opacity: 1;
 	}
@@ -181,9 +181,9 @@
 	}
 
 	:where(.cover .details) {
-			--content-padding-block-top: 16px;
-			--content-padding-block-bottom: 16px;
-			--content-padding-inline: 20px;
+		--content-padding-block-top: 16px;
+		--content-padding-block-bottom: 16px;
+		--content-padding-inline: 20px;
 	}
 
 	:where(.cover .details p),

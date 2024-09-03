@@ -9,12 +9,7 @@ import styles from '../Cover.module.css';
 
 const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function EventCover(
-		{
-			data,
-			heading = 2,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({

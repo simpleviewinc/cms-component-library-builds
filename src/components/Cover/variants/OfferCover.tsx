@@ -10,12 +10,7 @@ import { WrapLink } from '../../Link';
 
 const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function OfferCover(
-		{
-			data,
-			heading = 2,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
