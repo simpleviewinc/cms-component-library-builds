@@ -270,6 +270,33 @@ describe('Rating', () => {
 		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
 	});
 
+	it('should render one full icon when "rating" is set to 0.5 and "ratingType" is set to "tripAdvisor"', () => {
+		render(
+			<Rating
+				rating={0.5}
+				ratingType='tripAdvisor'
+				data-testid='test-rating'
+			/>,
+		);
+		const ratingElement = screen
+			.getByTestId('test-rating')
+			.querySelectorAll('.rating-icon svg');
+
+		expect(ratingElement.length).toBe(5);
+
+		expect(ratingElement[0]).toHaveAttribute('data-icon', 'circle'); // filled in
+		expect(ratingElement[1]).toHaveAttribute('data-icon', 'circle'); // empty
+		expect(ratingElement[2]).toHaveAttribute('data-icon', 'circle'); // empty
+		expect(ratingElement[3]).toHaveAttribute('data-icon', 'circle'); // empty
+		expect(ratingElement[4]).toHaveAttribute('data-icon', 'circle'); // empty
+
+		expect(ratingElement[0]).toHaveAttribute('data-prefix', 'fas'); // filled in - solid
+		expect(ratingElement[1]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+		expect(ratingElement[2]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+		expect(ratingElement[3]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Rating

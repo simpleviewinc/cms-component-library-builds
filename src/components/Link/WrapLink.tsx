@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import Link, { LinkAsset } from './Link';
 
@@ -16,12 +16,13 @@ export type WrapLinkProps = {
 /**
  * The `WrapLink` component takes an optional `link` property and, if it exists, renders an anchor (`<a>`) tag. Otherwise, it renders a `<span>` tag.
  */
-const WrapLink = ({
-	children,
-	link = undefined,
-	className = '',
-	...args
-}: WrapLinkProps) => {
+const WrapLink = forwardRef<
+	HTMLSpanElement | HTMLAnchorElement,
+	WrapLinkProps
+>(function WrapLink(
+	{ children, link = undefined, className = '', ...args },
+	ref,
+) {
 	const ariaLabel = args?.['aria-label'];
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
@@ -29,6 +30,7 @@ const WrapLink = ({
 	if (link) {
 		return (
 			<Link
+				ref={ref as React.ForwardedRef<HTMLAnchorElement>}
 				className={className}
 				variant='inherit'
 				to={link}
@@ -42,12 +44,13 @@ const WrapLink = ({
 
 	return (
 		<span
+			ref={ref as React.ForwardedRef<HTMLSpanElement>}
 			className={className}
 			{...sanitizedArgs}
 		>
 			{children}
 		</span>
 	);
-};
+});
 
 export default WrapLink;

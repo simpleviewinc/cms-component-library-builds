@@ -51,6 +51,7 @@ const Demo = ({
 				>
 					<h5>{`Click me, I'm a LightboxSlider`}</h5>
 					<Image
+						id={items[0].asset._id}
 						defaultSource={{
 							imageUrl: items[0].asset.thumbnail,
 						}}
@@ -123,6 +124,7 @@ StandardWithVideoDotsThumbnails.args = {
 				}}
 			>
 				<Image
+					id={item.asset._id}
 					sources={[
 						{
 							imageUrl:
@@ -158,6 +160,7 @@ StandardWithVideoDotsThumbnailsAndLessThanThreeSlides.args = {
 			}}
 		>
 			<Image
+				id={item.asset._id}
 				sources={[
 					{
 						imageUrl:

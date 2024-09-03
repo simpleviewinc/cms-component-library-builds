@@ -8,13 +8,7 @@ import styles from '../Tidbit.module.css';
 
 const TrailTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function TrailTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -36,7 +30,6 @@ const TrailTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				data={data}
 				heading={heading}
 				metaTextTitle={metaTextTitle}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

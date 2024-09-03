@@ -139,7 +139,7 @@ const CardLayoutTemplate = forwardRef<
 					<Text
 						className={styles['card-title']}
 						as={`h${heading}`}
-						variant='textXl'
+						variant='textMd'
 						weight='semibold'
 					>
 						<WrapLink
@@ -153,7 +153,9 @@ const CardLayoutTemplate = forwardRef<
 				</div>
 
 				<SlideMedia
+					className={styles['card-img-cont']}
 					asset={{
+						id: data.asset._id,
 						defaultSource: {
 							imageUrl: data.asset.thumbnail,
 						},

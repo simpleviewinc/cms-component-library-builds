@@ -4,18 +4,12 @@ import TidbitLayoutTemplate, {
 } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import DateRange from '../../DateRange';
-import styles from '../Tidbit.module.css';
 import { WrapLink } from '../../Link';
+import styles from '../Tidbit.module.css';
 
 const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 	function EventsTidbit(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -37,7 +31,10 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		if (data.venue) {
 			if (data.venue.url) {
 				metaTextBody = (
-					<WrapLink link={{ url: data.venue.url }}>
+					<WrapLink
+						link={{ url: data.venue.url }}
+						className={styles.venue}
+					>
 						{data.venue.title}
 					</WrapLink>
 				);
@@ -53,7 +50,6 @@ const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 				heading={heading}
 				metaTextTitle={metaTextTitle}
 				metaTextBody={metaTextBody}
-				sizeVariant={sizeVariant}
 				ref={ref}
 				{...otherProps}
 			/>

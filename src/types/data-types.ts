@@ -42,6 +42,7 @@ export type RatingType = {
 };
 
 export type AssetType = {
+	_id: string;
 	type: 'image' | 'video';
 	thumbnail: string;
 	videourl?: string;
@@ -129,4 +130,48 @@ export type DataType = {
 	media?: ImageType[];
 	booking?: BookingType;
 	amenities?: AmenitiesType[];
+	ctaLabel?: string;
+};
+
+export type SocialMediaLinkType = {
+	/**
+	 * Name of the social media site, e.g. "Facebook" or "Instagram"
+	 */
+	social_network: string;
+	/**
+	 * Unique ID
+	 */
+	id: string;
+	/**
+	 * Link to the social media site
+	 */
+	link: LinkAsset;
+	/**
+	 * Social media brand logo or icon
+	 */
+	icon: IconType;
+};
+
+export type NavItemResultType = {
+	label?: string;
+	name?: string;
+	id?: string;
+	title?: string;
+	href?: string;
+	folderHref?: string;
+	section?: string;
+	isSection?: boolean;
+	parent_id?: string;
+	new_window?: boolean;
+	sortorder?: number;
+};
+
+export type NavTreeType = {
+	data: NavItemResultType;
+	href?: string;
+	depth?: number;
+	section?: string;
+	target?: LinkAsset['target'];
+	isLazyLoaded?: boolean;
+	shownChildren?: NavTreeType[];
 };

@@ -58,6 +58,7 @@ ImageAsButton.args = {
 		<>
 			<h5>Click the text or the image to open popup.</h5>
 			<Image
+				id={mediaGallery.asset._id}
 				defaultSource={{
 					imageUrl: mediaGallery.asset.thumbnail,
 				}}

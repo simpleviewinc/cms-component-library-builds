@@ -9,7 +9,7 @@ const NavImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function NavImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -22,7 +22,7 @@ const NavImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
+			titleSize='displaySm'
 			ref={ref}
 			{...otherProps}
 		/>

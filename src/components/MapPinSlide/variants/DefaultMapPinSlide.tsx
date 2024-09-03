@@ -18,6 +18,7 @@ const DefaultMapPinSlide = forwardRef<
 		heading = 2,
 		defaultContent,
 		className = '',
+		showRating = false,
 		...otherProps
 	},
 	ref,
@@ -33,12 +34,13 @@ const DefaultMapPinSlide = forwardRef<
 	return (
 		<MapPinSlideLayoutTemplate
 			ref={ref}
+			className={classes}
 			data={data}
 			heading={heading}
+			showRating={showRating}
 			{...otherProps}
-			className={classes}
 		>
-			{defaultContent && (
+			{!!defaultContent && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
 						{defaultContent}

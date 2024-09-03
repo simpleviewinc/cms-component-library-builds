@@ -11,7 +11,7 @@ const RestaurantTidbit = forwardRef<
 	HTMLElement,
 	TidbitLayoutTemplateProps
 >(function RestaurantTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -30,6 +30,7 @@ const RestaurantTidbit = forwardRef<
 			}}
 		>
 			<Image
+				id='rating-image'
 				defaultSource={{
 					imageUrl: data.rating.image,
 				}}
@@ -45,7 +46,6 @@ const RestaurantTidbit = forwardRef<
 			heading={heading}
 			metaTextTitle={metaTextTitle}
 			metaTextBody={metaTextBody}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		/>

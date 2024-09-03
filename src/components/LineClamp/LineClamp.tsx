@@ -14,6 +14,8 @@ export type LineClampProps = {
 
 /**
  * A utility component to clamp the number of lines of text.
+ *
+ * The CSS variable `--line-clamp-max-line-override` can be used to override the number of lines of text that are shown.
  */
 const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 	function LineClamp(
@@ -30,7 +32,11 @@ const LineClamp = forwardRef<HTMLDivElement, LineClampProps>(
 				<div
 					ref={ref}
 					className={classes}
-					style={{ WebkitLineClamp: maxLine }}
+					style={
+						{
+							'--line-clamp-max-line': maxLine,
+						} as React.CSSProperties
+					}
 					{...props}
 				>
 					{children}

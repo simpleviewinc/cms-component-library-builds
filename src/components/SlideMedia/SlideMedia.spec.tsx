@@ -14,6 +14,7 @@ const link: LinkAsset = {
 };
 const ariaLabelContent = 'This is an aria-label';
 const asset = {
+	id: '1',
 	sources: [
 		{
 			imageUrl:
