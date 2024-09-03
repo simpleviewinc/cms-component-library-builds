@@ -12,7 +12,6 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 		{
 			data,
 			heading = 2,
-			sizeVariant = 'md',
 			className = '',
 			...otherProps
 		},
@@ -31,7 +30,6 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='sticker'
 				stickerTitle={data.region && data.region.title}
 				{...otherProps}
@@ -39,9 +37,7 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			>
 				{data.subcats && data.subcats[0] && (
 					<Text
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.subcats[0].title}

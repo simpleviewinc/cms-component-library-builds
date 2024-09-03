@@ -15,7 +15,6 @@ const RestaurantCover = forwardRef<
 	{
 		data,
 		heading = 2,
-		sizeVariant = 'md',
 		className = '',
 		...otherProps
 	},
@@ -31,23 +30,20 @@ const RestaurantCover = forwardRef<
 			ref={ref}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			stickerTitle={data.subcats && data.subcats[0].title}
 			stickerType='sticker'
 			className={classes}
 			{...otherProps}
 		>
-			{!!data.region &&
-				data.region.title &&
-				sizeVariant === 'md' && (
-					<Text
-						as='p'
-						variant='textXs'
-						weight='medium'
-					>
-						{data.region.title}
-					</Text>
-				)}
+			{!!data.region && data.region.title &&
+				<Text
+					as='p'
+					variant='textXs'
+					weight='medium'
+				>
+					{data.region.title}
+				</Text>
+			}
 			{!!data.rating && (
 				<Rating
 					rating={data.rating.rating}
@@ -58,8 +54,9 @@ const RestaurantCover = forwardRef<
 
 			{!!data.price && (
 				<PriceScale
+					className={styles['cover-price']}
 					level={data.price.value}
-					variant={sizeVariant === 'md' ? 'textXs' : 'textMd'}
+					variant='textXs'
 					weight='medium'
 				/>
 			)}

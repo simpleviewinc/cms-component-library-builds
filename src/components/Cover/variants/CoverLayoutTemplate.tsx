@@ -24,7 +24,6 @@ export type CoverLayoutTemplateProps = {
 		| 'viator'
 		| 'none';
 	stickerTitle?: string;
-	sizeVariant: 'md' | 'lg';
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -37,7 +36,6 @@ const CoverLayoutTemplate = forwardRef<
 		heading = 2,
 		stickerType,
 		stickerTitle,
-		sizeVariant,
 		className = '',
 		children,
 		...otherProps
@@ -94,12 +92,10 @@ const CoverLayoutTemplate = forwardRef<
 							  }
 							: undefined
 					}
-					favBtnPadding={sizeVariant === 'md' ? 20 : 32}
+					favBtnPadding={20}
 					link={data.link}
 					aria-label={data.title}
-					aspectRatio={
-						sizeVariant === 'md' ? [3, 2] : [580, 386]
-					}
+					aspectRatio={[328, 200]}
 				/>
 
 				<div className={styles.details}>
@@ -107,11 +103,7 @@ const CoverLayoutTemplate = forwardRef<
 						<Sticker
 							className={styles['cover-tag']}
 							colorVariant='brand'
-							size={
-								sizeVariant === 'md'
-									? 'small'
-									: 'medium'
-							}
+							size='small'
 							title={stickerTitle}
 						/>
 					)}
@@ -157,11 +149,7 @@ const CoverLayoutTemplate = forwardRef<
 					{stickerType === 'blog' && data.cats && (
 						<Text
 							className={styles['cover-header-tag']}
-							variant={
-								sizeVariant === 'md'
-									? 'textXs'
-									: 'textMd'
-							}
+							variant='textXs'
 							weight='medium'
 						>
 							{data.cats[0].title}
@@ -172,11 +160,7 @@ const CoverLayoutTemplate = forwardRef<
 						className={styles['cover-title']}
 						id={`${data._id}_title`}
 						as={`h${heading}`}
-						variant={
-							sizeVariant === 'md'
-								? 'textLg'
-								: 'displayXs'
-						}
+						variant='textLg'
 						weight='semibold'
 					>
 						{data.title}

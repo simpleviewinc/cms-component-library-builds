@@ -12,7 +12,6 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 		{
 			data,
 			heading = 2,
-			sizeVariant,
 			className = '',
 			...otherProps
 		},
@@ -28,7 +27,6 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='sticker'
 				stickerTitle={data.subcats && data.subcats[0].title}
 				{...otherProps}
@@ -37,9 +35,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{!!data.region && (
 					<Text
 						as='p'
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.region.title}
@@ -49,17 +45,13 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						<Icon
 							name='clock'
 							appearance='regular'
-							iconSize={
-								sizeVariant === 'md' ? 'sm' : 'md'
-							}
+							iconSize='sm'
 							widthType='fixed'
 						/>
 						{data.time_range}

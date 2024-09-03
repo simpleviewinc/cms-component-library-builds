@@ -12,7 +12,6 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 		{
 			data,
 			heading = 2,
-			sizeVariant,
 			className = '',
 			...otherProps
 		},
@@ -28,7 +27,6 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='difficulty'
 				stickerTitle={data.difficulty}
 				{...otherProps}
@@ -36,9 +34,7 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			>
 				{!!data.region && (
 					<Text
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.region.title}
@@ -49,21 +45,13 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						<Icon
 							name='person-hiking'
-							iconSize={
-								sizeVariant === 'md' ? 'sm' : 'md'
-							}
-							widthType={
-								sizeVariant === 'md'
-									? 'fixed'
-									: 'inherit'
-							}
+							iconSize='sm'
+							widthType='fixed'
 						/>
 						{data.distance}
 					</Text>

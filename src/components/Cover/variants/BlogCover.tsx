@@ -10,7 +10,6 @@ const BlogCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 		{
 			data,
 			heading = 2,
-			sizeVariant,
 			className = '',
 			...otherProps
 		},
@@ -26,7 +25,6 @@ const BlogCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='blog'
 				stickerTitle={data.cats && data.cats[0].title}
 				{...otherProps}

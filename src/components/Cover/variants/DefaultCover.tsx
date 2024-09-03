@@ -17,7 +17,6 @@ const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
 	function DefaultCover(
 		{
 			data,
-			sizeVariant = 'md',
 			photoCredit = false,
 			hidePhotoCreditIcon = false,
 			heading = 2,
@@ -36,20 +35,15 @@ const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				{...otherProps}
 				className={classes}
 			>
 				{!!data.description?.trim().length && (
-					<LineClamp maxLine={sizeVariant === 'md' ? 2 : 3}>
+					<LineClamp maxLine={2}>
 						<Text
 							className={styles.description}
 							as='p'
-							variant={
-								sizeVariant === 'md'
-									? 'bodyXs'
-									: 'bodyMd'
-							}
+							variant='bodyXs'
 							weight='medium'
 						>
 							{data.description}

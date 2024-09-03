@@ -13,7 +13,6 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 		{
 			data,
 			heading = 2,
-			sizeVariant,
 			className = '',
 			...otherProps
 		},
@@ -29,7 +28,6 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='none'
 				{...otherProps}
 				className={classes}
@@ -44,11 +42,7 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					>
 						<Text
 							className={styles['listing-title']}
-							variant={
-								sizeVariant === 'md'
-									? 'textXs'
-									: 'textMd'
-							}
+							variant='textXs'
 							weight='medium'
 						>
 							{data.listings[0].title}
@@ -57,9 +51,7 @@ const OfferCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				)}
 				{(!!data.startDate || !!data.endDate) && (
 					<Text
-						variant={
-							sizeVariant === 'md' ? 'textXs' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						<OfferDateValid
