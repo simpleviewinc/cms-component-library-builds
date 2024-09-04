@@ -62,7 +62,6 @@ const CustomTemplate: StoryFn<typeof ButtonComponent> = (
 			<ul>
 				<li>--custom-btn-font-family</li>
 				<li>--custom-btn-icon-gap</li>
-				<li>--custom-btn-icon-gap</li>
 				<li>--custom-btn-border-radius</li>
 				<li>--custom-btn-text-decoration</li>
 				<li>--custom-btn-border-width</li>
