@@ -3,7 +3,7 @@
 /*===========================================*/
 
 :where(.cascading-nav) {
-	--padding-vertical: var(--padding-vertical-override, 28px);
+	--padding-vertical: var(--padding-vertical-override, 27px);
 	--padding-horizontal: var(--padding-horizontal-override, 40px);
 	--top-level-gap: var(--top-level-gap-override, 24px);
 	--dropdown-padding-vertical: var(
@@ -153,7 +153,7 @@
 /*===================================*/
 
 :where(.cascading-nav.secondary) {
-	--padding-vertical: var(--padding-vertical-override, 16px);
+	--padding-vertical: var(--padding-vertical-override, 15.5px);
 }
 
 :where(.cascading-nav.secondary :global(.nav-link)),
