@@ -473,7 +473,10 @@
 }
 
 :where(.btn.custom, .link.custom) {
-	--font-family: var(--custom-btn-font-family, var(--font-brand-body));
+	--font-family: var(
+		--custom-btn-font-family,
+		var(--font-brand-body)
+	);
 	--icon-gap: var(--custom-btn-icon-gap, 4px);
 	--border-radius: var(--custom-btn-border-radius);
 	--text-decoration: var(--custom-btn-text-decoration);

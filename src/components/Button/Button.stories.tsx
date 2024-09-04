@@ -89,12 +89,12 @@ const CustomTemplate: StoryFn<typeof ButtonComponent> = (
 				<li>--custom-btn-line-height</li>
 				<li>--custom-btn-font-weight</li>
 				<li>
-					--custom-btn-icon-color // this will change both icon
-					colors
+					--custom-btn-icon-color // this will change both
+					icon colors
 				</li>
 				<li>
-					--custom-btn-start-icon-color // this will change only
-					the start icon color
+					--custom-btn-start-icon-color // this will change
+					only the start icon color
 				</li>
 				<li>
 					--custom-btn-end-icon-color // this will change only
