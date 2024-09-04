@@ -78,11 +78,19 @@
 	color: var(--gray-950);
 }
 
+:where(.cascading-nav :global(.nav-link)):visited {
+	color: var(--gray-950);
+}
+
 :where(.cascading-nav :global(.nav-link.level-1)) {
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-size-text-lg);
 	line-height: var(--font-lineheight-text-lg);
 	letter-spacing: var(--font-letterspacing-text-lg);
+	color: var(--base-white);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)):visited {
 	color: var(--base-white);
 }
 
