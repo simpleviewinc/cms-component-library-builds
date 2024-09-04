@@ -66,7 +66,7 @@ export type ButtonProps = {
  * - `--unstyled-inline-padding` and `--unstyled-block-padding` sets the button padding.
  *
  * See the `Unstyled Button` story for the full list of CSS variables.
-*/
+ */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	function Button(
 		{
@@ -82,7 +82,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		},
 		ref,
 	) {
-		const variantClass = variant === 'unstyled' ? 'unstyled' : LinkButtonStyleVariants[variant];
+		const variantClass =
+			variant === 'unstyled'
+				? 'unstyled'
+				: LinkButtonStyleVariants[variant];
 		let linkColor = '';
 		if (variant === 'linkGray') {
 			linkColor = 'gray';

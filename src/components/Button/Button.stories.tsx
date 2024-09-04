@@ -88,9 +88,18 @@ const UnstyledTemplate: StoryFn<typeof ButtonComponent> = (
 				<li>--unstyled-font-size</li>
 				<li>--unstyled-line-height</li>
 				<li>--unstyled-font-weight</li>
-				<li>--unstyled-icon-color  // this will change both icon colors</li>
-				<li>--unstyled-start-icon-color  // this will change only the start icon color</li>
-				<li>--unstyled-end-icon-color  // this will change only the end icon color</li>
+				<li>
+					--unstyled-icon-color // this will change both icon
+					colors
+				</li>
+				<li>
+					--unstyled-start-icon-color // this will change only
+					the start icon color
+				</li>
+				<li>
+					--unstyled-end-icon-color // this will change only
+					the end icon color
+				</li>
 			</ul>
 		</>
 	);

@@ -517,11 +517,17 @@
 }
 :where(.btn.unstyled .start-icon),
 :where(.link.unstyled .start-icon) {
-	--icon-color-override: var(--unstyled-start-icon-color, var(--unstyled-icon-color, var(--text-color)));
+	--icon-color-override: var(
+		--unstyled-start-icon-color,
+		var(--unstyled-icon-color, var(--text-color))
+	);
 }
 :where(.btn.unstyled .end-icon),
 :where(.link.unstyled .start-icon) {
-	--icon-color-override: var(--unstyled-end-icon-color, var(--unstyled-icon-color, var(--text-color)));
+	--icon-color-override: var(
+		--unstyled-end-icon-color,
+		var(--unstyled-icon-color, var(--text-color))
+	);
 }
 
 @media (hover: hover) {

@@ -24,9 +24,10 @@ describe('Button', () => {
 
 	// test that checks that the variant prop is applied
 	it('should apply the variant prop', () => {
-		const variants = Object.keys(
-			LinkButtonStyleVariants,
-		) as (keyof typeof LinkButtonStyleVariants | 'unstyled')[];
+		const variants = Object.keys(LinkButtonStyleVariants) as (
+			| keyof typeof LinkButtonStyleVariants
+			| 'unstyled'
+		)[];
 		variants.push('unstyled');
 		// Act
 		render(
@@ -48,7 +49,9 @@ describe('Button', () => {
 			if (variant === 'unstyled') {
 				expect(btn).toHaveClass(variant);
 			} else {
-				expect(btn).toHaveClass(LinkButtonStyleVariants[variant]);
+				expect(btn).toHaveClass(
+					LinkButtonStyleVariants[variant],
+				);
 			}
 		});
 	});
