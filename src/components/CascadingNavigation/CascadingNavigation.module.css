@@ -3,7 +3,7 @@
 /*===========================================*/
 
 :where(.cascading-nav) {
-	--padding-vertical: var(--padding-vertical-override, 26px);
+	--padding-vertical: var(--padding-vertical-override, 28px);
 	--padding-horizontal: var(--padding-horizontal-override, 40px);
 	--top-level-gap: var(--top-level-gap-override, 24px);
 	--dropdown-padding-vertical: var(
