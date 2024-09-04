@@ -42,7 +42,7 @@ IconButton.args = {
 	label: 'This is a label',
 };
 
-const UnstyledTemplate: StoryFn<typeof ButtonComponent> = (
+const CustomTemplate: StoryFn<typeof ButtonComponent> = (
 	args: ButtonProps,
 ) => {
 	return (
@@ -50,7 +50,7 @@ const UnstyledTemplate: StoryFn<typeof ButtonComponent> = (
 			<ButtonComponent {...args} />
 			<p style={{ marginTop: '1rem' }}>
 				Full list of CSS variables for styling the{' '}
-				<code>unstyled</code> variant.
+				<code>custom</code> variant.
 			</p>
 			<p>
 				Note: If using icons, the icon size(s) can be adjusted
@@ -60,44 +60,44 @@ const UnstyledTemplate: StoryFn<typeof ButtonComponent> = (
 				the button size.
 			</p>
 			<ul>
-				<li>--unstyled-font-family</li>
-				<li>--unstyled-icon-gap</li>
-				<li>--unstyled-icon-gap</li>
-				<li>--unstyled-border-radius</li>
-				<li>--unstyled-text-decoration</li>
-				<li>--unstyled-border-width</li>
-				<li>--unstyled-text-color</li>
-				<li>--unstyled-text-color-hover</li>
-				<li>--unstyled-text-color-disabled</li>
-				<li>--unstyled-text-color-active</li>
-				<li>--unstyled-bg-color</li>
-				<li>--unstyled-bg-color-hover</li>
-				<li>--unstyled-bg-color-disabled</li>
-				<li>--unstyled-bg-color-active</li>
-				<li>--unstyled-border-color</li>
-				<li>--unstyled-border-focus</li>
-				<li>--unstyled-border-hover</li>
-				<li>--unstyled-border-disabled</li>
-				<li>--unstyled-border-active</li>
-				<li>--unstyled-focus</li>
-				<li>--unstyled-box-shadow</li>
-				<li>--unstyled-inline-padding</li>
-				<li>--unstyled-block-padding</li>
-				<li>--unstyled-align-items</li>
-				<li>--unstyled-margin</li>
-				<li>--unstyled-font-size</li>
-				<li>--unstyled-line-height</li>
-				<li>--unstyled-font-weight</li>
+				<li>--custom-btn-font-family</li>
+				<li>--custom-btn-icon-gap</li>
+				<li>--custom-btn-icon-gap</li>
+				<li>--custom-btn-border-radius</li>
+				<li>--custom-btn-text-decoration</li>
+				<li>--custom-btn-border-width</li>
+				<li>--custom-btn-text-color</li>
+				<li>--custom-btn-text-color-hover</li>
+				<li>--custom-btn-text-color-disabled</li>
+				<li>--custom-btn-text-color-active</li>
+				<li>--custom-btn-bg-color</li>
+				<li>--custom-btn-bg-color-hover</li>
+				<li>--custom-btn-bg-color-disabled</li>
+				<li>--custom-btn-bg-color-active</li>
+				<li>--custom-btn-border-color</li>
+				<li>--custom-btn-border-focus</li>
+				<li>--custom-btn-border-hover</li>
+				<li>--custom-btn-border-disabled</li>
+				<li>--custom-btn-border-active</li>
+				<li>--custom-btn-focus</li>
+				<li>--custom-btn-box-shadow</li>
+				<li>--custom-btn-inline-padding</li>
+				<li>--custom-btn-block-padding</li>
+				<li>--custom-btn-align-items</li>
+				<li>--custom-btn-margin</li>
+				<li>--custom-btn-font-size</li>
+				<li>--custom-btn-line-height</li>
+				<li>--custom-btn-font-weight</li>
 				<li>
-					--unstyled-icon-color // this will change both icon
+					--custom-btn-icon-color // this will change both icon
 					colors
 				</li>
 				<li>
-					--unstyled-start-icon-color // this will change only
+					--custom-btn-start-icon-color // this will change only
 					the start icon color
 				</li>
 				<li>
-					--unstyled-end-icon-color // this will change only
+					--custom-btn-end-icon-color // this will change only
 					the end icon color
 				</li>
 			</ul>
@@ -105,10 +105,10 @@ const UnstyledTemplate: StoryFn<typeof ButtonComponent> = (
 	);
 };
 
-export const UnstyledButton = UnstyledTemplate.bind({});
-UnstyledButton.args = {
+export const CustomButton = CustomTemplate.bind({});
+CustomButton.args = {
 	size: 'small',
-	variant: 'unstyled',
+	variant: 'custom',
 	startIcon: {
 		name: 'home',
 		appearance: 'solid',
@@ -119,5 +119,5 @@ UnstyledButton.args = {
 	},
 	buttonType: 'button',
 	label: 'This is a label',
-	children: 'Unstyled Button',
+	children: 'Custom Button',
 };

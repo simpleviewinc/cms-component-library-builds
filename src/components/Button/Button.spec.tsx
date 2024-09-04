@@ -26,9 +26,9 @@ describe('Button', () => {
 	it('should apply the variant prop', () => {
 		const variants = Object.keys(LinkButtonStyleVariants) as (
 			| keyof typeof LinkButtonStyleVariants
-			| 'unstyled'
+			| 'custom'
 		)[];
-		variants.push('unstyled');
+		variants.push('custom');
 		// Act
 		render(
 			<>
@@ -46,7 +46,7 @@ describe('Button', () => {
 
 		variants.forEach((variant) => {
 			const btn = screen.getByTestId(variant);
-			if (variant === 'unstyled') {
+			if (variant === 'custom') {
 				expect(btn).toHaveClass(variant);
 			} else {
 				expect(btn).toHaveClass(

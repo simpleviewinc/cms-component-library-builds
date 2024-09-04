@@ -34,7 +34,7 @@ export type ButtonProps = {
 	 *
 	 * `inherit` - This variant will inherit all the styles of its parent.
 	 */
-	variant?: keyof typeof LinkButtonStyleVariants | 'unstyled';
+	variant?: keyof typeof LinkButtonStyleVariants | 'custom';
 	/**
 	 * Font Awesome icon to be used as the start icon.
 	 */
@@ -59,13 +59,13 @@ export type ButtonProps = {
  *
  * The `startIcon` and `endIcon` properties accept a `name` and `appearance`, see [Font Awesome](https://fontawesome.com/v6/search) for all available icons.
  *
- * The following sampling of CSS variables can used to with the `unstyled` variant for custom styling:
- * - `--unstyled-text-color` sets the color of the button text.
- * - `--unstyled-bg-color` sets the color of the button background.
- * - `--unstyled-font-size` sets the font size of the button text.
- * - `--unstyled-inline-padding` and `--unstyled-block-padding` sets the button padding.
+ * The following sampling of CSS variables can used to with the `custom` variant for custom styling:
+ * - `--custom-btn-text-color` sets the color of the button text.
+ * - `--custom-btn-bg-color` sets the color of the button background.
+ * - `--custom-btn-font-size` sets the font size of the button text.
+ * - `--custom-btn-inline-padding` and `--custom-block-padding` sets the button padding.
  *
- * See the `Unstyled Button` story for the full list of CSS variables.
+ * See the `Custom Button` story for the full list of CSS variables.
  */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	function Button(
@@ -83,8 +83,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		ref,
 	) {
 		const variantClass =
-			variant === 'unstyled'
-				? 'unstyled'
+			variant === 'custom'
+				? 'custom'
 				: LinkButtonStyleVariants[variant];
 		let linkColor = '';
 		if (variant === 'linkGray') {
