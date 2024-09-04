@@ -4,7 +4,7 @@
 	justify-content: center;
 	vertical-align: middle;
 	contain: content;
-	color: inherit;
+	color: var(--icon-color-override, inherit);
 	text-decoration: none;
 	font-size: var(
 		--icon-font-size-override,

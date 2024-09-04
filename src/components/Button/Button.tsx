@@ -34,7 +34,7 @@ export type ButtonProps = {
 	 *
 	 * `inherit` - This variant will inherit all the styles of its parent.
 	 */
-	variant?: keyof typeof LinkButtonStyleVariants;
+	variant?: keyof typeof LinkButtonStyleVariants | 'unstyled';
 	/**
 	 * Font Awesome icon to be used as the start icon.
 	 */
@@ -58,7 +58,15 @@ export type ButtonProps = {
  * The button component is used to trigger an action or event where the primary intention is not navigation.
  *
  * The `startIcon` and `endIcon` properties accept a `name` and `appearance`, see [Font Awesome](https://fontawesome.com/v6/search) for all available icons.
- */
+ *
+ * The following sampling of CSS variables can used to with the `unstyled` variant for custom styling:
+ * - `--unstyled-text-color` sets the color of the button text.
+ * - `--unstyled-bg-color` sets the color of the button background.
+ * - `--unstyled-font-size` sets the font size of the button text.
+ * - `--unstyled-inline-padding` and `--unstyled-block-padding` sets the button padding.
+ *
+ * See the `Unstyled Button` story for the full list of CSS variables.
+*/
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	function Button(
 		{
@@ -74,7 +82,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		},
 		ref,
 	) {
-		const variantClass = LinkButtonStyleVariants[variant];
+		const variantClass = variant === 'unstyled' ? 'unstyled' : LinkButtonStyleVariants[variant];
 		let linkColor = '';
 		if (variant === 'linkGray') {
 			linkColor = 'gray';
@@ -117,7 +125,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				>
 					{startIcon && (
 						<Icon
-							className={styles.icon}
+							className={`${styles.icon} ${styles['start-icon']}`}
 							name={startIcon.name}
 							appearance={startIcon.appearance}
 							widthType={
@@ -131,7 +139,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
-							className={styles.icon}
+							className={`${styles.icon} ${styles['end-icon']}`}
 							name={endIcon.name}
 							appearance={endIcon.appearance}
 							widthType={
