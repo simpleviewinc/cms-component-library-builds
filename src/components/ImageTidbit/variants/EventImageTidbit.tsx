@@ -18,6 +18,13 @@ const EventImageTidbit = forwardRef<
 		classes: ['event', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
+	const category = (() => {
+		if (data.primary_cat) return data.primary_cat;
+		if (data.cat) return data.cat;
+		if (data.cats?.length) return data.cats[0];
+		if (data.subcats?.length) return data.subcats[0];
+		return null;
+	})();
 
 	return (
 		<ImageTidbitLayoutTemplate
@@ -49,13 +56,13 @@ const EventImageTidbit = forwardRef<
 				</WrapLink>
 			)}
 
-			{!!data.cat?.title && (
+			{!!category && (
 				<Text
 					className={`${styles['meta-text']} ${styles.cat}`}
 					variant='textSm'
 					weight='medium'
 				>
-					{data.cat.title}
+					{category.title}
 				</Text>
 			)}
 		</ImageTidbitLayoutTemplate>
