@@ -7,8 +7,8 @@ import { Text } from '../../Text';
 import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
 import { ListingType } from '../../../types/LEO/ListingType';
-import styles from '../LEOSlide.module.css';
 import trailStyles from './TrailSlide.module.css';
+import styles from '../LEOSlide.module.css';
 
 const TrailSlide = forwardRef<
 	HTMLDivElement,

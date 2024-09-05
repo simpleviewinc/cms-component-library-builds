@@ -9,13 +9,7 @@ import styles from '../Cover.module.css';
 
 const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function EventCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -35,7 +29,6 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='date'
 				stickerTitle={
 					data.nextDate && `${new Date(data.nextDate)}`
@@ -53,11 +46,7 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					>
 						<Text
 							className={styles.venue}
-							variant={
-								sizeVariant === 'sm'
-									? 'textSm'
-									: 'textMd'
-							}
+							variant='textXs'
 							weight='medium'
 						>
 							{data.venue.title}

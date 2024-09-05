@@ -12,7 +12,7 @@
 	justify-content: center;
 	padding: 0;
 	border-radius: var(--radius-full);
-	background-color: rgba(255, 255, 255, 0.85);
+	background-color: var(--base-white);
 	box-shadow: var(--shadow-xs);
 	backdrop-filter: var(--backdrop-blur-md);
 	color: var(--gray-950);
@@ -41,7 +41,7 @@
 		.carousel-arrows button[disabled],
 		.carousel-arrows button[aria-disabled='true']
 	) {
-	background-color: rgba(255, 255, 255, 0.4);
+	background-color: rgba(255, 255, 255, 0.5);
 	pointer-events: none;
 	cursor: default;
 }
@@ -50,11 +50,59 @@
 		.carousel-arrows button[disabled] svg,
 		.carousel-arrows button[aria-disabled='true'] svg
 	) {
-	color: rgba(255, 255, 255, 0.4);
+	color: var(--base-black);
+	opacity: 0.4;
+}
+
+:where(.carousel-arrows.primary button):focus-visible {
+	outline-color: rgb(158, 119, 237, 0.24);
+}
+
+/* outline */
+:where(.carousel-arrows.outline button) {
+	border: 1px solid var(--gray-300);
+}
+
+:where(
+		.carousel-arrows.outline button[disabled],
+		.carousel-arrows.outline button[aria-disabled='true']
+	) {
+	color: var(--gray-50);
+	border: 1px solid var(--gray-200);
+}
+
+:where(
+		.carousel-arrows.outline button[disabled] svg,
+		.casoursel-arrows.outline button[aria-disabled='true'] svg
+	) {
+	color: var(--gray-300);
+	opacity: 1;
+}
+
+/* transparent */
+:where(.carousel-arrows.transparent button) {
+	background-color: rgb(255, 255, 255, 0.15);
+	color: var(--base-white);
+}
+
+:where(.carousel-arrows.transparent button):focus-visible {
+	outline: var(--ring-white);
+}
+
+:where(
+		.carousel-arrows.transparent button[disabled] svg,
+		.casoursel-arrows.transparent button[aria-disabled='true'] svg
+	) {
+	color: var(--base-white);
+	opacity: 0.4;
 }
 
 @media (hover: hover) {
 	:where(.carousel-arrows button:not([disabled]):hover) {
 		background-color: var(--base-white);
+	}
+
+	:where(.carousel-arrows.transparent button):hover {
+		background-color: rgb(255, 255, 255, 0.25);
 	}
 }
