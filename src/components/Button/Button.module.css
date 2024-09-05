@@ -7,7 +7,7 @@
 	--border-width: 1px;
 
 	display: inline-flex;
-	gap: var(--icon-gap);
+	gap: var(--icon-gap-override, var(--icon-gap));
 	align-items: center;
 	margin: 0;
 	padding-inline: var(--inline-padding);
@@ -40,6 +40,10 @@
 	align-items: center;
 	width: var(--icon-btn-size);
 	height: var(--icon-btn-size);
+}
+
+:where(.btn):has(:global(.icon)) {
+	text-align: left;
 }
 
 :where(.btn > span, .link > span) {

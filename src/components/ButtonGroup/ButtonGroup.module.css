@@ -1,0 +1,57 @@
+:where(.button-group) {
+	--button-group-gap: 86px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+	max-width: 100%;
+	background-color: var(--brand-600);
+	border-radius: var(--radius-md);
+	padding: 0;
+	position: relative;
+}
+
+:where(.button-group) > button {
+	--icon-gap-override: var(--space-2);
+
+	position: relative;
+	justify-content: center;
+	padding-block: var(--space-3);
+	font-weight: var(--font-weight-semibold);
+	color: var(--base-white);
+	background-color: transparent;
+	border: none;
+	border-radius: unset;
+	box-shadow: none;
+}
+
+:where(.button-group) > button:focus-visible {
+	outline: none;
+}
+
+:where(.button-group) > button:focus-visible span {
+	text-decoration: underline;
+}
+
+:where(.button-group) > button:focus-visible .icon {
+	display: none;
+}
+
+:where(.button-group) > button:disabled {
+	opacity: 0.4;
+}
+
+:where(.button-group) > button:not(:last-child):after {
+	position: absolute;
+	inset: var(--space-2) 0 var(--space-2) auto;
+	translate: -50% 0;
+	display: block;
+	width: 1px;
+	content: '';
+	background-color: var(--brand-500);
+	pointer-events: none;
+}
+
+@media (hover: hover) {
+	:where(.button-group) > button {
+		border: none;
+	}
+}
