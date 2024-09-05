@@ -108,18 +108,20 @@ describe('Cover', () => {
 		const hasTitle = cover.textContent?.includes(
 			testData.event.title,
 		);
-		const hasLocation = cover.textContent?.includes(
-			testData.event.venue!.title,
-		);
+		const hasLocation =
+			testData.event.venue &&
+			cover.textContent?.includes(testData.event.venue.title);
 		const hasDateBlock = !!cover.querySelector('.date-sticker');
-		const hasDateRange = !!cover.querySelector('.date-range');
+		const hasCategory =
+			testData.event.cat &&
+			cover.textContent?.includes(testData.event.cat.title);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
 		expect(hasDateBlock).toBeTruthy();
-		expect(hasDateRange).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 	});
 
 	it('renders tour data', () => {

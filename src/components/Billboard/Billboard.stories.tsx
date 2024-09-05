@@ -19,12 +19,41 @@ Classic.args = {
 	variant: 'classic',
 	photoCredit: testData.slide.credit,
 };
+Classic.argTypes = {
+	hideDescription: {
+		table: {
+			disable: true,
+		},
+	},
+};
 
 export const Slim = Template.bind({});
 Slim.args = {
 	data: testData.slide,
 	variant: 'slim',
 	photoCredit: testData.slide.credit,
+};
+Slim.argTypes = {
+	hideDescription: {
+		table: {
+			disable: true,
+		},
+	},
+	hideSubtitle: {
+		table: {
+			disable: true,
+		},
+	},
+	hideButtonLink: {
+		table: {
+			disable: true,
+		},
+	},
+	buttonText: {
+		table: {
+			disable: true,
+		},
+	},
 };
 
 export const Video = Template.bind({});
@@ -57,6 +86,60 @@ Carousel.args = {
 	variant: 'carousel',
 	photoCredit: testData.slide.credit,
 };
+Carousel.argTypes = {
+	hideDescription: {
+		table: {
+			disable: true,
+		},
+	},
+	photoCredit: {
+		table: {
+			disable: true,
+		},
+	},
+};
+
+export const Mosaic = Template.bind({});
+Mosaic.args = {
+	data: [
+		testData.slide,
+		testData.blog,
+		{
+			...testData.accommodation,
+			isDTN: false,
+		},
+		testData.offer,
+		testData.event,
+	],
+	variant: 'mosaic',
+};
+Mosaic.argTypes = {
+	hideDescription: {
+		table: {
+			disable: true,
+		},
+	},
+	hideButtonLink: {
+		table: {
+			disable: true,
+		},
+	},
+	photoCredit: {
+		table: {
+			disable: true,
+		},
+	},
+	hidePhotoCreditIcon: {
+		table: {
+			disable: true,
+		},
+	},
+	buttonText: {
+		table: {
+			disable: true,
+		},
+	},
+};
 
 export const Sponsored = Template.bind({});
 Sponsored.args = {
@@ -66,4 +149,16 @@ Sponsored.args = {
 	},
 	variant: 'classic',
 	photoCredit: testData.slide.credit,
+};
+Sponsored.argTypes = {
+	hideDescription: {
+		table: {
+			disable: true,
+		},
+	},
+	hideButtonLink: {
+		table: {
+			disable: true,
+		},
+	},
 };
