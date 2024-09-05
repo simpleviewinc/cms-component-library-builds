@@ -1,5 +1,8 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../utils/test-data/LEO/ListingTestData';
 import Map, { MapProviders, type MapProps } from './Map';
 import RatePin from '../RatePin';
 
@@ -73,35 +76,9 @@ const mapMakerLabels = {
 export const GoogleMaps = Template.bind({});
 GoogleMaps.args = {
 	provider: MapProviders.google,
-	defaultSelectedPOI: '1',
-	pois: [
-		{
-			id: '1',
-			title: 'Simpleview',
-			description: 'Simpleview HQ',
-			link: {
-				url: 'https://simpleviewinc.com',
-				target: '_blank',
-			},
-			loc: {
-				lat: 32.369251,
-				long: -110.967392,
-			},
-		},
-		{
-			id: '2',
-			title: 'Visit Tucson',
-			description: 'Visit Tucson Administation Office',
-			link: {
-				url: 'https://www.visittucson.org',
-				target: '_blank',
-			},
-			loc: {
-				lat: 32.22276,
-				long: -110.97297,
-			},
-		},
-	],
+	defaultSelectedPOI: listingData[0].recid,
+	pois: [listingData[0], listingData[1]],
+	listingsCategoryMap: listingsCategoryMapping,
 };
 GoogleMaps.parameters = {
 	layout: 'fullscreen',
