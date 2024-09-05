@@ -187,7 +187,6 @@
 		--content-padding-inline: 20px;
 	}
 
-	:where(.cover .details p),
 	:where(.cover .details .description) {
 		font-size: var(--font-size-body-sm);
 		line-height: var(--font-lineheight-body-sm);
