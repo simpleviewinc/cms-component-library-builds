@@ -1,14 +1,8 @@
-import { LinkAsset } from '../Link';
+import { ListingType } from '../../types/LEO/ListingType';
 
 export type Coordinates = {
 	lat: number;
 	long: number;
 };
 
-export type POI = {
-	id: string;
-	loc: Coordinates;
-	title?: string;
-	description?: string;
-	link?: LinkAsset;
-};
+export type POI = ListingType;

@@ -121,17 +121,13 @@ const CarouselBillboard = forwardRef<
 								titleID={
 									index === 0 ? titleID : undefined
 								}
-								heading={index === 0 ? heading : 2}
+								heading={heading}
 								photoCredit={item.credit}
 								hidePhotoCreditIcon={
 									hidePhotoCreditIcon
 								}
 								hideButtonLink={hideButtonLink}
-								buttonText={
-									item.ctaLabel
-										? item.ctaLabel
-										: buttonText
-								}
+								buttonText={buttonText || item.ctaLabel}
 								hideSubtitle={hideSubtitle}
 								variant='carousel'
 							/>

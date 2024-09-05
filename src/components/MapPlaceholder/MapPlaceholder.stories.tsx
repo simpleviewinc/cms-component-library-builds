@@ -4,6 +4,7 @@ import MapPlaceholderComponent, {
 	type MapPlaceholderProps,
 } from './MapPlaceholder';
 import Map, { MapProviders } from '../Map/Map';
+import { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
 
 export default {
 	title: 'Widgets/Map/Placeholder',
@@ -16,7 +17,10 @@ const Template: StoryFn<typeof MapPlaceholderComponent> = (
 	return (
 		<div style={{ maxWidth: 626 }}>
 			<MapPlaceholderComponent {...args}>
-				<Map provider={MapProviders.google} />
+				<Map
+					listingsCategoryMap={listingsCategoryMapping}
+					provider={MapProviders.google}
+				/>
 			</MapPlaceholderComponent>
 		</div>
 	);
