@@ -482,6 +482,7 @@ export const blog: DataType = {
 	publishDate: '2023-02-13T21:00:41.525Z',
 	teaser: "I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
 	icon: 'hands-asl-interpreting',
+	ctaLabel: 'Read More',
 };
 
 export const trail: DataType = {
@@ -576,6 +577,7 @@ export const navItem: DataType = {
 			'https://images.unsplash.com/photo-1470565931308-9bdbacb80c60?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2976&q=80',
 	},
 	icon: 'wand-magic-sparkles',
+	ctaLabel: 'See more now!',
 };
 
 export const video: DataType = {
@@ -596,6 +598,7 @@ export const video: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
+	credit: 'Atiba Jefferson',
 	icon: 'router',
 };
 
@@ -618,6 +621,7 @@ export const slide: DataType = {
 	},
 	icon: 'sprinkler',
 	subtitle: 'Subtitle',
+	ctaLabel: 'CTA Label',
 };
 
 export const mediaGallery: DataType = {
@@ -809,7 +813,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 		},
 	},
 	{
-		social_network: 'x',
+		social_network: 'twitter-x',
 		id: 'x-test-123',
 		link: {
 			url: 'https://www.x.com/',

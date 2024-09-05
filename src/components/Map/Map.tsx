@@ -4,6 +4,7 @@ import Icon, { IconProps } from '../Icon';
 import type { POI, Coordinates } from './types';
 import GoogleMapProvider from './GoogleMapProvider';
 import MapMarkerDefaultSVG from './MapMarkerDefaultSVG';
+import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import ErrorBoundary from '../ErrorBoundary';
 
 export enum MapProviders {
@@ -40,11 +41,11 @@ export type MapProps = {
 	/**
 	 * Defaults to `(id) => {}`. This function runs whenever a POI is selected on the map. The id of the POI should be passed to this function in the arguments.
 	 */
-	onPOISelectHandler?: (_id: string) => void;
+	onPOISelectHandler?: (_id: POI['recid']) => void;
 	/**
 	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
 	 */
-	defaultSelectedPOI?: POI['id'];
+	defaultSelectedPOI?: POI['recid'];
 	/**
 	 *  Either an object with required `name` key and optional `appearance` key for FontAwesome icons (see `Icon` component), or a React element for SVG or custom icons.
 	 */
@@ -61,6 +62,10 @@ export type MapProps = {
 	 * Option to set the height of the map container
 	 */
 	height?: string;
+  /**
+	 * An object with category IDs grouped into macro-categories.
+	 */
+	listingsCategoryMap: ListingCategoryMap;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -73,6 +78,7 @@ export type MapProps = {
  * - `--info-window-pointer-size`: The size of the pointer arrow on the top of the info window. [`10px`]
  * - `--map-width-override`: The width of the map container [`100%`]
  * - `--map-height-override`: The height of the map container [`100svh`]
+ * - `--info-window-offset`: The gap between the POI marker icon and the info window. [`10px`]
  */
 
 const Map: React.FC<MapProps> = ({
@@ -81,9 +87,10 @@ const Map: React.FC<MapProps> = ({
 	centerPoint,
 	zoom,
 	onPanHandler = () => {},
-	onPOISelectHandler = (_id: string) => {},
+	onPOISelectHandler = (_id: POI['recid']) => {},
 	defaultSelectedPOI = '',
 	apiKey = '',
+	listingsCategoryMap,
 	markerIcon,
 	width = '100%',
 	height = '100svh',
@@ -134,7 +141,7 @@ const Map: React.FC<MapProps> = ({
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
 					defaultSelectedPOI={
-						typeof defaultSelectedPOI === 'string'
+						typeof defaultSelectedPOI === 'number'
 							? defaultSelectedPOI
 							: undefined
 					}
@@ -142,6 +149,7 @@ const Map: React.FC<MapProps> = ({
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 					width={width}
 					height={height}
+					listingsCategoryMap={listingsCategoryMap}
 				/>
 			);
 	}

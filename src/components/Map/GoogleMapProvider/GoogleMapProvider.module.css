@@ -1,4 +1,5 @@
 :where(.container) {
+  position: relative;
 	width: var(--map-width-override, var(--map-width, 100%));
 	height: var(--map-height-override, var(--map-height, 100svh));
 }

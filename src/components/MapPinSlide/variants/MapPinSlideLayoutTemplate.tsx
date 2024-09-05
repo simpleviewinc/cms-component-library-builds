@@ -4,15 +4,15 @@ import {
 	SVComponentWithChildren,
 	HeadingType,
 } from '../../../types/shared';
-import { Text } from '../../Text';
-import { DataType } from '../../../types/data-types';
 import SlideMedia from '../../SlideMedia';
+import { Text } from '../../Text';
 import Rating from '../../Rating';
 import { WrapLink } from '../../Link';
+import { ListingType } from '../../../types/LEO/ListingType';
 import styles from '../MapPinSlide.module.css';
 
 export type MapPinSlideLayoutTemplateProps = {
-	data: DataType;
+	data: ListingType;
 	heading?: HeadingType;
 	showRating?: boolean;
 } & SVComponentWithChildren &
@@ -25,7 +25,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 	{
 		data,
 		heading = 2,
-		showRating,
+		showRating = true,
 		className = '',
 		children,
 		...otherProps
@@ -39,6 +39,19 @@ const MapPinSlideLayoutTemplate = forwardRef<
 		],
 		cssModules: [styles],
 	});
+	const rating = (() => {
+		if (data.tripadvisor?.rating)
+			return {
+				rating: data.tripadvisor.rating,
+				ratingLink: data.tripadvisor.taurl,
+			};
+		if (data.yelp?.rating)
+			return {
+				rating: data.yelp.rating,
+				ratingLink: data.yelp.url,
+			};
+		return null;
+	})();
 
 	return (
 		<div
@@ -49,7 +62,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 		>
 			<div className={styles.details}>
 				<WrapLink
-					link={data.link}
+					link={data.url ? { url: data.url } : undefined}
 					className={styles['wrap-link']}
 				>
 					<Text
@@ -63,26 +76,37 @@ const MapPinSlideLayoutTemplate = forwardRef<
 					</Text>
 				</WrapLink>
 				{children}
-				{showRating && data.rating && (
+				{showRating && !!rating && (
 					<Rating
 						className={styles.rating}
-						rating={data.rating.rating}
-						ratingLink={data.rating.link}
+						{...rating}
 					/>
 				)}
 			</div>
-			<SlideMedia
-				asset={{
-					id: data.asset._id,
-					defaultSource: {
-						imageUrl: data.asset.thumbnail,
-					},
-					altText: data.asset.altText,
-				}}
-				type={data.asset.type}
-				aria-label={data.title}
-				aspectRatio={[1, 1]}
-			/>
+
+			{!!data.media?.length &&
+				!!(
+					data.media[0]?.mediathumburl ||
+					data.media[0]?.mediaurl ||
+					data.primary_image_url
+				) && (
+					<SlideMedia
+						asset={{
+							id: String(data.media[0].mediaid),
+							defaultSource: {
+								imageUrl: (data.media[0]
+									?.mediathumburl ||
+									data.media[0]?.mediaurl ||
+									data.primary_image_url) as string,
+							},
+							altText:
+								data.media[0]?.medianame ||
+								`${data.title}`,
+						}}
+						type='image'
+						aspectRatio={[1, 1]}
+					/>
+				)}
 		</div>
 	);
 });

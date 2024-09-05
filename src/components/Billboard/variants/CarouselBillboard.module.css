@@ -1,0 +1,59 @@
+:where(.billboard .billboard-slider) {
+	max-width: none;
+	padding: 0;
+	margin: 0;
+}
+
+:where(.billboard .arrow-buttons) {
+	position: absolute;
+	inset: 50% 14px auto 14px;
+	z-index: var(--layer-1);
+	translate: 0 -50%;
+	display: none;
+	justify-content: space-between;
+	width: auto;
+}
+
+:where(.billboard .arrow-buttons button) {
+	aspect-ratio: 1;
+	height: auto;
+}
+
+:where(.billboard .dots) {
+	position: absolute;
+	inset: auto 12px 12px;
+	z-index: var(--layer-1);
+	align-items: center;
+	width: auto;
+	pointer-events: none;
+}
+
+:where(.billboard .dots [role='button']) {
+	pointer-events: all;
+}
+
+:where(.billboard) :global(.swiper-slide) {
+	height: auto;
+	overflow: hidden;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard .arrow-buttons) {
+		display: flex;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard .arrow-buttons) {
+		right: 18px;
+		left: 18px;
+	}
+
+	:where(.billboard .arrow-buttons button) {
+		width: 44px;
+	}
+
+	:where(.billboard .dots) {
+		inset: auto 28px 28px;
+	}
+}

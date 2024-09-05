@@ -8,8 +8,8 @@ import AmenityLabel from '../../AmenityLabel';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import slideStyles from '../LEOSlide.module.css';
-import styles from './LodgingSlide.module.css';
 import { ListingType } from '../../../types/LEO/ListingType';
+import styles from './LodgingSlide.module.css';
 
 const LodgingSlide = forwardRef<
 	HTMLDivElement,

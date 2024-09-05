@@ -50,10 +50,18 @@ describe('Attraction LEO Slide', () => {
 		const hasRegion =
 			listingData[0].region &&
 			slide.textContent?.includes(listingData[0].region);
+		const category =
+			listingData[0].primary_category ||
+			listingData[0].categories?.[0] ||
+			null;
+		const hasCategory =
+			category?.subcatname &&
+			slide.textContent?.includes(category.subcatname);
 		const hasRating = !!slide.querySelector(`.${styles.rating}`);
 
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 		expect(hasRating).toBeTruthy();
 	});
 

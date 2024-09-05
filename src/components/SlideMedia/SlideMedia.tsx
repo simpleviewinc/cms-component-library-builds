@@ -1,4 +1,4 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useState, useId } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponent } from '../../types/shared';
 import Image, { ImageType } from '../Image';
@@ -75,6 +75,8 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		},
 		ref,
 	) {
+		const id = useId();
+		const actualID = `slide-media-${id}`;
 		const classes = getClasses({
 			classes: ['img-cont', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -82,6 +84,56 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 		const [lightBoxOpen, setLightBoxOpen] = useState<
 			boolean | boolean[]
 		>(false);
+		const sourcesWithDimensions = (() => {
+			const filteredSources = asset.sources?.filter(
+				(src) =>
+					src.minScreenWidth !== undefined &&
+					src.width !== undefined &&
+					src.height !== undefined,
+			);
+			const returnArray: ImageType['sources'] = [];
+
+			if (!filteredSources?.length) return returnArray;
+
+			filteredSources.forEach((fs) => {
+				if (
+					!returnArray.some(
+						(ra) => ra.minScreenWidth === fs.minScreenWidth,
+					)
+				)
+					returnArray.push(fs);
+			});
+
+			return returnArray;
+		})().sort((a, b) => {
+			const screenWidthA = a.minScreenWidth
+				? parseInt(a.minScreenWidth, 10)
+				: 0;
+			const screenWidthB = b.minScreenWidth
+				? parseInt(b.minScreenWidth, 10)
+				: 0;
+
+			if (screenWidthA < screenWidthB) return -1;
+			if (screenWidthA > screenWidthB) return 1;
+			return 0;
+		});
+		const aspectRatioStyles = (() => {
+			const selector = `:where(.${
+				styles['img-cont']
+			}#${actualID.replaceAll(':', '\\:')})`;
+			let string = `${selector} { --aspect-ratio: ${aspectRatio[0]} / ${aspectRatio[1]} }`;
+
+			if (sourcesWithDimensions.length) {
+				string += sourcesWithDimensions
+					.map(
+						(src) =>
+							`@media (min-width: ${src.minScreenWidth}) { ${selector} { --aspect-ratio: ${src.width} / ${src.height}; } }`,
+					)
+					.join('');
+			}
+
+			return string;
+		})();
 
 		const ariaLabel = otherProps?.['aria-label'];
 		const sanitizedArgs = { ...otherProps };
@@ -101,15 +153,17 @@ const SlideMedia = forwardRef<HTMLDivElement, SlideMediaProps>(
 
 		return (
 			<ErrorBoundary name='Slide Media'>
+				<style>{aspectRatioStyles}</style>
 				<div
 					className={classes}
 					style={
 						{
-							'--aspect-ratio': `${aspectRatio[0]} / ${aspectRatio[1]}`,
 							'--image-padding': `${favBtnPadding}px`,
+							...otherProps.style,
 						} as React.CSSProperties
 					}
 					ref={ref}
+					id={actualID}
 					{...sanitizedArgs}
 				>
 					<WrapLink

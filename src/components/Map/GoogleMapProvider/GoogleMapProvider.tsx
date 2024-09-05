@@ -1,8 +1,8 @@
 import React from 'react';
 import GoogleMap from 'google-map-react';
-
 import Marker from './GoogleMapMarker';
 import type { POI, Coordinates } from '../types';
+import { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
 import styles from './GoogleMapProvider.module.css';
 
 export type GoogleMapProps = {
@@ -25,11 +25,11 @@ export type GoogleMapProps = {
 	/**
 	 * Defaults to `(id) => {}`. This function runs whenever a POI is selected on the map. The id of the POI should be passed to this function in the arguments.
 	 */
-	onPOISelectHandler?: (_id: string) => void;
+	onPOISelectHandler?: (_id: POI['recid']) => void;
 	/**
 	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
 	 */
-	defaultSelectedPOI?: POI['id'];
+	defaultSelectedPOI?: POI['recid'];
 	/**
 	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
 	 */
@@ -46,6 +46,11 @@ export type GoogleMapProps = {
 	 * Option to set the height of the map container
 	 */
 	height?: string;
+  /**
+	 * An object with category IDs grouped into macro-categories.
+	 */
+	listingsCategoryMap: ListingCategoryMap;
+
 } & React.HTMLAttributes<HTMLElement>;
 
 const GoogleMapProvider: React.FC<GoogleMapProps> = ({
@@ -56,22 +61,24 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	pois = [],
 	markerIcon,
 	onPOISelectHandler = () => {},
+	listingsCategoryMap,
 	defaultSelectedPOI,
 	width = '100%',
 	height = '100svh',
 	...otherProps
 }) => {
 	const [selectedPOI, setSelectedPOI] = React.useState<
-		POI['id'] | undefined
+		POI['recid'] | undefined
 	>(defaultSelectedPOI);
 
 	const validatedPOIs = pois.filter((poi) => {
 		if (
-			!!poi.loc &&
-			poi.loc.lat >= -90 &&
-			poi.loc.lat <= 90 &&
-			poi.loc.long >= -180 &&
-			poi.loc.long <= 180
+			!!poi.latitude &&
+			!!poi.longitude &&
+			poi.latitude >= -90 &&
+			poi.latitude <= 90 &&
+			poi.longitude >= -180 &&
+			poi.longitude <= 180
 		) {
 			// has a location and valid lat & long
 			return true;
@@ -84,7 +91,7 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 		const bounds = new maps.LatLngBounds();
 
 		validatedPOIs.forEach((poi: POI) => {
-			bounds.extend(new maps.LatLng(poi.loc.lat, poi.loc.long));
+			bounds.extend(new maps.LatLng(poi.latitude, poi.longitude));
 		});
 		return bounds;
 	}
@@ -138,17 +145,15 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 			>
 				{validatedPOIs.map((poi) => (
 					<Marker
-						key={poi.id}
-						id={poi.id}
-						lat={poi.loc.lat}
-						lng={poi.loc.long}
-						title={poi.title || ''}
-						description={poi.description || ''}
-						link={poi.link}
+						key={poi.recid}
+						lat={poi.latitude || 0}
+						lng={poi.longitude || 0}
+						data={poi}
 						icon={markerIcon}
 						handler={onPOISelectHandler}
 						selectedPOI={selectedPOI}
 						setSelectedPOI={setSelectedPOI}
+						listingsCategoryMap={listingsCategoryMap}
 					/>
 				))}
 			</GoogleMap>

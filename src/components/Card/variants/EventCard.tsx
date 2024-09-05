@@ -4,7 +4,6 @@ import { Text } from '../../Text';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
-import DateRange from '../../DateRange';
 import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
 
@@ -17,8 +16,13 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 			classes: ['card-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.venue || !!data.startDate || !!data.endDate;
+		const category = (() => {
+			if (data.primary_cat) return data.primary_cat;
+			if (data.cat) return data.cat;
+			if (data.cats?.length) return data.cats[0];
+			if (data.subcats?.length) return data.subcats[0];
+			return null;
+		})();
 
 		return (
 			<CardLayoutTemplate
@@ -29,39 +33,33 @@ const EventCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 				{...otherProps}
 				className={classes}
 			>
-				{hasDetailList && (
-					<>
-						{!!data.venue && (
-							<WrapLink
-								className={styles['venue-wrapper']}
-								link={
-									data.venue.url
-										? { url: data.venue.url }
-										: undefined
-								}
-							>
-								<Text
-									className={styles.venue}
-									variant='textXs'
-									weight='medium'
-								>
-									{data.venue.title}
-								</Text>
-							</WrapLink>
-						)}
-						{(!!data.startDate || !!data.endDate) && (
-							<Text
-								className={styles['date-range']}
-								variant='textXs'
-								weight='medium'
-							>
-								<DateRange
-									startDate={data.startDate}
-									endDate={data.endDate}
-								/>
-							</Text>
-						)}
-					</>
+				{!!data.venue && (
+					<WrapLink
+						className={styles['venue-wrapper']}
+						link={
+							data.venue.url
+								? { url: data.venue.url }
+								: undefined
+						}
+					>
+						<Text
+							className={styles.venue}
+							variant='textXs'
+							weight='medium'
+						>
+							{data.venue.title}
+						</Text>
+					</WrapLink>
+				)}
+
+				{!!category && (
+					<Text
+						className={styles.cat}
+						variant='textXs'
+						weight='medium'
+					>
+						{category.title}
+					</Text>
 				)}
 			</CardLayoutTemplate>
 		);
