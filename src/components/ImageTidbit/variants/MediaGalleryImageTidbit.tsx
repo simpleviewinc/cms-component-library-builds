@@ -5,13 +5,14 @@ import ImageTidbitLayoutTemplate, {
 import LineClamp from '../../LineClamp';
 import Icon from '../../Icon';
 import { getClasses } from '../../../lib/componentLib';
+import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
 
 const MediaGalleryImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function DefaultTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -27,7 +28,6 @@ const MediaGalleryImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
@@ -44,18 +44,26 @@ const MediaGalleryImageTidbit = forwardRef<
 							className={styles['mg-camera-icon']}
 							name='camera'
 							appearance='regular'
-							iconSize={sizeVariant}
-							widthType='fixed'
+							iconSize='sm'
+							widthType='inherit'
 						/>
-						{data.albumCount}
+						<Text
+							variant='textSm'
+							as='span'
+						>
+							{data.albumCount}
+						</Text>
 					</div>
 				</>
 			)}
 			{data.description && (
 				<LineClamp maxLine={2}>
-					<p className={styles.description}>
+					<Text
+						className={styles.description}
+						variant='bodySm'
+					>
 						{data.description}
-					</p>
+					</Text>
 				</LineClamp>
 			)}
 		</ImageTidbitLayoutTemplate>

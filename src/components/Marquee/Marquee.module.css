@@ -9,12 +9,12 @@
 	position: relative;
 	display: grid;
 	gap: 4px;
-	overflow: hidden;
+	inline-size: 100%;
 }
 
 /*----- variant 1 -----*/
 :where(.variant1) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant1 > *) {
@@ -31,7 +31,7 @@
 		aspect-ratio: unset;
 	}
 	:where(.variant1) {
-		grid-template-columns: 2fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 		grid-template-rows: auto;
 	}
 	:where(.variant1 > :nth-child(1), .variant1 > :nth-child(4n + 1)) {
@@ -45,7 +45,7 @@
 
 /*----- variant 2 -----*/
 :where(.variant2) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant2 > *) {
@@ -63,8 +63,11 @@
 
 @container (min-width: 50em) {
 	:where(.variant2) {
-		grid-template-columns: 2fr 1fr 1fr;
-		grid-template-rows: 1fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(
+				0,
+				1fr
+			);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.variant2 > :nth-child(4n)) {
@@ -79,7 +82,7 @@
 
 /*----- variant 3 -----*/
 :where(.variant3) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: auto;
 }
 
@@ -98,8 +101,11 @@
 
 @container (min-width: 50em) {
 	:where(.variant3) {
-		grid-template-columns: 2fr 1fr 1fr;
-		grid-template-rows: 1fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(
+				0,
+				1fr
+			);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.variant3 > :nth-child(1), .variant3 > :nth-child(4n + 1)) {
@@ -113,7 +119,7 @@
 
 /*----- variant 4 -----*/
 :where(.variant4) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant4 > *) {
@@ -127,8 +133,11 @@
 
 @container (min-width: 50em) {
 	:where(.variant4) {
-		grid-template-columns: 1fr 1fr 1fr;
-		grid-template-rows: 2fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(
+				0,
+				1fr
+			);
+		grid-template-rows: minmax(0, 2fr) minmax(0, 1fr);
 	}
 
 	:where(.variant4 > :nth-child(1), .variant4 > :nth-child(4n + 1)) {
@@ -139,7 +148,7 @@
 
 /*----- variant 5 -----*/
 :where(.variant5) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant5 > *) {
@@ -153,8 +162,8 @@
 
 @container (min-width: 50em) {
 	:where(.variant5) {
-		grid-template-columns: 2fr 1fr;
-		grid-template-rows: 1fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.variant5 > :nth-child(1), .variant5 > :nth-child(3n + 1)) {
@@ -164,7 +173,7 @@
 
 /*----- variant 6 -----*/
 :where(.variant6) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant6 > *) {
@@ -178,8 +187,11 @@
 
 @container (min-width: 50em) {
 	:where(.variant6) {
-		grid-template-columns: 1fr 2fr 1fr;
-		grid-template-rows: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(
+				0,
+				1fr
+			);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.variant6 > :nth-child(2), .variant6 > :nth-child(5n + 2)) {
@@ -190,7 +202,7 @@
 
 /*----- variant 7 -----*/
 :where(.variant7) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant7 > *) {
@@ -200,13 +212,13 @@
 
 @container (min-width: 50em) {
 	:where(.variant7) {
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	}
 }
 
 /*----- variant 8 -----*/
 :where(.variant8) {
-	grid-template-columns: 1fr;
+	grid-template-columns: minmax(0, 1fr);
 }
 
 :where(.variant8 > *) {
@@ -220,11 +232,280 @@
 
 @container (min-width: 50em) {
 	:where(.variant8) {
-		grid-template-columns: 2fr 1fr 1fr;
-		grid-template-rows: 1fr 1fr;
+		grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(
+				0,
+				1fr
+			);
+		grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.variant8 > :nth-child(1), .variant8 > :nth-child(5n + 1)) {
 		grid-row: span 2;
+	}
+}
+
+/*----- billboard 1 -----*/
+:where(.billboard1) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.billboard1 > *) {
+	aspect-ratio: 39/35;
+	inline-size: 100%;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard1 > *) {
+		aspect-ratio: 834/414;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard1 > *) {
+		aspect-ratio: 1512/750;
+	}
+}
+
+/*----- billboard 2 -----*/
+:where(.billboard2) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.billboard2 > *) {
+	aspect-ratio: 39/35;
+	inline-size: 100%;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard2) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:where(.billboard2 > *) {
+		aspect-ratio: 415/373;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard2 > *) {
+		aspect-ratio: 754/750;
+	}
+}
+
+/*----- billboard 3 -----*/
+:where(.billboard3) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.billboard3 > *) {
+	inline-size: 100%;
+}
+
+:where(.billboard3 > *:nth-child(3n - 2)) {
+	aspect-ratio: 39/35;
+}
+
+:where(
+		.billboard3 > *:nth-child(3n - 1),
+		.billboard3 > *:nth-child(3n)
+	) {
+	aspect-ratio: 390/225;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard3) {
+		grid-template:
+			'slide1 slide2' auto
+			'slide1 slide3' auto / minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	:where(.billboard3 > *) {
+		width: 100%;
+		height: 100%;
+	}
+
+	:where(.billboard3 > *:nth-child(3n - 2)) {
+		grid-area: slide1;
+		aspect-ratio: 829/966;
+	}
+
+	:where(
+			.billboard3 > *:nth-child(3n - 1),
+			.billboard3 > *:nth-child(3n)
+		) {
+		aspect-ratio: 829/479;
+	}
+
+	:where(.billboard3 > *:nth-child(3n - 1)) {
+		grid-area: slide2;
+	}
+
+	:where(.billboard3 > *:nth-child(3n)) {
+		grid-area: slide3;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard3 > *:nth-child(3n - 2)) {
+		aspect-ratio: 754/750;
+	}
+
+	:where(
+			.billboard3 > *:nth-child(3n - 1),
+			.billboard3 > *:nth-child(3n)
+		) {
+		aspect-ratio: 754/373;
+	}
+}
+
+/*----- billboard 4 -----*/
+:where(.billboard4) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.billboard4 > *) {
+	inline-size: 100%;
+}
+
+:where(.billboard4 > *:nth-child(4n - 3)) {
+	aspect-ratio: 39/35;
+}
+
+:where(
+		.billboard4 > *:nth-child(4n - 2),
+		.billboard4 > *:nth-child(4n - 1),
+		.billboard4 > *:nth-child(4n)
+	) {
+	aspect-ratio: 390/225;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard4) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	:where(.billboard4 > *) {
+		width: 100%;
+		height: 100%;
+	}
+
+	:where(
+			.billboard4 > *:nth-child(4n - 3),
+			.billboard4 > *:nth-child(4n - 2),
+			.billboard4 > *:nth-child(4n - 1),
+			.billboard4 > *:nth-child(4n)
+		) {
+		aspect-ratio: 829/479;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard4) {
+		grid-template:
+			'slide1 slide2 slide2' auto
+			'slide1 slide3 slide4' auto / 42.99% minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	:where(.billboard4 > *:nth-child(4n - 3)) {
+		grid-area: slide1;
+		aspect-ratio: 65/75;
+	}
+
+	:where(.billboard4 > *:nth-child(4n - 2)) {
+		grid-area: slide2;
+		aspect-ratio: 858/430;
+	}
+
+	:where(
+			.billboard4 > *:nth-child(4n - 1),
+			.billboard4 > *:nth-child(4n)
+		) {
+		aspect-ratio: 427/316;
+	}
+
+	:where(.billboard4 > *:nth-child(4n - 1)) {
+		grid-area: slide3;
+	}
+
+	:where(.billboard4 > *:nth-child(4n)) {
+		grid-area: slide4;
+	}
+}
+
+/*----- billboard 5 -----*/
+:where(.billboard5) {
+	grid-template-areas: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.billboard5 > *) {
+	inline-size: 100%;
+	aspect-ratio: 390/225;
+}
+
+:where(.billboard5 > *:nth-child(5n - 4)) {
+	aspect-ratio: 39/35;
+}
+
+@container (min-width: 37.5em) {
+	:where(.billboard5) {
+		grid-template:
+			'slide1 slide3' auto
+			'slide1 slide4' auto
+			'slide2 slide4' auto
+			'slide2 slide5' auto / minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	:where(.billboard5 > *) {
+		aspect-ratio: 829/450;
+		width: 100%;
+		height: 100%;
+	}
+
+	:where(
+			.billboard5 > *:nth-child(5n - 4),
+			.billboard5 > *:nth-child(5n - 3)
+		) {
+		aspect-ratio: 829/679;
+	}
+
+	:where(.billboard5 > *:nth-child(5n - 4)) {
+		grid-area: slide1;
+	}
+
+	:where(.billboard5 > *:nth-child(5n - 3)) {
+		grid-area: slide2;
+	}
+
+	:where(.billboard5 > *:nth-child(5n - 2)) {
+		grid-area: slide3;
+	}
+
+	:where(.billboard5 > *:nth-child(5n - 1)) {
+		grid-area: slide4;
+	}
+
+	:where(.billboard5 > *:nth-child(5n)) {
+		grid-area: slide5;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.billboard5) {
+		grid-template:
+			'slide1 slide2 slide3' auto
+			'slide1 slide4 slide5' auto / 42.99% minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	:where(.billboard5 > *, .billboard5 > *:nth-child(5n - 3)) {
+		aspect-ratio: 427/373;
+	}
+
+	:where(.billboard5 > *:nth-child(5n - 4)) {
+		aspect-ratio: 65/75;
 	}
 }

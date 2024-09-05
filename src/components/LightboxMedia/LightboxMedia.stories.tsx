@@ -23,7 +23,7 @@ export type DemoProps = {
 
 const Demo = ({
 	type = 'image',
-	media = { defaultSource: { imageUrl: '' } },
+	media = { id: '1', defaultSource: { imageUrl: '' } },
 }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
@@ -41,6 +41,7 @@ const Demo = ({
 			>
 				<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
 				<Image
+					id={mediaGallery.asset._id}
 					onClick={() => setLightBoxOpen(true)}
 					tabIndex={0}
 					onKeyDown={(event) =>
@@ -84,6 +85,7 @@ export const WithSingleImage = Template.bind({});
 WithSingleImage.args = {
 	type: 'image',
 	media: {
+		id: '1',
 		defaultSource: { imageUrl: mediaGallery.asset.thumbnail },
 		credit: mediaGallery.credit,
 		caption: 'Test caption',

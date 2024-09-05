@@ -4,23 +4,22 @@ import {
 	HeadingType,
 } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
+import { ListingType } from '../../types/LEO/ListingType';
+import { EventType } from '../../types/LEO/EventType';
+import { OfferType } from '../../types/LEO/OfferType';
+import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import LodgingSlide from './variants/LodgingSlide';
 import AttractionSlide from './variants/AttractionSlide';
 import EventSlide from './variants/EventSlide';
 import OfferSlide from './variants/OfferSlide';
 import RestaurantSlide from './variants/RestaurantSlide';
 import TourSlide from './variants/TourSlide';
-import TrailSlide from './variants/TrailSlide';
-import { getVariantType } from '../../utils/utils';
+import { getListingVariantType } from '../../utils/utils';
 import styles from './LEOSlide.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import { LEOSlideLayoutProps } from './layout/LEOSlideLayout';
 
 export type LEOSlideProps = {
-	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
-	 */
-	data: DataTypes.DataType;
 	/**
 	 * An option to set/override the size of the Slide. Small is column format, large is row format. Large will shift to share the small format when the viewport is mobile. Small will override the Large variant on desktop views.
 	 */
@@ -42,24 +41,41 @@ export type LEOSlideProps = {
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
+	listingsCategoryMap: ListingCategoryMap;
+	/**
+	 * Option to add custom label to "Buy Tickets" button
+	 */
+	buyTicketsLabel?: string;
+	/**
+	 * Optional link to purchase event ticket upgrades
+	 */
+	ticketUpgradesUrl?: string;
+	/**
+	 * Option to add custom label to "Ticket Upgrades" button
+	 */
+	ticketUpgradesLabel?: string;
 } & SVComponentWithChildren &
+	Omit<LEOSlideLayoutProps, 'leoType' | 'asset' | 'heading'> &
 	React.HTMLAttributes<HTMLElement>;
 
 /**
  * The LEO Slide displays data for LEO layouts with an image with a text
  */
-
 const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 	function LEOSlide(
 		{
 			data,
+			assetFormat,
 			listingsCategoryMap,
 			sizeVariant = 'lg',
 			heading = 2,
 			pageLayoutType = 'default',
+			hasTripBuilder = false,
 			onMapButtonClickHandler,
 			children,
+			buyTicketsLabel = 'Buy Tickets',
+			ticketUpgradesUrl = undefined,
+			ticketUpgradesLabel = 'Ticket Upgrades',
 			className = '',
 			...otherProps
 		},
@@ -75,16 +91,22 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			cssModules: [styles],
 		});
 
-		const dataType = getVariantType({
-			type: data.type,
+		const dataType = getListingVariantType({
+			isListing: (data as ListingType).isListing ?? false,
+			isEvent: (data as EventType).eventid !== undefined,
+			isOffer: (data as OfferType).couponid !== undefined,
 			listingsCategoryMap,
-			primaryCategory: data.primary_cat,
+			primaryCategory:
+				(data as ListingType).primary_category?.catid ||
+				(data as EventType).categories?.[0]?.catid ||
+				(data as OfferType).categories?.[0]?.categoryid,
 		});
 
 		const sharedProps = {
-			data,
 			heading,
 			children,
+			hasTripBuilder,
+			assetFormat,
 			className: classes,
 			ref,
 			...otherProps,
@@ -96,10 +118,11 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 		};
 
 		switch (dataType) {
-			case 'accommodation':
+			case 'lodging':
 				return (
 					<ErrorBoundary name='Lodging LEO Slide'>
 						<LodgingSlide
+							data={data as ListingType}
 							{...sharedProps}
 							{...sharedMapProps}
 						/>
@@ -109,6 +132,7 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 				return (
 					<ErrorBoundary name='Restaurant LEO Slide'>
 						<RestaurantSlide
+							data={data as ListingType}
 							{...sharedProps}
 							{...sharedMapProps}
 							imageAspectRatio={[332, 234]}
@@ -118,34 +142,50 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			case 'event':
 				return (
 					<ErrorBoundary name='Event LEO Slide'>
-						<EventSlide {...sharedProps} />
+						<EventSlide
+							data={data as EventType}
+							buyTicketsLabel={buyTicketsLabel}
+							ticketUpgradesUrl={ticketUpgradesUrl}
+							ticketUpgradesLabel={ticketUpgradesLabel}
+							{...sharedProps}
+						/>
 					</ErrorBoundary>
 				);
 			case 'tour':
 				return (
 					<ErrorBoundary name='Tour LEO Slide'>
-						<TourSlide {...sharedProps} />
+						<TourSlide
+							data={data as ListingType}
+							{...sharedProps}
+						/>
 					</ErrorBoundary>
 				);
 			case 'attraction':
 				return (
 					<ErrorBoundary name='Attraction LEO Slide'>
 						<AttractionSlide
+							data={data as ListingType}
 							{...sharedProps}
 							{...sharedMapProps}
 						/>
 					</ErrorBoundary>
 				);
-			case 'trail':
-				return (
-					<ErrorBoundary name='Trail LEO Slide'>
-						<TrailSlide {...sharedProps} />
-					</ErrorBoundary>
-				);
+			// case 'trail':
+			// 	return (
+			// 		<ErrorBoundary name='Trail LEO Slide'>
+			// 			<TrailSlide
+			// 				data={data as ListingType}
+			// 				{...sharedProps}
+			// 			/>
+			// 		</ErrorBoundary>
+			// 	);
 			case 'offer':
 				return (
 					<ErrorBoundary name='Offer LEO Slide'>
-						<OfferSlide {...sharedProps} />
+						<OfferSlide
+							data={data as OfferType}
+							{...sharedProps}
+						/>
 					</ErrorBoundary>
 				);
 			// case 'viator':

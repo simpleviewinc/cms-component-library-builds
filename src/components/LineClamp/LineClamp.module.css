@@ -1,5 +1,14 @@
 :where(.line-clamp) {
 	display: -webkit-box;
+	box-orient: vertical;
 	-webkit-box-orient: vertical;
+	line-clamp: var(
+		--line-clamp-max-line-override,
+		var(--line-clamp-max-line)
+	);
+	-webkit-line-clamp: var(
+		--line-clamp-max-line-override,
+		var(--line-clamp-max-line)
+	);
 	overflow: hidden;
 }

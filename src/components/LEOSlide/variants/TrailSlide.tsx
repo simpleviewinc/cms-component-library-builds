@@ -6,84 +6,84 @@ import LEOSlideLayout, {
 import { Text } from '../../Text';
 import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
-
-import styles from '../LEOSlide.module.css';
+import { ListingType } from '../../../types/LEO/ListingType';
 import trailStyles from './TrailSlide.module.css';
+import styles from '../LEOSlide.module.css';
 
-const TrailSlide = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
-	function TrailSlide(
-		{
-			data,
-			heading,
-			imageAspectRatio,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-slide-trail',
-				'trail',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		return (
-			<LEOSlideLayout
-				ref={ref}
-				data={data}
-				imageAspectRatio={imageAspectRatio}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-				stickerContent={
-					data.difficulty ? (
-						<DifficultySticker level={data.difficulty} />
-					) : undefined
-				}
-			>
-				{!!data.region && (
+const TrailSlide = forwardRef<
+	HTMLDivElement,
+	Omit<LEOSlideLayoutProps, 'leoType'>
+>(function TrailSlide(
+	{ data, heading, imageAspectRatio, className = '', ...otherProps },
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'leo-slide-trail',
+			'trail',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const listingData = data as ListingType;
+
+	return (
+		<LEOSlideLayout
+			ref={ref}
+			data={listingData}
+			leoType='trail'
+			imageAspectRatio={imageAspectRatio}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+			stickerContent={
+				listingData.custom?.difficulty ? (
+					<DifficultySticker
+						level={listingData.custom?.difficulty}
+					/>
+				) : undefined
+			}
+		>
+			{!!listingData.region && (
+				<Text
+					className={styles['meta-text']}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.region}
+				</Text>
+			)}
+			{!!listingData.primary_category && (
+				<Text
+					className={`${styles['meta-text']} ${trailStyles['hide-on-mobile']}`}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{listingData.primary_category.subcatname}
+				</Text>
+			)}
+			{!!listingData.custom?.distance && (
+				<div className={styles['meta-wrapper']}>
+					<Icon
+						appearance='regular'
+						iconSize='sm'
+						widthType='fixed'
+						name='person-hiking'
+					/>
 					<Text
 						className={styles['meta-text']}
 						as='p'
 						variant='textSm'
 						weight='medium'
 					>
-						{data.region.title}
+						{listingData.custom?.distance}
 					</Text>
-				)}
-				{!!data.category && (
-					<Text
-						className={`${styles['meta-text']} ${trailStyles['hide-on-mobile']}`}
-						as='p'
-						variant='textSm'
-						weight='medium'
-					>
-						{data.category}
-					</Text>
-				)}
-				{!!data.distance && (
-					<div className={styles['meta-wrapper']}>
-						<Icon
-							appearance='regular'
-							iconSize='sm'
-							widthType='fixed'
-							name='person-hiking'
-						/>
-						<Text
-							className={styles['meta-text']}
-							as='p'
-							variant='textSm'
-							weight='medium'
-						>
-							{data.distance}
-						</Text>
-					</div>
-				)}
-			</LEOSlideLayout>
-		);
-	},
-);
+				</div>
+			)}
+		</LEOSlideLayout>
+	);
+});
 
 export default TrailSlide;

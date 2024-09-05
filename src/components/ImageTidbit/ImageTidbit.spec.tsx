@@ -116,8 +116,8 @@ describe('ImageTidbit', () => {
 			imagetidbit.textContent?.includes(
 				testData.event.venue.title,
 			);
-		const hasDateRange = !!imagetidbit.querySelector(
-			`.${styles['date-range']}`,
+		const hasCategory = !!imagetidbit.querySelector(
+			`.${styles.cat}`,
 		);
 		const hasDateSticker =
 			!!imagetidbit.querySelector(`.date-sticker`);
@@ -126,7 +126,7 @@ describe('ImageTidbit', () => {
 		expect(hasDateSticker).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
-		expect(hasDateRange).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 	});
 
 	it('renders tour data', () => {

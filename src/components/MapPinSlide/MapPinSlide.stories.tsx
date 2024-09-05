@@ -1,7 +1,9 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import MapPinSlide, { MapPinSlideProps } from './MapPinSlide';
-import * as testData from '../../utils/test-data';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../utils/test-data/LEO/ListingTestData';
 
 export default {
 	title: 'System Assets/Map Pin Slide',
@@ -11,52 +13,40 @@ export default {
 const Template: StoryFn<typeof MapPinSlide> = (
 	args: MapPinSlideProps,
 ) => {
-	return (
-		<div style={{ marginTop: '2rem' }}>
-			<MapPinSlide {...args} />
-		</div>
-	);
+	return <MapPinSlide {...args} />;
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	data: testData.slide,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	data: listingData[1],
+	listingsCategoryMap: listingsCategoryMapping,
 	defaultContent: 'Meta Text',
 };
 
 export const Attraction = Template.bind({});
 Attraction.args = {
-	data: {
-		...testData.attraction,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	data: listingData[0],
+	listingsCategoryMap: listingsCategoryMapping,
+};
+
+export const Restaurant = Template.bind({});
+Restaurant.args = {
+	data: listingData[2],
+	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const Lodging = Template.bind({});
 Lodging.args = {
 	data: {
-		...testData.accommodation,
-		hasTripBuilder: true,
+		...listingData[3],
+		booking_full: undefined,
+		booking_price_avg: undefined,
 	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	listingsCategoryMap: listingsCategoryMapping,
 };
 
 export const BookDirect = Template.bind({});
 BookDirect.args = {
-	data: {
-		...testData.bookDirect,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
-};
-
-export const Restaurant = Template.bind({});
-Restaurant.args = {
-	data: {
-		...testData.restaurant,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	data: listingData[3],
+	listingsCategoryMap: listingsCategoryMapping,
 };

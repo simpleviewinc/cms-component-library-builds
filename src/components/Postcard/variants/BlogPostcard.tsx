@@ -92,6 +92,7 @@ const BlogPostcard = forwardRef<HTMLElement, BlogPostcardProps>(
 
 					<SlideMedia
 						asset={{
+							id: data.asset._id,
 							defaultSource: {
 								imageUrl: data.asset.thumbnail,
 							},

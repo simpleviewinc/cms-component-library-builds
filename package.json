@@ -1,5 +1,5 @@
 {
-	"version": "0.1.13",
+	"version": "0.1.16",
 	"name": "@simpleview/cms-component-library",
 	"description": "Simpleview CMS Component Library",
 	"module": "dist/index.js",
@@ -104,6 +104,7 @@
 		"typescript": ">=3.3.1 <4.9.0"
 	},
 	"dependencies": {
+		"@cloudinary/url-gen": "^1.19.0",
 		"@fortawesome/fontawesome-pro": "^6.2.1",
 		"@fortawesome/fontawesome-svg-core": "^6.5.1",
 		"@fortawesome/free-brands-svg-icons": "^6.2.1",

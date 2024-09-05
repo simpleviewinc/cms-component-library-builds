@@ -30,10 +30,10 @@ const RestaurantMapPinSlide = forwardRef<
 			className={classes}
 			{...otherProps}
 		>
-			{!!data.subcats && (
+			{!!data.primary_category && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
-						{data.subcats[0].title}
+						{data.primary_category.subcatname}
 					</p>
 				</LineClamp>
 			)}

@@ -41,6 +41,9 @@ export type CardProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
+/**
+ * The Card component displays data as an image followed by text content. If a link is passed in, the entire card is clickable. If a video is passed in, clicking the video play button will make a video player appear in a lightbox.
+ */
 const Card = forwardRef<HTMLElement, CardProps>(function Card(
 	{
 		data,

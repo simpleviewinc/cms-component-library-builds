@@ -3,6 +3,7 @@ import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
 import LineClamp from '../../LineClamp';
+import { Text } from '../../Text';
 import { getClasses } from '../../../lib/componentLib';
 import styles from '../ImageTidbit.module.css';
 
@@ -10,7 +11,7 @@ const BlogImageTidbit = forwardRef<
 	HTMLElement,
 	ImageTidbitLayoutTemplateProps
 >(function BlogImageTidbit(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -23,13 +24,17 @@ const BlogImageTidbit = forwardRef<
 			className={classes}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			ref={ref}
 			{...otherProps}
 		>
 			{data.teaser && (
 				<LineClamp maxLine={2}>
-					<p className={styles.description}>{data.teaser}</p>
+					<Text
+						className={styles.description}
+						variant='bodySm'
+					>
+						{data.teaser}
+					</Text>
 				</LineClamp>
 			)}
 		</ImageTidbitLayoutTemplate>

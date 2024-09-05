@@ -13,6 +13,7 @@ const Template: StoryFn<typeof Image> = (args: ImageProps) => {
 
 export const SVImage = Template.bind({});
 SVImage.args = {
+	id: '138_3_10613',
 	sources: [
 		{
 			imageUrl:
