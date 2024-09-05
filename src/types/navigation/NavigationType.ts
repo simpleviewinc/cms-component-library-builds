@@ -2,10 +2,10 @@ import type { LinkAsset } from '../../components';
 
 export type NavItemResultType = {
 	id: string;
+	title: string;
+	href: string;
 	label?: string;
 	name?: string;
-	title?: string;
-	href?: string;
 	folderHref?: string;
 	section?: string;
 	isSection?: boolean;
@@ -16,11 +16,17 @@ export type NavItemResultType = {
 
 export type NavTreeType = {
 	data: NavItemResultType;
+	href: string;
 	isShown?: boolean;
-	href?: string;
 	depth?: number;
 	section?: string;
 	target?: LinkAsset['target'];
 	isLazyLoaded?: boolean;
 	shownChildren?: NavTreeType[];
+};
+
+export type NavListType = {
+	id: string;
+	items: NavTreeType[];
+	type?: 'primary' | 'secondary';
 };

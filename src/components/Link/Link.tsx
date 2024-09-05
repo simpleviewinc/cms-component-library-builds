@@ -70,10 +70,18 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 ) {
 	const variantClass = LinkButtonStyleVariants[variant];
 	const sizeClass = LinkButtonSizes[size];
+	const isButton = [
+		'primary',
+		'primaryWhite',
+		'secondary',
+		'secondaryGray',
+		'secondaryWhite',
+	].some((linkStyle) => variant === linkStyle);
 	const classes = getClasses({
 		classes: [
 			'link',
 			variantClass,
+			isButton ? 'link-btn' : '',
 			variant === 'linkGray' ? 'gray' : '',
 			sizeClass,
 			...className.trim().split(' '),

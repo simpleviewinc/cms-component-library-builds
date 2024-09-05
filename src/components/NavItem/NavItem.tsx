@@ -4,7 +4,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { NavTreeType } from '../../types/navigation/NavigationType';
-import { WrapLink } from '../Link';
+import Link from '../Link';
 import Icon, { IconProps } from '../Icon';
 import styles from './NavItem.module.css';
 
@@ -17,21 +17,47 @@ export type NavItemIconType = {
 
 export type NavItemType = NavTreeType & {
 	/**
-	 * ID of the open dropdowns, if there are any
+	 * IDs of the open dropdowns, if there are any
 	 */
 	openDropdowns?: string[] | null;
 	/**
-	 * Function to toggle the open dropdown
+	 * Function to toggle the open dropdowns
 	 */
 	toggleDropdownOpen?: (ids: string[], depth: number) => void;
 	/**
-	 * Option to use a custom "open" icon for the dropdown toggle
+	 * Function to manually set the open dropdowns. This is required if `revealDropdownsOnHover` is `true`
+	 */
+	setOpenDropdowns?: React.Dispatch<
+		React.SetStateAction<string[] | null>
+	>;
+	/**
+	 * Option to use height transitions when revealing dropdown menus
+	 */
+	useDropdownHeightTransitions?: boolean;
+	/**
+	 * Option to use a custom "open" icon for the dropdown toggle buttons
 	 */
 	openIcon?: NavItemIconType;
 	/**
-	 * Option to use a custom "close" icon for the dropdown toggle
+	 * Option to use a custom "close" icon for the dropdown toggle buttons
 	 */
 	closeIcon?: NavItemIconType;
+	/**
+	 * Option to use a different "open" icon for dropdown toggle buttons inside dropdown menus
+	 */
+	openIconInsideDropdownMenus?: NavItemIconType;
+	/**
+	 * Option to use a different "close" icon for dropdown toggle buttons inside dropdown menus
+	 */
+	closeIconInsideDropdownMenus?: NavItemIconType;
+	/**
+	 * Option to make dropdown menus appear on hover
+	 */
+	revealDropdownsOnHover?: boolean;
+	/**
+	 * Option to make dropdowns of depth 2 or greater appear to the left instead of the right if `revealDropdownsOnHover` is `true`
+	 */
+	positionDropdownsLeft?: boolean;
 };
 
 export type NavItemProps = NavItemType &
@@ -56,16 +82,22 @@ const NavItem = ({
 	section,
 	openDropdowns = null,
 	toggleDropdownOpen = () => {},
+	setOpenDropdowns = () => {},
+	useDropdownHeightTransitions = true,
 	openIcon = {
-		name: 'plus-circle',
+		name: 'circle-plus',
 		appearance: 'solid',
 		iconSize: 'md',
 	},
 	closeIcon = {
-		name: 'minus-circle',
+		name: 'circle-minus',
 		appearance: 'regular',
 		iconSize: 'md',
 	},
+	openIconInsideDropdownMenus = undefined,
+	closeIconInsideDropdownMenus = undefined,
+	revealDropdownsOnHover = false,
+	positionDropdownsLeft = false,
 	target = undefined,
 	shownChildren = undefined,
 	isLazyLoaded = false,
@@ -120,39 +152,34 @@ const NavItem = ({
 			`level-${depth}`,
 			section || '',
 			dropdownOpen ? 'dropdown-open' : '',
-			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
 	const navLinkClasses = getClasses({
-		classes: [
-			'nav-link',
-			`level-${depth}`,
-			...className.trim().split(' '),
-		],
+		classes: ['nav-link', `level-${depth}`],
 		cssModules: [styles],
 	});
 	const dropdownMenuClasses = getClasses({
 		classes: [
 			'dropdown-menu',
+			!useDropdownHeightTransitions ? 'no-height-transition' : '',
+			!useDropdownHeightTransitions && dropdownOpen ? 'open' : '',
+			revealDropdownsOnHover && positionDropdownsLeft
+				? 'position-left'
+				: '',
 			`level-${depth}`,
-			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
 	const dropdownInnerClasses = getClasses({
-		classes: [
-			'dropdown-inner',
-			`level-${depth}`,
-			...className.trim().split(' '),
-		],
+		classes: ['dropdown-inner', `level-${depth}`],
 		cssModules: [styles],
 	});
 	const dropdownToggleClasses = getClasses({
 		classes: [
 			'dropdown-toggle',
+			`level-${depth}`,
 			dropdownOpen ? 'active' : '',
-			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
@@ -175,6 +202,21 @@ const NavItem = ({
 		}
 	}
 
+	function handleToggleClick() {
+		const ids =
+			actualDepth === 1 && dropdownOpen
+				? thisAndAllDescendantIDs
+				: [data.id];
+
+		toggleDropdownOpen(ids, actualDepth);
+	}
+
+	function handleNavItemHover() {
+		if (!revealDropdownsOnHover) return;
+
+		toggleDropdownOpen([data.id], actualDepth);
+	}
+
 	/*
 		dropdown height transitions
 		have to handle these in an effect so that dropdown heights are continuously adjusted as nested dropdowns are opened
@@ -183,7 +225,12 @@ const NavItem = ({
 		const dropdown = dropdownRef?.current;
 		const dropdownInner = dropdownInnerRef?.current;
 
-		if (!dropdown || !dropdownInner) return () => {};
+		if (
+			!dropdown ||
+			!dropdownInner ||
+			!useDropdownHeightTransitions
+		)
+			return () => {};
 
 		function handleDropdownTransitionEnd() {
 			if (!dropdown || !dropdownOpen) return;
@@ -216,7 +263,7 @@ const NavItem = ({
 				handleDropdownTransitionEnd,
 			);
 		};
-	}, [dropdownOpen]);
+	}, [dropdownOpen, useDropdownHeightTransitions]);
 
 	return (
 		<ErrorBoundary name='NavItem'>
@@ -225,40 +272,31 @@ const NavItem = ({
 				data-level={depth}
 				data-lazy-loaded={isLazyLoaded}
 				data-is-shown={isShown}
+				onMouseEnter={handleNavItemHover}
+				onMouseLeave={handleNavItemHover}
 				{...otherProps}
 			>
 				<div className={navItemControlClasses}>
-					<WrapLink
+					<Link
 						className={navLinkClasses}
-						link={
-							href
-								? {
-										url: href,
-										target,
-								  }
-								: null
-						}
+						to={{
+							url: href,
+							target,
+						}}
 					>
 						{data.title}
-					</WrapLink>
+					</Link>
 
 					{!!shownChildren?.length && (
 						<button
 							className={dropdownToggleClasses}
-							aria-label={`${
-								dropdownOpen ? 'close' : 'open'
-							} submenu`}
+							aria-label={`${data.title} submenu`}
 							aria-haspopup='true'
-							aria-expanded={dropdownOpen}
-							aria-controls={`dropdown-${data.id}`}
-							onClick={() =>
-								toggleDropdownOpen(
-									actualDepth === 1 && dropdownOpen
-										? thisAndAllDescendantIDs
-										: [data.id],
-									actualDepth,
-								)
+							aria-expanded={
+								dropdownOpen ? 'true' : 'false'
 							}
+							aria-controls={`dropdown-${data.id}`}
+							onClick={handleToggleClick}
 							onKeyDown={handleToggleKeydown}
 						>
 							<Icon
@@ -292,11 +330,29 @@ const NavItem = ({
 								return (
 									<NavItem
 										key={child.data.id}
-										openIcon={openIcon}
-										closeIcon={closeIcon}
+										openIcon={
+											openIconInsideDropdownMenus ||
+											openIcon
+										}
+										closeIcon={
+											closeIconInsideDropdownMenus ||
+											closeIcon
+										}
 										openDropdowns={openDropdowns}
 										toggleDropdownOpen={
 											toggleDropdownOpen
+										}
+										setOpenDropdowns={
+											setOpenDropdowns
+										}
+										useDropdownHeightTransitions={
+											useDropdownHeightTransitions
+										}
+										revealDropdownsOnHover={
+											revealDropdownsOnHover
+										}
+										positionDropdownsLeft={
+											positionDropdownsLeft
 										}
 										{...child}
 									/>
