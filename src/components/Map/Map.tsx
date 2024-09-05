@@ -62,7 +62,7 @@ export type MapProps = {
 	 * Option to set the height of the map container
 	 */
 	height?: string;
-  /**
+	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
