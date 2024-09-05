@@ -70,7 +70,7 @@ const mapMakerLabels = {
 	mapPinIcon: 'Map Pin Regular Icon (Font Awesome Icon)',
 	locationPinIcon: 'Location Pin Solid Icon (Font Awesome Icon)',
 	svg: 'Custom SVG (SVG React Component)',
-	ratePin: 'Map Pin with Rate (React Component)'
+	ratePin: 'Map Pin with Rate (React Component)',
 };
 
 export const GoogleMaps = Template.bind({});

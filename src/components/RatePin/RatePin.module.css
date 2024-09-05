@@ -10,7 +10,10 @@
 	--pinBorderRadius: var(--radius-xl);
 	--pinBorderWidth: 2px;
 	--border-color: var(--rate-pin-border-color-override, none);
-	--background-color: var(--rate-pin-background-color-override, var(--base-white));
+	--background-color: var(
+		--rate-pin-background-color-override,
+		var(--base-white)
+	);
 	--ring-brand-white-box-shadow: none;
 
 	background-color: var(--base-white);
@@ -25,23 +28,49 @@
 	text-align: center;
 
 	border-radius: var(--pinBorderRadius) var(--pinBorderRadius)
-		min(var(--pinBorderRadius), 100% - var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2))
-		min(var(--pinBorderRadius), var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) /
-		var(--pinBorderRadius);
+		min(
+			var(--pinBorderRadius),
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		min(
+			var(--pinBorderRadius),
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / var(--pinBorderRadius);
 	clip-path: polygon(
 		0 100%,
 		0 0,
 		100% 0,
 		100% 100%,
-		min(100%, var(--pinCaretPosition) + var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) 100%,
+		min(
+				100%,
+				var(--pinCaretPosition) + var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2)
+			)
+			100%,
 		var(--pinCaretPosition) calc(100% + var(--pinCaretHeight)),
-		max(0%, var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) 100%
+		max(
+				0%,
+				var(--pinCaretPosition) - var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2)
+			)
+			100%
 	);
 	background: var(--border-color);
-	border-image: conic-gradient(var(--border-color) 0 0) fill 0 / var(--pinBorderRadius)
-		max(0%, 100% - var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) 0
-		max(0%, var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) / 0 0 var(--pinCaretHeight)
-		0;
+	border-image: conic-gradient(var(--border-color) 0 0) fill 0 /
+		var(--pinBorderRadius)
+		max(
+			0%,
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		0
+		max(
+			0%,
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / 0 0 var(--pinCaretHeight) 0;
 	position: relative;
 }
 
@@ -59,23 +88,40 @@
 		100% 100%,
 		min(
 				100% - var(--pinBorderWidth),
-				var(--pinCaretPosition) + var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2) - var(--pinBorderWidth) *
+				var(--pinCaretPosition) + var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2) -
+					var(--pinBorderWidth) *
 					tan(45deg - var(--pinCaretAngle) / 4)
 			)
 			calc(100% - var(--pinBorderWidth)),
-		var(--pinCaretPosition) calc(100% + var(--pinCaretHeight) - var(--pinBorderWidth) / sin(var(--pinCaretAngle) / 2)),
+		var(--pinCaretPosition)
+			calc(
+				100% + var(--pinCaretHeight) - var(--pinBorderWidth) /
+					sin(var(--pinCaretAngle) / 2)
+			),
 		max(
 				var(--pinBorderWidth),
-				var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2) + var(--pinBorderWidth) *
+				var(--pinCaretPosition) - var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2) +
+					var(--pinBorderWidth) *
 					tan(45deg - var(--pinCaretAngle) / 4)
 			)
 			calc(100% - var(--pinBorderWidth))
 	);
 	background: var(--background-color) content-box;
-	border-image: conic-gradient(var(--background-color) 0 0) fill 0 / var(--pinBorderRadius)
-		max(var(--pinBorderWidth), 100% - var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) 0
-		max(var(--pinBorderWidth), var(--pinCaretPosition) - var(--pinCaretHeight) * tan(var(--pinCaretAngle) / 2)) / 0 0
-		var(--pinCaretHeight) 0;
+	border-image: conic-gradient(var(--background-color) 0 0) fill 0 /
+		var(--pinBorderRadius)
+		max(
+			var(--pinBorderWidth),
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		0
+		max(
+			var(--pinBorderWidth),
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / 0 0 var(--pinCaretHeight) 0;
 }
 
 :where(button.rate-pin):focus-visible {

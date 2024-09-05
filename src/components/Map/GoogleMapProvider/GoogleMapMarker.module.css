@@ -94,7 +94,8 @@
 	--rate-pin-text-color-override: var(--base-white);
 }
 
-:where(.marker:has(:global(.rate-pin)) button):focus-visible :global(.rate-pin) {
+:where(.marker:has(:global(.rate-pin)) button):focus-visible
+	:global(.rate-pin) {
 	--rate-pin-border-color-override: rgba(158, 119, 237, 0.24);
 }
 
@@ -106,7 +107,11 @@
 	:where(.info) {
 		position: absolute;
 		inset: auto auto
-			calc((var(--icon-height, var(--icon-size)) / 2) + var(--info-window-offset)) 50%;
+			calc(
+				(var(--icon-height, var(--icon-size)) / 2) +
+					var(--info-window-offset)
+			)
+			50%;
 		translate: -50% 0;
 		display: block;
 		width: max-content;

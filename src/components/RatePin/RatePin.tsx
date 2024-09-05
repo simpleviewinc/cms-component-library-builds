@@ -24,7 +24,10 @@ export type RatePinProps = {
  * The Map Rates Pin is intended to be used within the map component for booking listings.
  */
 const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
-	function RatePin({ className = '', rate, prefix = '$', suffix, ...args }, ref) {
+	function RatePin(
+		{ className = '', rate, prefix = '$', suffix, ...args },
+		ref,
+	) {
 		const classes = getClasses({
 			classes: ['rate-pin', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -36,12 +39,14 @@ const RatePin = forwardRef<HTMLDivElement, RatePinProps>(
 				process.env.NODE_ENV !== 'production'
 			) {
 				// eslint-disable-next-line no-console
-				console.warn('The rate pin requires a valid and positive number value.');
+				console.warn(
+					'The rate pin requires a valid and positive number value.',
+				);
 			}
-			return <div/>;
+			return <div />;
 		}
 
-		let displayRate:string;
+		let displayRate: string;
 		if (suffix !== undefined && suffix !== '') {
 			displayRate = `${rate}${suffix}`;
 		} else if (prefix === '') {
