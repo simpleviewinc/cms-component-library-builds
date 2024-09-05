@@ -1,4 +1,7 @@
 :where(.map-placeholder) {
+	--map-width-override: 100%;
+	--map-height-override: 100%;
+
 	position: relative;
 	width: 100%;
 	height: auto;
