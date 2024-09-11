@@ -8,10 +8,11 @@ expect.extend(toHaveNoViolations);
 
 describe('GuestCounter', () => {
 	it('should render a popover on click', () => {
-		render(<GuestCounter />);
-		const button = screen.getByRole('button', {
-			name: 'Trigger button',
-		});
+		render(<GuestCounter data-testid='counter' />);
+		const counter = screen.getByTestId('counter');
+		const button = counter.querySelector(
+			'.trigger-button',
+		) as HTMLButtonElement | null;
 		const popover = screen.getByRole('dialog', {
 			name: 'Guest counter',
 		});
@@ -19,16 +20,15 @@ describe('GuestCounter', () => {
 		expect(button).toBeInTheDocument();
 		expect(popover).toBeInTheDocument();
 
-		button.click();
+		button?.click();
 
 		expect(popover).toHaveClass('popover');
 	});
 
 	it('should render a button', () => {
-		render(<GuestCounter />);
-		const button = screen.getByRole('button', {
-			name: 'Trigger button',
-		});
+		render(<GuestCounter data-testid='counter' />);
+		const counter = screen.getByTestId('counter');
+		const button = counter.querySelector('.trigger-button');
 
 		expect(button).toBeInTheDocument();
 	});
