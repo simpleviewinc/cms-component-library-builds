@@ -62,6 +62,13 @@
 	justify-content: center;
 }
 
+:where(.guest-counter :global(.text-input input)) {
+	font-weight: var(--font-weight-semibold);
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+}
+
 @media (min-width: 37.5em) {
 	:where(.guest-counter .trigger-button) {
 		padding: 10px 20px 10px 14px;
