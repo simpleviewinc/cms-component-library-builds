@@ -11,5 +11,6 @@ export type {
 	SlimBillboardProps,
 	CarouselBillboardProps,
 	VideoBillboardProps,
+	MosaicBillboardProps,
 } from './billboard-types';
 export default Billboard;
