@@ -203,8 +203,13 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		const [maxState, setMaxState] = useState<number>(max);
 		const [minState, setMinState] = useState<number>(min);
 
-		useEffect(()=> {
-			if (value === undefined || max === undefined || min === undefined) return;
+		useEffect(() => {
+			if (
+				value === undefined ||
+				max === undefined ||
+				min === undefined
+			)
+				return;
 			setValueState(value);
 			setMaxState(max);
 			setMinState(min);
@@ -221,9 +226,12 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			)
 				input.value =
 					valueState.toString() || minState.toString();
-			if (+input.value >= maxState) input.value = maxState.toString();
+			if (+input.value >= maxState)
+				input.value = maxState.toString();
 			let finalValue = input.value;
-			if (!allowDecimals) {finalValue = Math.round(+input.value).toString();}
+			if (!allowDecimals) {
+				finalValue = Math.round(+input.value).toString();
+			}
 			setValueState(finalValue);
 			onValueChange?.(+finalValue);
 		}
