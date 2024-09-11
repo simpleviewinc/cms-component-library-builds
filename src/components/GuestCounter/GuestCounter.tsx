@@ -99,6 +99,8 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							maxValue={maxValue}
 							value={value}
 							onValueChange={handleClick}
+							setValue={setValueState}
+							allowDecimals={false}
 						/>
 						<Button
 							className={styles['update-button']}

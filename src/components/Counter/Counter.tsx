@@ -23,6 +23,16 @@ export type CounterProps = {
 	 * Function to be called when the previous/next buttons are clicked or the input value is changed.
 	 */
 	onValueChange?: (target: number) => void;
+	/**
+	 * Allows the values to use decimals in the counter.
+	 */
+	allowDecimals?: boolean;
+	/**
+	 * React state setter for the value
+	 */
+	setValue?: React.Dispatch<
+		React.SetStateAction<number>
+	>;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -32,10 +42,12 @@ export type CounterProps = {
 const Counter = forwardRef<HTMLDivElement, CounterProps>(
 	function Counter(
 		{
-			minValue = 0,
+			minValue: minProp = 0,
 			maxValue: maxProp = 99,
 			value: valueProp = 1,
 			onValueChange,
+			setValue,
+			allowDecimals = false,
 			className = '',
 			...args
 		},
@@ -48,11 +60,51 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 
 		let max = maxProp;
 		let value = valueProp;
+		let min = minProp;
 
-		const [valueState, setValueState] = useState<number | string>(
-			value,
-		);
-		const [maxState, setMaxState] = useState<number>(max);
+		if (allowDecimals !== true) {
+			if (maxProp % 1 !== 0) {
+				const wholeValue = Math.round(maxProp);
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Max number must not include decimals. ${maxProp} will be rounded to ${wholeValue}`,
+					);
+				}
+				max = wholeValue;
+			}
+
+			if (minProp % 1 !== 0) {
+				const wholeValue = Math.round(minProp);
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Min number must not include decimals. ${minProp} will be rounded to ${wholeValue}`,
+					);
+				}
+				min = wholeValue;
+			}
+
+			if (+valueProp % 1 !== 0) {
+				const wholeValue = Math.round(+valueProp);
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Number must not include decimals. ${valueProp} will be rounded to ${wholeValue}`,
+					);
+				}
+				value = wholeValue;
+			}
+		}
 
 		if (maxProp) {
 			if (typeof maxProp !== 'number') {
@@ -67,17 +119,44 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 				}
 				max = 99;
 			}
-			if (maxProp < 1) {
+			if (maxProp < minProp) {
 				if (
 					typeof process !== 'undefined' &&
 					process.env?.NODE_ENV !== 'production'
 				) {
 					// eslint-disable-next-line no-console
 					console.warn(
-						`Counter: Invalid number: ${maxProp}. max prop must be more than 0`,
+						`Counter: Invalid number: ${maxProp}. Max prop must be more than ${minProp}.`,
 					);
 				}
-				max = 1;
+				max = min + 1;
+			}
+		}
+
+		if (minProp) {
+			if (typeof minProp !== 'number') {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${minProp}. Max must be a number`,
+					);
+				}
+				min = 0;
+			}
+			if (minProp < 0) {
+				if (
+					typeof process !== 'undefined' &&
+					process.env?.NODE_ENV !== 'production'
+				) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Counter: Invalid number: ${minProp}. Min must be at least 0`,
+					);
+				}
+				min = 0;
 			}
 		}
 
@@ -95,9 +174,9 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						`Counter: Invalid number: ${valueProp}. value prop must be a number`,
 					);
 				}
-				value = minValue;
+				value = min;
 			}
-			if (+valueProp < minValue) {
+			if (+valueProp < minProp) {
 				if (
 					typeof process !== 'undefined' &&
 					process.env?.NODE_ENV !== 'production'
@@ -107,20 +186,34 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						`Counter: Invalid number: ${valueProp}. value prop must be more than 0`,
 					);
 				}
-				value = minValue;
-			} else if (+valueProp > max) {
+				value = min;
+			} else if (+valueProp > maxProp) {
 				if (
 					typeof process !== 'undefined' &&
 					process.env?.NODE_ENV !== 'production'
 				) {
 					// eslint-disable-next-line no-console
 					console.warn(
-						`Counter: Invalid number: ${valueProp}. value prop must be less than max prop:${max}`,
+						`Counter: Invalid number: ${valueProp}. value prop must be less than max prop:${maxProp}`,
 					);
 				}
 				value = max;
 			}
 		}
+
+		const [valueState, setValueState] = useState<number | string>(
+			value,
+		);
+		const [maxState, setMaxState] = useState<number>(max);
+		const [minState, setMinState] = useState<number>(min);
+
+		useEffect(()=> {
+			if (value === undefined || max === undefined || min === undefined) return;
+			setValueState(value);
+			if (setValue !== undefined) setValue(+value);
+			setMaxState(max);
+			setMinState(min);
+		}, [value, max, min, setValue]);
 
 		function handleInput(
 			event: React.ChangeEvent<HTMLInputElement>,
@@ -129,13 +222,16 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 
 			if (
 				Number.isNaN(Number(input.value)) ||
-				+input.value < minValue
+				+input.value < minState
 			)
 				input.value =
-					valueState.toString() || minValue.toString();
-			if (+input.value >= max) input.value = max.toString();
-			setValueState(input.value);
-			onValueChange?.(+input.value);
+					valueState.toString() || minState.toString();
+			if (+input.value >= maxState) input.value = maxState.toString();
+			let finalValue = input.value;
+			if (!allowDecimals) {finalValue = Math.round(+input.value).toString();}
+			setValueState(finalValue);
+			if (setValue !== undefined) setValue(+finalValue);
+			onValueChange?.(+finalValue);
 		}
 
 		function handleFocus(
@@ -152,16 +248,15 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 				Number.isNaN(Number(input.value))
 			) {
 				input.value =
-					valueState.toString() || minValue.toString();
+					valueState.toString() || minState.toString();
 			}
-			onValueChange?.(+input.value);
+			if (!allowDecimals) {
+				setValueState(Math.round(+input.value).toString());
+				onValueChange?.(Math.round(+input.value));
+			} else {
+				onValueChange?.(+input.value);
+			}
 		}
-
-		useEffect(() => {
-			if (value === undefined || max === undefined) return;
-			setValueState(value);
-			setMaxState(max);
-		}, [value, max]);
 
 		return (
 			<ErrorBoundary name='Counter'>
@@ -179,11 +274,12 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							if (Number.isNaN(Number(value))) return;
+							if (Number.isNaN(Number(valueState))) return;
 							setValueState((curr) => +curr - 1);
 							onValueChange?.(+valueState - 1);
+							if (setValue !== undefined)	setValue(+valueState - 1);
 						}}
-						disabled={+valueState <= minValue}
+						disabled={+valueState <= minState}
 					/>
 					<TextInput
 						labelHidden
@@ -194,8 +290,8 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						onFocus={(e) => handleFocus(e)}
 						onBlur={(e) => handleBlur(e)}
 						type='number'
-						min={minValue.toString()}
-						max={max.toString()}
+						min={minState.toString()}
+						max={maxState.toString()}
 					/>
 					<Button
 						buttonType='button'
@@ -206,9 +302,10 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						}}
 						variant='primary'
 						onClick={() => {
-							if (Number.isNaN(Number(value))) return;
+							if (Number.isNaN(Number(valueState))) return;
 							setValueState((curr) => +curr + 1);
 							onValueChange?.(+valueState + 1);
+							if (setValue !== undefined)	setValue(+valueState + 1);
 						}}
 						disabled={+valueState >= maxState}
 					/>
