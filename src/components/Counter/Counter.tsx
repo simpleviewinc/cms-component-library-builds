@@ -30,9 +30,6 @@ export type CounterProps = {
 	/**
 	 * React state setter for the value
 	 */
-	setValue?: React.Dispatch<
-		React.SetStateAction<number>
-	>;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -46,7 +43,6 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			maxValue: maxProp = 99,
 			value: valueProp = 1,
 			onValueChange,
-			setValue,
 			allowDecimals = false,
 			className = '',
 			...args
@@ -210,10 +206,9 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 		useEffect(()=> {
 			if (value === undefined || max === undefined || min === undefined) return;
 			setValueState(value);
-			if (setValue !== undefined) setValue(+value);
 			setMaxState(max);
 			setMinState(min);
-		}, [value, max, min, setValue]);
+		}, [value, max, min]);
 
 		function handleInput(
 			event: React.ChangeEvent<HTMLInputElement>,
@@ -230,7 +225,6 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 			let finalValue = input.value;
 			if (!allowDecimals) {finalValue = Math.round(+input.value).toString();}
 			setValueState(finalValue);
-			if (setValue !== undefined) setValue(+finalValue);
 			onValueChange?.(+finalValue);
 		}
 
@@ -271,13 +265,14 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						startIcon={{
 							appearance: 'solid',
 							name: 'minus',
+							widthType: 'fixed',
 						}}
 						variant='primary'
 						onClick={() => {
-							if (Number.isNaN(Number(valueState))) return;
+							if (Number.isNaN(Number(valueState)))
+								return;
 							setValueState((curr) => +curr - 1);
 							onValueChange?.(+valueState - 1);
-							if (setValue !== undefined)	setValue(+valueState - 1);
 						}}
 						disabled={+valueState <= minState}
 					/>
@@ -299,13 +294,14 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						startIcon={{
 							appearance: 'solid',
 							name: 'plus',
+							widthType: 'fixed',
 						}}
 						variant='primary'
 						onClick={() => {
-							if (Number.isNaN(Number(valueState))) return;
+							if (Number.isNaN(Number(valueState)))
+								return;
 							setValueState((curr) => +curr + 1);
 							onValueChange?.(+valueState + 1);
-							if (setValue !== undefined)	setValue(+valueState + 1);
 						}}
 						disabled={+valueState >= maxState}
 					/>

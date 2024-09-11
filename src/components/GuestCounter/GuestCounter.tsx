@@ -5,7 +5,7 @@ import { getClasses } from '../../lib/componentLib';
 import Counter from '../Counter';
 import { Text } from '../Text';
 import Button from '../Button';
-import IconButton from '../IconButton';
+import Icon from '../Icon';
 import { usePopover } from '../../hooks';
 import styles from './GuestCounter.module.css';
 
@@ -69,15 +69,17 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 					{...args}
 				>
 					<Button
-						startIcon={{
-							appearance: 'regular',
-							name: 'user',
-						}}
 						label='Trigger button'
 						variant='secondaryGray'
 						className={styles['trigger-button']}
 						{...trigger}
 					>
+						<Icon
+							name='user'
+							appearance='regular'
+							iconSize='sm'
+							widthType='fixed'
+						/>
 						{valueState}
 					</Button>
 					<div
@@ -85,21 +87,32 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						aria-label='Guest counter'
 					>
 						<div className={styles['popover-header']}>
-							<Text variant='textMd'>Guests</Text>
-							<IconButton
+							<Text
+								variant='textMd'
+								weight='medium'
+							>
+								Guests
+							</Text>
+							<Button
 								className={styles['close-button']}
-								iconName='close'
-								label='Close'
+								size='medium'
 								variant='secondaryGray'
+								aria-label='Close'
 								popovertarget={id}
-							/>
+							>
+								<Icon
+									name='close'
+									appearance='regular'
+									iconSize='md'
+									widthType='fixed'
+								/>
+							</Button>
 						</div>
 						<Counter
 							minValue={1}
 							maxValue={maxValue}
 							value={value}
 							onValueChange={handleClick}
-							setValue={setValueState}
 							allowDecimals={false}
 						/>
 						<Button

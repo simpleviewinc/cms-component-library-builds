@@ -1,14 +1,30 @@
 :where(.guest-counter .trigger-button) {
-	padding: 10px 20px;
+	padding: 10px 24px 10px 20px;
+	min-width: 78px;
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+:where(.guest-counter .trigger-button > span) {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--space-1);
+	width: 100%;
+}
+
+:where(.guest-counter .trigger-button svg) {
+	font-weight: var(--font-weight-regular);
 }
 
 :where(.guest-counter :global(.popover)[popover]) {
 	flex-direction: column;
 	gap: var(--space-5);
 	width: 212px;
-	padding: 20px 28px;
+	padding: 24px 28px 20px;
 	border: 1px solid var(--gray-300);
 	box-shadow: var(--shadow-2xl);
 	border-radius: var(--radius-2xl);
@@ -27,15 +43,29 @@
 }
 
 :where(.guest-counter .close-button) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	text-align: center;
+	aspect-ratio: 1;
+	border-radius: 50%;
 	position: absolute;
 	right: 20px;
 	width: 30px;
 	height: 30px;
 	padding: 0;
-	margin-inline-start: -8px;
+	margin-inline-start: -9px;
 }
 
 :where(.guest-counter .update-button) {
-	display: inline;
-	padding-block: 9px;
+	justify-content: center;
+}
+
+@media (min-width: 37.5em) {
+	:where(.guest-counter .trigger-button) {
+		padding: 10px 20px 10px 14px;
+		min-width: 68px;
+		min-height: 42px;
+	}
 }
