@@ -69,7 +69,9 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 					{...args}
 				>
 					<Button
-						label='Trigger button'
+						label={`Click to update number of guests. Currently ${valueState} ${
+							valueState === 1 ? 'guest' : 'guests'
+						}.`}
 						variant='secondaryGray'
 						className={styles['trigger-button']}
 						{...trigger}
