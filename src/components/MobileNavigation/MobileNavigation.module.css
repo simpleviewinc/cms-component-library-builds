@@ -5,7 +5,6 @@
 	gap: 3.25rem;
 	padding-block: var(--space-6) var(--space-10);
 	padding-inline: var(--space-6);
-	container-type: inline-size;
 	background: var(--base-white);
 }
 
@@ -47,7 +46,7 @@
 	letter-spacing: var(--font-letterspacing-text-md);
 }
 
-@container (min-width: 37.5em) {
+@media (min-width: 37.5em) {
 	:where(.mobile-nav :global(.nav-link.level-1)) {
 		font-size: var(--font-size-display-sm);
 		line-height: var(--font-lineheight-display-sm);
