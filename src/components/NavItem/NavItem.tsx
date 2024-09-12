@@ -273,6 +273,23 @@ const NavItem = ({
 		};
 	}, [dropdownOpen, useDropdownHeightTransitions]);
 
+	/*
+		Close if parent is closed
+	*/
+	useEffect(() => {
+		if (!!dropdownOpen && data.parent_id) {
+			if (!openDropdowns?.includes(data.parent_id)) {
+				toggleDropdownOpen([data.id], actualDepth);
+			}
+		}
+	}, [
+		data,
+		dropdownOpen,
+		openDropdowns,
+		actualDepth,
+		toggleDropdownOpen,
+	]);
+
 	return (
 		<ErrorBoundary name='NavItem'>
 			<li
