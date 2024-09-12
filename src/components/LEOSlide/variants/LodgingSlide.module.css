@@ -63,6 +63,13 @@
 
 :where(.leo-slide-lodging .view-rates-button) {
 	--block-padding: 0.5725rem;
+	flex-shrink: 0;
+	text-align: center;
+	justify-content: center;
+}
+
+:where(.leo-slide-lodging .price.hide-rate) {
+	display: none;
 }
 
 @media (hover: hover) {
@@ -147,6 +154,12 @@
 		font-size: var(--font-size-display-xs);
 		line-height: var(--font-lineheight-display-xs);
 		letter-spacing: var(--font-letterspacing-display-xs);
+	}
+
+	:where(.leo-slide-lodging:not(:global(.sm)) .price.long-rate) {
+		font-size: var(--font-size-text-lg);
+		line-height: var(--font-lineheight-text-lg);
+		letter-spacing: var(--font-letterspacing-text-lg);
 	}
 }
 

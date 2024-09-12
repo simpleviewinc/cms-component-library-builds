@@ -40,6 +40,8 @@ const LodgingSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
+	const numberOfDealsText = (numberOfDeals !== undefined && numberOfDeals > 99) ? '99+' : numberOfDeals;
+
 	const bookDirectInfo = listingData.booking_full ? (
 		<div className={styles['booking-content']}>
 			{!!listingData.booking_full?.suppliers?.[0]?.redirect_url &&
@@ -58,7 +60,7 @@ const LodgingSlide = forwardRef<
 							endIcon={{ name: 'angle-right' }}
 							startIcon={{ name: 'tag' }}
 							size='medium'
-							title={`${numberOfDeals} Deal${
+							title={`${numberOfDealsText} Deal${
 								numberOfDeals > 1 ? 's' : ''
 							}`}
 						/>
@@ -75,10 +77,23 @@ const LodgingSlide = forwardRef<
 								variant='textTiny'
 								weight='medium'
 							>
-								{rateLabel}
+								{listingData.booking_price_avg?.toLocaleString()
+									?.length > 9
+									? 'Click to see the average price per\u00A0night' // ensures that night is never orphaned on wrap
+									: rateLabel}
 							</Text>
 							<Text
-								className={styles.price}
+								className={`${styles.price} ${
+									listingData.booking_price_avg?.toLocaleString()
+										?.length > 8
+										? styles['long-rate']
+										: ''
+								} ${
+									listingData.booking_price_avg?.toLocaleString()
+										?.length > 9
+										? styles['hide-rate']
+										: ''
+								}`}
 								variant='textXl'
 								weight='bold'
 							>
