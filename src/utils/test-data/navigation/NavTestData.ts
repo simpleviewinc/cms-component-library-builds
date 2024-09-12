@@ -545,3 +545,92 @@ export const navTree: NavTreeType[] = [
 		depth: 1,
 	},
 ];
+
+export const navTreeTheSecond: NavTreeType[] = [
+	{
+		data: {
+			href: '/weddings/',
+			id: '5e9e34fb09427e58dfe28beb',
+			new_window: false,
+			section: 'secondary',
+			title: 'Weddings',
+		},
+		isShown: true,
+		shownChildren: [
+			{
+				data: {
+					href: '/weddings/child-1/',
+					id: '5e9e351a09427e58dfe28c10',
+					new_window: false,
+					section: 'secondary',
+					title: 'Child 1',
+				},
+				isShown: true,
+				shownChildren: [],
+				href: '/weddings/child-1/',
+				target: '_self',
+				depth: 2,
+			},
+			{
+				data: {
+					href: '/weddings/child-2/',
+					id: '5e9e352709427e58dfe28c21',
+					new_window: false,
+					section: 'secondary',
+					title: 'Child 2',
+				},
+				isShown: true,
+				shownChildren: [],
+				href: '/weddings/child-2/',
+				target: '_self',
+				depth: 2,
+			},
+		],
+		href: '/weddings/',
+		target: '_self',
+		depth: 1,
+	},
+	{
+		data: {
+			href: '/meetings/',
+			id: '5e9e350909427e58dfe28bfe',
+			new_window: false,
+			section: 'secondary',
+			title: 'Meetings',
+		},
+		isShown: true,
+		shownChildren: [
+			{
+				data: {
+					href: '/meetings/rfp/',
+					id: '5eb5973454cb2362c4c35b2c',
+					new_window: false,
+					section: 'secondary',
+					title: 'RFP',
+				},
+				isShown: true,
+				shownChildren: [],
+				href: '/meetings/rfp/',
+				target: '_self',
+				depth: 2,
+			},
+			{
+				data: {
+					href: '/meetings/child-of-meetings/',
+					id: '6169e53e100a4e2f6e0a0311',
+					new_window: false,
+					section: 'secondary',
+					title: 'child of meetings',
+				},
+				isShown: true,
+				shownChildren: [],
+				href: '/meetings/child-of-meetings/',
+				target: '_self',
+				depth: 2,
+			},
+		],
+		href: '/meetings/',
+		target: '_self',
+		depth: 1,
+	},
+];

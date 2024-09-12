@@ -35,7 +35,7 @@ const listingData: ListingType[] = [
 		taid: 85704,
 		wctid: '',
 		ares_endrange: '',
-		latitude: 32.254,
+		latitude: 32.289116,
 		taoptin: 1,
 		address2: '',
 		address3: '',
@@ -353,7 +353,7 @@ const listingData: ListingType[] = [
 			catid: 262,
 		},
 		parentid: 11,
-		longitude: -110.9742,
+		longitude: -110.788003,
 		regionid: 3,
 		title: 'Simpleview Attraction Listing 1',
 		primary_site: 'primary',
@@ -370,11 +370,11 @@ const listingData: ListingType[] = [
 		isListing: true,
 		loc: {
 			type: 'Point',
-			coordinates: [-110.9742, 32.254],
+			coordinates: [-110.788003, 32.289116],
 		},
 	},
 	{
-		recid: 199,
+		recid: 200,
 		social: [
 			{
 				fieldname: 'URL',
@@ -399,7 +399,7 @@ const listingData: ListingType[] = [
 		taid: 85704,
 		wctid: '',
 		ares_endrange: '',
-		latitude: 32.254,
+		latitude: 32.290248,
 		taoptin: 1,
 		address2: '',
 		address3: '',
@@ -612,7 +612,7 @@ const listingData: ListingType[] = [
 			catid: 592,
 		},
 		parentid: 11,
-		longitude: -110.9742,
+		longitude: -111.006868,
 		regionid: 3,
 		title: 'Simpleview Tours Listing 1',
 		primary_site: 'primary',
@@ -629,11 +629,11 @@ const listingData: ListingType[] = [
 		isListing: true,
 		loc: {
 			type: 'Point',
-			coordinates: [-110.9742, 32.254],
+			coordinates: [-111.006868, 32.290248],
 		},
 	},
 	{
-		recid: 199,
+		recid: 201,
 		social: [
 			{
 				fieldname: 'URL',
@@ -904,7 +904,7 @@ const listingData: ListingType[] = [
 		},
 	},
 	{
-		recid: 199,
+		recid: 202,
 		social: [
 			{
 				fieldname: 'URL',
