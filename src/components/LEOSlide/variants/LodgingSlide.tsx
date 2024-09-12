@@ -40,7 +40,10 @@ const LodgingSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const numberOfDealsText = (numberOfDeals !== undefined && numberOfDeals > 99) ? '99+' : numberOfDeals;
+	const numberOfDealsText =
+		numberOfDeals !== undefined && numberOfDeals > 99
+			? '99+'
+			: numberOfDeals;
 
 	const bookDirectInfo = listingData.booking_full ? (
 		<div className={styles['booking-content']}>
