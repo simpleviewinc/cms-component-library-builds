@@ -97,6 +97,7 @@ const MobileNavigation = forwardRef<HTMLElement, MobileNavigationProps>(
 											toggleDropdownOpen={
 												handleToggleDropdown
 											}
+											aria-label={`Toggle submenu: ${item.data.title}`}
 											{...item}
 										/>
 									);

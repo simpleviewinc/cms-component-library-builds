@@ -58,6 +58,10 @@ export type NavItemType = NavTreeType & {
 	 * Option to make dropdowns of depth 2 or greater appear to the left instead of the right if `revealDropdownsOnHover` is `true`
 	 */
 	positionDropdownsLeft?: boolean;
+	/**
+	 * Aria label attribute for screen readers
+	 */
+	'aria-label'?: string;
 };
 
 export type NavItemProps = NavItemType &
@@ -103,8 +107,12 @@ const NavItem = ({
 	isLazyLoaded = false,
 	isShown = true,
 	className = '',
-	...otherProps
+	...args
 }: NavItemProps) => {
+	const ariaLabel = args?.['aria-label'];
+	const otherProps = { ...args };
+	delete otherProps['aria-label'];
+
 	const thisAndAllDescendantIDs = (() => {
 		const returnArray: string[] = [data.id];
 
@@ -290,9 +298,12 @@ const NavItem = ({
 					{!!shownChildren?.length && (
 						<button
 							className={dropdownToggleClasses}
-							aria-label={`${
-								dropdownOpen ? 'close' : 'open'
-							} submenu`}
+							aria-label={
+								ariaLabel ||
+								`${
+									dropdownOpen ? 'close' : 'open'
+								} submenu`
+							}
 							aria-haspopup='true'
 							aria-expanded={dropdownOpen}
 							aria-controls={`dropdown-${data.id}`}
