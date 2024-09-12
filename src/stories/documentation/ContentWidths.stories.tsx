@@ -1,6 +1,14 @@
 import React from 'react';
 import { Text } from '../../components';
 
+const description = `
+Each CSS custom property for widths also has a \`--width-X-with-margin\`
+variant, which adds twice the value of \`--page-margin\` to the content width.
+This can be used in conjunction with \`padding: var(--page-margin)\` to
+add page margins to the content while keeping it centered with \`margin: 0 auto\`
+and respecting the appropriate width.
+`;
+
 export default {
 	title: 'Universal Styles/Content Widths',
 };
@@ -17,14 +25,7 @@ function parseNumber(CSSVariable: string) {
 }
 
 export const ContentWidths = () => {
-	const widths = [
-		'width-compact',
-		'width-text',
-		'width-media',
-		'width-content',
-		'width-feature',
-		'width-double',
-	]
+	const widths = ['width-text', 'width-media', 'width-content']
 		.map((width) => {
 			const widthRem = parseNumber(`--${width}`);
 			const widthPx = widthRem * 16;
@@ -38,10 +39,12 @@ export const ContentWidths = () => {
 				{
 					name: `${width}-with-margin`,
 					size: `${widthRem}rem + (var(--page-margin) * 2)`,
+					withPadding: true,
 				},
 			];
 		})
 		.flat();
+
 	const divStyle = {
 		display: 'flex',
 		flexDirection: 'column',
@@ -106,19 +109,27 @@ export const ContentWidths = () => {
 					<div
 						key={width.name}
 						style={{
-							...divStyle,
+							width: '100%',
+							border: '1px solid var(--gray-300)',
+							backgroundColor: 'var(--gray-100)',
 							maxWidth: `var(--${width.name})`,
+							margin: '0 auto',
+							padding: width.withPadding
+								? '0 var(--page-margin)'
+								: undefined,
 						}}
 					>
-						<Text weight='bold'>--{width.name}</Text>
-						{!width.size ? (
-							<>
-								<Text>{width.sizePx} px</Text>
-								<Text>{width.sizeRem} rem</Text>
-							</>
-						) : (
-							<Text>{width.size}</Text>
-						)}
+						<div style={divStyle}>
+							<Text weight='bold'>--{width.name}</Text>
+							{!width.size ? (
+								<>
+									<Text>{width.sizePx} px</Text>
+									<Text>{width.sizeRem} rem</Text>
+								</>
+							) : (
+								<Text>{width.size}</Text>
+							)}
+						</div>
 					</div>
 				);
 			})}
@@ -127,6 +138,11 @@ export const ContentWidths = () => {
 };
 
 ContentWidths.parameters = {
+	docs: {
+		description: {
+			story: description,
+		},
+	},
 	controls: {
 		hideNoControlsWarning: true,
 	},
