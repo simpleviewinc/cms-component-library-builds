@@ -61,6 +61,10 @@
 	border: none;
 }
 
+:where(.dropdown-toggle.active) {
+	color: var(--brand-400);
+}
+
 :where(.open-icon, .close-icon) {
 	transition: opacity 0.2s ease;
 }
