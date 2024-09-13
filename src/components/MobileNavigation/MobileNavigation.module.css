@@ -29,14 +29,17 @@
 	--icon-font-size-override: var(--font-size-text-sm);
 }
 
-:where(.mobile-nav :global(.nav-link)) {
-	color: var(--gray-950);
+:where(.mobile-nav :global(.nav-link)),
+:where(.mobile-nav :global(.nav-link)):visited {
+	color: var(--gray-800);
 }
 
-:where(.mobile-nav :global(.nav-link.level-1)) {
+:where(.mobile-nav :global(.nav-link.level-1)),
+:where(.mobile-nav :global(.nav-link.level-1)):visited {
 	font-size: var(--font-size-text-xl);
 	line-height: var(--font-lineheight-text-xl);
 	letter-spacing: var(--font-letterspacing-text-xl);
+	color: var(--gray-950);
 }
 
 :where(.mobile-nav .nav-list.secondary)
@@ -54,7 +57,7 @@
 	}
 
 	:where(.mobile-nav .nav-list.secondary :global(.nav-link.level-1)) {
-		font-weight: var(--font-weight-semibold);
+		font-weight: var(--font-weight-medium);
 		font-size: var(--font-size-text-xl);
 		line-height: var(--font-lineheight-text-xl);
 		letter-spacing: var(--font-letterspacing-text-xl);
