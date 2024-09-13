@@ -39,6 +39,14 @@ export type GoogleMapProps = {
 	 */
 	apiKey?: string;
 	/**
+	 * Option to set the width of the map container
+	 */
+	width?: string;
+	/**
+	 * Option to set the height of the map container
+	 */
+	height?: string;
+	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
@@ -54,6 +62,9 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	onPOISelectHandler = () => {},
 	listingsCategoryMap,
 	defaultSelectedPOI,
+	width = '100%',
+	height = '100svh',
+	...otherProps
 }) => {
 	const [selectedPOI, setSelectedPOI] = React.useState<
 		POI['recid'] | undefined
@@ -105,7 +116,17 @@ const GoogleMapProvider: React.FC<GoogleMapProps> = ({
 	}
 
 	return (
-		<div className={styles.container}>
+		<div
+			className={`${styles.container} map-container`}
+			style={
+				{
+					'--map-width': width,
+					'--map-height': height,
+					...otherProps.style,
+				} as React.CSSProperties
+			}
+			{...otherProps}
+		>
 			<GoogleMap
 				bootstrapURLKeys={{ key: apiKey }}
 				defaultCenter={{

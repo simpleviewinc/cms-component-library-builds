@@ -4,32 +4,31 @@ import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
 } from './CoverLayoutTemplate';
 import { Text } from '../../Text';
-import DateRange from '../../DateRange';
-import styles from '../Cover.module.css';
 import { WrapLink } from '../../Link';
+import styles from '../Cover.module.css';
 
 const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function EventCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
 			classes: ['cover-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const category = (() => {
+			if (data.primary_cat) return data.primary_cat;
+			if (data.cat) return data.cat;
+			if (data.cats?.length) return data.cats[0];
+			if (data.subcats?.length) return data.subcats[0];
+			return null;
+		})();
 
 		return (
 			<CoverLayoutTemplate
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='date'
 				stickerTitle={
 					data.nextDate && `${new Date(data.nextDate)}`
@@ -47,11 +46,7 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					>
 						<Text
 							className={styles.venue}
-							variant={
-								sizeVariant === 'sm'
-									? 'textSm'
-									: 'textMd'
-							}
+							variant='textXs'
 							weight='medium'
 						>
 							{data.venue.title}
@@ -59,17 +54,14 @@ const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					</WrapLink>
 				)}
 
-				{(!!data.startDate || !!data.endDate) && (
+				{!!category && (
 					<Text
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						className={styles.cat}
+						as='p'
+						variant='textXs'
 						weight='medium'
 					>
-						<DateRange
-							startDate={data.startDate}
-							endDate={data.endDate}
-						/>
+						{category.title}
 					</Text>
 				)}
 			</CoverLayoutTemplate>

@@ -7,13 +7,7 @@ import styles from '../Cover.module.css';
 
 const BlogCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function BlogCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -26,7 +20,6 @@ const BlogCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='blog'
 				stickerTitle={data.cats && data.cats[0].title}
 				{...otherProps}

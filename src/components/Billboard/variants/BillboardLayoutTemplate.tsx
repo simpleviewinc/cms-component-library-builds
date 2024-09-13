@@ -37,7 +37,7 @@ const BillboardLayoutTemplate = forwardRef<
 });
 
 export const BillboardSlide = forwardRef<
-	HTMLElement | HTMLDivElement,
+	HTMLElement & HTMLDivElement,
 	BillboardSlideProps
 >(function BillboardSlide(
 	{
@@ -49,6 +49,7 @@ export const BillboardSlide = forwardRef<
 		hideButtonLink = false,
 		buttonText = 'Learn More',
 		hideSubtitle = false,
+		hideDescription = false,
 		variant = 'classic',
 		titleGraphic = undefined,
 		video = undefined,
@@ -70,6 +71,8 @@ export const BillboardSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
+	const OuterComponent: React.ElementType =
+		variant === 'slim' || variant === 'mosaic' ? 'div' : 'article';
 	const subtitle = (() => {
 		if (data.isDTN) return 'Sponsored';
 		if (data.subtitle?.trim().length && !hideSubtitle)
@@ -85,16 +88,18 @@ export const BillboardSlide = forwardRef<
 			{data.description}
 		</Text>
 	);
-	const descriptionRender = data.isDTN ? (
-		description
-	) : (
-		<LineClamp
-			className={styles['billboard-description-clamp']}
-			maxLine={2}
-		>
-			{description}
-		</LineClamp>
-	);
+	const descriptionRender = (() => {
+		if (data.isDTN) return description;
+		if (hideDescription) return null;
+		return (
+			<LineClamp
+				className={styles['billboard-description-clamp']}
+				maxLine={2}
+			>
+				{description}
+			</LineClamp>
+		);
+	})();
 	const imageRender = (
 		<div className={styles['billboard-image-outer']}>
 			{!!photoCredit?.trim().length && (
@@ -196,104 +201,98 @@ export const BillboardSlide = forwardRef<
 		};
 	}, [videoSource, variant, video?.url, videoFailedToLoad]);
 
-	if (variant === 'slim') {
-		return (
-			<div
-				ref={ref as React.ForwardedRef<HTMLDivElement>}
-				className={classes}
-				{...otherProps}
-			>
-				<div className={styles['billboard-details']}>
+	return (
+		<OuterComponent
+			ref={ref}
+			className={classes}
+			{...otherProps}
+		>
+			<div className={styles['billboard-details']}>
+				{variant === 'slim' ? (
 					<Text
 						className={styles['billboard-title']}
-						id={`${titleID}_title`}
+						id={`${data._id}_title`}
 						as={`h${heading}`}
 						variant='displayXs'
 						weight='semibold'
 					>
 						{data.title}
 					</Text>
-				</div>
-
-				{imageRender}
-			</div>
-		);
-	}
-
-	return (
-		<article
-			ref={ref}
-			className={classes}
-			{...otherProps}
-		>
-			<div className={styles['billboard-details']}>
-				<div className={styles['billboard-content']}>
-					{variant === 'video' && !!titleGraphic && (
-						<Image
-							className={styles['title-graphic']}
-							defaultSource={{
-								imageUrl: titleGraphic.url,
-							}}
-							id={titleGraphic.id}
-							aria-hidden='true'
-						/>
-					)}
-					<hgroup
-						role='group'
-						aria-roledescription='Heading Group'
-					>
-						{!!subtitle && (
-							<Text
-								className={styles['billboard-subtitle']}
-								variant={
-									variant === 'video'
-										? 'textMd'
-										: 'textSm'
-								}
-								weight='medium'
-								aria-roledescription='subtitle'
+				) : (
+					<>
+						<div className={styles['billboard-content']}>
+							{variant === 'video' && !!titleGraphic && (
+								<Image
+									className={styles['title-graphic']}
+									defaultSource={{
+										imageUrl: titleGraphic.url,
+									}}
+									id={titleGraphic.id}
+									aria-hidden='true'
+								/>
+							)}
+							<hgroup
+								role='group'
+								aria-roledescription='Heading Group'
 							>
-								{subtitle}
-							</Text>
-						)}
-						<Text
-							className={styles['billboard-title']}
-							id={
-								titleID ? `${titleID}_title` : undefined
-							}
-							as={`h${heading}`}
-							variant={
-								variant === 'video'
-									? 'displaySm'
-									: 'displayXs'
-							}
-							weight='semibold'
-						>
-							{data.title}
-						</Text>
-					</hgroup>
+								{!!subtitle && (
+									<Text
+										className={
+											styles['billboard-subtitle']
+										}
+										variant={
+											variant === 'video'
+												? 'textMd'
+												: 'textSm'
+										}
+										weight='medium'
+										aria-roledescription='subtitle'
+									>
+										{subtitle}
+									</Text>
+								)}
+								<Text
+									className={
+										styles['billboard-title']
+									}
+									id={
+										titleID
+											? `${titleID}_title`
+											: undefined
+									}
+									as={`h${heading}`}
+									variant='displayXs'
+									weight='semibold'
+								>
+									{data.title}
+								</Text>
+							</hgroup>
 
-					{!!data.description?.trim().length &&
-						descriptionRender}
-				</div>
+							{!!data.description?.trim().length &&
+								descriptionRender}
+						</div>
 
-				{!!data.link &&
-					!!data.link.url &&
-					!hideButtonLink &&
-					buttonText !== '' && (
-						<Link
-							to={data.link}
-							size='medium'
-							variant='primary'
-							className={styles['billboard-button']}
-						>
-							{buttonText}
-						</Link>
-					)}
+						{!!data.link &&
+							!!data.link.url &&
+							!hideButtonLink &&
+							buttonText !== '' && (
+								<Link
+									to={data.link}
+									size='medium'
+									variant='primary'
+									className={
+										styles['billboard-button']
+									}
+								>
+									{buttonText}
+								</Link>
+							)}
+					</>
+				)}
 			</div>
 
 			{imageRender}
-		</article>
+		</OuterComponent>
 	);
 });
 

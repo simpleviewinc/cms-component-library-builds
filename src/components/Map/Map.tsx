@@ -55,6 +55,14 @@ export type MapProps = {
 	 */
 	apiKey?: string;
 	/**
+	 * Option to set the width of the map container
+	 */
+	width?: string;
+	/**
+	 * Option to set the height of the map container
+	 */
+	height?: string;
+	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
@@ -67,6 +75,9 @@ export type MapProps = {
  * CSS Custom Properties:
  * - `--icon-size`: The size of the POI marker icon. [`45px`]
  * - `--icon-color`: The color of the POI marker icon (applies only to FontAwesome icons). [`var(--brand-500)`]
+ * - `--info-window-pointer-size`: The size of the pointer arrow on the top of the info window. [`10px`]
+ * - `--map-width-override`: The width of the map container [`100%`]
+ * - `--map-height-override`: The height of the map container [`100svh`]
  * - `--info-window-offset`: The gap between the POI marker icon and the info window. [`10px`]
  */
 
@@ -81,6 +92,8 @@ const Map: React.FC<MapProps> = ({
 	apiKey = '',
 	listingsCategoryMap,
 	markerIcon,
+	width = '100%',
+	height = '100svh',
 }) => {
 	let MapProvider: React.ReactNode;
 
@@ -134,6 +147,8 @@ const Map: React.FC<MapProps> = ({
 					}
 					markerIcon={marker}
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
+					width={width}
+					height={height}
 					listingsCategoryMap={listingsCategoryMap}
 				/>
 			);
