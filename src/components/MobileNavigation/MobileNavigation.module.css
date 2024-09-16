@@ -47,6 +47,7 @@
 	font-size: var(--font-size-text-md);
 	line-height: var(--font-lineheight-text-md);
 	letter-spacing: var(--font-letterspacing-text-md);
+	font-weight: var(--font-weight-medium);
 }
 
 @media (min-width: 37.5em) {
@@ -57,7 +58,7 @@
 	}
 
 	:where(.mobile-nav .nav-list.secondary :global(.nav-link.level-1)) {
-		font-weight: var(--font-weight-medium);
+		font-weight: var(--font-weight-semibold);
 		font-size: var(--font-size-text-xl);
 		line-height: var(--font-lineheight-text-xl);
 		letter-spacing: var(--font-letterspacing-text-xl);
