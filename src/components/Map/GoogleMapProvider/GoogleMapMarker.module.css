@@ -96,7 +96,7 @@
 
 :where(.marker:has(:global(.rate-pin)) button):focus-visible
 	:global(.rate-pin) {
-	--rate-pin-border-color-override: rgba(158, 119, 237, 0.24);
+	--rate-pin-border-color-override: var(--brand-500);
 }
 
 :where(.marker:has(:global(.rate-pin)) button):focus-visible {
