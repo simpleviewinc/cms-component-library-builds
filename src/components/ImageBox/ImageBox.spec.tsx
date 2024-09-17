@@ -80,7 +80,7 @@ describe('ImageBox', () => {
 		render(
 			<ImageBox
 				image={image}
-				showCredits={false}
+				hidePhotoCredit
 				data-testid='test-image-box'
 			/>,
 		);

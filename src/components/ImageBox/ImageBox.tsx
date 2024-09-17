@@ -21,7 +21,7 @@ export type ImageBoxProps = {
 	/**
 	 * Option to show or hide the image credit
 	 */
-	showCredits?: boolean;
+	hidePhotoCredit?: boolean;
 	/**
 	 * Option to show or hide the image credit icon
 	 */
@@ -41,7 +41,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 		{
 			image,
 			caption = undefined,
-			showCredits = true,
+			hidePhotoCredit = false,
 			hidePhotoCreditIcon = false,
 			aspectRatio = '3:2',
 			className = '',
@@ -97,7 +97,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 								altText={image.alt_text}
 								id={image._id}
 							/>
-							{!!image.credits && showCredits && (
+							{!!image.credits && !hidePhotoCredit && (
 								<PhotoCredit
 									title={image.credits}
 									hideIcon={hidePhotoCreditIcon}
