@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import FilterBar, { type FilterBarProps } from './FilterBar';
 
@@ -9,9 +9,31 @@ export default {
 
 const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { selectedFilters, setSelectedFilters, ...restArgs } = {
+	const { selectedFilters, setSelectedFilters, startDate: startDateArg, endDate: endDateArg, ...restArgs } = {
 		...args,
 	};
+		const [startDate, setStartDate] = useState<string | undefined>(
+			startDateArg
+				? new Date(startDateArg).toISOString()
+				: undefined
+		);
+		const [endDate, setEndDate] = useState<string | undefined>(
+			endDateArg ? new Date(endDateArg).toISOString() : undefined
+		);
+
+		useEffect(() => {
+			setStartDate(
+				startDateArg
+					? new Date(startDateArg).toISOString()
+					: undefined,
+			);
+		}, [startDateArg]);
+
+		useEffect(() => {
+			setEndDate(
+				endDateArg ? new Date(endDateArg).toISOString() : undefined,
+			);
+		}, [endDateArg]);
 	const [selectedSBFilters, setSelectedSBFilters] =
 		useState(selectedFilters);
 
@@ -20,6 +42,10 @@ const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 			<FilterBar
 				selectedFilters={selectedSBFilters}
 				setSelectedFilters={setSelectedSBFilters}
+				startDate={startDate}
+				endDate={endDate}
+				setStartDate={setStartDate}
+				setEndDate={setEndDate}
 				{...restArgs}
 			/>
 		</div>
@@ -44,6 +70,8 @@ Default.args = {
 		{ id: 'free-wifi', label: 'Free Wifi' },
 		{ id: 'laundry-service', label: 'Laundry Service' },
 	],
+	startDate: new Date().toISOString(),
+	endDate: new Date().toISOString(),
 };
 
 Default.argTypes = {

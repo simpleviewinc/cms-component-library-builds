@@ -84,10 +84,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						/>
 						{valueState}
 					</Button>
-					<div
-						{...popover}
-						aria-label='Guest counter'
-					>
+					<div {...popover}>
 						<div className={styles['popover-header']}>
 							<Text
 								variant='textMd'
@@ -116,12 +113,15 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							value={value}
 							onValueChange={handleClick}
 							allowDecimals={false}
+							aria-label={`Guest counter: ${valueState}guest`}
+							aria-relevant='all'
 						/>
 						<Button
 							className={styles['update-button']}
 							label='Update'
 							variant='secondaryGray'
 							size='small'
+							data-popover-last-button
 							popovertarget={id}
 						>
 							Update

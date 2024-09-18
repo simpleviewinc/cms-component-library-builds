@@ -287,7 +287,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 					<TextInput
 						labelHidden
 						name='counter-input'
-						label='Counter'
+						label={`${valueState}`}
 						value={valueState}
 						onChange={(e) => handleInput(e)}
 						onFocus={(e) => handleFocus(e)}
@@ -295,6 +295,8 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						type='number'
 						min={minState.toString()}
 						max={maxState.toString()}
+						aria-live='polite'
+						aria-relevant='all'
 					/>
 					<Button
 						buttonType='button'

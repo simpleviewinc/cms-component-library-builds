@@ -1,10 +1,15 @@
 :where(.guest-counter .trigger-button) {
+	position: relative;
 	padding: 10px 24px 10px 20px;
 	min-width: 78px;
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
 	justify-content: center;
 	flex-shrink: 0;
+}
+
+:where(.guest-counter .trigger-button):focus-visible {
+	z-index: var(--z-index-override, var(--layer-2, inherit));
 }
 
 :where(.guest-counter .trigger-button > span) {
@@ -56,6 +61,7 @@
 	height: 30px;
 	padding: 0;
 	margin-inline-start: -9px;
+	cursor: pointer;
 }
 
 :where(.guest-counter .update-button) {

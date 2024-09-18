@@ -73,7 +73,7 @@
 }
 
 /* lg */
-
+/* 
 :where(.calendar.lg) {
 	width: 420px;
 	--header-font-size: var(--font-size-text-xl);
@@ -89,4 +89,23 @@
 
 :where(.calendar.lg .row-head .cell) {
 	flex: 0 0 54px;
+} */
+
+@container (min-width: 26.25em) {
+:where(.calendar:not(.sm)) {
+		width: 420px;
+		--header-font-size: var(--font-size-text-xl);
+		--legend-font-size: var(--font-size-text-md);
+		--legend-font-weight: var(--font-weight-regular);
+	}
+
+	:where(.calendar:not(.sm) .row-head) {
+		line-height: 20px;
+		padding-bottom: 7px;
+		padding-top: 7px;
+	}
+
+	:where(.calendar:not(.sm) .row-head .cell) {
+		flex: 0 0 54px;
+	}
 }
