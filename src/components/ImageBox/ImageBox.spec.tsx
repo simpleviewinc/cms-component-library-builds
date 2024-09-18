@@ -61,7 +61,7 @@ describe('ImageBox', () => {
 		render(
 			<ImageBox
 				image={image}
-				aspectRatio='16:9'
+				aspectRatio={[16, 9]}
 				data-testid='test-image-box'
 			/>,
 		);

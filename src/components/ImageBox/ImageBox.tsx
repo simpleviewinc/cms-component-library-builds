@@ -27,9 +27,9 @@ export type ImageBoxProps = {
 	 */
 	hidePhotoCreditIcon?: boolean;
 	/**
-	 * The aspect ratio the image should be cropped to
+	 * Tuple to set the aspect ratio, `[width, height]`
 	 */
-	aspectRatio?: '3:2' | '16:9';
+	aspectRatio?: [number, number];
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -43,7 +43,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 			caption = undefined,
 			hidePhotoCredit = false,
 			hidePhotoCreditIcon = false,
-			aspectRatio = '3:2',
+			aspectRatio = [3, 2],
 			className = '',
 			...otherProps
 		},
@@ -53,7 +53,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 			classes: ['image-box', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const aspect = aspectRatio === '3:2' ? 3 / 2 : 16 / 9;
+		const aspect = aspectRatio[0] / aspectRatio[1];
 		const generateSourcesArgs: GenerateSourcesProps = {
 			asset:
 				image.resource_raw.public_id ||
