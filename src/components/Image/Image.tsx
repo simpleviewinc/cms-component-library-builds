@@ -8,14 +8,17 @@ export type ImageType = {
 	/**
 	 * Sets the `<source>` tag attributes
 	 *
-	 * `imageURL` is used to fill the `srcset` attribute
-	 * `minScreenWidth` is used to fill the `media` attribute
-	 * `imageFormat` is used to fill the `type` attribute
+	 * - `imageURL` is used to fill the `srcset` attribute
+	 * - `minScreenWidth` is used to fill the `media` attribute
+	 * - `imageFormat` is used to fill the `type` attribute
+	 * - `width` and `height` are used to generate aspect ratio styles in the SlideMedia component. They are not used by the Image component directly.
 	 */
 	sources?: {
 		imageUrl: string;
 		minScreenWidth?: string;
 		imageFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
+		width?: number;
+		height?: number;
 	}[];
 	/**
 	 * Sets the default `<img>` tag `src`, along with `width` and `height`, if they are provided

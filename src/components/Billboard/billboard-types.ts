@@ -35,31 +35,35 @@ export type BillboardProps = {
 	 */
 	data: DataType | DataType[];
 	/**
-	 * Determines the billboard variant type. Defaults to `'classic'`.
+	 * Determines the billboard variant type
 	 */
 	variant?: BillboardVariant;
 	/**
-	 * Determines the heading tag in the content section. Defaults to `1`. For the Carousel Billboard, this setting only applies to the first slide, the rest of which will have `2`-level headings.
+	 * Determines the heading tag in the content section
 	 */
 	heading?: HeadingType;
+	/**
+	 * Option to show or hide the slide description
+	 */
+	hideDescription?: boolean;
 	/**
 	 * The title to display in the photo credit sticker. The photo credit will not show if no string is passed.
 	 */
 	photoCredit?: string;
 	/**
-	 * Option to show or hide the camera icon when using the photo credit. Default value is `false`.
+	 * Option to show or hide the camera icon when using the photo credit
 	 */
 	hidePhotoCreditIcon?: boolean;
 	/**
-	 * Option to show or hide the button link. Default value is `false`.
+	 * Option to show or hide the button link
 	 */
 	hideButtonLink?: boolean;
 	/**
-	 * Sets the link button's text. Defaults to "Learn More".
+	 * Sets the link button's text
 	 */
 	buttonText?: string;
 	/**
-	 * Option to show or hide the slide subtitle. Default value is `false`.
+	 * Option to show or hide the slide subtitle
 	 */
 	hideSubtitle?: boolean;
 	/**
@@ -76,6 +80,9 @@ export type BillboardProps = {
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 export type BillboardLayoutTemplateProps = {
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
 	titleID: string;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLElement>;
@@ -87,6 +94,7 @@ export type BillboardSlideProps = {
 	 */
 	titleID?: string;
 	heading?: HeadingType;
+	hideDescription?: boolean;
 	photoCredit?: string;
 	hidePhotoCreditIcon?: boolean;
 	hideButtonLink?: boolean;
@@ -96,7 +104,7 @@ export type BillboardSlideProps = {
 	titleGraphic?: BillboardTitleGraphicType;
 	video?: BillboardVideoType;
 } & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement | HTMLDivElement>;
+	React.HtmlHTMLAttributes<HTMLElement & HTMLDivElement>;
 
 export type ClassicBillboardProps = {
 	data: DataType;
@@ -134,9 +142,6 @@ export type CarouselBillboardProps = {
 	 * ID to be assigned to the first slide heading for accessibility purposes
 	 */
 	titleID: string;
-	/**
-	 * For the Carousel Billboard, `heading` only applies to the first slide. Defaults to `2`.
-	 */
 	heading?: HeadingType;
 	hidePhotoCreditIcon?: boolean;
 	hideButtonLink?: boolean;
@@ -158,6 +163,20 @@ export type VideoBillboardProps = {
 	video?: BillboardVideoType;
 	hideButtonLink?: boolean;
 	buttonText?: string;
+	hideSubtitle?: boolean;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLElement>;
+
+export type MosaicBillboardProps = {
+	/**
+	 * An array of slide data to feed into the slideshow. Allows up to 5 to be rendered.
+	 */
+	data: DataType[];
+	/**
+	 * ID to be assigned to the first slide heading for accessibility purposes
+	 */
+	titleID: string;
+	heading?: HeadingType;
 	hideSubtitle?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
