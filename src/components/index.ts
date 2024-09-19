@@ -88,6 +88,9 @@ export * from './IconTile';
 export { default as Image } from './Image';
 export * from './Image';
 
+export { default as ImageBox } from './ImageBox';
+export * from './ImageBox';
+
 export { default as ImageTidbit } from './ImageTidbit';
 export * from './ImageTidbit';
 
