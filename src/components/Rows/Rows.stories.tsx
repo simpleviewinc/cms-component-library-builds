@@ -51,7 +51,6 @@ CoverRow.args = {
 	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
-	sizeVariant: 'sm',
 	componentType: 'cover',
 	rowTitle: 'Cover Row Title',
 	rowLink: link,
@@ -123,7 +122,6 @@ export const ImageTidbitRow = TemplateImageTidbit.bind({});
 ImageTidbitRow.args = {
 	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
-	sizeVariant: 'sm',
 	componentType: 'imageTidbit',
 	rowTitle: 'Image Tidbit Row Title',
 	rowLink: link,

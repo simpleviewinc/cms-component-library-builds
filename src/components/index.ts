@@ -144,6 +144,9 @@ export * from './MapPlaceholder';
 export { default as Marquee } from './Marquee';
 export * from './Marquee';
 
+export { default as MobileNavigation } from './MobileNavigation';
+export * from './MobileNavigation';
+
 export { default as NavCallsToAction } from './NavCallsToAction';
 export * from './NavCallsToAction';
 

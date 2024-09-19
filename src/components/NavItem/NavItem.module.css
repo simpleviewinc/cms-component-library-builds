@@ -25,6 +25,7 @@
 	font-weight: var(--font-weight-medium);
 	font-size: var(--font-size-text-lg);
 	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
 	text-decoration: none;
 	color: var(--gray-800);
 }
@@ -37,6 +38,7 @@
 	font-weight: var(--font-weight-semibold);
 	font-size: var(--font-size-display-sm);
 	line-height: var(--font-lineheight-display-sm);
+	letter-spacing: var(--font-letterspacing-display-sm);
 	color: var(--gray-950);
 }
 
@@ -57,6 +59,10 @@
 	color: var(--brand-600);
 	background: none;
 	border: none;
+}
+
+:where(.dropdown-toggle.active) {
+	color: var(--brand-400);
 }
 
 :where(.open-icon, .close-icon) {
