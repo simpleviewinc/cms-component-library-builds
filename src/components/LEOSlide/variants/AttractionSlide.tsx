@@ -33,6 +33,16 @@ const AttractionSlide = forwardRef<
 		cssModules: [styles],
 	});
 	const listingData = data as ListingType;
+	const category = (() => {
+		if (listingData.primary_category)
+			return listingData.primary_category;
+		if (listingData.categories?.length)
+			return (
+				listingData.categories.find((cat) => cat.primary) ||
+				listingData.categories[0]
+			);
+		return null;
+	})();
 
 	return (
 		<LEOSlideLayout
@@ -52,6 +62,16 @@ const AttractionSlide = forwardRef<
 					weight='medium'
 				>
 					{listingData.region}
+				</Text>
+			)}
+			{!!category && (
+				<Text
+					className={`${styles['meta-text']} ${styles.cat}`}
+					as='p'
+					variant='textSm'
+					weight='medium'
+				>
+					{category.subcatname}
 				</Text>
 			)}
 			{listingData.tripadvisor &&

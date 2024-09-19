@@ -11,7 +11,7 @@ const AttractionCard = forwardRef<
 	HTMLElement,
 	CoverLayoutTemplateProps
 >(function AttractionCard(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -23,7 +23,6 @@ const AttractionCard = forwardRef<
 			ref={ref}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			stickerType='sticker'
 			stickerTitle={data.subcats && data.subcats[0].title}
 			{...otherProps}
@@ -31,7 +30,7 @@ const AttractionCard = forwardRef<
 		>
 			{!!data.region && (
 				<Text
-					variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					variant='textXs'
 					weight='medium'
 				>
 					{data.region.title}

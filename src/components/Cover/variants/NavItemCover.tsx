@@ -7,13 +7,7 @@ import styles from '../Cover.module.css';
 
 const NavItemCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function NavItemCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -26,7 +20,6 @@ const NavItemCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				{...otherProps}
 				className={classes}
 			/>

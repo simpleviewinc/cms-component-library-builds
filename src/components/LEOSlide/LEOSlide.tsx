@@ -15,9 +15,9 @@ import OfferSlide from './variants/OfferSlide';
 import RestaurantSlide from './variants/RestaurantSlide';
 import TourSlide from './variants/TourSlide';
 import { getListingVariantType } from '../../utils/utils';
-import styles from './LEOSlide.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 import { LEOSlideLayoutProps } from './layout/LEOSlideLayout';
+import styles from './LEOSlide.module.css';
 
 export type LEOSlideProps = {
 	/**
@@ -54,6 +54,14 @@ export type LEOSlideProps = {
 	 * Option to add custom label to "Ticket Upgrades" button
 	 */
 	ticketUpgradesLabel?: string;
+	/**
+	 * Only used in lodging variants that have booking data. Option to set the "Starting At" rate label text
+	 */
+	rateLabel?: string;
+	/**
+	 * Only used in lodging variants that have booking data. Option to set the number of deals on the "Deals" sticker
+	 */
+	numberOfDeals?: number;
 } & SVComponentWithChildren &
 	Omit<LEOSlideLayoutProps, 'leoType' | 'asset' | 'heading'> &
 	React.HTMLAttributes<HTMLElement>;
@@ -72,6 +80,8 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			pageLayoutType = 'default',
 			hasTripBuilder = false,
 			onMapButtonClickHandler,
+			rateLabel = 'Starting At',
+			numberOfDeals = 0,
 			children,
 			buyTicketsLabel = 'Buy Tickets',
 			ticketUpgradesUrl = undefined,
@@ -123,6 +133,8 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 					<ErrorBoundary name='Lodging LEO Slide'>
 						<LodgingSlide
 							data={data as ListingType}
+							rateLabel={rateLabel}
+							numberOfDeals={numberOfDeals}
 							{...sharedProps}
 							{...sharedMapProps}
 						/>

@@ -74,6 +74,19 @@ export const Variants: StoryFn<typeof Link> = (args) => {
 			>
 				Secondary Gray
 			</Link>
+			<div
+				style={{
+					padding: 'var(--space-3)',
+					background: 'var(--brand-600)',
+				}}
+			>
+				<Link
+					variant='secondaryWhite'
+					{...args}
+				>
+					Secondary White
+				</Link>
+			</div>
 		</div>
 	);
 };
