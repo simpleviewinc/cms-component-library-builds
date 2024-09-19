@@ -40,7 +40,7 @@ const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(
 				<Button
 					className={classes}
 					ref={ref}
-					label={ariaLabel}
+					label={ariaLabel || 'expand content'}
 					size='small'
 					startIcon={
 						icon && {
