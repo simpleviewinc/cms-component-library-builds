@@ -191,6 +191,9 @@ export * from './RadioButton';
 export { default as RadioGroup } from './RadioGroup';
 export * from './RadioGroup';
 
+export { default as RatePin } from './RatePin';
+export * from './RatePin';
+
 export { default as Rating } from './Rating';
 export * from './Rating';
 
