@@ -105,6 +105,136 @@ describe('Billboard', () => {
 		).toBeTruthy();
 	});
 
+	it('renders a mosaic billboard when "variant" is set to "mosaic"', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+				]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const slides = Array.from(
+			billboard.querySelectorAll(`.${styles['billboard-slide']}`),
+		);
+
+		expect(
+			billboard.classList.contains(styles['billboard-mosaic']),
+		).toBeTruthy();
+		expect(slides.length === 4).toBeTruthy();
+	});
+
+	it('renders the "billboard1" marquee variant when a single slide is passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[testData.slide]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+
+		expect(marquee?.classList.contains('billboard1')).toBeTruthy();
+	});
+
+	it('renders the "billboard2" marquee variant when two slides are passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[testData.slide, testData.navItem]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+
+		expect(marquee?.classList.contains('billboard2')).toBeTruthy();
+	});
+
+	it('renders the "billboard3" marquee variant when three slides are passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[testData.slide, testData.navItem, testData.blog]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+
+		expect(marquee?.classList.contains('billboard3')).toBeTruthy();
+	});
+
+	it('renders the "billboard4" marquee variant when four slides are passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+				]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+
+		expect(marquee?.classList.contains('billboard4')).toBeTruthy();
+	});
+
+	it('renders the "billboard5" marquee variant when five slides are passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+					testData.restaurant,
+				]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+
+		expect(marquee?.classList.contains('billboard5')).toBeTruthy();
+	});
+
+	it('renders the "billboard5" marquee variant when more than five slides are passed into the mosaic billboard', () => {
+		render(
+			<Billboard
+				data={[
+					testData.slide,
+					testData.navItem,
+					testData.blog,
+					testData.accommodation,
+					testData.restaurant,
+					testData.attraction,
+				]}
+				variant='mosaic'
+				data-testid='test-billboard'
+			/>,
+		);
+		const billboard = screen.getByTestId('test-billboard');
+		const marquee = billboard.querySelector('.marquee');
+		const slides = Array.from(
+			billboard.querySelectorAll(`.${styles['billboard-slide']}`),
+		);
+
+		expect(marquee?.classList.contains('billboard5')).toBeTruthy();
+		expect(slides.length === 5).toBeTruthy();
+	});
+
 	it('renders a "Sponsored" subtitle when "isDTN" is true', () => {
 		render(
 			<Billboard

@@ -9,13 +9,7 @@ import styles from '../Cover.module.css';
 
 const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function TourCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -28,7 +22,6 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='sticker'
 				stickerTitle={data.subcats && data.subcats[0].title}
 				{...otherProps}
@@ -37,9 +30,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				{!!data.region && (
 					<Text
 						as='p'
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.region.title}
@@ -49,17 +40,13 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						<Icon
 							name='clock'
 							appearance='regular'
-							iconSize={
-								sizeVariant === 'sm' ? 'sm' : 'md'
-							}
+							iconSize='sm'
 							widthType='fixed'
 						/>
 						{data.time_range}

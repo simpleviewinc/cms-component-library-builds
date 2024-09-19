@@ -161,6 +161,7 @@
 :where(.card .venue),
 :where(.card .region),
 :where(.card .subcat),
+:where(.card .cat),
 :where(.card .price-scale),
 :where(.card .date-range),
 :where(.card .time-range),
@@ -241,6 +242,7 @@
 	}
 
 	:where(.card .subcat),
+	:where(.card .cat),
 	:where(.card .region),
 	:where(.card .price-scale),
 	:where(.card .venue),

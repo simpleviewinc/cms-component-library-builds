@@ -31,10 +31,6 @@ export type CoverProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * Determines the size of the Cover.
-	 */
-	sizeVariant?: 'sm' | 'md';
-	/**
 	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
 	 */
 	hidePhotoCredit?: boolean;
@@ -53,7 +49,6 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	{
 		data,
 		listingsCategoryMap,
-		sizeVariant = 'md',
 		heading = 2,
 		hidePhotoCredit = false,
 		hidePhotoCreditIcon = false,
@@ -63,12 +58,7 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'cover',
-			'slide',
-			sizeVariant,
-			...className.trim().split(' '),
-		],
+		classes: ['cover', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const dataType = getVariantType({
@@ -79,7 +69,6 @@ const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
 
 	const sharedProps = {
 		data,
-		sizeVariant,
 		heading,
 		className: classes,
 		ref,
