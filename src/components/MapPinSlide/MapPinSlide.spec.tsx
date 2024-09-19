@@ -45,7 +45,7 @@ describe('MapPinSlide', () => {
 	it('renders bookdirect data', () => {
 		render(
 			<MapPinSlide
-				data={listingData[3]}
+				data={listingData[4]}
 				listingsCategoryMap={listingsCategoryMapping}
 				data-testid='test-map-pin'
 			/>,
