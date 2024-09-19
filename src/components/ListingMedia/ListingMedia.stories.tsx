@@ -98,10 +98,10 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 					</Text>
 					<Rating
 						className='rating'
-						rating={4}
-						colorVariant='black'
+						rating={4.5}
 						ratingType='tripAdvisor'
 						ratingLink='http://google.com'
+						tripAdvisorRatingImageUrl='https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.5-41254-5.svg'
 					/>
 				</div>
 			</div>

@@ -80,4 +80,35 @@ describe('ExpandButton', () => {
 
 		expect(onClick).toHaveBeenCalled();
 	});
+
+	it('should use the default aria-label', () => {
+		render(
+			<ExpandButton
+				icon={{ name: 'images' }}
+				data-testid='test-button'
+			>
+				(52)
+			</ExpandButton>,
+		);
+		const button = screen.getByTestId('test-button');
+		const label = button.getAttribute('aria-label');
+
+		expect(label).toBe('expand content');
+	});
+
+	it('should use a custom aria-label', () => {
+		render(
+			<ExpandButton
+				icon={{ name: 'images' }}
+				aria-label='custom aria label'
+				data-testid='test-button'
+			>
+				(52)
+			</ExpandButton>,
+		);
+		const button = screen.getByTestId('test-button');
+		const label = button.getAttribute('aria-label');
+
+		expect(label).toBe('custom aria label');
+	});
 });

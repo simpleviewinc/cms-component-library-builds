@@ -1,5 +1,4 @@
 :where(.img-cont) {
-	aspect-ratio: var(--aspect-ratio);
 	display: grid;
 	grid-template-columns: 1fr;
 	grid-template-rows: 1fr;

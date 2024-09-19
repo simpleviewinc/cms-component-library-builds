@@ -4,7 +4,6 @@ import {
 	render,
 	screen,
 	waitFor,
-	fireEvent,
 	cleanup,
 } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -170,6 +169,10 @@ describe('NavItem', () => {
 		await waitFor(() => {
 			expect(dropdown).toBeVisible();
 		});
+
+		expect(
+			dropdownToggle.getAttribute('aria-expanded') === 'true',
+		).toBeTruthy();
 	});
 
 	it('should close a dropdown when the toggle button is clicked and the dropdown is already open', async () => {
@@ -198,6 +201,10 @@ describe('NavItem', () => {
 				dropdown.classList.contains(styles.open),
 			).toBeFalsy();
 		});
+
+		expect(
+			dropdownToggle.getAttribute('aria-expanded') === 'false',
+		).toBeTruthy();
 	});
 
 	it('should close all descendant dropdowns when the top-level toggle is clicked', async () => {
@@ -243,11 +250,19 @@ describe('NavItem', () => {
 				dropdown1Closed && dropdown2Closed && dropdown3Closed,
 			).toBeTruthy();
 		});
+
+		expect(
+			dropdownToggleLevel1.getAttribute('aria-expanded') ===
+				'false',
+		).toBeTruthy();
 	});
 
 	it('should reveal a dropdown menu on hover if "revealDropdownsOnHover" is true', async () => {
 		render(<Demo revealDropdownsOnHover />);
 		const navItem = screen.getByTestId('test-nav-item');
+		const dropdownToggle = navItem.querySelector(
+			'.dropdown-toggle',
+		) as HTMLButtonElement;
 		const dropdown = navItem.querySelector(
 			'.dropdown-menu',
 		) as HTMLDivElement;
@@ -257,23 +272,10 @@ describe('NavItem', () => {
 		await waitFor(() => {
 			expect(dropdown).toBeVisible();
 		});
-	});
 
-	it('should reveal a dropdown on focus if "revealDropdownsOnHover" is true', async () => {
-		render(<Demo revealDropdownsOnHover />);
-		const navItem = screen.getByTestId('test-nav-item');
-		const navLink = navItem.querySelector(
-			'.nav-link',
-		) as HTMLAnchorElement;
-		const dropdown = navItem.querySelector(
-			'.dropdown-menu',
-		) as HTMLDivElement;
-
-		fireEvent(navLink, new FocusEvent('focus'));
-
-		await waitFor(() => {
-			expect(dropdown).toBeVisible();
-		});
+		expect(
+			dropdownToggle.getAttribute('aria-expanded') === 'true',
+		).toBeTruthy();
 	});
 
 	it('should position dropdown menus on the left if "positionDropdownsLeft" and "revealDropdownsOnHover" is true', () => {

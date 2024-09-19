@@ -322,7 +322,9 @@ const NavItem = ({
 								} submenu`
 							}
 							aria-haspopup='true'
-							aria-expanded={dropdownOpen}
+							aria-expanded={
+								dropdownOpen ? 'true' : 'false'
+							}
 							aria-controls={`dropdown-${data.id}`}
 							onClick={handleToggleClick}
 							onKeyDown={handleToggleKeydown}

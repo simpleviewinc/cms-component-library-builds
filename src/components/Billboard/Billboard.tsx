@@ -6,6 +6,7 @@ import ClassicBillboard from './variants/ClassicBillboard';
 import SlimBillboard from './variants/SlimBillboard';
 import CarouselBillboard from './variants/CarouselBillboard';
 import VideoBillboard from './variants/VideoBillboard';
+import MosaicBillboard from './variants/MosaicBillboard';
 import styles from './Billboard.module.css';
 
 /**
@@ -69,6 +70,18 @@ const Billboard = forwardRef<HTMLElement, BillboardProps>(
 							titleGraphic={titleGraphic}
 							video={video}
 							{...otherProps}
+						/>
+					</ErrorBoundary>
+				);
+			case 'mosaic':
+				return (
+					<ErrorBoundary name='Mosaic Billboard'>
+						<MosaicBillboard
+							ref={ref}
+							className={classes}
+							data={dataArray}
+							titleID={titleID}
+							{...propsSansPhotoCredit}
 						/>
 					</ErrorBoundary>
 				);

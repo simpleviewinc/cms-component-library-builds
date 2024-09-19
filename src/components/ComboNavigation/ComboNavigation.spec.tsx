@@ -1,6 +1,6 @@
 /* eslint-disable testing-library/no-node-access */
 import React, { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, cleanup } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import {
@@ -37,6 +37,8 @@ const Demo = () => {
 expect.extend(toHaveNoViolations);
 
 describe('ComboNavigation', () => {
+	afterEach(cleanup);
+
 	it('should render one primary and one secondary nav list', () => {
 		render(
 			<ComboNavigation
