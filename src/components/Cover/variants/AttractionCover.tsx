@@ -42,6 +42,7 @@ const AttractionCard = forwardRef<
 					rating={data.rating.rating}
 					colorVariant='white'
 					ratingLink={data.rating.link}
+					tripAdvisorRatingImageUrl={data.rating.image}
 				/>
 			)}
 		</CoverLayoutTemplate>

@@ -1,11 +1,10 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useId } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Icon, { IconProps } from '../Icon';
 import { WrapLink } from '../Link';
-import TripAdvisorIconBlack from './TripAdvisorIconBlack';
-import TripAdvisorIconWhite from './TripAdvisorIconWhite';
 import ErrorBoundary from '../ErrorBoundary';
+import Image from '../Image';
 import styles from './Rating.module.css';
 
 export type RatingProps = {
@@ -18,9 +17,13 @@ export type RatingProps = {
 	 */
 	ratingType?: 'tripAdvisor' | 'viator' | 'custom';
 	/**
-	 * Sets the tripAdvisor or Viator color variant.
+	 * Sets the color variant. Not used if `ratingType` is set to `'tripAdvisor'`
 	 */
 	colorVariant?: 'black' | 'white';
+	/**
+	 * Sets the rating image for Tripadvisor ratings. Required if `ratingType` is set to `'tripAdvisor'`
+	 */
+	tripAdvisorRatingImageUrl?: string;
 	/**
 	 * Sets the icon shape for the `custom` rating type.
 	 */
@@ -48,6 +51,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		rating,
 		ratingType = 'tripAdvisor',
 		colorVariant = 'black',
+		tripAdvisorRatingImageUrl = undefined,
 		totalRatings = undefined,
 		ratingLink,
 		customIconShape,
@@ -57,6 +61,8 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 	},
 	ref,
 ) {
+	const imageID = useId();
+	const iconID = useId();
 	const classes = getClasses({
 		classes: [
 			'rating',
@@ -67,6 +73,96 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		],
 		cssModules: [styles],
 	});
+	const sanitizedRating = (() => {
+		if (rating < 1) return ratingType === 'tripAdvisor' ? 1 : 0.5; // there should never be a rating lower than 1 for Tripadvisor or lower than 0.5 for others
+		if (rating > 5) return 5; // there should never be a rating greater than 5
+		return Math.round(rating / 0.5) * 0.5;
+	})();
+	const fullRatings = Math.floor(sanitizedRating);
+	const remainingEmptyRatings = Math.max(
+		0,
+		5 - Math.ceil(sanitizedRating),
+	);
+	const hasHalfRating = sanitizedRating % 1 !== 0;
+	const iconShape =
+		ratingType === 'viator' ||
+		(ratingType === 'custom' && customIconShape === 'star')
+			? 'star'
+			: 'circle';
+	const showCustomLeadingImage =
+		ratingType === 'custom' && customLeadingImage !== undefined;
+	const showTotalRating = Boolean(
+		ratingType !== 'tripAdvisor' &&
+			totalRatings &&
+			totalRatings > 0,
+	);
+
+	const renderStars = () => {
+		if (ratingType === 'tripAdvisor' && tripAdvisorRatingImageUrl) {
+			return (
+				<Image
+					className={styles['ta-rating-image']}
+					defaultSource={{
+						imageUrl: tripAdvisorRatingImageUrl,
+					}}
+					altText={`Tripadvisor traveler rating: ${rating} out of 5`}
+					id={imageID}
+				/>
+			);
+		}
+
+		const ratings = [];
+		const sharedIconProps: Partial<IconProps> = {
+			iconSize: iconShape === 'star' ? 'md' : 'sm',
+			widthType: 'inherit',
+			className: styles['rating-icon'],
+		};
+		for (let i = 0; i < fullRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance={
+						iconShape === 'star' ? 'sharp-solid' : 'solid'
+					}
+					key={`${iconID}-${i}`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		if (hasHalfRating) {
+			ratings.push(
+				<Icon
+					name={`${iconShape}-half-stroke`}
+					appearance={
+						iconShape === 'star'
+							? 'sharp-regular'
+							: 'regular'
+					}
+					key={`${iconID}-half`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		for (let i = 0; i < remainingEmptyRatings; i++) {
+			ratings.push(
+				<Icon
+					name={iconShape}
+					appearance={
+						iconShape === 'star'
+							? 'sharp-regular'
+							: 'regular'
+					}
+					key={`${iconID}-${i}-empty`}
+					{...sharedIconProps}
+				/>,
+			);
+		}
+		return ratings;
+	};
+
+	let ariaLabel = `${rating} rating`;
+	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
+	if (ratingType === 'viator') ariaLabel += ' with Viator';
 
 	if (process.env.NODE_ENV !== 'production') {
 		if (
@@ -78,7 +174,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			console.error(
 				`The Rating component requires, and will not display without, a valid number greater than zero for the rating value.`,
 			);
-			return null;
 		}
 		if (rating <= 0) {
 			// eslint-disable-next-line no-console
@@ -94,87 +189,25 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 				`The rating value must not be greater than 5. The rating will be set to 5.`,
 			);
 		}
+		if (
+			ratingType === 'tripAdvisor' &&
+			!tripAdvisorRatingImageUrl
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'"tripAdvisorRatingImageUrl" is required when "ratingType" is set to "tripAdvisor"',
+			);
+		}
 	}
-	const sanitizedRating = (() => {
-		if (rating < 1) return ratingType === 'tripAdvisor' ? 1 : 0.5; // there should never be a rating lower than 1 for Tripadvisor or lower than 0.5 for others
-		if (rating > 5) return 5; // there should never be a rating greater than 5
-		return Math.round(rating / 0.5) * 0.5;
-	})();
 
-	const fullRatings = Math.floor(sanitizedRating);
-	const remainingEmptyRatings = Math.max(
-		0,
-		5 - Math.ceil(sanitizedRating),
-	);
-	const hasHalfRating = sanitizedRating % 1 !== 0;
-	const iconShape =
-		ratingType === 'viator' ||
-		(ratingType === 'custom' && customIconShape === 'star')
-			? 'star'
-			: 'circle';
-
-	const renderStars = () => {
-		const ratings = [];
-		const guid = Date.now();
-		const sharedIconProps: Partial<IconProps> = {
-			iconSize: iconShape === 'star' ? 'md' : 'sm',
-			widthType: 'inherit',
-			className: styles['rating-icon'],
-		};
-		for (let i = 0; i < fullRatings; i++) {
-			ratings.push(
-				<Icon
-					name={iconShape}
-					appearance={
-						iconShape === 'star' ? 'sharp-solid' : 'solid'
-					}
-					key={`${guid}-${i}`}
-					{...sharedIconProps}
-				/>,
-			);
-		}
-		if (hasHalfRating) {
-			ratings.push(
-				<Icon
-					name={`${iconShape}-half-stroke`}
-					appearance={
-						iconShape === 'star'
-							? 'sharp-regular'
-							: 'regular'
-					}
-					key={`${guid}-half`}
-					{...sharedIconProps}
-				/>,
-			);
-		}
-		for (let i = 0; i < remainingEmptyRatings; i++) {
-			ratings.push(
-				<Icon
-					name={iconShape}
-					appearance={
-						iconShape === 'star'
-							? 'sharp-regular'
-							: 'regular'
-					}
-					key={`${guid}-${i}-empty`}
-					{...sharedIconProps}
-				/>,
-			);
-		}
-		return ratings;
-	};
-
-	const showCustomLeadingImage =
-		ratingType === 'custom' && customLeadingImage !== undefined;
-	const showTotalRating = Boolean(
-		ratingType !== 'tripAdvisor' &&
-			totalRatings &&
-			totalRatings > 0,
-	);
-
-	let ariaLabel = `${rating} rating`;
-	if (ratingType === 'tripAdvisor') ariaLabel += ' with Trip Advisor';
-	if (ratingType === 'viator') ariaLabel += ' with Viator';
+	if (
+		!rating ||
+		typeof rating !== 'number' ||
+		Number.isNaN(rating) ||
+		(ratingType === 'tripAdvisor' && !tripAdvisorRatingImageUrl)
+	) {
+		return null;
+	}
 
 	return (
 		<ErrorBoundary name='Rating'>
@@ -198,15 +231,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 							: undefined
 					}
 				>
-					{ratingType === 'tripAdvisor' && (
-						<span>
-							{colorVariant === 'black' ? (
-								<TripAdvisorIconBlack />
-							) : (
-								<TripAdvisorIconWhite />
-							)}
-						</span>
-					)}
 					{showCustomLeadingImage && customLeadingImage}
 					<span className={styles['rating-icons']}>
 						{renderStars()}

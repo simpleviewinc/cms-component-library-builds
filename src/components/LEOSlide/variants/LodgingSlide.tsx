@@ -162,6 +162,9 @@ const LodgingSlide = forwardRef<
 						className={slideStyles.rating}
 						rating={listingData.tripadvisor.rating}
 						ratingLink={listingData.tripadvisor.taurl}
+						tripAdvisorRatingImageUrl={
+							listingData.tripadvisor.ratingimage
+						}
 					/>
 				)}
 			{listingData.recid &&
