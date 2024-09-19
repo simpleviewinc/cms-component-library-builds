@@ -241,6 +241,9 @@ export * from './NavLogo';
 export { default as Weather } from './Weather';
 export * from './Weather';
 
+export { default as Rows } from './Rows';
+export * from './Rows';
+
 export { default as NavigationCallout } from './NavigationCallout';
 export * from './NavigationCallout';
 
