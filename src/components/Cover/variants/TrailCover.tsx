@@ -9,13 +9,7 @@ import styles from '../Cover.module.css';
 
 const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function TrailCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant,
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -28,7 +22,6 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='difficulty'
 				stickerTitle={data.difficulty}
 				{...otherProps}
@@ -36,9 +29,7 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			>
 				{!!data.region && (
 					<Text
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.region.title}
@@ -49,21 +40,13 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Text
 						as='div'
 						className={styles['icon-item']}
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						<Icon
 							name='person-hiking'
-							iconSize={
-								sizeVariant === 'sm' ? 'sm' : 'md'
-							}
-							widthType={
-								sizeVariant === 'sm'
-									? 'fixed'
-									: 'inherit'
-							}
+							iconSize='sm'
+							widthType='fixed'
 						/>
 						{data.distance}
 					</Text>

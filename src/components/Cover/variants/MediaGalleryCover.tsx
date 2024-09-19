@@ -11,7 +11,7 @@ const MediaGalleryCover = forwardRef<
 	HTMLElement,
 	CoverLayoutTemplateProps
 >(function MediaGalleryCover(
-	{ data, heading = 2, sizeVariant, className = '', ...otherProps },
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -27,7 +27,6 @@ const MediaGalleryCover = forwardRef<
 			ref={ref}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			stickerType='media'
 			stickerTitle={
 				data.albumCount ? `${data.albumCount}` : undefined
@@ -36,12 +35,10 @@ const MediaGalleryCover = forwardRef<
 			className={classes}
 		>
 			{!!data.description?.trim().length && (
-				<LineClamp maxLine={sizeVariant === 'sm' ? 2 : 3}>
+				<LineClamp maxLine={2}>
 					<Text
 						className={styles.description}
-						variant={
-							sizeVariant === 'sm' ? 'bodySm' : 'bodyMd'
-						}
+						variant='bodyXs'
 						weight='medium'
 					>
 						{data.description}

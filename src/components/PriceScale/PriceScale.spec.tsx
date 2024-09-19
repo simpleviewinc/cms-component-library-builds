@@ -2,7 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import PriceScale from './PriceScale';
+import PriceScale, { PriceRatingType } from './PriceScale';
 import styles from './PriceScale.module.css';
 
 expect.extend(toHaveNoViolations);
@@ -72,6 +72,36 @@ describe('Price Scale', () => {
 		render(
 			<PriceScale
 				level={5}
+				data-testid='test-price-scale'
+			/>,
+		);
+		const scale = screen.getByTestId('test-price-scale');
+		const opaqueChildren = Array.from(scale.children).filter(
+			(child) => child.classList.contains(styles['sign-full']),
+		);
+
+		expect(opaqueChildren.length === 5).toBeTruthy();
+	});
+
+	it('renders a level-1 price scale if the "level" is less than 1', () => {
+		render(
+			<PriceScale
+				level={0 as PriceRatingType}
+				data-testid='test-price-scale'
+			/>,
+		);
+		const scale = screen.getByTestId('test-price-scale');
+		const opaqueChildren = Array.from(scale.children).filter(
+			(child) => child.classList.contains(styles['sign-full']),
+		);
+
+		expect(opaqueChildren.length === 1).toBeTruthy();
+	});
+
+	it('renders a level-5 price scale if the "level" is greater than 5', () => {
+		render(
+			<PriceScale
+				level={6 as PriceRatingType}
 				data-testid='test-price-scale'
 			/>,
 		);

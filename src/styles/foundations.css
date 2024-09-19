@@ -123,16 +123,10 @@
 	/* CONTENT WIDTHS */
 	--page-margin: 1.5rem;
 
-	--width-compact: 37.5rem;
 	--width-text: 56.25rem;
 	--width-media: 67.5rem;
 	--width-content: 87rem;
-	--width-feature: 90rem;
-	--width-double: 112.5rem;
 
-	--width-compact-with-margin: calc(
-		var(--width-compact) + (var(--page-margin) * 2)
-	);
 	--width-text-with-margin: calc(
 		var(--width-text) + (var(--page-margin) * 2)
 	);
@@ -141,12 +135,6 @@
 	);
 	--width-content-with-margin: calc(
 		var(--width-content) + (var(--page-margin) * 2)
-	);
-	--width-feature-with-margin: calc(
-		var(--width-feature) + (var(--page-margin) * 2)
-	);
-	--width-double-with-margin: calc(
-		var(--width-double) + (var(--page-margin) * 2)
 	);
 
 	/* FONT WEIGHT */

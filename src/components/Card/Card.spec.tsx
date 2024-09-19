@@ -119,14 +119,16 @@ describe('Card', () => {
 			testData.event.venue!.title,
 		);
 		const hasDateBlock = !!card.querySelector('.date-sticker');
-		const hasDateRange = !!card.querySelector('.date-range');
+		const hasCategory =
+			!!testData.event.cat &&
+			card.textContent?.includes(testData.event.cat.title);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
 		expect(hasDateBlock).toBeTruthy();
-		expect(hasDateRange).toBeTruthy();
+		expect(hasCategory).toBeTruthy();
 	});
 
 	it('renders tour data', () => {

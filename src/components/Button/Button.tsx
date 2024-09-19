@@ -51,6 +51,10 @@ export type ButtonProps = {
 	 * Sets the aria-label if there is no children content and only an icon in the button.
 	 */
 	label?: string;
+	/**
+	 * Sets the `popovertarget` attribute for the button
+	 */
+	popovertarget?: string;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 

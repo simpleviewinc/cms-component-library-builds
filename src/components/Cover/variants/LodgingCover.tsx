@@ -9,13 +9,7 @@ import styles from '../Cover.module.css';
 
 const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 	function LodgingCover(
-		{
-			data,
-			heading = 2,
-			sizeVariant = 'md',
-			className = '',
-			...otherProps
-		},
+		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -31,7 +25,6 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 				ref={ref}
 				data={data}
 				heading={heading}
-				sizeVariant={sizeVariant}
 				stickerType='sticker'
 				stickerTitle={data.region && data.region.title}
 				{...otherProps}
@@ -39,9 +32,7 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 			>
 				{data.subcats && data.subcats[0] && (
 					<Text
-						variant={
-							sizeVariant === 'sm' ? 'textSm' : 'textMd'
-						}
+						variant='textXs'
 						weight='medium'
 					>
 						{data.subcats[0].title}
@@ -52,6 +43,7 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 					<Rating
 						rating={data.rating.rating}
 						colorVariant='white'
+						tripAdvisorRatingImageUrl={data.rating.image}
 						ratingLink={data.rating.link}
 					/>
 				)}

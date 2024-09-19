@@ -12,13 +12,7 @@ const RestaurantCover = forwardRef<
 	HTMLElement,
 	CoverLayoutTemplateProps
 >(function RestaurantCover(
-	{
-		data,
-		heading = 2,
-		sizeVariant = 'md',
-		className = '',
-		...otherProps
-	},
+	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -31,35 +25,34 @@ const RestaurantCover = forwardRef<
 			ref={ref}
 			data={data}
 			heading={heading}
-			sizeVariant={sizeVariant}
 			stickerTitle={data.subcats && data.subcats[0].title}
 			stickerType='sticker'
 			className={classes}
 			{...otherProps}
 		>
-			{!!data.region &&
-				data.region.title &&
-				sizeVariant === 'md' && (
-					<Text
-						as='p'
-						variant='textMd'
-						weight='medium'
-					>
-						{data.region.title}
-					</Text>
-				)}
+			{!!data.region && data.region.title && (
+				<Text
+					as='p'
+					variant='textXs'
+					weight='medium'
+				>
+					{data.region.title}
+				</Text>
+			)}
 			{!!data.rating && (
 				<Rating
 					rating={data.rating.rating}
 					colorVariant='white'
+					tripAdvisorRatingImageUrl={data.rating.image}
 					ratingLink={data.rating.link}
 				/>
 			)}
 
 			{!!data.price && (
 				<PriceScale
+					className={styles['cover-price']}
 					level={data.price.value}
-					variant={sizeVariant === 'sm' ? 'textSm' : 'textMd'}
+					variant='textXs'
 					weight='medium'
 				/>
 			)}
