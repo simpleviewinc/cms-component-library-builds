@@ -241,6 +241,12 @@ export * from './NavLogo';
 export { default as Weather } from './Weather';
 export * from './Weather';
 
+export { default as Counter } from './Counter';
+export * from './Counter';
+
+export { default as GuestCounter } from './GuestCounter';
+export * from './GuestCounter';
+
 export { default as Rows } from './Rows';
 export * from './Rows';
 

@@ -1,0 +1,136 @@
+import React, { forwardRef, useState } from 'react';
+import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import Counter from '../Counter';
+import { Text } from '../Text';
+import Button from '../Button';
+import Icon from '../Icon';
+import { usePopover } from '../../hooks';
+import styles from './GuestCounter.module.css';
+
+export type GuestCounterProps = {
+	/**
+	 * Maximum value of the counter
+	 */
+	maxValue?: number;
+	/**
+	 * Initial value of the counter
+	 */
+	value?: number;
+	/**
+	 * Function to be called when the value is updated.
+	 */
+	onValueChange?: (target: number) => void;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLDivElement>;
+
+/**
+ * The GuestCounter component is a simple counter component that displays a number and allows the user to increment or decrement the number.
+ */
+const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
+	function GuestCounter(
+		{
+			maxValue = 99,
+			value = 1,
+			onValueChange,
+			className = '',
+			...args
+		},
+		ref,
+	) {
+		const [popover, trigger, id] = usePopover<
+			HTMLElement,
+			HTMLElement
+		>({
+			position: 'bottom',
+			gap: 12,
+			dismiss: 'auto',
+			alignment: 'end',
+		});
+
+		const [valueState, setValueState] = useState<number>(value);
+
+		const classes = getClasses({
+			classes: ['guest-counter', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
+
+		function handleClick(newValue: number) {
+			setValueState(newValue);
+			onValueChange?.(newValue);
+		}
+
+		return (
+			<ErrorBoundary name='GuestCounter'>
+				<article
+					ref={ref}
+					className={classes}
+					{...args}
+				>
+					<Button
+						label={`Click to update number of guests. Currently ${valueState} ${
+							valueState === 1 ? 'guest' : 'guests'
+						}.`}
+						variant='secondaryGray'
+						className={styles['trigger-button']}
+						{...trigger}
+					>
+						<Icon
+							name='user'
+							appearance='regular'
+							iconSize='sm'
+							widthType='fixed'
+						/>
+						{valueState}
+					</Button>
+					<div
+						{...popover}
+						aria-label='Guest counter'
+					>
+						<div className={styles['popover-header']}>
+							<Text
+								variant='textMd'
+								weight='medium'
+							>
+								Guests
+							</Text>
+							<Button
+								className={styles['close-button']}
+								size='medium'
+								variant='secondaryGray'
+								aria-label='Close'
+								popovertarget={id}
+							>
+								<Icon
+									name='close'
+									appearance='regular'
+									iconSize='md'
+									widthType='fixed'
+								/>
+							</Button>
+						</div>
+						<Counter
+							minValue={1}
+							maxValue={maxValue}
+							value={value}
+							onValueChange={handleClick}
+							allowDecimals={false}
+						/>
+						<Button
+							className={styles['update-button']}
+							label='Update'
+							variant='secondaryGray'
+							size='small'
+							popovertarget={id}
+						>
+							Update
+						</Button>
+					</div>
+				</article>
+			</ErrorBoundary>
+		);
+	},
+);
+
+export default GuestCounter;
