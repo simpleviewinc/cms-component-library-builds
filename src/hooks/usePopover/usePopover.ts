@@ -12,6 +12,8 @@ import { debounce } from 'lodash';
 export type PopoverArgs = {
 	position?: 'top' | 'bottom' | 'left' | 'right';
 	alignment?: 'start' | 'center' | 'end';
+	mobilePosition?: 'top' | 'bottom' | 'left' | 'right';
+	mobileAlignment?: 'start' | 'center' | 'end';
 	gap?: number;
 	dismiss?: 'manual' | 'auto';
 };

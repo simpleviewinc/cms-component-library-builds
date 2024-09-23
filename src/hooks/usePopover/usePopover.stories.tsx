@@ -147,9 +147,29 @@ Default.argTypes = {
 			defaultValue: { summary: 'bottom' },
 		},
 	},
+	mobilePosition: {
+		description:
+			'The position of the popover relative to the trigger, mobile only (defaults to `position`).',
+		control: 'select',
+		options: ['top', 'bottom', 'left', 'right'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'bottom' },
+		},
+	},
 	alignment: {
 		description:
 			'The alignment of the popover relative to the trigger.',
+		control: 'select',
+		options: ['start', 'center', 'end'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'center' },
+		},
+	},
+	mobileAlignment: {
+		description:
+			'The alignment of the popover relative to the trigger, mobile only (defaults to `alignment`).',
 		control: 'select',
 		options: ['start', 'center', 'end'],
 		table: {
