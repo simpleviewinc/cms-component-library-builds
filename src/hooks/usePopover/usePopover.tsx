@@ -1,4 +1,4 @@
-import {
+import React, {
 	useRef,
 	CSSProperties,
 	useState,
@@ -9,14 +9,53 @@ import {
 } from 'react';
 import { debounce } from 'lodash';
 
+export type PopoverPlacementRelative = {
+	anchor: 'relative';
+	position: 'top' | 'bottom' | 'left' | 'right';
+};
+
+export type PopoverPlacementViewport = {
+	anchor: 'viewport';
+	position: 'top' | 'bottom' | 'left' | 'right' | 'center';
+};
+
+export type PopoverPlacement = NonNullable<
+	PopoverPlacementRelative | PopoverPlacementViewport
+> & {
+	breakpoint?: number;
+	gap?: number;
+	alignment: 'start' | 'center' | 'end';
+};
+
 export type PopoverArgs = {
+	placement?: PopoverPlacement | PopoverPlacement[];
 	position?: 'top' | 'bottom' | 'left' | 'right';
 	alignment?: 'start' | 'center' | 'end';
-	mobilePosition?: 'top' | 'bottom' | 'left' | 'right';
-	mobileAlignment?: 'start' | 'center' | 'end';
 	gap?: number;
 	dismiss?: 'manual' | 'auto';
 };
+
+// function sortPlacements(placement: PopoverPlacement[]) {
+// 	let newPlacements: PopoverPlacement[] = [];
+// 	if (Array.isArray(placement)) {
+// 		newPlacements = [...placement];
+// 	} else {
+// 		newPlacements.push(placement);
+// 	}
+
+// 	newPlacements = newPlacements.sort((a, b) => {
+// 		if (!a.breakpoint) {
+// 			return -1;
+// 		}
+// 		if (!b.breakpoint) {
+// 			return 1;
+// 		}
+// 		return a.breakpoint - b.breakpoint;
+// 	});
+
+// 	return newPlacements;
+// }
+
 async function waitForAnimationFrame() {
 	return new Promise((resolve, reject) => {
 		try {
@@ -28,16 +67,39 @@ async function waitForAnimationFrame() {
 }
 
 export default function usePopover<K, T>({
+	// placement = [
+	// 	{
+	// 		anchor: 'viewport',
+	// 		position: 'center',
+	// 		alignment: 'center',
+	// 		breakpoint: 768,
+	// 		gap: 5,
+	// 	},
+	// 	{
+	// 		anchor: 'relative',
+	// 		position: 'bottom',
+	// 		alignment: 'center',
+	// 		gap: 5,
+	// 	},
+	// ],
 	position = 'bottom',
 	gap = 5,
 	alignment = 'center',
 	dismiss = 'auto',
-}: PopoverArgs = {}): [HTMLAttributes<K>, HTMLAttributes<T>, string] {
+}: PopoverArgs = {}): [
+	HTMLAttributes<K>,
+	HTMLAttributes<T>,
+	React.FC,
+	string,
+] {
 	const triggerRef = useRef<T>(null);
 	const wrapperRef = useRef<K>(null);
 	const role: AriaAttributes['aria-haspopup'] = 'dialog';
 	const id = useId();
+	const prefixedId = `popover-${id}`;
+	const selector = `:where(#${prefixedId.replaceAll(':', '\\:')})`;
 
+	const [styles, setStyles] = useState<string>('');
 	const [isOpen, setToggle] = useState(false);
 	const [anchor, setAnchor] = useState<CSSProperties>({});
 	// Trigger state change from resize event
@@ -83,7 +145,7 @@ export default function usePopover<K, T>({
 			trigger: React.RefObject<T>,
 			wrapper: React.RefObject<K>,
 			gapSpace: number,
-		): Promise<CSSProperties> {
+		): Promise<void> {
 			await waitForAnimationFrame();
 
 			const triggerElem = trigger?.current as Element;
@@ -95,7 +157,7 @@ export default function usePopover<K, T>({
 			const scroll = window.scrollY;
 
 			if (!tr || !wr) {
-				return {};
+				return;
 			}
 
 			const alignPositions = {
@@ -114,45 +176,53 @@ export default function usePopover<K, T>({
 				},
 			};
 
-			let cssSettings = {};
-			if (position === 'top') {
-				cssSettings = {
-					insetBlockStart:
-						tr.y - wr.height - gapSpace + scroll,
-					insetInlineStart:
-						alignPositions[alignment].horizontal,
-				};
-			} else if (position === 'bottom') {
-				cssSettings = {
-					insetBlockStart: tr.bottom + gapSpace + scroll,
-					insetInlineStart:
-						alignPositions[alignment].horizontal,
-				};
-			} else if (position === 'left') {
-				cssSettings = {
-					insetBlockStart: alignPositions[alignment].vertical,
-					insetInlineStart: tr.left - wr.width - gapSpace,
-				};
-			} else if (position === 'right') {
-				cssSettings = {
-					insetBlockStart: alignPositions[alignment].vertical,
-					insetInlineStart: tr.left + tr.width + gapSpace,
-				};
+			switch (position) {
+				case 'top':
+					setStyles(
+						`${selector} { inset-block-start: ${
+							tr.y - wr.height - gapSpace + scroll
+						}px; inset-inline-start: ${
+							alignPositions[alignment].horizontal
+						}px; }`,
+					);
+					break;
+				case 'bottom':
+					setStyles(
+						`${selector} { inset-block-start: ${
+							tr.bottom + gapSpace + scroll
+						}px; inset-inline-start: ${
+							alignPositions[alignment].horizontal
+						}px; }`,
+					);
+					break;
+				case 'left':
+					setStyles(
+						`${selector} { inset-block-start: ${
+							alignPositions[alignment].vertical
+						}px; inset-inline-start: ${
+							tr.left - wr.width - gapSpace
+						}px; }`,
+					);
+					break;
+				case 'right':
+					setStyles(
+						`${selector} { inset-block-start: ${
+							alignPositions[alignment].vertical
+						}px; inset-inline-start: ${
+							tr.right + gapSpace
+						}px; }`,
+					);
+					break;
+				default:
+					setStyles('');
 			}
-
-			return cssSettings;
 		}
 
 		if (isOpen) {
 			(async () => {
-				const newPosition = await setPopoverPosition(
-					triggerRef,
-					wrapperRef,
-					gap,
-				);
+				await setPopoverPosition(triggerRef, wrapperRef, gap);
 				setAnchor((prev) => ({
 					...prev,
-					...newPosition,
 					opacity: 1,
 				}));
 			})();
@@ -162,18 +232,18 @@ export default function usePopover<K, T>({
 				opacity: 0,
 			}));
 		}
-	}, [position, isOpen, gap, alignment, resize]);
+	}, [position, isOpen, gap, alignment, resize, selector]);
 
 	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,
-		popovertarget: id,
+		popovertarget: prefixedId,
 		'aria-haspopup': role,
 		'aria-expanded': isOpen,
 	} as HTMLAttributes<T>;
 
 	const popover: HTMLAttributes<K> = {
 		popover: dismiss,
-		id,
+		id: prefixedId,
 		className: 'popover',
 		role,
 		style: {
@@ -185,5 +255,7 @@ export default function usePopover<K, T>({
 		ref: wrapperRef,
 	} as HTMLAttributes<K>;
 
-	return [popover, trigger, id];
+	const Styles = () => <style>{styles}</style>;
+
+	return [popover, trigger, Styles, prefixedId];
 }

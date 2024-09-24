@@ -38,16 +38,17 @@ const Demo = ({
 	gap = 5,
 	dismiss = 'auto',
 }: PopoverArgs) => {
-	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
-		{
-			position,
-			gap,
-			dismiss,
-			alignment,
-		},
-	);
+	const [popover, trigger, PopoverStyles, id] = usePopover<
+		HTMLElement,
+		HTMLElement
+	>({
+		position,
+		gap,
+		dismiss,
+		alignment,
+	});
 
-	const [popover2, trigger2, id2] = usePopover<
+	const [popover2, trigger2, PopoverStyles2, id2] = usePopover<
 		HTMLElement,
 		HTMLElement
 	>({
@@ -68,6 +69,7 @@ const Demo = ({
 		>
 			<div className='first-button'>
 				<button {...trigger}>Toggle Popover</button>
+				<PopoverStyles />
 				<article
 					{...popover}
 					style={{
@@ -90,6 +92,7 @@ const Demo = ({
 				style={{ alignSelf: 'flex-end' }}
 			>
 				<button {...trigger2}>Toggle Popover</button>
+				<PopoverStyles2 />
 				<article
 					{...popover2}
 					style={{
@@ -147,29 +150,9 @@ Default.argTypes = {
 			defaultValue: { summary: 'bottom' },
 		},
 	},
-	mobilePosition: {
-		description:
-			'The position of the popover relative to the trigger, mobile only (defaults to `position`).',
-		control: 'select',
-		options: ['top', 'bottom', 'left', 'right'],
-		table: {
-			type: { summary: 'select' },
-			defaultValue: { summary: 'bottom' },
-		},
-	},
 	alignment: {
 		description:
 			'The alignment of the popover relative to the trigger.',
-		control: 'select',
-		options: ['start', 'center', 'end'],
-		table: {
-			type: { summary: 'select' },
-			defaultValue: { summary: 'center' },
-		},
-	},
-	mobileAlignment: {
-		description:
-			'The alignment of the popover relative to the trigger, mobile only (defaults to `alignment`).',
 		control: 'select',
 		options: ['start', 'center', 'end'],
 		table: {
