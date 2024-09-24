@@ -71,6 +71,7 @@ const NavLogo: React.FC<NavLogoProps> = ({
 				defaultSource={img?.defaultSource}
 				altText={img?.altText}
 				loading={img?.loading}
+				dimensions='unset'
 			/>
 		</LogoLink>
 	);
