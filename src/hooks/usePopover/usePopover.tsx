@@ -16,8 +16,8 @@ export type PopoverPlacementRelative = {
 
 export type PopoverPlacementViewport = {
 	anchor: 'viewport';
-	verticalAlign?: 'top' | 'center' | 'bottom';
-	horizontalAlign?: 'start' | 'center' | 'end';
+	block?: 'start' | 'center' | 'end';
+	inline?: 'start' | 'center' | 'end';
 };
 
 export type PopoverPlacement = NonNullable<
@@ -58,21 +58,12 @@ function sortPlacements(
 const defaultStyles = ['position: absolute', 'z-index: 100'];
 
 export default function usePopover<K, T>({
-	placement = [
-		{
-			anchor: 'viewport',
-			verticalAlign: 'bottom',
-			horizontalAlign: 'center',
-			gap: 5,
-		},
-		{
-			anchor: 'relative',
-			position: 'bottom',
-			alignment: 'center',
-			breakpoint: 600,
-			gap: 5,
-		},
-	],
+	placement = {
+		anchor: 'relative',
+		position: 'bottom',
+		alignment: 'center',
+		gap: 5,
+	},
 	dismiss = 'auto',
 }: PopoverArgs = {}): [
 	HTMLAttributes<K>,
@@ -147,47 +138,56 @@ export default function usePopover<K, T>({
 						: baseStyles;
 
 					if (anchor === 'viewport') {
-						const {
-							verticalAlign = 'center',
-							horizontalAlign = 'center',
-						} =
+						const { block = 'center', inline = 'center' } =
 							(placementItem as PopoverPlacementViewport) ||
 							{};
 
-						switch (verticalAlign) {
-							case 'top':
-								newStyles.push(`top: ${gap}px`);
-								break;
-							case 'bottom':
-								newStyles.push(`bottom: ${gap}px`);
-								break;
-							case 'center':
-							default:
-								newStyles.push('top: 50%');
-						}
-
-						switch (horizontalAlign) {
+						switch (block) {
 							case 'start':
-								newStyles.push(`left: ${gap}px`);
+								newStyles.push(
+									`inset-block-start: ${gap}px`,
+									`inset-block-end: unset`,
+								);
 								break;
 							case 'end':
-								newStyles.push(`right: ${gap}px`);
+								newStyles.push(
+									`inset-block-start: unset`,
+									`inset-block-end: ${gap}px`,
+								);
 								break;
 							case 'center':
 							default:
-								newStyles.push('left: 50%');
+								newStyles.push(
+									`inset-block-start: 50%`,
+									`inset-block-end: unset`,
+								);
+						}
+
+						switch (inline) {
+							case 'start':
+								newStyles.push(
+									`inset-inline-start: ${gap}px`,
+									`inset-inline-end: unset`,
+								);
+								break;
+							case 'end':
+								newStyles.push(
+									`inset-inline-start: unset`,
+									`inset-inline-end: ${gap}px`,
+								);
+								break;
+							case 'center':
+							default:
+								newStyles.push(
+									`inset-inline-start: 50%`,
+									`inset-inline-end: unset`,
+								);
 						}
 
 						newStyles.push(
 							`transform: translate(${
-								horizontalAlign === 'center'
-									? '-50%'
-									: '0'
-							}, ${
-								verticalAlign === 'center'
-									? '-50%'
-									: '0'
-							})`,
+								inline === 'center' ? '-50%' : '0'
+							}, ${block === 'center' ? '-50%' : '0'})`,
 						);
 					}
 
@@ -198,6 +198,12 @@ export default function usePopover<K, T>({
 						} =
 							(placementItem as PopoverPlacementRelative) ||
 							{};
+
+						newStyles.push(
+							`inset-block-end: unset`,
+							`inset-inline-end: unset`,
+							`transform: translate(0, 0)`,
+						);
 
 						const triggerElem =
 							triggerRef?.current as unknown as Element;
@@ -234,7 +240,7 @@ export default function usePopover<K, T>({
 
 							switch (position) {
 								case 'top':
-									baseStyles.push(
+									newStyles.push(
 										`inset-block-start: ${
 											tr.y -
 											wr.height -
@@ -245,7 +251,7 @@ export default function usePopover<K, T>({
 									);
 									break;
 								case 'bottom':
-									baseStyles.push(
+									newStyles.push(
 										`inset-block-start: ${
 											tr.bottom + gap + scroll
 										}px`,
@@ -253,7 +259,7 @@ export default function usePopover<K, T>({
 									);
 									break;
 								case 'left':
-									baseStyles.push(
+									newStyles.push(
 										`inset-block-start: ${alignPositions[alignment].vertical}px`,
 										`inset-inline-start: ${
 											tr.left - wr.width - gap
@@ -261,7 +267,7 @@ export default function usePopover<K, T>({
 									);
 									break;
 								case 'right':
-									baseStyles.push(
+									newStyles.push(
 										`inset-block-start: ${alignPositions[alignment].vertical}px`,
 										`inset-inline-start: ${
 											tr.right + gap
@@ -277,7 +283,7 @@ export default function usePopover<K, T>({
 					if (newStyles.length) {
 						if (breakpoint) {
 							breakpointStyles.push(
-								`@media (min-width: ${breakpoint}px) { ${selector}: { ${newStyles.join(
+								`@media (min-width: ${breakpoint}px) { ${selector} { ${newStyles.join(
 									'; ',
 								)} } }`,
 							);
