@@ -1,17 +1,18 @@
 import React, { forwardRef, useState } from 'react';
+import { getClasses } from '../../../lib/componentLib';
 import { NavListType } from '../../../types/navigation/NavigationType';
+import { CascadingNavbarProps } from '../navigation-types';
+import { SocialTypes } from '../../SocialIcon/SocialIcon';
 import CascadingNavigation from '../../CascadingNavigation';
 import MobileNavigation from '../../MobileNavigation';
 import SocialIconContainer from '../../SocialIconContainer';
-import { getClasses } from '../../../lib/componentLib';
-import styles from './CascadingNavbar.module.css';
-import { SocialTypes } from '../../SocialIcon/SocialIcon';
 import NavCallsToAction from '../../NavCallsToAction';
 import NavLogo from '../../NavLogo';
 import SocialIcon from '../../SocialIcon';
 import NavMenuButton from '../../NavMenuButton';
 import SearchInput from '../../SearchInput';
-import { CascadingNavbarProps } from '../navigation-types';
+import ErrorBoundary from '../../ErrorBoundary';
+import styles from './CascadingNavbar.module.css';
 
 /**
  * The Cascading Navbar component provides a tree of navigation items with dropdown menus that appear on hover
@@ -88,95 +89,108 @@ const CascadingNavbar = forwardRef<
 	);
 
 	return (
-		<div
-			className={classes}
-			ref={ref}
-			{...otherProps}
-		>
-			<div className={styles.desktop}>
-				<div className={styles.logo}>
-					<NavLogo
-						asset={logoAsset}
-						label={logoLabel}
-						link={logoLink}
-					/>
-				</div>
-				<div className={styles['desktop-nav-wrapper']}>
-					{primaryNav !== undefined && (
-						<div className={styles['primary-wrapper']}>
-							<CascadingNavigation
-								navList={primaryNav}
-								positionRightmostDropdownsOnLeft={
-									positionCascadingRightmostDropdownsOnLeft
-								}
-							/>
-							<NavCallsToAction>
-								{ctaChildrenDesktop}
-							</NavCallsToAction>
-						</div>
-					)}
-					{secondaryNav !== undefined && showSecondaryNav && (
-						<div className={styles['secondary-wrapper']}>
-							<CascadingNavigation
-								navList={secondaryNav}
-								positionRightmostDropdownsOnLeft={
-									positionCascadingRightmostDropdownsOnLeft
-								}
-							/>
-							{SocialsContainer}
-						</div>
-					)}
-				</div>
-			</div>
-			<div className={styles['mobile-tablet']}>
-				<div className={styles['mobile-nav-header']}>
-					<div className={styles['mobile-logo']}>
+		<ErrorBoundary name='Cascading Navbar'>
+			<div
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				<div className={styles.desktop}>
+					<div className={styles.logo}>
 						<NavLogo
 							asset={logoAsset}
 							label={logoLabel}
 							link={logoLink}
 						/>
 					</div>
-					<div className={styles['mobile-cta']}>
-						<NavCallsToAction>
-							{ctaChildrenMobileHeader}
-						</NavCallsToAction>
-						<NavMenuButton
-							className={styles['mobile-nav-menu']}
-							menuOpen={mobileMenuOpen}
-							setMenuOpen={setMobileMenuOpen}
-						/>
+					<div className={styles['desktop-nav-wrapper']}>
+						{primaryNav !== undefined && (
+							<div className={styles['primary-wrapper']}>
+								<CascadingNavigation
+									navList={primaryNav}
+									positionRightmostDropdownsOnLeft={
+										positionCascadingRightmostDropdownsOnLeft
+									}
+								/>
+								<NavCallsToAction>
+									{ctaChildrenDesktop}
+								</NavCallsToAction>
+							</div>
+						)}
+						{secondaryNav !== undefined &&
+							showSecondaryNav && (
+								<div
+									className={
+										styles['secondary-wrapper']
+									}
+								>
+									<CascadingNavigation
+										navList={secondaryNav}
+										positionRightmostDropdownsOnLeft={
+											positionCascadingRightmostDropdownsOnLeft
+										}
+									/>
+									{SocialsContainer}
+								</div>
+							)}
 					</div>
 				</div>
-				{mobileMenuOpen && (
-					<div className={styles['mobile-nav-wrapper']}>
-						<div className={styles['mobile-nav-body']}>
-							<SearchInput
-								className={styles['search-input']}
-								ref={searchInputRef}
-								label={mobileSearchLabel}
-								name={mobileSearchName}
-								placeholder={mobileSearchPlaceholder}
-								hint={mobileSearchHint}
-								labelHidden={mobileSearchLabelHidden}
-							/>
-							<MobileNavigation
-								navLists={mobileNav}
-								navOpen={mobileMenuOpen}
-								openIcon={mobileNavItemOpenIcon}
-								closeIcon={mobileNavItemCloseIcon}
+				<div className={styles['mobile-tablet']}>
+					<div className={styles['mobile-nav-header']}>
+						<div className={styles['mobile-logo']}>
+							<NavLogo
+								asset={logoAsset}
+								label={logoLabel}
+								link={logoLink}
 							/>
 						</div>
-						<div className={styles['mobile-nav-footer']}>
-							{SocialsContainer}
-							<div className={styles['mobile-cta']}>
-								{ctaChildrenMobileFooter}
-							</div>
+						<div className={styles['mobile-cta']}>
+							<NavCallsToAction>
+								{ctaChildrenMobileHeader}
+							</NavCallsToAction>
+							<NavMenuButton
+								className={styles['mobile-nav-menu']}
+								menuOpen={mobileMenuOpen}
+								setMenuOpen={setMobileMenuOpen}
+							/>
 						</div>
 					</div>
-				)}
+					{mobileMenuOpen && (
+						<div className={styles['mobile-nav-wrapper']}>
+							<div className={styles['mobile-nav-body']}>
+								<SearchInput
+									className={styles['search-input']}
+									ref={searchInputRef}
+									label={mobileSearchLabel}
+									name={mobileSearchName}
+									placeholder={
+										mobileSearchPlaceholder
+									}
+									hint={mobileSearchHint}
+									labelHidden={
+										mobileSearchLabelHidden
+									}
+								/>
+								<MobileNavigation
+									navLists={mobileNav}
+									navOpen={mobileMenuOpen}
+									openIcon={mobileNavItemOpenIcon}
+									closeIcon={mobileNavItemCloseIcon}
+								/>
+							</div>
+							<div
+								className={styles['mobile-nav-footer']}
+							>
+								{SocialsContainer}
+								<div className={styles['mobile-cta']}>
+									{ctaChildrenMobileFooter}
+								</div>
+							</div>
+						</div>
+					)}
+				</div>
 			</div>
-		</div>
+		</ErrorBoundary>
 	);
 });
 
