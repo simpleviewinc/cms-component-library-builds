@@ -55,6 +55,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 		const classes = getClasses({
 			classes: [
 				'navigation',
+				showSecondaryNav ? 'show-secondary' : 'primary-only',
 				type,
 				...className.trim().split(' '),
 			],

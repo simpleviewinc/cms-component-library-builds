@@ -246,4 +246,14 @@
     --dropdown-padding-horizontal: var(--nav-horizontal-spacing);
     --top-level-gap-override: 24px;
   }
+
+  /* Secondary Nav Hidden styling */
+  :where(.cascading-navbar.primary-only) {
+    align-items: stretch;
+  }
+
+  :where(.cascading-navbar.primary-only .desktop .desktop-nav-wrapper),
+  :where(.cascading-navbar.primary-only .primary-wrapper) {
+    height: 100%;
+  }
 }
