@@ -43,10 +43,12 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			HTMLElement,
 			HTMLElement
 		>({
-			position: 'bottom',
-			gap: 12,
-			dismiss: 'auto',
-			alignment: 'end',
+			placement: {
+				anchor: 'relative',
+				position: 'bottom',
+				alignment: 'end',
+				gap: 12,
+			},
 		});
 
 		const [valueState, setValueState] = useState<number>(value);

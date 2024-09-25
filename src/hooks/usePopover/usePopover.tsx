@@ -101,14 +101,16 @@ export default function usePopover<K, T>({
 
 		wrapperElem?.addEventListener('beforetoggle', handleToggle);
 
+		const resizeEvents = ['resize', 'orientationchange', 'scroll'];
+
 		const debounceResize = debounce(handleResize, 100);
-		['resize', 'orientationchange'].forEach((event) =>
+		resizeEvents.forEach((event) =>
 			window.addEventListener(event, debounceResize),
 		);
 
 		return () => {
 			window.removeEventListener('beforetoggle', handleToggle);
-			['resize', 'orientationchange'].forEach((event) =>
+			resizeEvents.forEach((event) =>
 				window.removeEventListener(event, debounceResize),
 			);
 		};
@@ -187,7 +189,11 @@ export default function usePopover<K, T>({
 						newStyles.push(
 							`transform: translate(${
 								inline === 'center' ? '-50%' : '0'
-							}, ${block === 'center' ? '-50%' : '0'})`,
+							}, ${
+								block === 'center'
+									? `calc(-50% + ${window.scrollY}px)`
+									: '0'
+							})`,
 						);
 					}
 

@@ -33,10 +33,12 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 			HTMLUListElement,
 			HTMLElement
 		>({
-			position: 'bottom',
-			gap: 2,
-			alignment: 'start',
-			dismiss: 'auto',
+			placement: {
+				anchor: 'relative',
+				position: 'bottom',
+				alignment: 'start',
+				gap: 2,
+			},
 		});
 
 		const showableTags = tags.slice(0, itemsToShow);
