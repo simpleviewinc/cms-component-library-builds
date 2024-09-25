@@ -5,9 +5,6 @@
 	justify-content: center;
 	gap: var(--nav-cta-gap-override, var(--space-3) var(--space-5));
 	padding: var(--nav-cta-padding-override, var(--space-6));
-	color: var(--nav-cta-color-override,  var(--base-white));
-	background-color: var(
-		--nav-cta-background-override,
-		inherit
-	);
+	color: var(--nav-cta-color-override, var(--base-white));
+	background-color: var(--nav-cta-background-override, inherit);
 }

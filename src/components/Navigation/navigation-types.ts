@@ -1,7 +1,5 @@
 import React from 'react';
-import {
-	SVComponent
-} from '../../types/shared';
+import { SVComponent } from '../../types/shared';
 import { SocialMediaLinkType } from '../../types/data-types';
 import { CascadingNavigationProps } from '../CascadingNavigation';
 import { NavListType } from '../../types/navigation/NavigationType';
@@ -17,13 +15,13 @@ export enum NavigationVariants {
 }
 
 export type NavigationProps = {
-  /**
+	/**
 	 * Sets the nav type to display.
 	 */
 	type: NavigationVariants;
-} &
-  CascadingNavbarProps &
-	SVComponent & React.HTMLAttributes<HTMLDivElement>;
+} & CascadingNavbarProps &
+	SVComponent &
+	React.HTMLAttributes<HTMLDivElement>;
 
 export type CascadingNavbarProps = {
 	/**
@@ -54,63 +52,62 @@ export type CascadingNavbarProps = {
 	 * CTA buttons to render in navbar for desktop view.
 	 */
 	ctaChildrenDesktop?: React.ReactNode;
-  /**
+	/**
 	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
 	 */
-  logoAsset?: NavLogoProps['asset'];
-  /**
+	logoAsset?: NavLogoProps['asset'];
+	/**
 	 * Defaults to "Go to homepage", the label for the logo image link
 	 */
-  logoLabel?: NavLogoProps['label'];
-  /**
+	logoLabel?: NavLogoProps['label'];
+	/**
 	 * Defaults to `/`, where to link when logo is clicked
 	 */
-  logoLink?: NavLogoProps['link'];
-  /**
+	logoLink?: NavLogoProps['link'];
+	/**
 	 * A custom icon for when the `menuOpen` state is `false`
 	 */
-  mobileNavMenuOpenIcon?: NavMenuButtonProps['openIcon'];
-  /**
+	mobileNavMenuOpenIcon?: NavMenuButtonProps['openIcon'];
+	/**
 	 * A custom icon for when the `menuOpen` state is `true`
 	 */
-  mobileNavMenuCloseIcon?: NavMenuButtonProps['closeIcon'];
-  /**
+	mobileNavMenuCloseIcon?: NavMenuButtonProps['closeIcon'];
+	/**
 	 * Option to show or hide the "Menu" text
 	 */
-  mobileNavHideMenuText?: NavMenuButtonProps['hideMenuText'];
-  /**
+	mobileNavHideMenuText?: NavMenuButtonProps['hideMenuText'];
+	/**
 	 * Aria label attribute for screen readers
 	 */
-  mobileNavMenuAriaLabel?: NavMenuButtonProps['aria-label'];
-  /**
+	mobileNavMenuAriaLabel?: NavMenuButtonProps['aria-label'];
+	/**
 	 * Option to use a custom "open" icon for the dropdown toggle
 	 */
-  mobileNavItemOpenIcon?: MobileNavigationProps['openIcon'];
-  /**
+	mobileNavItemOpenIcon?: MobileNavigationProps['openIcon'];
+	/**
 	 * Option to use a custom "close" icon for the dropdown toggle
 	 */
-  mobileNavItemCloseIcon?: MobileNavigationProps['closeIcon'];
-  /**
+	mobileNavItemCloseIcon?: MobileNavigationProps['closeIcon'];
+	/**
 	 * Label for the input field
 	 */
-  mobileSearchLabel?: SearchInputProps['label'];
-  /**
+	mobileSearchLabel?: SearchInputProps['label'];
+	/**
 	 * Programmatic name of the input field
 	 */
-  mobileSearchName?: SearchInputProps['name'];
-  /**
+	mobileSearchName?: SearchInputProps['name'];
+	/**
 	 * Placeholder text for the input field
 	 */
-  mobileSearchPlaceholder?: SearchInputProps['placeholder'];
-  /**
+	mobileSearchPlaceholder?: SearchInputProps['placeholder'];
+	/**
 	 * The hint text displayed below the input field
 	 */
-  mobileSearchHint?: SearchInputProps['hint'];
-  /**
+	mobileSearchHint?: SearchInputProps['hint'];
+	/**
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
-  mobileSearchLabelHidden?: SearchInputProps['labelHidden'];
-} &
-  NavigationSearchProps &
-  SVComponent &
+	mobileSearchLabelHidden?: SearchInputProps['labelHidden'];
+} & NavigationSearchProps &
+	SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;

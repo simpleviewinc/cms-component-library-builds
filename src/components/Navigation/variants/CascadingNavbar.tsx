@@ -10,7 +10,7 @@ import NavCallsToAction from '../../NavCallsToAction';
 import NavLogo from '../../NavLogo';
 import SocialIcon from '../../SocialIcon';
 import NavMenuButton from '../../NavMenuButton';
-import SearchInput  from '../../SearchInput';
+import SearchInput from '../../SearchInput';
 import { CascadingNavbarProps } from '../navigation-types';
 
 /**

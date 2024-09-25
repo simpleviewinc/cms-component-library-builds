@@ -2,7 +2,10 @@ import React, { lazy, forwardRef, useMemo, Suspense } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Navigation.module.css';
-import { NavigationProps, NavigationVariants } from './navigation-types';
+import {
+	NavigationProps,
+	NavigationVariants,
+} from './navigation-types';
 
 /**
  * The Navigation component dynamically renders based on the type of nagivation provided.
@@ -62,82 +65,90 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			cssModules: [styles],
 		});
 
-	const CascadingNavbar = lazy(
-		() => import('./variants/CascadingNavbar'),
-	);
-	// const ComboNavbar = lazy(
-	// 	() => import('./variants/ComboNavbar'),
-	// );
+		const CascadingNavbar = lazy(
+			() => import('./variants/CascadingNavbar'),
+		);
+		// const ComboNavbar = lazy(
+		// 	() => import('./variants/ComboNavbar'),
+		// );
 
-  const NavComponent = useMemo(() => {
-		switch (type) {
-			case NavigationVariants.cascading:
-				return (
-					<CascadingNavbar
-						logoLink={logoLink}
-						logoLabel={logoLabel}
-						logoAsset={logoAsset}
-						navLists={navLists}
-						showSecondaryNav={showSecondaryNav}
-						positionCascadingRightmostDropdownsOnLeft={
-							positionCascadingRightmostDropdownsOnLeft
-						}
-						socialMedia={socialMedia}
-						ctaChildrenMobileHeader={
-							ctaChildrenMobileHeader
-						}
-						ctaChildrenMobileFooter={
-							ctaChildrenMobileFooter
-						}
-						ctaChildrenDesktop={ctaChildrenDesktop}
-						mobileNavMenuAriaLabel={mobileNavMenuAriaLabel}
-						mobileNavMenuCloseIcon={mobileNavMenuCloseIcon}
-						mobileNavHideMenuText={mobileNavHideMenuText}
-						mobileNavMenuOpenIcon={mobileNavMenuOpenIcon}
-						searchInputRef={searchInputRef}
-						mobileSearchLabel={mobileSearchLabel}
-						mobileSearchName={mobileSearchName}
-						mobileSearchHint={mobileSearchHint}
-						mobileSearchLabelHidden={
-							mobileSearchLabelHidden
-						}
-						mobileSearchPlaceholder={
-							mobileSearchPlaceholder
-						}
-					/>
-				);
+		const NavComponent = useMemo(() => {
+			switch (type) {
+				case NavigationVariants.cascading:
+					return (
+						<CascadingNavbar
+							logoLink={logoLink}
+							logoLabel={logoLabel}
+							logoAsset={logoAsset}
+							navLists={navLists}
+							showSecondaryNav={showSecondaryNav}
+							positionCascadingRightmostDropdownsOnLeft={
+								positionCascadingRightmostDropdownsOnLeft
+							}
+							socialMedia={socialMedia}
+							ctaChildrenMobileHeader={
+								ctaChildrenMobileHeader
+							}
+							ctaChildrenMobileFooter={
+								ctaChildrenMobileFooter
+							}
+							ctaChildrenDesktop={ctaChildrenDesktop}
+							mobileNavMenuAriaLabel={
+								mobileNavMenuAriaLabel
+							}
+							mobileNavMenuCloseIcon={
+								mobileNavMenuCloseIcon
+							}
+							mobileNavHideMenuText={
+								mobileNavHideMenuText
+							}
+							mobileNavMenuOpenIcon={
+								mobileNavMenuOpenIcon
+							}
+							searchInputRef={searchInputRef}
+							mobileSearchLabel={mobileSearchLabel}
+							mobileSearchName={mobileSearchName}
+							mobileSearchHint={mobileSearchHint}
+							mobileSearchLabelHidden={
+								mobileSearchLabelHidden
+							}
+							mobileSearchPlaceholder={
+								mobileSearchPlaceholder
+							}
+						/>
+					);
 				// case NavigationVariants.combo:
 				// 	return (
 				// 		<ComboNavbar />
 				// 	);
-			default:
-				return null;
-		}
-  }, [
-		CascadingNavbar,
-		// ComboNavbar,
-		type,
-		navLists,
-		showSecondaryNav,
-		socialMedia,
-		positionCascadingRightmostDropdownsOnLeft,
-		ctaChildrenMobileHeader,
-		ctaChildrenMobileFooter,
-		ctaChildrenDesktop,
-		logoAsset,
-		logoLabel,
-		logoLink,
-		mobileNavMenuAriaLabel,
-		mobileNavMenuCloseIcon,
-		mobileNavHideMenuText,
-		mobileNavMenuOpenIcon,
-		searchInputRef,
-		mobileSearchLabel,
-		mobileSearchName,
-		mobileSearchHint,
-		mobileSearchLabelHidden,
-		mobileSearchPlaceholder,
-  ]);
+				default:
+					return null;
+			}
+		}, [
+			CascadingNavbar,
+			// ComboNavbar,
+			type,
+			navLists,
+			showSecondaryNav,
+			socialMedia,
+			positionCascadingRightmostDropdownsOnLeft,
+			ctaChildrenMobileHeader,
+			ctaChildrenMobileFooter,
+			ctaChildrenDesktop,
+			logoAsset,
+			logoLabel,
+			logoLink,
+			mobileNavMenuAriaLabel,
+			mobileNavMenuCloseIcon,
+			mobileNavHideMenuText,
+			mobileNavMenuOpenIcon,
+			searchInputRef,
+			mobileSearchLabel,
+			mobileSearchName,
+			mobileSearchHint,
+			mobileSearchLabelHidden,
+			mobileSearchPlaceholder,
+		]);
 
 		return (
 			<ErrorBoundary name='Navigation'>

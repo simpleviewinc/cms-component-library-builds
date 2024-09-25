@@ -6,8 +6,14 @@
 	align-items: center;
 	justify-content: var(--social-icon-justification-override, center);
 	gap: 30px;
-	padding-block: var(--social-icon-padding-block-override, var(--space-5));
-	padding-inline: var(--social-icon-padding-inline-override, var(--space-6));
+	padding-block: var(
+		--social-icon-padding-block-override,
+		var(--space-5)
+	);
+	padding-inline: var(
+		--social-icon-padding-inline-override,
+		var(--space-6)
+	);
 }
 
 :where(.social-icons .title) {

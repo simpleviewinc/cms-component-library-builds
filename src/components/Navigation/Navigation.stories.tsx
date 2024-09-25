@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Navigation from './Navigation';
-import { NavigationProps, NavigationVariants } from './navigation-types';
-import { navTree, navTreeTheSecond } from '../../utils/test-data/navigation/NavTestData';
+import {
+	NavigationProps,
+	NavigationVariants,
+} from './navigation-types';
+import {
+	navTree,
+	navTreeTheSecond,
+} from '../../utils/test-data/navigation/NavTestData';
 import DemoSvgWhite from '../NavLogo/DemoSvgWhite';
 import FavoriteCounter from '../FavoriteCounter';
 import NavigationSearch from '../NavigationSearch';
@@ -20,13 +26,11 @@ export default {
 const Template: StoryFn<typeof Navigation> = (
 	args: NavigationProps,
 ) => {
-	return <Navigation {...args} />
-	;
+	return <Navigation {...args} />;
 };
 
-const CTAChildren = () =>  {
-	const [totalInLocalStorage, setTotalInLocalStorage] =
-		useState(0);
+const CTAChildren = () => {
+	const [totalInLocalStorage, setTotalInLocalStorage] = useState(0);
 	const [localStorageItems] = useLocalStorage<FavoritesData>({
 		key: 'tripbuilder_tripItems',
 		defaultValue: {},
@@ -35,8 +39,7 @@ const CTAChildren = () =>  {
 	useEffect(() => {
 		let totalCount = 0;
 		Object.keys(localStorageItems).forEach((lsKey) => {
-			const currentKeyLength =
-				localStorageItems[lsKey].length;
+			const currentKeyLength = localStorageItems[lsKey].length;
 			totalCount += currentKeyLength;
 		});
 		setTotalInLocalStorage(totalCount);
@@ -44,7 +47,7 @@ const CTAChildren = () =>  {
 
 	return (
 		<>
-			<div	className='hide-on-mobile'>
+			<div className='hide-on-mobile'>
 				<Weather
 					style={{ display: 'flex' }}
 					currentWeather={weather.data.current}
@@ -59,24 +62,23 @@ const CTAChildren = () =>  {
 	);
 };
 
-const CTAChildrenFooter = () =>  {
+const CTAChildrenFooter = () => {
 	return (
-			<Link
-				to={{
-					url: 'https://simpleviewinc.com',
-					target: '_blank',
-				}}
-				size='small'
-				variant='primaryWhite'
-			>
-				Button CTA
-			</Link>
+		<Link
+			to={{
+				url: 'https://simpleviewinc.com',
+				target: '_blank',
+			}}
+			size='small'
+			variant='primaryWhite'
+		>
+			Button CTA
+		</Link>
 	);
 };
 
-const CTAChildrenDesktop = () =>  {
-	const [totalInLocalStorage, setTotalInLocalStorage] =
-		useState(0);
+const CTAChildrenDesktop = () => {
+	const [totalInLocalStorage, setTotalInLocalStorage] = useState(0);
 	const [localStorageItems] = useLocalStorage<FavoritesData>({
 		key: 'tripbuilder_tripItems',
 		defaultValue: {},
@@ -85,8 +87,7 @@ const CTAChildrenDesktop = () =>  {
 	useEffect(() => {
 		let totalCount = 0;
 		Object.keys(localStorageItems).forEach((lsKey) => {
-			const currentKeyLength =
-				localStorageItems[lsKey].length;
+			const currentKeyLength = localStorageItems[lsKey].length;
 			totalCount += currentKeyLength;
 		});
 		setTotalInLocalStorage(totalCount);
