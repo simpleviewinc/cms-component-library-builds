@@ -38,6 +38,10 @@ const CascadingNavbar = forwardRef<
 		logoLabel,
 		mobileNavItemCloseIcon,
 		mobileNavItemOpenIcon,
+		mobileNavHideMenuText,
+		mobileNavMenuAriaLabel,
+		mobileNavMenuCloseIcon,
+		mobileNavMenuOpenIcon,
 		mobileSearchLabel = 'Search',
 		mobileSearchName = 'mobile-nav-search',
 		mobileSearchHint,
@@ -76,14 +80,18 @@ const CascadingNavbar = forwardRef<
 	const SocialsContainer = (
 		<SocialIconContainer className={styles.socials}>
 			{socialMedia?.map((icon) => (
-				<SocialIcon
+				<li
 					key={icon.social_network}
-					socialName={
-						icon.social_network as keyof typeof SocialTypes
-					}
-					sizeVariant='sm'
-					link={icon.link}
-				/>
+					className={styles.social}
+				>
+					<SocialIcon
+						socialName={
+							icon.social_network as keyof typeof SocialTypes
+						}
+						sizeVariant='sm'
+						link={icon.link}
+					/>
+				</li>
 			))}
 		</SocialIconContainer>
 	);
@@ -152,6 +160,10 @@ const CascadingNavbar = forwardRef<
 								className={styles['mobile-nav-menu']}
 								menuOpen={mobileMenuOpen}
 								setMenuOpen={setMobileMenuOpen}
+								hideMenuText={mobileNavHideMenuText}
+								aria-label={mobileNavMenuAriaLabel}
+								openIcon={mobileNavMenuOpenIcon}
+								closeIcon={mobileNavMenuCloseIcon}
 							/>
 						</div>
 					</div>
