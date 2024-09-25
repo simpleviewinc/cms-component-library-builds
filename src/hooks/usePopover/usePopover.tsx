@@ -1,6 +1,5 @@
 import React, {
 	useRef,
-	CSSProperties,
 	useState,
 	useEffect,
 	useId,
@@ -56,15 +55,7 @@ export type PopoverArgs = {
 // 	return newPlacements;
 // }
 
-async function waitForAnimationFrame() {
-	return new Promise((resolve, reject) => {
-		try {
-			requestAnimationFrame(resolve);
-		} catch (e) {
-			reject();
-		}
-	});
-}
+const defaultStyles = ['position: absolute', 'z-index: 100'];
 
 export default function usePopover<K, T>({
 	// placement = [
@@ -101,7 +92,6 @@ export default function usePopover<K, T>({
 
 	const [styles, setStyles] = useState<string>('');
 	const [isOpen, setToggle] = useState(false);
-	const [anchor, setAnchor] = useState<CSSProperties>({});
 	// Trigger state change from resize event
 	const [resize, setResize] = useState(false);
 
@@ -141,97 +131,83 @@ export default function usePopover<K, T>({
 			return;
 		}
 
-		async function setPopoverPosition(
-			trigger: React.RefObject<T>,
-			wrapper: React.RefObject<K>,
-			gapSpace: number,
-		): Promise<void> {
-			await waitForAnimationFrame();
+		requestAnimationFrame(() => {
+			const newStyles = [...defaultStyles];
+			newStyles.push(`opacity: ${isOpen ? 1 : 0}`);
 
-			const triggerElem = trigger?.current as Element;
-			const wrapperElem = wrapper?.current as Element;
+			if (isOpen) {
+				const triggerElem =
+					triggerRef?.current as unknown as Element;
+				const wrapperElem =
+					wrapperRef?.current as unknown as Element;
 
-			const tr = triggerElem?.getBoundingClientRect();
-			const wr = wrapperElem?.getBoundingClientRect();
+				const tr = triggerElem?.getBoundingClientRect();
+				const wr = wrapperElem?.getBoundingClientRect();
 
-			const scroll = window.scrollY;
+				const scroll = window.scrollY;
 
-			if (!tr || !wr) {
-				return;
+				if (!tr || !wr) {
+					return;
+				}
+
+				const alignPositions = {
+					start: {
+						horizontal: tr.left,
+						vertical: tr.top,
+					},
+					center: {
+						horizontal:
+							tr.left - wr.width / 2 + tr.width / 2,
+						vertical:
+							tr.top -
+							wr.height / 2 +
+							tr.height / 2 +
+							scroll,
+					},
+					end: {
+						horizontal: tr.right - wr.width,
+						vertical: tr.bottom - wr.height,
+					},
+				};
+
+				switch (position) {
+					case 'top':
+						newStyles.push(
+							`inset-block-start: ${
+								tr.y - wr.height - gap + scroll
+							}px`,
+							`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+						);
+						break;
+					case 'bottom':
+						newStyles.push(
+							`inset-block-start: ${
+								tr.bottom + gap + scroll
+							}px`,
+							`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+						);
+						break;
+					case 'left':
+						newStyles.push(
+							`inset-block-start: ${alignPositions[alignment].vertical}px`,
+							`inset-inline-start: ${
+								tr.left - wr.width - gap
+							}px`,
+						);
+						break;
+					case 'right':
+						newStyles.push(
+							`inset-block-start: ${alignPositions[alignment].vertical}px`,
+							`inset-inline-start: ${tr.right + gap}px`,
+						);
+						break;
+					default:
+						break;
+				}
 			}
 
-			const alignPositions = {
-				start: {
-					horizontal: tr.left,
-					vertical: tr.top,
-				},
-				center: {
-					horizontal: tr.left - wr.width / 2 + tr.width / 2,
-					vertical:
-						tr.top - wr.height / 2 + tr.height / 2 + scroll,
-				},
-				end: {
-					horizontal: tr.right - wr.width,
-					vertical: tr.bottom - wr.height,
-				},
-			};
-
-			switch (position) {
-				case 'top':
-					setStyles(
-						`${selector} { inset-block-start: ${
-							tr.y - wr.height - gapSpace + scroll
-						}px; inset-inline-start: ${
-							alignPositions[alignment].horizontal
-						}px; }`,
-					);
-					break;
-				case 'bottom':
-					setStyles(
-						`${selector} { inset-block-start: ${
-							tr.bottom + gapSpace + scroll
-						}px; inset-inline-start: ${
-							alignPositions[alignment].horizontal
-						}px; }`,
-					);
-					break;
-				case 'left':
-					setStyles(
-						`${selector} { inset-block-start: ${
-							alignPositions[alignment].vertical
-						}px; inset-inline-start: ${
-							tr.left - wr.width - gapSpace
-						}px; }`,
-					);
-					break;
-				case 'right':
-					setStyles(
-						`${selector} { inset-block-start: ${
-							alignPositions[alignment].vertical
-						}px; inset-inline-start: ${
-							tr.right + gapSpace
-						}px; }`,
-					);
-					break;
-				default:
-					setStyles('');
-			}
-		}
-
-		if (isOpen) {
-			(async () => {
-				await setPopoverPosition(triggerRef, wrapperRef, gap);
-				setAnchor((prev) => ({
-					...prev,
-					opacity: 1,
-				}));
-			})();
-		} else {
-			setAnchor((prev) => ({
-				...prev,
-				opacity: 0,
-			}));
-		}
+			setStyles(`${selector} { ${newStyles.join('; ')}}`);
+		});
 	}, [position, isOpen, gap, alignment, resize, selector]);
 
 	const trigger: HTMLAttributes<T> = {
@@ -246,12 +222,6 @@ export default function usePopover<K, T>({
 		id: prefixedId,
 		className: 'popover',
 		role,
-		style: {
-			position: 'absolute',
-			zIndex: 100,
-			opacity: 0,
-			...anchor,
-		},
 		ref: wrapperRef,
 	} as HTMLAttributes<K>;
 
