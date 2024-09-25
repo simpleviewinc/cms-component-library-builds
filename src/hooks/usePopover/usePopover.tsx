@@ -10,12 +10,14 @@ import { debounce } from 'lodash';
 
 export type PopoverPlacementRelative = {
 	anchor: 'relative';
-	position: 'top' | 'bottom' | 'left' | 'right';
+	position?: 'top' | 'bottom' | 'left' | 'right';
+	alignment?: 'start' | 'center' | 'end';
 };
 
 export type PopoverPlacementViewport = {
 	anchor: 'viewport';
-	position: 'top' | 'bottom' | 'left' | 'right' | 'center';
+	verticalAlign?: 'top' | 'center' | 'bottom';
+	horizontalAlign?: 'start' | 'center' | 'end';
 };
 
 export type PopoverPlacement = NonNullable<
@@ -23,59 +25,54 @@ export type PopoverPlacement = NonNullable<
 > & {
 	breakpoint?: number;
 	gap?: number;
-	alignment: 'start' | 'center' | 'end';
 };
 
 export type PopoverArgs = {
 	placement?: PopoverPlacement | PopoverPlacement[];
-	position?: 'top' | 'bottom' | 'left' | 'right';
-	alignment?: 'start' | 'center' | 'end';
-	gap?: number;
 	dismiss?: 'manual' | 'auto';
 };
 
-// function sortPlacements(placement: PopoverPlacement[]) {
-// 	let newPlacements: PopoverPlacement[] = [];
-// 	if (Array.isArray(placement)) {
-// 		newPlacements = [...placement];
-// 	} else {
-// 		newPlacements.push(placement);
-// 	}
+function sortPlacements(
+	placement: PopoverPlacement | PopoverPlacement[],
+): PopoverPlacement[] {
+	let newPlacements: PopoverPlacement[] = [];
+	if (Array.isArray(placement)) {
+		newPlacements = [...placement];
+	} else {
+		newPlacements.push(placement);
+	}
 
-// 	newPlacements = newPlacements.sort((a, b) => {
-// 		if (!a.breakpoint) {
-// 			return -1;
-// 		}
-// 		if (!b.breakpoint) {
-// 			return 1;
-// 		}
-// 		return a.breakpoint - b.breakpoint;
-// 	});
+	newPlacements = newPlacements.sort((a, b) => {
+		if (!a.breakpoint) {
+			return -1;
+		}
+		if (!b.breakpoint) {
+			return 1;
+		}
+		return a.breakpoint - b.breakpoint;
+	});
 
-// 	return newPlacements;
-// }
+	return newPlacements;
+}
 
 const defaultStyles = ['position: absolute', 'z-index: 100'];
 
 export default function usePopover<K, T>({
-	// placement = [
-	// 	{
-	// 		anchor: 'viewport',
-	// 		position: 'center',
-	// 		alignment: 'center',
-	// 		breakpoint: 768,
-	// 		gap: 5,
-	// 	},
-	// 	{
-	// 		anchor: 'relative',
-	// 		position: 'bottom',
-	// 		alignment: 'center',
-	// 		gap: 5,
-	// 	},
-	// ],
-	position = 'bottom',
-	gap = 5,
-	alignment = 'center',
+	placement = [
+		{
+			anchor: 'viewport',
+			verticalAlign: 'bottom',
+			horizontalAlign: 'center',
+			gap: 5,
+		},
+		{
+			anchor: 'relative',
+			position: 'bottom',
+			alignment: 'center',
+			breakpoint: 600,
+			gap: 5,
+		},
+	],
 	dismiss = 'auto',
 }: PopoverArgs = {}): [
 	HTMLAttributes<K>,
@@ -132,83 +129,172 @@ export default function usePopover<K, T>({
 		}
 
 		requestAnimationFrame(() => {
-			const newStyles = [...defaultStyles];
-			newStyles.push(`opacity: ${isOpen ? 1 : 0}`);
+			let baseStyles = [...defaultStyles];
+			const breakpointStyles: string[] = [];
+			baseStyles.push(`opacity: ${isOpen ? 1 : 0}`);
 
 			if (isOpen) {
-				const triggerElem =
-					triggerRef?.current as unknown as Element;
-				const wrapperElem =
-					wrapperRef?.current as unknown as Element;
+				const placements = sortPlacements(placement);
 
-				const tr = triggerElem?.getBoundingClientRect();
-				const wr = wrapperElem?.getBoundingClientRect();
+				placements.forEach((placementItem) => {
+					const {
+						anchor = 'relative',
+						breakpoint,
+						gap = 5,
+					} = placementItem;
+					const newStyles: string[] = breakpoint
+						? []
+						: baseStyles;
 
-				const scroll = window.scrollY;
+					if (anchor === 'viewport') {
+						const {
+							verticalAlign = 'center',
+							horizontalAlign = 'center',
+						} =
+							(placementItem as PopoverPlacementViewport) ||
+							{};
 
-				if (!tr || !wr) {
-					return;
-				}
+						switch (verticalAlign) {
+							case 'top':
+								newStyles.push(`top: ${gap}px`);
+								break;
+							case 'bottom':
+								newStyles.push(`bottom: ${gap}px`);
+								break;
+							case 'center':
+							default:
+								newStyles.push('top: 50%');
+						}
 
-				const alignPositions = {
-					start: {
-						horizontal: tr.left,
-						vertical: tr.top,
-					},
-					center: {
-						horizontal:
-							tr.left - wr.width / 2 + tr.width / 2,
-						vertical:
-							tr.top -
-							wr.height / 2 +
-							tr.height / 2 +
-							scroll,
-					},
-					end: {
-						horizontal: tr.right - wr.width,
-						vertical: tr.bottom - wr.height,
-					},
-				};
+						switch (horizontalAlign) {
+							case 'start':
+								newStyles.push(`left: ${gap}px`);
+								break;
+							case 'end':
+								newStyles.push(`right: ${gap}px`);
+								break;
+							case 'center':
+							default:
+								newStyles.push('left: 50%');
+						}
 
-				switch (position) {
-					case 'top':
 						newStyles.push(
-							`inset-block-start: ${
-								tr.y - wr.height - gap + scroll
-							}px`,
-							`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+							`transform: translate(${
+								horizontalAlign === 'center'
+									? '-50%'
+									: '0'
+							}, ${
+								verticalAlign === 'center'
+									? '-50%'
+									: '0'
+							})`,
 						);
-						break;
-					case 'bottom':
-						newStyles.push(
-							`inset-block-start: ${
-								tr.bottom + gap + scroll
-							}px`,
-							`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
-						);
-						break;
-					case 'left':
-						newStyles.push(
-							`inset-block-start: ${alignPositions[alignment].vertical}px`,
-							`inset-inline-start: ${
-								tr.left - wr.width - gap
-							}px`,
-						);
-						break;
-					case 'right':
-						newStyles.push(
-							`inset-block-start: ${alignPositions[alignment].vertical}px`,
-							`inset-inline-start: ${tr.right + gap}px`,
-						);
-						break;
-					default:
-						break;
-				}
+					}
+
+					if (anchor === 'relative') {
+						const {
+							position = 'bottom',
+							alignment = 'center',
+						} =
+							(placementItem as PopoverPlacementRelative) ||
+							{};
+
+						const triggerElem =
+							triggerRef?.current as unknown as Element;
+						const wrapperElem =
+							wrapperRef?.current as unknown as Element;
+
+						const tr = triggerElem?.getBoundingClientRect();
+						const wr = wrapperElem?.getBoundingClientRect();
+
+						const scroll = window.scrollY;
+
+						if (!!tr && !!wr) {
+							const alignPositions = {
+								start: {
+									horizontal: tr.left,
+									vertical: tr.top,
+								},
+								center: {
+									horizontal:
+										tr.left -
+										wr.width / 2 +
+										tr.width / 2,
+									vertical:
+										tr.top -
+										wr.height / 2 +
+										tr.height / 2 +
+										scroll,
+								},
+								end: {
+									horizontal: tr.right - wr.width,
+									vertical: tr.bottom - wr.height,
+								},
+							};
+
+							switch (position) {
+								case 'top':
+									baseStyles.push(
+										`inset-block-start: ${
+											tr.y -
+											wr.height -
+											gap +
+											scroll
+										}px`,
+										`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+									);
+									break;
+								case 'bottom':
+									baseStyles.push(
+										`inset-block-start: ${
+											tr.bottom + gap + scroll
+										}px`,
+										`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+									);
+									break;
+								case 'left':
+									baseStyles.push(
+										`inset-block-start: ${alignPositions[alignment].vertical}px`,
+										`inset-inline-start: ${
+											tr.left - wr.width - gap
+										}px`,
+									);
+									break;
+								case 'right':
+									baseStyles.push(
+										`inset-block-start: ${alignPositions[alignment].vertical}px`,
+										`inset-inline-start: ${
+											tr.right + gap
+										}px`,
+									);
+									break;
+								default:
+									break;
+							}
+						}
+					}
+
+					if (newStyles.length) {
+						if (breakpoint) {
+							breakpointStyles.push(
+								`@media (min-width: ${breakpoint}px) { ${selector}: { ${newStyles.join(
+									'; ',
+								)} } }`,
+							);
+						} else {
+							baseStyles = newStyles;
+						}
+					}
+				});
 			}
 
-			setStyles(`${selector} { ${newStyles.join('; ')}}`);
+			setStyles(
+				`${selector} { ${baseStyles.join(
+					'; ',
+				)}} ${breakpointStyles.join(' ')}`,
+			);
 		});
-	}, [position, isOpen, gap, alignment, resize, selector]);
+	}, [isOpen, resize, selector, placement]);
 
 	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,

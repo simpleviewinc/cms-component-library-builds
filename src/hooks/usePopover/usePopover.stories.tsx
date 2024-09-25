@@ -4,7 +4,7 @@ import usePopover from './usePopover';
 import { SVComponentWithChildren } from '../../types/shared';
 import type { PopoverArgs } from './usePopover';
 
-const popOverStyles = {
+const popoverStyleOverrides = {
 	width: '200px',
 	backgroundColor: 'white',
 	borderRadius: '4px',
@@ -72,10 +72,7 @@ const Demo = ({
 				<PopoverStyles />
 				<article
 					{...popover}
-					style={{
-						...popOverStyles,
-						...popover.style,
-					}}
+					style={popoverStyleOverrides}
 				>
 					<Button
 						style={closeButtonStyle}
@@ -95,10 +92,7 @@ const Demo = ({
 				<PopoverStyles2 />
 				<article
 					{...popover2}
-					style={{
-						...popOverStyles,
-						...popover2.style,
-					}}
+					style={popoverStyleOverrides}
 				>
 					<Button
 						style={closeButtonStyle}
