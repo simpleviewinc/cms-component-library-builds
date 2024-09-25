@@ -16,7 +16,7 @@ export type PopoverPlacementRelative = {
 
 export type PopoverPlacementViewport = {
 	anchor: 'viewport';
-	block?: 'start' | 'center' | 'end';
+	block?: 'start' | 'center' | 'end' | 'relative';
 	inline?: 'start' | 'center' | 'end';
 };
 
@@ -139,8 +139,43 @@ export default function usePopover<K, T>({
 						? []
 						: baseStyles;
 
+					const triggerElem =
+						triggerRef?.current as unknown as Element;
+					const wrapperElem =
+						wrapperRef?.current as unknown as Element;
+
+					const tr = triggerElem?.getBoundingClientRect();
+					const wr = wrapperElem?.getBoundingClientRect();
+
+					const scroll = window.scrollY;
+
+					if (!tr || !wr) return;
+
+					const alignPositions = {
+						start: {
+							horizontal: tr.left,
+							vertical: tr.top,
+						},
+						center: {
+							horizontal:
+								tr.left - wr.width / 2 + tr.width / 2,
+							vertical:
+								tr.top -
+								wr.height / 2 +
+								tr.height / 2 +
+								scroll,
+						},
+						end: {
+							horizontal: tr.right - wr.width,
+							vertical: tr.bottom - wr.height,
+						},
+					};
+
 					if (anchor === 'viewport') {
-						const { block = 'center', inline = 'center' } =
+						const {
+							block = 'relative',
+							inline = 'center',
+						} =
 							(placementItem as PopoverPlacementViewport) ||
 							{};
 
@@ -158,9 +193,16 @@ export default function usePopover<K, T>({
 								);
 								break;
 							case 'center':
-							default:
 								newStyles.push(
 									`inset-block-start: 50%`,
+									`inset-block-end: unset`,
+								);
+								break;
+							default:
+								newStyles.push(
+									`inset-block-start: ${
+										tr.bottom + gap + scroll
+									}px`,
 									`inset-block-end: unset`,
 								);
 						}
@@ -191,7 +233,7 @@ export default function usePopover<K, T>({
 								inline === 'center' ? '-50%' : '0'
 							}, ${
 								block === 'center'
-									? `calc(-50% + ${window.scrollY}px)`
+									? `calc(-50% + ${scroll}px)`
 									: '0'
 							})`,
 						);
@@ -211,85 +253,48 @@ export default function usePopover<K, T>({
 							`transform: translate(0, 0)`,
 						);
 
-						const triggerElem =
-							triggerRef?.current as unknown as Element;
-						const wrapperElem =
-							wrapperRef?.current as unknown as Element;
-
-						const tr = triggerElem?.getBoundingClientRect();
-						const wr = wrapperElem?.getBoundingClientRect();
-
-						const scroll = window.scrollY;
-
-						if (!!tr && !!wr) {
-							const alignPositions = {
-								start: {
-									horizontal: tr.left,
-									vertical: tr.top,
-								},
-								center: {
-									horizontal:
-										tr.left -
-										wr.width / 2 +
-										tr.width / 2,
-									vertical:
-										tr.top -
-										wr.height / 2 +
-										tr.height / 2 +
-										scroll,
-								},
-								end: {
-									horizontal: tr.right - wr.width,
-									vertical: tr.bottom - wr.height,
-								},
-							};
-
-							switch (position) {
-								case 'top':
-									newStyles.push(
-										`inset-block-start: ${
-											tr.y -
-											wr.height -
-											gap +
-											scroll
-										}px`,
-										`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
-									);
-									break;
-								case 'bottom':
-									newStyles.push(
-										`inset-block-start: ${
-											tr.bottom + gap + scroll
-										}px`,
-										`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
-									);
-									break;
-								case 'left':
-									newStyles.push(
-										`inset-block-start: ${alignPositions[alignment].vertical}px`,
-										`inset-inline-start: ${
-											tr.left - wr.width - gap
-										}px`,
-									);
-									break;
-								case 'right':
-									newStyles.push(
-										`inset-block-start: ${alignPositions[alignment].vertical}px`,
-										`inset-inline-start: ${
-											tr.right + gap
-										}px`,
-									);
-									break;
-								default:
-									break;
-							}
+						switch (position) {
+							case 'top':
+								newStyles.push(
+									`inset-block-start: ${
+										tr.y - wr.height - gap + scroll
+									}px`,
+									`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+								);
+								break;
+							case 'bottom':
+								newStyles.push(
+									`inset-block-start: ${
+										tr.bottom + gap + scroll
+									}px`,
+									`inset-inline-start: ${alignPositions[alignment].horizontal}px`,
+								);
+								break;
+							case 'left':
+								newStyles.push(
+									`inset-block-start: ${alignPositions[alignment].vertical}px`,
+									`inset-inline-start: ${
+										tr.left - wr.width - gap
+									}px`,
+								);
+								break;
+							case 'right':
+								newStyles.push(
+									`inset-block-start: ${alignPositions[alignment].vertical}px`,
+									`inset-inline-start: ${
+										tr.right + gap
+									}px`,
+								);
+								break;
+							default:
+								break;
 						}
 					}
 
 					if (newStyles.length) {
 						if (breakpoint) {
 							breakpointStyles.push(
-								`@media (min-width: ${breakpoint}px) { ${selector} { ${newStyles.join(
+								`@media (min-width: ${breakpoint}em) { ${selector} { ${newStyles.join(
 									'; ',
 								)} } }`,
 							);
