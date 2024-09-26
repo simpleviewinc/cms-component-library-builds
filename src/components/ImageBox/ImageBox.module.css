@@ -5,8 +5,8 @@
 
 :where(.image-box .image-box-inner) {
 	inline-size: 100%;
-	max-inline-size: var(--width-media-with-margin);
-	padding-inline: var(--page-margin);
+	max-inline-size: var(--max-inline-size-override, var(--width-media-with-margin));
+	padding-inline: var(--padding-inline-override, var(--page-margin));
 	margin-inline: auto;
 }
 
@@ -42,8 +42,8 @@
 
 @container (min-width: 62.5em) {
 	:where(.image-box .image-box-inner) {
-		max-inline-size: var(--width-media);
-		padding-inline: 0;
+		max-inline-size: var(--max-inline-size-override, var(--width-media));
+		padding-inline: var(--padding-inline-override, 0);
 	}
 
 	:where(.image-box .caption :global(.text)) {
