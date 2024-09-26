@@ -3,10 +3,19 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageBoxGrid from './ImageBoxGrid';
-import { image, image1, image2, image3 } from '../../utils/test-data/Widgets/image';
+import {
+	image,
+	image1,
+	image2,
+	image3,
+} from '../../utils/test-data/Widgets/image';
 
 const caption = `Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Life finds a way. They're using our own satellites against us. And the clock is ticking.`;
-const images = [{ image: image1, caption }, { image: image2 }, { image }];
+const images = [
+	{ image: image1, caption },
+	{ image: image2 },
+	{ image },
+];
 const images4 = [
 	{ image: image1, caption },
 	{ image: image2 },
@@ -32,18 +41,21 @@ describe('ImageBoxGrid', () => {
 		const imageEls = imageBoxGrid.querySelectorAll('.image');
 		imageEls.forEach((imageEl, i) => {
 			const altTextMatchesImage =
-				imageEl?.getAttribute('alt') === images[i].image.alt_text;
+				imageEl?.getAttribute('alt') ===
+				images[i].image.alt_text;
 			expect(imageEl).not.toBeNull();
 			expect(altTextMatchesImage).toBeTruthy();
 		});
 
 		const imageBoxEls = imageBoxGrid.querySelectorAll('.image-box');
 		imageBoxEls.forEach((el, i) => {
-			if (images[i].caption) {
-				expect(el).toHaveTextContent(images[i].caption);
+			const captionEl = images[i]?.caption;
+			if (captionEl) {
+				expect(el).toHaveTextContent(caption);
 			}
-			if (images[i].image.credits) {
-				expect(el).toHaveTextContent(images[i].image.credits);
+			const creditEl = images[i]?.image?.credits;
+			if (creditEl) {
+				expect(el).toHaveTextContent(creditEl);
 			}
 		});
 	});
@@ -56,7 +68,8 @@ describe('ImageBoxGrid', () => {
 			/>,
 		);
 		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls = imageBoxGrid.querySelectorAll('.image-box');
+		const imageBoxGridEls =
+			imageBoxGrid.querySelectorAll('.image-box');
 		expect(imageBoxGridEls.length).toEqual(3);
 	});
 
@@ -68,7 +81,8 @@ describe('ImageBoxGrid', () => {
 			/>,
 		);
 		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls = imageBoxGrid.querySelectorAll('.image-box');
+		const imageBoxGridEls =
+			imageBoxGrid.querySelectorAll('.image-box');
 		expect(imageBoxGridEls.length).toEqual(3);
 	});
 
@@ -80,7 +94,8 @@ describe('ImageBoxGrid', () => {
 			/>,
 		);
 		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls = imageBoxGrid.querySelectorAll('.image-box');
+		const imageBoxGridEls =
+			imageBoxGrid.querySelectorAll('.image-box');
 		expect(imageBoxGridEls.length).toEqual(2);
 	});
 
@@ -92,7 +107,8 @@ describe('ImageBoxGrid', () => {
 			/>,
 		);
 		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls = imageBoxGrid.querySelectorAll('.image-box');
+		const imageBoxGridEls =
+			imageBoxGrid.querySelectorAll('.image-box');
 		expect(imageBoxGridEls.length).toEqual(1);
 	});
 
@@ -105,13 +121,13 @@ describe('ImageBoxGrid', () => {
 			/>,
 		);
 		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls = imageBoxGrid.querySelectorAll('.image-box');
+		const imageBoxGridEls =
+			imageBoxGrid.querySelectorAll('.image-box');
 
 		imageBoxGridEls.forEach((el, i) => {
-			if (images[i].caption) {
-				expect(el).not.toHaveTextContent(
-					images[i].caption,
-				);
+			const captionEl = images[i]?.caption;
+			if (captionEl) {
+				expect(el).not.toHaveTextContent(captionEl);
 			}
 		});
 	});
@@ -129,13 +145,11 @@ describe('ImageBoxGrid', () => {
 			imageBoxGrid.querySelectorAll('.image-box');
 
 		imageBoxGridEls.forEach((el, i) => {
-			if (images[i].image.credits) {
-				expect(el).not.toHaveTextContent(
-					images[i].image.credits,
-				);
+			const creditEl = images[i]?.image?.credits;
+			if (creditEl) {
+				expect(el).not.toHaveTextContent(creditEl);
 			}
 		});
-
 	});
 
 	it('renders 2 images with aspect landscape ', () => {
