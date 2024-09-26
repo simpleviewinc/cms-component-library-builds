@@ -15,9 +15,13 @@ export type ImageBoxGridProps = {
 	 */
 	hideAllPhotoCredits?: boolean;
 	/**
+	 * Allows for an override to hide all captions.
+	 */
+	hideAllCaptions?: boolean;
+	/**
 	 * Preferred aspect when applicable
 	 */
-	preferredAspect?: 'portrait ' | 'landscape';
+	preferredAspect?: 'portrait' | 'landscape';
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -29,6 +33,7 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 		{
 			images,
 			hideAllPhotoCredits = false,
+			hideAllCaptions = false,
 			preferredAspect = 'landscape',
 			className = '',
 			...otherProps
@@ -58,26 +63,36 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 			}
 			imageBoxes = images.slice(0, 3);
 		}
-		let aspectRatioOrder:ImageBoxProps['aspectRatio'][] = [
-			[16, 9],
-			[6, 4],
-			[6, 4],
-		];
-		if (imageBoxes.length === 2) {
-			if (preferredAspect === 'landscape') {
-				aspectRatioOrder = [
-					[6, 4],
-					[6, 4],
-				];
-			} else {
-				aspectRatioOrder = [
-					[2, 3],
-					[2, 3],
-				];
-			}
+		const aspectRatioOrderSet: {
+			threeImages: ImageBoxProps['aspectRatio'][];
+			twoImagesLandscape: ImageBoxProps['aspectRatio'][];
+			twoImagesPortrait: ImageBoxProps['aspectRatio'][];
+			oneImage: ImageBoxProps['aspectRatio'][];
+		} = {
+			threeImages: [
+				[16, 9],
+				[6, 4],
+				[6, 4],
+			],
+			twoImagesLandscape: [
+				[6, 4],
+				[6, 4],
+			],
+			twoImagesPortrait: [
+				[2, 3],
+				[2, 3],
+			],
+			oneImage: [imageBoxes[0].aspectRatio], // maintain existing aspect of slide
+		};
+		let aspectRatioOrder:ImageBoxProps['aspectRatio'][] = aspectRatioOrderSet.threeImages;
+		if (imageBoxes.length === 2 && preferredAspect === 'landscape') {
+				aspectRatioOrder = aspectRatioOrderSet.twoImagesLandscape;
+		}
+		if (imageBoxes.length === 2 && preferredAspect === 'portrait') {
+			aspectRatioOrder = aspectRatioOrderSet.twoImagesPortrait;
 		}
 		if (imageBoxes.length === 1) {
-			aspectRatioOrder = [imageBoxes[0].aspectRatio];
+			aspectRatioOrder = aspectRatioOrderSet.oneImage;
 		}
 
 		return (
@@ -91,9 +106,15 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 						<ImageBox
 							key={`${imageBox.image._id}`}
 							image={imageBox.image}
-							caption={imageBox.caption}
-							hidePhotoCredit={hideAllPhotoCredits ? true : imageBox.hidePhotoCredit}
-							hidePhotoCreditIcon={imageBox.hidePhotoCreditIcon}
+							caption={hideAllCaptions ? undefined : imageBox.caption}
+							hidePhotoCredit={
+								hideAllPhotoCredits
+									? true
+									: imageBox.hidePhotoCredit
+							}
+							hidePhotoCreditIcon={
+								imageBox.hidePhotoCreditIcon
+							}
 							aspectRatio={aspectRatioOrder[i]}
 						/>
 					))}

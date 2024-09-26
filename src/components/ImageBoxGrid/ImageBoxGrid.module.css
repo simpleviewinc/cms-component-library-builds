@@ -1,4 +1,4 @@
-:where(.image-box-grid) {
+:where(.image-box-grid:not(.slide-count-1)) {
 	display: grid;
 	container-type: inline-size;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -8,7 +8,7 @@
 	padding-inline: var(--image-box-grid-padding-inline-overrride, 24px);
 }
 
-:where(.image-box-grid :global(.image-box)) {
+:where(.image-box-grid:not(.slide-count-1) :global(.image-box)) {
 	--padding-inline-override: 0;
 	--max-inline-size-override: var(--width-content);
 }
@@ -19,24 +19,24 @@
 
 
 @container (min-width: 37.5em) {
-	:where(.image-box-grid) {
+	:where(.image-box-grid:not(.slide-count-1)) {
 		gap: var(--image-box-grid-gap-override, 20px);
 		padding-inline: var(--image-box-grid-padding-inline-overrride, 40px);
 	}
 
-	:where(.image-box-grid :global(.image-box-inner)) {
+	:where(.image-box-grid:not(.slide-count-1) :global(.image-box-inner)) {
 		--padding-inline-override: 0;
 		--max-inline-size-override: var(--width-content);
 	}
 }
 
 @container (min-width: 62.5em) {
-	:where(.image-box-grid) {
+	:where(.image-box-grid:not(.slide-count-1)) {
 		gap: var(--image-box-grid-gap-override, 20px);
 		padding-inline: var(--image-box-grid-padding-inline-overrride, 0px);
 	}
 
-	:where(.image-box-grid :global(.image-box-inner)) {
+	:where(.image-box-grid:not(.slide-count-1) :global(.image-box-inner)) {
 		--padding-inline-override: 0;
 		--max-inline-size-override: var(--width-content);
 	}

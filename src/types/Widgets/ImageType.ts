@@ -7,14 +7,14 @@ type WidgetImageType = {
 	notes?: string;
 	resource_raw: {
 		asset_id?: string;
-		public_id: string;
+		public_id?: string;
 		version?: number;
 		version_id?: string;
 		signature?: string;
 		width?: number;
 		height?: number;
-		format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
-		resource_type: 'image' | 'video';
+		format?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
+		resource_type?: 'image' | 'video';
 		created_at?: string;
 		pages?: number;
 		bytes?: number;
@@ -64,7 +64,7 @@ type WidgetImageType = {
 		id: string;
 		modelName?: string;
 	};
-	loc: GeoJson;
+	loc?: GeoJson;
 	content_owner?: string;
 	title_sort?: string;
 	updated?: string;
@@ -75,8 +75,8 @@ type WidgetImageType = {
 	type: 'image' | 'video';
 	resource?: {
 		raw: {
-			resource_type: 'image' | 'video';
-			format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
+			resource_type?: 'image' | 'video';
+			format?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
 			pages?: number;
 			public_id?: string;
 		};
@@ -88,6 +88,7 @@ type WidgetImageType = {
 	inAssetRequest?: boolean;
 	alt_text?: string;
 	expired?: boolean;
+	[key:string]: any; // custom fileds handler
 };
 
 export default WidgetImageType;
