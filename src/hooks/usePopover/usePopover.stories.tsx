@@ -65,6 +65,7 @@ The hook returns an array of \`popover\`, \`trigger\`, \`PopoverStyles\`, and \`
 - \`popover\`: The props for the floating element.
 - \`trigger\`: The props for the trigger button to toggle the floating element.
 - \`PopoverStyles\`: A React component containing the styles for the floating element.
+	- The styles should be placed in the JSX near the element receiving the \`popover\` props (see the "Show code" button on the demo below for an example).
 - \`id\`: The ID of the floating element.
 `;
 
