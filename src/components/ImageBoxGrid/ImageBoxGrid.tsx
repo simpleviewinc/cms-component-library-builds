@@ -7,26 +7,26 @@ import styles from './ImageBoxGrid.module.css';
 
 export type ImageBoxGridProps = {
 	/**
-	 * The image to be rendered
+	 * The images to be rendered. There is a maximum of three images that will display.
 	 */
 	images: ImageBoxProps[];
 	/**
-	 * Allows for an override to hide all credits.
+	 * An override to hide all photo credits.
 	 */
 	hideAllPhotoCredits?: boolean;
 	/**
-	 * Allows for an override to hide all captions.
+	 * An override to hide all captions.
 	 */
 	hideAllCaptions?: boolean;
 	/**
-	 * Preferred aspect when applicable
+	 * Preferred aspect when displaying two images.
 	 */
 	preferredAspect?: 'portrait' | 'landscape';
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
 /**
- * The Image Box componet renders an image with an optional photo credit and caption.
+ * The ImageBoxGrid component displays up to three ImageBox components in set grid layouts.
  */
 const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 	function ImageBoxGrid(
