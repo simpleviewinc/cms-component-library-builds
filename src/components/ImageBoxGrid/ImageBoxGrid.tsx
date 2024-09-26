@@ -40,11 +40,12 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 		},
 		ref,
 	) {
-
 		const classes = getClasses({
 			classes: [
 				'image-box-grid',
-				images.length > 3 ? `slide-count-3` : `slide-count-${images.length}`,
+				images.length > 3
+					? `slide-count-3`
+					: `slide-count-${images.length}`,
 				preferredAspect,
 				...className.trim().split(' '),
 			],
@@ -84,9 +85,13 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 			],
 			oneImage: [imageBoxes[0].aspectRatio], // maintain existing aspect of slide
 		};
-		let aspectRatioOrder:ImageBoxProps['aspectRatio'][] = aspectRatioOrderSet.threeImages;
-		if (imageBoxes.length === 2 && preferredAspect === 'landscape') {
-				aspectRatioOrder = aspectRatioOrderSet.twoImagesLandscape;
+		let aspectRatioOrder: ImageBoxProps['aspectRatio'][] =
+			aspectRatioOrderSet.threeImages;
+		if (
+			imageBoxes.length === 2 &&
+			preferredAspect === 'landscape'
+		) {
+			aspectRatioOrder = aspectRatioOrderSet.twoImagesLandscape;
 		}
 		if (imageBoxes.length === 2 && preferredAspect === 'portrait') {
 			aspectRatioOrder = aspectRatioOrderSet.twoImagesPortrait;
@@ -106,7 +111,11 @@ const ImageBoxGrid = forwardRef<HTMLElement, ImageBoxGridProps>(
 						<ImageBox
 							key={`${imageBox.image._id}`}
 							image={imageBox.image}
-							caption={hideAllCaptions ? undefined : imageBox.caption}
+							caption={
+								hideAllCaptions
+									? undefined
+									: imageBox.caption
+							}
 							hidePhotoCredit={
 								hideAllPhotoCredits
 									? true

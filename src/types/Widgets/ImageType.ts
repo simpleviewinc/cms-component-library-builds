@@ -88,7 +88,7 @@ type WidgetImageType = {
 	inAssetRequest?: boolean;
 	alt_text?: string;
 	expired?: boolean;
-	[key:string]: any; // custom fileds handler
+	[key: string]: any; // custom fileds handler
 };
 
 export default WidgetImageType;
