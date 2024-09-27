@@ -94,7 +94,7 @@ export const image: WidgetImageType = {
 	expired: false,
 };
 
-export const image1: WidgetImageType = {
+const image1: WidgetImageType = {
 	_id: '6595d43cb59aa1307dc8dbfe',
 	original_public_id:
 		'clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441',
@@ -123,7 +123,7 @@ export const image1: WidgetImageType = {
 	expired: false,
 };
 
-export const image2: WidgetImageType = {
+const image2: WidgetImageType = {
 	_id: '64e0028ac7d00448392750a3',
 	original_public_id:
 		'clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399',
@@ -153,7 +153,7 @@ export const image2: WidgetImageType = {
 	expired: false,
 };
 
-export const image3: WidgetImageType = {
+const image3: WidgetImageType = {
 	_id: '65ea1c9a4920873f8528f8cb',
 	original_public_id:
 		'clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596',
@@ -191,4 +191,4 @@ export const image3: WidgetImageType = {
 	expired: false,
 };
 
-export const images: WidgetImageType[] = [image, image2, image3];
+export const images: WidgetImageType[] = [image, image1, image2, image3];

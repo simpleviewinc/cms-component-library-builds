@@ -4,26 +4,23 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageBoxGrid from './ImageBoxGrid';
 import {
-	image,
-	image1,
-	image2,
-	image3,
+	images,
 } from '../../utils/test-data/Widgets/image';
 
 const caption = `Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Life finds a way. They're using our own satellites against us. And the clock is ticking.`;
-const images = [
-	{ image: image1, caption },
-	{ image: image2 },
-	{ image },
+const testImages = [
+	{ image: images[1], caption },
+	{ image: images[2] },
+	{ image: images[0] },
 ];
 const images4 = [
-	{ image: image1, caption },
-	{ image: image2 },
-	{ image: image3 },
-	{ image },
+	{ image: images[1], caption },
+	{ image: images[2] },
+	{ image: images[3] },
+	{ image: images[0] },
 ];
-const images2 = [{ image: image1, caption }, { image: image2 }];
-const images1 = [{ image: image1, caption }];
+const images2 = [{ image: images[1], caption }, { image: images[2] }];
+const images1 = [{ image: images[1], caption }];
 
 expect.extend(toHaveNoViolations);
 
@@ -31,7 +28,7 @@ describe('ImageBoxGrid', () => {
 	it('renders an image box grid including images, captions, and photo credit', () => {
 		render(
 			<ImageBoxGrid
-				images={images}
+				images={testImages}
 				data-testid='test-image-box-grid'
 			/>,
 		);
@@ -42,18 +39,18 @@ describe('ImageBoxGrid', () => {
 		imageEls.forEach((imageEl, i) => {
 			const altTextMatchesImage =
 				imageEl?.getAttribute('alt') ===
-				images[i].image.alt_text;
+				testImages[i].image.alt_text;
 			expect(imageEl).not.toBeNull();
 			expect(altTextMatchesImage).toBeTruthy();
 		});
 
 		const imageBoxEls = imageBoxGrid.querySelectorAll('.image-box');
 		imageBoxEls.forEach((el, i) => {
-			const captionEl = images[i]?.caption;
+			const captionEl = testImages[i]?.caption;
 			if (captionEl) {
 				expect(el).toHaveTextContent(caption);
 			}
-			const creditEl = images[i]?.image?.credits;
+			const creditEl = testImages[i]?.image?.credits;
 			if (creditEl) {
 				expect(el).toHaveTextContent(creditEl);
 			}
@@ -63,7 +60,7 @@ describe('ImageBoxGrid', () => {
 	it('renders 3 images when provided 3 images', () => {
 		render(
 			<ImageBoxGrid
-				images={images}
+				images={testImages}
 				data-testid='test-image-box-grid'
 			/>,
 		);
@@ -115,7 +112,7 @@ describe('ImageBoxGrid', () => {
 	it('renders component and hides all captions', () => {
 		render(
 			<ImageBoxGrid
-				images={images}
+				images={testImages}
 				hideAllCaptions
 				data-testid='test-image-box-grid'
 			/>,
@@ -125,7 +122,7 @@ describe('ImageBoxGrid', () => {
 			imageBoxGrid.querySelectorAll('.image-box');
 
 		imageBoxGridEls.forEach((el, i) => {
-			const captionEl = images[i]?.caption;
+			const captionEl = testImages[i]?.caption;
 			if (captionEl) {
 				expect(el).not.toHaveTextContent(captionEl);
 			}
@@ -135,7 +132,7 @@ describe('ImageBoxGrid', () => {
 	it('renders component and hides all photo credits', () => {
 		render(
 			<ImageBoxGrid
-				images={images}
+				images={testImages}
 				hideAllPhotoCredits
 				data-testid='test-image-box-grid'
 			/>,
@@ -145,7 +142,7 @@ describe('ImageBoxGrid', () => {
 			imageBoxGrid.querySelectorAll('.image-box');
 
 		imageBoxGridEls.forEach((el, i) => {
-			const creditEl = images[i]?.image?.credits;
+			const creditEl = testImages[i]?.image?.credits;
 			if (creditEl) {
 				expect(el).not.toHaveTextContent(creditEl);
 			}
@@ -182,7 +179,9 @@ describe('ImageBoxGrid', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<ImageBoxGrid images={images} />);
+		const { container } = render(
+			<ImageBoxGrid images={testImages} />,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
