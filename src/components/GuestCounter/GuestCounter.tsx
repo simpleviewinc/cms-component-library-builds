@@ -7,6 +7,7 @@ import { Text } from '../Text';
 import Button from '../Button';
 import Icon from '../Icon';
 import { usePopover } from '../../hooks';
+import { PopoverArgs } from '../../hooks/usePopover/usePopover';
 import styles from './GuestCounter.module.css';
 
 export type GuestCounterProps = {
@@ -22,6 +23,10 @@ export type GuestCounterProps = {
 	 * Function to be called when the value is updated.
 	 */
 	onValueChange?: (target: number) => void;
+	/**
+	 * Allows the position of the counter popover to be adjusted.
+	 */
+	popoverPositionArgs?: PopoverArgs;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -35,14 +40,18 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			value = 1,
 			onValueChange,
 			className = '',
+			popoverPositionArgs = undefined,
 			...args
 		},
 		ref,
 	) {
+
 		const [popover, trigger, PopoverStyles, id] = usePopover<
 			HTMLElement,
 			HTMLElement
-		>({
+		>(popoverPositionArgs !== undefined ? {
+			...popoverPositionArgs
+		} : {
 			placement: {
 				anchor: 'relative',
 				position: 'bottom',

@@ -39,6 +39,7 @@ const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 
 	return (
 		<div style={{ maxWidth: '886px' }}>
+			<style>{`body.sb-show-main.sb-main-padded {padding: 0};` }</style>  {/* remove storybook default padding for this story*/}
 			<FilterBar
 				selectedFilters={selectedSBFilters}
 				setSelectedFilters={setSelectedSBFilters}
@@ -75,6 +76,35 @@ Default.args = {
 };
 
 Default.argTypes = {
+	setSelectedFilters: {
+		control: 'function',
+	},
+};
+
+export const BookDirect = Template.bind({});
+BookDirect.args = {
+	pageType: 'listings',
+	resultCount: 4,
+	useBookDirect: true,
+	selectedFilters: [
+		{ id: 'pet-friendly', label: 'Pet Friendly' },
+		{ id: 'pool', label: 'Pool' },
+		{ id: 'free-breakfast', label: 'Free Breakfast' },
+		{ id: 'free-parking', label: 'Free Parking' },
+		{ id: 'resort-and-spa', label: 'Resort & Spa' },
+		{ id: 'catalina', label: 'Catalina' },
+		{ id: 'coffee', label: 'Coffee' },
+		{ id: 'golf-nearby', label: 'Golf Nearby' },
+		{ id: 'fitness-center', label: 'Fitness Center' },
+		{ id: 'spa', label: 'Spa' },
+		{ id: 'free-wifi', label: 'Free Wifi' },
+		{ id: 'laundry-service', label: 'Laundry Service' },
+	],
+	startDate: new Date().toISOString(),
+	endDate: new Date().toISOString(),
+};
+
+BookDirect.argTypes = {
 	setSelectedFilters: {
 		control: 'function',
 	},

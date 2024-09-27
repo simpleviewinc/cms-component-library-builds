@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect } from 'react';
+import React, { forwardRef } from 'react';
 import { format as formatDate } from 'date-fns';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -63,14 +63,27 @@ const FilterBarBookDirect = forwardRef<
 		cssModules: [styles],
 	});
 
-	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
-		{
-			position: 'bottom',
-			gap: 12,
-			dismiss: 'auto',
-			alignment: 'start',
-		},
-	);
+	const [popover, trigger, PopoverStyles, id] = usePopover<
+		HTMLElement,
+		HTMLButtonElement
+	>({
+		placement: [
+			{
+				anchor: 'viewport',
+				block: 'relative',
+				inline: 'center',
+				gap: 12,
+			},
+			{
+				anchor: 'relative',
+				position: 'bottom',
+				alignment: 'start',
+				gap: 5,
+				breakpoint: 62.5,
+			},
+		],
+		dismiss: 'auto',
+	});
 
 	const startDate = startDateArg ? new Date(startDateArg) : undefined;
 	const endDate = endDateArg ? new Date(endDateArg) : undefined;
@@ -124,6 +137,7 @@ const FilterBarBookDirect = forwardRef<
 						{endDate && formatDate(endDate, 'MMM d')}
 					</span>
 				</Button>
+				<PopoverStyles />
 				<div
 					className={styles['date-popover']}
 					{...popover}
@@ -147,7 +161,7 @@ const FilterBarBookDirect = forwardRef<
 					</div>
 					<div className={styles['date-picker-wrapper']}>
 						<DatePicker
-							size='lg'
+							size='sm'
 							startDate={startDateArg}
 							endDate={endDateArg}
 							setStartDate={setStartDate}
@@ -176,6 +190,24 @@ const FilterBarBookDirect = forwardRef<
 				className={styles['guest-counter']}
 				value={guestCount}
 				onValueChange={onGuestCountChange}
+				popoverPositionArgs={{
+					placement: [
+						{
+							anchor: 'viewport',
+							block: 'relative',
+							inline: 'center',
+							gap: 12,
+						},
+						{
+							anchor: 'relative',
+							position: 'bottom',
+							alignment: 'end',
+							gap: 5,
+							breakpoint: 62.5,
+						},
+					],
+					dismiss: 'auto',
+				}}
 			/>
 		</div>
 	);
