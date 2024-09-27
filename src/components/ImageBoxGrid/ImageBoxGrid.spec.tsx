@@ -3,9 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageBoxGrid from './ImageBoxGrid';
-import {
-	images,
-} from '../../utils/test-data/Widgets/image';
+import { images } from '../../utils/test-data/Widgets/image';
 
 const caption = `Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Life finds a way. They're using our own satellites against us. And the clock is ticking.`;
 const testImages = [

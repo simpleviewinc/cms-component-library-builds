@@ -191,4 +191,9 @@ const image3: WidgetImageType = {
 	expired: false,
 };
 
-export const images: WidgetImageType[] = [image, image1, image2, image3];
+export const images: WidgetImageType[] = [
+	image,
+	image1,
+	image2,
+	image3,
+];

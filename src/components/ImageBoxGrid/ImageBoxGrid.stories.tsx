@@ -1,9 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import ImageBoxGrid, { type ImageBoxGridProps } from './ImageBoxGrid';
-import {
-	images
-} from '../../utils/test-data/Widgets/image';
+import { images } from '../../utils/test-data/Widgets/image';
 
 export default {
 	title: 'Widgets/Image Box Grid',
