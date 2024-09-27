@@ -7,6 +7,12 @@ const description = `
 This is a hook that uses the Popover API to create
 a floating element that can be toggled by a button.
 
+**Note:** The default settings position the floating element centered under the button
+that opened it, this may cause the floating element to be cut off of the viewport if the
+button is not centered or lacks sufficient padding. If you need to position the floating
+element to the start or end of the button, you can use the \`alignment\` setting of the
+\`placement\` prop.
+
 ## Placements
 
 The hook accepts an object or an array of objects for the \`placement\` prop.
