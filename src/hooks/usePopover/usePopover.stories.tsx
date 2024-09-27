@@ -19,6 +19,10 @@ The hook accepts an object or an array of objects for the \`placement\` prop.
 Each placement object has a required \`anchor\` property, and additional properties
 that depend on the \`anchor\`.
 
+**Note:** You should always include one \`placement\` object with no \`breakpoint\`
+to set the default placement for the floating element when the viewport width is below
+the lowest breakpoint.
+
 - \`anchor\`: Whether the floating element should be positioned relative to the button or the viewport.
 	- \`relative\`: Positions the floating element relative to the button.
 	- \`viewport\`: Positions the floating element relative to the viewport.
@@ -195,6 +199,155 @@ Demo.parameters = {
 		},
 	},
 };
+
+/* TODO: Remove these stories after QA is complete. */
+
+const TestCases: StoryFn<PopoverArgs> = (args) => {
+	const [popover, trigger, PopoverStyles, id] = usePopover<
+		HTMLElement,
+		HTMLButtonElement
+	>({
+		...args,
+	});
+
+	return (
+		<div>
+			<button {...trigger}>Toggle Popover</button>
+			<PopoverStyles />
+			<article
+				{...popover}
+				style={{
+					width: '200px',
+					backgroundColor: 'white',
+					borderRadius: '4px',
+					border: '1px solid lightgray',
+					padding: '10px',
+				}}
+			>
+				<Button
+					style={{
+						display: 'block',
+						borderRadius: '4px',
+						marginInlineStart: 'auto',
+						minWidth: '30px',
+						height: '30px',
+					}}
+					popovertarget={id}
+				>
+					X
+				</Button>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+			</article>
+		</div>
+	);
+};
+
+export const TestCase1 = TestCases.bind({});
+TestCase1.args = {
+	placement: {
+		anchor: 'relative',
+		position: 'bottom',
+		alignment: 'center',
+		gap: 5,
+	},
+};
+
+export const TestCase2 = TestCases.bind({});
+TestCase2.args = {
+	placement: {
+		anchor: 'relative',
+		position: 'top',
+		alignment: 'start',
+		gap: 2,
+	},
+};
+
+export const TestCase3 = TestCases.bind({});
+TestCase3.args = {
+	placement: {
+		anchor: 'relative',
+		position: 'left',
+		alignment: 'end',
+		gap: 0,
+	},
+};
+
+export const TestCase4 = TestCases.bind({});
+TestCase4.args = {
+	placement: {
+		anchor: 'relative',
+		position: 'right',
+		alignment: 'center',
+		gap: 0,
+	},
+};
+
+export const TestCase5 = TestCases.bind({});
+TestCase5.args = {
+	placement: {
+		anchor: 'viewport',
+		block: 'start',
+		inline: 'start',
+		gap: 0,
+	},
+};
+
+export const TestCase6 = TestCases.bind({});
+TestCase6.args = {
+	placement: {
+		anchor: 'viewport',
+		block: 'center',
+		inline: 'center',
+		gap: 0,
+	},
+};
+
+export const TestCase7 = TestCases.bind({});
+TestCase7.args = {
+	placement: {
+		anchor: 'viewport',
+		block: 'end',
+		inline: 'end',
+		gap: 0,
+	},
+};
+
+export const TestCase8 = TestCases.bind({});
+TestCase8.args = {
+	placement: {
+		anchor: 'viewport',
+		block: 'relative',
+		inline: 'center',
+		gap: 0,
+	},
+};
+
+export const TestCase9 = TestCases.bind({});
+TestCase9.args = {
+	placement: [
+		{
+			anchor: 'viewport',
+			block: 'center',
+			inline: 'center',
+		},
+		{
+			anchor: 'relative',
+			position: 'bottom',
+			alignment: 'center',
+			gap: 5,
+			breakpoint: 37.5,
+		},
+		{
+			anchor: 'viewport',
+			block: 'end',
+			inline: 'center',
+			gap: 5,
+			breakpoint: 62.5,
+		},
+	],
+};
+
+/* TODO: Remove these stories after QA is complete. */
 
 export default {
 	title: 'Hooks/Use Popover',
