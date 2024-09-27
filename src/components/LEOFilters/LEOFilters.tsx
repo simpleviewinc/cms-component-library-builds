@@ -3,38 +3,8 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './LEOFilters.module.css';
-
-export type LEOFilter<T = unknown> = {
-	/**
-	 * The type of control used by the filter
-	 */
-	type:
-		| 'search'
-		| 'text'
-		| 'textarea'
-		| 'checkbox'
-		| 'radio'
-		| 'toggle'
-		| 'select'
-		| 'slider'
-		| 'number'
-		| 'daterange'
-		| 'location';
-	/**
-	 * The label of the filter control
-	 */
-	label: string;
-	/**
-	 * Current value of the filter
-	 */
-	value: T;
-	/**
-	 * Callback when the filter value changes (accepts a callback function or React state setter)
-	 */
-	onChange: (
-		value: T,
-	) => void | React.Dispatch<React.SetStateAction<T>>;
-};
+import { LEOFilter } from './types';
+import LEOFilterControl from './LEOFilterControl';
 
 export type LEOFiltersProps = {
 	/**
@@ -48,7 +18,10 @@ export type LEOFiltersProps = {
  * LEO Filters displays a list of programmatically defined filters.
  */
 const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
-	function LEOFilters({ className = '', ...otherProps }, ref) {
+	function LEOFilters(
+		{ filters, className = '', ...otherProps },
+		ref,
+	) {
 		const classes = getClasses({
 			classes: ['leo-filters', ...className.trim().split(' ')],
 			cssModules: [styles],
@@ -60,7 +33,20 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 					ref={ref}
 					className={classes}
 					{...otherProps}
-				/>
+				>
+					{filters.map(
+						({ type, label, name, value, onChange }) => (
+							<LEOFilterControl
+								key={name}
+								type={type}
+								label={label}
+								name={name}
+								value={value}
+								onChange={onChange}
+							/>
+						),
+					)}
+				</div>
 			</ErrorBoundary>
 		);
 	},
