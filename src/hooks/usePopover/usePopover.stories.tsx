@@ -1,27 +1,73 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import usePopover from './usePopover';
+import usePopover, { PopoverArgs } from './usePopover';
 import { SVComponentWithChildren } from '../../types/shared';
-import type { PopoverArgs } from './usePopover';
 
-const popOverStyles = {
-	width: '200px',
-	backgroundColor: 'white',
-	borderRadius: '4px',
-	border: '1px solid lightgray',
-	padding: '10px',
-};
+const description = `
+This is a hook that uses the Popover API to create
+a floating element that can be toggled by a button.
 
-const closeButtonStyle = {
-	display: 'block',
-	borderRadius: '4px',
-	marginInlineStart: 'auto',
-	minWidth: '30px',
-	height: '30px',
-};
+## Placements
 
-const description = `This is a hook that uses the Popover API to create
-a floating element that can be toggled by a button. You can set the position, gap, and dismiss behavior of the popover.`;
+The hook accepts an object or an array of objects for the \`placement\` prop.
+Each placement object has a required \`anchor\` property, and additional properties
+that depend on the \`anchor\`.
+
+- \`anchor\`: Whether the floating element should be positioned relative to the button or the viewport.
+	- \`relative\`: Positions the floating element relative to the button.
+	- \`viewport\`: Positions the floating element relative to the viewport.
+- \`position\`: The position of the floating element (works with \`relative\` anchor only).
+	- \`top\`: Positions the floating element above the button.
+	- \`bottom\`: Positions the floating element below the button.
+	- \`left\`: Positions the floating element to the left of the button.
+	- \`right\`: Positions the floating element to the right of the button.
+- \`alignment\`: The alignment of the floating element (works with \`relative\` anchor only).
+	- \`start\`: Aligns the floating element to the start of the button.
+	- \`center\`: Aligns the floating element to the center of the button.
+	- \`end\`: Aligns the floating element to the end of the button.
+- \`block\`: The block alignment of the floating element (works with \`viewport\` anchor only).
+	- \`start\`: Aligns the floating element to the start of the viewport.
+	- \`center\`: Aligns the floating element to the center of the viewport.
+	- \`end\`: Aligns the floating element to the end of the viewport.
+	- \`relative\`: Positions the floating element below the button.
+- \`inline\`: The inline alignment of the floating element (works with \`viewport\` anchor only).
+	- \`start\`: Aligns the floating element to the start of the viewport.
+	- \`center\`: Aligns the floating element to the center of the viewport.
+	- \`end\`: Aligns the floating element to the end of the viewport.
+- \`gap\`: The gap between the floating element and the anchor, or the gap between the floating element and the edges of the viewport.
+- \`breakpoint\`: The breakpoint at which the placement applies in EM units (\`min-width\`).
+
+For example, the following placement array will position the floating element
+in the center of the viewport below 600px (37.5 em), and align it centered
+under the button above 600px:
+
+\`\`\`tsx
+[
+	{
+		anchor: 'viewport',
+		block: 'center',
+		inline: 'center',
+	},
+	{
+		anchor: 'relative',
+		position: 'bottom',
+		alignment: 'center',
+		gap: 5,
+		breakpoint: 37.5,
+	},
+]
+\`\`\`
+
+## Usage
+
+The hook returns an array of \`popover\`, \`trigger\`, \`PopoverStyles\`, and \`id\`:
+
+- \`popover\`: The props for the floating element.
+- \`trigger\`: The props for the trigger button to toggle the floating element.
+- \`PopoverStyles\`: A React component containing the styles for the floating element.
+	- The styles should be placed in the JSX near the element receiving the \`popover\` props (see the "Show code" button on the demo below for an example).
+- \`id\`: The ID of the floating element.
+`;
 
 type HTMLButtonPopover = {
 	popovertarget?: string;
@@ -32,86 +78,119 @@ const Button: React.FC<HTMLButtonPopover> = ({ ...props }) => {
 	return <button {...props} />;
 };
 
-const Demo = ({
-	position = 'bottom',
-	alignment = 'center',
-	gap = 5,
-	dismiss = 'auto',
-}: PopoverArgs) => {
-	const [popover, trigger, id] = usePopover<HTMLElement, HTMLElement>(
-		{
-			position,
-			gap,
-			dismiss,
-			alignment,
-		},
-	);
-
-	const [popover2, trigger2, id2] = usePopover<
+export const Demo: StoryFn<PopoverArgs> = (args) => {
+	const [popover, trigger, PopoverStyles, id] = usePopover<
 		HTMLElement,
-		HTMLElement
+		HTMLButtonElement
 	>({
-		position,
-		gap,
-		dismiss,
-		alignment,
+		...args,
 	});
 
 	return (
-		<div
-			style={{
-				display: 'flex',
-				flexDirection: 'column',
-				gap: '30px',
-				justifyContent: 'center',
-			}}
-		>
-			<div className='first-button'>
-				<button {...trigger}>Toggle Popover</button>
-				<article
-					{...popover}
-					style={{
-						...popOverStyles,
-						...popover.style,
-					}}
-				>
-					<Button
-						style={closeButtonStyle}
-						popovertarget={id}
-					>
-						X
-					</Button>
-					Lorem ipsum dolor sit amet, consectetur adipiscing
-					elit,
-				</article>
-			</div>
-			<div
-				className='second-button'
-				style={{ alignSelf: 'flex-end' }}
+		<div>
+			<button {...trigger}>Toggle Popover</button>
+			<PopoverStyles />
+			<article
+				{...popover}
+				style={{
+					width: '200px',
+					backgroundColor: 'white',
+					borderRadius: '4px',
+					border: '1px solid lightgray',
+					padding: '10px',
+				}}
 			>
-				<button {...trigger2}>Toggle Popover</button>
-				<article
-					{...popover2}
+				<Button
 					style={{
-						...popOverStyles,
-						...popover2.style,
+						display: 'block',
+						borderRadius: '4px',
+						marginInlineStart: 'auto',
+						minWidth: '30px',
+						height: '30px',
 					}}
+					popovertarget={id}
 				>
-					<Button
-						style={closeButtonStyle}
-						popovertarget={id2}
-					>
-						X
-					</Button>
-					Lorem ipsum dolor sit amet, consectetur adipiscing
-					elit,
-				</article>
-			</div>
+					X
+				</Button>
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit,
+			</article>
 		</div>
 	);
 };
 
-const meta: Meta = {
+const defaultPlacement: PopoverArgs['placement'] = [
+	{
+		anchor: 'viewport',
+		block: 'relative',
+		inline: 'center',
+		gap: 5,
+	},
+	{
+		anchor: 'relative',
+		position: 'bottom',
+		alignment: 'start',
+		gap: 5,
+		breakpoint: 37.5,
+	},
+];
+
+Demo.args = {
+	dismiss: 'auto',
+	placement: defaultPlacement,
+};
+
+Demo.argTypes = {
+	placement: {
+		description:
+			'The placement of the popover floating element (accepts an object or an array of objects).',
+		control: 'object',
+		type: {
+			name: 'object',
+			required: false,
+			value: {},
+		},
+		defaultValue: {
+			anchor: 'relative',
+			position: 'bottom',
+			alignment: 'center',
+			gap: 5,
+		},
+		table: {
+			type: { summary: 'object' },
+			defaultValue: {
+				summary: JSON.stringify({
+					anchor: 'relative',
+					position: 'bottom',
+					alignment: 'center',
+					gap: 5,
+				}),
+			},
+		},
+	},
+	dismiss: {
+		description:
+			'The dismiss behavior of the popover, setting to `manual` disables auto dismiss.',
+		control: 'select',
+		options: ['manual', 'auto'],
+		table: {
+			type: { summary: 'select' },
+			defaultValue: { summary: 'auto' },
+		},
+	},
+};
+
+Demo.parameters = {
+	docs: {
+		description: {
+			component: description,
+		},
+		source: {
+			type: 'code',
+		},
+	},
+};
+
+export default {
 	title: 'Hooks/Use Popover',
 	component: Demo,
 	parameters: {
@@ -121,49 +200,4 @@ const meta: Meta = {
 			},
 		},
 	},
-};
-
-export default meta;
-
-const Template: StoryFn = (args) => <Demo {...args} />;
-export const Default = Template.bind({});
-Default.argTypes = {
-	gap: {
-		description: 'The gap between the popover and the trigger.',
-		control: 'number',
-		defaultValue: 5,
-		table: {
-			type: { summary: 'number' },
-			defaultValue: { summary: 5 },
-		},
-	},
-	position: {
-		description:
-			'The position of the popover relative to the trigger.',
-		control: 'select',
-		options: ['top', 'bottom', 'left', 'right'],
-		table: {
-			type: { summary: 'select' },
-			defaultValue: { summary: 'bottom' },
-		},
-	},
-	alignment: {
-		description:
-			'The alignment of the popover relative to the trigger.',
-		control: 'select',
-		options: ['start', 'center', 'end'],
-		table: {
-			type: { summary: 'select' },
-			defaultValue: { summary: 'center' },
-		},
-	},
-	dismiss: {
-		description: 'The dismiss behavior of the popover.',
-		control: 'select',
-		options: ['manual', 'auto'],
-		table: {
-			type: { summary: 'select' },
-			defaultValue: { summary: 'auto' },
-		},
-	},
-};
+} as Meta<typeof Demo>;

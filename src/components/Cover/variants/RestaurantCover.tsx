@@ -43,6 +43,7 @@ const RestaurantCover = forwardRef<
 				<Rating
 					rating={data.rating.rating}
 					colorVariant='white'
+					tripAdvisorRatingImageUrl={data.rating.image}
 					ratingLink={data.rating.link}
 				/>
 			)}

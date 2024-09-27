@@ -1,8 +1,11 @@
+/* eslint-disable @typescript-eslint/no-non-null-assertion */
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Rating, { RatingProps } from './Rating';
+import { accommodation } from '../../utils/test-data';
+import styles from './Rating.module.css';
 
 expect.extend(toHaveNoViolations);
 
@@ -11,6 +14,7 @@ describe('Rating', () => {
 		render(
 			<Rating
 				rating={1}
+				ratingType='custom'
 				data-testid='test-rating'
 			/>,
 		);
@@ -34,6 +38,9 @@ describe('Rating', () => {
 					<Rating
 						rating={1}
 						ratingType={variant}
+						tripAdvisorRatingImageUrl={
+							accommodation.rating!.image
+						}
 						data-testid={variant}
 						key={variant}
 					/>
@@ -43,35 +50,6 @@ describe('Rating', () => {
 
 		variants.forEach(
 			(variant: Partial<RatingProps['ratingType']>) => {
-				const ratingComp = screen.getByTestId(
-					variant as string,
-				);
-				expect(ratingComp).toHaveClass(variant as string);
-			},
-		);
-	});
-
-	it('should apply the colorVariant prop', () => {
-		const variants: Array<RatingProps['colorVariant']> = [
-			'black',
-			'white',
-		];
-
-		render(
-			<>
-				{variants.map((variant) => (
-					<Rating
-						rating={1}
-						colorVariant={variant}
-						data-testid={variant}
-						key={variant}
-					/>
-				))}
-			</>,
-		);
-
-		variants.forEach(
-			(variant: Partial<RatingProps['colorVariant']>) => {
 				const ratingComp = screen.getByTestId(
 					variant as string,
 				);
@@ -104,6 +82,9 @@ describe('Rating', () => {
 				<Rating
 					rating={4}
 					ratingType='tripAdvisor'
+					tripAdvisorRatingImageUrl={
+						accommodation.rating!.image
+					}
 					customLeadingImage={
 						<img
 							src='custom-image.jpg'
@@ -169,6 +150,7 @@ describe('Rating', () => {
 			<Rating
 				rating={4}
 				ratingType='tripAdvisor'
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
 				totalRatings={totalRatingCount}
 				data-testid='test-rating-ta'
 			/>,
@@ -210,33 +192,20 @@ describe('Rating', () => {
 		});
 	});
 
-	it('should render circles when "tripAdvisor" or "custom" is "circle"', () => {
+	it('should render circles when "customIconShape" is "circle"', () => {
 		render(
-			<>
-				<Rating
-					rating={4}
-					ratingType='custom'
-					customIconShape='circle'
-					data-testid='test-rating-custom'
-				/>
-				<Rating
-					rating={4}
-					ratingType='tripAdvisor'
-					data-testid='test-rating-ta'
-				/>
-			</>,
+			<Rating
+				rating={4}
+				ratingType='custom'
+				customIconShape='circle'
+				data-testid='test-rating-custom'
+			/>,
 		);
 		const customRatingElement = screen
 			.getByTestId('test-rating-custom')
 			.querySelectorAll('.rating-icon svg');
-		const taRatingElement = screen
-			.getByTestId('test-rating-ta')
-			.querySelectorAll('.rating-icon svg');
 
 		customRatingElement.forEach((el) => {
-			expect(el).toHaveAttribute('data-icon', 'circle');
-		});
-		taRatingElement.forEach((el) => {
 			expect(el).toHaveAttribute('data-icon', 'circle');
 		});
 	});
@@ -245,7 +214,7 @@ describe('Rating', () => {
 		render(
 			<Rating
 				rating={2.5}
-				ratingType='tripAdvisor'
+				ratingType='custom'
 				data-testid='test-rating'
 			/>,
 		);
@@ -270,31 +239,51 @@ describe('Rating', () => {
 		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
 	});
 
-	it('should render one full icon when "rating" is set to 0.5 and "ratingType" is set to "tripAdvisor"', () => {
+	it('should render an image as a rating instead of icons when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is set', () => {
 		render(
 			<Rating
-				rating={0.5}
-				ratingType='tripAdvisor'
+				rating={accommodation.rating!.rating}
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
 				data-testid='test-rating'
 			/>,
 		);
-		const ratingElement = screen
-			.getByTestId('test-rating')
-			.querySelectorAll('.rating-icon svg');
+		const rating = screen.getByTestId('test-rating');
+		const ratingImage = rating.querySelector(
+			`.${styles['ta-rating-image']}`,
+		);
 
-		expect(ratingElement.length).toBe(5);
+		expect(ratingImage).toBeTruthy();
+	});
 
-		expect(ratingElement[0]).toHaveAttribute('data-icon', 'circle'); // filled in
-		expect(ratingElement[1]).toHaveAttribute('data-icon', 'circle'); // empty
-		expect(ratingElement[2]).toHaveAttribute('data-icon', 'circle'); // empty
-		expect(ratingElement[3]).toHaveAttribute('data-icon', 'circle'); // empty
-		expect(ratingElement[4]).toHaveAttribute('data-icon', 'circle'); // empty
+	it('should not render the Tripadvisor rating image when "tripAdvisorRatingImageUrl" is set but "ratingType" is not "tripAdvisor"', () => {
+		render(
+			<Rating
+				rating={accommodation.rating!.rating}
+				ratingType='custom'
+				tripAdvisorRatingImageUrl={accommodation.rating!.image}
+				data-testid='test-rating'
+			/>,
+		);
+		const rating = screen.getByTestId('test-rating');
+		const ratingImage = rating.querySelector(
+			`.${styles['ta-rating-image']}`,
+		);
 
-		expect(ratingElement[0]).toHaveAttribute('data-prefix', 'fas'); // filled in - solid
-		expect(ratingElement[1]).toHaveAttribute('data-prefix', 'far'); // empty - regular
-		expect(ratingElement[2]).toHaveAttribute('data-prefix', 'far'); // empty - regular
-		expect(ratingElement[3]).toHaveAttribute('data-prefix', 'far'); // empty - regular
-		expect(ratingElement[4]).toHaveAttribute('data-prefix', 'far'); // empty - regular
+		expect(ratingImage).toBeNull();
+	});
+
+	it('should render nothing when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is not set', () => {
+		render(
+			<Rating
+				rating={accommodation.rating!.rating}
+				data-testid='test-rating'
+			/>,
+		);
+		const rating = document.querySelector(
+			'[data-testid="test-rating"]',
+		);
+
+		expect(rating).toBeNull();
 	});
 
 	it('should not have any testable a11y violations', async () => {

@@ -24,9 +24,11 @@ describe('Button', () => {
 
 	// test that checks that the variant prop is applied
 	it('should apply the variant prop', () => {
-		const variants = Object.keys(
-			LinkButtonStyleVariants,
-		) as (keyof typeof LinkButtonStyleVariants)[];
+		const variants = Object.keys(LinkButtonStyleVariants) as (
+			| keyof typeof LinkButtonStyleVariants
+			| 'custom'
+		)[];
+		variants.push('custom');
 		// Act
 		render(
 			<>
@@ -44,7 +46,13 @@ describe('Button', () => {
 
 		variants.forEach((variant) => {
 			const btn = screen.getByTestId(variant);
-			expect(btn).toHaveClass(LinkButtonStyleVariants[variant]);
+			if (variant === 'custom') {
+				expect(btn).toHaveClass(variant);
+			} else {
+				expect(btn).toHaveClass(
+					LinkButtonStyleVariants[variant],
+				);
+			}
 		});
 	});
 
