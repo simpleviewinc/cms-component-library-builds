@@ -68,6 +68,7 @@
 	font-size: var(--postcard-layout-title-font-size);
 	letter-spacing: var(--postcard-layout-title-letter-spacing);
 	line-height: var(--postcard-layout-title-line-height);
+	z-index: var(--layer-4);
 }
 
 @media (hover: hover) {
