@@ -82,6 +82,8 @@ PictureContent.args = {
 		<Sticker
 			style={{
 				margin: '30px',
+				position: 'absolute',
+				zIndex: '41'
 			}}
 			size='large'
 			startIcon={{ name: 'tag' }}

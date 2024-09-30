@@ -115,7 +115,7 @@
 		display: block;
 		bottom: var(--space-4);
 		right: var(--space-4);
-		z-index: var(--layer-2);
+		z-index: var(--layer-5);
 	}
 
 	:where(.postcard-layout .content-wrapper) {
