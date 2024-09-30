@@ -89,7 +89,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 					className={classes}
 					{...args}
 				>
-					{true && (
+					{data.isDTN && (
 						<Text
 							as='span'
 							variant='slideSponsored'
@@ -153,6 +153,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 											? data.asset.altText
 											: undefined,
 								}}
+								aspectRatio={[100, 125]}
 								favBtnPadding={12}
 								favoritesData={
 									data.recid

@@ -14,21 +14,14 @@ const listingsCategoryMap = testData.listingsCategoryMap;
 
 const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	return (
-		<div
-			style={
-				{
-					maxWidth: '1162px',
-					containerType: 'inline-size',
-				} as React.CSSProperties
-			}
-		>
+		<div>
 			<Postcard {...args} />
 		</div>
 	);
 };
 
-export const Accommodation = Template.bind({});
-Accommodation.args = {
+export const Lodging = Template.bind({});
+Lodging.args = {
 	data: {
 		...testData.accommodation,
 		hasTripBuilder: true,
