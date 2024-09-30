@@ -45,13 +45,15 @@ describe('Counter', () => {
 			<Counter
 				value={startValue}
 				onValueChange={cb}
+				data-testid='counter'
 			/>,
 		);
 
 		const user = userEvent.setup();
 
-		const input = screen.getByLabelText('Counter');
-
+		const counter = screen.getByTestId('counter');
+		const input = counter.querySelector('input');
+		if (input)
 		await user.type(input, '6');
 
 		expect(cb).toHaveBeenCalledWith(6);
@@ -102,20 +104,21 @@ describe('Counter', () => {
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 	it('it should render the start value of the counter', () => {
-		render(<Counter value={10} />);
+		render(<Counter value={10} data-testid='counter' />);
 
-		const input = screen.getByLabelText('Counter');
+		const counter = screen.getByTestId('counter');
+		const input = counter.querySelector('input');
 
 		expect(input).toHaveValue(10);
 	});
 
 	it('it should render a number input', () => {
-		render(<Counter />);
+		render(<Counter data-testid='counter' />);
 
-		// get input by label
-		const input = screen.getByLabelText('Counter');
-
+		const counter = screen.getByTestId('counter');
+		const input = counter.querySelector('input');
 		expect(input).toBeInTheDocument();
+		expect(input).toHaveAttribute('name', 'counter-input');
 	});
 
 	it('should render the plus and minus buttons', () => {
