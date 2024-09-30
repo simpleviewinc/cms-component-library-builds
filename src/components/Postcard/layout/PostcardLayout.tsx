@@ -31,10 +31,6 @@ export type PostcardLayoutProps = {
 	 */
 	slideType: VariantTypes;
 	/**
-	 * Determines if the trip builder is available
-	 */
-	hasTripBuilder: boolean;
-	/**
 	 * Determines if the photo credit should be displayed
 	 */
 	showPhotoCredit?: boolean;
@@ -62,7 +58,6 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			data,
 			heading,
 			slideType,
-			hasTripBuilder,
 			showPhotoCredit,
 			contentLeft,
 			stickerOverlay: pictureContent,
@@ -165,7 +160,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								}
 								aria-label={data.title}
 								type={data.asset.type}
-								hasTripBuilder={hasTripBuilder}
+								hasTripBuilder={data.hasTripBuilder}
 								link={data.link}
 							/>
 						)}
