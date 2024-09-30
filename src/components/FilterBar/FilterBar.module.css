@@ -48,11 +48,11 @@
 }
 
 :where(
-	.filter-bar
-		.default.active-filters
-		.controls
-		.filter-button-wrapper
-		:global(.btn.btn-secondary-gray).filter-button
+		.filter-bar
+			.default.active-filters
+			.controls
+			.filter-button-wrapper
+			:global(.btn.btn-secondary-gray).filter-button
 	) {
 	--bg-color: var(--brand-50);
 	--bg-color-hover: var(--gray-400);
@@ -92,7 +92,12 @@
 	max-width: 200px;
 }
 
-:where(.filter-bar .book-direct .book-direct-buttons .trigger-button-date) {
+:where(
+		.filter-bar
+			.book-direct
+			.book-direct-buttons
+			.trigger-button-date
+	) {
 	position: relative;
 	border-right: none;
 	border-top-right-radius: 0;
@@ -104,11 +109,22 @@
 	width: 100%;
 }
 
-:where(.filter-bar .book-direct .book-direct-buttons .trigger-button-date):focus-visible {
+:where(
+		.filter-bar
+			.book-direct
+			.book-direct-buttons
+			.trigger-button-date
+	):focus-visible {
 	z-index: var(--layer-2);
 }
 
-:where(.filter-bar .book-direct .book-direct-buttons .trigger-button-date > span) {
+:where(
+		.filter-bar
+			.book-direct
+			.book-direct-buttons
+			.trigger-button-date
+			> span
+	) {
 	display: flex;
 	flex-direction: row;
 	align-items: center;
@@ -148,10 +164,20 @@
 	border: 1px solid var(--gray-300);
 	box-shadow: var(--shadow-2xl);
 	border-radius: var(--radius-2xl);
-	padding: var(--guest-counter-popover-padding-override, 60px 18px 36px);
+	padding: var(
+		--guest-counter-popover-padding-override,
+		60px 18px 36px
+	);
 }
 
-:where(.filter-bar .book-direct .bd .book-direct-buttons .trigger-button-date :global(.popover):popover-open) {
+:where(
+		.filter-bar
+			.book-direct
+			.bd
+			.book-direct-buttons
+			.trigger-button-date
+			:global(.popover):popover-open
+	) {
 	display: flex;
 }
 
@@ -223,14 +249,23 @@
 
 	:where(.filter-bar .book-direct :global(.guest-counter)) {
 		--padding-override: unset;
-		--min-width-override:	unset;
+		--min-width-override: unset;
 	}
 
 	:where(.filter-bar .book-direct .bd :global(.popover)[popover]) {
-		padding: var(--guest-counter-popover-padding-override, 60px 28px 36px);
+		padding: var(
+			--guest-counter-popover-padding-override,
+			60px 28px 36px
+		);
 	}
 
-	:where(.filter-bar .book-direct .book-direct-buttons .trigger-button-date > span) {
+	:where(
+			.filter-bar
+				.book-direct
+				.book-direct-buttons
+				.trigger-button-date
+				> span
+		) {
 		gap: var(--space-2);
 	}
 
@@ -266,7 +301,7 @@
 	:where(.filter-bar .book-direct .book-direct-buttons) {
 		width: unset;
 	}
-	
+
 	:where(.filter-bar .book-direct .book-direct-buttons .bd) {
 		flex-grow: 0;
 	}
@@ -277,7 +312,12 @@
 		width: fit-content;
 	}
 
-	:where(.filter-bar .book-direct .book-direct-buttons .trigger-button-date) {
+	:where(
+			.filter-bar
+				.book-direct
+				.book-direct-buttons
+				.trigger-button-date
+		) {
 		min-height: 42px;
 		width: unset;
 	}

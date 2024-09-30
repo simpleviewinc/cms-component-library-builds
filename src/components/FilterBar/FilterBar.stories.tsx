@@ -9,37 +9,42 @@ export default {
 
 const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { selectedFilters, setSelectedFilters, startDate: startDateArg, endDate: endDateArg, ...restArgs } = {
+	const {
+		selectedFilters,
+		setSelectedFilters,
+		startDate: startDateArg,
+		endDate: endDateArg,
+		...restArgs
+	} = {
 		...args,
 	};
-		const [startDate, setStartDate] = useState<string | undefined>(
+	const [startDate, setStartDate] = useState<string | undefined>(
+		startDateArg ? new Date(startDateArg).toISOString() : undefined,
+	);
+	const [endDate, setEndDate] = useState<string | undefined>(
+		endDateArg ? new Date(endDateArg).toISOString() : undefined,
+	);
+
+	useEffect(() => {
+		setStartDate(
 			startDateArg
 				? new Date(startDateArg).toISOString()
-				: undefined
+				: undefined,
 		);
-		const [endDate, setEndDate] = useState<string | undefined>(
-			endDateArg ? new Date(endDateArg).toISOString() : undefined
+	}, [startDateArg]);
+
+	useEffect(() => {
+		setEndDate(
+			endDateArg ? new Date(endDateArg).toISOString() : undefined,
 		);
-
-		useEffect(() => {
-			setStartDate(
-				startDateArg
-					? new Date(startDateArg).toISOString()
-					: undefined,
-			);
-		}, [startDateArg]);
-
-		useEffect(() => {
-			setEndDate(
-				endDateArg ? new Date(endDateArg).toISOString() : undefined,
-			);
-		}, [endDateArg]);
+	}, [endDateArg]);
 	const [selectedSBFilters, setSelectedSBFilters] =
 		useState(selectedFilters);
 
 	return (
 		<div style={{ maxWidth: '886px' }}>
-			<style>{`body.sb-show-main.sb-main-padded {padding: 0};` }</style>  {/* remove storybook default padding for this story*/}
+			<style>{`body.sb-show-main.sb-main-padded {padding: 0};`}</style>{' '}
+			{/* remove storybook default padding for this story*/}
 			<FilterBar
 				selectedFilters={selectedSBFilters}
 				setSelectedFilters={setSelectedSBFilters}

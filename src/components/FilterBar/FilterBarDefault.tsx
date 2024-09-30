@@ -98,7 +98,9 @@ const FilterBarDefault = forwardRef<
 		classes: [
 			'default',
 			selectedFilters.length > 0 ? 'active-filters' : '',
-			(pageType === 'listings' && useBookDirect === true) ? 'book-direct' : '',
+			pageType === 'listings' && useBookDirect === true
+				? 'book-direct'
+				: '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -213,10 +215,14 @@ const FilterBarDefault = forwardRef<
 			<div className={styles.header}>
 				<div className={styles['controls-wrapper']}>
 					<div className={styles.controls}>
-						<div className={styles['filter-button-wrapper']}>
+						<div
+							className={styles['filter-button-wrapper']}
+						>
 							<Button
 								className={styles['filter-button']}
-								onClick={() => setFilterOverlayOpen(true)}
+								onClick={() =>
+									setFilterOverlayOpen(true)
+								}
 								aria-label={`Open Filter Modal. ${
 									selectedFilters.length > 0
 										? `${selectedFilters.length} filters selected`
@@ -274,17 +280,18 @@ const FilterBarDefault = forwardRef<
 							labelHidden
 						/>
 					</div>
-					{pageType === 'listings' && useBookDirect === true && (
-						<FilterBarBookDirect
-							className={styles['book-direct-filter']}
-							startDate={startDate}
-							endDate={endDate}
-							setStartDate={setStartDate}
-							setEndDate={setEndDate}
-							guestCount={guestCount}
-							onGuestCountChange={onGuestCountChange}
-						/>
-					)}
+					{pageType === 'listings' &&
+						useBookDirect === true && (
+							<FilterBarBookDirect
+								className={styles['book-direct-filter']}
+								startDate={startDate}
+								endDate={endDate}
+								setStartDate={setStartDate}
+								setEndDate={setEndDate}
+								guestCount={guestCount}
+								onGuestCountChange={onGuestCountChange}
+							/>
+						)}
 				</div>
 				<span className={styles['search-result-string']}>
 					{selectedFilters.length > 0 ? (

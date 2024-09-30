@@ -42,7 +42,7 @@
 	max-width: 100%;
 }
 
-@container(min-width: 31.25em) {
+@container (min-width: 31.25em) {
 	:where(.date-input) {
 		width: 198px;
 		max-width: 100%;

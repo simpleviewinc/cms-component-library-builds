@@ -45,20 +45,23 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 		},
 		ref,
 	) {
-
 		const [popover, trigger, PopoverStyles, id] = usePopover<
 			HTMLElement,
 			HTMLElement
-		>(popoverPositionArgs !== undefined ? {
-			...popoverPositionArgs
-		} : {
-			placement: {
-				anchor: 'relative',
-				position: 'bottom',
-				alignment: 'end',
-				gap: 12,
-			},
-		});
+		>(
+			popoverPositionArgs !== undefined
+				? {
+						...popoverPositionArgs,
+				  }
+				: {
+						placement: {
+							anchor: 'relative',
+							position: 'bottom',
+							alignment: 'end',
+							gap: 12,
+						},
+				  },
+		);
 
 		const [valueState, setValueState] = useState<number>(value);
 

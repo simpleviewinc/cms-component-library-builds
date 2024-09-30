@@ -12,7 +12,7 @@
 	width: 420px;
 }
 
-@container(min-width: 31.25em) {
+@container (min-width: 31.25em) {
 	:where(.date-picker .text-inputs) {
 		width: 420px;
 	}

@@ -226,8 +226,9 @@ describe('FilterBar', () => {
 		);
 
 		const filterBar = screen.getByTestId('test-filter-bar');
-		const bookDirectButtons =
-			filterBar.querySelector('.book-direct-buttons');
+		const bookDirectButtons = filterBar.querySelector(
+			'.book-direct-buttons',
+		);
 		expect(bookDirectButtons).toBeInTheDocument();
 
 		const bdDialogs = screen.getAllByRole('dialog');

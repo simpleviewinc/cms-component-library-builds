@@ -59,7 +59,10 @@ const FilterBarBookDirect = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['book-direct-buttons', ...className.trim().split(' ')],
+		classes: [
+			'book-direct-buttons',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 

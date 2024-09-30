@@ -53,8 +53,7 @@ describe('Counter', () => {
 
 		const counter = screen.getByTestId('counter');
 		const input = counter.querySelector('input');
-		if (input)
-		await user.type(input, '6');
+		if (input) await user.type(input, '6');
 
 		expect(cb).toHaveBeenCalledWith(6);
 		expect(cb).toHaveBeenCalledTimes(1);
@@ -104,7 +103,12 @@ describe('Counter', () => {
 		expect(cb).toHaveBeenCalledTimes(1);
 	});
 	it('it should render the start value of the counter', () => {
-		render(<Counter value={10} data-testid='counter' />);
+		render(
+			<Counter
+				value={10}
+				data-testid='counter'
+			/>,
+		);
 
 		const counter = screen.getByTestId('counter');
 		const input = counter.querySelector('input');
