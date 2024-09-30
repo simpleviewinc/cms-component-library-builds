@@ -1,43 +1,103 @@
 /* eslint-disable no-case-declarations */
 
 import React, { lazy, Suspense } from 'react';
-import { LEOFilter } from './types';
+import {
+	LEOFilter,
+	LEOFilterSearch,
+	LEOFilterText,
+	LEOFilterTextarea,
+} from './types';
+import styles from './LEOFilterControl.module.css';
+import { getClasses } from '../../lib/componentLib';
 
 const LEOFilterControl = ({
-	type,
-	label,
-	name,
+	uiControl,
+	title,
 	value,
 	onChange,
+	...props
 }: LEOFilter) => {
-	switch (type) {
+	const classes = getClasses({
+		classes: ['leo-filter-control', uiControl],
+		cssModules: [styles],
+	});
+
+	switch (uiControl) {
 		case 'search':
 			const SearchInput = lazy(() => import('../SearchInput'));
 			return (
-				<Suspense fallback={<div />}>
-					<SearchInput
-						label={label}
-						name={name}
-						value={
-							value as
-								| string
-								| number
-								| readonly string[]
-								| undefined
-						}
-						onChange={onChange}
-					/>
-				</Suspense>
+				<div className={classes}>
+					<Suspense fallback={<div />}>
+						<div className={styles['filter-label']}>
+							{title}
+						</div>
+						<SearchInput
+							defaultValue={value}
+							onChange={(e) => onChange(e.target.value)}
+							{...(props as Omit<
+								LEOFilterSearch,
+								| 'uiControl'
+								| 'title'
+								| 'value'
+								| 'onChange'
+							>)}
+						/>
+					</Suspense>
+				</div>
 			);
-		// case 'text':
-		// case 'textarea':
+		case 'text':
+			const TextInput = lazy(() => import('../TextInput'));
+			return (
+				<div className={classes}>
+					<Suspense fallback={<div />}>
+						<div className={styles['filter-label']}>
+							{title}
+						</div>
+						<TextInput
+							defaultValue={value}
+							onChange={(e) => onChange(e.target.value)}
+							{...(props as Omit<
+								LEOFilterText,
+								| 'uiControl'
+								| 'title'
+								| 'value'
+								| 'onChange'
+							>)}
+						/>
+					</Suspense>
+				</div>
+			);
+		case 'textarea':
+			const TextareaInput = lazy(
+				() => import('../TextareaInput'),
+			);
+			return (
+				<div className={classes}>
+					<Suspense fallback={<div />}>
+						<div className={styles['filter-label']}>
+							{title}
+						</div>
+						<TextareaInput
+							defaultValue={value}
+							onChange={(e) => onChange(e.target.value)}
+							{...(props as Omit<
+								LEOFilterTextarea,
+								| 'uiControl'
+								| 'title'
+								| 'value'
+								| 'onChange'
+							>)}
+						/>
+					</Suspense>
+				</div>
+			);
+		// case 'select':
+		// case 'toggle':
+		// case 'slider':
+		// case 'number':
 		// case 'checkbox':
 		// case 'radio':
-		// case 'toggle':
-		// case 'select':
-		// case 'slider':
 		// case 'daterange':
-		// case 'number':
 		// case 'location':
 		default:
 			return null;

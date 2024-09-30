@@ -1,35 +1,30 @@
-export type LEOFilter<T = unknown> = {
-	/**
-	 * The type of control used by the filter
-	 */
-	type:
-		| 'search'
-		| 'text'
-		| 'textarea'
-		| 'checkbox'
-		| 'radio'
-		| 'toggle'
-		| 'select'
-		| 'slider'
-		| 'number'
-		| 'daterange'
-		| 'location';
-	/**
-	 * The label of the filter control
-	 */
-	label: string;
-  /**
-   * The programmatic name of the input field
-   */
-  name: string;
-	/**
-	 * Current value of the filter
-	 */
+import type { SearchInputProps } from '../SearchInput';
+import { TextareaInputProps } from '../TextareaInput';
+import { TextInputProps } from '../TextInput';
+
+export type LEOFilterBase<T = unknown> = {
+	title: string;
 	value: T;
-	/**
-	 * Callback when the filter value changes (accepts a callback function or React state setter)
-	 */
 	onChange: (
 		value: T,
 	) => void | React.Dispatch<React.SetStateAction<T>>;
 };
+
+export type LEOFilterSearch<T = unknown> = LEOFilterBase<T> &
+	SearchInputProps & {
+		uiControl: 'search';
+	};
+
+export type LEOFilterText<T = unknown> = LEOFilterBase<T> &
+	TextInputProps & {
+		uiControl: 'text';
+	};
+
+export type LEOFilterTextarea<T = unknown> = LEOFilterBase<T> &
+	TextareaInputProps & {
+		uiControl: 'textarea';
+	};
+
+export type LEOFilter<T = unknown> = NonNullable<
+	LEOFilterSearch<T> | LEOFilterText<T> | LEOFilterTextarea<T>
+>;

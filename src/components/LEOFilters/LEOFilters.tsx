@@ -34,18 +34,12 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 					className={classes}
 					{...otherProps}
 				>
-					{filters.map(
-						({ type, label, name, value, onChange }) => (
-							<LEOFilterControl
-								key={name}
-								type={type}
-								label={label}
-								name={name}
-								value={value}
-								onChange={onChange}
-							/>
-						),
-					)}
+					{filters.map((filterProps) => (
+						<LEOFilterControl
+							key={filterProps.title}
+							{...filterProps}
+						/>
+					))}
 				</div>
 			</ErrorBoundary>
 		);

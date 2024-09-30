@@ -1,0 +1,50 @@
+import React from 'react';
+import { Meta, StoryFn } from '@storybook/react';
+import LEOFilters, { type LEOFiltersProps } from './LEOFilters';
+
+export default {
+	title: 'UI Controls/LEO/Filters',
+	component: LEOFilters,
+} as Meta<typeof LEOFilters>;
+
+const Template: StoryFn<typeof LEOFilters> = (
+	args: LEOFiltersProps,
+) => {
+	return <LEOFilters {...args} />;
+};
+
+export const Default = Template.bind({});
+Default.args = {
+	filters: [
+		{
+			uiControl: 'search',
+			title: 'Search',
+			placeholder: 'Search...',
+			label: 'Search',
+			labelHidden: true,
+			name: 'search',
+			value: '',
+			onChange: () => {},
+		},
+		{
+			uiControl: 'text',
+			title: 'Text',
+			placeholder: 'Text...',
+			label: 'Text',
+			labelHidden: true,
+			name: 'text',
+			value: '',
+			onChange: () => {},
+		},
+		{
+			uiControl: 'textarea',
+			title: 'Textarea',
+			placeholder: 'Textarea...',
+			label: 'Textarea',
+			labelHidden: true,
+			name: 'textarea',
+			value: '',
+			onChange: () => {},
+		},
+	],
+};
