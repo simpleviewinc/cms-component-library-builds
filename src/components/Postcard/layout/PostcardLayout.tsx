@@ -161,7 +161,6 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								aria-label={data.title}
 								type={data.asset.type}
 								hasTripBuilder={data.hasTripBuilder}
-								link={data.link}
 							/>
 						)}
 					</div>
