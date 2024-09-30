@@ -33,7 +33,7 @@ export type PostcardLayoutProps = {
 	/**
 	 * Determines if the photo credit should be displayed
 	 */
-	showPhotoCredit?: boolean;
+	hidePhotoCredit?: boolean;
 	/**
 	 * Component or information displayed to the left of the image when in the large variant.
 	 */
@@ -58,7 +58,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			data,
 			heading,
 			slideType,
-			showPhotoCredit,
+			hidePhotoCredit = true,
 			contentLeft,
 			stickerOverlay: pictureContent,
 			subtitle,
@@ -87,92 +87,94 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 					{data.isDTN && (
 						<Text
 							as='span'
-							variant='slideSponsored'
+							variant='textMd'
 							className={styles.sponsored}
 						>
 							Sponsored
 						</Text>
 					)}
-					<div className={styles['content-wrapper']}>
-						{!!subtitle && <div>{subtitle}</div>}
-						{!!data.title && (
-							<WrapLink
-								link={data.link || undefined}
-								className={styles['slide-wraplink']}
-							>
-								<Text
-									className={styles.title}
-									as={`h${heading}`}
-									variant='textMd'
-									weight='semibold'
+					<div className={styles['postcard-inner']}>
+						<div className={styles['content-wrapper']}>
+							{!!subtitle && <div>{subtitle}</div>}
+							{!!data.title && (
+								<WrapLink
+									link={data.link || undefined}
+									className={styles['slide-wraplink']}
 								>
-									{data.title}
-								</Text>
+									<Text
+										className={styles.title}
+										as={`h${heading}`}
+										variant='textMd'
+										weight='semibold'
+									>
+										{data.title}
+									</Text>
+								</WrapLink>
+							)}
+							<div className={styles.content}>{children}</div>
+							{hidePhotoCredit === false && data.credit && (
+								<PhotoCredit
+									variant='uncontained'
+									hideIcon
+									title={data.credit}
+								/>
+							)}
+						</div>
+						<div className={styles['image-wrapper']}>
+							{!!pictureContent && (
+								<div className={styles['picture-content']}>
+									{pictureContent}
+								</div>
+							)}
+							{hidePhotoCredit === false && data.credit && (
+								<PhotoCredit
+									variant='contained'
+									title={data.credit}
+								/>
+							)}
+							{!!data.asset && (
+								<SlideMedia
+									className={styles.media}
+									asset={{
+										id: data.asset._id,
+										defaultSource: {
+											imageUrl: data.asset.thumbnail,
+										},
+										videoSource:
+											data.asset.type === 'video'
+												? data.asset.videourl
+												: undefined,
+										videoAltText:
+											data.asset.type === 'video'
+												? data.asset.altText
+												: undefined,
+									}}
+									aspectRatio={[100, 125]}
+									favBtnPadding={12}
+									favoritesData={
+										data.recid
+											? {
+													type: data.type,
+													id: data.recid,
+												}
+											: undefined
+									}
+									aria-label={data.title}
+									type={data.asset.type}
+									hasTripBuilder={data.hasTripBuilder}
+								/>
+							)}
+						</div>
+
+						{!!contentLeft && (
+							<WrapLink
+								className={styles['content-left']}
+								link={data.link || undefined}
+							>
+								{contentLeft}
 							</WrapLink>
 						)}
-						<div className={styles.content}>{children}</div>
-						{showPhotoCredit && data.credit && (
-							<PhotoCredit
-								variant='uncontained'
-								hideIcon
-								title={data.credit}
-							/>
-						)}
 					</div>
-					<div className={styles['image-wrapper']}>
-						{!!pictureContent && (
-							<div className={styles['picture-content']}>
-								{pictureContent}
-							</div>
-						)}
-						{showPhotoCredit && data.credit && (
-							<PhotoCredit
-								variant='contained'
-								title={data.credit}
-							/>
-						)}
-						{!!data.asset && (
-							<SlideMedia
-								className={styles.media}
-								asset={{
-									id: data.asset._id,
-									defaultSource: {
-										imageUrl: data.asset.thumbnail,
-									},
-									videoSource:
-										data.asset.type === 'video'
-											? data.asset.videourl
-											: undefined,
-									videoAltText:
-										data.asset.type === 'video'
-											? data.asset.altText
-											: undefined,
-								}}
-								aspectRatio={[100, 125]}
-								favBtnPadding={12}
-								favoritesData={
-									data.recid
-										? {
-												type: data.type,
-												id: data.recid,
-										  }
-										: undefined
-								}
-								aria-label={data.title}
-								type={data.asset.type}
-								hasTripBuilder={data.hasTripBuilder}
-							/>
-						)}
-					</div>
-
-					{!!contentLeft && (
-						<WrapLink
-							className={styles['content-left']}
-							link={data.link || undefined}
-						>
-							{contentLeft}
-						</WrapLink>
-					)}
 				</div>
 			</ErrorBoundary>
 		);

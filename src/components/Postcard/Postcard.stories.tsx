@@ -14,7 +14,7 @@ const listingsCategoryMap = testData.listingsCategoryMap;
 
 const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	return (
-		<div>
+		<div style={{ paddingTop: '1rem' }}>
 			<Postcard {...args} />
 		</div>
 	);

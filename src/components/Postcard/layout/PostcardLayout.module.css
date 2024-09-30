@@ -5,17 +5,21 @@
 	--postcard-layout-image-width: 100px;
 	--postcard-layout-border-radius: var(--radius-xl);
 	--postcard-layout-border-size: 1px;
-	display: flex;
-	flex-direction: row-reverse;
+
 	width: 100%;
-	max-width: calc(900px + ( 2 * var(--postcard-layout-border-size)));
+	max-width: 900px;
 	min-height: 125px;
 	container-type: inline-size;
 	box-sizing: border-box;
+	position: relative;
+}
+
+:where(.postcard-layout .postcard-inner) {
 	overflow: clip;
 	border-radius: var(--postcard-layout-border-radius);
 	border: var(--postcard-layout-border-size) var(--gray-300) solid;
-	position: relative;
+	display: flex;
+	flex-direction: row-reverse;
 }
 
 :where(.postcard-layout a.slide-wraplink)::before {
@@ -83,7 +87,7 @@
 
 :where(.postcard-layout .sponsored) {
 	position: absolute;
-	inset: -9px auto auto;
+	inset: -2px auto auto;
 	inset-inline-start: var(--space-2);
 	transform: translateY(-100%);
 	display: block;

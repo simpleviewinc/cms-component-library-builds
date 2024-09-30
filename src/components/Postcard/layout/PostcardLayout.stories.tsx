@@ -43,7 +43,6 @@ Default.args = {
 		hasTripBuilder: true,
 	},
 	slideType: 'event',
-	showPhotoCredit: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 };
@@ -56,7 +55,6 @@ LeftContent.args = {
 		hasTripBuilder: true,
 	},
 	slideType: 'event',
-	showPhotoCredit: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 	contentLeft: event.nextDate && (
@@ -76,7 +74,6 @@ PictureContent.args = {
 		hasTripBuilder: true,
 	},
 	slideType: 'event',
-	showPhotoCredit: true,
 	imageAspectRatio: [100, 125],
 	stickerOverlay: (
 		<Sticker
@@ -99,7 +96,6 @@ Subtitle.args = {
 	heading: 3,
 	data: slide,
 	slideType: 'event',
-	showPhotoCredit: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 	subtitle: <div>Lorem subtitle</div>,
