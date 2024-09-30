@@ -331,5 +331,6 @@
 		line-height: var(--font-lineheight-text-sm);
 		font-weight: var(--font-weight-medium);
 		color: var(--gray-700);
+		text-wrap: nowrap;
 	}
 }

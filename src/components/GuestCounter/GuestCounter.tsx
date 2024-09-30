@@ -131,7 +131,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							value={value}
 							onValueChange={handleClick}
 							allowDecimals={false}
-							aria-label={`Guest counter: ${valueState}guest`}
+							aria-label={`Guest counter: ${valueState} guest${valueState !== 1 ? 's' : ''}`}
 							aria-relevant='all'
 						/>
 						<Button
