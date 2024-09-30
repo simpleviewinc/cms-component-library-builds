@@ -8,9 +8,9 @@ export default {
 } as Meta<typeof FilterBar>;
 
 const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const {
 		selectedFilters,
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		setSelectedFilters,
 		startDate: startDateArg,
 		endDate: endDateArg,
