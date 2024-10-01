@@ -123,7 +123,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								data.credit && (
 									<PhotoCredit
 										variant='uncontained'
-										hideIcon={hidePhotoCredit}
+										hideIcon={hidePhotoCreditIcon}
 										title={data.credit}
 									/>
 								)}
@@ -142,7 +142,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								data.credit && (
 									<PhotoCredit
 										variant='contained'
-										hideIcon={hidePhotoCredit}
+										hideIcon={hidePhotoCreditIcon}
 										title={data.credit}
 									/>
 								)}
