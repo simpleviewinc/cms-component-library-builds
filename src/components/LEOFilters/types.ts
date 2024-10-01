@@ -1,30 +1,56 @@
+import { DropdownInputProps } from '../DropdownInput';
+import { InputToggleProps } from '../InputToggle';
 import type { SearchInputProps } from '../SearchInput';
-import { TextareaInputProps } from '../TextareaInput';
-import { TextInputProps } from '../TextInput';
+import type { TextareaInputProps } from '../TextareaInput';
+import type { TextInputProps } from '../TextInput';
 
-export type LEOFilterBase<T = unknown> = {
+export type LEOFilterBase<
+	UIControl = unknown,
+	ControlProps = unknown,
+	DataType = unknown,
+> = ControlProps & {
+	uiControl: UIControl;
 	title: string;
-	value: T;
+	value?: DataType;
 	onChange: (
-		value: T,
-	) => void | React.Dispatch<React.SetStateAction<T>>;
+		value: DataType,
+	) => void | React.Dispatch<React.SetStateAction<DataType>>;
 };
 
-export type LEOFilterSearch<T = unknown> = LEOFilterBase<T> &
-	SearchInputProps & {
-		uiControl: 'search';
-	};
+export type LEOFilterSearch = LEOFilterBase<
+	'search',
+	Omit<SearchInputProps, 'value' | 'onChange'>,
+	string
+>;
 
-export type LEOFilterText<T = unknown> = LEOFilterBase<T> &
-	TextInputProps & {
-		uiControl: 'text';
-	};
+export type LEOFilterText = LEOFilterBase<
+	'text',
+	Omit<TextInputProps, 'value' | 'onChange'>,
+	string
+>;
 
-export type LEOFilterTextarea<T = unknown> = LEOFilterBase<T> &
-	TextareaInputProps & {
-		uiControl: 'textarea';
-	};
+export type LEOFilterTextarea = LEOFilterBase<
+	'textarea',
+	Omit<TextareaInputProps, 'value' | 'onChange'>,
+	string
+>;
 
-export type LEOFilter<T = unknown> = NonNullable<
-	LEOFilterSearch<T> | LEOFilterText<T> | LEOFilterTextarea<T>
+export type LEOFilterSelect = LEOFilterBase<
+	'select',
+	Omit<DropdownInputProps, 'value' | 'onChange'>,
+	string
+>;
+
+export type LEOFilterToggle = LEOFilterBase<
+	'toggle',
+	Omit<InputToggleProps, 'value' | 'onChange'>,
+	boolean
+>;
+
+export type LEOFilter = NonNullable<
+	| LEOFilterSearch
+	| LEOFilterText
+	| LEOFilterTextarea
+	| LEOFilterSelect
+	| LEOFilterToggle
 >;

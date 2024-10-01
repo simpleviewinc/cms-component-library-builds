@@ -46,5 +46,37 @@ Default.args = {
 			value: '',
 			onChange: () => {},
 		},
+		{
+			uiControl: 'select',
+			title: 'Select',
+			label: 'Select',
+			labelHidden: true,
+			placeholder: 'Select...',
+			name: 'select',
+			options: [
+				{
+					label: 'Option 1',
+					value: '1',
+				},
+				{
+					label: 'Option 2',
+					value: '2',
+				},
+				{
+					label: 'Option 3',
+					value: '3',
+				},
+			],
+			value: '',
+			onChange: () => {},
+		},
+		{
+			uiControl: 'toggle',
+			title: 'Toggle',
+			label: 'Toggle',
+			name: 'toggle',
+			value: false,
+			onChange: () => {},
+		},
 	],
 };
