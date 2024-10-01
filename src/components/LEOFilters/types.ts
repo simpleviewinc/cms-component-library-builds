@@ -1,6 +1,7 @@
 import { DropdownInputProps } from '../DropdownInput';
 import { InputToggleProps } from '../InputToggle';
 import type { SearchInputProps } from '../SearchInput';
+import { SliderInputProps } from '../SliderInput';
 import type { TextareaInputProps } from '../TextareaInput';
 import type { TextInputProps } from '../TextInput';
 
@@ -19,32 +20,49 @@ export type LEOFilterBase<
 
 export type LEOFilterSearch = LEOFilterBase<
 	'search',
-	Omit<SearchInputProps, 'value' | 'onChange'>,
+	Omit<SearchInputProps, 'value' | 'onChange' | 'defaultValue'>,
 	string
 >;
 
 export type LEOFilterText = LEOFilterBase<
 	'text',
-	Omit<TextInputProps, 'value' | 'onChange'>,
+	Omit<TextInputProps, 'value' | 'onChange' | 'defaultValue'>,
 	string
 >;
 
 export type LEOFilterTextarea = LEOFilterBase<
 	'textarea',
-	Omit<TextareaInputProps, 'value' | 'onChange'>,
+	Omit<TextareaInputProps, 'value' | 'onChange' | 'defaultValue'>,
 	string
 >;
 
 export type LEOFilterSelect = LEOFilterBase<
 	'select',
-	Omit<DropdownInputProps, 'value' | 'onChange'>,
+	Omit<DropdownInputProps, 'value' | 'onChange' | 'defaultValue'>,
 	string
 >;
 
 export type LEOFilterToggle = LEOFilterBase<
 	'toggle',
-	Omit<InputToggleProps, 'value' | 'onChange'>,
+	Omit<InputToggleProps, 'value' | 'onChange' | 'defaultChecked'>,
 	boolean
+>;
+
+export type LEOFilterSlider = LEOFilterBase<
+	'slider',
+	Omit<
+		SliderInputProps,
+		| 'value'
+		| 'onChange'
+		| 'startingValue'
+		| 'endingValue'
+		| 'setStartingValue'
+		| 'setEndingValue'
+	>,
+	{
+		startingValue: number;
+		endingValue: number;
+	}
 >;
 
 export type LEOFilter = NonNullable<
@@ -53,4 +71,5 @@ export type LEOFilter = NonNullable<
 	| LEOFilterTextarea
 	| LEOFilterSelect
 	| LEOFilterToggle
+	| LEOFilterSlider
 >;

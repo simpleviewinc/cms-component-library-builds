@@ -1,10 +1,25 @@
-import React, { forwardRef } from 'react';
+/* eslint-disable no-case-declarations */
+
+import React, { forwardRef, lazy, Suspense } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './LEOFilters.module.css';
 import { LEOFilter } from './types';
-import LEOFilterControl from './LEOFilterControl';
+import styles from './LEOFilters.module.css';
+
+const filterControlsMap = {
+	search: lazy(() => import('./controls/SearchControl')),
+	text: lazy(() => import('./controls/TextControl')),
+	textarea: lazy(() => import('./controls/TextareaControl')),
+	select: lazy(() => import('./controls/SelectControl')),
+	toggle: lazy(() => import('./controls/ToggleControl')),
+	slider: lazy(() => import('./controls/SliderControl')),
+	// number: lazy(() => import('./controls/NumberControl')),
+	// checkbox: lazy(() => import('./controls/CheckboxControl')),
+	// radio: lazy(() => import('./controls/RadioControl')),
+	// daterange: lazy(() => import('./controls/DateRangeControl')),
+	// location: lazy(() => import('./controls/LocationControl')),
+} as const;
 
 export type LEOFiltersProps = {
 	/**
@@ -46,12 +61,23 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 					className={classes}
 					{...otherProps}
 				>
-					{filters.map((filterProps) => (
-						<LEOFilterControl
-							key={filterProps.title}
-							{...filterProps}
-						/>
-					))}
+					{filters.map((filterProps) => {
+						const Control =
+							filterControlsMap[filterProps.uiControl];
+
+						if (!Control) {
+							return null;
+						}
+
+						return (
+							<Suspense
+								key={filterProps.title}
+								fallback={<div />}
+							>
+								<Control {...filterProps} />
+							</Suspense>
+						);
+					})}
 				</div>
 			</ErrorBoundary>
 		);

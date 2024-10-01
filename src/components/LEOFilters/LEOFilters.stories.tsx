@@ -78,5 +78,17 @@ Default.args = {
 			value: false,
 			onChange: () => {},
 		},
+		{
+			uiControl: 'slider',
+			title: 'Slider',
+			label: 'Slider',
+			startName: 'start',
+			endName: 'end',
+			value: {
+				startingValue: 0,
+				endingValue: 100,
+			},
+			onChange: () => {},
+		},
 	],
 };
