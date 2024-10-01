@@ -1,0 +1,34 @@
+:where(.postcard-restaurant .text-content) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-05);
+}
+
+:where(.postcard-restaurant .text-content .region) {
+  display: none;
+}
+
+:where(.postcard-restaurant .text-content :global(.rating)) {
+  width: fit-content;
+  z-index: var(--layer-3);
+}
+
+@container (min-width: 35em) {
+  :where(.postcard-restaurant .text-content .region) {
+    display: block;
+  }
+}
+
+@container (min-width: 56.25em) {
+  :where(.postcard-restaurant .text-content) {
+    gap: var(--space-1);
+  }
+
+  :where(.postcard-restaurant .region),
+  :where(.postcard-restaurant .subcat),
+  :where(.postcard-restaurant .price-scale) {
+    font-size: var(--font-size-text-md);
+    letter-spacing: var(--font-letterspacing-md);
+    line-height: var(--font-lineheight-md);
+  }
+}

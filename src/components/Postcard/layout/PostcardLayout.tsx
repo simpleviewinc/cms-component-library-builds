@@ -35,6 +35,10 @@ export type PostcardLayoutProps = {
 	 */
 	hidePhotoCredit?: boolean;
 	/**
+	 * Determines if the photo credit icon should be displayed
+	 */
+	hidePhotoCreditIcon?: boolean;
+	/**
 	 * Component or information displayed to the left of the image when in the large variant.
 	 */
 	contentLeft?: React.ReactNode;
@@ -58,7 +62,8 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			data,
 			heading,
 			slideType,
-			hidePhotoCredit = true,
+			hidePhotoCredit = false,
+			hidePhotoCreditIcon = false,
 			contentLeft,
 			stickerOverlay: pictureContent,
 			subtitle,
@@ -111,34 +116,44 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 									</Text>
 								</WrapLink>
 							)}
-							<div className={styles.content}>{children}</div>
-							{hidePhotoCredit === false && data.credit && (
-								<PhotoCredit
-									variant='uncontained'
-									hideIcon
-									title={data.credit}
-								/>
-							)}
+							<div className={styles.content}>
+								{children}
+							</div>
+							{!hidePhotoCredit &&
+								data.credit && (
+									<PhotoCredit
+										variant='uncontained'
+										hideIcon={hidePhotoCreditIcon}
+										title={data.credit}
+									/>
+								)}
 						</div>
 						<div className={styles['image-wrapper']}>
 							{!!pictureContent && (
-								<div className={styles['picture-content']}>
+								<div
+									className={
+										styles['picture-content']
+									}
+								>
 									{pictureContent}
 								</div>
 							)}
-							{hidePhotoCredit === false && data.credit && (
-								<PhotoCredit
-									variant='contained'
-									title={data.credit}
-								/>
-							)}
+							{!hidePhotoCredit &&
+								data.credit && (
+									<PhotoCredit
+										variant='contained'
+										hideIcon={hidePhotoCreditIcon}
+										title={data.credit}
+									/>
+								)}
 							{!!data.asset && (
 								<SlideMedia
 									className={styles.media}
 									asset={{
 										id: data.asset._id,
 										defaultSource: {
-											imageUrl: data.asset.thumbnail,
+											imageUrl:
+												data.asset.thumbnail,
 										},
 										videoSource:
 											data.asset.type === 'video'
@@ -156,7 +171,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 											? {
 													type: data.type,
 													id: data.recid,
-												}
+											  }
 											: undefined
 									}
 									aria-label={data.title}

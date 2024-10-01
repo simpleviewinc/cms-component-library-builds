@@ -1,122 +1,74 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
-import { DataType } from '../../../types/data-types';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-import Image from '../../Image';
+import Rating from '../../Rating';
 import PriceScale from '../../PriceScale';
-import styles from '../Postcard.module.css';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
+import styles from './RestaurantPostcard.module.css';
 
-export type RestaurantPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type RestaurantPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
 const RestaurantPostcard = forwardRef<
-	HTMLElement,
+	HTMLDivElement,
 	RestaurantPostcardProps
 >(function RestaurantPostcard(
-	{ data, heading = 2, className = '', ...otherProps },
+	{ data, heading, className = '', ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'postcard-restaurant',
-			...className.trim().split(' '),
-		],
+		classes: ['postcard-restaurant', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const hasDetailList =
-		!!data.region || !!data.rating || !!data.price;
 
 	return (
-		<article
-			className={classes}
+		<PostcardLayout
 			ref={ref}
+			className={classes}
+			data={data}
+			slideType='restaurant'
+			heading={heading}
 			{...otherProps}
 		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles.sponsored}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['postcard-inner']}>
-				<div className={styles.details}>
+			<div className={styles['text-content']}>
+				{!!data?.subcats?.[0]?.title && (
 					<Text
-						className={styles['postcard-title']}
-						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='textSm'
+						className={styles.subcat}
 					>
-						<WrapLink link={data.link}>
-							{data.title}
-						</WrapLink>
+						{data.subcats[0].title}
 					</Text>
-					{hasDetailList && (
-						<>
-							{data.subcats && data.subcats[0] && (
-								<Text variant='slideMeta'>
-									{data.subcats[0].title}
-								</Text>
-							)}
-							{!!data.region && (
-								<Text variant='slideMeta'>
-									{data.region.title}
-								</Text>
-							)}
-							{!!data.rating && (
-								<WrapLink
-									className={styles.rating}
-									link={{
-										url: data.rating.link,
-										target: '_blank',
-									}}
-								>
-									<Image
-										id='rating-image'
-										defaultSource={{
-											imageUrl: data.rating.image,
-										}}
-										alt={`${data.rating.rating} star rating`}
-									/>
-								</WrapLink>
-							)}
-							{!!data.price && (
-								<PriceScale level={data.price.value} />
-							)}
-						</>
-					)}
-				</div>
-
-				<SlideMedia
-					asset={{
-						id: data.asset._id,
-						defaultSource: {
-							imageUrl: data.asset.thumbnail,
-						},
-						altText: data.asset.altText || data.title,
-					}}
-					type={data.asset.type}
-					link={data.link}
-					hasTripBuilder={data.hasTripBuilder}
-					favoritesData={
-						data.recid
-							? {
-									type: data.type,
-									id: data.recid,
-							  }
-							: undefined
-					}
-				/>
+				)}
+				{!!data?.region?.title && (
+					<Text
+						variant='textSm'
+						className={styles.region}
+					>
+						{data.region.title}
+					</Text>
+				)}
+				{data?.rating?.rating !== undefined && (
+					<Rating
+						className={styles.rating}
+						rating={data.rating.rating}
+						tripAdvisorRatingImageUrl={data.rating.image}
+						ratingLink={data.rating.link}
+					/>
+				)}
+				{!!data.price?.value && (
+					<Text
+						variant='textSm'
+						className={styles['price-scale']}
+					>
+						<PriceScale level={data.price.value}/>
+					</Text>
+				)}
 			</div>
-		</article>
+		</PostcardLayout>
 	);
 });
 
