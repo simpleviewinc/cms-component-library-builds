@@ -1,0 +1,26 @@
+:where(.postcard-lodging .text-content) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-05);
+}
+
+:where(.postcard-lodging .text-content .region) {
+  display: none;
+}
+
+:where(.postcard-lodging .text-content :global(.rating)) {
+  width: fit-content;
+  z-index: var(--layer-3);
+}
+
+@container (min-width: 35em) {
+:where(.postcard-lodging .text-content .region) {
+    display: block;
+  }
+}
+
+@container (min-width: 56.25em) {
+  :where(.postcard-lodging .text-content) {
+    gap: var(--space-1);
+  }
+}
