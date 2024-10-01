@@ -88,7 +88,7 @@ describe('Postcard', () => {
 			testData.restaurant.title,
 		);
 		const hasRegion = postcard.textContent?.includes(
-			testData.restaurant.region!.title,
+			testData?.restaurant.region!.title,
 		);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!postcard.querySelector('.price-scale');
