@@ -30,14 +30,6 @@ export type PostcardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
-	/**
-	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
-	 */
-	hidePhotoCredit?: boolean;
-	/**
-	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
-	 */
-	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -47,8 +39,6 @@ const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 			data,
 			listingsCategoryMap,
 			heading = 2,
-			// hidePhotoCredit = false,
-			// hidePhotoCreditIcon = false,
 			className = '',
 			...otherProps
 		},

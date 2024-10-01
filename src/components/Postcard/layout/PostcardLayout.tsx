@@ -35,6 +35,10 @@ export type PostcardLayoutProps = {
 	 */
 	hidePhotoCredit?: boolean;
 	/**
+	 * Determines if the photo credit icon should be displayed
+	 */
+	hidePhotoCreditIcon?: boolean;
+	/**
 	 * Component or information displayed to the left of the image when in the large variant.
 	 */
 	contentLeft?: React.ReactNode;
@@ -58,7 +62,8 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 			data,
 			heading,
 			slideType,
-			hidePhotoCredit = true,
+			hidePhotoCredit = false,
+			hidePhotoCreditIcon = false,
 			contentLeft,
 			stickerOverlay: pictureContent,
 			subtitle,
@@ -118,7 +123,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								data.credit && (
 									<PhotoCredit
 										variant='uncontained'
-										hideIcon
+										hideIcon={hidePhotoCredit}
 										title={data.credit}
 									/>
 								)}
@@ -137,6 +142,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 								data.credit && (
 									<PhotoCredit
 										variant='contained'
+										hideIcon={hidePhotoCredit}
 										title={data.credit}
 									/>
 								)}

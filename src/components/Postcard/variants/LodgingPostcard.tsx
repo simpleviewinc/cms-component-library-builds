@@ -34,7 +34,7 @@ const LodgingPostcard = forwardRef<
 			{...otherProps}
 		>
 			<div className={styles['text-content']}>
-				{data?.region?.title && (
+				{!!data?.region?.title && (
 					<Text
 						variant='textSm'
 						className={styles.region}
@@ -42,7 +42,7 @@ const LodgingPostcard = forwardRef<
 						{data.region.title}
 					</Text>
 				)}
-				{data?.subcats?.[0]?.title && (
+				{!!data?.subcats?.[0]?.title && (
 					<Text
 						variant='textSm'
 						className={styles.subcat}
