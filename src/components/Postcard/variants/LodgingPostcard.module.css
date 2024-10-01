@@ -24,10 +24,10 @@
 		gap: var(--space-1);
 	}
 
-  :where(.postcard-lodging .region),
-  :where(.postcard-lodging .subcat) {
-    font-size: var(--font-size-text-md);
-    letter-spacing: var(--font-letterspacing-md);
-    line-height: var(--font-lineheight-md);
-  }
+	:where(.postcard-lodging .region),
+	:where(.postcard-lodging .subcat) {
+		font-size: var(--font-size-text-md);
+		letter-spacing: var(--font-letterspacing-md);
+		line-height: var(--font-lineheight-md);
+	}
 }
