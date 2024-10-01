@@ -21,7 +21,10 @@ const RestaurantPostcard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['postcard-restaurant', ...className.trim().split(' ')],
+		classes: [
+			'postcard-restaurant',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -64,7 +67,7 @@ const RestaurantPostcard = forwardRef<
 						variant='textSm'
 						className={styles['price-scale']}
 					>
-						<PriceScale level={data.price.value}/>
+						<PriceScale level={data.price.value} />
 					</Text>
 				)}
 			</div>

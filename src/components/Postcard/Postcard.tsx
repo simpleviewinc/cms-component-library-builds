@@ -58,13 +58,13 @@ const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 			primaryCategory: data.primary_cat,
 		});
 
-	const sharedProps = {
-		data,
-		heading,
-		className: classes,
-		ref,
-		...otherProps,
-	};
+		const sharedProps = {
+			data,
+			heading,
+			className: classes,
+			ref,
+			...otherProps,
+		};
 
 		switch (dataType) {
 			case 'accommodation':
