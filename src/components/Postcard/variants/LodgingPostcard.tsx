@@ -45,14 +45,14 @@ const LodgingPostcard = forwardRef<
 				{data?.subcats?.[0]?.title && (
 					<Text
 						variant='textSm'
-						className={data.subcat}
+						className={styles.subcat}
 					>
 						{data.subcats[0].title}
 					</Text>
 				)}
 				{data?.rating?.rating !== undefined && (
 					<Rating
-						className={data.dating}
+						className={styles.rating}
 						rating={data.rating.rating}
 						tripAdvisorRatingImageUrl={data.rating.image}
 						ratingLink={data.rating.link}
