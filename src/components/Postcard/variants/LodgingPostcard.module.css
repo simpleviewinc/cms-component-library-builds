@@ -27,7 +27,7 @@
 	:where(.postcard-lodging .region),
 	:where(.postcard-lodging .subcat) {
 		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-md);
-		line-height: var(--font-lineheight-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+		line-height: var(--font-lineheight-text-md);
 	}
 }
