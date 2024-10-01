@@ -111,34 +111,43 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 									</Text>
 								</WrapLink>
 							)}
-							<div className={styles.content}>{children}</div>
-							{hidePhotoCredit === false && data.credit && (
-								<PhotoCredit
-									variant='uncontained'
-									hideIcon
-									title={data.credit}
-								/>
-							)}
+							<div className={styles.content}>
+								{children}
+							</div>
+							{hidePhotoCredit === false &&
+								data.credit && (
+									<PhotoCredit
+										variant='uncontained'
+										hideIcon
+										title={data.credit}
+									/>
+								)}
 						</div>
 						<div className={styles['image-wrapper']}>
 							{!!pictureContent && (
-								<div className={styles['picture-content']}>
+								<div
+									className={
+										styles['picture-content']
+									}
+								>
 									{pictureContent}
 								</div>
 							)}
-							{hidePhotoCredit === false && data.credit && (
-								<PhotoCredit
-									variant='contained'
-									title={data.credit}
-								/>
-							)}
+							{hidePhotoCredit === false &&
+								data.credit && (
+									<PhotoCredit
+										variant='contained'
+										title={data.credit}
+									/>
+								)}
 							{!!data.asset && (
 								<SlideMedia
 									className={styles.media}
 									asset={{
 										id: data.asset._id,
 										defaultSource: {
-											imageUrl: data.asset.thumbnail,
+											imageUrl:
+												data.asset.thumbnail,
 										},
 										videoSource:
 											data.asset.type === 'video'
@@ -156,7 +165,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 											? {
 													type: data.type,
 													id: data.recid,
-												}
+											  }
 											: undefined
 									}
 									aria-label={data.title}

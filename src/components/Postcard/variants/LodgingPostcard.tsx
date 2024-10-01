@@ -3,7 +3,9 @@ import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
-import PostcardLayout, { PostcardLayoutProps } from '../layout/PostcardLayout';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
 import styles from './LodgingPostcard.module.css';
 
 export type LodgingPostcardProps = SVComponent &
@@ -18,10 +20,7 @@ const LodgingPostcard = forwardRef<
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'postcard-lodging',
-			...className.trim().split(' '),
-		],
+		classes: ['postcard-lodging', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
