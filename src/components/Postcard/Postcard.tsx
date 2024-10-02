@@ -10,7 +10,7 @@ import MediaGalleryPostcard from './variants/MediaGalleryPostcard';
 import NavItemPostcard from './variants/NavItemPostcard';
 import OfferPostcard from './variants/OfferPostcard';
 import RestaurantPostcard from './variants/RestaurantPostcard';
-import SlidePostcard from './variants/SlidePostcard';
+import DefaultPostcard from './variants/DefaultPostcard';
 import TourPostcard from './variants/TourPostcard';
 import TrailPostcard from './variants/TrailPostcard';
 import { getVariantType } from '../../utils/utils';
@@ -30,6 +30,14 @@ export type PostcardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
+	/**
+	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
+	 */
+	hidePhotoCredit?: boolean;
+	/**
+	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
+	 */
+	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
@@ -39,6 +47,8 @@ const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 			data,
 			listingsCategoryMap,
 			heading = 2,
+			hidePhotoCredit = false,
+			hidePhotoCreditIcon = false,
 			className = '',
 			...otherProps
 		},
@@ -184,12 +194,10 @@ const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 			default:
 				return (
 					<ErrorBoundary name='Slide Postcard'>
-						<SlidePostcard
-							data={data}
-							heading={heading}
-							className={classes}
-							ref={ref}
-							{...otherProps}
+						<DefaultPostcard
+							{...sharedProps}
+							hidePhotoCredit={hidePhotoCredit}
+							hidePhotoCreditIcon={hidePhotoCreditIcon}
 						/>
 					</ErrorBoundary>
 				);

@@ -98,8 +98,8 @@ NavItem.args = {
 	listingsCategoryMap,
 };
 
-export const Slide = Template.bind({});
-Slide.args = {
+export const Default = Template.bind({});
+Default.args = {
 	data: testData.slide,
 	listingsCategoryMap,
 };
