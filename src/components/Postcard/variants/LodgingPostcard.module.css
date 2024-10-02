@@ -16,6 +16,7 @@
 :where(.postcard-lodging .region),
 :where(.postcard-lodging .subcat) {
 	color: var(--gray-600);
+	font-weight: var(--font-weight-medium);
 }
 
 @container (min-width: 35em) {
