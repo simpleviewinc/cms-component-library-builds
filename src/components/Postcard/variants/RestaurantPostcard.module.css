@@ -17,6 +17,7 @@
 :where(.postcard-restaurant .subcat),
 :where(.postcard-restaurant .price-scale :global(.price-scale)) {
 	color: var(--gray-600);
+	font-weight: var(--font-weight-medium);
 }
 
 @container (min-width: 35em) {
