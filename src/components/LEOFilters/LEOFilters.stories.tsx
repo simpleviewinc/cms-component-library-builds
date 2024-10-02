@@ -1,16 +1,43 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import LEOFilters, { type LEOFiltersProps } from './LEOFilters';
+import { LEOFilter } from './types';
 
 export default {
 	title: 'UI Controls/LEO/Filters',
 	component: LEOFilters,
 } as Meta<typeof LEOFilters>;
 
-const Template: StoryFn<typeof LEOFilters> = (
-	args: LEOFiltersProps,
-) => {
-	return <LEOFilters {...args} />;
+const Template: StoryFn<typeof LEOFilters> = ({
+	filters,
+	...args
+}: LEOFiltersProps) => {
+	const [state, setState] = React.useState<LEOFilter[]>([]);
+
+	React.useEffect(() => {
+		filters.forEach((filter, idx) => {
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			const onChange = (value: any) => {
+				setState((prev) => {
+					const newFilters = [...prev];
+					newFilters[idx].value = value;
+					return newFilters;
+				});
+			};
+
+			// eslint-disable-next-line no-param-reassign
+			filter.onChange = onChange;
+		});
+
+		setState(filters);
+	}, [filters]);
+
+	return (
+		<LEOFilters
+			filters={state}
+			{...args}
+		/>
+	);
 };
 
 export const Default = Template.bind({});
@@ -24,7 +51,6 @@ Default.args = {
 			labelHidden: true,
 			name: 'search',
 			value: '',
-			onChange: () => {},
 		},
 		{
 			uiControl: 'text',
@@ -34,7 +60,6 @@ Default.args = {
 			labelHidden: true,
 			name: 'text',
 			value: '',
-			onChange: () => {},
 		},
 		{
 			uiControl: 'textarea',
@@ -44,7 +69,6 @@ Default.args = {
 			labelHidden: true,
 			name: 'textarea',
 			value: '',
-			onChange: () => {},
 		},
 		{
 			uiControl: 'select',
@@ -68,7 +92,6 @@ Default.args = {
 				},
 			],
 			value: '',
-			onChange: () => {},
 		},
 		{
 			uiControl: 'toggle',
@@ -76,19 +99,39 @@ Default.args = {
 			label: 'Toggle',
 			name: 'toggle',
 			value: false,
-			onChange: () => {},
 		},
 		{
+			id: 'slider',
 			uiControl: 'slider',
 			title: 'Slider',
 			label: 'Slider',
+			showLabel: false,
 			startName: 'start',
 			endName: 'end',
 			value: {
 				startingValue: 0,
 				endingValue: 100,
 			},
-			onChange: () => {},
+		},
+		{
+			uiControl: 'checkbox',
+			title: 'Checkbox',
+			variant: 'sm',
+			value: [
+				{
+					label: 'Checkbox 1',
+					name: 'checkbox-1',
+					value: true,
+				},
+				{
+					label: 'Checkbox 2',
+					name: 'checkbox-2',
+				},
+				{
+					label: 'Checkbox 3',
+					name: 'checkbox-3',
+				},
+			],
 		},
 	],
 };

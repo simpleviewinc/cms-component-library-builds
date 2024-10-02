@@ -1,3 +1,4 @@
+import { CheckboxProps } from '../Checkbox';
 import { DropdownInputProps } from '../DropdownInput';
 import { InputToggleProps } from '../InputToggle';
 import type { SearchInputProps } from '../SearchInput';
@@ -11,9 +12,9 @@ export type LEOFilterBase<
 	DataType = unknown,
 > = ControlProps & {
 	uiControl: UIControl;
-	title: string;
+	title?: string;
 	value?: DataType;
-	onChange: (
+	onChange?: (
 		value: DataType,
 	) => void | React.Dispatch<React.SetStateAction<DataType>>;
 };
@@ -65,6 +66,18 @@ export type LEOFilterSlider = LEOFilterBase<
 	}
 >;
 
+export type LEOFilterCheckbox = LEOFilterBase<
+	'checkbox',
+	{
+		variant?: CheckboxProps['variant'];
+	},
+	{
+		label: string;
+		name: string;
+		value?: boolean;
+	}[]
+>;
+
 export type LEOFilter = NonNullable<
 	| LEOFilterSearch
 	| LEOFilterText
@@ -72,4 +85,5 @@ export type LEOFilter = NonNullable<
 	| LEOFilterSelect
 	| LEOFilterToggle
 	| LEOFilterSlider
+	| LEOFilterCheckbox
 >;

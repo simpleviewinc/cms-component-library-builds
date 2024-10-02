@@ -1,0 +1,38 @@
+import React from 'react';
+import type { LEOFilter, LEOFilterCheckbox } from '../types';
+import Checkbox from '../../Checkbox';
+
+const SearchControl = ({
+	uiControl: _uiControl,
+	title: _title,
+	value,
+	onChange,
+	...otherProps
+}: LEOFilter) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterCheckbox,
+		'uiControl' | 'title' | 'value' | 'onChange'
+	>;
+	const values = value as LEOFilterCheckbox['value'];
+	const handler = onChange as LEOFilterCheckbox['onChange'];
+
+	return values?.map((item) => (
+		<Checkbox
+			label={item.label}
+			name={item.name}
+			key={item.name}
+			defaultChecked={!!item.value}
+			onChange={(e) => {
+				const newValues = [...values];
+				newValues[values.indexOf(item)] = {
+					...item,
+					value: e.target.checked,
+				};
+				handler?.(newValues);
+			}}
+			{...props}
+		/>
+	));
+};
+
+export default SearchControl;

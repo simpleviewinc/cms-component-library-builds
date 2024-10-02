@@ -1,22 +1,21 @@
-import React, { useState } from 'react';
-import type { LEOFilterSlider } from '../types';
-import styles from './LEOFilterControl.module.css';
-import { getClasses } from '../../../lib/componentLib';
+import React, { useEffect, useRef, useState } from 'react';
+import type { LEOFilter, LEOFilterSlider } from '../types';
 import SliderInput from '../../SliderInput';
 
 const SearchControl = ({
-	uiControl,
-	title,
+	title: _title,
+	uiControl: _uiControl,
 	value,
-	// TODO: onChange,
-	...props
-}: LEOFilterSlider) => {
-	const classes = getClasses({
-		classes: ['leo-filter-control', uiControl],
-		cssModules: [styles],
-	});
+	onChange,
+	...otherProps
+}: LEOFilter) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterSlider,
+		'uiControl' | 'title' | 'value' | 'onChange'
+	>;
 
 	const defaultValue = value as LEOFilterSlider['value'];
+	const handler = onChange as LEOFilterSlider['onChange'];
 	const [startValue, setStartValue] = useState(
 		defaultValue?.startingValue || 0,
 	);
@@ -24,20 +23,30 @@ const SearchControl = ({
 		defaultValue?.endingValue || 100,
 	);
 
+	const prevStartValue = useRef(startValue);
+	const prevEndValue = useRef(endValue);
+	useEffect(() => {
+		if (
+			prevStartValue.current !== startValue ||
+			prevEndValue.current !== endValue
+		) {
+			handler?.({
+				startingValue: startValue,
+				endingValue: endValue,
+			});
+			prevStartValue.current = startValue;
+			prevEndValue.current = endValue;
+		}
+	}, [startValue, endValue, handler]);
+
 	return (
-		<div className={classes}>
-			<div className={styles['filter-label']}>{title}</div>
-			<SliderInput
-				startingValue={startValue}
-				endingValue={endValue}
-				setStartingValue={setStartValue}
-				setEndingValue={setEndValue}
-				{...(props as Omit<
-					LEOFilterSlider,
-					'value' | 'onChange' | 'uiControl' | 'title'
-				>)}
-			/>
-		</div>
+		<SliderInput
+			startingValue={startValue}
+			endingValue={endValue}
+			setStartingValue={setStartValue}
+			setEndingValue={setEndValue}
+			{...props}
+		/>
 	);
 };
 

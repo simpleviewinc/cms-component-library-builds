@@ -14,8 +14,7 @@ const filterControlsMap = {
 	select: lazy(() => import('./controls/SelectControl')),
 	toggle: lazy(() => import('./controls/ToggleControl')),
 	slider: lazy(() => import('./controls/SliderControl')),
-	// number: lazy(() => import('./controls/NumberControl')),
-	// checkbox: lazy(() => import('./controls/CheckboxControl')),
+	checkbox: lazy(() => import('./controls/CheckboxControl')),
 	// radio: lazy(() => import('./controls/RadioControl')),
 	// daterange: lazy(() => import('./controls/DateRangeControl')),
 	// location: lazy(() => import('./controls/LocationControl')),
@@ -74,7 +73,18 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 								key={filterProps.title}
 								fallback={<div />}
 							>
-								<Control {...filterProps} />
+								<div
+									className={`leo-filter-control ${filterProps.uiControl}`}
+								>
+									{!!filterProps.title && (
+										<div
+											className={`${styles['filter-label']} leo-filter-label`}
+										>
+											{filterProps.title}
+										</div>
+									)}
+									<Control {...filterProps} />
+								</div>
 							</Suspense>
 						);
 					})}

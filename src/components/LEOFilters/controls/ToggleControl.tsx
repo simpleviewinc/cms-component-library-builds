@@ -1,33 +1,27 @@
 import React from 'react';
 import InputToggle from '../../InputToggle';
-import type { LEOFilterToggle } from '../types';
-import styles from './LEOFilterControl.module.css';
-import { getClasses } from '../../../lib/componentLib';
+import type { LEOFilter, LEOFilterToggle } from '../types';
 
 const SearchControl = ({
-	uiControl,
-	title,
+	uiControl: _uiControl,
+	title: _title,
 	value,
 	onChange,
-	...props
-}: LEOFilterToggle) => {
-	const classes = getClasses({
-		classes: ['leo-filter-control', uiControl],
-		cssModules: [styles],
-	});
+	...otherProps
+}: LEOFilter) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterToggle,
+		'uiControl' | 'title' | 'value' | 'onChange'
+	>;
+	const val = value as LEOFilterToggle['value'];
+	const handler = onChange as LEOFilterToggle['onChange'];
 
 	return (
-		<div className={classes}>
-			<div className={styles['filter-label']}>{title}</div>
-			<InputToggle
-				defaultChecked={!!value}
-				onChange={(e) => onChange(!!e.target.checked)}
-				{...(props as Omit<
-					LEOFilterToggle,
-					'uiControl' | 'title' | 'value' | 'onChange'
-				>)}
-			/>
-		</div>
+		<InputToggle
+			defaultChecked={!!val}
+			onChange={(e) => handler?.(!!e.target.checked)}
+			{...props}
+		/>
 	);
 };
 

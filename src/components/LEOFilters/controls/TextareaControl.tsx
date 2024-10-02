@@ -1,33 +1,27 @@
 import React from 'react';
 import TextareaInput from '../../TextareaInput';
-import type { LEOFilterTextarea } from '../types';
-import styles from './LEOFilterControl.module.css';
-import { getClasses } from '../../../lib/componentLib';
+import type { LEOFilter, LEOFilterTextarea } from '../types';
 
 const SearchControl = ({
-	uiControl,
-	title,
+	uiControl: _uiControl,
+	title: _title,
 	value,
 	onChange,
-	...props
-}: LEOFilterTextarea) => {
-	const classes = getClasses({
-		classes: ['leo-filter-control', uiControl],
-		cssModules: [styles],
-	});
+	...otherProps
+}: LEOFilter) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterTextarea,
+		'uiControl' | 'title' | 'value' | 'onChange'
+	>;
+	const val = value as LEOFilterTextarea['value'];
+	const handler = onChange as LEOFilterTextarea['onChange'];
 
 	return (
-		<div className={classes}>
-			<div className={styles['filter-label']}>{title}</div>
-			<TextareaInput
-				defaultValue={value}
-				onChange={(e) => onChange(e.target.value)}
-				{...(props as Omit<
-					LEOFilterTextarea,
-					'uiControl' | 'title' | 'value' | 'onChange'
-				>)}
-			/>
-		</div>
+		<TextareaInput
+			defaultValue={val}
+			onChange={(e) => handler?.(e.target.value)}
+			{...props}
+		/>
 	);
 };
 
