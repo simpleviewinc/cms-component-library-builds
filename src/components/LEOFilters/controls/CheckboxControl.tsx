@@ -4,7 +4,7 @@ import Checkbox from '../../Checkbox';
 
 const SearchControl = ({
 	uiControl: _uiControl,
-	title: _title,
+	title,
 	value,
 	onChange,
 	...otherProps
@@ -16,23 +16,28 @@ const SearchControl = ({
 	const values = value as LEOFilterCheckbox['value'];
 	const handler = onChange as LEOFilterCheckbox['onChange'];
 
-	return values?.map((item) => (
-		<Checkbox
-			label={item.label}
-			name={item.name}
-			key={item.name}
-			defaultChecked={!!item.value}
-			onChange={(e) => {
-				const newValues = [...values];
-				newValues[values.indexOf(item)] = {
-					...item,
-					value: e.target.checked,
-				};
-				handler?.(newValues);
-			}}
-			{...props}
-		/>
-	));
+	return (
+		<fieldset>
+			<legend className='sr-only'>{title}</legend>
+			{values?.map((item) => (
+				<Checkbox
+					label={item.label}
+					name={item.name}
+					key={item.name}
+					defaultChecked={!!item.value}
+					onChange={(e) => {
+						const newValues = [...values];
+						newValues[values.indexOf(item)] = {
+							...item,
+							value: e.target.checked,
+						};
+						handler?.(newValues);
+					}}
+					{...props}
+				/>
+			))}
+		</fieldset>
+	);
 };
 
 export default SearchControl;
