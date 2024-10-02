@@ -13,6 +13,11 @@
 	z-index: var(--layer-3);
 }
 
+:where(.postcard-lodging .region),
+:where(.postcard-lodging .subcat) {
+	color: var(--gray-600);
+}
+
 @container (min-width: 35em) {
 	:where(.postcard-lodging .text-content .region) {
 		display: block;
