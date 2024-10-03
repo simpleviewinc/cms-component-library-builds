@@ -6,7 +6,7 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './FavoriteButton.module.css';
 import Icon from '../Icon';
 
-type FavoritesData = {
+export type FavoritesData = {
 	[type: string]: string[];
 };
 

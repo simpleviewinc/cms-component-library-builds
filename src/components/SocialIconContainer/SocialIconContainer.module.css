@@ -4,12 +4,16 @@
 	position: relative;
 	display: flex;
 	align-items: center;
-	justify-content: center;
+	justify-content: var(--social-icon-justification-override, center);
 	gap: 30px;
-	container-type: inline-size;
-	inline-size: 100%;
-	padding-block: var(--space-5);
-	padding-inline: var(--space-6);
+	padding-block: var(
+		--social-icon-padding-block-override,
+		var(--space-5)
+	);
+	padding-inline: var(
+		--social-icon-padding-inline-override,
+		var(--space-6)
+	);
 }
 
 :where(.social-icons .title) {
@@ -28,8 +32,9 @@
 	justify-content: space-between;
 	align-items: center;
 	flex: 1 0 0;
-	gap: var(--space-5);
+	gap: var(--social-icon-gap-override, var(--space-5));
 	list-style: none;
+	max-width: var(--social-icon-max-width-override, inherit);
 }
 
 :where(.social-icons .item) {

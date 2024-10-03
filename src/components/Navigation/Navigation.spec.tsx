@@ -2,186 +2,149 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import Navigation, {
-	NavigationProps,
-	NavigationVariants,
-} from './Navigation';
-import NavLogo from '../NavLogo';
+import { NavigationVariants } from './navigation-types';
+import Navigation from './Navigation';
+import Link from '../Link';
+import { ImageProps } from '../Image';
+import {
+	navTree,
+	navTreeTheSecond,
+} from '../../utils/test-data/navigation/NavTestData';
+import { NavListType } from '../../types/navigation/NavigationType';
 
 expect.extend(toHaveNoViolations);
 
-jest.mock('react', () => ({
-	...jest.requireActual('react'),
-	useEffect: jest.fn(),
-}));
+jest.mock('./variants/CascadingNavbar', () =>
+	jest.requireActual('./variants/CascadingNavbar'),
+);
 
-const logoUrl =
-	'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg';
-
-const Logo = () => {
-	return (
-		<NavLogo
-			asset={{
-				id: 'logo',
-				defaultSource: {
-					imageUrl: logoUrl,
-				},
-				altText: 'Simpleview Logo',
-				loading: 'eager',
-			}}
-		/>
-	);
+const logoUrl: ImageProps = {
+	id: 'logo',
+	defaultSource: {
+		imageUrl:
+			'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
+	},
+	altText: 'Simpleview Logo',
+	loading: 'eager',
+	credit: 'Simpleview',
 };
 
+const childrenComponents = (
+	<Link
+		to={{
+			url: 'https://simpleviewinc.com',
+			target: '_blank',
+		}}
+		size='small'
+		variant='primaryWhite'
+		data-testid='cta-child'
+	>
+		Button CTA
+	</Link>
+);
+
+const navLists: NavListType[] = [
+	{ items: navTree, id: 'nav-tree-1' },
+	{
+		items: navTreeTheSecond,
+		id: 'nav-tree-2',
+		type: 'secondary',
+	},
+];
+
 describe('Navigation', () => {
-	it('renders a Drop Down Navigation component', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.dropDownNav,
-			showSecondaryNav: true,
-		};
-		// Act
+	afterEach(() => {
+		jest.clearAllMocks();
+	});
+
+	it('renders a Cascading Navigation component via lazy loading', async () => {
 		render(
 			<Navigation
-				{...options}
-				data-testid='dropDown'
+				type={NavigationVariants.cascading}
+				showSecondaryNav
+				navLists={navLists}
+				logoAsset={logoUrl}
+				data-testid='cascading'
 			/>,
 		);
-		// Assert
-		expect(screen.getByTestId('dropDown')).toBeInTheDocument();
+		const nav = await screen.findByTestId('cascading');
+		expect(nav).toBeInTheDocument();
 	});
 
-	it('renders a Three Column Navigation component', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.threeColumn,
-			showSecondaryNav: true,
-		};
-		// Act
+	it('renders the logo component', async () => {
 		render(
 			<Navigation
-				{...options}
-				data-testid='threeCol'
+				type={NavigationVariants.cascading}
+				showSecondaryNav
+				navLists={navLists}
+				logoAsset={logoUrl}
+				data-testid='cascading'
 			/>,
 		);
-		// Assert
-		expect(screen.getByTestId('threeCol')).toBeInTheDocument();
+		const navLogoImgs = await screen.findAllByAltText(
+			'Simpleview Logo',
+		);
+		navLogoImgs.forEach((navLogoImg) => {
+			expect(navLogoImg).toHaveAttribute(
+				'src',
+				logoUrl.defaultSource.imageUrl,
+			);
+		});
 	});
 
-	it('renders a Simple Navigation component', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.simple,
-			showSecondaryNav: true,
-		};
-		// Act
+	it('renders children correctly', async () => {
 		render(
 			<Navigation
-				{...options}
-				data-testid='simple'
+				type={NavigationVariants.cascading}
+				showSecondaryNav
+				navLists={navLists}
+				logoAsset={logoUrl}
+				ctaChildrenDesktop={childrenComponents}
+				data-testid='cascading'
 			/>,
 		);
-		// Assert
-		expect(screen.getByTestId('simple')).toBeInTheDocument();
+		const childButton = await screen.findByTestId('cta-child');
+		expect(childButton).toBeInTheDocument();
 	});
 
-	it('renders a Combo Navigation component', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.combo,
-			showSecondaryNav: true,
-		};
-		// Act
+	it('renders the primary nav only', async () => {
 		render(
 			<Navigation
-				{...options}
-				data-testid='combo'
-			/>,
-		);
-		// Assert
-		expect(screen.getByTestId('combo')).toBeInTheDocument();
-	});
-
-	it('renders the logo component', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.combo,
-			showSecondaryNav: true,
-			logo: <Logo />,
-		};
-		// Act
-		render(<Navigation {...options} />);
-		// Assert
-		const logoImage = screen.getByAltText('Simpleview Logo');
-		expect(logoImage).toHaveAttribute('src', logoUrl);
-	});
-
-	it('renders children correctly', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.dropDownNav,
-			showSecondaryNav: true,
-			logo: <Logo />,
-		};
-		// Act
-		render(
-			<Navigation {...options}>
-				<button data-testid='button'>Click me</button>
-			</Navigation>,
-		);
-		// Assert
-		expect(screen.getByTestId('button')).toBeInTheDocument();
-	});
-
-	it('renders the primary nav only', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.dropDownNav,
-			showSecondaryNav: false,
-			logo: <Logo />,
-		};
-		// Act
-		render(
-			<Navigation
-				{...options}
+				type={NavigationVariants.cascading}
+				showSecondaryNav={false}
+				navLists={navLists}
+				logoAsset={logoUrl}
 				data-testid='primary'
 			/>,
 		);
-		// Assert
-		const navComponent = screen.getByTestId('primary');
+
+		const navComponent = await screen.findByTestId('primary');
 		expect(navComponent).toBeInTheDocument();
-		expect(
-			navComponent.querySelector('#secondary-nav-dropdown'),
-		).not.toBeInTheDocument();
+		expect(navComponent).toHaveClass('primary-only');
 	});
 
-	it('renders the primary and secondary nav', () => {
-		// Arrange
-		const options: NavigationProps = {
-			type: NavigationVariants.dropDownNav,
-			showSecondaryNav: true,
-			logo: <Logo />,
-		};
-		// Act
+	it('renders the primary and secondary nav', async () => {
 		render(
 			<Navigation
-				{...options}
-				data-testid='primary'
+				type={NavigationVariants.cascading}
+				showSecondaryNav
+				navLists={navLists}
+				logoAsset={logoUrl}
+				data-testid='secondary'
 			/>,
 		);
-		// Assert
-		const navComponent = screen.getByTestId('primary');
+		const navComponent = await screen.findByTestId('secondary');
 		expect(navComponent).toBeInTheDocument();
-		expect(
-			navComponent.querySelector('#secondary-nav-dropdown'),
-		).toBeInTheDocument();
+		expect(navComponent).toHaveClass('show-secondary');
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Navigation
-				type={NavigationVariants.dropDownNav}
+				type={NavigationVariants.cascading}
 				showSecondaryNav
+				navLists={navLists}
+				logoAsset={logoUrl}
 			/>,
 		);
 		const results = await axe(container);
