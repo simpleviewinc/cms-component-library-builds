@@ -2,7 +2,7 @@ import React from 'react';
 import DropdownInput from '../../DropdownInput';
 import type { LEOFilter, LEOFilterSelect } from '../types';
 
-const SearchControl = ({
+const SelectControl = ({
 	uiControl: _uiControl,
 	title: _title,
 	value,
@@ -25,4 +25,4 @@ const SearchControl = ({
 	);
 };
 
-export default SearchControl;
+export default SelectControl;

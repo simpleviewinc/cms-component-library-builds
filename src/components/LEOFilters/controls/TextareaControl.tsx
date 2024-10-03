@@ -2,7 +2,7 @@ import React from 'react';
 import TextareaInput from '../../TextareaInput';
 import type { LEOFilter, LEOFilterTextarea } from '../types';
 
-const SearchControl = ({
+const TextareaControl = ({
 	uiControl: _uiControl,
 	title: _title,
 	value,
@@ -25,4 +25,4 @@ const SearchControl = ({
 	);
 };
 
-export default SearchControl;
+export default TextareaControl;

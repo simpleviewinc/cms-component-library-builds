@@ -2,7 +2,7 @@ import React from 'react';
 import InputToggle from '../../InputToggle';
 import type { LEOFilter, LEOFilterToggle } from '../types';
 
-const SearchControl = ({
+const ToggleControl = ({
 	uiControl: _uiControl,
 	title: _title,
 	value,
@@ -25,4 +25,4 @@ const SearchControl = ({
 	);
 };
 
-export default SearchControl;
+export default ToggleControl;

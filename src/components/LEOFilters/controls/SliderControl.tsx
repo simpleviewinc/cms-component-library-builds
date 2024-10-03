@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { LEOFilter, LEOFilterSlider } from '../types';
 import SliderInput from '../../SliderInput';
 
-const SearchControl = ({
+const SliderControl = ({
 	title: _title,
 	uiControl: _uiControl,
 	value,
@@ -50,4 +50,4 @@ const SearchControl = ({
 	);
 };
 
-export default SearchControl;
+export default SliderControl;

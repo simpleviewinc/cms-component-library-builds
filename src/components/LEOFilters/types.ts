@@ -1,6 +1,8 @@
 import { CheckboxProps } from '../Checkbox';
+import { DatePickerProps } from '../DatePicker';
 import { DropdownInputProps } from '../DropdownInput';
 import { InputToggleProps } from '../InputToggle';
+import { RadioGroupProps } from '../RadioGroup';
 import type { SearchInputProps } from '../SearchInput';
 import { SliderInputProps } from '../SliderInput';
 import type { TextareaInputProps } from '../TextareaInput';
@@ -78,6 +80,37 @@ export type LEOFilterCheckbox = LEOFilterBase<
 	}[]
 >;
 
+export type LEOFilterRadio = LEOFilterBase<
+	'radio',
+	{
+		variant?: RadioGroupProps['variant'];
+		groupName: RadioGroupProps['groupName'];
+	},
+	{
+		label: string;
+		name: string;
+		value?: boolean;
+	}[]
+>;
+
+export type LEOFilterDateRange = LEOFilterBase<
+	'daterange',
+	Omit<
+		DatePickerProps,
+		| 'value'
+		| 'onChange'
+		| 'defaultValue'
+		| 'startDate'
+		| 'setStartDate'
+		| 'endDate'
+		| 'setEndDate'
+	>,
+	{
+		startDate?: string;
+		endDate?: string;
+	}
+>;
+
 export type LEOFilter = NonNullable<
 	| LEOFilterSearch
 	| LEOFilterText
@@ -86,4 +119,6 @@ export type LEOFilter = NonNullable<
 	| LEOFilterToggle
 	| LEOFilterSlider
 	| LEOFilterCheckbox
+	| LEOFilterRadio
+	| LEOFilterDateRange
 >;

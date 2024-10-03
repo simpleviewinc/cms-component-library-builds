@@ -85,7 +85,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 								c as React.ReactElement,
 								{
 									variant,
-									name: groupName,
+									name: radioName,
 									checked:
 										c.props.value ===
 										selectedButton,
@@ -97,7 +97,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 				}
 				return cloneElement(child as React.ReactElement, {
 					variant,
-					name: groupName,
+					name: radioName,
 					checked: child.props.value === selectedButton,
 					onChange: handleButtonChange,
 				});

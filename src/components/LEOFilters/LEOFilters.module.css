@@ -1,7 +1,7 @@
 :where(.leo-filters) {
-  display: flex;
-  gap: var(--space-6);
-  flex-direction: column;
+	display: flex;
+	gap: var(--space-6);
+	flex-direction: column;
 }
 
 :where(.filter-label) {
@@ -13,20 +13,23 @@
 	margin-block-end: var(--space-3);
 }
 
-:where(.leo-filters fieldset) {
+:where(.leo-filters fieldset),
+:where(.leo-filters) :global(.radio-group) {
 	border: none;
 	border-radius: 0;
 	padding: 0;
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-3);
+	column-gap: var(--space-3);
+	row-gap: var(--space-3);
 }
 
 @container (min-width: 37.5em) {
-	:where(.leo-filters fieldset) {
+	:where(.leo-filters fieldset),
+	:where(.leo-filters) :global(.radio-group) {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		grid-column-gap: var(--space-5);
-		grid-row-gap: var(--space-3);
+		column-gap: var(--space-5);
+		row-gap: var(--space-3);
 	}
 }

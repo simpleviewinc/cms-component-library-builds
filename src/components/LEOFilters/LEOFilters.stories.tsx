@@ -76,6 +76,7 @@ Default.args = {
 			label: 'Select',
 			labelHidden: true,
 			placeholder: 'Select...',
+			isClearable: true,
 			name: 'select',
 			options: [
 				{
@@ -116,7 +117,7 @@ Default.args = {
 		{
 			uiControl: 'checkbox',
 			title: 'Checkbox',
-			variant: 'sm',
+			variant: 'lg',
 			value: [
 				{
 					label: 'Checkbox 1',
@@ -131,7 +132,45 @@ Default.args = {
 					label: 'Checkbox 3',
 					name: 'checkbox-3',
 				},
+				{
+					label: 'Checkbox 4',
+					name: 'checkbox-4',
+				},
 			],
+		},
+		{
+			uiControl: 'radio',
+			title: 'Radio',
+			variant: 'lg',
+			groupName: 'radio-group',
+			value: [
+				{
+					label: 'Radio 1',
+					name: 'radio-1',
+					value: true,
+				},
+				{
+					label: 'Radio 2',
+					name: 'radio-2',
+				},
+				{
+					label: 'Radio 3',
+					name: 'radio-3',
+				},
+				{
+					label: 'Radio 4',
+					name: 'radio-4',
+				},
+			],
+		},
+		{
+			uiControl: 'daterange',
+			title: 'Date Range',
+			size: 'sm',
+			value: {
+				startDate: '2024-01-04T00:00:00-07:00',
+				endDate: '2024-01-10T00:00:00-07:00',
+			},
 		},
 	],
 };

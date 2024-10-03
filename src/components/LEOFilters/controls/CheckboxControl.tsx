@@ -2,7 +2,7 @@ import React from 'react';
 import type { LEOFilter, LEOFilterCheckbox } from '../types';
 import Checkbox from '../../Checkbox';
 
-const SearchControl = ({
+const CheckboxControl = ({
 	uiControl: _uiControl,
 	title,
 	value,
@@ -40,4 +40,4 @@ const SearchControl = ({
 	);
 };
 
-export default SearchControl;
+export default CheckboxControl;

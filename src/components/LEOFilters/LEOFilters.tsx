@@ -15,8 +15,8 @@ const filterControlsMap = {
 	toggle: lazy(() => import('./controls/ToggleControl')),
 	slider: lazy(() => import('./controls/SliderControl')),
 	checkbox: lazy(() => import('./controls/CheckboxControl')),
-	// radio: lazy(() => import('./controls/RadioControl')),
-	// daterange: lazy(() => import('./controls/DateRangeControl')),
+	radio: lazy(() => import('./controls/RadioControl')),
+	daterange: lazy(() => import('./controls/DateRangeControl')),
 	// location: lazy(() => import('./controls/LocationControl')),
 } as const;
 
