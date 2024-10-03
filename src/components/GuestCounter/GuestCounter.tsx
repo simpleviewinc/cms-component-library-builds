@@ -39,14 +39,16 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 		},
 		ref,
 	) {
-		const [popover, trigger, id] = usePopover<
+		const [popover, trigger, PopoverStyles, id] = usePopover<
 			HTMLElement,
 			HTMLElement
 		>({
-			position: 'bottom',
-			gap: 12,
-			dismiss: 'auto',
-			alignment: 'end',
+			placement: {
+				anchor: 'relative',
+				position: 'bottom',
+				alignment: 'end',
+				gap: 12,
+			},
 		});
 
 		const [valueState, setValueState] = useState<number>(value);
@@ -88,6 +90,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						{...popover}
 						aria-label='Guest counter'
 					>
+						<PopoverStyles />
 						<div className={styles['popover-header']}>
 							<Text
 								variant='textMd'
