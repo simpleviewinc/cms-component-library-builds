@@ -7,6 +7,7 @@ import { Text } from '../Text';
 import Button from '../Button';
 import Icon from '../Icon';
 import { usePopover } from '../../hooks';
+import { PopoverArgs } from '../../hooks/usePopover/usePopover';
 import styles from './GuestCounter.module.css';
 
 export type GuestCounterProps = {
@@ -22,6 +23,10 @@ export type GuestCounterProps = {
 	 * Function to be called when the value is updated.
 	 */
 	onValueChange?: (target: number) => void;
+	/**
+	 * Allows the position of the counter popover to be adjusted.
+	 */
+	popoverPositionArgs?: PopoverArgs;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -35,6 +40,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 			value = 1,
 			onValueChange,
 			className = '',
+			popoverPositionArgs = undefined,
 			...args
 		},
 		ref,
@@ -42,14 +48,20 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 		const [popover, trigger, PopoverStyles, id] = usePopover<
 			HTMLElement,
 			HTMLElement
-		>({
-			placement: {
-				anchor: 'relative',
-				position: 'bottom',
-				alignment: 'end',
-				gap: 12,
-			},
-		});
+		>(
+			popoverPositionArgs !== undefined
+				? {
+						...popoverPositionArgs,
+				  }
+				: {
+						placement: {
+							anchor: 'relative',
+							position: 'bottom',
+							alignment: 'end',
+							gap: 12,
+						},
+				  },
+		);
 
 		const [valueState, setValueState] = useState<number>(value);
 
@@ -119,12 +131,17 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 							value={value}
 							onValueChange={handleClick}
 							allowDecimals={false}
+							aria-label={`Guest counter: ${valueState} guest${
+								valueState !== 1 ? 's' : ''
+							}`}
+							aria-relevant='all'
 						/>
 						<Button
 							className={styles['update-button']}
 							label='Update'
 							variant='secondaryGray'
 							size='small'
+							data-popover-last-button
 							popovertarget={id}
 						>
 							Update
