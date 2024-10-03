@@ -1,11 +1,22 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import NavLogo from '../NavLogo';
-import Navigation, {
+import Navigation from './Navigation';
+import {
 	NavigationProps,
 	NavigationVariants,
-} from './Navigation';
-import Button from '../Button';
+} from './navigation-types';
+import {
+	navTree,
+	navTreeTheSecond,
+} from '../../utils/test-data/navigation/NavTestData';
+import DemoSvgWhite from '../NavLogo/DemoSvgWhite';
+import FavoriteCounter from '../FavoriteCounter';
+import NavigationSearch from '../NavigationSearch';
+import Weather from '../Weather';
+import Link from '../Link';
+import { socialMedia, weather } from '../../utils/test-data';
+import { useLocalStorage } from '../../hooks';
+import { FavoritesData } from '../FavoriteButton';
 
 export default {
 	title: 'Widgets/Navigation',
@@ -18,70 +29,119 @@ const Template: StoryFn<typeof Navigation> = (
 	return <Navigation {...args} />;
 };
 
-const TemplateWithChildren: StoryFn<typeof Navigation> = ({
-	children,
-	...args
-}: NavigationProps) => {
-	return <Navigation {...args}>{children}</Navigation>;
+const CTAChildren = () => {
+	const [totalInLocalStorage, setTotalInLocalStorage] = useState(0);
+	const [localStorageItems] = useLocalStorage<FavoritesData>({
+		key: 'tripbuilder_tripItems',
+		defaultValue: {},
+	});
+
+	useEffect(() => {
+		let totalCount = 0;
+		Object.keys(localStorageItems).forEach((lsKey) => {
+			const currentKeyLength = localStorageItems[lsKey].length;
+			totalCount += currentKeyLength;
+		});
+		setTotalInLocalStorage(totalCount);
+	}, [localStorageItems]);
+
+	return (
+		<>
+			<div className='hide-on-mobile'>
+				<Weather
+					style={{ display: 'flex' }}
+					currentWeather={weather.data.current}
+					link={{
+						url: 'https://www.simpleviewinc.com',
+						target: '_blank',
+					}}
+				/>
+			</div>
+			<FavoriteCounter numberOfFavorites={totalInLocalStorage} />
+		</>
+	);
 };
 
-export const DropDown = Template.bind({});
-DropDown.args = {
-	type: NavigationVariants.dropDownNav,
-	showSecondaryNav: false,
+const CTAChildrenFooter = () => {
+	return (
+		<Link
+			to={{
+				url: 'https://simpleviewinc.com',
+				target: '_blank',
+			}}
+			size='small'
+			variant='primaryWhite'
+		>
+			Button CTA
+		</Link>
+	);
 };
 
-export const ThreeColumn = Template.bind({});
-ThreeColumn.args = {
-	type: NavigationVariants.threeColumn,
+const CTAChildrenDesktop = () => {
+	const [totalInLocalStorage, setTotalInLocalStorage] = useState(0);
+	const [localStorageItems] = useLocalStorage<FavoritesData>({
+		key: 'tripbuilder_tripItems',
+		defaultValue: {},
+	});
+
+	useEffect(() => {
+		let totalCount = 0;
+		Object.keys(localStorageItems).forEach((lsKey) => {
+			const currentKeyLength = localStorageItems[lsKey].length;
+			totalCount += currentKeyLength;
+		});
+		setTotalInLocalStorage(totalCount);
+	}, [localStorageItems]);
+
+	return (
+		<>
+			<Link
+				to={{
+					url: 'https://simpleviewinc.com',
+					target: '_blank',
+				}}
+				size='small'
+				variant='primaryWhite'
+			>
+				Button CTA
+			</Link>
+			<Weather
+				style={{ display: 'flex' }}
+				currentWeather={weather.data.current}
+				link={{
+					url: 'https://www.simpleviewinc.com',
+					target: '_blank',
+				}}
+			/>
+			<FavoriteCounter numberOfFavorites={totalInLocalStorage} />
+			<NavigationSearch />
+		</>
+	);
+};
+
+export const Cascading = Template.bind({});
+Cascading.args = {
+	type: NavigationVariants.cascading,
+	navLists: [
+		{ items: navTree, id: 'nav-tree-1' },
+		{
+			items: navTreeTheSecond,
+			id: 'nav-tree-2',
+			type: 'secondary',
+		},
+	],
 	showSecondaryNav: true,
-};
-
-export const Simple = Template.bind({});
-Simple.args = {
-	type: NavigationVariants.simple,
-	showSecondaryNav: true,
+	logoAsset: <DemoSvgWhite />,
+	logoLabel: 'Home',
+	logoLink: { url: '/' },
+	socialMedia,
+	ctaChildrenMobileHeader: <CTAChildren />,
+	ctaChildrenMobileFooter: <CTAChildrenFooter />,
+	ctaChildrenDesktop: <CTAChildrenDesktop />,
 };
 
 export const Combo = Template.bind({});
 Combo.args = {
 	type: NavigationVariants.combo,
 	showSecondaryNav: true,
-};
-
-export const SecondaryNav = Template.bind({});
-SecondaryNav.args = {
-	type: NavigationVariants.dropDownNav,
-	showSecondaryNav: true,
-};
-
-const Logo = () => {
-	return (
-		<NavLogo
-			asset={{
-				id: 'logo',
-				defaultSource: {
-					imageUrl:
-						'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
-				},
-				altText: 'Simpleview Logo',
-				loading: 'eager',
-			}}
-		/>
-	);
-};
-
-export const WithLogo = Template.bind({});
-WithLogo.args = {
-	type: NavigationVariants.dropDownNav,
-	showSecondaryNav: true,
-	logo: <Logo />,
-};
-
-export const WithChildren = TemplateWithChildren.bind({});
-WithChildren.args = {
-	type: NavigationVariants.dropDownNav,
-	showSecondaryNav: true,
-	logo: <Logo />,
-	children: <Button size='small'>Click me</Button>,
 };

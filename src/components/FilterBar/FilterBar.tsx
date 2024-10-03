@@ -32,6 +32,38 @@ export type FilterBarProps = {
 	setSelectedFilters: React.Dispatch<
 		React.SetStateAction<FiltersTypes[] | []>
 	>;
+	/**
+	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
+	 */
+	useBookDirect?: boolean;
+	/**
+	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
+	 */
+	startDate?: string;
+	/**
+	 * React state setter for the start date if using the Book Direct variant.
+	 */
+	setStartDate?: React.Dispatch<
+		React.SetStateAction<string | undefined>
+	>;
+	/**
+	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
+	 */
+	endDate?: string;
+	/**
+	 * React state setter for the end date if using the Book Direct variant.
+	 */
+	setEndDate?: React.Dispatch<
+		React.SetStateAction<string | undefined>
+	>;
+	/**
+	 * The current guest count if using the Book Direct variant.
+	 */
+	guestCount?: number;
+	/**
+	 * React state setter for the gues count if using the Book Direct variant.
+	 */
+	onGuestCountChange?: (target: number) => void;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -45,6 +77,13 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 			resultCount,
 			selectedFilters = [],
 			setSelectedFilters,
+			useBookDirect = false,
+			startDate,
+			endDate,
+			setStartDate,
+			setEndDate,
+			guestCount,
+			onGuestCountChange,
 			className = '',
 			children,
 			...args
@@ -72,9 +111,16 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 					<FilterBarDefault
 						resultCount={resultCount}
 						pageType={pageType}
+						useBookDirect={useBookDirect}
 						selectedFilters={selectedFilters}
 						setSelectedFilters={setSelectedFilters}
 						setFilterOverlayOpen={setFilterOverlayOpen}
+						startDate={startDate}
+						endDate={endDate}
+						setStartDate={setStartDate}
+						setEndDate={setEndDate}
+						guestCount={guestCount}
+						onGuestCountChange={onGuestCountChange}
 					/>
 				</div>
 				<FilterOverlay

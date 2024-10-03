@@ -12,8 +12,6 @@ describe('usePopover', () => {
 	it('should set refs for trigger and popover', async () => {
 		const { result } = renderHook(() =>
 			usePopover({
-				position: 'bottom',
-				gap: 5,
 				dismiss: 'manual',
 			}),
 		);
@@ -47,8 +45,6 @@ describe('usePopover', () => {
 	it('should properly set trigger data attributes', () => {
 		const { result } = renderHook(() =>
 			usePopover({
-				position: 'bottom',
-				gap: 5,
 				dismiss: 'manual',
 			}),
 		);
@@ -66,8 +62,6 @@ describe('usePopover', () => {
 		const dismiss = 'manual';
 		const { result } = renderHook(() =>
 			usePopover({
-				position: 'bottom',
-				gap: 5,
 				dismiss: 'manual',
 			}),
 		);
@@ -76,16 +70,12 @@ describe('usePopover', () => {
 
 		expect(popover.className).toEqual('popover');
 		expect(popover.role).toEqual('dialog');
-		expect(popover?.style?.position).toEqual('absolute');
-		expect(popover?.style?.opacity).toEqual(0);
 		expect(popover?.popover).toEqual(dismiss);
 	});
 
 	it('should return an id', () => {
 		const { result } = renderHook(() =>
 			usePopover({
-				position: 'bottom',
-				gap: 5,
 				dismiss: 'manual',
 			}),
 		);

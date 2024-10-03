@@ -23,7 +23,7 @@ const listingsCategoryMap = {
 };
 
 describe('Postcard', () => {
-	it('renders hotel data', () => {
+	it('renders lodging data', () => {
 		render(
 			<Postcard
 				data={{
@@ -47,11 +47,12 @@ describe('Postcard', () => {
 			testData.accommodation.title,
 		);
 		const hasRegionTag = postcard.textContent?.includes(
+			/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
 			testData.accommodation.region!.title,
 		);
 		const hasCategory = postcard.textContent?.includes(
-			// @ts-expect-error We know this won't be null
-			testData.accommodation.subcats[0]!.title,
+			/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
+			testData.accommodation.subcats![0].title,
 		);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 
@@ -87,7 +88,7 @@ describe('Postcard', () => {
 			testData.restaurant.title,
 		);
 		const hasRegion = postcard.textContent?.includes(
-			testData.restaurant.region!.title,
+			testData?.restaurant.region!.title,
 		);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!postcard.querySelector('.price-scale');

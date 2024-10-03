@@ -3,13 +3,8 @@
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: center;
-	gap: var(--space-3) var(--space-5);
-	container-type: inline-size;
-	inline-size: 100%;
-	padding: var(--space-6);
+	gap: var(--nav-cta-gap-override, var(--space-3) var(--space-5));
+	padding: var(--nav-cta-padding-override, var(--space-6));
 	color: var(--nav-cta-color-override, var(--base-white));
-	background-color: var(
-		--nav-cta-background-override,
-		var(--brand-700)
-	);
+	background-color: var(--nav-cta-background-override, inherit);
 }
