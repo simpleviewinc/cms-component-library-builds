@@ -119,14 +119,13 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 							<div className={styles.content}>
 								{children}
 							</div>
-							{hidePhotoCredit === false &&
-								data.credit && (
-									<PhotoCredit
-										variant='uncontained'
-										hideIcon={hidePhotoCreditIcon}
-										title={data.credit}
-									/>
-								)}
+							{!hidePhotoCredit && data.credit && (
+								<PhotoCredit
+									variant='uncontained'
+									hideIcon={hidePhotoCreditIcon}
+									title={data.credit}
+								/>
+							)}
 						</div>
 						<div className={styles['image-wrapper']}>
 							{!!pictureContent && (
@@ -138,14 +137,13 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 									{pictureContent}
 								</div>
 							)}
-							{hidePhotoCredit === false &&
-								data.credit && (
-									<PhotoCredit
-										variant='contained'
-										hideIcon={hidePhotoCreditIcon}
-										title={data.credit}
-									/>
-								)}
+							{!hidePhotoCredit && data.credit && (
+								<PhotoCredit
+									variant='contained'
+									hideIcon={hidePhotoCreditIcon}
+									title={data.credit}
+								/>
+							)}
 							{!!data.asset && (
 								<SlideMedia
 									className={styles.media}
