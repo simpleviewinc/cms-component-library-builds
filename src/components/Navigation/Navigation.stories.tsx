@@ -120,6 +120,9 @@ const CTAChildrenDesktop = () => {
 };
 
 export const Cascading = Template.bind({});
+Cascading.parameters = {
+	layout: 'fullscreen',
+};
 Cascading.args = {
 	type: NavigationVariants.cascading,
 	navLists: [
@@ -141,6 +144,9 @@ Cascading.args = {
 };
 
 export const Combo = Template.bind({});
+Combo.parameters = {
+	layout: 'fullscreen',
+};
 Combo.args = {
 	type: NavigationVariants.combo,
 	showSecondaryNav: true,

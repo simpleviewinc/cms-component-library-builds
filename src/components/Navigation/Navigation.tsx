@@ -68,9 +68,9 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 		const CascadingNavbar = lazy(
 			() => import('./variants/CascadingNavbar'),
 		);
-		// const ComboNavbar = lazy(
-		// 	() => import('./variants/ComboNavbar'),
-		// );
+		const ComboNavbar = lazy(
+			() => import('./variants/ComboNavbar'),
+		);
 
 		const NavComponent = useMemo(() => {
 			switch (type) {
@@ -117,16 +117,14 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							}
 						/>
 					);
-				// case NavigationVariants.combo:
-				// 	return (
-				// 		<ComboNavbar />
-				// 	);
+				case NavigationVariants.combo:
+					return <ComboNavbar />;
 				default:
 					return null;
 			}
 		}, [
 			CascadingNavbar,
-			// ComboNavbar,
+			ComboNavbar,
 			type,
 			navLists,
 			showSecondaryNav,
@@ -158,7 +156,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 					{...args}
 				>
 					{NavComponent ? (
-						<Suspense fallback={<div>Loading...</div>}>
+						<Suspense fallback={<div />}>
 							{NavComponent}
 						</Suspense>
 					) : (
