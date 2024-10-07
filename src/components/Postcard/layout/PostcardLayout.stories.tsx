@@ -38,10 +38,11 @@ const Template: StoryFn<typeof PostcardLayout> = (
 export const Default = Template.bind({});
 Default.args = {
 	heading: 3,
-	data: slide,
+	data: {
+		...slide,
+		hasTripBuilder: true,
+	},
 	slideType: 'event',
-	showPhotoCredit: true,
-	hasTripBuilder: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 };
@@ -49,10 +50,11 @@ Default.args = {
 export const LeftContent = Template.bind({});
 LeftContent.args = {
 	heading: 3,
-	data: event,
+	data: {
+		...event,
+		hasTripBuilder: true,
+	},
 	slideType: 'event',
-	showPhotoCredit: true,
-	hasTripBuilder: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 	contentLeft: event.nextDate && (
@@ -67,15 +69,18 @@ LeftContent.args = {
 export const PictureContent = Template.bind({});
 PictureContent.args = {
 	heading: 3,
-	data: slide,
+	data: {
+		...slide,
+		hasTripBuilder: true,
+	},
 	slideType: 'event',
-	showPhotoCredit: true,
-	hasTripBuilder: true,
 	imageAspectRatio: [100, 125],
 	stickerOverlay: (
 		<Sticker
 			style={{
 				margin: '30px',
+				position: 'absolute',
+				zIndex: '41',
 			}}
 			size='large'
 			startIcon={{ name: 'tag' }}
@@ -91,8 +96,6 @@ Subtitle.args = {
 	heading: 3,
 	data: slide,
 	slideType: 'event',
-	showPhotoCredit: true,
-	hasTripBuilder: true,
 	imageAspectRatio: [100, 125],
 	children: <div>{loremText}</div>,
 	subtitle: <div>Lorem subtitle</div>,

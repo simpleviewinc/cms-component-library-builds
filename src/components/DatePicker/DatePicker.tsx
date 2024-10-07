@@ -57,6 +57,7 @@ export type DatePickerProps = {
 	setEndDate?: React.Dispatch<
 		React.SetStateAction<string | undefined>
 	>;
+	hideDateInputBoxes?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -73,6 +74,7 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 			setEndDate: setEndDateArg,
 			defaultTime,
 			firstDayOfWeek = 'Monday',
+			hideDateInputBoxes = false,
 			className = '',
 			...args
 		},
@@ -126,27 +128,29 @@ const DatePicker = forwardRef<HTMLDivElement, DatePickerProps>(
 					className={classes}
 					{...args}
 				>
-					<div className={styles['text-inputs']}>
-						<DateInput
-							id={startDateInputID}
-							size={size}
-							label='Date or Range Start Date'
-							name='start_date'
-							date={startDate}
-							setDate={setStartDate}
-							defaultTime={defaultTime}
-						/>
-						-
-						<DateInput
-							id={endDateInputID}
-							size={size}
-							label='Range End Date'
-							name='end_date'
-							date={endDate}
-							setDate={setEndDate}
-							defaultTime={defaultTime}
-						/>
-					</div>
+					{hideDateInputBoxes === false && (
+						<div className={styles['text-inputs']}>
+							<DateInput
+								id={startDateInputID}
+								size={size}
+								label='Date or Range Start Date'
+								name='start_date'
+								date={startDate}
+								setDate={setStartDate}
+								defaultTime={defaultTime}
+							/>
+							-
+							<DateInput
+								id={endDateInputID}
+								size={size}
+								label='Range End Date'
+								name='end_date'
+								date={endDate}
+								setDate={setEndDate}
+								defaultTime={defaultTime}
+							/>
+						</div>
+					)}
 					<Calendar
 						size={size}
 						startDate={startDate}

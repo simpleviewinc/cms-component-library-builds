@@ -18,9 +18,15 @@ const Template: StoryFn<typeof DatePicker> = ({
 }) => {
 	const [startDate, setStartDate] = React.useState<
 		string | undefined
-	>(startDateArg ? new Date(startDateArg).toISOString() : undefined);
+	>(
+		startDateArg
+			? new Date(startDateArg).toISOString()
+			: new Date().toISOString(),
+	);
 	const [endDate, setEndDate] = React.useState<string | undefined>(
-		endDateArg ? new Date(endDateArg).toISOString() : undefined,
+		endDateArg
+			? new Date(endDateArg).toISOString()
+			: new Date().toISOString(),
 	);
 
 	React.useEffect(() => {

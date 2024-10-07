@@ -1,7 +1,7 @@
 :where(.nav-logo) {
-	display: inline-block;
-	width: 148px;
-	margin: 24px;
+	display: var(--logo-display-override, inline-block);
+	width: var(--logo-width-override, 148px);
+	margin: var(--logo-margin-override, 24px);
 }
 
 :where(.nav-logo img),
@@ -11,9 +11,13 @@
 	height: auto;
 }
 
-@media (min-width: 64em) {
+:where(.nav-logo):visited {
+	color: inherit;
+}
+
+@container (min-width: 62.5em) {
 	:where(.nav-logo) {
-		width: 184px;
-		margin: 40px;
+		width: var(--logo-width-override, 148px);
+		margin: var(--logo-margin-override, 40px);
 	}
 }

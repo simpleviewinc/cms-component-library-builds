@@ -1,11 +1,6 @@
 :where(.navigation) {
 	display: flex;
-	align-items: center;
-	gap: 1rem;
-}
-
-:where(.logo-container) {
-	max-width: 10rem;
+	container-type: inline-size;
 }
 
 :where(.navigation nav) {
