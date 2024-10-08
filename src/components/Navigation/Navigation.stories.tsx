@@ -149,5 +149,20 @@ Combo.parameters = {
 };
 Combo.args = {
 	type: NavigationVariants.combo,
+	navLists: [
+		{ items: navTree, id: 'nav-tree-1' },
+		{
+			items: navTreeTheSecond,
+			id: 'nav-tree-2',
+			type: 'secondary',
+		},
+	],
 	showSecondaryNav: true,
+	logoAsset: <DemoSvgWhite />,
+	logoLabel: 'Home',
+	logoLink: { url: '/' },
+	socialMedia,
+	ctaChildrenMobileHeader: <CTAChildren />,
+	ctaChildrenMobileFooter: <CTAChildrenFooter />,
+	ctaChildrenDesktop: <CTAChildrenDesktop />,
 };

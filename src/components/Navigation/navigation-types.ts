@@ -19,9 +19,15 @@ export type NavigationProps = {
 	 * Sets the nav type to display.
 	 */
 	type: NavigationVariants;
-} & CascadingNavbarProps &
-	SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+	/**
+	 * Extra HTML attributes to add to the header div
+	 */
+	headerAttributesExtra?: Omit<
+		React.HTMLAttributes<HTMLDivElement>,
+		'className' | 'style'
+	>;
+} & NonNullable<CascadingNavbarProps | ComboNavbarProps> &
+	SVComponent;
 
 export type CascadingNavbarProps = {
 	/**
@@ -108,6 +114,83 @@ export type CascadingNavbarProps = {
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
 	mobileSearchLabelHidden?: SearchInputProps['labelHidden'];
-} & NavigationSearchProps &
-	SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+} & NavigationSearchProps;
+
+export type ComboNavbarProps = {
+	/**
+	 * An object with nav items and their descendants. `items` are structured by the `useBuildNavTree` hook
+	 */
+	navLists: NavListType[];
+	/**
+	 * Array of social media icons to render.
+	 */
+	socialMedia?: SocialMediaLinkType[];
+	/**
+	 * CTA buttons to render in navbar for non desktop view (mobile and tablet).
+	 */
+	ctaChildrenMobileHeader?: React.ReactNode;
+	/**
+	 * CTA buttons to render at the bottom of the open navbar for non desktop view (mobile and tablet).
+	 */
+	ctaChildrenMobileFooter?: React.ReactNode;
+	/**
+	 * CTA buttons to render in navbar for desktop view.
+	 */
+	ctaChildrenDesktop?: React.ReactNode;
+	/**
+	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
+	 */
+	logoAsset?: NavLogoProps['asset'];
+	/**
+	 * Defaults to "Go to homepage", the label for the logo image link
+	 */
+	logoLabel?: NavLogoProps['label'];
+	/**
+	 * Defaults to `/`, where to link when logo is clicked
+	 */
+	logoLink?: NavLogoProps['link'];
+	/**
+	 * A custom icon for when the `menuOpen` state is `false`
+	 */
+	navMenuOpenIcon?: NavMenuButtonProps['openIcon'];
+	/**
+	 * A custom icon for when the `menuOpen` state is `true`
+	 */
+	navMenuCloseIcon?: NavMenuButtonProps['closeIcon'];
+	/**
+	 * Option to show or hide the "Menu" text
+	 */
+	navHideMenuText?: NavMenuButtonProps['hideMenuText'];
+	/**
+	 * Aria label attribute for screen readers
+	 */
+	navMenuAriaLabel?: NavMenuButtonProps['aria-label'];
+	/**
+	 * Option to use a custom "open" icon for the dropdown toggle
+	 */
+	navItemOpenIcon?: MobileNavigationProps['openIcon'];
+	/**
+	 * Option to use a custom "close" icon for the dropdown toggle
+	 */
+	navItemCloseIcon?: MobileNavigationProps['closeIcon'];
+	/**
+	 * Label for the input field
+	 */
+	searchLabel?: SearchInputProps['label'];
+	/**
+	 * Programmatic name of the input field
+	 */
+	searchName?: SearchInputProps['name'];
+	/**
+	 * Placeholder text for the input field
+	 */
+	searchPlaceholder?: SearchInputProps['placeholder'];
+	/**
+	 * The hint text displayed below the input field
+	 */
+	searchHint?: SearchInputProps['hint'];
+	/**
+	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
+	 */
+	searchLabelHidden?: SearchInputProps['labelHidden'];
+} & NavigationSearchProps;
