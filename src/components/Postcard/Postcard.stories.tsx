@@ -1,7 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import Postcard, { PostcardProps } from './Postcard';
-import { Panel, PanelColumn } from '../Panel';
 import * as testData from '../../utils/test-data';
 
 export default {
@@ -9,8 +8,7 @@ export default {
 	component: Postcard,
 } as Meta<typeof Postcard>;
 
-// eslint-disable-next-line prefer-destructuring
-const listingsCategoryMap = testData.listingsCategoryMap;
+const { listingsCategoryMap } = testData;
 
 const Template: StoryFn<typeof Postcard> = (args: PostcardProps) => {
 	return (
@@ -104,25 +102,14 @@ Default.args = {
 	listingsCategoryMap,
 };
 
-export const Video = Template.bind({});
-Video.args = {
-	data: testData.video,
+export const Sponsored = Template.bind({});
+Sponsored.args = {
+	data: { isDTN: true, ...testData.slide },
 	listingsCategoryMap,
 };
 
-export const TwoAcross: StoryFn<typeof Postcard> = (args) => {
-	return (
-		<Panel>
-			<PanelColumn size={6}>
-				<Postcard {...args} />
-			</PanelColumn>
-			<PanelColumn size={6}>
-				<Postcard {...args} />
-			</PanelColumn>
-		</Panel>
-	);
-};
-TwoAcross.args = {
-	data: testData.slide,
+export const Video = Template.bind({});
+Video.args = {
+	data: testData.video,
 	listingsCategoryMap,
 };

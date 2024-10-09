@@ -351,11 +351,40 @@ describe('Postcard', () => {
 		expect(hasCredits).toBeTruthy();
 	});
 
+	it('renders default data', () => {
+		render(
+			<Postcard
+				data={testData.slide}
+				listingsCategoryMap={listingsCategoryMap}
+				data-testid='test-postcard'
+			/>,
+		);
+		const postcard = screen.getByTestId('test-postcard');
+		const hasImage =
+			postcard
+				.querySelector('.img-cont .image')
+				?.getAttribute('src') ===
+			testData.slide.asset.thumbnail;
+		const hasTitle = postcard.textContent?.includes(
+			testData.slide.title,
+		);
+		const hasDescription = testData.slide.description ?
+			postcard.textContent?.includes(testData.slide?.description) : false;
+		const hasCredits =
+			testData.slide.credit ?
+			postcard.textContent?.includes(testData.slide.credit) : false;
+
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+		expect(hasDescription).toBeTruthy();
+		expect(hasCredits).toBeTruthy();
+	});
+
 	it('renders a sponsored postcard', () => {
 		render(
 			<Postcard
 				data={{
-					...testData.restaurant,
+					...testData.slide,
 					isDTN: true,
 				}}
 				listingsCategoryMap={listingsCategoryMap}
