@@ -157,6 +157,38 @@ Combo.args = {
 			type: 'secondary',
 		},
 	],
+	navLinks: [
+		{
+			link: {
+				url: '/',
+			},
+			title: 'Shortcut Link',
+		},
+		{
+			link: {
+				url: '/',
+			},
+			title: 'Shortcut Link',
+		},
+		{
+			link: {
+				url: '/',
+			},
+			title: 'Shortcut Link',
+		},
+		{
+			link: {
+				url: '/',
+			},
+			title: 'Shortcut Link',
+		},
+		{
+			link: {
+				url: '/',
+			},
+			title: 'Shortcut Link',
+		},
+	],
 	showSecondaryNav: true,
 	logoAsset: <DemoSvgWhite />,
 	logoLabel: 'Home',

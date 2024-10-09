@@ -20,6 +20,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 	function ComboNavbar(
 		{
 			navLists,
+			navLinks,
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
@@ -40,7 +41,6 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			searchLabelHidden = true,
 			searchPlaceholder = 'Search...',
 			className = '',
-			...otherProps
 		},
 		ref,
 	) {
@@ -88,7 +88,6 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 				<div
 					className={classes}
 					ref={ref}
-					{...otherProps}
 				>
 					<div className={styles.desktop}>
 						<div className={styles.logo}>

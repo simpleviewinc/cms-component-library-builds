@@ -8,10 +8,22 @@ import { SearchInputProps } from '../SearchInput';
 import { NavigationSearchProps } from '../NavigationSearch';
 import { MobileNavigationProps } from '../MobileNavigation';
 import { NavLogoProps } from '../NavLogo';
+import { LinkAsset } from '../Link';
 
 export enum NavigationVariants {
 	cascading = 'cascading',
 	combo = 'combo',
+}
+
+export type NavigationShortcutLink = {
+	/**
+	 * The URL to link to
+	 */
+	link: LinkAsset;
+	/**
+	 * The title to display
+	 */
+	title: string;
 }
 
 export type NavigationProps = {
@@ -121,6 +133,10 @@ export type ComboNavbarProps = {
 	 * An object with nav items and their descendants. `items` are structured by the `useBuildNavTree` hook
 	 */
 	navLists: NavListType[];
+	/**
+	 * Array of shortcut links to display on the desktop view
+	 */
+	navLinks?: NavigationShortcutLink[];
 	/**
 	 * Array of social media icons to render.
 	 */
