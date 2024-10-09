@@ -86,13 +86,7 @@ const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 			case 'restaurant':
 				return (
 					<ErrorBoundary name='Restaurant Postcard'>
-						<RestaurantPostcard
-							data={data}
-							heading={heading}
-							className={classes}
-							ref={ref}
-							{...otherProps}
-						/>
+						<RestaurantPostcard {...sharedProps} />
 					</ErrorBoundary>
 				);
 			case 'attraction':

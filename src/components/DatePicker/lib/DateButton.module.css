@@ -158,3 +158,27 @@
 	width: 62px;
 	height: 54px;
 }
+
+@container (min-width: 31.25em) {
+	:where(.date-button) {
+		width: 54px;
+		height: 54px;
+		font-size: var(--font-size-text-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+	}
+
+	:where(.date-button.selected.position-middle)::before {
+		width: 124px;
+		height: 54px;
+	}
+
+	:where(.date-button.selected.position-leading-edge)::before {
+		width: 62px;
+		height: 54px;
+	}
+
+	:where(.date-button.selected.position-trailing-edge)::before {
+		width: 62px;
+		height: 54px;
+	}
+}

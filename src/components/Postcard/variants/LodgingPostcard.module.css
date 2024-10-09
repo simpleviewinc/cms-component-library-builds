@@ -13,6 +13,12 @@
 	z-index: var(--layer-3);
 }
 
+:where(.postcard-lodging .region),
+:where(.postcard-lodging .subcat) {
+	color: var(--gray-600);
+	font-weight: var(--font-weight-medium);
+}
+
 @container (min-width: 35em) {
 	:where(.postcard-lodging .text-content .region) {
 		display: block;
@@ -27,7 +33,7 @@
 	:where(.postcard-lodging .region),
 	:where(.postcard-lodging .subcat) {
 		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-md);
-		line-height: var(--font-lineheight-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+		line-height: var(--font-lineheight-text-md);
 	}
 }

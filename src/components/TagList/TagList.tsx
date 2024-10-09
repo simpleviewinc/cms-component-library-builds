@@ -29,14 +29,16 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 		{ className = '', tags, itemsToShow = 2, ...props },
 		ref,
 	) {
-		const [popover, trigger] = usePopover<
+		const [popover, trigger, PopoverStyles] = usePopover<
 			HTMLUListElement,
 			HTMLElement
 		>({
-			position: 'bottom',
-			gap: 2,
-			alignment: 'start',
-			dismiss: 'auto',
+			placement: {
+				anchor: 'relative',
+				position: 'bottom',
+				alignment: 'start',
+				gap: 2,
+			},
 		});
 
 		const showableTags = tags.slice(0, itemsToShow);
@@ -85,6 +87,7 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 									popover.className,
 								].join(' ')}
 							>
+								<PopoverStyles />
 								{overflowTags.map((tag) => (
 									<li
 										key={tag.title}

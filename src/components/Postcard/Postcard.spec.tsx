@@ -379,11 +379,11 @@ describe('Postcard', () => {
 				heading={3}
 			/>,
 		);
-		const postcard = screen.getByTestId('test-postcard');
-		const titleIsH3 =
-			postcard.querySelector(`.${styles['postcard-title']}`)
-				?.tagName === 'H3';
 
+		const title = screen.getByText(testData.restaurant.title);
+		const titleIsH3 = title?.tagName === 'H3';
+
+		expect(title).toBeInTheDocument();
 		expect(titleIsH3).toBeTruthy();
 	});
 
