@@ -77,7 +77,11 @@ const CTAChildrenFooter = () => {
 	);
 };
 
-const CTAChildrenDesktop = () => {
+const CTAChildrenDesktop = ({
+	hideSearch = false,
+}: {
+	hideSearch?: boolean;
+}) => {
 	const [totalInLocalStorage, setTotalInLocalStorage] = useState(0);
 	const [localStorageItems] = useLocalStorage<FavoritesData>({
 		key: 'tripbuilder_tripItems',
@@ -114,7 +118,7 @@ const CTAChildrenDesktop = () => {
 				}}
 			/>
 			<FavoriteCounter numberOfFavorites={totalInLocalStorage} />
-			<NavigationSearch />
+			{!hideSearch && <NavigationSearch />}
 		</>
 	);
 };
@@ -196,5 +200,5 @@ Combo.args = {
 	socialMedia,
 	ctaChildrenMobileHeader: <CTAChildren />,
 	ctaChildrenMobileFooter: <CTAChildrenFooter />,
-	ctaChildrenDesktop: <CTAChildrenDesktop />,
+	ctaChildrenDesktop: <CTAChildrenDesktop hideSearch />,
 };

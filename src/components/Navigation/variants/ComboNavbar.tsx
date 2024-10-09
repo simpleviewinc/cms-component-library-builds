@@ -12,6 +12,7 @@ import NavMenuButton from '../../NavMenuButton';
 import SearchInput from '../../SearchInput';
 import ErrorBoundary from '../../ErrorBoundary';
 import styles from './ComboNavbar.module.css';
+import ComboNavigation from '../../ComboNavigation';
 
 /**
  * The Combo Navbar component displays a header with a combo navigation system
@@ -104,13 +105,86 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										styles['primary-wrapper']
 									}
 								>
-									{/* TODO: quicklinks */}
+									<nav
+										className={
+											styles['shortcut-links']
+										}
+									>
+										<ul>
+											{navLinks?.map(
+												(shortcut) => (
+													<li
+														key={`${shortcut.title}${shortcut.link.url}`}
+														className={
+															styles[
+																'shortcut-link'
+															]
+														}
+													>
+														<a
+															href={
+																shortcut
+																	.link
+																	.url
+															}
+															rel='noreferrer'
+															target='_blank'
+														>
+															{
+																shortcut.title
+															}
+														</a>
+													</li>
+												),
+											)}
+										</ul>
+									</nav>
 									<NavCallsToAction>
 										{ctaChildrenDesktop}
 									</NavCallsToAction>
+									<NavMenuButton
+										className={
+											styles['mobile-nav-menu']
+										}
+										menuOpen={mobileMenuOpen}
+										setMenuOpen={setMobileMenuOpen}
+										hideMenuText={navHideMenuText}
+										aria-label={navMenuAriaLabel}
+										openIcon={navMenuOpenIcon}
+										closeIcon={navMenuCloseIcon}
+									/>
 								</div>
 							)}
 						</div>
+						{mobileMenuOpen && (
+							<div
+								className={styles['desktop-nav-wrapper']}
+							>
+								<div
+									className={
+										styles['desktop-nav-body']
+									}
+								>
+									<SearchInput
+										className={
+											styles['search-input']
+										}
+										ref={searchInputRef}
+										label={searchLabel}
+										name={searchName}
+										placeholder={searchPlaceholder}
+										hint={searchHint}
+										labelHidden={searchLabelHidden}
+									/>
+									<ComboNavigation
+										navLists={navLists}
+										navOpen={mobileMenuOpen}
+										openIcon={navItemOpenIcon}
+										closeIcon={navItemCloseIcon}
+									/>
+								</div>
+							</div>
+						)}
 					</div>
 					<div className={styles['mobile-tablet']}>
 						<div className={styles['mobile-nav-header']}>

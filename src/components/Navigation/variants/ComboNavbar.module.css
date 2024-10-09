@@ -62,6 +62,11 @@
 	display: flex;
 }
 
+:where(.combo-navbar .mobile-logo :global(.link)) {
+	--logo-margin-inline-override: 24px;
+	--logo-margin-block-override: 20px;
+}
+
 :where(
 		.combo-navbar
 			.mobile-tablet
@@ -87,6 +92,7 @@
 
 :where(.combo-navbar .mobile-tablet :global(.nav-calls-to-action)) {
 	--nav-cta-padding-override: 0 18px 0 0;
+		flex-wrap: nowrap;
 }
 
 :where(.combo-navbar .mobile-tablet .search-input) {
@@ -130,6 +136,37 @@
 	);
 }
 
+:where(.combo-navbar .shortcut-links) {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+:where(.combo-navbar .shortcut-links ul) {
+	display: flex;
+	flex-flow: row wrap;
+	gap: 1.5rem;
+	justify-content: center;
+	align-items: center;
+	list-style-type: none;
+	padding: 0;
+	margin: 0;
+}
+
+:where(.combo-navbar .shortcut-links .shortcut-link a) {
+	color: var(--base-white);
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+	font-weight: var(--font-weight-medium);
+	border-radius: var(--radius-md);
+	text-decoration: none;
+}
+
+:where(.combo-navbar .shortcut-links .shortcut-link a):visited {
+	color: var(--base-white);
+}
+
 @container (min-width: 37.5em) {
 	:where(
 			.combo-navbar
@@ -153,7 +190,7 @@
 	:where(.combo-navbar) {
 		align-items: stretch;
 		flex-direction: row;
-		background-color: var(--nav-banner-bg-color, var(--brand-800));
+		background-color: var(--nav-banner-bg-color, var(--brand-600));
 		min-height: unset;
 		--nav-horizontal-spacing: var(
 			--nav-horizontal-spacing-override,
@@ -177,7 +214,8 @@
 	}
 
 	:where(.combo-navbar .desktop .logo :global(.link)) {
-		--logo-margin-override: 24px;
+		--logo-margin-inline-override: 40px;
+		--logo-margin-block-override: 28px;
 	}
 
 	:where(
@@ -251,6 +289,7 @@
 				:global(.nav-calls-to-action)
 		) {
 		--nav-cta-padding-override: 0 var(--space-5) 0 0;
+		flex-wrap: nowrap;
 	}
 
 	:where(
@@ -260,6 +299,7 @@
 		) {
 		--nav-search-space-bottom: 26px;
 		--nav-search-space-right: var(--space-5);
+		flex-wrap: nowrap;
 	}
 }
 
@@ -277,7 +317,8 @@
 	}
 
 	:where(.combo-navbar .desktop .logo :global(.link)) {
-		--logo-margin-override: 40px;
+		--logo-margin-inline-override: 40px;
+		--logo-margin-block-override: 28px;
 	}
 
 	:where(
@@ -301,6 +342,7 @@
 				.primary-wrapper
 				:global(.nav-calls-to-action)
 		) {
-		--nav-cta-padding-override: 0 var(--nav-horizontal-spacing) 0 0;
+		--nav-cta-padding-override: 0 var(--nav-horizontal-spacing) 0 1.5rem;
+		flex-wrap: nowrap;
 	}
 }
