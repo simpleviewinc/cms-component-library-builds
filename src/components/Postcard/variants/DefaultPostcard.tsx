@@ -12,15 +12,28 @@ export type DefaultPostcardProps = SVComponent &
 	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const DefaultPostcard = forwardRef<HTMLDivElement, DefaultPostcardProps>(
-	function DefaultPostcard(
-		{ data, heading = 2, hidePhotoCredit, hidePhotoCreditIcon, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['postcard-default', data.isDTN ? 'dtn' : '', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const DefaultPostcard = forwardRef<
+	HTMLDivElement,
+	DefaultPostcardProps
+>(function DefaultPostcard(
+	{
+		data,
+		heading = 2,
+		hidePhotoCredit,
+		hidePhotoCreditIcon,
+		className = '',
+		...otherProps
+	},
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'postcard-default',
+			data.isDTN ? 'dtn' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
 	return (
 		<PostcardLayout
@@ -48,7 +61,6 @@ const DefaultPostcard = forwardRef<HTMLDivElement, DefaultPostcardProps>(
 			</div>
 		</PostcardLayout>
 	);
-	},
-);
+});
 
 export default DefaultPostcard;

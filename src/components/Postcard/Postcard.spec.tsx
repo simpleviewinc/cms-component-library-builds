@@ -368,11 +368,14 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.slide.title,
 		);
-		const hasDescription = testData.slide.description ?
-			postcard.textContent?.includes(testData.slide?.description) : false;
-		const hasCredits =
-			testData.slide.credit ?
-			postcard.textContent?.includes(testData.slide.credit) : false;
+		const hasDescription = testData.slide.description
+			? postcard.textContent?.includes(
+					testData.slide?.description,
+			  )
+			: false;
+		const hasCredits = testData.slide.credit
+			? postcard.textContent?.includes(testData.slide.credit)
+			: false;
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
