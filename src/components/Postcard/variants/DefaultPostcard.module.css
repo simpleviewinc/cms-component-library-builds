@@ -1,4 +1,4 @@
-:where(.postcard-default :global(.play-button)) {
+:where(.postcard-default :global(.lightbox-button)) {
 	transform: scale(0.635); /* will be 50px (medium sized) */
 }
 
@@ -15,7 +15,7 @@
 		--line-clamp-max-line-override: 4;
 	}
 
-	:where(.postcard-default :global(.play-button)) {
+	:where(.postcard-default :global(.lightbox-button)) {
 		transform: scale(1); /* will be 80px (large sized) */
 	}
 }
