@@ -22,7 +22,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 	function ComboNavbar(
 		{
 			navLists,
-			navLinks,
+			shortcutLinks,
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
@@ -48,8 +48,14 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 	) {
 		const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 		const [shortcutLinksVisible, setShortcutLinksVisible] =
-			useState(navLinks?.length || 0);
-		const shortcutLinksRef = React.useRef<HTMLElement>(null);
+			useState(shortcutLinks?.length || 0);
+		const shortcutLinksRef = React.useRef<HTMLDivElement>(null);
+		const [headerHeight, setHeaderHeight] = useState(0);
+		const headerRef = React.useRef<HTMLDivElement>(null);
+		React.useImperativeHandle(
+			ref,
+			() => headerRef.current as HTMLDivElement,
+		);
 		const classes = getClasses({
 			classes: [
 				'combo-navbar',
@@ -99,17 +105,17 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 
 		const handleResize = React.useCallback(
 			(root: HTMLElement) => {
-				setShortcutLinksVisible(navLinks?.length || 0);
+				setShortcutLinksVisible(shortcutLinks?.length || 0);
 				requestAnimationFrame(() => {
 					checkOverflow(root);
 				});
 			},
-			[navLinks?.length, checkOverflow],
+			[shortcutLinks?.length, checkOverflow],
 		);
 
 		React.useEffect(() => {
 			const { current } = shortcutLinksRef;
-			if (!current || !navLinks?.length) return () => {};
+			if (!current || !shortcutLinks?.length) return () => {};
 
 			const debounceResize = debounce(
 				() => handleResize(current),
@@ -129,13 +135,38 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 					window.removeEventListener(event, debounceResize);
 				});
 			};
-		}, [shortcutLinksRef, handleResize, navLinks?.length]);
+		}, [shortcutLinksRef, handleResize, shortcutLinks?.length]);
+
+		React.useEffect(() => {
+			const { current } = headerRef;
+			if (!current) return () => {};
+			setHeaderHeight(current.clientHeight);
+
+			['resize', 'orientationchange'].forEach((event) => {
+				window.addEventListener(event, () => {
+					setHeaderHeight(current.clientHeight);
+				});
+			});
+
+			return () => {
+				['resize', 'orientationchange'].forEach((event) => {
+					window.removeEventListener(event, () => {
+						setHeaderHeight(current.clientHeight);
+					});
+				});
+			};
+		}, [headerRef]);
 
 		return (
 			<ErrorBoundary name='Combo Navbar'>
 				<div
 					className={classes}
-					ref={ref}
+					ref={headerRef}
+					style={
+						{
+							'--header-height': `${headerHeight}px`,
+						} as React.CSSProperties
+					}
 				>
 					<div className={styles.desktop}>
 						<div className={styles.logo}>
@@ -159,7 +190,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										ref={shortcutLinksRef}
 									>
 										<ul>
-											{navLinks?.map(
+											{shortcutLinks?.map(
 												(shortcut, index) => {
 													if (
 														index >=
@@ -215,11 +246,23 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 						</div>
 						{mobileMenuOpen && (
 							<div
-								className={styles['mobile-nav-wrapper']}
+								className={styles['combo-menu-wrapper']}
 							>
 								<div
 									className={
 										styles['desktop-nav-body']
+									}
+								>
+									<ComboNavigation
+										navLists={navLists}
+										navOpen={mobileMenuOpen}
+										openIcon={navItemOpenIcon}
+										closeIcon={navItemCloseIcon}
+									/>
+								</div>
+								<div
+									className={
+										styles['desktop-nav-search']
 									}
 								>
 									<SearchInput
@@ -232,12 +275,6 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										placeholder={searchPlaceholder}
 										hint={searchHint}
 										labelHidden={searchLabelHidden}
-									/>
-									<ComboNavigation
-										navLists={navLists}
-										navOpen={mobileMenuOpen}
-										openIcon={navItemOpenIcon}
-										closeIcon={navItemCloseIcon}
 									/>
 								</div>
 							</div>

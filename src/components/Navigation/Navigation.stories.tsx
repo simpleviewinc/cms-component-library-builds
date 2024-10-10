@@ -161,7 +161,7 @@ Combo.args = {
 			type: 'secondary',
 		},
 	],
-	navLinks: [
+	shortcutLinks: [
 		{
 			link: {
 				url: '/',

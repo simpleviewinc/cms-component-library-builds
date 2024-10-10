@@ -136,7 +136,7 @@ export type ComboNavbarProps = {
 	/**
 	 * Array of shortcut links to display on the desktop view
 	 */
-	navLinks?: NavigationShortcutLink[];
+	shortcutLinks?: NavigationShortcutLink[];
 	/**
 	 * Array of social media icons to render.
 	 */

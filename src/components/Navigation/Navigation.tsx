@@ -131,7 +131,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 				case NavigationVariants.combo:
 					// eslint-disable-next-line no-case-declarations
 					const {
-						navLinks,
+						shortcutLinks,
 						navMenuAriaLabel,
 						navMenuCloseIcon,
 						navHideMenuText,
@@ -149,7 +149,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							logoLabel={logoLabel}
 							logoAsset={logoAsset}
 							navLists={navLists}
-							navLinks={navLinks}
+							shortcutLinks={shortcutLinks}
 							socialMedia={socialMedia}
 							ctaChildrenMobileHeader={
 								ctaChildrenMobileHeader

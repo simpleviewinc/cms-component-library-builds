@@ -158,6 +158,56 @@
 	color: var(--base-white);
 }
 
+:where(.combo-navbar .desktop .combo-menu-wrapper) {
+	position: absolute;
+	top: var(--header-height, 0);
+	left: 0;
+	right: 0;
+	bottom: 0;
+	overflow: auto;
+	display: grid;
+	grid-template:
+		'nav search' 249fr
+		'nav social' 249fr
+		'nav ctas' 910fr / 767fr 505fr;
+}
+
+:where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-body) {
+	grid-area: nav;
+	overflow-y: auto;
+}
+
+:where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-search) {
+	grid-area: search;
+	background-color: var(
+		--desktop-nav-menu-bg-color,
+		var(--brand-500)
+	);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+:where(
+		.combo-navbar
+			.desktop
+			.combo-menu-wrapper
+			.desktop-nav-search
+			:global(.search-input)
+	) {
+	width: 100%;
+	padding-inline: 5rem;
+	padding-block: 2.5rem;
+}
+
+:where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-social) {
+	grid-area: social;
+}
+
+:where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-ctas) {
+	grid-area: ctas;
+}
+
 @container (min-width: 37.5em) {
 	:where(
 			.combo-navbar .mobile-tablet .socials:global(.social-icons)
