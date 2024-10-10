@@ -56,13 +56,21 @@
 	justify-content: space-between;
 }
 
+:where(.combo-navbar .mobile-tablet .mobile-nav-callouts) {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+	grid-template-rows: 1fr;
+	aspect-ratio: 390/300;
+	overflow: hidden;
+}
+
 :where(.combo-navbar .mobile-tablet .mobile-logo) {
 	display: flex;
 }
 
 :where(.combo-navbar .mobile-logo :global(.link)) {
 	--logo-margin-inline-override: 24px;
-	--logo-margin-block-override: 20px;
+	--logo-margin-block-override: 28.345px;
 }
 
 :where(
@@ -169,7 +177,7 @@
 	grid-template:
 		'nav search' 249fr
 		'nav social' 249fr
-		'nav ctas' 910fr / 767fr 505fr;
+		'nav callouts' 910fr / 767fr 505fr;
 }
 
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-body) {
@@ -181,7 +189,7 @@
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-search) {
 	grid-area: search;
 	background-color: var(
-		--desktop-nav-menu-bg-color,
+		--desktop-nav-search-bg-color,
 		var(--brand-500)
 	);
 	display: flex;
@@ -203,10 +211,39 @@
 
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-social) {
 	grid-area: social;
+	background-color: var(
+		--desktop-nav-social-bg-color,
+		var(--brand-600)
+	);
+	display: flex;
+	justify-content: center;
+	align-items: center;
 }
 
-:where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-ctas) {
-	grid-area: ctas;
+:where(
+		.combo-navbar
+			.desktop
+			.combo-menu-wrapper
+			.desktop-nav-social
+			.social-title
+	) {
+	color: var(--base-white);
+	font-size: var(--font-size-display-xs);
+	line-height: var(--font-lineheight-display-xs);
+	letter-spacing: var(--font-letterspacing-display-xs);
+	font-weight: var(--font-weight-semibold);
+	padding-inline-start: 1.5rem;
+	padding-inline-end: 0.375rem;
+}
+
+:where(
+		.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-callouts
+	) {
+	grid-area: callouts;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+	grid-template-rows: 1fr;
+	overflow: hidden;
 }
 
 @container (min-width: 37.5em) {
@@ -223,6 +260,10 @@
 
 	:where(.combo-navbar :global(.hide-on-mobile)) {
 		display: unset;
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-callouts) {
+		aspect-ratio: 1.75/1;
 	}
 }
 
@@ -255,7 +296,7 @@
 
 	:where(.combo-navbar .desktop .logo :global(.link)) {
 		--logo-margin-inline-override: 40px;
-		--logo-margin-block-override: 28px;
+		--logo-margin-block-override: 38.555px;
 	}
 
 	:where(.combo-navbar .desktop .logo :global(.link):focus-visible) {
@@ -357,7 +398,7 @@
 
 	:where(.combo-navbar .desktop .logo :global(.link)) {
 		--logo-margin-inline-override: 40px;
-		--logo-margin-block-override: 28px;
+		--logo-margin-block-override: 36.345px;
 	}
 
 	:where(

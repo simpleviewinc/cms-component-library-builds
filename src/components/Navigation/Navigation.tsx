@@ -39,7 +39,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
-			ctaChildrenDesktop,
+			headerWidgetsDesktop,
 			searchInputRef,
 			className = '',
 			headerAttributesExtra,
@@ -103,7 +103,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							ctaChildrenMobileFooter={
 								ctaChildrenMobileFooter
 							}
-							ctaChildrenDesktop={ctaChildrenDesktop}
+							headerWidgetsDesktop={headerWidgetsDesktop}
 							mobileNavMenuAriaLabel={
 								mobileNavMenuAriaLabel
 							}
@@ -136,6 +136,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 						navMenuCloseIcon,
 						navHideMenuText,
 						navMenuOpenIcon,
+						menuCallouts,
 						searchLabel = 'Search',
 						searchName = 'mobile-nav-search',
 						searchHint,
@@ -157,11 +158,12 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							ctaChildrenMobileFooter={
 								ctaChildrenMobileFooter
 							}
-							ctaChildrenDesktop={ctaChildrenDesktop}
+							headerWidgetsDesktop={headerWidgetsDesktop}
 							navMenuAriaLabel={navMenuAriaLabel}
 							navMenuCloseIcon={navMenuCloseIcon}
 							navHideMenuText={navHideMenuText}
 							navMenuOpenIcon={navMenuOpenIcon}
+							menuCallouts={menuCallouts}
 							searchInputRef={searchInputRef}
 							searchLabel={searchLabel}
 							searchName={searchName}
@@ -181,7 +183,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
-			ctaChildrenDesktop,
+			headerWidgetsDesktop,
 			logoAsset,
 			logoLabel,
 			logoLink,

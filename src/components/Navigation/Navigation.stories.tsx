@@ -17,6 +17,8 @@ import Link from '../Link';
 import { socialMedia, weather } from '../../utils/test-data';
 import { useLocalStorage } from '../../hooks';
 import { FavoritesData } from '../FavoriteButton';
+import NavigationCallout from '../NavigationCallout';
+import Icon from '../Icon';
 
 export default {
 	title: 'Widgets/Navigation',
@@ -77,7 +79,7 @@ const CTAChildrenFooter = () => {
 	);
 };
 
-const CTAChildrenDesktop = ({
+const HeaderWidgetsDesktop = ({
 	hideSearch = false,
 }: {
 	hideSearch?: boolean;
@@ -123,6 +125,91 @@ const CTAChildrenDesktop = ({
 	);
 };
 
+const MenuCallouts = () => {
+	return (
+		<>
+			<NavigationCallout
+				heading={3}
+				title='Subscribe To Our Newsletter'
+				image={{
+					id: 'image-id',
+					sources: [
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							minScreenWidth: '400px',
+						},
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							minScreenWidth: '600px',
+						},
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							minScreenWidth: '900px',
+						},
+					],
+					defaultSource: {
+						imageUrl:
+							'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					},
+				}}
+				buttonLabel='Button label'
+				buttonUrl='https://simpleviewinc.com'
+				icon={
+					<Icon
+						name='cactus'
+						appearance='solid'
+						widthType='inherit'
+						iconSize='custom'
+						style={{ fontSize: '5rem', color: 'white' }}
+					/>
+				}
+			/>
+			<NavigationCallout
+				heading={3}
+				title='Request Our Free Visitors Guide'
+				image={{
+					id: 'image-id',
+					sources: [
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							minScreenWidth: '400px',
+						},
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							minScreenWidth: '600px',
+						},
+						{
+							imageUrl:
+								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							minScreenWidth: '900px',
+						},
+					],
+					defaultSource: {
+						imageUrl:
+							'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+					},
+				}}
+				buttonLabel='Button label'
+				buttonUrl='https://simpleviewinc.com'
+				icon={
+					<Icon
+						name='plate-wheat'
+						appearance='solid'
+						widthType='inherit'
+						iconSize='custom'
+						style={{ fontSize: '5rem', color: 'white' }}
+					/>
+				}
+			/>
+		</>
+	);
+};
+
 export const Cascading = Template.bind({});
 Cascading.parameters = {
 	layout: 'fullscreen',
@@ -144,7 +231,7 @@ Cascading.args = {
 	socialMedia,
 	ctaChildrenMobileHeader: <CTAChildren />,
 	ctaChildrenMobileFooter: <CTAChildrenFooter />,
-	ctaChildrenDesktop: <CTAChildrenDesktop />,
+	headerWidgetsDesktop: <HeaderWidgetsDesktop />,
 };
 
 export const Combo = Template.bind({});
@@ -200,5 +287,6 @@ Combo.args = {
 	socialMedia,
 	ctaChildrenMobileHeader: <CTAChildren />,
 	ctaChildrenMobileFooter: <CTAChildrenFooter />,
-	ctaChildrenDesktop: <CTAChildrenDesktop hideSearch />,
+	headerWidgetsDesktop: <HeaderWidgetsDesktop hideSearch />,
+	menuCallouts: <MenuCallouts />,
 };

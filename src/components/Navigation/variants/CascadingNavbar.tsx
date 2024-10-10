@@ -31,7 +31,7 @@ const CascadingNavbar = forwardRef<
 		socialMedia,
 		ctaChildrenMobileHeader,
 		ctaChildrenMobileFooter,
-		ctaChildrenDesktop,
+		headerWidgetsDesktop,
 		searchInputRef,
 		logoAsset,
 		logoLink,
@@ -119,7 +119,7 @@ const CascadingNavbar = forwardRef<
 									}
 								/>
 								<NavCallsToAction>
-									{ctaChildrenDesktop}
+									{headerWidgetsDesktop}
 								</NavCallsToAction>
 							</div>
 						)}

@@ -26,7 +26,8 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
-			ctaChildrenDesktop,
+			menuCallouts,
+			headerWidgetsDesktop,
 			searchInputRef,
 			logoAsset,
 			logoLink,
@@ -75,7 +76,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			}
 		});
 
-		const SocialsContainer = (
+		const MobileSocialsContainer = (
 			<SocialIconContainer className={styles.socials}>
 				{socialMedia?.map((icon) => (
 					<li
@@ -92,6 +93,30 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 					</li>
 				))}
 			</SocialIconContainer>
+		);
+
+		const DesktopSocialsContainer = (
+			<>
+				<span className={styles['social-title']}>
+					Follow&nbsp;Us
+				</span>
+				<SocialIconContainer className={styles.socials}>
+					{socialMedia?.map((icon) => (
+						<li
+							key={icon.social_network}
+							className={styles.social}
+						>
+							<SocialIcon
+								socialName={
+									icon.social_network as keyof typeof SocialTypes
+								}
+								sizeVariant='md'
+								link={icon.link}
+							/>
+						</li>
+					))}
+				</SocialIconContainer>
+			</>
 		);
 
 		const checkOverflow = React.useCallback((root: HTMLElement) => {
@@ -228,7 +253,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										</ul>
 									</nav>
 									<NavCallsToAction>
-										{ctaChildrenDesktop}
+										{headerWidgetsDesktop}
 									</NavCallsToAction>
 									<NavMenuButton
 										className={
@@ -277,6 +302,24 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										labelHidden={searchLabelHidden}
 									/>
 								</div>
+								<div
+									className={
+										styles['desktop-nav-social']
+									}
+								>
+									{DesktopSocialsContainer}
+								</div>
+								{!!menuCallouts && (
+									<div
+										className={
+											styles[
+												'desktop-nav-callouts'
+											]
+										}
+									>
+										{menuCallouts}
+									</div>
+								)}
 							</div>
 						)}
 					</div>
@@ -338,12 +381,27 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										styles['mobile-nav-footer']
 									}
 								>
-									{SocialsContainer}
-									<div
-										className={styles['mobile-cta']}
-									>
-										{ctaChildrenMobileFooter}
-									</div>
+									{MobileSocialsContainer}
+									{!!menuCallouts && (
+										<div
+											className={
+												styles[
+													'mobile-nav-callouts'
+												]
+											}
+										>
+											{menuCallouts}
+										</div>
+									)}
+									{!!ctaChildrenMobileFooter && (
+										<div
+											className={
+												styles['mobile-cta']
+											}
+										>
+											{ctaChildrenMobileFooter}
+										</div>
+									)}
 								</div>
 							</div>
 						)}

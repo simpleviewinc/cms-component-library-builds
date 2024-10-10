@@ -24,7 +24,7 @@ export type NavigationShortcutLink = {
 	 * The title to display
 	 */
 	title: string;
-}
+};
 
 export type NavigationProps = {
 	/**
@@ -67,9 +67,9 @@ export type CascadingNavbarProps = {
 	 */
 	ctaChildrenMobileFooter?: React.ReactNode;
 	/**
-	 * CTA buttons to render in navbar for desktop view.
+	 * Header widgets to render in navbar for desktop view.
 	 */
-	ctaChildrenDesktop?: React.ReactNode;
+	headerWidgetsDesktop?: React.ReactNode;
 	/**
 	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
 	 */
@@ -150,9 +150,13 @@ export type ComboNavbarProps = {
 	 */
 	ctaChildrenMobileFooter?: React.ReactNode;
 	/**
-	 * CTA buttons to render in navbar for desktop view.
+	 * Header widgets to render in navbar for desktop view.
 	 */
-	ctaChildrenDesktop?: React.ReactNode;
+	headerWidgetsDesktop?: React.ReactNode;
+	/**
+	 * Calls to action buttons to render in menu for desktop view.
+	 */
+	menuCallouts?: React.ReactNode;
 	/**
 	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
 	 */
