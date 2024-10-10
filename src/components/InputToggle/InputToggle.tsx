@@ -79,9 +79,9 @@ const InputToggle = forwardRef<HTMLInputElement, InputToggleProps>(
 							role='switch'
 							id={toggleId}
 							className={styles['toggle-root']}
-							checked={toggleState}
+							defaultChecked={toggleState}
 							aria-checked={toggleState}
-							onChange={handleToggle}
+							onClick={handleToggle}
 							onKeyDown={(event) => {
 								if (
 									event.key === 'Enter' ||
