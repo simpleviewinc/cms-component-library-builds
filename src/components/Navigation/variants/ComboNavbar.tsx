@@ -47,7 +47,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 		},
 		ref,
 	) {
-		const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+		const [menuOpen, setMenuOpen] = useState(false);
 		const [shortcutLinksVisible, setShortcutLinksVisible] =
 			useState(shortcutLinks?.length || 0);
 		const shortcutLinksRef = React.useRef<HTMLDivElement>(null);
@@ -57,10 +57,12 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			ref,
 			() => headerRef.current as HTMLDivElement,
 		);
+		const menuBtnRef = React.useRef<HTMLButtonElement>(null);
+
 		const classes = getClasses({
 			classes: [
 				'combo-navbar',
-				mobileMenuOpen ? 'open' : 'closed',
+				menuOpen ? 'open' : 'closed',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -182,6 +184,30 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			};
 		}, [headerRef]);
 
+		const handleEscape = React.useCallback(
+			(event: KeyboardEvent) => {
+				if (event.key === 'Escape' || event.key === 'ArrowUp') {
+					setMenuOpen(false);
+					const { current } = menuBtnRef;
+					if (current) {
+						requestAnimationFrame(() => {
+							current.focus();
+						});
+					}
+				}
+			},
+			[menuBtnRef],
+		);
+
+		React.useEffect(() => {
+			if (menuOpen && typeof window !== 'undefined') {
+				window.addEventListener('keydown', handleEscape);
+				return () =>
+					window.removeEventListener('keydown', handleEscape);
+			}
+			return () => {};
+		}, [menuOpen, handleEscape]);
+
 		return (
 			<ErrorBoundary name='Combo Navbar'>
 				<div
@@ -256,11 +282,17 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										{headerWidgetsDesktop}
 									</NavCallsToAction>
 									<NavMenuButton
+										ref={menuBtnRef}
 										className={
 											styles['mobile-nav-menu']
 										}
-										menuOpen={mobileMenuOpen}
-										setMenuOpen={setMobileMenuOpen}
+										onKeyDown={(e) => {
+											if (e.key === 'ArrowDown') {
+												setMenuOpen(true);
+											}
+										}}
+										menuOpen={menuOpen}
+										setMenuOpen={setMenuOpen}
 										hideMenuText={navHideMenuText}
 										aria-label={navMenuAriaLabel}
 										openIcon={navMenuOpenIcon}
@@ -269,7 +301,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 								</div>
 							)}
 						</div>
-						{mobileMenuOpen && (
+						{menuOpen && (
 							<div
 								className={styles['combo-menu-wrapper']}
 							>
@@ -280,7 +312,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 								>
 									<ComboNavigation
 										navLists={navLists}
-										navOpen={mobileMenuOpen}
+										navOpen={menuOpen}
 										openIcon={navItemOpenIcon}
 										closeIcon={navItemCloseIcon}
 									/>
@@ -340,8 +372,8 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 									className={
 										styles['mobile-nav-menu']
 									}
-									menuOpen={mobileMenuOpen}
-									setMenuOpen={setMobileMenuOpen}
+									menuOpen={menuOpen}
+									setMenuOpen={setMenuOpen}
 									hideMenuText={navHideMenuText}
 									aria-label={navMenuAriaLabel}
 									openIcon={navMenuOpenIcon}
@@ -349,7 +381,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 								/>
 							</div>
 						</div>
-						{mobileMenuOpen && (
+						{menuOpen && (
 							<div
 								className={styles['mobile-nav-wrapper']}
 							>
@@ -371,7 +403,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 									/>
 									<MobileNavigation
 										navLists={navLists}
-										navOpen={mobileMenuOpen}
+										navOpen={menuOpen}
 										openIcon={navItemOpenIcon}
 										closeIcon={navItemCloseIcon}
 									/>
