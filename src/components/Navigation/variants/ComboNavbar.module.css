@@ -175,6 +175,7 @@
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-body) {
 	grid-area: nav;
 	overflow-y: auto;
+	background-color: var(--base-white);
 }
 
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-search) {
