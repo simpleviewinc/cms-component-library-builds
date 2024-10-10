@@ -6,6 +6,10 @@
 	--line-clamp-max-line-override: none;
 }
 
+:where(.postcard-default .description) {
+	color: var(--gray-600);
+}
+
 @container (min-width: 35em) {
 	:where(.postcard-default:not(.dtn)) {
 		--line-clamp-max-line-override: 4;
