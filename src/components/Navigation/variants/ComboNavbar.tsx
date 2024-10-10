@@ -12,8 +12,8 @@ import SocialIcon from '../../SocialIcon';
 import NavMenuButton from '../../NavMenuButton';
 import SearchInput from '../../SearchInput';
 import ErrorBoundary from '../../ErrorBoundary';
-import styles from './ComboNavbar.module.css';
 import ComboNavigation from '../../ComboNavigation';
+import styles from './ComboNavbar.module.css';
 
 /**
  * The Combo Navbar component displays a header with a combo navigation system
