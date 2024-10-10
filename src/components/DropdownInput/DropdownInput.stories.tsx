@@ -19,7 +19,15 @@ const Template: StoryFn<typeof DropdownInput> = (
 			}}
 		>
 			{/* eslint-disable-next-line no-console */}
-			<DropdownInput onChange={e => {console.log('Updated onChange value:',  e.target.value);}} {...args} />
+			<DropdownInput
+				onChange={(e) => {
+					console.log(
+						'Updated onChange value:',
+						e.target.value,
+					);
+				}}
+				{...args}
+			/>
 		</div>
 	);
 };
