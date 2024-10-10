@@ -63,37 +63,27 @@ Standard.argTypes = {
 	},
 };
 
-type LEOFilterBase<
-	UIControl = unknown,
-	ControlProps = unknown,
-	DataType = unknown,
-> = ControlProps & {
-	uiControl: UIControl;
-	title?: string;
-	value?: DataType;
+type LEOFilterToggle = Omit<
+	InputToggleProps,
+	'defaultValue' | 'onChange' | 'defaultChecked'
+> & {
+	defaultValue?: boolean;
 	onChange?: (
-		value: DataType,
-	) => void | React.Dispatch<React.SetStateAction<DataType>>;
+		value: boolean,
+	) => void | React.Dispatch<React.SetStateAction<boolean>>;
 };
 
-type LEOFilterToggle = LEOFilterBase<
-	'toggle',
-	Omit<InputToggleProps, 'value' | 'onChange' | 'defaultChecked'>,
-	boolean
->;
-
 const FunctionalTemplate: StoryFn<LEOFilterToggle> = ({
-	uiControl: _uiControl,
 	title: _title,
-	value,
+	defaultValue,
 	onChange,
 	...otherProps
 }: LEOFilterToggle) => {
 	const props = { ...otherProps } as Omit<
 		LEOFilterToggle,
-		'uiControl' | 'title' | 'value' | 'onChange'
+		'title' | 'defaultValue' | 'onChange'
 	>;
-	const val = value as LEOFilterToggle['value'];
+	const val = defaultValue as LEOFilterToggle['defaultValue'];
 	const handler = onChange as LEOFilterToggle['onChange'];
 
 	return (
@@ -113,9 +103,7 @@ const FunctionalTemplate: StoryFn<LEOFilterToggle> = ({
 };
 export const LEOFunction = FunctionalTemplate.bind({});
 LEOFunction.args = {
-	uiControl: 'toggle',
-	title: 'Toggle',
 	label: 'LEO Toggle',
 	name: 'toggle',
-	value: false,
+	defaultValue: false,
 };
