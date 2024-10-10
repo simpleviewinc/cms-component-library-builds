@@ -1,4 +1,5 @@
 import React, { forwardRef, useState } from 'react';
+import { debounce } from 'lodash';
 import { getClasses } from '../../../lib/componentLib';
 import { NavListType } from '../../../types/navigation/NavigationType';
 import { ComboNavbarProps } from '../navigation-types';
@@ -46,6 +47,9 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 		ref,
 	) {
 		const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+		const [shortcutLinksVisible, setShortcutLinksVisible] =
+			useState(navLinks?.length || 0);
+		const shortcutLinksRef = React.useRef<HTMLElement>(null);
 		const classes = getClasses({
 			classes: [
 				'combo-navbar',
@@ -84,6 +88,49 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			</SocialIconContainer>
 		);
 
+		const checkOverflow = React.useCallback((root: HTMLElement) => {
+			if (root.scrollWidth > root.clientWidth) {
+				setShortcutLinksVisible((prev) => (prev || 1) - 1);
+				requestAnimationFrame(() => {
+					checkOverflow(root);
+				});
+			}
+		}, []);
+
+		const handleResize = React.useCallback(
+			(root: HTMLElement) => {
+				setShortcutLinksVisible(navLinks?.length || 0);
+				requestAnimationFrame(() => {
+					checkOverflow(root);
+				});
+			},
+			[navLinks?.length, checkOverflow],
+		);
+
+		React.useEffect(() => {
+			const { current } = shortcutLinksRef;
+			if (!current || !navLinks?.length) return () => {};
+
+			const debounceResize = debounce(
+				() => handleResize(current),
+				100,
+			);
+
+			setTimeout(() => {
+				debounceResize();
+			}, 1);
+
+			['resize', 'orientationchange'].forEach((event) => {
+				window.addEventListener(event, debounceResize);
+			});
+
+			return () => {
+				['resize', 'orientationchange'].forEach((event) => {
+					window.removeEventListener(event, debounceResize);
+				});
+			};
+		}, [shortcutLinksRef, handleResize, navLinks?.length]);
+
 		return (
 			<ErrorBoundary name='Combo Navbar'>
 				<div
@@ -109,33 +156,43 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										className={
 											styles['shortcut-links']
 										}
+										ref={shortcutLinksRef}
 									>
 										<ul>
 											{navLinks?.map(
-												(shortcut) => (
-													<li
-														key={`${shortcut.title}${shortcut.link.url}`}
-														className={
-															styles[
-																'shortcut-link'
-															]
-														}
-													>
-														<a
-															href={
-																shortcut
-																	.link
-																	.url
+												(shortcut, index) => {
+													if (
+														index >=
+														shortcutLinksVisible
+													) {
+														return null;
+													}
+
+													return (
+														<li
+															key={`${shortcut.title}${shortcut.link.url}`}
+															className={
+																styles[
+																	'shortcut-link'
+																]
 															}
-															rel='noreferrer'
-															target='_blank'
 														>
-															{
-																shortcut.title
-															}
-														</a>
-													</li>
-												),
+															<a
+																href={
+																	shortcut
+																		.link
+																		.url
+																}
+																rel='noreferrer'
+																target='_blank'
+															>
+																{
+																	shortcut.title
+																}
+															</a>
+														</li>
+													);
+												},
 											)}
 										</ul>
 									</nav>
@@ -158,7 +215,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 						</div>
 						{mobileMenuOpen && (
 							<div
-								className={styles['desktop-nav-wrapper']}
+								className={styles['mobile-nav-wrapper']}
 							>
 								<div
 									className={

@@ -166,31 +166,31 @@ Combo.args = {
 			link: {
 				url: '/',
 			},
-			title: 'Shortcut Link',
+			title: 'Shortcut 1',
 		},
 		{
 			link: {
 				url: '/',
 			},
-			title: 'Shortcut Link',
+			title: 'Shortcut 2',
 		},
 		{
 			link: {
 				url: '/',
 			},
-			title: 'Shortcut Link',
+			title: 'Shortcut 3',
 		},
 		{
 			link: {
 				url: '/',
 			},
-			title: 'Shortcut Link',
+			title: 'Shortcut 4',
 		},
 		{
 			link: {
 				url: '/',
 			},
-			title: 'Shortcut Link',
+			title: 'Shortcut 5',
 		},
 	],
 	showSecondaryNav: true,
