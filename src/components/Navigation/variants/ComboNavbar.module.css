@@ -288,19 +288,39 @@
 			'footer callouts' auto / minmax(auto, 534px) minmax(300px, 1fr);
 	}
 
-	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-search) {
+	:where(
+			.combo-navbar
+				.mobile-tablet
+				.mobile-nav-wrapper
+				.mobile-nav-search
+		) {
 		grid-area: search;
 	}
 
-	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-body) {
+	:where(
+			.combo-navbar
+				.mobile-tablet
+				.mobile-nav-wrapper
+				.mobile-nav-body
+		) {
 		grid-area: nav;
 	}
 
-	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-callouts) {
+	:where(
+			.combo-navbar
+				.mobile-tablet
+				.mobile-nav-wrapper
+				.mobile-nav-callouts
+		) {
 		grid-area: callouts;
 	}
 
-	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-footer) {
+	:where(
+			.combo-navbar
+				.mobile-tablet
+				.mobile-nav-wrapper
+				.mobile-nav-footer
+		) {
 		grid-area: footer;
 	}
 }
