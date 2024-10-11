@@ -68,11 +68,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 			cssModules: [styles],
 		});
 		let primaryNav: NavListType | undefined;
-		// let secondaryNav: NavListType | undefined;
 		navLists.forEach((list) => {
-			// if (list.type === 'secondary') {
-			// 	secondaryNav = list;
-			// }
 			if (list.type === 'primary' || list.type === undefined) {
 				primaryNav = list;
 			}
