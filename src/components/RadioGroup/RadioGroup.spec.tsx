@@ -59,7 +59,7 @@ describe('RadioGroup', () => {
 		render(
 			<RadioGroup
 				groupName={name}
-				defaultValue={defaultValue}
+				defaultSelectionValue={defaultValue}
 				data-testid='radio-button'
 			>
 				<RadioButton
