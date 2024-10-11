@@ -58,6 +58,7 @@
 
 :where(.combo-navbar .mobile-tablet .mobile-nav-callouts) {
 	display: grid;
+	gap: 0.25rem;
 	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 	grid-template-rows: 1fr;
 	aspect-ratio: 390/300;
@@ -245,6 +246,7 @@
 	) {
 	grid-area: callouts;
 	display: grid;
+	gap: 0.25rem;
 	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
 	grid-template-rows: 1fr;
 	overflow: hidden;
@@ -274,18 +276,13 @@
 		display: none;
 	}
 
-	:where(.combo-navbar .mobile-tablet .tablet-nav-callouts) {
-		display: grid;
-		grid-template-columns: 1fr;
-		grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
-	}
-
 	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper) {
 		display: grid;
+		height: calc(100vh - var(--header-height, 0));
 		grid-template:
 			'search search' auto
 			'nav callouts' 1fr
-			'footer callouts' auto / minmax(auto, 534px) minmax(300px, 1fr);
+			'footer callouts' auto / 534fr 300fr;
 	}
 
 	:where(
@@ -304,15 +301,15 @@
 				.mobile-nav-body
 		) {
 		grid-area: nav;
+		overflow-y: auto;
 	}
 
-	:where(
-			.combo-navbar
-				.mobile-tablet
-				.mobile-nav-wrapper
-				.mobile-nav-callouts
-		) {
+	:where(.combo-navbar .mobile-tablet .tablet-nav-callouts) {
 		grid-area: callouts;
+		display: grid;
+		grid-template-columns: 1fr;
+		gap: 0.25rem;
+		grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
 	}
 
 	:where(
