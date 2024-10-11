@@ -112,6 +112,38 @@ describe('SearchInput', () => {
 		});
 	});
 
+	it('should fire onChange when the clear button is clicked', async () => {
+		const user = userEvent.setup();
+
+		const Wrapper = () => {
+			const [value, setValue] = React.useState('test value');
+			return (
+				<>
+					<SearchInput
+						label='Test Input'
+						name='test-input'
+						value={value}
+						onChange={(event) =>
+							setValue(event.target.value)
+						}
+						data-testid='test-input'
+					/>
+					<span data-testid='test-value'>{value}</span>
+				</>
+			);
+		};
+
+		render(<Wrapper />);
+
+		const clearButton = screen.getByLabelText('clear search input');
+
+		await user.click(clearButton);
+
+		const testValue = screen.getByTestId('test-value');
+
+		expect(testValue).toHaveTextContent('');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<SearchInput
