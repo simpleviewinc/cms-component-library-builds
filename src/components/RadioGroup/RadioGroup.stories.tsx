@@ -110,9 +110,7 @@ const FunctionalTemplate: StoryFn<LEOFilterRadioButton> = ({
 }: LEOFilterRadioButton) => {
 	const props = { ...otherProps } as Omit<
 		LEOFilterRadioButton,
-		| 'value'
-		| 'onChange'
-		| 'defaultValue'
+		'value' | 'onChange' | 'defaultValue'
 	>;
 	const values = value as LEOFilterRadioButton['value'];
 	const handler = onChange as LEOFilterRadioButton['onChange'];

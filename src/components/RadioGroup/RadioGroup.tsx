@@ -67,7 +67,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 			defaultSelectionValue,
 		);
 
-		useEffect(()=> {
+		useEffect(() => {
 			setSelectedButton(defaultSelectionValue);
 		}, [defaultSelectionValue, setSelectedButton]);
 
@@ -93,10 +93,12 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 								{
 									variant,
 									name: radioName,
-									checked: c.props.checked === true ||
+									checked:
+										c.props.checked === true ||
 										c.props.value ===
-										selectedButton,
-									onChange: onChange || handleButtonChange,
+											selectedButton,
+									onChange:
+										onChange || handleButtonChange,
 								},
 							);
 						},
