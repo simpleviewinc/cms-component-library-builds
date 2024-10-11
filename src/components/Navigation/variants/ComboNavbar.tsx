@@ -400,42 +400,52 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 								</div>
 								<div
 									className={
-										styles['mobile-nav-body']
+										styles[
+											'mobile-nav-body-and-footer'
+										]
 									}
 								>
-									<MobileNavigation
-										navLists={navLists}
-										navOpen={menuOpen}
-										openIcon={navItemOpenIcon}
-										closeIcon={navItemCloseIcon}
-									/>
-								</div>
-								<div
-									className={
-										styles['mobile-nav-footer']
-									}
-								>
-									{MobileSocialsContainer}
-									{!!menuCallouts && (
-										<div
-											className={
-												styles[
-													'mobile-nav-callouts'
-												]
-											}
-										>
-											{menuCallouts}
-										</div>
-									)}
-									{!!ctaChildrenMobileFooter && (
-										<div
-											className={
-												styles['mobile-cta']
-											}
-										>
-											{ctaChildrenMobileFooter}
-										</div>
-									)}
+									<div
+										className={
+											styles['mobile-nav-body']
+										}
+									>
+										<MobileNavigation
+											navLists={navLists}
+											navOpen={menuOpen}
+											openIcon={navItemOpenIcon}
+											closeIcon={navItemCloseIcon}
+										/>
+									</div>
+									<div
+										className={
+											styles['mobile-nav-footer']
+										}
+									>
+										{MobileSocialsContainer}
+										{!!menuCallouts && (
+											<div
+												className={
+													styles[
+														'mobile-nav-callouts'
+													]
+												}
+											>
+												{menuCallouts}
+											</div>
+										)}
+										{!!ctaChildrenMobileFooter && (
+											<div
+												className={
+													styles['mobile-cta']
+												}
+											>
+												{
+													ctaChildrenMobileFooter
+												}
+											</div>
+										)}
+									</div>
 								</div>
 								{!!menuCallouts && (
 									<div

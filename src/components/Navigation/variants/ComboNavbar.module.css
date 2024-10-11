@@ -282,7 +282,7 @@
 		grid-template:
 			'search search' auto
 			'nav callouts' 1fr
-			'footer callouts' auto / 534fr 300fr;
+			'nav callouts' auto / 534fr 300fr;
 	}
 
 	:where(
@@ -298,10 +298,13 @@
 			.combo-navbar
 				.mobile-tablet
 				.mobile-nav-wrapper
-				.mobile-nav-body
+				.mobile-nav-body-and-footer
 		) {
 		grid-area: nav;
 		overflow-y: auto;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
 	}
 
 	:where(.combo-navbar .mobile-tablet .tablet-nav-callouts) {
@@ -310,15 +313,6 @@
 		grid-template-columns: 1fr;
 		gap: 0.25rem;
 		grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
-	}
-
-	:where(
-			.combo-navbar
-				.mobile-tablet
-				.mobile-nav-wrapper
-				.mobile-nav-footer
-		) {
-		grid-area: footer;
 	}
 }
 
