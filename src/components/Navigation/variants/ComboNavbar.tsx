@@ -383,7 +383,7 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 							>
 								<div
 									className={
-										styles['mobile-nav-body']
+										styles['mobile-nav-search']
 									}
 								>
 									<SearchInput
@@ -397,6 +397,12 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										hint={searchHint}
 										labelHidden={searchLabelHidden}
 									/>
+								</div>
+								<div
+									className={
+										styles['mobile-nav-body']
+									}
+								>
 									<MobileNavigation
 										navLists={navLists}
 										navOpen={menuOpen}
@@ -431,6 +437,17 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 										</div>
 									)}
 								</div>
+								{!!menuCallouts && (
+									<div
+										className={
+											styles[
+												'tablet-nav-callouts'
+											]
+										}
+									>
+										{menuCallouts}
+									</div>
+								)}
 							</div>
 						)}
 					</div>

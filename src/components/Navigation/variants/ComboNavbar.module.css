@@ -64,6 +64,10 @@
 	overflow: hidden;
 }
 
+:where(.combo-navbar .mobile-tablet .tablet-nav-callouts) {
+	display: none;
+}
+
 :where(.combo-navbar .mobile-tablet .mobile-logo) {
 	display: flex;
 }
@@ -264,6 +268,40 @@
 
 	:where(.combo-navbar .mobile-tablet .mobile-nav-callouts) {
 		aspect-ratio: 1.75/1;
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-callouts) {
+		display: none;
+	}
+
+	:where(.combo-navbar .mobile-tablet .tablet-nav-callouts) {
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: repeat(auto-fit, minmax(0, 1fr));
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper) {
+		display: grid;
+		grid-template:
+			'search search' auto
+			'nav callouts' 1fr
+			'footer callouts' auto / minmax(auto, 534px) minmax(300px, 1fr);
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-search) {
+		grid-area: search;
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-body) {
+		grid-area: nav;
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-callouts) {
+		grid-area: callouts;
+	}
+
+	:where(.combo-navbar .mobile-tablet .mobile-nav-wrapper .mobile-nav-footer) {
+		grid-area: footer;
 	}
 }
 
