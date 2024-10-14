@@ -115,9 +115,11 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			inputRef.current.focus();
 		}
 
+		const prevArgsValue = React.useRef(argsValue);
 		React.useEffect(() => {
-			if (argsValue) {
-				setInputValue(String(argsValue));
+			if (prevArgsValue.current !== argsValue) {
+				setInputValue(String(argsValue || ''));
+				prevArgsValue.current = argsValue;
 			}
 		}, [argsValue]);
 
