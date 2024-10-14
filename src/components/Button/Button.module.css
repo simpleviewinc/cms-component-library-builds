@@ -477,6 +477,67 @@
 	color: var(--text-color-focus, var(--text-color, inherit));
 }
 
+:where(.btn.custom, .link.custom) {
+	--font-family: var(
+		--custom-btn-font-family,
+		var(--font-brand-body)
+	);
+	--icon-gap: var(--custom-btn-icon-gap, 4px);
+	--border-radius: var(--custom-btn-border-radius);
+	--text-decoration: var(--custom-btn-text-decoration);
+	--border-width: var(--custom-btn-border-width);
+
+	--text-color: var(--custom-btn-text-color);
+	--text-color-hover: var(--custom-btn-text-color-hover);
+	--text-color-disabled: var(--custom-btn-text-color-disabled);
+	--text-color-active: var(--custom-btn-text-color-active);
+	--bg-color: var(--custom-btn-bg-color);
+	--bg-color-hover: var(--custom-btn-bg-color-hover);
+	--bg-color-disabled: var(--custom-btn-bg-color-disabled);
+	--bg-color-active: var(--custom-btn-bg-color-active);
+	--border-color: var(--custom-btn-border-color);
+	--border-focus: var(--custom-btn-border-focus);
+	--border-hover: var(--custom-btn-border-hover);
+	--border-disabled: var(--custom-btn-border-disabled);
+	--border-active: var(--custom-btn-border-active);
+	--focus: var(--custom-btn-focus);
+	--box-shadow: var(--custom-btn-box-shadow);
+	--inline-padding: var(--custom-btn-inline-padding);
+	--block-padding: var(--custom-btn-block-padding);
+
+	align-items: var(--custom-btn-align-items, center);
+	margin: var(--custom-btn-margin, 0);
+	font-size: var(--custom-btn-font-size, inherit);
+	line-height: var(--custom-btn-line-height);
+	font-weight: var(--custom-btn-font-weight);
+	font-family: var(--font-family);
+	text-decoration: var(--text-decoration);
+	padding-inline: var(--inline-padding);
+	padding-block: calc(var(--block-padding) - var(--border-width));
+	border: var(--border-width) solid var(--border-color);
+	border-radius: var(--border-radius);
+	background-color: var(--bg-color);
+	color: var(--text-color);
+	box-shadow: var(--box-shadow, none);
+	transition: color var(--button-transition-override, 200ms linear),
+		background-color var(--button-transition-override, 200ms linear),
+		backdrop-filter var(--button-transition-override, 200ms linear);
+}
+:where(.btn.custom .start-icon),
+:where(.link.custom .start-icon) {
+	--icon-color-override: var(
+		--custom-btn-start-icon-color,
+		var(--custom-btn-icon-color, var(--text-color))
+	);
+}
+:where(.btn.custom .end-icon),
+:where(.link.custom .start-icon) {
+	--icon-color-override: var(
+		--custom-btn-end-icon-color,
+		var(--custom-btn-icon-color, var(--text-color))
+	);
+}
+
 @media (hover: hover) {
 	:where(
 			.btn:not([disabled], [aria-disabled='true']):hover,

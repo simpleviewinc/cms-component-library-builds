@@ -196,6 +196,45 @@ describe('FilterBar', () => {
 		).not.toBeInTheDocument();
 	});
 
+	it('should apply the useBookDirect prop', () => {
+		render(
+			<FilterBar
+				data-testid='test-filter-bar'
+				resultCount={123456789}
+				pageType='listings'
+				useBookDirect
+				selectedFilters={[]}
+				setSelectedFilters={mockSetSelectedFilters}
+			/>,
+		);
+
+		const filterBar = screen.getByTestId('test-filter-bar');
+		const bookDirectBar = filterBar.querySelector('.book-direct');
+		expect(bookDirectBar).toBeInTheDocument();
+	});
+
+	it('should display a date picker and guest counter prop', () => {
+		render(
+			<FilterBar
+				data-testid='test-filter-bar'
+				resultCount={123456789}
+				pageType='listings'
+				useBookDirect
+				selectedFilters={[]}
+				setSelectedFilters={mockSetSelectedFilters}
+			/>,
+		);
+
+		const filterBar = screen.getByTestId('test-filter-bar');
+		const bookDirectButtons = filterBar.querySelector(
+			'.book-direct-buttons',
+		);
+		expect(bookDirectButtons).toBeInTheDocument();
+
+		const bdDialogs = screen.getAllByRole('dialog');
+		expect(bdDialogs.length).toEqual(2);
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<FilterBar

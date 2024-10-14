@@ -12,7 +12,14 @@ module.exports = {
 		'@storybook/addon-essentials',
 		'@storybook/addon-interactions',
 	],
-
+	use: [
+		{
+			loader: 'babel-loader',
+			options: {
+				plugins: ['@babel/plugin-syntax-dynamic-import'],
+			},
+		},
+	],
 	framework: {
 		name: '@storybook/react-webpack5',
 		options: {},

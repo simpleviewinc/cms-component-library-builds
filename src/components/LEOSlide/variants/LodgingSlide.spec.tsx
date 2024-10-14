@@ -74,6 +74,28 @@ describe('Lodging LEO Slide', () => {
 		expect(hasFirstThreeAmenities).toBeTruthy();
 	});
 
+	it('renders Book Direct data', () => {
+		render(
+			<LEOSlide
+				data={listingData[4]}
+				assetFormat={assetFormat}
+				listingsCategoryMap={listingsCategoryMapping}
+				numberOfDeals={4}
+				data-testid='test-slide'
+			/>,
+		);
+		const slide = screen.getByTestId('test-slide');
+		const hasBookingData =
+			listingData[4].booking_full?.suppliers?.[0]?.redirect_url &&
+			slide
+				.querySelector(`.${styles['booking-sticker-link']}`)
+				?.getAttribute('href') ===
+				listingData[4].booking_full.suppliers?.[0]
+					?.redirect_url;
+
+		expect(hasBookingData).toBeTruthy();
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide

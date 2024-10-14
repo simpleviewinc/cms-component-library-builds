@@ -4,6 +4,7 @@ import { getClasses } from '../../lib/componentLib';
 import Button from '../Button';
 import SearchInput from '../SearchInput';
 import FilterTag from '../FilterTag';
+import FilterBarBookDirect from './FilterBarBookDirect';
 import styles from './FilterBar.module.css';
 
 export type FilterBarPageTypes = 'listings' | 'events' | 'offers';
@@ -36,6 +37,38 @@ export type FilterBarDefaultProps = {
 	 * React state setter for the filter overlay visibility.
 	 */
 	setFilterOverlayOpen: React.Dispatch<React.SetStateAction<boolean>>;
+	/**
+	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
+	 */
+	useBookDirect: boolean;
+	/**
+	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
+	 */
+	startDate?: string;
+	/**
+	 * React state setter for the start date if using the Book Direct variant.
+	 */
+	setStartDate?: React.Dispatch<
+		React.SetStateAction<string | undefined>
+	>;
+	/**
+	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
+	 */
+	endDate?: string;
+	/**
+	 * React state setter for the end date if using the Book Direct variant.
+	 */
+	setEndDate?: React.Dispatch<
+		React.SetStateAction<string | undefined>
+	>;
+	/**
+	 * The current guest count if using the Book Direct variant.
+	 */
+	guestCount?: number;
+	/**
+	 * React state setter for the gues count if using the Book Direct variant.
+	 */
+	onGuestCountChange?: (target: number) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -49,6 +82,13 @@ const FilterBarDefault = forwardRef<
 		selectedFilters,
 		setSelectedFilters,
 		setFilterOverlayOpen,
+		useBookDirect,
+		startDate,
+		endDate,
+		setStartDate,
+		setEndDate,
+		guestCount,
+		onGuestCountChange,
 		className = '',
 		...args
 	},
@@ -58,6 +98,9 @@ const FilterBarDefault = forwardRef<
 		classes: [
 			'default',
 			selectedFilters.length > 0 ? 'active-filters' : '',
+			pageType === 'listings' && useBookDirect === true
+				? 'book-direct'
+				: '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -170,67 +213,85 @@ const FilterBarDefault = forwardRef<
 			{...args}
 		>
 			<div className={styles.header}>
-				<div className={styles.controls}>
-					<div className={styles['filter-button-wrapper']}>
-						<Button
-							className={styles['filter-button']}
-							onClick={() => setFilterOverlayOpen(true)}
-							aria-label={`Open Filter Modal. ${
-								selectedFilters.length > 0
-									? `${selectedFilters.length} filters selected`
-									: 'No filters selected'
-							}`}
-							tabIndex={0}
-							onKeyDown={(event) =>
-								(event.key === 'Enter' ||
-									event.key === 'Space') &&
-								setFilterOverlayOpen(true)
-							}
-							size='large'
-							variant='secondaryGray'
-							endIcon={{ name: 'sliders-simple' }}
+				<div className={styles['controls-wrapper']}>
+					<div className={styles.controls}>
+						<div
+							className={styles['filter-button-wrapper']}
 						>
-							Filters
-						</Button>
-						{selectedFilters.length < 1 && (
-							<span
-								className='sr-only'
-								aria-live='polite'
-								aria-relevant='all'
-								aria-atomic
-							>
-								No filters selected
-							</span>
-						)}
-						{selectedFilters.length >= 1 && (
-							<span
-								aria-live='polite'
-								aria-relevant='all'
-								aria-atomic
-								className={
-									styles[
-										'selected-filters-count-badge'
-									]
+							<Button
+								className={styles['filter-button']}
+								onClick={() =>
+									setFilterOverlayOpen(true)
 								}
+								aria-label={`Open Filter Modal. ${
+									selectedFilters.length > 0
+										? `${selectedFilters.length} filters selected`
+										: 'No filters selected'
+								}`}
+								tabIndex={0}
+								onKeyDown={(event) =>
+									(event.key === 'Enter' ||
+										event.key === 'Space') &&
+									setFilterOverlayOpen(true)
+								}
+								size='large'
+								variant='secondaryGray'
+								endIcon={{ name: 'sliders-simple' }}
 							>
-								{badgeCountValue}
-								<span className='sr-only'>
-									filters selected
+								Filters
+							</Button>
+							{selectedFilters.length < 1 && (
+								<span
+									className='sr-only'
+									aria-live='polite'
+									aria-relevant='all'
+									aria-atomic
+								>
+									No filters selected
 								</span>
-							</span>
-						)}
+							)}
+							{selectedFilters.length >= 1 && (
+								<span
+									aria-live='polite'
+									aria-relevant='all'
+									aria-atomic
+									className={
+										styles[
+											'selected-filters-count-badge'
+										]
+									}
+								>
+									{badgeCountValue}
+									<span className='sr-only'>
+										filters selected
+									</span>
+								</span>
+							)}
+						</div>
+						<SearchInput
+							className={styles['search-filter']}
+							label='filter listings by search'
+							name='leo-search-filter'
+							placeholder='Search...'
+							value={searchFilterValue}
+							onChange={(e) => {
+								handleSearchInputChange(e);
+							}}
+							labelHidden
+						/>
 					</div>
-					<SearchInput
-						className={styles['search-filter']}
-						label='filter listings by search'
-						name='leo-search-filter'
-						placeholder='Search...'
-						value={searchFilterValue}
-						onChange={(e) => {
-							handleSearchInputChange(e);
-						}}
-						labelHidden
-					/>
+					{pageType === 'listings' &&
+						useBookDirect === true && (
+							<FilterBarBookDirect
+								className={styles['book-direct-filter']}
+								startDate={startDate}
+								endDate={endDate}
+								setStartDate={setStartDate}
+								setEndDate={setEndDate}
+								guestCount={guestCount}
+								onGuestCountChange={onGuestCountChange}
+							/>
+						)}
 				</div>
 				<span className={styles['search-result-string']}>
 					{selectedFilters.length > 0 ? (

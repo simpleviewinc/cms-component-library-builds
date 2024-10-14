@@ -5,24 +5,24 @@ type WidgetImageType = {
 	title: string;
 	original_public_id?: string;
 	notes?: string;
-	resource_raw?: {
-		asset_id: string;
+	resource_raw: {
+		asset_id?: string;
 		public_id?: string;
 		version?: number;
 		version_id?: string;
 		signature?: string;
 		width?: number;
 		height?: number;
-		format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
-		resource_type: 'image' | 'video';
+		format?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
+		resource_type?: 'image' | 'video';
 		created_at?: string;
 		pages?: number;
 		bytes?: number;
 		type?: string;
 		etag?: string;
 		placeholder?: boolean;
-		url?: string;
-		secure_url?: string;
+		url: string;
+		secure_url: string;
 		folder?: string;
 		access_mode?: string;
 		exif?: {
@@ -55,6 +55,7 @@ type WidgetImageType = {
 	categories_ids?: string[];
 	tags_ids?: string[];
 	alt_text_raw?: string;
+	focal_point?: { x: number; y: number };
 	credits?: string;
 	administrator_notes?: string;
 	use_information?: string;
@@ -63,7 +64,7 @@ type WidgetImageType = {
 		id: string;
 		modelName?: string;
 	};
-	loc: GeoJson;
+	loc?: GeoJson;
 	content_owner?: string;
 	title_sort?: string;
 	updated?: string;
@@ -74,15 +75,20 @@ type WidgetImageType = {
 	type: 'image' | 'video';
 	resource?: {
 		raw: {
-			resource_type: 'image' | 'video';
-			format: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
+			resource_type?: 'image' | 'video';
+			format?: 'avif' | 'webp' | 'jpg' | 'png' | 'gif';
 			pages?: number;
 			public_id?: string;
+		};
+		focalPoint?: {
+			x: number;
+			y: number;
 		};
 	};
 	inAssetRequest?: boolean;
 	alt_text?: string;
 	expired?: boolean;
+	[key: string]: any; // custom fileds handler
 };
 
 export type WidgetVideoType = {

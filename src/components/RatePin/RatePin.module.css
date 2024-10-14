@@ -1,0 +1,148 @@
+:where(.wrapper) {
+	display: inline-block;
+	filter: drop-shadow(0px 2px 6px rgba(16, 24, 40, 0.3));
+}
+
+:where(.rate-pin) {
+	--pinCaretAngle: 115deg;
+	--pinCaretHeight: 6px;
+	--pinCaretPosition: 50%; /* triangle position (0%:left 100%:right) */
+	--pinBorderRadius: var(--radius-xl);
+	--pinBorderWidth: 2px;
+	--border-color: var(--rate-pin-border-color-override, none);
+	--background-color: var(
+		--rate-pin-background-color-override,
+		var(--base-white)
+	);
+	--ring-brand-white-box-shadow: none;
+
+	background-color: var(--base-white);
+	display: inline-block;
+	padding: 6px 10px 6px 9px;
+	color: var(--rate-pin-text-color-override, var(--base-black, #fff));
+	position: relative;
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+	font-weight: var(--font-weight-semibold);
+	text-align: center;
+
+	border-radius: var(--pinBorderRadius) var(--pinBorderRadius)
+		min(
+			var(--pinBorderRadius),
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		min(
+			var(--pinBorderRadius),
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / var(--pinBorderRadius);
+	clip-path: polygon(
+		0 100%,
+		0 0,
+		100% 0,
+		100% 100%,
+		min(
+				100%,
+				var(--pinCaretPosition) + var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2)
+			)
+			100%,
+		var(--pinCaretPosition) calc(100% + var(--pinCaretHeight)),
+		max(
+				0%,
+				var(--pinCaretPosition) - var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2)
+			)
+			100%
+	);
+	background: var(--border-color);
+	border-image: conic-gradient(var(--border-color) 0 0) fill 0 /
+		var(--pinBorderRadius)
+		max(
+			0%,
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		0
+		max(
+			0%,
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / 0 0 var(--pinCaretHeight) 0;
+	position: relative;
+}
+
+.rate-pin:before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: 0;
+	padding: var(--pinBorderWidth);
+	border-radius: inherit;
+	clip-path: polygon(
+		0 100%,
+		0 0,
+		100% 0,
+		100% 100%,
+		min(
+				100% - var(--pinBorderWidth),
+				var(--pinCaretPosition) + var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2) -
+					var(--pinBorderWidth) *
+					tan(45deg - var(--pinCaretAngle) / 4)
+			)
+			calc(100% - var(--pinBorderWidth)),
+		var(--pinCaretPosition)
+			calc(
+				100% + var(--pinCaretHeight) - var(--pinBorderWidth) /
+					sin(var(--pinCaretAngle) / 2)
+			),
+		max(
+				var(--pinBorderWidth),
+				var(--pinCaretPosition) - var(--pinCaretHeight) *
+					tan(var(--pinCaretAngle) / 2) +
+					var(--pinBorderWidth) *
+					tan(45deg - var(--pinCaretAngle) / 4)
+			)
+			calc(100% - var(--pinBorderWidth))
+	);
+	background: var(--background-color) content-box;
+	border-image: conic-gradient(var(--background-color) 0 0) fill 0 /
+		var(--pinBorderRadius)
+		max(
+			var(--pinBorderWidth),
+			100% - var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		)
+		0
+		max(
+			var(--pinBorderWidth),
+			var(--pinCaretPosition) - var(--pinCaretHeight) *
+				tan(var(--pinCaretAngle) / 2)
+		) / 0 0 var(--pinCaretHeight) 0;
+}
+
+:where(button.rate-pin):focus-visible {
+	--border-color: rgba(158, 119, 237, 0.24);
+	outline: none;
+}
+
+:where(.rate-pin:hover) {
+	--background-color: var(--brand-600);
+	color: var(--base-white);
+}
+
+:where(button:active .rate-pin) {
+	--background-color: var(--brand-600);
+	color: var(--base-white);
+}
+
+:where(.rate-pin .rate) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 22px;
+	min-width: 43px;
+}

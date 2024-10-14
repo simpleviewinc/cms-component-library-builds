@@ -34,7 +34,7 @@ export type ButtonProps = {
 	 *
 	 * `inherit` - This variant will inherit all the styles of its parent.
 	 */
-	variant?: keyof typeof LinkButtonStyleVariants;
+	variant?: keyof typeof LinkButtonStyleVariants | 'custom';
 	/**
 	 * Font Awesome icon to be used as the start icon.
 	 */
@@ -51,6 +51,10 @@ export type ButtonProps = {
 	 * Sets the aria-label if there is no children content and only an icon in the button.
 	 */
 	label?: string;
+	/**
+	 * Sets the `popovertarget` attribute for the button
+	 */
+	popovertarget?: string;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -58,6 +62,14 @@ export type ButtonProps = {
  * The button component is used to trigger an action or event where the primary intention is not navigation.
  *
  * The `startIcon` and `endIcon` properties accept a `name` and `appearance`, see [Font Awesome](https://fontawesome.com/v6/search) for all available icons.
+ *
+ * The following sampling of CSS variables can used to with the `custom` variant for custom styling:
+ * - `--custom-btn-text-color` sets the color of the button text.
+ * - `--custom-btn-bg-color` sets the color of the button background.
+ * - `--custom-btn-font-size` sets the font size of the button text.
+ * - `--custom-btn-inline-padding` and `--custom-block-padding` sets the button padding.
+ *
+ * See the `Custom Button` story for the full list of CSS variables.
  */
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	function Button(
@@ -74,7 +86,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		},
 		ref,
 	) {
-		const variantClass = LinkButtonStyleVariants[variant];
+		const variantClass =
+			variant === 'custom'
+				? 'custom'
+				: LinkButtonStyleVariants[variant];
 		let linkColor = '';
 		if (variant === 'linkGray') {
 			linkColor = 'gray';
@@ -117,7 +132,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				>
 					{startIcon && (
 						<Icon
-							className={styles.icon}
+							className={`${styles.icon} ${styles['start-icon']}`}
 							name={startIcon.name}
 							appearance={startIcon.appearance}
 							widthType={
@@ -131,7 +146,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
-							className={styles.icon}
+							className={`${styles.icon} ${styles['end-icon']}`}
 							name={endIcon.name}
 							appearance={endIcon.appearance}
 							widthType={

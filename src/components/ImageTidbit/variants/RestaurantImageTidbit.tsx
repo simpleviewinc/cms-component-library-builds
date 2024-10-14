@@ -50,8 +50,7 @@ const RestaurantImageTidbit = forwardRef<
 					className={styles.rating}
 					rating={data.rating.rating}
 					ratingLink={data.rating.link}
-					ratingType='tripAdvisor'
-					colorVariant='black'
+					tripAdvisorRatingImageUrl={data.rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>
