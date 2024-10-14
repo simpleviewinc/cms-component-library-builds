@@ -183,6 +183,6 @@ LEOFunction.argTypes = {
 	defaultSelectionValue: {
 		table: {
 			disable: true,
-		}
-	}
+		},
+	},
 };
