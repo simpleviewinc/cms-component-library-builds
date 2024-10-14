@@ -100,7 +100,7 @@ type LEOFilterRadioButton = {
 			}[]
 		>
 	>;
-} & Omit<RadioGroupProps, 'defaultValue' | 'defaultSelectionValue'> &
+} & Omit<RadioGroupProps, 'defaultValue'> &
 	React.HTMLAttributes<HTMLDivElement>;
 
 const FunctionalTemplate: StoryFn<LEOFilterRadioButton> = ({
@@ -177,4 +177,12 @@ LEOFunction.args = {
 			value: false,
 		},
 	],
+};
+
+LEOFunction.argTypes = {
+	defaultSelectionValue: {
+		table: {
+			disable: true,
+		}
+	}
 };
