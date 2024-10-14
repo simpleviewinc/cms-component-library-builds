@@ -181,3 +181,10 @@
 :where(.slider-input .hint.bottom) {
 	padding-top: calc(var(--thumb-size) * 1.5);
 }
+
+:where(.slider-input .input-wrapper) {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	padding-top: var(--slider-input-number-input-padding-top, 12px);
+}
