@@ -1,4 +1,11 @@
-import React, { forwardRef, useState, useEffect, useRef, lazy, Suspense } from 'react';
+import React, {
+	forwardRef,
+	useState,
+	useEffect,
+	useRef,
+	lazy,
+	Suspense,
+} from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
