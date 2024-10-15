@@ -1,5 +1,5 @@
-import { ListingCollectionType } from "./ListingCollectionType";
+import { ListingCollectionType } from './ListingCollectionType';
 
 export type BookDirectCollectionType = {
-  jrs_booking_id: string;
+	jrs_booking_id: string;
 } & ListingCollectionType;
