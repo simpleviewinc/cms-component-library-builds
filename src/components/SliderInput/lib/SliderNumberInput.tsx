@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, memo } from 'react';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './SliderNumberInput.module.css';
@@ -114,4 +114,4 @@ const SliderNumberInput = forwardRef<
 	);
 });
 
-export default SliderNumberInput;
+export default memo(SliderNumberInput);

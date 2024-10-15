@@ -11,6 +11,7 @@
 :where(.slider-input .slider-wrapper) {
 	position: relative;
 	height: 24px;
+	overflow: hidden;
 }
 
 :where(.slider-input.top-floating .slider-wrapper) {

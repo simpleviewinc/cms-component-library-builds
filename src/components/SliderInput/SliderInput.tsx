@@ -3,6 +3,7 @@ import React, {
 	useState,
 	useEffect,
 	useRef,
+	useMemo,
 	lazy,
 	Suspense,
 } from 'react';
@@ -198,9 +199,11 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			}
 		}
 
-		const SliderNumberInput = lazy(
-			() => import('./lib/SliderNumberInput'),
-		);
+		const SliderNumberInput = useMemo(() => {
+			return lazy(
+				() => import('./lib/SliderNumberInput'),
+			);
+		}, []);
 
 		const slider1Ref = useRef<HTMLInputElement>(null);
 		const slider2Ref = useRef<HTMLInputElement>(null);
@@ -271,8 +274,12 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		) => {
 			const newEndValue = Number(e.target?.value);
 			const newStartValue = newEndValue - minGap;
-
-			if (newStartValue >= startValue) {
+			if (newEndValue > MAX) {
+				setEndValue(MAX);
+				if (setEndingValue) {
+					setEndingValue(MAX);
+				}
+			} else if (newStartValue >= startValue) {
 				setEndValue(newEndValue);
 				if (setEndingValue) {
 					setEndingValue(newEndValue);
@@ -506,7 +513,14 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 									suffix={suffix}
 									name={`${ID}-min-number-input`}
 									id={`${ID}-min-number-input`}
-									onChange={handleStartChange}
+									onBlur={(e) => {
+										handleStartChange(e);
+									}}
+									onChange={(e) => {
+										setStartValue(
+											parseFloat(e.target.value),
+										);
+									}}
 								/>
 								<SliderNumberInput
 									labelHidden={maxInputText === ''}
@@ -525,7 +539,14 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 									suffix={suffix}
 									name={`${ID}-max-number-input`}
 									id={`${ID}-max-number-input`}
-									onChange={handleEndChange}
+									onBlur={(e) => {
+										handleEndChange(e);
+									}}
+									onChange={(e) => {
+										setEndValue(
+											parseFloat(e.target.value),
+										);
+									}}
 								/>
 							</Suspense>
 						</div>
