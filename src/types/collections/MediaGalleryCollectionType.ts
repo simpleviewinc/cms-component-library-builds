@@ -38,6 +38,7 @@ export type MediaGalleryAlbumCollectionType = {
 		type?: string;
 		resource?: {
 			raw?: {
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				[index: string]: any;
 			};
 			focalPoint?: {
@@ -103,6 +104,7 @@ export type MediaGalleryAlbumItemCollectionType = {
 			type?: string;
 			resource?: {
 				raw?: {
+					/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 					[index: string]: any;
 				};
 			};
@@ -114,6 +116,7 @@ export type MediaGalleryAlbumItemCollectionType = {
 		type?: string;
 		resource?: {
 			raw?: {
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				[index: string]: any;
 			};
 		};

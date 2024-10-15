@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import WidgetImageType from '../Widgets/ImageType';
 
 export type EventCollectionType = {
+	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	[index: string]: any;
 	_id: string;
 	recid: string | number;

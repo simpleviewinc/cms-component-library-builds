@@ -1,13 +1,14 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 import WidgetImageType from '../Widgets/ImageType';
 
 export type ListingCollectionType = {
+	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	[index: string]: any;
 	_id: string;
 	recid: number | string;
 	title: string;
 	isDTN?: boolean;
 	isdtn?: boolean;
+	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	icon?: any;
 	time_range?: string | number;
 	jrs_booking_id?: string | number;
@@ -23,15 +24,18 @@ export type ListingCollectionType = {
 		title: string;
 	};
 	amenities?: {
+		/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 		icon?: any;
 		listid?: number;
 		tabshortname?: string;
 		amenitytabid?: number;
 		valuearray?: {
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			[index: string]: any;
 			listid?: number;
 			value?: string;
 		}[];
+		/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 		value?: any;
 		label: string;
 		shortname?: string;
@@ -40,6 +44,7 @@ export type ListingCollectionType = {
 		fieldid?: number;
 		typeid?: number;
 		type?: string;
+		/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 		value_raw: any;
 		value_string: string;
 		uniquename?: string;
@@ -56,5 +61,6 @@ export type ListingCollectionType = {
 		type: 'image' | 'video';
 		resource: WidgetImageType['resource'];
 	};
+	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	booking?: any;
 };

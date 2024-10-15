@@ -40,11 +40,13 @@ export type OfferCollectionType = {
 		listingudfs?: {
 			listid?: number;
 			name?: string;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value?: any;
 			digits?: number;
 			fieldid?: number;
 			typeid?: number;
 			type?: string;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value_raw?: any;
 			value_string: string;
 		}[];
@@ -52,11 +54,13 @@ export type OfferCollectionType = {
 		accountudfs?: {
 			listid?: number;
 			name?: string;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value?: any;
 			digits?: number;
 			fieldid?: number;
 			typeid?: number;
 			type?: string;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value_raw?: any;
 			value_string?: string;
 		}[];
@@ -74,6 +78,7 @@ export type OfferCollectionType = {
 		amenities_array?: {
 			tabshortname?: string;
 			amenitytabid?: number;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value?: any;
 			label?: string;
 			shortname?: string;
@@ -82,6 +87,7 @@ export type OfferCollectionType = {
 			fieldid?: number;
 			typeid?: number;
 			type?: string;
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			value_raw?: any;
 			value_string?: string;
 			uniquename?: string;
@@ -93,6 +99,7 @@ export type OfferCollectionType = {
 		offers_ids?: string[];
 		email?: string;
 		crmtracking?: {
+			/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 			[index: string]: any;
 		};
 		country?: string;
@@ -126,11 +133,13 @@ export type OfferCollectionType = {
 			[index: string]: {
 				listid?: number;
 				name?: string;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value?: any;
 				digits?: number;
 				fieldid?: number;
 				typeid?: number;
 				type?: string;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value_raw?: any;
 				value_string?: string;
 			};
@@ -139,11 +148,13 @@ export type OfferCollectionType = {
 			[index: string]: {
 				listid?: number;
 				name?: string;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value?: any;
 				digits?: number;
 				fieldid?: number;
 				typeid?: number;
 				type?: string;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value_raw?: any;
 				value_string?: string;
 			};
@@ -152,6 +163,7 @@ export type OfferCollectionType = {
 			[index: string]: {
 				tabshortname?: string;
 				amenitytabid?: number;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value?: any;
 				label?: string;
 				shortname?: string;
@@ -160,6 +172,7 @@ export type OfferCollectionType = {
 				fieldid?: number;
 				typeid?: number;
 				type?: string;
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				value_raw?: any;
 				value_string?: string;
 				uniquename?: string;

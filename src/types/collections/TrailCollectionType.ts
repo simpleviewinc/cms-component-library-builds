@@ -59,6 +59,7 @@ export type TrailCollectionType = {
 		type: 'image' | 'video';
 		resource?: {
 			raw?: {
+				/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 				[index: string]: any;
 			};
 		};
