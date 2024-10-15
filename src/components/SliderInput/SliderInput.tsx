@@ -200,9 +200,7 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		}
 
 		const SliderNumberInput = useMemo(() => {
-			return lazy(
-				() => import('./lib/SliderNumberInput'),
-			);
+			return lazy(() => import('./lib/SliderNumberInput'));
 		}, []);
 
 		const slider1Ref = useRef<HTMLInputElement>(null);
