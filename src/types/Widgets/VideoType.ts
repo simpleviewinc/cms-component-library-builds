@@ -1,4 +1,4 @@
-import WidgetImageType from "./ImageType";
+import WidgetImageType from './ImageType';
 
 export type WidgetVideoType = {
 	_id: string;
