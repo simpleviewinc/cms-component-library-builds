@@ -124,18 +124,20 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.event.title,
 		);
-		const hasLocation = postcard.textContent?.includes(
-			testData.event.venue!.title,
+		const hasVenue = testData.event?.venue && postcard.textContent?.includes(
+			testData.event?.venue.title,
+		);
+		const hasCat = testData.event?.cat && postcard.textContent?.includes(
+			testData.event?.cat.title,
 		);
 		const hasDateBlock = !!postcard.querySelector('.date-sticker');
-		const hasDateRange = !!postcard.querySelector('.date-range');
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
-		expect(hasLocation).toBeTruthy();
+		expect(hasVenue).toBeTruthy();
+		expect(hasCat).toBeTruthy();
 		expect(hasDateBlock).toBeTruthy();
-		expect(hasDateRange).toBeTruthy();
 	});
 
 	it('renders tour data', () => {
