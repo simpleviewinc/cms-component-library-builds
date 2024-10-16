@@ -11,7 +11,6 @@
 :where(.slider-input .slider-wrapper) {
 	position: relative;
 	height: 24px;
-	overflow: hidden;
 }
 
 :where(.slider-input.top-floating .slider-wrapper) {
@@ -44,6 +43,7 @@
 	background-color: var(--brand-600);
 	border-radius: var(--radius-xs);
 	cursor: default;
+	overflow: hidden;
 }
 
 .slider-input input[type='range']::-webkit-slider-runnable-track {
@@ -188,4 +188,8 @@
 	flex-direction: row;
 	justify-content: space-between;
 	padding-top: var(--slider-input-number-input-padding-top, 12px);
+}
+
+:where(.slider-input.bottom .input-wrapper) {
+	padding-top: var(--slider-input-number-input-padding-top, 36px);
 }
