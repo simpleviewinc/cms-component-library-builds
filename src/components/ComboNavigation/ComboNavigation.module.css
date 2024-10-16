@@ -50,7 +50,6 @@
 	position: absolute;
 	inset: 0 0 0 auto;
 	height: auto !important;
-	overflow-x: hidden;
 }
 
 :where(.combo-nav :global(.dropdown-inner)) {
