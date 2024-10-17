@@ -144,6 +144,53 @@ describe('SearchInput', () => {
 		expect(testValue).toHaveTextContent('');
 	});
 
+	it('should accept a `defaultValue`', () => {
+		render(
+			<SearchInput
+				label='Test Input'
+				name='test-input'
+				defaultValue='test value'
+			/>,
+		);
+
+		const input = screen.getByLabelText('Test Input');
+
+		expect(input).toHaveValue('test value');
+	});
+
+	it('should update when `value` changes', async () => {
+		const user = userEvent.setup();
+		const Wrapper = () => {
+			const [value, setValue] = React.useState('test value');
+			return (
+				<>
+					<SearchInput
+						label='Test Input'
+						name='test-input'
+						value={value}
+						onChange={(event) =>
+							setValue(event.target.value)
+						}
+						data-testid='test-input'
+					/>
+					<button
+						onClick={() => setValue('new value')}
+						data-testid='test-button'
+					/>
+				</>
+			);
+		};
+
+		render(<Wrapper />);
+
+		const input = screen.getByTestId('test-input');
+		const button = screen.getByTestId('test-button');
+
+		await user.click(button);
+
+		expect(input).toHaveValue('new value');
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<SearchInput

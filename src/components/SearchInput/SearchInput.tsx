@@ -50,6 +50,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			labelHidden = false,
 			className = '',
 			value: argsValue = undefined,
+			defaultValue,
 			onChange,
 			...otherProps
 		},
@@ -61,7 +62,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			() => inputRef.current as HTMLInputElement,
 		);
 		const [inputValue, setInputValue] = useState<string>(
-			argsValue ? String(argsValue) : '',
+			String(argsValue || defaultValue || ''),
 		);
 		const classes = getClasses({
 			classes: ['search-input', ...className.trim().split(' ')],
@@ -113,6 +114,14 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 
 			inputRef.current.focus();
 		}
+
+		const prevArgsValue = React.useRef(argsValue);
+		React.useEffect(() => {
+			if (prevArgsValue.current !== argsValue) {
+				setInputValue(String(argsValue || ''));
+				prevArgsValue.current = argsValue;
+			}
+		}, [argsValue]);
 
 		return (
 			<ErrorBoundary name='SearchInput'>
