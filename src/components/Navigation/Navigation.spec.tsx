@@ -64,7 +64,11 @@ describe('Navigation', () => {
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				data-testid='cascading'
+				headerAttributesExtra={
+					{
+						'data-testid': 'cascading',
+					} as React.HTMLAttributes<HTMLDivElement>
+				}
 			/>,
 		);
 		const nav = await screen.findByTestId('cascading');
@@ -78,7 +82,11 @@ describe('Navigation', () => {
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				data-testid='cascading'
+				headerAttributesExtra={
+					{
+						'data-testid': 'cascading',
+					} as React.HTMLAttributes<HTMLDivElement>
+				}
 			/>,
 		);
 		const navLogoImgs = await screen.findAllByAltText(
@@ -99,8 +107,12 @@ describe('Navigation', () => {
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				ctaChildrenDesktop={childrenComponents}
-				data-testid='cascading'
+				headerWidgetsDesktop={childrenComponents}
+				headerAttributesExtra={
+					{
+						'data-testid': 'cascading',
+					} as React.HTMLAttributes<HTMLDivElement>
+				}
 			/>,
 		);
 		const childButton = await screen.findByTestId('cta-child');
@@ -114,7 +126,11 @@ describe('Navigation', () => {
 				showSecondaryNav={false}
 				navLists={navLists}
 				logoAsset={logoUrl}
-				data-testid='primary'
+				headerAttributesExtra={
+					{
+						'data-testid': 'primary',
+					} as React.HTMLAttributes<HTMLDivElement>
+				}
 			/>,
 		);
 
@@ -130,7 +146,11 @@ describe('Navigation', () => {
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				data-testid='secondary'
+				headerAttributesExtra={
+					{
+						'data-testid': 'secondary',
+					} as React.HTMLAttributes<HTMLDivElement>
+				}
 			/>,
 		);
 		const navComponent = await screen.findByTestId('secondary');

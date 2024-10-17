@@ -118,6 +118,22 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			string | undefined
 		>(undefined);
 
+		const triggerChangeEvent = React.useCallback(
+			// onChange trigger fix per https://github.com/facebook/react/issues/11488
+			(input: HTMLInputElement) => {
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				const tracker = (input as any)?._valueTracker;
+				if (tracker) {
+					tracker.setValue('reset');
+				}
+				const event = new Event('change', {
+					bubbles: true,
+				});
+				input.dispatchEvent(event);
+			},
+			[],
+		);
+
 		React.useEffect(() => {
 			if (
 				defaultValue &&
@@ -215,13 +231,14 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				closeOptionsMenu();
 				if (selectElRef.current) {
 					selectElRef.current.value = val.value;
+					triggerChangeEvent(selectElRef.current);
 				}
 				if (searchElRef.current) {
 					searchElRef.current.value = val.label;
 				}
 				setClearStatus(null);
 			},
-			[closeOptionsMenu],
+			[closeOptionsMenu, triggerChangeEvent],
 		);
 
 		const traverseOptions = React.useCallback(
@@ -283,13 +300,14 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				setVisible(options);
 				if (searchElRef.current) {
 					searchElRef.current.value = '';
+					triggerChangeEvent(searchElRef.current);
 				}
 				if (selectElRef.current) {
 					selectElRef.current.value = '';
 				}
 				setClearStatus('selection cleared');
 			},
-			[options],
+			[options, triggerChangeEvent],
 		);
 
 		const handleInputKeyDown = React.useCallback(

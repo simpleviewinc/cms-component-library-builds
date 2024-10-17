@@ -1,7 +1,14 @@
 :where(.nav-logo) {
 	display: var(--logo-display-override, inline-block);
 	width: var(--logo-width-override, 148px);
-	margin: var(--logo-margin-override, 24px);
+	margin-inline: var(
+		--logo-margin-inline-override,
+		var(--logo-margin-override, 24px)
+	);
+	margin-block: var(
+		--logo-margin-block-override,
+		var(--logo-margin-override, 24px)
+	);
 }
 
 :where(.nav-logo img),
@@ -18,6 +25,13 @@
 @container (min-width: 62.5em) {
 	:where(.nav-logo) {
 		width: var(--logo-width-override, 148px);
-		margin: var(--logo-margin-override, 40px);
+		margin-inline: var(
+			--logo-margin-inline-override,
+			var(--logo-margin-override, 40px)
+		);
+		margin-block: var(
+			--logo-margin-block-override,
+			var(--logo-margin-override, 40px)
+		);
 	}
 }
