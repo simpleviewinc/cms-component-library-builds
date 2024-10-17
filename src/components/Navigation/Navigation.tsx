@@ -3,6 +3,8 @@ import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Navigation.module.css';
 import {
+	CascadingNavbarProps,
+	ComboNavbarProps,
 	NavigationProps,
 	NavigationVariants,
 } from './navigation-types';
@@ -30,8 +32,6 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 	function Navigation(
 		{
 			type = NavigationVariants.cascading,
-			showSecondaryNav = true,
-			positionCascadingRightmostDropdownsOnLeft = true,
 			navLists,
 			logoLink,
 			logoLabel,
@@ -39,42 +39,53 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 			socialMedia,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
-			ctaChildrenDesktop,
+			headerWidgetsDesktop,
 			searchInputRef,
-			mobileNavMenuAriaLabel,
-			mobileNavMenuCloseIcon,
-			mobileNavHideMenuText,
-			mobileNavMenuOpenIcon,
-			mobileSearchLabel = 'Search',
-			mobileSearchName = 'mobile-nav-search',
-			mobileSearchHint,
-			mobileSearchLabelHidden = true,
-			mobileSearchPlaceholder = 'Search...',
 			className = '',
+			headerAttributesExtra,
 			...args
 		},
 		ref,
 	) {
+		const classNames = ['navigation', type];
+		if (type === NavigationVariants.cascading) {
+			if ((args as CascadingNavbarProps)?.showSecondaryNav) {
+				classNames.push('show-secondary');
+			} else {
+				classNames.push('primary-only');
+			}
+		}
+
 		const classes = getClasses({
-			classes: [
-				'navigation',
-				showSecondaryNav ? 'show-secondary' : 'primary-only',
-				type,
-				...className.trim().split(' '),
-			],
+			classes: [...classNames, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
 		const CascadingNavbar = lazy(
 			() => import('./variants/CascadingNavbar'),
 		);
-		// const ComboNavbar = lazy(
-		// 	() => import('./variants/ComboNavbar'),
-		// );
+		const ComboNavbar = lazy(
+			() => import('./variants/ComboNavbar'),
+		);
 
 		const NavComponent = useMemo(() => {
 			switch (type) {
 				case NavigationVariants.cascading:
+					// eslint-disable-next-line no-case-declarations
+					const {
+						showSecondaryNav = true,
+						positionCascadingRightmostDropdownsOnLeft = true,
+						mobileNavMenuAriaLabel,
+						mobileNavMenuCloseIcon,
+						mobileNavHideMenuText,
+						mobileNavMenuOpenIcon,
+						mobileSearchLabel = 'Search',
+						mobileSearchName = 'mobile-nav-search',
+						mobileSearchHint,
+						mobileSearchLabelHidden = true,
+						mobileSearchPlaceholder = 'Search...',
+					} = args as CascadingNavbarProps;
+
 					return (
 						<CascadingNavbar
 							logoLink={logoLink}
@@ -92,7 +103,7 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							ctaChildrenMobileFooter={
 								ctaChildrenMobileFooter
 							}
-							ctaChildrenDesktop={ctaChildrenDesktop}
+							headerWidgetsDesktop={headerWidgetsDesktop}
 							mobileNavMenuAriaLabel={
 								mobileNavMenuAriaLabel
 							}
@@ -117,56 +128,87 @@ const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 							}
 						/>
 					);
-				// case NavigationVariants.combo:
-				// 	return (
-				// 		<ComboNavbar />
-				// 	);
+				case NavigationVariants.combo:
+					// eslint-disable-next-line no-case-declarations
+					const {
+						shortcutLinks,
+						navMenuAriaLabel,
+						navMenuCloseIcon,
+						navHideMenuText,
+						navMenuOpenIcon,
+						menuCallouts,
+						searchLabel = 'Search',
+						searchName = 'mobile-nav-search',
+						searchHint,
+						searchLabelHidden = true,
+						searchPlaceholder = 'Search...',
+					} = args as ComboNavbarProps;
+
+					return (
+						<ComboNavbar
+							logoLink={logoLink}
+							logoLabel={logoLabel}
+							logoAsset={logoAsset}
+							navLists={navLists}
+							shortcutLinks={shortcutLinks}
+							socialMedia={socialMedia}
+							ctaChildrenMobileHeader={
+								ctaChildrenMobileHeader
+							}
+							ctaChildrenMobileFooter={
+								ctaChildrenMobileFooter
+							}
+							headerWidgetsDesktop={headerWidgetsDesktop}
+							navMenuAriaLabel={navMenuAriaLabel}
+							navMenuCloseIcon={navMenuCloseIcon}
+							navHideMenuText={navHideMenuText}
+							navMenuOpenIcon={navMenuOpenIcon}
+							menuCallouts={menuCallouts}
+							searchInputRef={searchInputRef}
+							searchLabel={searchLabel}
+							searchName={searchName}
+							searchHint={searchHint}
+							searchLabelHidden={searchLabelHidden}
+							searchPlaceholder={searchPlaceholder}
+						/>
+					);
 				default:
 					return null;
 			}
 		}, [
 			CascadingNavbar,
-			// ComboNavbar,
+			ComboNavbar,
 			type,
 			navLists,
-			showSecondaryNav,
 			socialMedia,
-			positionCascadingRightmostDropdownsOnLeft,
 			ctaChildrenMobileHeader,
 			ctaChildrenMobileFooter,
-			ctaChildrenDesktop,
+			headerWidgetsDesktop,
 			logoAsset,
 			logoLabel,
 			logoLink,
-			mobileNavMenuAriaLabel,
-			mobileNavMenuCloseIcon,
-			mobileNavHideMenuText,
-			mobileNavMenuOpenIcon,
 			searchInputRef,
-			mobileSearchLabel,
-			mobileSearchName,
-			mobileSearchHint,
-			mobileSearchLabelHidden,
-			mobileSearchPlaceholder,
+			args,
 		]);
 
 		return (
 			<ErrorBoundary name='Navigation'>
-				<nav
+				<div
+					{...headerAttributesExtra}
 					className={classes}
 					ref={ref}
-					{...args}
 				>
 					{NavComponent ? (
-						<Suspense fallback={<div>Loading...</div>}>
+						<Suspense fallback={<div />}>
 							{NavComponent}
 						</Suspense>
 					) : (
 						<div>No navigation type found</div>
 					)}
-				</nav>
+				</div>
 			</ErrorBoundary>
 		);
 	},
 );
+
 export default Navigation;

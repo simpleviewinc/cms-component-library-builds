@@ -31,7 +31,7 @@ const CascadingNavbar = forwardRef<
 		socialMedia,
 		ctaChildrenMobileHeader,
 		ctaChildrenMobileFooter,
-		ctaChildrenDesktop,
+		headerWidgetsDesktop,
 		searchInputRef,
 		logoAsset,
 		logoLink,
@@ -48,7 +48,6 @@ const CascadingNavbar = forwardRef<
 		mobileSearchLabelHidden = true,
 		mobileSearchPlaceholder = 'Search...',
 		className = '',
-		...otherProps
 	},
 	ref,
 ) {
@@ -101,7 +100,6 @@ const CascadingNavbar = forwardRef<
 			<div
 				className={classes}
 				ref={ref}
-				{...otherProps}
 			>
 				<div className={styles.desktop}>
 					<div className={styles.logo}>
@@ -121,7 +119,7 @@ const CascadingNavbar = forwardRef<
 									}
 								/>
 								<NavCallsToAction>
-									{ctaChildrenDesktop}
+									{headerWidgetsDesktop}
 								</NavCallsToAction>
 							</div>
 						)}
