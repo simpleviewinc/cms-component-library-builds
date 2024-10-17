@@ -43,6 +43,7 @@
 	background-color: var(--brand-600);
 	border-radius: var(--radius-xs);
 	cursor: default;
+	overflow: hidden;
 }
 
 .slider-input input[type='range']::-webkit-slider-runnable-track {
@@ -180,4 +181,15 @@
 
 :where(.slider-input .hint.bottom) {
 	padding-top: calc(var(--thumb-size) * 1.5);
+}
+
+:where(.slider-input .input-wrapper) {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	padding-top: var(--slider-input-number-input-padding-top, 12px);
+}
+
+:where(.slider-input.bottom .input-wrapper) {
+	padding-top: var(--slider-input-number-input-padding-top, 36px);
 }
