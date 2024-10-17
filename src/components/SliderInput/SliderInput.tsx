@@ -1,4 +1,12 @@
-import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import React, {
+	forwardRef,
+	useState,
+	useEffect,
+	useRef,
+	useMemo,
+	lazy,
+	Suspense,
+} from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -70,6 +78,18 @@ export type SliderInputProps = {
 	 */
 	controlledEndingValue?: number;
 	/**
+	 * Show or hide the input fields for the max and min values.
+	 */
+	showInputs?: boolean;
+	/**
+	 * If `showInput` is set to true, this will display a label for the min input.
+	 */
+	minInputText?: string;
+	/**
+	 * If `showInput` is set to true, this will display a label for the max input.
+	 */
+	maxInputText?: string;
+	/**
 	 * A setState callback function to set the value of the first slider thumb.
 	 */
 	setStartingValue?: React.Dispatch<React.SetStateAction<number>>;
@@ -107,6 +127,9 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 			showLabel = true,
 			controlledStartingValue,
 			controlledEndingValue,
+			showInputs,
+			maxInputText = '',
+			minInputText = '',
 			setStartingValue,
 			setEndingValue,
 			...args
@@ -175,6 +198,10 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 				);
 			}
 		}
+
+		const SliderNumberInput = useMemo(() => {
+			return lazy(() => import('./lib/SliderNumberInput'));
+		}, []);
 
 		const slider1Ref = useRef<HTMLInputElement>(null);
 		const slider2Ref = useRef<HTMLInputElement>(null);
@@ -245,8 +272,12 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 		) => {
 			const newEndValue = Number(e.target?.value);
 			const newStartValue = newEndValue - minGap;
-
-			if (newStartValue >= startValue) {
+			if (newEndValue > MAX) {
+				setEndValue(MAX);
+				if (setEndingValue) {
+					setEndingValue(MAX);
+				}
+			} else if (newStartValue >= startValue) {
 				setEndValue(newEndValue);
 				if (setEndingValue) {
 					setEndingValue(newEndValue);
@@ -459,6 +490,64 @@ const SliderInput = forwardRef<HTMLDivElement, SliderInputProps>(
 						>
 							{hint}
 						</span>
+					)}
+					{!!showInputs && (
+						<div className={styles['input-wrapper']}>
+							<Suspense fallback={<div />}>
+								<SliderNumberInput
+									labelHidden={minInputText === ''}
+									label={minInputText}
+									type='number'
+									step={step}
+									min={MIN}
+									max={MAX}
+									value={startValue}
+									aria-valuenow={startValue}
+									aria-label={`${prefix} ${startValue} ${suffix}`}
+									aria-valuetext={`${prefix} ${startValue} ${suffix}`}
+									aria-valuemin={MIN}
+									aria-valuemax={MAX}
+									prefix={prefix}
+									suffix={suffix}
+									name={`${ID}-min-number-input`}
+									id={`${ID}-min-number-input`}
+									onBlur={(e) => {
+										handleStartChange(e);
+									}}
+									onChange={(e) => {
+										setStartValue(
+											parseFloat(e.target.value),
+										);
+									}}
+								/>
+								<SliderNumberInput
+									labelHidden={maxInputText === ''}
+									label={maxInputText}
+									type='number'
+									step={step}
+									min={MIN}
+									max={MAX}
+									value={endValue}
+									aria-valuenow={endValue}
+									aria-label={`${prefix} ${endValue} ${suffix}`}
+									aria-valuetext={`${prefix} ${endValue} ${suffix}`}
+									aria-valuemin={MIN}
+									aria-valuemax={MAX}
+									prefix={prefix}
+									suffix={suffix}
+									name={`${ID}-max-number-input`}
+									id={`${ID}-max-number-input`}
+									onBlur={(e) => {
+										handleEndChange(e);
+									}}
+									onChange={(e) => {
+										setEndValue(
+											parseFloat(e.target.value),
+										);
+									}}
+								/>
+							</Suspense>
+						</div>
 					)}
 				</div>
 			</ErrorBoundary>

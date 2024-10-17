@@ -10,7 +10,7 @@ export default {
 } as Meta<typeof DropdownInput>;
 
 const Template: StoryFn<typeof DropdownInput> = (
-	args: DropdownInputProps,
+	args: Omit<DropdownInputProps, 'onChange'>,
 ) => {
 	return (
 		<div
@@ -18,7 +18,16 @@ const Template: StoryFn<typeof DropdownInput> = (
 				minHeight: '400px',
 			}}
 		>
-			<DropdownInput {...args} />
+			<DropdownInput
+				onChange={(e) => {
+					// eslint-disable-next-line no-console
+					console.log(
+						'Updated onChange value:',
+						e.target.value,
+					);
+				}}
+				{...args}
+			/>
 		</div>
 	);
 };

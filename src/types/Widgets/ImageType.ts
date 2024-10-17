@@ -88,6 +88,7 @@ type WidgetImageType = {
 	inAssetRequest?: boolean;
 	alt_text?: string;
 	expired?: boolean;
+	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	[key: string]: any; // custom fileds handler
 };
 

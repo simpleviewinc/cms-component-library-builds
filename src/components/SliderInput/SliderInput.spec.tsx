@@ -16,7 +16,15 @@ const end = 29;
 const suffix = '%';
 const prefix = '$';
 
+jest.mock('./lib/SliderNumberInput', () =>
+	jest.requireActual('./lib/SliderNumberInput'),
+);
+
 describe('SliderInput', () => {
+	afterEach(() => {
+		jest.clearAllMocks();
+	});
+
 	it('renders a slider component', () => {
 		render(
 			<SliderInput
@@ -151,6 +159,38 @@ describe('SliderInput', () => {
 		expect(
 			screen.getByText(`${prefix}${end}${suffix}`),
 		).toBeInTheDocument();
+	});
+
+	it('should render min and max number inputs', async () => {
+		const minText = 'MIN TEXT';
+		const maxText = 'MAX TEXT';
+		render(
+			<SliderInput
+				label={label}
+				id={sliderId}
+				startName={startName}
+				endName={endName}
+				startingValue={start}
+				endingValue={end}
+				minInputText={minText}
+				maxInputText={maxText}
+				showInputs
+				variant='bottom'
+				data-testid='input-slider'
+			/>,
+		);
+		const minNumberInput = await screen.findByLabelText(minText);
+		const maxNumberInput = await screen.findByLabelText(maxText);
+
+		expect(minNumberInput).toBeInTheDocument();
+		expect(minNumberInput).toHaveAttribute('value', `${start}`);
+		expect(minNumberInput).toHaveAttribute('min', '0');
+		expect(minNumberInput).toHaveAttribute('max', '100');
+
+		expect(maxNumberInput).toBeInTheDocument();
+		expect(maxNumberInput).toHaveAttribute('value', `${end}`);
+		expect(maxNumberInput).toHaveAttribute('min', '0');
+		expect(maxNumberInput).toHaveAttribute('max', '100');
 	});
 
 	it('should not have any testable a11y violations', async () => {
