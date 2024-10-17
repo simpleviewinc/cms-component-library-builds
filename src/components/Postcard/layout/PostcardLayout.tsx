@@ -89,7 +89,7 @@ const PostcardLayout = forwardRef<HTMLDivElement, PostcardLayoutProps>(
 					className={classes}
 					{...args}
 				>
-					{data.isDTN && (
+					{data.isDTN && slideType === 'slide' && (
 						<Text
 							as='span'
 							variant='textMd'
