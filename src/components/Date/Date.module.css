@@ -123,17 +123,35 @@
 }
 
 :where(.date-sticker-vertical.sm .date-month) {
-	font-size: var(--date-vertical-month-font-size-override, var(--font-size-text-xs));
-	font-weight: var(--date-vertical-month-font-weight-override, var(--font-weight-medium));
-	letter-spacing: var(--date-vertical-month-letter-spacing-override, var(--font-letterspacing-text-xs));
+	font-size: var(
+		--date-vertical-month-font-size-override,
+		var(--font-size-text-xs)
+	);
+	font-weight: var(
+		--date-vertical-month-font-weight-override,
+		var(--font-weight-medium)
+	);
+	letter-spacing: var(
+		--date-vertical-month-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
 	padding-bottom: 1px;
 	margin-top: -1px;
 }
 
 :where(.date-sticker-vertical.sm .date-day) {
-	font-size: var(--date-vertical-day-font-size-override, var(--font-size-text-xl));
-	font-weight: var(--date-vertical-day-font-weight-override, var(--font-weight-bold));
-	letter-spacing: var(--date-vertical-day-letter-spacing-override, var(--font-letterspacing-text-xl));
+	font-size: var(
+		--date-vertical-day-font-size-override,
+		var(--font-size-text-xl)
+	);
+	font-weight: var(
+		--date-vertical-day-font-weight-override,
+		var(--font-weight-bold)
+	);
+	letter-spacing: var(
+		--date-vertical-day-letter-spacing-override,
+		var(--font-letterspacing-text-xl)
+	);
 	margin-top: -1px;
 }
 

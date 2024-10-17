@@ -83,11 +83,21 @@
 
 @media (hover: hover) {
 	:where(.postcard-layout:hover .title),
-	:where(.postcard-layout .content-wrapper a:not(:global(.btn-primary), :global(.btn-link)):hover) {
+	:where(
+			.postcard-layout
+				.content-wrapper
+				a:not(:global(.btn-primary), :global(.btn-link)):hover
+		) {
 		text-decoration: underline;
 	}
-	
-	:where(.postcard-layout:hover:has(.content-wrapper a:not(.a.slide-wraplink):hover, button:hover) .title) {
+
+	:where(
+			.postcard-layout:hover:has(
+					.content-wrapper a:not(.a.slide-wraplink):hover,
+					button:hover
+				)
+				.title
+		) {
 		text-decoration: none;
 	}
 }

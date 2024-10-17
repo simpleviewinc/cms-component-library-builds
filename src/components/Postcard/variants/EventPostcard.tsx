@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
-import PostcardLayout, { PostcardLayoutProps } from '../layout/PostcardLayout';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
 import { Text } from '../../Text';
 import DateComponent from '../../Date';
 import { WrapLink } from '../../Link';
@@ -42,7 +44,14 @@ const EventPostcard = forwardRef<HTMLDivElement, EventPostcardProps>(
 			>
 				<div className={styles['text-content']}>
 					{!!data?.venue?.title && (
-						<WrapLink className={styles['venue-wrapper']} link={data.venue.url ? { url: data.venue.url } : null}>
+						<WrapLink
+							className={styles['venue-wrapper']}
+							link={
+								data.venue.url
+									? { url: data.venue.url }
+									: null
+							}
+						>
 							<Text
 								variant='textSm'
 								weight='medium'

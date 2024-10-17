@@ -124,12 +124,12 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.event.title,
 		);
-		const hasVenue = testData.event?.venue && postcard.textContent?.includes(
-			testData.event?.venue.title,
-		);
-		const hasCat = testData.event?.cat && postcard.textContent?.includes(
-			testData.event?.cat.title,
-		);
+		const hasVenue =
+			testData.event?.venue &&
+			postcard.textContent?.includes(testData.event?.venue.title);
+		const hasCat =
+			testData.event?.cat &&
+			postcard.textContent?.includes(testData.event?.cat.title);
 		const hasDateBlock = !!postcard.querySelector('.date-sticker');
 
 		expect(hasImage).toBeTruthy();
