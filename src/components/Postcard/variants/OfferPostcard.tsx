@@ -1,20 +1,17 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import { SVComponent } from '../../../types/shared';
+import PostcardLayout, { PostcardLayoutProps } from '../layout/PostcardLayout';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
 import { WrapLink } from '../../Link';
 import OfferDateValid from '../../OfferDateValid';
-import styles from '../Postcard.module.css';
+import styles from './OfferPostcard.module.css';
 
-export type OfferPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type OfferPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
+const OfferPostcard = forwardRef<HTMLDivElement, OfferPostcardProps>(
 	function OfferPostcard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -23,80 +20,49 @@ const OfferPostcard = forwardRef<HTMLElement, OfferPostcardProps>(
 			classes: ['postcard-offer', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.listings?.length ||
-			!!data.startDate ||
-			!!data.endDate;
 
 		return (
-			<article
-				className={classes}
+			<PostcardLayout
 				ref={ref}
+				className={classes}
+				data={data}
+				slideType='slide'
+				heading={heading}
 				{...otherProps}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['postcard-inner']}>
-					<div className={styles.details}>
-						<Text
-							className={styles['postcard-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
+				<div className={styles['text-content']}>
+					{!!data.listings?.[0] && (
+						<WrapLink
+							className={styles['listing-wrapper']}
+							link={
+								data.listings[0].url
+									? { url: data.listings[0].url }
+									: null
+							}
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							<Text
+								className={styles.listing}
+								variant='textSm'
+								weight='medium'
+							>
+								{data.listings?.[0].title}
+							</Text>
+						</WrapLink>
+					)}
+					{(!!data.startDate || !!data.endDate) && (
+						<Text
+							className={styles['valid-dates']}
+							variant='textSm'
+							weight='medium'
+						>
+							<OfferDateValid
+								startDate={data.startDate}
+								endDate={data.endDate}
+							/>
 						</Text>
-						{hasDetailList && (
-							<>
-								{!!data.listings?.length && (
-									<Text variant='slideMeta'>
-										{data.listings[0].title}
-									</Text>
-								)}
-								{(!!data.startDate ||
-									!!data.endDate) && (
-									<Text variant='slideMeta'>
-										<OfferDateValid
-											startDate={data.startDate}
-											endDate={data.endDate}
-										/>
-									</Text>
-								)}
-							</>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							id: data.asset._id,
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText || data.title,
-						}}
-						type={data.asset.type}
-						link={data.link}
-						hasTripBuilder={data.hasTripBuilder}
-						favoritesData={
-							data.recid
-								? {
-										type: data.type,
-										id: data.recid,
-								  }
-								: undefined
-						}
-					/>
+					)}
 				</div>
-			</article>
+			</PostcardLayout>
 		);
 	},
 );
