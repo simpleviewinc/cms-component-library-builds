@@ -18,9 +18,9 @@ const Template: StoryFn<typeof DropdownInput> = (
 				minHeight: '400px',
 			}}
 		>
-			{/* eslint-disable-next-line no-console */}
 			<DropdownInput
 				onChange={(e) => {
+					// eslint-disable-next-line no-console
 					console.log(
 						'Updated onChange value:',
 						e.target.value,
