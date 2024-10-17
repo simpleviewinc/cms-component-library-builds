@@ -9,9 +9,10 @@
 
 :where(.combo-nav .combo-nav-inner) {
 	position: relative;
-	display: grid;
-	grid-template-columns: minmax(0, 1fr);
+	display: flex;
+	flex-direction: column;
 	gap: 60px;
+	width: 100%;
 	max-width: 708px;
 }
 
@@ -49,8 +50,6 @@
 	position: absolute;
 	inset: 0 0 0 auto;
 	height: auto !important;
-	overflow-y: auto;
-	overflow-x: hidden;
 }
 
 :where(.combo-nav :global(.dropdown-inner)) {

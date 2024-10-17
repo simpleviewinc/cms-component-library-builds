@@ -46,7 +46,18 @@ Search.argTypes = {
 		},
 	},
 	value: {
-		description: 'The initial value of the search input',
+		description:
+			'The value of the search input (if this value changes after render, the input will update to the new value)',
+		type: { name: 'string', required: false },
+		table: {
+			type: {
+				summary: 'string',
+			},
+		},
+	},
+	defaultValue: {
+		description:
+			'The initial value of the search input (if this value changes after render, the input will __NOT__ update)',
 		type: { name: 'string', required: false },
 		table: {
 			type: {
