@@ -50,10 +50,16 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 			labelHidden = false,
 			className = '',
 			value: argsValue = undefined,
+			onChange,
 			...otherProps
 		},
 		ref,
 	) {
+		const inputRef = React.useRef<HTMLInputElement | null>(null);
+		React.useImperativeHandle(
+			ref,
+			() => inputRef.current as HTMLInputElement,
+		);
 		const [inputValue, setInputValue] = useState<string>(
 			argsValue ? String(argsValue) : '',
 		);
@@ -89,13 +95,23 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 		}
 
 		function handleClearInput() {
-			setInputValue('');
+			const newValue = '';
 
-			if (!ref) return;
+			if (!inputRef.current) {
+				setInputValue(newValue);
+				return;
+			}
 
-			(
-				ref as React.MutableRefObject<HTMLInputElement>
-			).current.focus();
+			const desc = Object.getOwnPropertyDescriptor(
+				Object.getPrototypeOf(inputRef.current),
+				'value',
+			);
+			desc?.set?.call(inputRef.current, newValue);
+			inputRef.current.dispatchEvent(
+				new Event('input', { bubbles: true }),
+			);
+
+			inputRef.current.focus();
 		}
 
 		return (
@@ -117,7 +133,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							aria-hidden='true'
 						/>
 						<input
-							ref={ref}
+							ref={inputRef}
 							type='text'
 							aria-describedby={
 								hint ? `${ID}-hinttext` : undefined
@@ -126,7 +142,10 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							id={ID}
 							name={NAME}
 							value={inputValue}
-							onInput={handleInput}
+							onChange={(e) => {
+								handleInput(e);
+								onChange?.(e);
+							}}
 							{...otherProps}
 						/>
 						<button
