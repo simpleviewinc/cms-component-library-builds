@@ -51,7 +51,7 @@ const Template: StoryFn<typeof Rows> = ({
 							dataArray.length - i
 						} Slide${
 							dataArray.length - i === 1 ? '' : 's'
-						})`}
+						}${i === 0 ? ', Truncated' : ''})`}
 						dataArray={dataArray.slice(
 							0,
 							dataArray.length - i,
