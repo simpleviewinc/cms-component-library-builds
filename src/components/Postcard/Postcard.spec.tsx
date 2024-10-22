@@ -234,11 +234,15 @@ describe('Postcard', () => {
 			testData.attraction.title,
 		);
 		const hasRegion =
-			testData.attraction.region && postcard.textContent?.includes(
+			testData.attraction.region &&
+			postcard.textContent?.includes(
 				testData.attraction.region.title,
 			);
 		const hasCategories =
-			testData.attraction?.subcats?.[0].title && postcard.textContent?.includes(testData.attraction.subcats[0].title);
+			testData.attraction?.subcats?.[0].title &&
+			postcard.textContent?.includes(
+				testData.attraction.subcats[0].title,
+			);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 
 		expect(hasImage).toBeTruthy();

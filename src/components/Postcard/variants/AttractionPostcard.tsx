@@ -1,7 +1,9 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
-import PostcardLayout, { PostcardLayoutProps } from '../layout/PostcardLayout';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
 import Rating from '../../Rating';
 import { Text } from '../../Text';
 import styles from './AttractionPostcard.module.css';
