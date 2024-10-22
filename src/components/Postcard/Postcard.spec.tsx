@@ -339,7 +339,8 @@ describe('Postcard', () => {
 			testData.mediaGallery.title,
 		);
 		const hasDescription =
-			testData.mediaGallery.description && postcard.textContent?.includes(
+			testData.mediaGallery.description &&
+			postcard.textContent?.includes(
 				testData.mediaGallery.description,
 			);
 		const hasAlbumCount =

@@ -27,8 +27,12 @@ const MediaGalleryPostcard = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const stickerTitle = data.albumCount ? `${data.albumCount}` : undefined;
-	const stickerSRTitle = `${stickerTitle} ${stickerTitle === '1' ? 'Photo' : 'Photos'}`;
+	const stickerTitle = data.albumCount
+		? `${data.albumCount}`
+		: undefined;
+	const stickerSRTitle = `${stickerTitle} ${
+		stickerTitle === '1' ? 'Photo' : 'Photos'
+	}`;
 	const stickerOverlay = (
 		<div className={styles['postcard-media-tag-wrapper']}>
 			<p
@@ -58,7 +62,9 @@ const MediaGalleryPostcard = forwardRef<
 			className={classes}
 			data={data}
 			slideType='mediagallery'
-			stickerOverlay={stickerTitle !== undefined && stickerOverlay}
+			stickerOverlay={
+				stickerTitle !== undefined && stickerOverlay
+			}
 			hidePhotoCredit
 			heading={heading}
 			{...otherProps}
