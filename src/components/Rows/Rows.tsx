@@ -77,8 +77,11 @@ export type RowsProps = {
 
 /**
  * Takes an array of data and renders it as a row of components
- * of given componentType. It also can optionally render a heading area
+ * of given `componentType`. It also can optionally render a heading area
  * with title and button.
+ *
+ * Each `componentType` has a maximum supported number of slides, if more
+ * slides than that are provided, they will be truncated.
  */
 const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	{

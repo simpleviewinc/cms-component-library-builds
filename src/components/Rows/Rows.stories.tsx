@@ -13,6 +13,7 @@ const data: DataType[] = [
 	{ hasTripBuilder: true, ...testData.attraction },
 	{ hasTripBuilder: true, ...testData.event },
 	{ hasTripBuilder: true, ...testData.bookDirect },
+	{ hasTripBuilder: true, ...testData.blog },
 ];
 
 const link: LinkProps = {
@@ -64,7 +65,7 @@ const Template: StoryFn<typeof Rows> = ({
 
 export const CardRow = Template.bind({});
 CardRow.args = {
-	dataArray: data.slice(0, 5),
+	dataArray: data.slice(0, 6),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'card',
 	rowTitle: 'Card',
@@ -76,7 +77,7 @@ CardRow.parameters = {
 
 export const CoverRow = Template.bind({});
 CoverRow.args = {
-	dataArray: data.slice(0, 3),
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
 	componentType: 'cover',
@@ -89,7 +90,7 @@ CoverRow.parameters = {
 
 export const TidbitRow = Template.bind({});
 TidbitRow.args = {
-	dataArray: data.slice(0, 4),
+	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
 	componentType: 'tidbit',
@@ -102,7 +103,7 @@ TidbitRow.parameters = {
 
 export const TileRow = Template.bind({});
 TileRow.args = {
-	dataArray: data.slice(0, 5),
+	dataArray: data.slice(0, 6),
 	heading: 6,
 	componentType: 'tile',
 	rowTitle: 'Tile',
@@ -126,7 +127,7 @@ IconTileRow.parameters = {
 
 export const PostcardRow = Template.bind({});
 PostcardRow.args = {
-	dataArray: data.slice(0, 2),
+	dataArray: data.slice(0, 3),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'postcard',
 	rowTitle: 'Postcard',
@@ -138,7 +139,7 @@ PostcardRow.parameters = {
 
 export const ImageTidbitRow = Template.bind({});
 ImageTidbitRow.args = {
-	dataArray: data.slice(0, 3),
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'imageTidbit',
 	rowTitle: 'Image Tidbit',
