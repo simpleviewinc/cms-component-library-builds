@@ -49,6 +49,11 @@
 	);
 }
 
+:where(.icon-tile :global(.icon)) {
+	flex-shrink: 0;
+	min-width: 1.5625rem;
+}
+
 @media (hover: hover) {
 	:where(.icon-tile:hover) {
 		color: var(
