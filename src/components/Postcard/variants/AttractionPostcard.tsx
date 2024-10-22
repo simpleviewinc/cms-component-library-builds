@@ -32,7 +32,7 @@ const AttractionPostcard = forwardRef<
 			ref={ref}
 			className={classes}
 			data={data}
-			slideType='lodging'
+			slideType='attraction'
 			heading={heading}
 			{...otherProps}
 		>
