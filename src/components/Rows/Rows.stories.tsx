@@ -77,7 +77,7 @@ CardRow.parameters = {
 
 export const CoverRow = Template.bind({});
 CoverRow.args = {
-	dataArray: data.slice(0, 4),
+	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
 	componentType: 'cover',
@@ -103,7 +103,7 @@ TidbitRow.parameters = {
 
 export const TileRow = Template.bind({});
 TileRow.args = {
-	dataArray: data.slice(0, 6),
+	dataArray: data,
 	heading: 6,
 	componentType: 'tile',
 	rowTitle: 'Tile',
@@ -127,7 +127,7 @@ IconTileRow.parameters = {
 
 export const PostcardRow = Template.bind({});
 PostcardRow.args = {
-	dataArray: data.slice(0, 3),
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'postcard',
 	rowTitle: 'Postcard',
