@@ -65,6 +65,10 @@ export type RowsProps = {
 	 * The type of component to render
 	 */
 	componentType: RowComponentType;
+	/**
+	 * Remove the default max width and inline padding
+	 */
+	fullwidth?: boolean;
 } & SVComponent &
 	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
 	Optional<CoverProps, 'data'> &
@@ -101,6 +105,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		dataArray,
 		componentType,
 		listingsCategoryMap,
+		fullwidth,
 		...args
 	},
 	ref,
@@ -138,6 +143,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	const classes = getClasses({
 		classes: [
 			'rows',
+			fullwidth ? 'full-width' : 'contained-width',
 			componentType,
 			`slide-count-${filteredData.length}`,
 			...className.trim().split(' '),

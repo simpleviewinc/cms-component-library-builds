@@ -4,13 +4,23 @@
 	--rows-rows: repeat(2, 1fr);
 	--rows-gap: var(--space-3);
 	--rows-name: rows;
+	overflow: hidden;
+	margin-inline: auto;
+}
+
+:where(.rows.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.rows.contained-width) {
 	padding-inline: var(
 		--rows-padding-inline-override,
 		var(--page-margin)
 	);
-	overflow: hidden;
-	max-width: var(--width-content-with-margin);
-	margin-inline: auto;
+	max-width: var(
+		--rows-max-width-override,
+		var(--width-content-with-margin)
+	);
 }
 
 :where(.rows .row-heading) {
