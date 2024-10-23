@@ -266,13 +266,12 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = testData.blog.cats && postcard.textContent?.includes(
-			testData.blog.cats[0].title,
-		);
+		const hasCategory =
+			testData.blog.cats &&
+			postcard.textContent?.includes(testData.blog.cats[0].title);
 		const hasTeaser =
-			testData.blog.teaser && postcard.textContent?.includes(
-				testData.blog.teaser
-			);
+			testData.blog.teaser &&
+			postcard.textContent?.includes(testData.blog.teaser);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
