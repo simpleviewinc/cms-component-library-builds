@@ -44,4 +44,8 @@
 		letter-spacing: var(--font-letterspacing-text-md);
 		line-height: var(--font-lineheight-text-md);
 	}
+
+  :where(.postcard-tour .time-range :global(.icon)) {
+    --icon-font-size-override: 1.125rem;
+  }
 }
