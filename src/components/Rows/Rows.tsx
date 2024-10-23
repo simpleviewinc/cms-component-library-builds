@@ -198,6 +198,10 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 							<Link
 								{...linkDetails}
 								to={linkDetails.to}
+								size={linkDetails.size || 'small'}
+								variant={
+									linkDetails.variant || 'linkGray'
+								}
 							>
 								{buttonLabel}
 								{rowLinkEndIcon && (
@@ -211,17 +215,21 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				<Suspense fallback={<div />}>
 					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
-							<Component
-								className={
-									styles['component-container']
-								}
+							<div
+								className={styles['container-root']}
 								key={`${ID}-${datum.type}-${datum.recid}`}
-								listingsCategoryMap={
-									listingsCategoryMap
-								}
-								data={datum}
-								{...args}
-							/>
+							>
+								<Component
+									className={
+										styles['component-container']
+									}
+									listingsCategoryMap={
+										listingsCategoryMap
+									}
+									data={datum}
+									{...args}
+								/>
+							</div>
 						))}
 					</div>
 				</Suspense>

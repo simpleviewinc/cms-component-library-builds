@@ -5,6 +5,10 @@
 	--rows-gap: 0.25rem;
 }
 
+:where(.rows.iconTile :global(.icon-tile)) {
+	height: 100%;
+}
+
 /* 4 across */
 :where(.rows.iconTile.slide-count-4) {
 	--rows-columns: repeat(2, 1fr);

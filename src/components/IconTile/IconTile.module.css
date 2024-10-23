@@ -52,6 +52,7 @@
 :where(.icon-tile :global(.icon)) {
 	flex-shrink: 0;
 	min-width: 1.5625rem;
+	max-height: fit-content;
 }
 
 @media (hover: hover) {

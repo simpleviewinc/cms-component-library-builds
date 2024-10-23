@@ -44,9 +44,10 @@
 	grid-template-rows: var(--rows-rows-override, var(--rows-rows));
 }
 
-:where(.rows .row-wrapper > *) {
+:where(.rows .row-wrapper > .container-root) {
 	container-type: var(--container-type-override, inline-size);
 	container-name: var(--rows-name-override, var(--rows-name));
+	height: 100%;
 }
 
 @container (min-width: 37.5rem) {
