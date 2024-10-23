@@ -4,7 +4,6 @@
 	--rows-rows: repeat(2, 1fr);
 	--rows-gap: var(--space-3);
 	--rows-name: rows;
-	overflow: hidden;
 	margin-inline: auto;
 }
 
