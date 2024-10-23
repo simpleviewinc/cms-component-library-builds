@@ -166,13 +166,11 @@ describe('Postcard', () => {
 				testData.tour.subcats[0].title,
 			);
 		const hasRegion =
-			testData.tour.region && postcard.textContent?.includes(
-				testData.tour.region.title,
-			);
+			testData.tour.region &&
+			postcard.textContent?.includes(testData.tour.region.title);
 		const hasTimeRange =
-			testData.tour.time_range && postcard.textContent?.includes(
-				testData.tour.time_range,
-			);
+			testData.tour.time_range &&
+			postcard.textContent?.includes(testData.tour.time_range);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
