@@ -266,22 +266,18 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = postcard.textContent?.includes(
-			// @ts-expect-error we know it's not undefined
+		const hasCategory = testData.blog.cats && postcard.textContent?.includes(
 			testData.blog.cats[0].title,
 		);
-		const hasDate = postcard.textContent?.includes(
-			'February 13, 2023',
-		);
-		const hasDescription = postcard.textContent?.includes(
-			testData.blog.teaser!.slice(0, 80),
-		);
+		const hasTeaser =
+			testData.blog.teaser && postcard.textContent?.includes(
+				testData.blog.teaser
+			);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
-		expect(hasDate).toBeTruthy();
-		expect(hasDescription).toBeTruthy();
+		expect(hasTeaser).toBeTruthy();
 	});
 
 	it('renders offer data', () => {

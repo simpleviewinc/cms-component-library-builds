@@ -1,0 +1,35 @@
+:where(.postcard-blog .teaser) {
+  color: var(--gray-600);
+  display: none;
+}
+
+:where(.postcard-blog .subtitle) {
+  color: var(--gray-600);
+}
+
+@container (min-width: 35em) {
+  :where(.postcard-blog .teaser) {
+    display: block;
+  }
+
+  :where(.postcard-blog .subtitle) {
+    font-size: var(--font-size-text-sm);
+    letter-spacing: var(--font-letterspacing-text-sm);
+    line-height: var(--font-lineheight-text-sm);
+  }
+}
+
+@container (min-width: 56.25em) {
+  :where(.postcard-blog .teaser) {
+    font-weight: var(--font-weight-regular);
+    font-size: var(--font-size-body-md);
+    letter-spacing: var(--font-letterspacing-body-md);
+    line-height: var(--font-lineheight-body-md);
+  }
+
+  :where(.postcard-blog .subtitle) {
+    font-size: var(--font-size-text-md);
+    letter-spacing: var(--font-letterspacing-text-md);
+    line-height: var(--font-lineheight-text-md);
+  }
+}
