@@ -197,22 +197,21 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.trail.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.trail.region!.title,
+		const hasRegion = testData.trail.region && postcard.textContent?.includes(
+			testData.trail.region.title,
 		);
-		const hasDistance = postcard.textContent?.includes('2.5 Miles');
-		const hasDifficulty = postcard.textContent
+		const hasDistance =
+			testData.trail.distance && postcard.textContent?.includes(
+				testData.trail.distance,
+			);
+		const hasDifficulty = testData.trail.difficulty && postcard.textContent
 			?.toLowerCase()
-			.includes('moderate');
-		const hasCategories = testData.trail
-			.tags!.slice(0, 2)
-			.every((tag) => postcard.textContent?.includes(tag.title));
+			.includes(testData.trail.difficulty);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasDistance).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
 		expect(hasDifficulty).toBeTruthy();
 	});
 

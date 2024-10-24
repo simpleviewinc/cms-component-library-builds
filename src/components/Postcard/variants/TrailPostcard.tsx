@@ -1,23 +1,20 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
+import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-import TagList from '../../TagList';
-import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
-import styles from '../Postcard.module.css';
+import DifficultySticker from '../../DifficultySticker';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
+import styles from './TrailPostcard.module.css';
 
-export type TrailPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type TourPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
-	function TrailPostcard(
+const TourPostcard = forwardRef<HTMLDivElement, TourPostcardProps>(
+	function TourPostcard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
@@ -25,86 +22,52 @@ const TrailPostcard = forwardRef<HTMLElement, TrailPostcardProps>(
 			classes: ['postcard-trail', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.region || !!data.tags?.length || !!data.distance;
+		const difficultySticker = !!data.difficulty && (
+			<DifficultySticker
+				className={styles.difficulty}
+				level={data.difficulty}
+			/>
+		);
 
 		return (
-			<article
-				className={classes}
+			<PostcardLayout
 				ref={ref}
+				className={classes}
+				data={data}
+				subtitle={difficultySticker}
+				slideType='trail'
+				heading={heading}
 				{...otherProps}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['postcard-inner']}>
-					<div className={styles.details}>
-						{!!data.difficulty && (
-							<DifficultySticker
-								className={
-									styles['postcard-difficulty']
-								}
-								level={data.difficulty}
-							/>
-						)}
+				<div className={styles['text-content']}>
+					{!!data?.region?.title && (
 						<Text
-							className={styles['postcard-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
+							variant='textSm'
+							className={styles.region}
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.region.title}
 						</Text>
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-								{!!data.tags?.length && (
-									<TagList
-										tags={data.tags.map((tag) => ({
-											title: tag.title,
-										}))}
-									/>
-								)}
-								{!!data.distance && (
-									<Text
-										className={styles['icon-item']}
-										variant='slideMeta'
-									>
-										<Icon name='person-hiking' />
-										{data.distance}
-									</Text>
-								)}
-							</>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							id: data.asset._id,
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText || data.title,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
+					)}
+					{!!data.distance && (
+						<Text
+							className={styles.distance}
+							variant='textSm'
+							weight='medium'
+							as='div'
+						>
+							<Icon
+								name='person-hiking'
+								iconSize='sm'
+							/>
+							<span className={styles['icon-item']}>
+								{data.distance}
+							</span>
+						</Text>
+					)}
 				</div>
-			</article>
+			</PostcardLayout>
 		);
 	},
 );
 
-export default TrailPostcard;
+export default TourPostcard;
