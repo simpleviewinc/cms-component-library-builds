@@ -27,6 +27,7 @@
 	}
 }
 
+/* 4 across transitions to desktop layout late due to content overflow */
 @container (min-width: 75em) {
 	:where(.rows.cover.slide-count-4) {
 		--rows-columns: repeat(2, 1fr);
@@ -35,7 +36,7 @@
 		--cover-max-width-override: 686px;
 	}
 
-  :where(.rows.cover.slide-count-4) {
-    --rows-columns: repeat(4, 1fr);
-  }
+	:where(.rows.cover.slide-count-4) {
+		--rows-columns: repeat(4, 1fr);
+	}
 }
