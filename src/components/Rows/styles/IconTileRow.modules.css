@@ -3,10 +3,31 @@
 	--rows-columns: repeat(3, 1fr);
 	--rows-rows: repeat(1, 1fr);
 	--rows-gap: 0.25rem;
+	--icon-tile-padding-block-override: 0.75rem;
+	--icon-tile-padding-inline-override: 0.5rem;
+	--icon-tile-gap-override: 0.125rem;
+	--icon-tile-icon-max-size: 1.125rem;
+	--icon-tile-font-size: var(--font-size-text-xs);
+	--icon-tile-line-height: var(--font-lineheight-text-xs);
+	--icon-tile-font-letterspacing: var(--font-letterspacing-text-xs);
+	--icon-tile-font-weight: var(--font-weight-semibold);
 }
 
 :where(.rows.iconTile :global(.icon-tile)) {
 	height: 100%;
+}
+
+:where(.rows.iconTile :global(.icon-tile .icon)) {
+	--icon-font-size-override: var(--icon-tile-icon-max-size);
+	max-width: var(--icon-tile-icon-max-size);
+	max-height: var(--icon-tile-icon-max-size);
+}
+
+:where(.rows.iconTile :global(.icon-tile :is(h1, h2, h3, h4, h5, h6))) {
+	font-size: var(--icon-tile-font-size);
+	line-height: var(--icon-tile-line-height);
+	letter-spacing: var(--icon-tile-font-letterspacing);
+	font-weight: var(--icon-tile-font-weight);
 }
 
 /* 4 across */
@@ -94,6 +115,18 @@
 }
 
 @container (min-width: 37.5em) {
+	:where(.rows.iconTile) {
+		--icon-tile-padding-block-override: 1.25rem;
+		--icon-tile-padding-inline-override: 1.25rem;
+		--icon-tile-gap-override: 0.25rem;
+		--icon-tile-icon-max-size: 1.375rem;
+		--icon-tile-font-size: var(--font-size-text-md);
+		--icon-tile-line-height: var(--font-lineheight-text-md);
+		--icon-tile-font-letterspacing: var(
+			--font-letterspacing-text-md
+		);
+	}
+
 	/* 4 across */
 	:where(.rows.iconTile.slide-count-4) {
 		--rows-columns: repeat(4, 1fr);
@@ -115,6 +148,16 @@
 	:where(.rows.iconTile.slide-count-6) {
 		--rows-columns: repeat(6, 1fr);
 		--rows-rows: repeat(1, 1fr);
+		--icon-tile-padding-block-override: 0.75rem;
+		--icon-tile-padding-inline-override: 0.5rem;
+		--icon-tile-gap-override: 0.125rem;
+		--icon-tile-icon-max-size: 1.125rem;
+		--icon-tile-font-size: var(--font-size-text-xs);
+		--icon-tile-line-height: var(--font-lineheight-text-xs);
+		--icon-tile-font-letterspacing: var(
+			--font-letterspacing-text-xs
+		);
+		--icon-tile-font-weight: var(--font-weight-semibold);
 	}
 
 	/* 7 across */
@@ -161,13 +204,31 @@
 
 @container (min-width: 62.5em) {
 	:where(.rows.iconTile) {
-		--rows-gap: 0.667rem;
+		--rows-gap: 0.5rem;
+		--icon-tile-padding-block-override: 1.25rem;
+		--icon-tile-padding-inline-override: 2.5rem;
+		--icon-tile-gap-override: 0.5rem;
+		--icon-tile-icon-max-size: 2.125rem;
+		--icon-tile-font-size: var(--font-size-text-xl);
+		--icon-tile-line-height: var(--font-lineheight-text-xl);
+		--icon-tile-font-letterspacing: var(
+			--font-letterspacing-text-xl
+		);
 	}
 
 	/* 7 across */
 	:where(.rows.iconTile.slide-count-7) {
 		--rows-columns: repeat(7, 1fr);
 		--rows-rows: repeat(1, 1fr);
+		--icon-tile-padding-block-override: 1.25rem;
+		--icon-tile-padding-inline-override: 1.25rem;
+		--icon-tile-gap-override: 0.25rem;
+		--icon-tile-icon-max-size: 1.375rem;
+		--icon-tile-font-size: var(--font-size-text-md);
+		--icon-tile-line-height: var(--font-lineheight-text-md);
+		--icon-tile-font-letterspacing: var(
+			--font-letterspacing-text-md
+		);
 	}
 
 	:where(.rows.iconTile.slide-count-7 .row-wrapper > *) {

@@ -18,7 +18,7 @@ const data: DataType[] = [
 
 const link: LinkProps = {
 	to: {
-		url: 'www.simpleviewinc.com',
+		url: 'https://www.simpleviewinc.com',
 		target: '_blank',
 	},
 };

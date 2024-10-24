@@ -25,13 +25,18 @@
 
 :where(.rows .row-heading) {
 	display: flex;
-	margin-block-end: var(--space-4);
+	margin-block-end: var(--space-3);
 	gap: var(--space-4);
+}
+
+:where(.rows .row-heading :is(h1, h2, h3, h4, h5, h6)) {
+	color: var(--base-black);
 }
 
 :where(.rows .row-heading :global(.link)) {
 	margin-block-start: 6px;
 	flex-shrink: 0;
+	font-weight: var(--font-weight-semibold);
 }
 
 :where(.rows .row-wrapper) {
@@ -55,7 +60,7 @@
 	width: 100%;
 }
 
-@container (min-width: 37.5rem) {
+@container (min-width: 37.5em) {
 	:where(.rows) {
 		--rows-gap: var(--space-4);
 		--rows-columns: min-max(min-content, 1fr);
@@ -63,5 +68,16 @@
 
 	:where(.rows .row-title) {
 		font-size: var(--font-size-display-sm);
+	}
+
+	:where(.rows .row-heading) {
+		margin-block-end: var(--space-4);
+	}
+
+	:where(.rows .row-heading :is(h1, h2, h3, h4, h5, h6)) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
+		font-weight: var(--font-weight-semibold);
 	}
 }
