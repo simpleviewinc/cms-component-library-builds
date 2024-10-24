@@ -3,7 +3,9 @@ import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
-import DifficultySticker, { DifficultyLevel } from '../../DifficultySticker';
+import DifficultySticker, {
+	DifficultyLevel,
+} from '../../DifficultySticker';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
@@ -22,12 +24,13 @@ const TourPostcard = forwardRef<HTMLDivElement, TourPostcardProps>(
 			classes: ['postcard-trail', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const difficultySticker = !!data.difficulty && data.difficulty in DifficultyLevel && (
-			<DifficultySticker
-				className={styles.difficulty}
-				level={data.difficulty}
-			/>
-		);
+		const difficultySticker = !!data.difficulty &&
+			data.difficulty in DifficultyLevel && (
+				<DifficultySticker
+					className={styles.difficulty}
+					level={data.difficulty}
+				/>
+			);
 
 		return (
 			<PostcardLayout
