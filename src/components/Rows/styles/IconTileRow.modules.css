@@ -11,14 +11,14 @@
 	--icon-tile-line-height: var(--font-lineheight-text-xs);
 	--icon-tile-font-letterspacing: var(--font-letterspacing-text-xs);
 	--icon-tile-font-weight: var(--font-weight-semibold);
-	--icon-tile-min-height: 5rem;
+	--icon-tile-row-min-height: 5rem;
 }
 
 :where(.rows.iconTile :global(.icon-tile)) {
 	height: 100%;
 	min-height: var(
 		--icon-tile-min-height-override,
-		var(--icon-tile-min-height)
+		var(--icon-tile-row-min-height)
 	);
 }
 
@@ -130,7 +130,7 @@
 		--icon-tile-font-letterspacing: var(
 			--font-letterspacing-text-md
 		);
-		--icon-tile-min-height: 5.875rem;
+		--icon-tile-row-min-height: 5.875rem;
 	}
 
 	/* 4 across */
@@ -220,7 +220,7 @@
 		--icon-tile-font-letterspacing: var(
 			--font-letterspacing-text-xl
 		);
-		--icon-tile-min-height: 8.25rem;
+		--icon-tile-row-min-height: 8.25rem;
 	}
 
 	/* 7 across */
