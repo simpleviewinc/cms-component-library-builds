@@ -164,6 +164,7 @@
 			--font-letterspacing-text-xs
 		);
 		--icon-tile-font-weight: var(--font-weight-semibold);
+		--icon-tile-row-min-height: 5rem;
 	}
 
 	/* 7 across */
@@ -236,6 +237,7 @@
 		--icon-tile-font-letterspacing: var(
 			--font-letterspacing-text-md
 		);
+		--icon-tile-row-min-height: 5.875rem;
 	}
 
 	:where(.rows.iconTile.slide-count-7 .row-wrapper > *) {
