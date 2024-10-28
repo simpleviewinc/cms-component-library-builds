@@ -12,8 +12,8 @@
 	justify-content: center;
 	gap: var(--icon-tile-gap-override, var(--icon-tile-gap));
 	inline-size: 100%;
-	min-height: var--(
-		icon-tile-min-height-override,
+	min-height: var(
+		--icon-tile-min-height-override,
 		var(--icon-tile-min-height)
 	);
 	flex-shrink: 0;
