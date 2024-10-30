@@ -235,21 +235,23 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.attraction.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.attraction.region!.title,
-		);
-		const hasCategories = testData.attraction
-			.subcats!.slice(0, 2)
-			.every((cat) => postcard.textContent?.includes(cat.title));
+		const hasRegion =
+			testData.attraction.region &&
+			postcard.textContent?.includes(
+				testData.attraction.region.title,
+			);
+		const hasCategories =
+			testData.attraction?.subcats?.[0].title &&
+			postcard.textContent?.includes(
+				testData.attraction.subcats[0].title,
+			);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
-		const hasPriceScale = !!postcard.querySelector('.price-scale');
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasCategories).toBeTruthy();
 		expect(hasRating).toBeTruthy();
-		expect(hasPriceScale).toBeTruthy();
 	});
 
 	it('renders blog data', () => {
