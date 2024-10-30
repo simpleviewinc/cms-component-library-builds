@@ -1,0 +1,60 @@
+:where(.postcard-event .subcat),
+:where(.postcard-event .venue) {
+	color: var(--gray-600);
+}
+
+:where(.postcard-event .subcat) {
+	display: none;
+}
+
+:where(.postcard-event .text-content a.venue-wrapper) {
+	position: relative;
+	width: fit-content;
+	z-index: var(--layer-3);
+}
+
+:where(.postcard-event .text-content) {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-event .subcat) {
+		display: block;
+	}
+	:where(.postcard-event :global(.date)) {
+		width: 68px;
+		--date-vertical-month-font-size-override: var(
+			--font-size-text-sm
+		);
+		--date-vertical-month-font-weight-override: var(
+			--font-weight-semibold
+		);
+		--date-vertical-month-letter-spacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--date-vertical-day-font-size-override: var(
+			--font-size-display-sm
+		);
+		--date-vertical-day-font-weight-override: var(
+			--font-weight-bold
+		);
+		--date-vertical-day-letter-spacing-override: var(
+			--font-letterspacing-display-sm
+		);
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-event .subcat),
+	:where(.postcard-event .venue) {
+		font-size: var(--font-size-text-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+		line-height: var(--font-lineheight-text-md);
+	}
+
+	:where(.postcard-event .text-content) {
+		gap: 4px;
+	}
+}

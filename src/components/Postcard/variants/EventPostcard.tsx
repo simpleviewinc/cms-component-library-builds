@@ -1,111 +1,77 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import { SVComponent } from '../../../types/shared';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
+import DateComponent from '../../Date';
 import { WrapLink } from '../../Link';
-// eslint-disable-next-line import/no-named-default
-import { default as SVDate } from '../../Date';
-import DateRange from '../../DateRange';
-import styles from '../Postcard.module.css';
+import styles from './EventPostcard.module.css';
 
-export type EventPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type EventPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const EventPostcard = forwardRef<HTMLElement, EventPostcardProps>(
+const EventPostcard = forwardRef<HTMLDivElement, EventPostcardProps>(
 	function EventPostcard(
-		{ data, heading = 2, className = '', ...otherProps },
+		{ data, heading, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
 			classes: ['postcard-event', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.venue || !!data.startDate || !!data.endDate;
+
+		const stickerContent = !!data.nextDate && (
+			<DateComponent
+				className={styles['date-sticker']}
+				variant='stickerVertical'
+				sizeVariant='sm'
+				date={data.nextDate}
+			/>
+		);
 
 		return (
-			<article
-				className={classes}
+			<PostcardLayout
 				ref={ref}
+				className={classes}
+				data={data}
+				slideType='event'
+				heading={heading}
+				contentLeft={stickerContent}
 				{...otherProps}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-				<div className={styles['postcard-inner']}>
-					<div className={styles.details}>
-						<Text
-							className={styles['postcard-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
-						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
-						</Text>
-						{hasDetailList && (
-							<>
-								{!!data.venue && (
-									<Text variant='slideMeta'>
-										{data.venue.title}
-									</Text>
-								)}
-								{(!!data.startDate ||
-									!!data.endDate) && (
-									<Text variant='slideMeta'>
-										<DateRange
-											startDate={data.startDate}
-											endDate={data.endDate}
-										/>
-									</Text>
-								)}
-							</>
-						)}
-					</div>
-
-					<div className={styles['event-img-cont']}>
-						{!!data.nextDate && (
-							<SVDate
-								className={styles['date-box']}
-								variant='sticker'
-								date={data.nextDate}
-							/>
-						)}
-						<SlideMedia
-							asset={{
-								id: data.asset._id,
-								defaultSource: {
-									imageUrl: data.asset.thumbnail,
-								},
-								altText:
-									data.asset.altText || data.title,
-							}}
-							type={data.asset.type}
-							link={data.link}
-							hasTripBuilder={data.hasTripBuilder}
-							favoritesData={
-								data.recid
-									? {
-											type: data.type,
-											id: data.recid,
-									  }
-									: undefined
+				<div className={styles['text-content']}>
+					{!!data?.venue?.title && (
+						<WrapLink
+							className={styles['venue-wrapper']}
+							link={
+								data.venue.url
+									? { url: data.venue.url }
+									: null
 							}
-						/>
-					</div>
+						>
+							<Text
+								variant='textSm'
+								weight='medium'
+								className={styles.venue}
+							>
+								{data.venue.title}
+							</Text>
+						</WrapLink>
+					)}
+					{!!data?.cat?.title && (
+						<Text
+							variant='textSm'
+							weight='medium'
+							className={styles.subcat}
+						>
+							{data.cat.title}
+						</Text>
+					)}
 				</div>
-			</article>
+			</PostcardLayout>
 		);
 	},
 );
