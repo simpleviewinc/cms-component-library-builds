@@ -344,17 +344,21 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.mediaGallery.title,
 		);
-		const hasDescription = postcard.textContent?.includes(
-			testData.mediaGallery.description!.slice(0, 80),
-		);
-		const hasCredits = postcard.textContent?.includes(
-			testData.mediaGallery.credit!,
-		);
+		const hasDescription =
+			testData.mediaGallery.description &&
+			postcard.textContent?.includes(
+				testData.mediaGallery.description,
+			);
+		const hasAlbumCount =
+			testData.mediaGallery.albumCount &&
+			postcard.textContent?.includes(
+				`${testData.mediaGallery.albumCount}`,
+			);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasDescription).toBeTruthy();
-		expect(hasCredits).toBeTruthy();
+		expect(hasAlbumCount).toBeTruthy();
 	});
 
 	it('renders default data', () => {
