@@ -1,5 +1,6 @@
 :where(.rows) {
 	--rows-display: flex;
+	--rows-direction: column;
 	--rows-columns: repeat(12, 1fr);
 	--rows-rows: repeat(2, 1fr);
 	--rows-gap: var(--space-3);
@@ -41,6 +42,10 @@
 :where(.rows .row-wrapper) {
 	display: var(--rows-display-override, var(--rows-display));
 	gap: var(--rows-gap-override, var(--rows-gap));
+	flex-direction: var(
+		--rows-direction-override,
+		var(--rows-direction)
+	);
 	grid-template-columns: var(
 		--rows-columns-override,
 		var(--rows-columns)
@@ -52,6 +57,7 @@
 	container-type: var(--container-type-override, inline-size);
 	container-name: var(--rows-name-override, var(--rows-name));
 	height: 100%;
+	width: 100%;
 }
 
 @container (min-width: 37.5em) {
