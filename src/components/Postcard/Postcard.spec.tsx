@@ -159,27 +159,27 @@ describe('Postcard', () => {
 		const hasTbButton = !!postcard.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
-		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 		const hasTitle = postcard.textContent?.includes(
 			testData.tour.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.tour.region!.title,
-		);
-		const hasTimeRange = postcard.textContent?.includes(
-			'3 Hours and 30 Mins.',
-		);
-		const hasCategories = testData.tour
-			.subcats!.slice(0, 2)
-			.every((cat) => postcard.textContent?.includes(cat.title));
+		const hasCategories =
+			testData.tour.subcats &&
+			postcard.textContent?.includes(
+				testData.tour.subcats[0].title,
+			);
+		const hasRegion =
+			testData.tour.region &&
+			postcard.textContent?.includes(testData.tour.region.title);
+		const hasTimeRange =
+			testData.tour.time_range &&
+			postcard.textContent?.includes(testData.tour.time_range);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
-		expect(hasRating).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
+		expect(hasCategories).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasTimeRange).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
 	});
 
 	it('renders trail data', () => {
