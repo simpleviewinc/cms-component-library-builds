@@ -307,9 +307,11 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.offer.title,
 		);
-		const hasLocation = testData.offer.listings!.every((listing) =>
-			postcard.textContent?.includes(listing.title),
-		);
+		const hasLocation =
+			testData.offer.listings &&
+			testData.offer.listings.every((listing) =>
+				postcard.textContent?.includes(listing.title),
+			);
 		const hasValidDate =
 			postcard.textContent?.includes('Feb 13, 2023') &&
 			postcard.textContent?.includes('Feb 15, 2023');
