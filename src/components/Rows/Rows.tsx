@@ -65,6 +65,10 @@ export type RowsProps = {
 	 * The type of component to render
 	 */
 	componentType: RowComponentType;
+	/**
+	 * Remove the default max width and inline padding
+	 */
+	fullwidth?: boolean;
 } & SVComponent &
 	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
 	Optional<CoverProps, 'data'> &
@@ -77,8 +81,11 @@ export type RowsProps = {
 
 /**
  * Takes an array of data and renders it as a row of components
- * of given componentType. It also can optionally render a heading area
+ * of given `componentType`. It also can optionally render a heading area
  * with title and button.
+ *
+ * Each `componentType` has a maximum supported number of slides, if more
+ * slides than that are provided, they will be truncated.
  */
 const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	{
@@ -98,6 +105,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		dataArray,
 		componentType,
 		listingsCategoryMap,
+		fullwidth,
 		...args
 	},
 	ref,
@@ -135,6 +143,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 	const classes = getClasses({
 		classes: [
 			'rows',
+			fullwidth ? 'full-width' : 'contained-width',
 			componentType,
 			`slide-count-${filteredData.length}`,
 			...className.trim().split(' '),
@@ -189,6 +198,10 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 							<Link
 								{...linkDetails}
 								to={linkDetails.to}
+								size={linkDetails.size || 'small'}
+								variant={
+									linkDetails.variant || 'linkGray'
+								}
 							>
 								{buttonLabel}
 								{rowLinkEndIcon && (
@@ -202,17 +215,21 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				<Suspense fallback={<div />}>
 					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
-							<Component
-								className={
-									styles['component-container']
-								}
+							<div
+								className={styles['container-root']}
 								key={`${ID}-${datum.type}-${datum.recid}`}
-								listingsCategoryMap={
-									listingsCategoryMap
-								}
-								data={datum}
-								{...args}
-							/>
+							>
+								<Component
+									className={
+										styles['component-container']
+									}
+									listingsCategoryMap={
+										listingsCategoryMap
+									}
+									data={datum}
+									{...args}
+								/>
+							</div>
 						))}
 					</div>
 				</Suspense>

@@ -1,0 +1,48 @@
+:where(.postcard-trail .text-content) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--space-05);
+}
+
+:where(.postcard-trail .region),
+:where(.postcard-trail .distance) {
+	color: var(--gray-600);
+}
+
+:where(.postcard-trail .difficulty) {
+	display: none;
+}
+
+:where(.postcard-trail .distance) {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-trail .region),
+	:where(.postcard-trail .distance) {
+		color: var(--gray-600);
+	}
+
+	:where(.postcard-trail .difficulty) {
+		display: block;
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-trail .text-content) {
+		gap: var(--space-1);
+	}
+
+	:where(.postcard-trail .region),
+	:where(.postcard-trail .distance) {
+		font-size: var(--font-size-text-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+		line-height: var(--font-lineheight-text-md);
+	}
+
+	:where(.postcard-trail .distance :global(.icon)) {
+		--icon-font-size-override: 1.125rem;
+	}
+}

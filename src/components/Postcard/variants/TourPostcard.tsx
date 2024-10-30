@@ -1,22 +1,18 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
+import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-import TagList from '../../TagList';
 import Icon from '../../Icon';
-import Image from '../../Image';
-import styles from '../Postcard.module.css';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
+import styles from './TourPostcard.module.css';
 
-export type TourPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type TourPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const TourPostcard = forwardRef<HTMLElement, TourPostcardProps>(
+const TourPostcard = forwardRef<HTMLDivElement, TourPostcardProps>(
 	function TourPostcard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
@@ -25,111 +21,52 @@ const TourPostcard = forwardRef<HTMLElement, TourPostcardProps>(
 			classes: ['postcard-tour', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDetailList =
-			!!data.region ||
-			!!data.subcats?.length ||
-			!!data.time_range ||
-			!!data.rating;
 
 		return (
-			<article
-				className={classes}
+			<PostcardLayout
 				ref={ref}
+				className={classes}
+				data={data}
+				slideType='tour'
+				heading={heading}
 				{...otherProps}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={styles.sponsored}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['postcard-inner']}>
-					<div className={styles.details}>
+				<div className={styles['text-content']}>
+					{!!data?.subcats?.[0]?.title && (
 						<Text
-							className={styles['postcard-title']}
-							as={`h${heading}`}
-							variant='slideTitle'
+							variant='textSm'
+							weight='medium'
+							className={styles.subcat}
 						>
-							<WrapLink link={data.link}>
-								{data.title}
-							</WrapLink>
+							{data.subcats[0].title}
 						</Text>
-						{hasDetailList && (
-							<>
-								{!!data.region && (
-									<Text variant='slideMeta'>
-										{data.region.title}
-									</Text>
-								)}
-								{!!data.subcats?.length && (
-									<TagList
-										tags={data.subcats.map(
-											(cat) => ({
-												title: cat.title,
-											}),
-										)}
-									/>
-								)}
-								{!!data.time_range && (
-									<Text
-										variant='slideMeta'
-										className={styles['icon-item']}
-									>
-										<Icon
-											name='clock'
-											appearance='regular'
-										/>
-										{data.time_range}
-									</Text>
-								)}
-								{!!data.rating && (
-									<WrapLink
-										className={styles.rating}
-										link={{
-											url: data.rating.link,
-											target: '_blank',
-										}}
-									>
-										<Image
-											id='rating-image'
-											defaultSource={{
-												imageUrl:
-													data.rating.image,
-											}}
-											alt={`${data.rating.rating} star rating`}
-										/>
-									</WrapLink>
-								)}
-							</>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							id: data.asset._id,
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText || data.title,
-						}}
-						type={data.asset.type}
-						link={data.link}
-						hasTripBuilder={data.hasTripBuilder}
-						favoritesData={
-							data.recid
-								? {
-										type: data.type,
-										id: data.recid,
-								  }
-								: undefined
-						}
-					/>
+					)}
+					{!!data?.region?.title && (
+						<Text
+							variant='textSm'
+							weight='medium'
+							className={styles.region}
+						>
+							{data.region.title}
+						</Text>
+					)}
+					{!!data.time_range && (
+						<Text
+							className={styles['time-range']}
+							variant='textSm'
+							weight='medium'
+							as='div'
+						>
+							<Icon
+								appearance='regular'
+								iconSize='sm'
+								name='clock'
+							/>
+							<span>{data.time_range}</span>
+						</Text>
+					)}
 				</div>
-			</article>
+			</PostcardLayout>
 		);
 	},
 );

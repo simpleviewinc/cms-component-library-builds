@@ -1,36 +1,25 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { DataType } from '../../../types/data-types';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-import styles from '../Postcard.module.css';
-import { useTruncateText } from '../../../hooks/useTruncateText';
+import Sticker from '../../Sticker';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
+import LineClamp from '../../LineClamp';
+import styles from './MediaGalleryPostcard.module.css';
 
-export type MediaGalleryPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type MediaGalleryPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
 const MediaGalleryPostcard = forwardRef<
-	HTMLElement,
+	HTMLDivElement,
 	MediaGalleryPostcardProps
 >(function MediaGalleryPostcard(
 	{ data, heading = 2, className = '', ...otherProps },
 	ref,
 ) {
-	const { truncatedText: text, ref: textRef } = useTruncateText(
-		data.description?.trim() || '',
-		{
-			limit: [
-				{ limit: 80, breakpoint: 0 },
-				{ limit: 150, breakpoint: 300 },
-			],
-			useEllipsis: true,
-		},
-	);
 	const classes = getClasses({
 		classes: [
 			'postcard-media-gallery',
@@ -38,66 +27,62 @@ const MediaGalleryPostcard = forwardRef<
 		],
 		cssModules: [styles],
 	});
+	const stickerTitle = data.albumCount
+		? `${data.albumCount}`
+		: undefined;
+	const stickerSRTitle = `${stickerTitle} ${
+		stickerTitle === '1' ? 'Photo' : 'Photos'
+	}`;
+	const stickerOverlay = (
+		<div className={styles['postcard-media-tag-wrapper']}>
+			<p
+				className='sr-only'
+				id='postcard-media-count'
+			>
+				{stickerSRTitle}
+			</p>
+			<Sticker
+				role='img'
+				aria-labelledby='postcard-media-count'
+				className={styles['postcard-media-tag']}
+				startIcon={{
+					name: 'camera',
+					appearance: 'regular',
+				}}
+				colorVariant='dark'
+				size='large'
+				title={stickerTitle}
+			/>
+		</div>
+	);
 
 	return (
-		<article
-			className={classes}
+		<PostcardLayout
 			ref={ref}
+			className={classes}
+			data={data}
+			slideType='mediagallery'
+			stickerOverlay={
+				stickerTitle !== undefined && stickerOverlay
+			}
+			hidePhotoCredit
+			heading={heading}
 			{...otherProps}
 		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='slideSponsored'
-					className={styles.sponsored}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['postcard-inner']}>
-				<div className={styles.details}>
-					<Text
-						className={styles['postcard-title']}
-						as={`h${heading}`}
-						variant='slideTitle'
-					>
-						<WrapLink link={data.link}>
-							{data.title}
-						</WrapLink>
-					</Text>
-					{!!text && (
+			<div className={styles['text-content']}>
+				{!!data.description && (
+					<LineClamp maxLine={2}>
 						<Text
 							className={styles.description}
-							variant='slideBody'
-							ref={textRef}
+							variant='bodySm'
+							weight='medium'
 						>
-							{text}
+							{data.description}
 						</Text>
-					)}
-					{!!data.credit?.trim().length && (
-						<Text
-							as='span'
-							variant='slideMeta'
-						>
-							Photo Credit: {data.credit}
-						</Text>
-					)}
-				</div>
-
-				<SlideMedia
-					asset={{
-						id: data.asset._id,
-						defaultSource: {
-							imageUrl: data.asset.thumbnail,
-						},
-						altText: data.asset.altText || data.title,
-					}}
-					type={data.asset.type}
-					link={data.link}
-				/>
+					</LineClamp>
+				)}
 			</div>
-		</article>
+		</PostcardLayout>
 	);
 });
 

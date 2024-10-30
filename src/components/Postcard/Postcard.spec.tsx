@@ -124,18 +124,20 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.event.title,
 		);
-		const hasLocation = postcard.textContent?.includes(
-			testData.event.venue!.title,
-		);
+		const hasVenue =
+			testData.event?.venue &&
+			postcard.textContent?.includes(testData.event?.venue.title);
+		const hasCat =
+			testData.event?.cat &&
+			postcard.textContent?.includes(testData.event?.cat.title);
 		const hasDateBlock = !!postcard.querySelector('.date-sticker');
-		const hasDateRange = !!postcard.querySelector('.date-range');
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
-		expect(hasLocation).toBeTruthy();
+		expect(hasVenue).toBeTruthy();
+		expect(hasCat).toBeTruthy();
 		expect(hasDateBlock).toBeTruthy();
-		expect(hasDateRange).toBeTruthy();
 	});
 
 	it('renders tour data', () => {
@@ -157,27 +159,27 @@ describe('Postcard', () => {
 		const hasTbButton = !!postcard.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
-		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 		const hasTitle = postcard.textContent?.includes(
 			testData.tour.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.tour.region!.title,
-		);
-		const hasTimeRange = postcard.textContent?.includes(
-			'3 Hours and 30 Mins.',
-		);
-		const hasCategories = testData.tour
-			.subcats!.slice(0, 2)
-			.every((cat) => postcard.textContent?.includes(cat.title));
+		const hasCategories =
+			testData.tour.subcats &&
+			postcard.textContent?.includes(
+				testData.tour.subcats[0].title,
+			);
+		const hasRegion =
+			testData.tour.region &&
+			postcard.textContent?.includes(testData.tour.region.title);
+		const hasTimeRange =
+			testData.tour.time_range &&
+			postcard.textContent?.includes(testData.tour.time_range);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTbButton).toBeTruthy();
-		expect(hasRating).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
+		expect(hasCategories).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasTimeRange).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
 	});
 
 	it('renders trail data', () => {
@@ -197,22 +199,22 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.trail.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.trail.region!.title,
-		);
-		const hasDistance = postcard.textContent?.includes('2.5 Miles');
-		const hasDifficulty = postcard.textContent
-			?.toLowerCase()
-			.includes('moderate');
-		const hasCategories = testData.trail
-			.tags!.slice(0, 2)
-			.every((tag) => postcard.textContent?.includes(tag.title));
+		const hasRegion =
+			testData.trail.region &&
+			postcard.textContent?.includes(testData.trail.region.title);
+		const hasDistance =
+			testData.trail.distance &&
+			postcard.textContent?.includes(testData.trail.distance);
+		const hasDifficulty =
+			testData.trail.difficulty &&
+			postcard.textContent
+				?.toLowerCase()
+				.includes(testData.trail.difficulty);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasDistance).toBeTruthy();
-		expect(hasCategories).toBeTruthy();
 		expect(hasDifficulty).toBeTruthy();
 	});
 
@@ -233,21 +235,23 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.attraction.title,
 		);
-		const hasRegion = postcard.textContent?.includes(
-			testData.attraction.region!.title,
-		);
-		const hasCategories = testData.attraction
-			.subcats!.slice(0, 2)
-			.every((cat) => postcard.textContent?.includes(cat.title));
+		const hasRegion =
+			testData.attraction.region &&
+			postcard.textContent?.includes(
+				testData.attraction.region.title,
+			);
+		const hasCategories =
+			testData.attraction?.subcats?.[0].title &&
+			postcard.textContent?.includes(
+				testData.attraction.subcats[0].title,
+			);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
-		const hasPriceScale = !!postcard.querySelector('.price-scale');
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasCategories).toBeTruthy();
 		expect(hasRating).toBeTruthy();
-		expect(hasPriceScale).toBeTruthy();
 	});
 
 	it('renders blog data', () => {
@@ -266,22 +270,17 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = postcard.textContent?.includes(
-			// @ts-expect-error we know it's not undefined
-			testData.blog.cats[0].title,
-		);
-		const hasDate = postcard.textContent?.includes(
-			'February 13, 2023',
-		);
-		const hasDescription = postcard.textContent?.includes(
-			testData.blog.teaser!.slice(0, 80),
-		);
+		const hasCategory =
+			testData.blog.cats &&
+			postcard.textContent?.includes(testData.blog.cats[0].title);
+		const hasTeaser =
+			testData.blog.teaser &&
+			postcard.textContent?.includes(testData.blog.teaser);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
-		expect(hasDate).toBeTruthy();
-		expect(hasDescription).toBeTruthy();
+		expect(hasTeaser).toBeTruthy();
 	});
 
 	it('renders offer data', () => {
@@ -307,9 +306,11 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.offer.title,
 		);
-		const hasLocation = testData.offer.listings!.every((listing) =>
-			postcard.textContent?.includes(listing.title),
-		);
+		const hasLocation =
+			testData.offer.listings &&
+			testData.offer.listings.every((listing) =>
+				postcard.textContent?.includes(listing.title),
+			);
 		const hasValidDate =
 			postcard.textContent?.includes('Feb 13, 2023') &&
 			postcard.textContent?.includes('Feb 15, 2023');
@@ -338,17 +339,43 @@ describe('Postcard', () => {
 		const hasTitle = postcard.textContent?.includes(
 			testData.mediaGallery.title,
 		);
-		const hasDescription = postcard.textContent?.includes(
-			testData.mediaGallery.description!.slice(0, 80),
-		);
-		const hasCredits = postcard.textContent?.includes(
-			testData.mediaGallery.credit!,
-		);
+		const hasDescription =
+			testData.mediaGallery.description &&
+			postcard.textContent?.includes(
+				testData.mediaGallery.description,
+			);
+		const hasAlbumCount =
+			testData.mediaGallery.albumCount &&
+			postcard.textContent?.includes(
+				`${testData.mediaGallery.albumCount}`,
+			);
 
 		expect(hasImage).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasDescription).toBeTruthy();
-		expect(hasCredits).toBeTruthy();
+		expect(hasAlbumCount).toBeTruthy();
+	});
+
+	it('renders navItem data', () => {
+		render(
+			<Postcard
+				data={testData.navItem}
+				listingsCategoryMap={listingsCategoryMap}
+				data-testid='test-postcard'
+			/>,
+		);
+		const postcard = screen.getByTestId('test-postcard');
+		const hasImage =
+			postcard
+				.querySelector('.img-cont .image')
+				?.getAttribute('src') ===
+			testData.navItem.asset.thumbnail;
+		const hasTitle = postcard.textContent?.includes(
+			testData.navItem.title,
+		);
+
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
 	});
 
 	it('renders default data', () => {

@@ -1,0 +1,42 @@
+:where(.rows.cover) {
+	--rows-display: flex;
+	--rows-direction: column;
+	--rows-gap: 0.5rem;
+}
+
+@container (min-width: 37.5em) {
+	:where(.rows.cover) {
+		--rows-display: grid;
+		--rows-gap: 0.75rem;
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.rows.cover:not(.slide-count-4)) {
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: 1fr;
+		--rows-gap: 1.25rem;
+		--cover-max-width-override: 686px;
+	}
+
+	:where(.rows.cover.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
+}
+
+/* 4 across transitions to desktop layout late due to content overflow */
+@container (min-width: 75em) {
+	:where(.rows.cover.slide-count-4) {
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: 1fr;
+		--rows-gap: 1.25rem;
+		--cover-max-width-override: 686px;
+	}
+
+	:where(.rows.cover.slide-count-4) {
+		--rows-columns: repeat(4, 1fr);
+	}
+}
