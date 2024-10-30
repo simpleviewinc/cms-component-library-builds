@@ -127,7 +127,7 @@ const CarouselBillboard = forwardRef<
 									hidePhotoCreditIcon
 								}
 								hideButtonLink={hideButtonLink}
-								buttonText={buttonText || item.ctaLabel}
+								buttonText={item.ctaLabel || buttonText}
 								hideSubtitle={hideSubtitle}
 								variant='carousel'
 							/>
