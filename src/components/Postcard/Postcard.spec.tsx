@@ -361,6 +361,28 @@ describe('Postcard', () => {
 		expect(hasAlbumCount).toBeTruthy();
 	});
 
+	it('renders navItem data', () => {
+		render(
+			<Postcard
+				data={testData.navItem}
+				listingsCategoryMap={listingsCategoryMap}
+				data-testid='test-postcard'
+			/>,
+		);
+		const postcard = screen.getByTestId('test-postcard');
+		const hasImage =
+			postcard
+				.querySelector('.img-cont .image')
+				?.getAttribute('src') ===
+			testData.navItem.asset.thumbnail;
+		const hasTitle = postcard.textContent?.includes(
+			testData.navItem.title,
+		);
+
+		expect(hasImage).toBeTruthy();
+		expect(hasTitle).toBeTruthy();
+	});
+
 	it('renders default data', () => {
 		render(
 			<Postcard
