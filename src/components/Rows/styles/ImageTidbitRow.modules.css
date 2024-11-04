@@ -1,34 +1,34 @@
 :where(.rows.imageTidbit) {
-  --rows-display: flex;
-  --rows-direction: column;
-  --rows-gap: 0.75rem;
+	--rows-display: flex;
+	--rows-direction: column;
+	--rows-gap: 0.75rem;
 }
 
 @container (min-width: 37.5em) {
-  :where(.rows.imageTidbit) {
-    --rows-display: grid;
-    --rows-gap: 1.25rem;
-    --rows-columns: repeat(2, 1fr);
-    --rows-rows: repeat(1, 1fr);
-    --rows-flow: column;
-  }
+	:where(.rows.imageTidbit) {
+		--rows-display: grid;
+		--rows-gap: 1.25rem;
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
 
-  :where(.rows.imageTidbit .row-wrapper) {
-    row-gap: 1rem;
-  }
+	:where(.rows.imageTidbit .row-wrapper) {
+		row-gap: 1rem;
+	}
 
-  :where(.rows.imageTidbit.slide-count-3) {
-    --rows-rows: repeat(2, 1fr);
-  }
+	:where(.rows.imageTidbit.slide-count-3) {
+		--rows-rows: repeat(2, 1fr);
+	}
 }
 
 @container (min-width: 62.5em) {
-  :where(.rows.imageTidbit:not(.slide-count-4)) {
-    --rows-columns: repeat(2, 1fr);
-    --rows-rows: 1fr;
-  }
+	:where(.rows.imageTidbit:not(.slide-count-4)) {
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: 1fr;
+	}
 
-  :where(.rows.imageTidbit.slide-count-3) {
-    --rows-columns: repeat(3, 1fr);
-  }
+	:where(.rows.imageTidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
 }
