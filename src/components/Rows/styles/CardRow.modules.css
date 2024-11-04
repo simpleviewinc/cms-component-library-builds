@@ -1,48 +1,48 @@
 :where(.rows.card) {
-  --rows-display: flex;
-  --rows-direction: column;
-  --rows-gap: 1.25rem;
+	--rows-display: flex;
+	--rows-direction: column;
+	--rows-gap: 1.25rem;
 }
 
 :where(.rows.card :global(.card)) {
-  height: 100%;
-  --card-height: 100%;
-  --card-detail-grow: 1;
+	height: 100%;
+	--card-height: 100%;
+	--card-detail-grow: 1;
 }
 
 @container (min-width: 37.5em) {
-  :where(.rows.card) {
-    --rows-display: grid;
-    --rows-gap: 0.75rem;
-    --rows-columns: repeat(3, 1fr);
-    --rows-rows: repeat(1, 1fr);
-    --rows-flow: column;
-  }
+	:where(.rows.card) {
+		--rows-display: grid;
+		--rows-gap: 0.75rem;
+		--rows-columns: repeat(3, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
 
-  :where(.rows.card.slide-count-4) {
-    --rows-columns: repeat(2, 1fr);
-    --rows-rows: repeat(2, 1fr);
-  }
+	:where(.rows.card.slide-count-4) {
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(2, 1fr);
+	}
 
-  :where(.rows.card.slide-count-5) {
-    --rows-rows: repeat(2, 1fr);
-  }
+	:where(.rows.card.slide-count-5) {
+		--rows-rows: repeat(2, 1fr);
+	}
 }
 
 @container (min-width: 62.5em) {
-  :where(.rows.card) {
-    --rows-columns: repeat(3, 1fr);
-    --rows-rows: 1fr;
-  }
+	:where(.rows.card) {
+		--rows-columns: repeat(3, 1fr);
+		--rows-rows: 1fr;
+	}
 
-  /* 4 across */
-  :where(.rows.card.slide-count-4) {
-    --rows-columns: repeat(4, 1fr);
-  }
+	/* 4 across */
+	:where(.rows.card.slide-count-4) {
+		--rows-columns: repeat(4, 1fr);
+	}
 
-  /* 5 across */
-  :where(.rows.card.slide-count-5) {
-    --rows-columns: repeat(5, 1fr);
-    --rows-gap: 0.5rem;
-  }
+	/* 5 across */
+	:where(.rows.card.slide-count-5) {
+		--rows-columns: repeat(5, 1fr);
+		--rows-gap: 0.5rem;
+	}
 }
