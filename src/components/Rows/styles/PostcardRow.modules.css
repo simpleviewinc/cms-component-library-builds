@@ -1,0 +1,37 @@
+:where(.rows.postcard) {
+  --rows-display: flex;
+  --rows-direction: column;
+  --rows-gap: 0.5rem;
+}
+
+:where(.rows.postcard :global(.postcard)) {
+  height: 100%;
+}
+
+@container (min-width: 37.5em) {
+  :where(.rows.postcard) {
+    --rows-display: grid;
+    --rows-gap: 0.75rem;
+    --rows-columns: repeat(2, 1fr);
+    --rows-rows: repeat(1, 1fr);
+  }
+
+  :where(.rows.postcard.slide-count-3) {
+    --rows-rows: repeat(2, 1fr);
+  }
+
+  :where(.rows.postcard .row-wrapper) {
+    row-gap: 16px;
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.rows.postcard) {
+    --rows-rows: 1fr;
+    --rows-gap: 1rem;
+  }
+
+  :where(.rows.postcard.slide-count-3) {
+    --rows-columns: repeat(3, 1fr);
+  }
+}
