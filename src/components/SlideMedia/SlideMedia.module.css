@@ -15,7 +15,7 @@
 	position: relative;
 	z-index: var(--layer-1);
 	width: 100%;
-	aspect-ratio: var(--aspect-ratio);
+	aspect-ratio: var(--aspect-ratio-override, var(--aspect-ratio));
 }
 
 :where(.img-cont) :where(a, button) {

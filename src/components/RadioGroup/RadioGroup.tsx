@@ -1,6 +1,7 @@
 import React, {
 	forwardRef,
 	useState,
+	useEffect,
 	cloneElement,
 	isValidElement,
 } from 'react';
@@ -21,7 +22,7 @@ export type RadioGroupProps = {
 	/**
 	 * Sets the default radio button to be selected based off it's value.
 	 */
-	defaultValue?: string;
+	defaultSelectionValue?: string;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -33,7 +34,8 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 		{
 			variant = 'sm',
 			groupName,
-			defaultValue = '',
+			defaultSelectionValue = '',
+			onChange,
 			className = '',
 			children,
 			...props
@@ -61,8 +63,13 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 			}
 		}
 
-		const [selectedButton, setSelectedButton] =
-			useState(defaultValue);
+		const [selectedButton, setSelectedButton] = useState(
+			defaultSelectionValue,
+		);
+
+		useEffect(() => {
+			setSelectedButton(defaultSelectionValue);
+		}, [defaultSelectionValue, setSelectedButton]);
 
 		const handleButtonChange = (
 			e: React.ChangeEvent<HTMLInputElement>,
@@ -87,9 +94,11 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 									variant,
 									name: radioName,
 									checked:
+										c.props.checked === true ||
 										c.props.value ===
-										selectedButton,
-									onChange: handleButtonChange,
+											selectedButton,
+									onChange:
+										onChange || handleButtonChange,
 								},
 							);
 						},
@@ -98,8 +107,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 				return cloneElement(child as React.ReactElement, {
 					variant,
 					name: radioName,
-					checked: child.props.value === selectedButton,
-					onChange: handleButtonChange,
+					checked:
+						child.props.checked === true ||
+						child.props.value === selectedButton,
+					onChange: onChange || handleButtonChange,
 				});
 			}
 			return child;

@@ -94,6 +94,9 @@ export * from './Image';
 export { default as ImageBox } from './ImageBox';
 export * from './ImageBox';
 
+export { default as ImageBoxGrid } from './ImageBoxGrid';
+export * from './ImageBoxGrid';
+
 export { default as ImageTidbit } from './ImageTidbit';
 export * from './ImageTidbit';
 

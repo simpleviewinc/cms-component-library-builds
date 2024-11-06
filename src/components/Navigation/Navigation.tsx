@@ -1,120 +1,214 @@
-import React, { forwardRef, useMemo } from 'react';
+import React, { lazy, forwardRef, useMemo, Suspense } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
 import styles from './Navigation.module.css';
+import {
+	CascadingNavbarProps,
+	ComboNavbarProps,
+	NavigationProps,
+	NavigationVariants,
+} from './navigation-types';
 
-export enum NavigationVariants {
-	dropDownNav = 'drop-down',
-	threeColumn = 'three-col',
-	simple = 'simple',
-	combo = 'combo',
-}
-
-export type NavigationProps = {
-	/**
-	 * Sets the nav type to display.
-	 */
-	type: NavigationVariants;
-	/**
-	 * An array of navigation items.
-	 */
-	// items: NavItems[]; need to define the type/interface stucture
-	/**
-	 * Show or hide a secondary nav.
-	 */
-	showSecondaryNav: boolean;
-	/**
-	 * Pass in the NavLogo component
-	 */
-	logo?: React.ReactNode;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLDivElement>;
+/**
+ * The Navigation component dynamically renders based on the type of nagivation provided.
+ *
+ * The following classes and CSS variables can be utilized for conditional rendering / to override default styles:
+ * - `.hide-on-mobile` class applied to children will be hidden from mobile view
+ * - `.hide-on-tablet` class applied to children will be hidden from tablet view
+ * - `.hide-on-desktop` class applied to children will be hidden from desktop view
+ * - `--logo-max-width`: Allows the max-width of the logo to be set.
+ * - `--nav-horizontal-spacing-override`: Adjusts the spacing on the left and right of the nav bar and nav items.
+ * - `--nav-banner-bg-color`: Adjusts any background color that does not already have a bg color in desktop navbar.
+ * - `--primary-nav-bg-color-override`: Adjusts the primary nav background color on desktop.
+ * - `--secondary-nav-bg-color-override`: Adjusts the secondary nav background color on desktop.
+ * - `--mobile-nav-bg-color`: Adjusts any background color that does not already have a bg color in the open mobile nav view.
+ * - `--mobile-nav-banner-bg-color`: Adjusts background color of the mobile banner/navbar.
+ * - `--mobile-nav-cta-footer-bg-color`: Adjusts the color of the cta in the open mobile navigation
+ * - `--mobile-nav-search-bg-color`: Adjusts the background color around the mobile search input
+ * - `--mobile-nav-search-padding-inline`, `--mobile-nav-search-padding-block`: Adjusts the mobile search input padding.
+ */
 
 const Navigation = forwardRef<HTMLDivElement, NavigationProps>(
 	function Navigation(
 		{
-			type = NavigationVariants.dropDownNav,
-			logo,
-			showSecondaryNav = true,
-			children,
+			type = NavigationVariants.cascading,
+			navLists,
+			logoLink,
+			logoLabel,
+			logoAsset,
+			socialMedia,
+			ctaChildrenMobileHeader,
+			ctaChildrenMobileFooter,
+			headerWidgetsDesktop,
+			searchInputRef,
 			className = '',
+			headerAttributesExtra,
 			...args
 		},
 		ref,
 	) {
+		const classNames = ['navigation', type];
+		if (type === NavigationVariants.cascading) {
+			if ((args as CascadingNavbarProps)?.showSecondaryNav) {
+				classNames.push('show-secondary');
+			} else {
+				classNames.push('primary-only');
+			}
+		}
+
 		const classes = getClasses({
-			classes: [
-				'navigation',
-				type,
-				...className.trim().split(' '),
-			],
+			classes: [...classNames, ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
-		const resolveNavType = useMemo(() => {
+		const CascadingNavbar = lazy(
+			() => import('./variants/CascadingNavbar'),
+		);
+		const ComboNavbar = lazy(
+			() => import('./variants/ComboNavbar'),
+		);
+
+		const NavComponent = useMemo(() => {
 			switch (type) {
-				case NavigationVariants.dropDownNav:
+				case NavigationVariants.cascading:
+					// eslint-disable-next-line no-case-declarations
+					const {
+						showSecondaryNav = true,
+						positionCascadingRightmostDropdownsOnLeft = true,
+						mobileNavMenuAriaLabel,
+						mobileNavMenuCloseIcon,
+						mobileNavHideMenuText,
+						mobileNavMenuOpenIcon,
+						mobileSearchLabel = 'Search',
+						mobileSearchName = 'mobile-nav-search',
+						mobileSearchHint,
+						mobileSearchLabelHidden = true,
+						mobileSearchPlaceholder = 'Search...',
+					} = args as CascadingNavbarProps;
+
 					return (
-						<div className={styles['nav-wrapper']}>
-							<div
-								id='primary-nav-dropdown'
-								style={
-									children
-										? {
-												display: 'flex',
-												justifyContent:
-													'space-between',
-										  }
-										: {
-												display: '',
-												justifyContent: '',
-										  }
-								}
-							>
-								Drop Down Nav Component{' '}
-								{/* placeholder for actual drop down nav component */}
-								<span>
-									{children}{' '}
-									{/* this may need to move elsewhere, but is to make room for CTA button, social media, etc */}
-								</span>
-							</div>
-							{showSecondaryNav && (
-								<div id='secondary-nav-dropdown'>
-									SecondaryNav
-								</div>
-							)}
-						</div>
-					);
-				case NavigationVariants.threeColumn:
-					return (
-						<div>Three Column Nav Component</div> // placeholder for actual three column nav component
-					);
-				case NavigationVariants.simple:
-					return (
-						<div>Simple Nav Component</div> // placeholder for actual simple nav component
+						<CascadingNavbar
+							logoLink={logoLink}
+							logoLabel={logoLabel}
+							logoAsset={logoAsset}
+							navLists={navLists}
+							showSecondaryNav={showSecondaryNav}
+							positionCascadingRightmostDropdownsOnLeft={
+								positionCascadingRightmostDropdownsOnLeft
+							}
+							socialMedia={socialMedia}
+							ctaChildrenMobileHeader={
+								ctaChildrenMobileHeader
+							}
+							ctaChildrenMobileFooter={
+								ctaChildrenMobileFooter
+							}
+							headerWidgetsDesktop={headerWidgetsDesktop}
+							mobileNavMenuAriaLabel={
+								mobileNavMenuAriaLabel
+							}
+							mobileNavMenuCloseIcon={
+								mobileNavMenuCloseIcon
+							}
+							mobileNavHideMenuText={
+								mobileNavHideMenuText
+							}
+							mobileNavMenuOpenIcon={
+								mobileNavMenuOpenIcon
+							}
+							searchInputRef={searchInputRef}
+							mobileSearchLabel={mobileSearchLabel}
+							mobileSearchName={mobileSearchName}
+							mobileSearchHint={mobileSearchHint}
+							mobileSearchLabelHidden={
+								mobileSearchLabelHidden
+							}
+							mobileSearchPlaceholder={
+								mobileSearchPlaceholder
+							}
+						/>
 					);
 				case NavigationVariants.combo:
+					// eslint-disable-next-line no-case-declarations
+					const {
+						shortcutLinks,
+						navMenuAriaLabel,
+						navMenuCloseIcon,
+						navHideMenuText,
+						navMenuOpenIcon,
+						menuCallouts,
+						searchLabel = 'Search',
+						searchName = 'mobile-nav-search',
+						searchHint,
+						searchLabelHidden = true,
+						searchPlaceholder = 'Search...',
+					} = args as ComboNavbarProps;
+
 					return (
-						<div>Combo Nav Component</div> // placeholder for actual combo nav component
+						<ComboNavbar
+							logoLink={logoLink}
+							logoLabel={logoLabel}
+							logoAsset={logoAsset}
+							navLists={navLists}
+							shortcutLinks={shortcutLinks}
+							socialMedia={socialMedia}
+							ctaChildrenMobileHeader={
+								ctaChildrenMobileHeader
+							}
+							ctaChildrenMobileFooter={
+								ctaChildrenMobileFooter
+							}
+							headerWidgetsDesktop={headerWidgetsDesktop}
+							navMenuAriaLabel={navMenuAriaLabel}
+							navMenuCloseIcon={navMenuCloseIcon}
+							navHideMenuText={navHideMenuText}
+							navMenuOpenIcon={navMenuOpenIcon}
+							menuCallouts={menuCallouts}
+							searchInputRef={searchInputRef}
+							searchLabel={searchLabel}
+							searchName={searchName}
+							searchHint={searchHint}
+							searchLabelHidden={searchLabelHidden}
+							searchPlaceholder={searchPlaceholder}
+						/>
 					);
 				default:
-					return <div>{/** No type found for item */}</div>;
+					return null;
 			}
-		}, [type, showSecondaryNav, children]);
+		}, [
+			CascadingNavbar,
+			ComboNavbar,
+			type,
+			navLists,
+			socialMedia,
+			ctaChildrenMobileHeader,
+			ctaChildrenMobileFooter,
+			headerWidgetsDesktop,
+			logoAsset,
+			logoLabel,
+			logoLink,
+			searchInputRef,
+			args,
+		]);
 
 		return (
 			<ErrorBoundary name='Navigation'>
-				<nav
+				<div
+					{...headerAttributesExtra}
 					className={classes}
 					ref={ref}
-					{...args}
 				>
-					{!!logo && logo}
-					{resolveNavType}
-				</nav>
+					{NavComponent ? (
+						<Suspense fallback={<div />}>
+							{NavComponent}
+						</Suspense>
+					) : (
+						<div>No navigation type found</div>
+					)}
+				</div>
 			</ErrorBoundary>
 		);
 	},
 );
+
 export default Navigation;

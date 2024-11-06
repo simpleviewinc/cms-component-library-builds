@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import InputToggle from './InputToggle';
+import InputToggle, { InputToggleProps } from './InputToggle';
 
 export default {
-	title: 'UI Controls/Toggle Switch',
+	title: 'UI Controls/Inputs/Toggle Switch',
 	component: InputToggle,
 } as Meta<typeof InputToggle>;
 
@@ -61,4 +61,49 @@ Standard.argTypes = {
 			},
 		},
 	},
+};
+
+type LEOFilterToggle = Omit<
+	InputToggleProps,
+	'defaultValue' | 'onChange' | 'defaultChecked'
+> & {
+	defaultValue?: boolean;
+	onChange?: (
+		value: boolean,
+	) => void | React.Dispatch<React.SetStateAction<boolean>>;
+};
+
+const FunctionalTemplate: StoryFn<LEOFilterToggle> = ({
+	title: _title,
+	defaultValue,
+	onChange,
+	...otherProps
+}: LEOFilterToggle) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterToggle,
+		'title' | 'defaultValue' | 'onChange'
+	>;
+	const val = defaultValue as LEOFilterToggle['defaultValue'];
+	const handler = onChange as LEOFilterToggle['onChange'];
+
+	return (
+		<InputToggle
+			defaultChecked={!!val}
+			onChange={(e) => {
+				// eslint-disable-next-line no-console
+				console.log(
+					'The checked value triggered on the onChange event:',
+					e.target.checked,
+				);
+				handler?.(!!e.target.checked);
+			}}
+			{...props}
+		/>
+	);
+};
+export const LEOFunction = FunctionalTemplate.bind({});
+LEOFunction.args = {
+	label: 'LEO Toggle',
+	name: 'toggle',
+	defaultValue: false,
 };

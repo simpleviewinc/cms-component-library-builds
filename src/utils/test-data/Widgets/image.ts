@@ -1,6 +1,6 @@
 import WidgetImageType from '../../../types/Widgets/ImageType';
 
-const image: WidgetImageType = {
+export const image: WidgetImageType = {
 	_id: '66c7bc928cb511085342b5ba',
 	original_public_id:
 		'clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e',
@@ -94,4 +94,208 @@ const image: WidgetImageType = {
 	expired: false,
 };
 
-export default image;
+export const video = {
+	_id: '66d23abd069e481b1309b243',
+	image_id: '66d23ab8069e481b1309b242',
+	videotype: 'youtube',
+	videoid: 'UYvYYGDJ8Ko',
+	title: "We're Simpleview",
+	content_owner: 'default',
+	title_sort: "we're simpleview",
+	updated: '2024-08-30T21:33:49.138Z',
+	private: false,
+	deleted: false,
+	created: '2024-08-30T21:33:49.138Z',
+	image: {
+		_id: '66d23ab8069e481b1309b242',
+		title: "Video Thumbnail - youtube - We're Simpleview",
+		content_owner: 'default',
+		title_sort: "video thumbnail - youtube - we're simpleview",
+		updated: '2024-08-30T21:33:42.879Z',
+		private: false,
+		resource_raw: {
+			asset_id: '662105622cc61c43b0a6539bdd5a0527',
+			public_id:
+				'clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a',
+			version: 1725053636,
+			version_id: '4a9543104273583ed591c18cfcc62d3d',
+			signature: '20da8b237309ebe88c008df7204d4ea3371df2b2',
+			width: 1280,
+			height: 720,
+			format: 'jpg',
+			resource_type: 'image',
+			created_at: '2024-08-30T21:33:56.000Z',
+			pages: 1,
+			bytes: 69606,
+			type: 'upload',
+			etag: '69e8f27a9a865c93e0f735c15ede28bb',
+			placeholder: false,
+			url: 'http://res.cloudinary.com/simpleview/image/upload/v1725053636/clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a.jpg',
+			secure_url:
+				'https://res.cloudinary.com/simpleview/image/upload/v1725053636/clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a.jpg',
+			folder: 'clients/starter',
+			access_mode: 'public',
+			original_filename: 'maxresdefault',
+			api_key: '756897581616859',
+		},
+		deleted: false,
+		created: '2024-08-30T21:33:44.177Z',
+		id: '66d23ab8069e481b1309b242',
+		type: 'image',
+		resource: {
+			raw: {
+				resource_type: 'image',
+				format: 'jpg',
+				pages: 1,
+				public_id:
+					'clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a',
+			},
+		},
+		inAssetRequest: false,
+		alt_text: "Video Thumbnail - youtube - We're Simpleview",
+		expired: false,
+	},
+	resource_raw: {
+		asset_id: '662105622cc61c43b0a6539bdd5a0527',
+		public_id:
+			'clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a',
+		version: 1725053636,
+		version_id: '4a9543104273583ed591c18cfcc62d3d',
+		signature: '20da8b237309ebe88c008df7204d4ea3371df2b2',
+		width: 1280,
+		height: 720,
+		format: 'jpg',
+		resource_type: 'image',
+		created_at: '2024-08-30T21:33:56.000Z',
+		pages: 1,
+		bytes: 69606,
+		type: 'upload',
+		etag: '69e8f27a9a865c93e0f735c15ede28bb',
+		placeholder: false,
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1725053636/clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a.jpg',
+		secure_url:
+			'https://res.cloudinary.com/simpleview/image/upload/v1725053636/clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a.jpg',
+		folder: 'clients/starter',
+		access_mode: 'public',
+		original_filename: 'maxresdefault',
+		api_key: '756897581616859',
+	},
+	id: '66d23abd069e481b1309b243',
+	type: 'video',
+	resource: {
+		raw: {
+			resource_type: 'image',
+			format: 'jpg',
+			pages: 1,
+			public_id:
+				'clients/starter/maxresdefault_7468aef4-9250-4be3-86dc-8b596e30d18a',
+		},
+	},
+	inAssetRequest: false,
+	alt_text: "We're Simpleview",
+	expired: false,
+};
+
+const image1: WidgetImageType = {
+	_id: '6595d43cb59aa1307dc8dbfe',
+	original_public_id:
+		'clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441',
+	title: 'test',
+	resource_raw: {
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441.jpg',
+		secure_url:
+			'https://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441.jpg',
+		width: 6720,
+		height: 4480,
+	},
+	content_owner: 'default',
+	custom_show_credits: false,
+	title_sort: 'test',
+	updated: '2024-01-03T21:40:12.105Z',
+	private: false,
+	deleted: false,
+	created: '2024-01-03T21:40:12.105Z',
+	id: '6595d43cb59aa1307dc8dbfe',
+	type: 'image',
+	resource: {
+		raw: {},
+	},
+	inAssetRequest: false,
+	alt_text: 'test',
+	expired: false,
+};
+
+const image2: WidgetImageType = {
+	_id: '64e0028ac7d00448392750a3',
+	original_public_id:
+		'clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399',
+	title: 'Shopping',
+	resource_raw: {
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399.jpg',
+		secure_url:
+			'https://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399.jpg',
+		width: 5313,
+		height: 3446,
+	},
+	credits: 'Heidi Fin @ Unsplash',
+	content_owner: 'default',
+	custom_show_credits: false,
+	title_sort: 'shopping',
+	updated: '2023-08-18T23:45:14.667Z',
+	private: false,
+	deleted: false,
+	created: '2023-08-18T23:45:14.668Z',
+	id: '64e0028ac7d00448392750a3',
+	type: 'image',
+	resource: {
+		raw: {},
+	},
+	inAssetRequest: false,
+	alt_text: 'Shopping',
+	expired: false,
+};
+
+const image3: WidgetImageType = {
+	_id: '65ea1c9a4920873f8528f8cb',
+	original_public_id:
+		'clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596',
+	title: 'Tucson AZ at Sunset',
+	created: '2024-03-07T19:59:22.719Z',
+	resource_raw: {
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596.jpg',
+		secure_url:
+			'https://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596.jpg',
+		width: 4032,
+		height: 3024,
+	},
+	focal_point: {
+		x: 40,
+		y: 2956,
+	},
+	credits: 'Maecenas Egestas',
+	content_owner: 'default',
+	custom_show_credits: true,
+	title_sort: 'tucson az at sunset',
+	updated: '2024-07-15T16:24:10.955Z',
+	private: false,
+	deleted: false,
+	id: '65ea1c9a4920873f8528f8cb',
+	type: 'image',
+	resource: {
+		raw: {},
+		focalPoint: {
+			x: 40,
+			y: 2956,
+		},
+	},
+	inAssetRequest: false,
+	alt_text: 'Tucson AZ at Sunset',
+	expired: false,
+};
+
+export const images: WidgetImageType[] = [
+	image,
+	image1,
+	image2,
+	image3,
+];

@@ -13,11 +13,12 @@ const data: DataType[] = [
 	{ hasTripBuilder: true, ...testData.attraction },
 	{ hasTripBuilder: true, ...testData.event },
 	{ hasTripBuilder: true, ...testData.bookDirect },
+	{ hasTripBuilder: true, ...testData.blog },
 ];
 
 const link: LinkProps = {
 	to: {
-		url: 'www.simpleviewinc.com',
+		url: 'https://www.simpleviewinc.com',
 		target: '_blank',
 	},
 };
@@ -28,101 +29,122 @@ export default {
 } as Meta<typeof Rows>;
 
 // Card
-const Template: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+const Template: StoryFn<typeof Rows> = ({
+	rowTitle,
+	dataArray,
+	...args
+}: RowsProps) => {
+	return (
+		<>
+			{dataArray.map((_, i) => (
+				<div
+					// eslint-disable-next-line react/no-array-index-key
+					key={i}
+					style={{
+						marginBlockStart: '1rem',
+						marginBlockEnd: '5rem',
+					}}
+				>
+					<Rows
+						{...args}
+						rowTitle={`${rowTitle} (${
+							dataArray.length - i
+						} Slide${
+							dataArray.length - i === 1 ? '' : 's'
+						}${i === 0 ? ', Truncated' : ''})`}
+						dataArray={dataArray.slice(
+							0,
+							dataArray.length - i,
+						)}
+					/>
+				</div>
+			))}
+		</>
+	);
 };
 
 export const CardRow = Template.bind({});
 CardRow.args = {
-	dataArray: data.slice(0, 5),
+	dataArray: data.slice(0, 6),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'card',
-	rowTitle: 'Card Row Title',
+	rowTitle: 'Card',
 	rowLink: link,
 };
-
-// Cover
-const TemplateCover: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+CardRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const CoverRow = TemplateCover.bind({});
+export const CoverRow = Template.bind({});
 CoverRow.args = {
-	dataArray: data.slice(0, 3),
+	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
 	componentType: 'cover',
-	rowTitle: 'Cover Row Title',
+	rowTitle: 'Cover',
 	rowLink: link,
 };
-
-// Tidbit
-const TemplateTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+CoverRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const TidbitRow = TemplateTidbit.bind({});
+export const TidbitRow = Template.bind({});
 TidbitRow.args = {
-	dataArray: data.slice(0, 4),
+	dataArray: data.slice(0, 5),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
 	componentType: 'tidbit',
-	rowTitle: 'Tidbit Row Title',
+	rowTitle: 'Tidbit',
 	rowLink: link,
 };
-
-// Tile
-const TemplateTile: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+TidbitRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const TileRow = TemplateTile.bind({});
+export const TileRow = Template.bind({});
 TileRow.args = {
-	dataArray: data.slice(0, 5),
+	dataArray: data,
 	heading: 6,
 	componentType: 'tile',
-	rowTitle: 'Tile Row Title',
+	rowTitle: 'Tile',
 	rowLink: link,
 };
-
-// IconTile
-const TemplateIconTile: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+TileRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const IconTileRow = TemplateIconTile.bind({});
+export const IconTileRow = Template.bind({});
 IconTileRow.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTile',
-	rowTitle: 'Icon Tile Row Title',
+	rowTitle: 'Icon Tile',
 	rowLink: link,
 };
-
-// Postcard
-const TemplatePostcard: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+IconTileRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const PostcardRow = TemplatePostcard.bind({});
+export const PostcardRow = Template.bind({});
 PostcardRow.args = {
-	dataArray: data.slice(0, 2),
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'postcard',
-	rowTitle: 'Postcard Row Title',
+	rowTitle: 'Postcard',
 	rowLink: link,
 };
-
-// ImageTidbit
-const TemplateImageTidbit: StoryFn<typeof Rows> = (args: RowsProps) => {
-	return <Rows {...args} />;
+PostcardRow.parameters = {
+	layout: 'fullscreen',
 };
 
-export const ImageTidbitRow = TemplateImageTidbit.bind({});
+export const ImageTidbitRow = Template.bind({});
 ImageTidbitRow.args = {
-	dataArray: data.slice(0, 3),
+	dataArray: data.slice(0, 4),
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'imageTidbit',
-	rowTitle: 'Image Tidbit Row Title',
+	rowTitle: 'Image Tidbit',
 	rowLink: link,
+};
+ImageTidbitRow.parameters = {
+	layout: 'fullscreen',
 };

@@ -1,108 +1,60 @@
 import React, { forwardRef } from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { DataType } from '../../../types/data-types';
+import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
-import SlideMedia from '../../SlideMedia';
-import { WrapLink } from '../../Link';
-// eslint-disable-next-line import/no-named-default
-import { default as SVDate } from '../../Date';
-import styles from '../Postcard.module.css';
-import { useTruncateText } from '../../../hooks/useTruncateText';
+import PostcardLayout, {
+	PostcardLayoutProps,
+} from '../layout/PostcardLayout';
+import LineClamp from '../../LineClamp';
+import styles from './BlogPostcard.module.css';
 
-export type BlogPostcardProps = {
-	data: DataType;
-	heading?: HeadingType;
-} & SVComponent &
+export type BlogPostcardProps = SVComponent &
+	Omit<PostcardLayoutProps, 'slideType'> &
 	React.HTMLAttributes<HTMLElement>;
 
-const BlogPostcard = forwardRef<HTMLElement, BlogPostcardProps>(
+const BlogPostcard = forwardRef<HTMLDivElement, BlogPostcardProps>(
 	function BlogPostcard(
 		{ data, heading = 2, className = '', ...otherProps },
 		ref,
 	) {
-		const { truncatedText: text, ref: textRef } = useTruncateText(
-			data.teaser?.trim() || '',
-			{
-				limit: [
-					{ limit: 80, breakpoint: 0 },
-					{ limit: 150, breakpoint: 300 },
-				],
-				useEllipsis: true,
-			},
-		);
 		const classes = getClasses({
 			classes: ['postcard-blog', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
+		const subtitle = !!data.cats?.[0].title && (
+			<Text
+				className={styles.subtitle}
+				variant='textSm'
+				weight='medium'
+			>
+				{data.cats?.[0].title}
+			</Text>
+		);
 
 		return (
-			<article
-				className={classes}
+			<PostcardLayout
 				ref={ref}
+				className={classes}
+				data={data}
+				slideType='blog'
+				subtitle={subtitle}
+				heading={heading}
 				{...otherProps}
 			>
-				{!!data.isDTN && (
-					<Text
-						as='span'
-						variant='slideSponsored'
-						className={`${styles['minor-text']} ${styles.sponsored}`}
-					>
-						Sponsored
-					</Text>
-				)}
-
-				<div className={styles['postcard-inner']}>
-					<div className={styles.details}>
-						<header className={styles['postcard-header']}>
-							{!!data.cats?.length && (
-								<Text
-									as='span'
-									variant='slideMeta'
-								>
-									{data.cats[0].title}
-								</Text>
-							)}
+				<div className={styles['text-content']}>
+					{!!data.teaser && (
+						<LineClamp maxLine={3}>
 							<Text
-								className={styles['postcard-title']}
-								as={`h${heading}`}
-								variant='slideTitle'
+								className={styles.teaser}
+								variant='bodySm'
+								weight='medium'
 							>
-								<WrapLink link={data.link}>
-									{data.title}
-								</WrapLink>
+								{data.teaser}
 							</Text>
-							{!!data.publishDate && (
-								<SVDate
-									className={styles['minor-text']}
-									date={data.publishDate}
-									format='MMMM dd, yyyy'
-								/>
-							)}
-						</header>
-						{!!text && (
-							<Text
-								variant='slideBody'
-								ref={textRef}
-							>
-								{text}
-							</Text>
-						)}
-					</div>
-
-					<SlideMedia
-						asset={{
-							id: data.asset._id,
-							defaultSource: {
-								imageUrl: data.asset.thumbnail,
-							},
-							altText: data.asset.altText || data.title,
-						}}
-						type={data.asset.type}
-						link={data.link}
-					/>
+						</LineClamp>
+					)}
 				</div>
-			</article>
+			</PostcardLayout>
 		);
 	},
 );

@@ -16,6 +16,7 @@
 	);
 
 	position: relative;
+	align-items: var(--align-items-override, var(--align-items));
 }
 
 :where(.cascading-nav .nav-list) {

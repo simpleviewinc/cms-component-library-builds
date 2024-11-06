@@ -10,9 +10,12 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: var(--icon-tile-gap);
+	gap: var(--icon-tile-gap-override, var(--icon-tile-gap));
 	inline-size: 100%;
-	min-height: var(--icon-tile-min-height);
+	min-height: var(
+		--icon-tile-min-height-override,
+		var(--icon-tile-min-height)
+	);
 	flex-shrink: 0;
 	padding-block: var(
 		--icon-tile-padding-block-override,
@@ -47,6 +50,12 @@
 		--icon-tile-icon-color-override,
 		var(--icon-tile-base-color-override, var(--icon-tile-color))
 	);
+}
+
+:where(.icon-tile :global(.icon)) {
+	flex-shrink: 0;
+	min-width: 1.5625rem;
+	max-height: fit-content;
 }
 
 @media (hover: hover) {

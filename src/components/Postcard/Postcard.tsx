@@ -2,7 +2,7 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import AccommodationPostcard from './variants/AccommodationPostcard';
+import LodgingPostcard from './variants/LodgingPostcard';
 import AttractionPostcard from './variants/AttractionPostcard';
 import BlogPostcard from './variants/BlogPostcard';
 import EventPostcard from './variants/EventPostcard';
@@ -10,7 +10,7 @@ import MediaGalleryPostcard from './variants/MediaGalleryPostcard';
 import NavItemPostcard from './variants/NavItemPostcard';
 import OfferPostcard from './variants/OfferPostcard';
 import RestaurantPostcard from './variants/RestaurantPostcard';
-import SlidePostcard from './variants/SlidePostcard';
+import DefaultPostcard from './variants/DefaultPostcard';
 import TourPostcard from './variants/TourPostcard';
 import TrailPostcard from './variants/TrailPostcard';
 import { getVariantType } from '../../utils/utils';
@@ -30,15 +30,25 @@ export type PostcardProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
+	/**
+	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
+	 */
+	hidePhotoCredit?: boolean;
+	/**
+	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
+	 */
+	hidePhotoCreditIcon?: boolean;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
-const Postcard = forwardRef<HTMLElement, PostcardProps>(
+const Postcard = forwardRef<HTMLDivElement, PostcardProps>(
 	function Postcard(
 		{
 			data,
 			listingsCategoryMap,
 			heading = 2,
+			hidePhotoCredit = false,
+			hidePhotoCreditIcon = false,
 			className = '',
 			...otherProps
 		},
@@ -58,29 +68,25 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 			primaryCategory: data.primary_cat,
 		});
 
+		const sharedProps = {
+			data,
+			heading,
+			className: classes,
+			ref,
+			...otherProps,
+		};
+
 		switch (dataType) {
 			case 'accommodation':
 				return (
-					<ErrorBoundary name='Accommodation Postcard'>
-						<AccommodationPostcard
-							data={data}
-							heading={heading}
-							className={classes}
-							ref={ref}
-							{...otherProps}
-						/>
+					<ErrorBoundary name='Lodging Postcard'>
+						<LodgingPostcard {...sharedProps} />
 					</ErrorBoundary>
 				);
 			case 'restaurant':
 				return (
 					<ErrorBoundary name='Restaurant Postcard'>
-						<RestaurantPostcard
-							data={data}
-							heading={heading}
-							className={classes}
-							ref={ref}
-							{...otherProps}
-						/>
+						<RestaurantPostcard {...sharedProps} />
 					</ErrorBoundary>
 				);
 			case 'attraction':
@@ -182,12 +188,10 @@ const Postcard = forwardRef<HTMLElement, PostcardProps>(
 			default:
 				return (
 					<ErrorBoundary name='Slide Postcard'>
-						<SlidePostcard
-							data={data}
-							heading={heading}
-							className={classes}
-							ref={ref}
-							{...otherProps}
+						<DefaultPostcard
+							{...sharedProps}
+							hidePhotoCredit={hidePhotoCredit}
+							hidePhotoCreditIcon={hidePhotoCreditIcon}
 						/>
 					</ErrorBoundary>
 				);

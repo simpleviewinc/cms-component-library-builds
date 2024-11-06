@@ -2,7 +2,7 @@
 /*=====----- GENERAL -----=====*/
 /*=============================*/
 
-:where(.postcard) {
+:where(.postcard:not(:global(.postcard-layout))) {
 	--content-side-padding: 24px;
 	--blue-bg-color: #3b71fe;
 	--dark-text-color: var(--gray-11);
@@ -15,7 +15,7 @@
 	container-type: inline-size;
 }
 
-:where(.postcard .postcard-inner) {
+:where(.postcard:not(:global(.postcard-layout)) .postcard-inner) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
@@ -28,7 +28,7 @@
 	overflow: hidden;
 }
 
-:where(.postcard .sponsored) {
+:where(.postcard:not(:global(.postcard-layout)) .sponsored) {
 	position: absolute;
 	inset: -9px auto auto;
 	inset-inline-start: var(
@@ -44,13 +44,13 @@
 	line-height: 1;
 }
 
-:where(.postcard :global(.link)) {
+:where(.postcard:not(:global(.postcard-layout)) :global(.link)) {
 	font: inherit;
 	color: inherit;
 	text-decoration: none;
 }
 
-:where(.postcard .minor-text) {
+:where(.postcard:not(:global(.postcard-layout)) .minor-text) {
 	display: block;
 	font-family: var(--font-sans);
 	font-weight: var(--font-weight-5);
@@ -63,7 +63,7 @@
 /*=====----- IMAGE -----=====*/
 /*===========================*/
 
-:where(.postcard :global(.img-cont)) {
+:where(.postcard:not(:global(.postcard-layout)) :global(.img-cont)) {
 	order: -1;
 	width: 100%;
 	height: 100%;
@@ -80,7 +80,10 @@
 /*=====----- CONTENT -----=====*/
 /*=============================*/
 
-:where(.postcard .details, .postcard .postcard-header) {
+:where(
+		.postcard:not(:global(.postcard-layout)) .details,
+		.postcard .postcard-header
+	) {
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	align-items: start;
@@ -89,7 +92,7 @@
 	gap: var(--card-details-gap-override, 8px);
 }
 
-:where(.postcard .details) {
+:where(.postcard:not(:global(.postcard-layout)) .details) {
 	height: 100%;
 	position: relative;
 	padding-block: var(--card-details-padding-block-override, 26px);
@@ -102,13 +105,13 @@
 
 /*----- tags -----*/
 
-:where(.postcard :global(.difficulty)) {
+:where(.postcard:not(:global(.postcard-layout)) :global(.difficulty)) {
 	width: fit-content;
 }
 
 /*----- date box -----*/
 
-:where(.postcard .date-box) {
+:where(.postcard:not(:global(.postcard-layout)) .date-box) {
 	position: absolute;
 	height: 100%;
 	overflow: hidden;
@@ -119,7 +122,7 @@
 
 /*----- title -----*/
 
-:where(.postcard .postcard-title) {
+:where(.postcard:not(:global(.postcard-layout)) .postcard-title) {
 	margin: 0;
 	font-weight: var(--font-weight-7);
 	font-size: var(--font-size-3);
@@ -128,39 +131,53 @@
 
 /*----- detail list -----*/
 
-:where(.postcard .icon-item) {
+:where(.postcard:not(:global(.postcard-layout)) .icon-item) {
 	display: flex;
 	align-items: baseline;
 	gap: var(--card-detail-icon-item-gap-override, 8px);
 }
 
-:where(.card :global(.taglist)) {
+:where(.card:not(:global(.postcard-layout)) :global(.taglist)) {
 	padding-block: var(
 		--card-detail-taglist-padding-block-override,
 		4px
 	);
 }
 
-:where(.postcard :global(.price-scale)) {
+:where(.postcard:not(:global(.postcard-layout)) :global(.price-scale)) {
 	color: var(--color-primary-text);
 }
 
 :where(
-		.postcard .yelp-rating :global(.image),
-		.postcard .ta-rating :global(.image),
-		.postcard .rating :global(.image)
+		.postcard:not(:global(.postcard-layout))
+			.yelp-rating
+			:global(.image),
+		.postcard:not(:global(.postcard-layout))
+			.ta-rating
+			:global(.image),
+		.postcard:not(:global(.postcard-layout)) .rating :global(.image)
 	) {
 	width: auto;
 	background: none;
 	object-fit: contain;
 }
 
-:where(.postcard .yelp-rating :global(.image)) {
+:where(
+		.postcard:not(:global(.postcard-layout))
+			.yelp-rating
+			:global(.image)
+	) {
 	max-height: 0.9375rem;
 }
 
-:where(.postcard .ta-rating :global(.image)),
-:where(.postcard .rating :global(.image)) {
+:where(
+		.postcard:not(:global(.postcard-layout))
+			.ta-rating
+			:global(.image)
+	),
+:where(
+		.postcard:not(:global(.postcard-layout)) .rating :global(.image)
+	) {
 	max-height: 1rem;
 }
 
@@ -169,7 +186,9 @@
 /*===================================*/
 
 @media (hover: hover) {
-	:where(.postcard :global(.link)):hover {
+	:where(
+			.postcard:not(:global(.postcard-layout)) :global(.link)
+		):hover {
 		font: inherit;
 		color: inherit;
 		text-decoration: none;
@@ -177,35 +196,43 @@
 }
 
 @container (min-width: 35em) {
-	:where(.postcard .postcard-inner) {
+	:where(.postcard:not(:global(.postcard-layout)) .postcard-inner) {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	}
 
-	:where(.postcard.postcard-event .postcard-inner) {
+	:where(
+			.postcard:not(:global(.postcard-layout)).postcard-event
+				.postcard-inner
+		) {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
 @container (min-width: 42em) {
-	:where(.postcard .postcard-title) {
+	:where(.postcard:not(:global(.postcard-layout)) .postcard-title) {
 		font-size: var(--font-size-4);
 	}
 }
 
 @container (min-width: 72.5em) {
-	:where(.postcard .postcard-inner) {
+	:where(.postcard:not(:global(.postcard-layout)) .postcard-inner) {
 		grid-template-columns: 35% minmax(0, 1fr);
 	}
 
-	:where(.postcard.postcard-event .postcard-inner) {
+	:where(
+			.postcard:not(:global(.postcard-layout)).postcard-event
+				.postcard-inner
+		) {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
 	}
 
-	:where(.postcard :global(.img-cont)) {
+	:where(
+			.postcard:not(:global(.postcard-layout)) :global(.img-cont)
+		) {
 		min-height: 275px;
 	}
 
-	:where(.postcard .details) {
+	:where(.postcard:not(:global(.postcard-layout)) .details) {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;

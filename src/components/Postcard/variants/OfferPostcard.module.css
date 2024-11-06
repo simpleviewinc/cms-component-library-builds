@@ -1,0 +1,29 @@
+:where(.postcard-offer .listing),
+:where(.postcard-offer .valid-dates) {
+	color: var(--gray-600);
+}
+
+:where(.postcard-offer .text-content a.listing-wrapper) {
+	position: relative;
+	width: fit-content;
+	z-index: var(--layer-3);
+}
+
+:where(.postcard-offer .text-content) {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-offer .listing),
+	:where(.postcard-offer .valid-dates) {
+		font-size: var(--font-size-text-md);
+		letter-spacing: var(--font-letterspacing-text-md);
+		line-height: var(--font-lineheight-text-md);
+	}
+
+	:where(.postcard-offer .text-content) {
+		gap: 4px;
+	}
+}
