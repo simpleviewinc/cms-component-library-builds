@@ -1,6 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { event } from '../../utils/test-data';
+import * as testData from '../../utils/test-data';
 import DateTidbit, { type DateTidbitProps } from './DateTidbit';
 
 type DateTidbitStoryArgs = DateTidbitProps & {
@@ -44,52 +44,25 @@ const Template: StoryFn<DateTidbitStoryArgs> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	date: '2023-02-13T00:00:00-07:00',
-	heading: 3,
-	title: 'Default Date Tidbit Slide Title',
-	description:
-		'This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. this is the text style for the default tidbit slide.',
-	link: {
-		url: 'https://www.simpleviewinc.com',
-		target: '_blank',
+	data: {
+		date: '2023-10-31T00:00:00-07:00',
+		...testData.slide
 	},
+	listingsCategoryMap: testData.listingsCategoryMap,
+	heading: 3,
 	width: 600,
 };
 Default.argTypes = {
 	...widthControl,
-	startDate: {
-		table: {
-			disable: true,
-		},
-	},
-	endDate: {
-		table: {
-			disable: true,
-		},
-	},
 };
 
 export const Event = Template.bind({});
 Event.args = {
-	startDate: '2023-02-13T00:00:00-07:00',
-	endDate: '2023-02-15T00:00:00-07:00',
+	data: testData.event,
+	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,
-	title: event.title,
-	venue: event.venue,
-	cat: event.cat,
-	description:
-		'This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. This is the text style for the default tidbit slide. this is the text style for the default tidbit slide.',
-	link: {
-		url: 'https://www.simpleviewinc.com',
-		target: '_blank',
-	},
 	width: 600,
 };
 Event.argTypes = {
 	...widthControl,
-	date: {
-		table: {
-			disable: true,
-		},
-	},
 };
