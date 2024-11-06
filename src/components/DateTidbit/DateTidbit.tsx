@@ -49,7 +49,8 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 			classes: ['date-tidbit', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const hasDescription = data.description ?? data.teaser ?? undefined;
+		const hasDescription =
+			data.description ?? data.teaser ?? undefined;
 		const displayDate =
 			data.date ??
 			data.nextDate ??

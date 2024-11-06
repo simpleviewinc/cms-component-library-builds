@@ -6,5 +6,5 @@ export type RowComponentType =
 	| 'iconTile'
 	| 'postcard'
 	| 'imageTidbit'
-// | 'iconTidbit'
+	// | 'iconTidbit'
 	| 'dateTidbit';

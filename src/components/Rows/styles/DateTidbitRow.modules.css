@@ -1,29 +1,29 @@
 :where(.rows.dateTidbit) {
-  --rows-display: grid;
-  --rows-columns: repeat(1, 1fr);
-  --rows-gap: 0.75rem;
+	--rows-display: grid;
+	--rows-columns: repeat(1, 1fr);
+	--rows-gap: 0.75rem;
 }
 
 @container (min-width: 37.5em) {
-  :where(.rows.dateTidbit) {
-    --rows-gap: 1.25rem;
-    --rows-columns: repeat(2, 1fr);
-    --rows-rows: repeat(1, 1fr);
-    --rows-flow: column;
-  }
+	:where(.rows.dateTidbit) {
+		--rows-gap: 1.25rem;
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
 
-  :where(.rows.dateTidbit .row-wrapper) {
-    row-gap: 1rem;
-  }
+	:where(.rows.dateTidbit .row-wrapper) {
+		row-gap: 1rem;
+	}
 }
 
 @container (min-width: 62.5em) {
-  :where(.rows.dateTidbit) {
-    --rows-columns: repeat(2, 1fr);
-    --rows-rows: 1fr;
-  }
+	:where(.rows.dateTidbit) {
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: 1fr;
+	}
 
-  :where(.rows.dateTidbit.slide-count-3) {
-    --rows-columns: repeat(3, 1fr);
-  }
+	:where(.rows.dateTidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
 }

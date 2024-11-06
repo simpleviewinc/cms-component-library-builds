@@ -12,7 +12,7 @@ describe('DateTidbit', () => {
 		render(
 			<DateTidbit
 				data={{
-					...testData.event
+					...testData.event,
 				}}
 				heading={6}
 				listingsCategoryMap={testData.listingsCategoryMap}
@@ -33,7 +33,9 @@ describe('DateTidbit', () => {
 				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
-		expect(screen.getByText(testData.event.title)).toBeInTheDocument();
+		expect(
+			screen.getByText(testData.event.title),
+		).toBeInTheDocument();
 	});
 
 	it('should render the description text', () => {
@@ -63,7 +65,9 @@ describe('DateTidbit', () => {
 				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
-		const titleLink = screen.getByRole('link', { name: testData.event.title });
+		const titleLink = screen.getByRole('link', {
+			name: testData.event.title,
+		});
 		expect(titleLink).toBeInTheDocument();
 		expect(titleLink).toHaveAttribute('href', testData.event.url);
 	});
@@ -78,9 +82,14 @@ describe('DateTidbit', () => {
 				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
-		const venueLink = screen.getByRole('link', { name: testData.event.venue?.title });
+		const venueLink = screen.getByRole('link', {
+			name: testData.event.venue?.title,
+		});
 		expect(venueLink).toBeInTheDocument();
-		expect(venueLink).toHaveAttribute('href', testData.event.venue?.url);
+		expect(venueLink).toHaveAttribute(
+			'href',
+			testData.event.venue?.url,
+		);
 	});
 
 	it('should not have any testable a11y violations events', async () => {

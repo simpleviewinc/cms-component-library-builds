@@ -46,7 +46,7 @@ export const Default = Template.bind({});
 Default.args = {
 	data: {
 		date: '2023-10-31T00:00:00-07:00',
-		...testData.slide
+		...testData.slide,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,
