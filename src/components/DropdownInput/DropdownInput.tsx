@@ -158,7 +158,9 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						setActive(selectElRef.current?.value);
 						(
 							optionsRef.current?.querySelector(
-								`#${ID}-option-${selectElRef.current?.value}`,
+								`#${ID.replaceAll(':', '\\:')}-option-${
+									selectElRef.current?.value
+								}`,
 							) as HTMLDivElement
 						)?.scrollIntoView({
 							block: 'nearest',
@@ -274,7 +276,12 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					optionsRef.current
 				) {
 					optionsRef.current
-						.querySelector(`#${ID}-option-${newActive}`)
+						.querySelector(
+							`#${ID.replaceAll(
+								':',
+								'\\:',
+							)}-option-${newActive}`,
+						)
 						?.scrollIntoView({
 							block: 'nearest',
 							behavior: 'smooth',

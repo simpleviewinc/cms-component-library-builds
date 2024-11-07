@@ -33,10 +33,34 @@ const Template: StoryFn<typeof LEOFilters> = ({
 	}, [filters]);
 
 	return (
-		<LEOFilters
-			filters={state}
-			{...args}
-		/>
+		<>
+			<LEOFilters
+				filters={state}
+				{...args}
+			/>
+			<div
+				style={{
+					padding: '1rem',
+					position: 'fixed',
+					right: 0,
+					bottom: 0,
+					width: 300,
+					backgroundColor: '#eee',
+					border: '1px solid #000',
+					overflowX: 'auto',
+				}}
+			>
+				{state.map((filter) => (
+					<p
+						style={{ maxWidth: '100%' }}
+						key={filter.title}
+					>
+						{filter.title}:{' '}
+						<code>{JSON.stringify(filter.value, null, 2)}</code>
+					</p>
+				))}
+			</div>
+		</>
 	);
 };
 
@@ -109,6 +133,7 @@ Default.args = {
 			showLabel: false,
 			startName: 'start',
 			endName: 'end',
+			showInputs: true,
 			value: {
 				startingValue: 0,
 				endingValue: 100,
