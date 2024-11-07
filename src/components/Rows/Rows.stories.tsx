@@ -148,3 +148,20 @@ ImageTidbitRow.args = {
 ImageTidbitRow.parameters = {
 	layout: 'fullscreen',
 };
+
+export const IconTidbitRow = Template.bind({});
+IconTidbitRow.args = {
+	dataArray: [
+		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
+		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
+		{ ...data[3], icon: 18 },
+		{ ...data[2], icon: { name: 'cat', appearance: 'solid' } },
+	],
+	listingsCategoryMap: testData.listingsCategoryMap,
+	componentType: 'iconTidbit',
+	rowTitle: 'Icon Tidbit',
+	rowLink: link,
+};
+IconTidbitRow.parameters = {
+	layout: 'fullscreen',
+};

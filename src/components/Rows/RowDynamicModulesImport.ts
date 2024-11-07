@@ -26,9 +26,9 @@ const loadStyles = async (type: RowComponentType) => {
 				'./styles/ImageTidbitRow.modules.css'
 			);
 			break;
-		// case 'iconTidbit':
-		//   module = await import('./styles/IconTidbitRow.modules.css');
-		//   break;
+		case 'iconTidbit':
+		  module = await import('./styles/IconTidbitRow.modules.css');
+		  break;
 		// case 'dateTidbit':
 		//   module = await import('./styles/DateTidbitRow.modules.css');
 		//   break;
