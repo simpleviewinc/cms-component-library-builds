@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import IconTidbit from './IconTidbit';
+import * as testData from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
 
@@ -10,86 +11,111 @@ describe('IconTidbit', () => {
 	it('should apply the heading prop correctly', () => {
 		render(
 			<IconTidbit
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
 				heading={6}
-				title='TestHeading'
 			/>,
 		);
 		expect(
 			screen.getByRole('heading', { level: 6 }),
-		).toHaveTextContent('TestHeading');
+		).toHaveTextContent(testData.slide.title);
 	});
 
 	it('should render the title text', () => {
-		render(<IconTidbit title='Title' />);
-		expect(screen.getByText('Title')).toBeInTheDocument();
+		render(
+			<IconTidbit
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
+			/>,
+		);
+		expect(screen.getByText(testData.slide.title)).toBeInTheDocument();
 	});
 
 	it('should render the description text', () => {
-		render(<IconTidbit description='Description' />);
-		expect(screen.getByText('Description')).toBeInTheDocument();
-	});
-
-	it('should render the icon label text', () => {
 		render(
 			<IconTidbit
-				iconLabel='Paw icon'
-				icon={{ name: 'paw', appearance: 'solid' }}
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
 			/>,
 		);
-		expect(screen.getByLabelText('Paw icon')).toBeInTheDocument();
+		if (testData.slide.description) {
+			expect(screen.getByText(testData.slide.description)).toBeInTheDocument();
+		}
 	});
 
-	it('should render the title text with a link', () => {
+	it('should render the icon', () => {
 		render(
 			<IconTidbit
-				title='Title'
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
+				data-testid='test-icon-tidbit'
 			/>,
 		);
-		expect(screen.getByText('Title')).toBeInTheDocument();
+			const icontidbit =
+				screen.getByTestId('test-icon-tidbit');
+			const icon = icontidbit.querySelector(
+				`[data-icon='paw']`,
+			);
+			expect(icon).toBeInTheDocument();
 	});
 
-	it('should render the description text with a link', () => {
+	it('should render the number as an icon', () => {
 		render(
 			<IconTidbit
-				description='Description'
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.slide,
+					icon: 41,
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
+				data-testid='test-icon-tidbit'
 			/>,
 		);
-		expect(screen.getByText('Description')).toBeInTheDocument();
+			const icontidbit =
+				screen.getByTestId('test-icon-tidbit');
+			expect(icontidbit).toHaveTextContent('41');
 	});
 
-	it('should render the icon label text with a link', () => {
+	it('should render a link', () => {
 		render(
 			<IconTidbit
-				iconLabel='Paw icon'
-				icon={{ name: 'paw', appearance: 'solid' }}
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
 			/>,
 		);
-		expect(screen.getByLabelText('Paw icon')).toBeInTheDocument();
+		const titleLink = screen.getByRole('link');
+		expect(titleLink).toBeInTheDocument();
+		expect(titleLink).toHaveAttribute('href', testData.slide.url);
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<IconTidbit
-				title='Title'
-				description='Description'
-				icon={{ name: 'paw', appearance: 'solid' }}
-			/>,
-		);
-		const results = await axe(container);
-
-		expect(results).toHaveNoViolations();
-	});
-
-	it('should not have any testable a11y violations with a link', async () => {
-		const { container } = render(
-			<IconTidbit
-				title='Title'
-				description='Description'
-				icon={{ name: 'paw', appearance: 'solid' }}
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.slide,
+					icon: { name: 'paw', appearance: 'solid' },
+				}}
+				listingsCategoryMap={testData.listingsCategoryMap}
+				heading={6}
 			/>,
 		);
 		const results = await axe(container);
