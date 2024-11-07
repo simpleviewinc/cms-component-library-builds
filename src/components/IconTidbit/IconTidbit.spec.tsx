@@ -35,7 +35,9 @@ describe('IconTidbit', () => {
 				heading={6}
 			/>,
 		);
-		expect(screen.getByText(testData.slide.title)).toBeInTheDocument();
+		expect(
+			screen.getByText(testData.slide.title),
+		).toBeInTheDocument();
 	});
 
 	it('should render the description text', () => {
@@ -50,7 +52,9 @@ describe('IconTidbit', () => {
 			/>,
 		);
 		if (testData.slide.description) {
-			expect(screen.getByText(testData.slide.description)).toBeInTheDocument();
+			expect(
+				screen.getByText(testData.slide.description),
+			).toBeInTheDocument();
 		}
 	});
 
@@ -66,12 +70,9 @@ describe('IconTidbit', () => {
 				data-testid='test-icon-tidbit'
 			/>,
 		);
-			const icontidbit =
-				screen.getByTestId('test-icon-tidbit');
-			const icon = icontidbit.querySelector(
-				`[data-icon='paw']`,
-			);
-			expect(icon).toBeInTheDocument();
+		const icontidbit = screen.getByTestId('test-icon-tidbit');
+		const icon = icontidbit.querySelector(`[data-icon='paw']`);
+		expect(icon).toBeInTheDocument();
 	});
 
 	it('should render the number as an icon', () => {
@@ -86,9 +87,8 @@ describe('IconTidbit', () => {
 				data-testid='test-icon-tidbit'
 			/>,
 		);
-			const icontidbit =
-				screen.getByTestId('test-icon-tidbit');
-			expect(icontidbit).toHaveTextContent('41');
+		const icontidbit = screen.getByTestId('test-icon-tidbit');
+		expect(icontidbit).toHaveTextContent('41');
 	});
 
 	it('should render a link', () => {

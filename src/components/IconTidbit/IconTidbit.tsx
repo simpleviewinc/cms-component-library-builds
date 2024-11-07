@@ -141,18 +141,21 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 									{data.title}
 								</Text>
 							)}
-							{(dataType !== 'navItem' && !!hasDescription?.trim().length) && (
-								<LineClamp maxLine={2}>
-									<Text
-										as='p'
-										variant='bodySm'
-										weight='regular'
-										className={styles.description}
-									>
-										{hasDescription}
-									</Text>
-								</LineClamp>
-							)}
+							{dataType !== 'navItem' &&
+								!!hasDescription?.trim().length && (
+									<LineClamp maxLine={2}>
+										<Text
+											as='p'
+											variant='bodySm'
+											weight='regular'
+											className={
+												styles.description
+											}
+										>
+											{hasDescription}
+										</Text>
+									</LineClamp>
+								)}
 						</div>
 					</WrapLink>
 				</article>

@@ -31,7 +31,10 @@ const Template: StoryFn<IconTidbitStoryArgs> = (
 
 export const Icon = Template.bind({});
 Icon.args = {
-	data: { ...testData.slide, icon: { name: 'paw', appearance: 'solid' } },
+	data: {
+		...testData.slide,
+		icon: { name: 'paw', appearance: 'solid' },
+	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,
 	width: 600,
