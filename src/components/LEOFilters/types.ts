@@ -89,6 +89,7 @@ export type LEOFilterRadio = LEOFilterBase<
 	{
 		label: string;
 		name: string;
+		hint?: string;
 		value?: boolean;
 	}[]
 >;

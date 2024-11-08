@@ -48,18 +48,23 @@ const Template: StoryFn<typeof LEOFilters> = ({
 					overflowX: 'auto',
 				}}
 			>
-				<h2>Data Values</h2>
-				{state.map((filter) => (
-					<p
-						style={{ maxWidth: '100%' }}
-						key={filter.title}
-					>
-						{filter.title}:{' '}
-						<code>
-							{JSON.stringify(filter.value, null, 2)}
-						</code>
-					</p>
-				))}
+				<h2>Tracked Values</h2>
+				<p>
+					This is the current value of each filter as reported
+					by the <code>onChange</code> events.
+				</p>
+				<pre>
+					<code>
+						{JSON.stringify(
+							state.map(({ title, value }) => ({
+								title,
+								value,
+							})),
+							null,
+							2,
+						)}
+					</code>
+				</pre>
 			</div>
 		</>
 	);

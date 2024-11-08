@@ -18,27 +18,26 @@ const SearchControl = ({
 	const handler = onChange as LEOFilterRadio['onChange'];
 
 	return (
-		<RadioGroup {...props}>
+		<RadioGroup
+			{...props}
+			onChange={(e) => {
+				const { value: selectedValue } =
+					e.target as HTMLInputElement;
+				const newVals = [...(values || [])].map((val) => ({
+					...val,
+					value: val.name === selectedValue || false,
+				}));
+				handler?.(newVals);
+			}}
+		>
 			{values?.map((item) => (
 				<RadioButton
 					label={item.label}
-					name={item.name}
+					id={item.name}
+					value={item.name}
 					key={item.name}
-					checked={item.name === value}
-					onChange={(e) => {
-						const newValues = [...values];
-						if (e.target.checked) {
-							newValues.forEach((v) => {
-								// eslint-disable-next-line no-param-reassign
-								v.value = false;
-							});
-							newValues[values.indexOf(item)] = {
-								...item,
-								value: e.target.checked,
-							};
-						}
-						handler?.(newValues);
-					}}
+					hint={item.hint}
+					checked={item.value}
 				/>
 			))}
 		</RadioGroup>
