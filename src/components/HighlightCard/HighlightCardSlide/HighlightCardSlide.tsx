@@ -6,7 +6,7 @@ import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import Image from '../../Image';
 import DateComponent from '../../Date';
-import Link from '../../Link';
+import Link, { WrapLink } from '../../Link';
 import ErrorBoundary from '../../ErrorBoundary';
 import styles from './HighlightCardSlide.module.css';
 
@@ -121,14 +121,23 @@ const HighlightCardSlide = forwardRef<
 				{...otherProps}
 			>
 				<div className={styles['content-wrapper']}>
-					<Text
-						className={styles.title}
-						as={`h${heading}`}
-						weight='semibold'
-						variant='textMd'
+					<WrapLink
+						className={styles['title-wraplink']}
+						link={
+							!buttonText && url
+								? { url: url }
+								: undefined
+						}
 					>
-						{title}
-					</Text>
+						<Text
+							className={styles.title}
+							as={`h${heading}`}
+							weight='semibold'
+							variant='textMd'
+						>
+							{title}
+						</Text>
+					</WrapLink>
 					<LineClamp maxLine={4}>
 						<Text
 							className={styles.description}

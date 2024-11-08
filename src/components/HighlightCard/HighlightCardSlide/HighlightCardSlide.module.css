@@ -17,6 +17,13 @@
   content: '';
 }
 
+:where(.highlight-card-slide a.title-wraplink)::before {
+  position: absolute;
+  inset: 0;
+  z-index: var(--layer-3);
+  content: '';
+}
+
 :where(.highlight-card-slide .highlight-card-link span) {
   z-index: var(--layer-4);
 }
