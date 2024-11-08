@@ -16,9 +16,9 @@ export type LEOFilterBase<
 	uiControl: UIControl;
 	title?: string;
 	value?: DataType;
-	onChange?: (
-		value: DataType,
-	) => void | React.Dispatch<React.SetStateAction<DataType>>;
+	onChange?:
+		| ((value: DataType) => void)
+		| React.Dispatch<React.SetStateAction<DataType>>;
 };
 
 export type LEOFilterCustomControl<
