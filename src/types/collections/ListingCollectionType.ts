@@ -60,6 +60,7 @@ export type ListingCollectionType = {
 	asset?: {
 		type: 'image' | 'video';
 		resource: WidgetImageType['resource'];
+		alt_text?: string;
 	};
 	/* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 	booking?: any;

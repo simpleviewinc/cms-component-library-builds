@@ -6,7 +6,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 		recid: '1064',
 		title: 'Implementations Test Event',
 		description:
-			'\u003cp\u003eThis is a description of this event. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Vivamus aliquet elit ac nisl. Aliquam eu nunc. Phasellus nec sem in justo pellentesque facilisis. Aliquam lobortis. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Donec venenatis vulputate lorem. Aenean commodo ligula eget dolor.\u003c/p\u003e',
+			'This is a description of this event. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos hymenaeos. Vivamus aliquet elit ac nisl. Aliquam eu nunc. Phasellus nec sem in justo pellentesque facilisis. Aliquam lobortis. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Donec venenatis vulputate lorem. Aenean commodo ligula eget dolor.',
 		startDate: '2024-05-13T07:00:00.000Z',
 		nextDate: '2024-08-31T06:59:59.000Z',
 		venue: {
@@ -62,6 +62,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 						'crm/demo/20210725_153533_8484AA8B-B334-9710-42A6BBE4FFF9B218_84938141-0d87-3da7-ae31bbecaf0f7c25',
 				},
 			},
+			alt_text: 'Alt Text',
 		},
 	},
 	{
@@ -93,6 +94,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 						'crm/demo/Cake_4081651F-5056-A36A-097708F20E40E350_4085790f-5056-a36a-095297e4e24b923b',
 				},
 			},
+			alt_text: 'No Doubt Alt Text',
 		},
 	},
 	{
@@ -153,6 +155,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 						'crm/demo/Simple-Starr-Hotel_A8932E61-D190-47C5-A94B550EEC46C63E_68265a92-d547-42df-85df391d2d2d98ac',
 				},
 			},
+			alt_text: 'Starr Alt Text',
 		},
 	},
 	{
@@ -184,6 +187,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 						'crm/demo/high-resolution-mountains-and-lakes-l_73B01A95-C6B3-4839-9D08FFE1F2295377_6d99d17a-3737-45a0-b7377d173e580430',
 				},
 			},
+			alt_text: 'Alt Text',
 		},
 	},
 	{
@@ -224,6 +228,7 @@ const eventCollectionTestData: EventCollectionType[] = [
 						'crm/demo/jellyfish-6327182_1920_0E7BA71B-5056-A36A-09C08EF1F2FE0B25_0e7cfcab-5056-a36a-09cf1b4649764d24',
 				},
 			},
+			alt_text: 'Barb Alt Text',
 		},
 	},
 ];
