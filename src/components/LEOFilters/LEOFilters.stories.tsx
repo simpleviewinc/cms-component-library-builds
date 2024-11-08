@@ -38,25 +38,26 @@ const Template: StoryFn<typeof LEOFilters> = ({
 				filters={state}
 				{...args}
 			/>
+			<hr />
 			<div
 				style={{
 					padding: '1rem',
-					position: 'fixed',
-					right: 0,
-					bottom: 0,
-					width: 300,
+					marginBlockEnd: '1rem',
 					backgroundColor: '#eee',
 					border: '1px solid #000',
 					overflowX: 'auto',
 				}}
 			>
+				<h2>Data Values</h2>
 				{state.map((filter) => (
 					<p
 						style={{ maxWidth: '100%' }}
 						key={filter.title}
 					>
 						{filter.title}:{' '}
-						<code>{JSON.stringify(filter.value, null, 2)}</code>
+						<code>
+							{JSON.stringify(filter.value, null, 2)}
+						</code>
 					</p>
 				))}
 			</div>

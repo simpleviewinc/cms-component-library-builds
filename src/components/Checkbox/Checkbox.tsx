@@ -38,6 +38,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			label,
 			hint,
 			defaultChecked = false,
+			checked = false,
 			disabled = false,
 			indeterminate = false,
 			className = '',
@@ -55,7 +56,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			cssModules: [styles],
 		});
 
-		const [toggleState, toggle] = useToggle(defaultChecked);
+		const [toggleState, toggle] = useToggle(defaultChecked || checked);
 
 		// handle possible bad data
 		const checkboxId = id || name;
