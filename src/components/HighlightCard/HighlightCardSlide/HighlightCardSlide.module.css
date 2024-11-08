@@ -1,139 +1,173 @@
 :where(.highlight-card-slide) {
-  display: flex;
-  flex-direction: column-reverse;
-  position: relative;
-  gap: 0.5rem;
-  container-type: inline-size;
+	display: flex;
+	flex-direction: column-reverse;
+	position: relative;
+	gap: 0.5rem;
+	container-type: inline-size;
 }
 
 :where(.highlight-card-slide.has-link:hover .title) {
-  text-decoration: underline;
+	text-decoration: underline;
 }
 
 :where(.highlight-card-slide .highlight-card-link)::before {
-  position: absolute;
-  inset: 0;
-  z-index: var(--layer-3);
-  content: '';
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
 }
 
 :where(.highlight-card-slide a.title-wraplink)::before {
-  position: absolute;
-  inset: 0;
-  z-index: var(--layer-3);
-  content: '';
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
 }
 
 :where(.highlight-card-slide .highlight-card-link span) {
-  z-index: var(--layer-4);
+	z-index: var(--layer-4);
 }
 
 :where(.highlight-card-slide .image-wrapper) {
-  position: relative;
-  border-radius: 0.5rem;
-  overflow: clip;
+	position: relative;
+	border-radius: 0.5rem;
+	overflow: clip;
 }
 
 :where(.highlight-card-slide .image-wrapper .date-wrapper) {
-  position: absolute;
-  inset-inline-start: 0.25rem;
-  inset-block-end: 0.25rem;
-  z-index: var(--layer-4);
-  pointer-events: none;
+	position: absolute;
+	inset-inline-start: 0.25rem;
+	inset-block-end: 0.25rem;
+	z-index: var(--layer-4);
+	pointer-events: none;
 }
 
 :where(.highlight-card-slide .content-wrapper .description) {
-  margin-bottom: 0.5rem;
+	margin-bottom: 0.5rem;
 }
 
 @container (min-width: 20.313em) {
-  :where(.highlight-card-slide) {
-    gap: 0.75rem;
-    --line-clamp-max-line-override: 3;
-  }
+	:where(.highlight-card-slide) {
+		gap: 0.75rem;
+		--line-clamp-max-line-override: 3;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-wrapper) {
-    inset-inline-start: 0.75rem;
-    inset-block-end: 0.75rem;
-  }
+	:where(.highlight-card-slide .image-wrapper .date-wrapper) {
+		inset-inline-start: 0.75rem;
+		inset-block-end: 0.75rem;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-box:global(.date-sticker)) {
-    --date-sticker-inline-size-override: 54px;
-    --date-sticker-block-size-override: 54px;
-    --date-sticker-month-font-size-override: var(--font-size-text-xs);
-    --date-sticker-month-font-weight-override: var(--font-weight-semibold);
-    --date-sticker-month-font-letterspacing-override: var(--font-letterspacing-text-xs);
-    --date-sticker-day-font-size-override: var(--font-size-display-xs);
-    --date-sticker-day-font-weight-override: var(--font-weight-semibold);
-    --date-sticker-day-font-letterspacing-override: var(--font-letterspacing-display-xs);
-  }
+	:where(
+			.highlight-card-slide
+				.image-wrapper
+				.date-box:global(.date-sticker)
+		) {
+		--date-sticker-inline-size-override: 54px;
+		--date-sticker-block-size-override: 54px;
+		--date-sticker-month-font-size-override: var(
+			--font-size-text-xs
+		);
+		--date-sticker-month-font-weight-override: var(
+			--font-weight-semibold
+		);
+		--date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-xs
+		);
+		--date-sticker-day-font-size-override: var(
+			--font-size-display-xs
+		);
+		--date-sticker-day-font-weight-override: var(
+			--font-weight-semibold
+		);
+		--date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-xs
+		);
+	}
 
-  :where(.highlight-card-slide .title) {
-    font-size: var(--font-size-text-xl);
-    line-height: var(--font-lineheight-text-xl);
-    letter-spacing: var(--font-letterspacing-text-xl);
-  }
+	:where(.highlight-card-slide .title) {
+		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
+		letter-spacing: var(--font-letterspacing-text-xl);
+	}
 }
 
 @container (min-width: 26.813em) {
-  :where(.highlight-card-slide) {
-    gap: 1rem;
-  }
+	:where(.highlight-card-slide) {
+		gap: 1rem;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-wrapper) {
-    inset-inline-start: 1rem;
-    inset-block-end: 1rem;
-  }
+	:where(.highlight-card-slide .image-wrapper .date-wrapper) {
+		inset-inline-start: 1rem;
+		inset-block-end: 1rem;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-box:global(.date-sticker)) {
-    --date-sticker-inline-size-override: 75px;
-    --date-sticker-block-size-override: 75px;
-    --date-sticker-month-font-size-override: var(--font-size-text-sm);
-    --date-sticker-month-font-letterspacing-override: var(--font-letterspacing-text-sm);
-    --date-sticker-day-font-size-override: var(--font-size-display-md);
-    --date-sticker-day-font-weight-override: var(--font-weight-bold);
-    --date-sticker-day-font-letterspacing-override: var(--font-letterspacing-display-md);
-  }
+	:where(
+			.highlight-card-slide
+				.image-wrapper
+				.date-box:global(.date-sticker)
+		) {
+		--date-sticker-inline-size-override: 75px;
+		--date-sticker-block-size-override: 75px;
+		--date-sticker-month-font-size-override: var(
+			--font-size-text-sm
+		);
+		--date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--date-sticker-day-font-size-override: var(
+			--font-size-display-md
+		);
+		--date-sticker-day-font-weight-override: var(
+			--font-weight-bold
+		);
+		--date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-md
+		);
+	}
 
-  :where(.highlight-card-slide .title) {
-    font-size: var(--font-size-display-xs);
-    line-height: var(--font-lineheight-display-xs);
-    letter-spacing: var(--font-letterspacing-display-xs);
-  }
+	:where(.highlight-card-slide .title) {
+		font-size: var(--font-size-display-xs);
+		line-height: var(--font-lineheight-display-xs);
+		letter-spacing: var(--font-letterspacing-display-xs);
+	}
 
-  :where(.highlight-card-slide .description) {
-    font-size: var(--font-size-body-md);
-    line-height: var(--font-lineheight-body-md);
-    letter-spacing: var(--font-letterspacing-body-md);
-  }
+	:where(.highlight-card-slide .description) {
+		font-size: var(--font-size-body-md);
+		line-height: var(--font-lineheight-body-md);
+		letter-spacing: var(--font-letterspacing-body-md);
+	}
 
-  :where(.highlight-card-slide .content-wrapper .description) {
-    margin-bottom: 0.75rem;
-  }
+	:where(.highlight-card-slide .content-wrapper .description) {
+		margin-bottom: 0.75rem;
+	}
 }
 
 @container (min-width: 37.5em) {
-  :where(.highlight-card-slide) {
-    gap: 0.75rem;
-  }
+	:where(.highlight-card-slide) {
+		gap: 0.75rem;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-wrapper) {
-    inset-inline-start: 1.125rem;
-    inset-block-end: 1.125rem;
-  }
+	:where(.highlight-card-slide .image-wrapper .date-wrapper) {
+		inset-inline-start: 1.125rem;
+		inset-block-end: 1.125rem;
+	}
 
-  :where(.highlight-card-slide .image-wrapper .date-box:global(.date-sticker)) {
-    --date-sticker-inline-size-override: 86px;
-    --date-sticker-block-size-override: 86px;
-  }
+	:where(
+			.highlight-card-slide
+				.image-wrapper
+				.date-box:global(.date-sticker)
+		) {
+		--date-sticker-inline-size-override: 86px;
+		--date-sticker-block-size-override: 86px;
+	}
 
-  :where(.highlight-card-slide .title) {
-    font-size: var(--font-size-display-sm);
-    line-height: var(--font-lineheight-display-sm);
-    letter-spacing: var(--font-letterspacing-display-sm);
-  }
+	:where(.highlight-card-slide .title) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
+	}
 
-  :where(.highlight-card-slide .content-wrapper .description) {
-    margin-bottom: 1rem;
-  }
+	:where(.highlight-card-slide .content-wrapper .description) {
+		margin-bottom: 1rem;
+	}
 }

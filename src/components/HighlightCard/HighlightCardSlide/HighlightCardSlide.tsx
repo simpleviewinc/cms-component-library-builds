@@ -1,7 +1,10 @@
 import React, { forwardRef, useId } from 'react';
 import { SVComponent, HeadingType } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import { useCloudinaryAsset, GenerateSourcesProps } from '../../../hooks';
+import {
+	useCloudinaryAsset,
+	GenerateSourcesProps,
+} from '../../../hooks';
 import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import Image from '../../Image';
@@ -123,11 +126,7 @@ const HighlightCardSlide = forwardRef<
 				<div className={styles['content-wrapper']}>
 					<WrapLink
 						className={styles['title-wraplink']}
-						link={
-							!buttonText && url
-								? { url: url }
-								: undefined
-						}
+						link={!buttonText && url ? { url } : undefined}
 					>
 						<Text
 							className={styles.title}

@@ -70,7 +70,10 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		}
 
 		if (process.env.NODE_ENV !== 'production') {
-			if (variant === 'stickerVertical' && (sizeVariant === 'md' || sizeVariant === 'xs')) {
+			if (
+				variant === 'stickerVertical' &&
+				(sizeVariant === 'md' || sizeVariant === 'xs')
+			) {
 				/* eslint-disable-next-line no-console */
 				console.warn(
 					`Date component: This variant does not support the sizeVariant ${sizeVariant}. The sizeVariant will be set to 'sm' instead.`,
