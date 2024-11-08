@@ -21,6 +21,13 @@ export type LEOFilterBase<
 	) => void | React.Dispatch<React.SetStateAction<DataType>>;
 };
 
+export type LEOFilterCustomControl<
+	ControlProps = unknown,
+	DataType = unknown,
+> = LEOFilterBase<'custom', ControlProps, DataType> & {
+	component: React.FC<ControlProps>;
+};
+
 export type LEOFilterSearch = LEOFilterBase<
 	'search',
 	Omit<SearchInputProps, 'value' | 'onChange' | 'defaultValue'>,
@@ -113,6 +120,7 @@ export type LEOFilterDateRange = LEOFilterBase<
 >;
 
 export type LEOFilter = NonNullable<
+	| LEOFilterCustomControl
 	| LEOFilterSearch
 	| LEOFilterText
 	| LEOFilterTextarea

@@ -61,8 +61,12 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 					{...otherProps}
 				>
 					{filters.map((filterProps) => {
-						const Control =
-							filterControlsMap[filterProps.uiControl];
+						const isCustom =
+							filterProps.uiControl === 'custom';
+
+						const Control = isCustom
+							? filterProps.component
+							: filterControlsMap[filterProps.uiControl];
 
 						if (!Control) {
 							return null;
