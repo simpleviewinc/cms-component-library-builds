@@ -33,16 +33,22 @@ const Template: StoryFn<typeof LEOFilters> = ({
 	}, [filters]);
 
 	return (
-		<>
+		<div
+			style={{
+				display: 'grid',
+				width: '100%',
+				gridTemplateColumns: '1fr 1fr',
+				gridTemplateRows: '1fr',
+				gap: '1rem',
+			}}
+		>
 			<LEOFilters
 				filters={state}
 				{...args}
 			/>
-			<hr />
 			<div
 				style={{
 					padding: '1rem',
-					marginBlockEnd: '1rem',
 					backgroundColor: '#eee',
 					border: '1px solid #000',
 					overflowX: 'auto',
@@ -66,7 +72,7 @@ const Template: StoryFn<typeof LEOFilters> = ({
 					</code>
 				</pre>
 			</div>
-		</>
+		</div>
 	);
 };
 
