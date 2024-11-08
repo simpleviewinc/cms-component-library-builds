@@ -24,7 +24,7 @@ const SearchControl = ({
 					label={item.label}
 					name={item.name}
 					key={item.name}
-					defaultChecked={item.name === value}
+					checked={item.name === value}
 					onChange={(e) => {
 						const newValues = [...values];
 						if (e.target.checked) {

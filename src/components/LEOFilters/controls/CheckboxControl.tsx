@@ -24,7 +24,7 @@ const CheckboxControl = ({
 					label={item.label}
 					name={item.name}
 					key={item.name}
-					defaultChecked={!!item.value}
+					checked={!!item.value}
 					onChange={(e) => {
 						const newValues = [...values];
 						newValues[values.indexOf(item)] = {
