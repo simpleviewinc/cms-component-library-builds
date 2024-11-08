@@ -42,6 +42,20 @@ export type LEOFiltersProps = {
  *
  * For example, if `uiControl` is `search`, then all properties of the `<SearchInput>` component
  * are valid, and the `value` should be a string.
+ *
+ * For custom components, use the type `LEOFilterCustomControl<ComponentPropsType, DataType>`, for example:
+ *
+ * ```tsx
+ * const [myValue, setMyValue] = useState<string>('');
+ *
+ * const myCustomFilter: LEOFilterCustomControl<{ val: string }, string> = {
+ *   title: 'Custom Filter',
+ *   value: myValue,
+ *   component: ({ val }) => <input type="text" defaultValue={val} onChange={e => setMyValue(e.target.value)} />,
+ * };
+ * ```
+ *
+ * __Note:__ `onChange` does nothing when using custom controls, it is up to the custom component to handle change events.
  */
 const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 	function LEOFilters(
