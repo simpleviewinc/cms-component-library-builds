@@ -128,6 +128,15 @@ const offerCollectionTestData: OfferCollectionType[] = [
 		},
 		asset: {
 			type: 'image',
+			resource: {
+				raw: {
+					resource_type: 'image',
+					format: 'jpg',
+					public_id:
+						'crm/demo/busybutterfly_C43DD862-5056-A36A-09C222B77A611120-c43dd51b5056a36_c43de063-5056-a36a-092e8be7a6b79d9f',
+				},
+			},
+			alt_text: '15% Off Coupon Alt Text',
 		},
 	},
 	{
@@ -1045,6 +1054,7 @@ const offerCollectionTestData: OfferCollectionType[] = [
 						'crm/demo/busybutterfly_C43DD862-5056-A36A-09C222B77A611120-c43dd51b5056a36_c43de063-5056-a36a-092e8be7a6b79d9f',
 				},
 			},
+			alt_text: 'Coupon Alt Text',
 		},
 	},
 	{
@@ -1358,6 +1368,7 @@ const offerCollectionTestData: OfferCollectionType[] = [
 						'crm/demo/_DSC0224_6769FCCB-8117-4ED6-8ED7C20A5A497F87_050ce168-f2ff-455d-b56a7a8ca7893237',
 				},
 			},
+			alt_text: '20% Off Coupon Alt Text',
 		},
 	},
 	{
@@ -1816,6 +1827,7 @@ const offerCollectionTestData: OfferCollectionType[] = [
 						'crm/demo/Lakehouse-Pic_4E4586E7-5056-A36A-097ADDCFFF223124-4e4581755056a36_4e458eba-5056-a36a-09f00c94b7f8399c',
 				},
 			},
+			alt_text: '25% Off Coupon Alt Text',
 		},
 	},
 	{

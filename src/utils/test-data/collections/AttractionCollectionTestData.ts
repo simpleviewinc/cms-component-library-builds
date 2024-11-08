@@ -107,6 +107,7 @@ const attractionCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/2024-04-19_14-14-11_B21687A3-CB55-3120-1CF1B69E97145CB4-b216856d016ab35_b216b4fe-a7eb-67db-88ae3916355256f9',
 				},
 			},
+			alt_text: 'Zoo Alt Text',
 		},
 	},
 	{
@@ -139,6 +140,7 @@ const attractionCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/desert-museum20-d23617115056a36_d2361ba3-5056-a36a-0994373bd63c824a',
 				},
 			},
+			alt_text: 'Museum Alt Text',
 		},
 	},
 	{
@@ -251,6 +253,7 @@ const attractionCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/audubon_D6220C05-ACED-09EF-23716C235C2D0E72-d62203739b39691_d6221541-039d-9d93-19d4fc783e62ae31',
 				},
 			},
+			alt_text: 'Aquarium Alt Text',
 		},
 	},
 	{
@@ -310,6 +313,7 @@ const attractionCollectionTestData: ListingCollectionType[] = [
 					public_id: 'listings_default_tppucp',
 				},
 			},
+			alt_text: 'Gardens Alt Text',
 		},
 	},
 	{
@@ -422,6 +426,7 @@ const attractionCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/superdome_D61C4960-AF82-2C88-D6F8AB64159319F1-d61c40c192fa5e6_d61c5313-0d3d-6e50-53d8b3976fccf2e6',
 				},
 			},
+			alt_text: 'Superdome Alt Text',
 		},
 	},
 ];

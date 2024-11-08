@@ -48,6 +48,7 @@ export type EventCollectionType = {
 	asset?: {
 		type: 'image' | 'video';
 		resource: WidgetImageType['resource'];
+		alt_text?: string;
 	};
 	endDate?: string;
 };

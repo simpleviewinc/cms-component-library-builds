@@ -229,5 +229,6 @@ export type OfferCollectionType = {
 				public_id?: string;
 			};
 		};
+		alt_text?: string;
 	};
 };
