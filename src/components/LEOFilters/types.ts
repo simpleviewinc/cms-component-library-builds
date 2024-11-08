@@ -12,7 +12,16 @@ export type LEOFilterBase<
 	UIControl = unknown,
 	ControlProps = unknown,
 	DataType = unknown,
-> = ControlProps & {
+> = Omit<
+	ControlProps,
+	| 'value'
+	| 'onChange'
+	| 'defaultValue'
+	| 'uiControl'
+	| 'title'
+	| 'checked'
+	| 'defaultChecked'
+> & {
 	uiControl: UIControl;
 	title?: string;
 	value?: DataType;
@@ -30,31 +39,31 @@ export type LEOFilterCustomControl<
 
 export type LEOFilterSearch = LEOFilterBase<
 	'search',
-	Omit<SearchInputProps, 'value' | 'onChange' | 'defaultValue'>,
+	SearchInputProps,
 	string
 >;
 
 export type LEOFilterText = LEOFilterBase<
 	'text',
-	Omit<TextInputProps, 'value' | 'onChange' | 'defaultValue'>,
+	TextInputProps,
 	string
 >;
 
 export type LEOFilterTextarea = LEOFilterBase<
 	'textarea',
-	Omit<TextareaInputProps, 'value' | 'onChange' | 'defaultValue'>,
+	TextareaInputProps,
 	string
 >;
 
 export type LEOFilterSelect = LEOFilterBase<
 	'select',
-	Omit<DropdownInputProps, 'value' | 'onChange' | 'defaultValue'>,
+	DropdownInputProps,
 	string
 >;
 
 export type LEOFilterToggle = LEOFilterBase<
 	'toggle',
-	Omit<InputToggleProps, 'value' | 'onChange' | 'defaultChecked'>,
+	InputToggleProps,
 	boolean
 >;
 
@@ -62,8 +71,6 @@ export type LEOFilterSlider = LEOFilterBase<
 	'slider',
 	Omit<
 		SliderInputProps,
-		| 'value'
-		| 'onChange'
 		| 'startingValue'
 		| 'endingValue'
 		| 'setStartingValue'
@@ -105,13 +112,7 @@ export type LEOFilterDateRange = LEOFilterBase<
 	'daterange',
 	Omit<
 		DatePickerProps,
-		| 'value'
-		| 'onChange'
-		| 'defaultValue'
-		| 'startDate'
-		| 'setStartDate'
-		| 'endDate'
-		| 'setEndDate'
+		'startDate' | 'setStartDate' | 'endDate' | 'setEndDate'
 	>,
 	{
 		startDate?: string;
