@@ -14,8 +14,10 @@ const SearchControl = ({
 		LEOFilterRadio,
 		'uiControl' | 'title' | 'value' | 'onChange'
 	>;
-	const values = value as LEOFilterRadio['value'];
+	const valuesArg = value as LEOFilterRadio['value'];
 	const handler = onChange as LEOFilterRadio['onChange'];
+
+	const [values, setValues] = React.useState(valuesArg);
 
 	return (
 		<RadioGroup
@@ -27,6 +29,7 @@ const SearchControl = ({
 					...val,
 					value: val.name === selectedValue || false,
 				}));
+				setValues(newVals);
 				handler?.(newVals);
 			}}
 		>

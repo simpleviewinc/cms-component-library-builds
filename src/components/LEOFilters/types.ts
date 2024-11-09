@@ -12,16 +12,7 @@ export type LEOFilterBase<
 	UIControl = unknown,
 	ControlProps = unknown,
 	DataType = unknown,
-> = Omit<
-	ControlProps,
-	| 'value'
-	| 'onChange'
-	| 'defaultValue'
-	| 'uiControl'
-	| 'title'
-	| 'checked'
-	| 'defaultChecked'
-> & {
+> = ControlProps & {
 	uiControl: UIControl;
 	title?: string;
 	value?: DataType;
@@ -33,37 +24,59 @@ export type LEOFilterBase<
 export type LEOFilterCustomControl<
 	ControlProps = unknown,
 	DataType = unknown,
-> = LEOFilterBase<'custom', ControlProps, DataType> & {
-	component: React.FC<ControlProps>;
+> = ControlProps & {
+	uiControl: 'custom';
+	value?: DataType;
+	component: (
+		args: ControlProps & { value: DataType },
+	) => React.ReactNode;
 };
+
+export type LEOFilterLocation = LEOFilterBase<
+	'location',
+	{
+		distance: Omit<
+			DropdownInputProps,
+			'value' | 'defaultValue' | 'onChange'
+		>;
+		address: Omit<
+			SearchInputProps,
+			'value' | 'defaultValue' | 'onChange'
+		>;
+	},
+	{
+		distance: string;
+		address: string;
+	}
+>;
 
 export type LEOFilterSearch = LEOFilterBase<
 	'search',
-	SearchInputProps,
+	Omit<SearchInputProps, 'value' | 'defaultValue' | 'onChange'>,
 	string
 >;
 
 export type LEOFilterText = LEOFilterBase<
 	'text',
-	TextInputProps,
+	Omit<TextInputProps, 'value' | 'defaultValue' | 'onChange'>,
 	string
 >;
 
 export type LEOFilterTextarea = LEOFilterBase<
 	'textarea',
-	TextareaInputProps,
+	Omit<TextareaInputProps, 'value' | 'defaultValue' | 'onChange'>,
 	string
 >;
 
 export type LEOFilterSelect = LEOFilterBase<
 	'select',
-	DropdownInputProps,
+	Omit<DropdownInputProps, 'value' | 'defaultValue' | 'onChange'>,
 	string
 >;
 
 export type LEOFilterToggle = LEOFilterBase<
 	'toggle',
-	InputToggleProps,
+	Omit<InputToggleProps, 'value' | 'defaultValue' | 'onChange'>,
 	boolean
 >;
 
@@ -71,6 +84,9 @@ export type LEOFilterSlider = LEOFilterBase<
 	'slider',
 	Omit<
 		SliderInputProps,
+		| 'value'
+		| 'defaultValue'
+		| 'onChange'
 		| 'startingValue'
 		| 'endingValue'
 		| 'setStartingValue'
@@ -90,6 +106,7 @@ export type LEOFilterCheckbox = LEOFilterBase<
 	{
 		label: string;
 		name: string;
+		hint?: string;
 		value?: boolean;
 	}[]
 >;
@@ -112,7 +129,13 @@ export type LEOFilterDateRange = LEOFilterBase<
 	'daterange',
 	Omit<
 		DatePickerProps,
-		'startDate' | 'setStartDate' | 'endDate' | 'setEndDate'
+		| 'value'
+		| 'defaultValue'
+		| 'onChange'
+		| 'startDate'
+		| 'setStartDate'
+		| 'endDate'
+		| 'setEndDate'
 	>,
 	{
 		startDate?: string;
@@ -121,7 +144,8 @@ export type LEOFilterDateRange = LEOFilterBase<
 >;
 
 export type LEOFilter = NonNullable<
-	| LEOFilterCustomControl
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	| LEOFilterCustomControl<any, any>
 	| LEOFilterSearch
 	| LEOFilterText
 	| LEOFilterTextarea
@@ -131,4 +155,5 @@ export type LEOFilter = NonNullable<
 	| LEOFilterCheckbox
 	| LEOFilterRadio
 	| LEOFilterDateRange
+	| LEOFilterLocation
 >;

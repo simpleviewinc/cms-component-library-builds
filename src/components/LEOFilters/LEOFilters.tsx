@@ -17,7 +17,7 @@ const filterControlsMap = {
 	checkbox: lazy(() => import('./controls/CheckboxControl')),
 	radio: lazy(() => import('./controls/RadioControl')),
 	daterange: lazy(() => import('./controls/DateRangeControl')),
-	// TODO: location: lazy(() => import('./controls/LocationControl')),
+	location: lazy(() => import('./controls/LocationControl')),
 } as const;
 
 export type LEOFiltersProps = {
@@ -32,9 +32,9 @@ export type LEOFiltersProps = {
  * LEO Filters displays a list of programmatically defined filters.
  *
  * The `filters` prop should be an array of objects, each with the following properties:
- * - `title`: The text displayed above the filter control in the UI.
+ * - `title`: The text displayed above the filter control in the UI. (does not exist for custom filter components)
  * - `uiControl`: The UI control type that should be used for the filter.
- * - `onChange`: A callback function that is called when the filter control value changes, the new value is passed in as the only argument.
+ * - `onChange`: A callback function that is called when the filter control value changes, the new value is passed in as the only argument. (does not exist for custom filter components)
  * - `value`: The current value of the filter.
  *
  * The `uiControl` value determines what additional properties are valid for the filter control
@@ -42,20 +42,6 @@ export type LEOFiltersProps = {
  *
  * For example, if `uiControl` is `search`, then all properties of the `<SearchInput>` component
  * are valid, and the `value` should be a string.
- *
- * For custom components, use the type `LEOFilterCustomControl<ComponentPropsType, DataType>`, for example:
- *
- * ```tsx
- * const [myValue, setMyValue] = useState<string>('');
- *
- * const myCustomFilter: LEOFilterCustomControl<{ val: string }, string> = {
- *   title: 'Custom Filter',
- *   value: myValue,
- *   component: ({ val }) => <input type="text" defaultValue={val} onChange={e => setMyValue(e.target.value)} />,
- * };
- * ```
- *
- * __Note:__ `onChange` does nothing when using custom controls, it is up to the custom component to handle change events.
  */
 const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 	function LEOFilters(
@@ -75,12 +61,35 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 					{...otherProps}
 				>
 					{filters.map((filterProps) => {
-						const isCustom =
-							filterProps.uiControl === 'custom';
+						if (filterProps.uiControl === 'custom') {
+							const rest = {
+								...filterProps,
+								component: undefined,
+							};
 
-						const Control = isCustom
-							? filterProps.component
-							: filterControlsMap[filterProps.uiControl];
+							const CustomControl = filterProps.component;
+
+							if (!CustomControl) {
+								return null;
+							}
+
+							return (
+								<CustomControl
+									{...rest}
+									key={filterProps.title}
+									value={filterProps.value}
+								/>
+							);
+						}
+
+						const Control:
+							| React.LazyExoticComponent<
+									(props: LEOFilter) => JSX.Element
+							  >
+							| undefined =
+							filterControlsMap[
+								filterProps.uiControl as keyof typeof filterControlsMap
+							];
 
 						if (!Control) {
 							return null;

@@ -1,14 +1,174 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import LEOFilters, { type LEOFiltersProps } from './LEOFilters';
-import { LEOFilter } from './types';
+import { LEOFilter, LEOFilterCustomControl } from './types';
+import Button from '../Button';
 
 export default {
 	title: 'UI Controls/LEO/Filters',
 	component: LEOFilters,
 } as Meta<typeof LEOFilters>;
 
-const Template: StoryFn<typeof LEOFilters> = ({
+const exampleFilters: LEOFilter[] = [
+	{
+		uiControl: 'location',
+		title: 'Location',
+		distance: {
+			label: 'Distance',
+			labelHidden: true,
+			name: 'distance',
+			options: [
+				{
+					label: 'Any Distance',
+					value: 'any',
+				},
+				{
+					label: '5 Miles',
+					value: '5',
+				},
+				{
+					label: '10 Miles',
+					value: '10',
+				},
+			],
+		},
+		address: {
+			label: 'Address',
+			labelHidden: true,
+			name: 'address',
+			placeholder: 'Address...',
+		},
+		value: {
+			distance: 'any',
+			address: '',
+		},
+	},
+	{
+		uiControl: 'search',
+		title: 'Search',
+		placeholder: 'Search...',
+		label: 'Search',
+		labelHidden: true,
+		name: 'search',
+		value: '',
+	},
+	{
+		uiControl: 'text',
+		title: 'Text',
+		placeholder: 'Text...',
+		label: 'Text',
+		labelHidden: true,
+		name: 'text',
+		value: '',
+	},
+	{
+		uiControl: 'textarea',
+		title: 'Textarea',
+		placeholder: 'Textarea...',
+		label: 'Textarea',
+		labelHidden: true,
+		name: 'textarea',
+		value: '',
+	},
+	{
+		uiControl: 'select',
+		title: 'Select',
+		label: 'Select',
+		labelHidden: true,
+		placeholder: 'Select...',
+		isClearable: true,
+		name: 'select',
+		options: [
+			{
+				label: 'Option 1',
+				value: '1',
+			},
+			{
+				label: 'Option 2',
+				value: '2',
+			},
+			{
+				label: 'Option 3',
+				value: '3',
+			},
+		],
+		value: '',
+	},
+	{
+		uiControl: 'toggle',
+		title: 'Toggle',
+		label: 'Toggle',
+		name: 'toggle',
+		value: false,
+	},
+	{
+		id: 'slider',
+		uiControl: 'slider',
+		title: 'Slider',
+		label: 'Slider',
+		showLabel: false,
+		startName: 'start',
+		endName: 'end',
+		showInputs: true,
+		value: {
+			startingValue: 0,
+			endingValue: 100,
+		},
+	},
+	{
+		uiControl: 'checkbox',
+		title: 'Checkbox',
+		variant: 'lg',
+		value: [
+			{
+				label: 'Checkbox 1',
+				name: 'checkbox-1',
+				value: true,
+			},
+			{
+				label: 'Checkbox 2',
+				name: 'checkbox-2',
+			},
+			{
+				label: 'Checkbox 3',
+				name: 'radio-1',
+				value: true,
+			},
+			{
+				label: 'Radio 2',
+				name: 'radio-2',
+			},
+			{
+				label: 'Radio 3',
+				name: 'radio-3',
+			},
+			{
+				label: 'Radio 4',
+				name: 'radio-4',
+			},
+		],
+	},
+	{
+		uiControl: 'daterange',
+		title: 'Date Range',
+		size: 'sm',
+		value: {
+			startDate: '2024-01-04T00:00:00-07:00',
+			endDate: '2024-01-10T00:00:00-07:00',
+		},
+	},
+];
+
+const Template: StoryFn<typeof LEOFilters> = (args) => (
+	<LEOFilters {...args} />
+);
+
+export const Default = Template.bind({});
+Default.args = {
+	filters: exampleFilters,
+};
+
+export const ValueTracking: StoryFn<typeof LEOFilters> = ({
 	filters,
 	...args
 }: LEOFiltersProps) => {
@@ -25,8 +185,10 @@ const Template: StoryFn<typeof LEOFilters> = ({
 				});
 			};
 
-			// eslint-disable-next-line no-param-reassign
-			filter.onChange = onChange;
+			if (filter.uiControl !== 'custom') {
+				// eslint-disable-next-line no-param-reassign
+				filter.onChange = onChange;
+			}
 		});
 
 		setState(filters);
@@ -76,138 +238,111 @@ const Template: StoryFn<typeof LEOFilters> = ({
 	);
 };
 
-export const Default = Template.bind({});
-Default.args = {
-	filters: [
+ValueTracking.args = {
+	filters: exampleFilters,
+};
+
+export const CustomFilters: StoryFn<typeof LEOFilters> = ({
+	filters: _filters,
+	...args
+}: LEOFiltersProps) => {
+	const [myValue, setMyValue] = React.useState(0);
+
+	// eslint-disable-next-line react/no-unstable-nested-components
+	const MyCustomFilterComponent = ({
+		value,
+		setValue,
+	}: {
+		value: number;
+		setValue: React.Dispatch<React.SetStateAction<number>>;
+	}) => (
+		<div>
+			<Button
+				type='button'
+				onClick={() => setValue(value + 1)}
+			>
+				Click to Add ({value})
+			</Button>
+		</div>
+	);
+
+	const myCustomFilter: LEOFilterCustomControl<
 		{
-			uiControl: 'search',
-			title: 'Search',
-			placeholder: 'Search...',
-			label: 'Search',
-			labelHidden: true,
-			name: 'search',
-			value: '',
+			setValue: React.Dispatch<React.SetStateAction<number>>;
 		},
-		{
-			uiControl: 'text',
-			title: 'Text',
-			placeholder: 'Text...',
-			label: 'Text',
-			labelHidden: true,
-			name: 'text',
-			value: '',
+		number
+	> = {
+		uiControl: 'custom',
+		value: myValue,
+		setValue: setMyValue,
+		component: MyCustomFilterComponent,
+	};
+
+	return (
+		<>
+			<LEOFilters
+				filters={[myCustomFilter]}
+				{...args}
+			/>
+			<hr />
+			<p>Value: {myValue}</p>
+		</>
+	);
+};
+
+CustomFilters.argTypes = {
+	filters: {
+		table: {
+			disable: true,
 		},
-		{
-			uiControl: 'textarea',
-			title: 'Textarea',
-			placeholder: 'Textarea...',
-			label: 'Textarea',
-			labelHidden: true,
-			name: 'textarea',
-			value: '',
+	},
+};
+
+CustomFilters.parameters = {
+	controls: { hideNoControlsWarning: true },
+	docs: {
+		source: {
+			code: `const [myValue, setMyValue] = React.useState(0);
+
+const MyCustomFilterComponent = ({
+	value,
+	setValue,
+}: {
+	value: number;
+	setValue: React.Dispatch<React.SetStateAction<number>>;
+}) => (
+	<div>
+		<Button
+			type='button'
+			onClick={() => setValue(value + 1)}
+		>
+			Click to Add ({value})
+		</Button>
+	</div>
+);
+
+const myCustomFilter: LEOFilterCustomControl<
+	{
+		setValue: React.Dispatch<React.SetStateAction<number>>;
+	},
+	number
+> = {
+	uiControl: 'custom',
+	value: myValue,
+	setValue: setMyValue,
+	component: MyCustomFilterComponent,
+};
+
+return (
+	<>
+		<LEOFilters
+			filters={[myCustomFilter]}
+			{...args}
+		/>
+		<hr />
+		<p>Value: {myValue}</p>
+	</>
+);`,
 		},
-		{
-			uiControl: 'select',
-			title: 'Select',
-			label: 'Select',
-			labelHidden: true,
-			placeholder: 'Select...',
-			isClearable: true,
-			name: 'select',
-			options: [
-				{
-					label: 'Option 1',
-					value: '1',
-				},
-				{
-					label: 'Option 2',
-					value: '2',
-				},
-				{
-					label: 'Option 3',
-					value: '3',
-				},
-			],
-			value: '',
-		},
-		{
-			uiControl: 'toggle',
-			title: 'Toggle',
-			label: 'Toggle',
-			name: 'toggle',
-			value: false,
-		},
-		{
-			id: 'slider',
-			uiControl: 'slider',
-			title: 'Slider',
-			label: 'Slider',
-			showLabel: false,
-			startName: 'start',
-			endName: 'end',
-			showInputs: true,
-			value: {
-				startingValue: 0,
-				endingValue: 100,
-			},
-		},
-		{
-			uiControl: 'checkbox',
-			title: 'Checkbox',
-			variant: 'lg',
-			value: [
-				{
-					label: 'Checkbox 1',
-					name: 'checkbox-1',
-					value: true,
-				},
-				{
-					label: 'Checkbox 2',
-					name: 'checkbox-2',
-				},
-				{
-					label: 'Checkbox 3',
-					name: 'checkbox-3',
-				},
-				{
-					label: 'Checkbox 4',
-					name: 'checkbox-4',
-				},
-			],
-		},
-		{
-			uiControl: 'radio',
-			title: 'Radio',
-			variant: 'lg',
-			groupName: 'radio-group',
-			value: [
-				{
-					label: 'Radio 1',
-					name: 'radio-1',
-					value: true,
-				},
-				{
-					label: 'Radio 2',
-					name: 'radio-2',
-				},
-				{
-					label: 'Radio 3',
-					name: 'radio-3',
-				},
-				{
-					label: 'Radio 4',
-					name: 'radio-4',
-				},
-			],
-		},
-		{
-			uiControl: 'daterange',
-			title: 'Date Range',
-			size: 'sm',
-			value: {
-				startDate: '2024-01-04T00:00:00-07:00',
-				endDate: '2024-01-10T00:00:00-07:00',
-			},
-		},
-	],
+	},
 };
