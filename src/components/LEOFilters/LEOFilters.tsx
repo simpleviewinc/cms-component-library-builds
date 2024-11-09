@@ -32,7 +32,7 @@ export type LEOFiltersProps = {
  * LEO Filters displays a list of programmatically defined filters.
  *
  * The `filters` prop should be an array of objects, each with the following properties:
- * - `title`: The text displayed above the filter control in the UI. (does not exist for custom filter components)
+ * - `title`: The text displayed above the filter control in the UI, also used for the `key` prop.
  * - `uiControl`: The UI control type that should be used for the filter.
  * - `onChange`: A callback function that is called when the filter control value changes, the new value is passed in as the only argument. (does not exist for custom filter components)
  * - `value`: The current value of the filter.

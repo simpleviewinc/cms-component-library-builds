@@ -14,7 +14,7 @@ export type LEOFilterBase<
 	DataType = unknown,
 > = ControlProps & {
 	uiControl: UIControl;
-	title?: string;
+	title: string;
 	value?: DataType;
 	onChange?:
 		| ((value: DataType) => void)
@@ -26,6 +26,7 @@ export type LEOFilterCustomControl<
 	DataType = unknown,
 > = ControlProps & {
 	uiControl: 'custom';
+	title: string;
 	value?: DataType;
 	component: (
 		args: ControlProps & { value: DataType },

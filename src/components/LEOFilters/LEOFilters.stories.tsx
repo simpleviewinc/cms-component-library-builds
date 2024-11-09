@@ -280,6 +280,7 @@ export const CustomFilters: StoryFn<typeof LEOFilters> = ({
 		},
 		number
 	> = {
+		title: 'My Custom Filter',
 		uiControl: 'custom',
 		value: myValue,
 		setValue: setMyValue,
@@ -335,6 +336,7 @@ const myCustomFilter: LEOFilterCustomControl<
 	},
 	number
 > = {
+	title: 'My Custom Filter',
 	uiControl: 'custom',
 	value: myValue,
 	setValue: setMyValue,
