@@ -242,6 +242,14 @@ ValueTracking.args = {
 	filters: exampleFilters,
 };
 
+ValueTracking.parameters = {
+	docs: {
+		source: {
+			type: 'code',
+		},
+	},
+};
+
 export const CustomFilters: StoryFn<typeof LEOFilters> = ({
 	filters: _filters,
 	...args
