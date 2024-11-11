@@ -68,6 +68,8 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 						if (filterProps.uiControl === 'custom') {
 							const rest = {
 								...filterProps,
+								title: undefined,
+								uiControl: undefined,
 								component: undefined,
 							};
 
