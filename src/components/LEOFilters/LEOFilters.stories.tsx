@@ -1,3 +1,6 @@
+// Required for showing sub-component code properly in Storybook code example
+/* eslint-disable react/no-unstable-nested-components */
+
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import LEOFilters, { type LEOFiltersProps } from './LEOFilters';
@@ -128,30 +131,51 @@ const exampleFilters: LEOFilter[] = [
 			{
 				label: 'Checkbox 2',
 				name: 'checkbox-2',
+				value: false,
 			},
 			{
 				label: 'Checkbox 3',
+				name: 'checkbox-3',
+				value: false,
+			},
+			{
+				label: 'Checkbox 4',
+				name: 'checkbox-4',
+				value: false,
+			},
+		],
+	},
+	{
+		uiControl: 'radio',
+		title: 'Radio',
+		variant: 'lg',
+		groupName: 'radio-group',
+		value: [
+			{
+				label: 'Radio 1',
 				name: 'radio-1',
 				value: true,
 			},
 			{
 				label: 'Radio 2',
 				name: 'radio-2',
+				value: false,
 			},
 			{
 				label: 'Radio 3',
 				name: 'radio-3',
+				value: false,
 			},
 			{
 				label: 'Radio 4',
 				name: 'radio-4',
+				value: false,
 			},
 		],
 	},
 	{
 		uiControl: 'daterange',
 		title: 'Date Range',
-		size: 'sm',
 		value: {
 			startDate: '2024-01-04T00:00:00-07:00',
 			endDate: '2024-01-10T00:00:00-07:00',
@@ -254,16 +278,20 @@ export const CustomFilters: StoryFn<typeof LEOFilters> = ({
 	filters: _filters,
 	...args
 }: LEOFiltersProps) => {
+	// State to track the value of the custom filter
 	const [myValue, setMyValue] = React.useState(0);
 
-	// eslint-disable-next-line react/no-unstable-nested-components
+	// Custom component prop types
+	type MyCustomFilterProps = {
+		value: number;
+		setValue: React.Dispatch<React.SetStateAction<number>>;
+	};
+
+	// Custom component definition
 	const MyCustomFilterComponent = ({
 		value,
 		setValue,
-	}: {
-		value: number;
-		setValue: React.Dispatch<React.SetStateAction<number>>;
-	}) => (
+	}: MyCustomFilterProps) => (
 		<div>
 			<Button
 				type='button'
@@ -274,18 +302,17 @@ export const CustomFilters: StoryFn<typeof LEOFilters> = ({
 		</div>
 	);
 
-	const myCustomFilter: LEOFilterCustomControl<
+	// Custom filter definition
+	const myCustomFilter: LEOFilterCustomControl<MyCustomFilterProps> =
 		{
-			setValue: React.Dispatch<React.SetStateAction<number>>;
-		},
-		number
-	> = {
-		title: 'My Custom Filter',
-		uiControl: 'custom',
-		value: myValue,
-		setValue: setMyValue,
-		component: MyCustomFilterComponent,
-	};
+			title: 'My Custom Filter',
+			uiControl: 'custom',
+			// Pass in the custom component
+			component: MyCustomFilterComponent,
+			// Pass any additional props to the custom component here
+			value: myValue,
+			setValue: setMyValue,
+		};
 
 	return (
 		<>
@@ -311,48 +338,7 @@ CustomFilters.parameters = {
 	controls: { hideNoControlsWarning: true },
 	docs: {
 		source: {
-			code: `const [myValue, setMyValue] = React.useState(0);
-
-const MyCustomFilterComponent = ({
-	value,
-	setValue,
-}: {
-	value: number;
-	setValue: React.Dispatch<React.SetStateAction<number>>;
-}) => (
-	<div>
-		<Button
-			type='button'
-			onClick={() => setValue(value + 1)}
-		>
-			Click to Add ({value})
-		</Button>
-	</div>
-);
-
-const myCustomFilter: LEOFilterCustomControl<
-	{
-		setValue: React.Dispatch<React.SetStateAction<number>>;
-	},
-	number
-> = {
-	title: 'My Custom Filter',
-	uiControl: 'custom',
-	value: myValue,
-	setValue: setMyValue,
-	component: MyCustomFilterComponent,
-};
-
-return (
-	<>
-		<LEOFilters
-			filters={[myCustomFilter]}
-			{...args}
-		/>
-		<hr />
-		<p>Value: {myValue}</p>
-	</>
-);`,
+			type: 'code',
 		},
 	},
 };

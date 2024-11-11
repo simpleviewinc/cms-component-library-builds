@@ -42,6 +42,10 @@ export type LEOFiltersProps = {
  *
  * For example, if `uiControl` is `search`, then all properties of the `<SearchInput>` component
  * are valid, and the `value` should be a string.
+ *
+ * For custom filter components, use the type `LEOFilterCustomControl<ControlProps>`,
+ * where `ControlProps` is the props type of the custom control component.
+ * See the "Custom Filters" story below for a code example.
  */
 const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 	function LEOFilters(
@@ -74,11 +78,19 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 							}
 
 							return (
-								<CustomControl
-									{...rest}
+								<div
+									className={`leo-filter-control ${filterProps.uiControl}`}
 									key={filterProps.title}
-									value={filterProps.value}
-								/>
+								>
+									{!!filterProps.title && (
+										<div
+											className={`${styles['filter-label']} leo-filter-label`}
+										>
+											{filterProps.title}
+										</div>
+									)}
+									<CustomControl {...rest} />
+								</div>
 							);
 						}
 

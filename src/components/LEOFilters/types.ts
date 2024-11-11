@@ -21,17 +21,12 @@ export type LEOFilterBase<
 		| React.Dispatch<React.SetStateAction<DataType>>;
 };
 
-export type LEOFilterCustomControl<
-	ControlProps = unknown,
-	DataType = unknown,
-> = ControlProps & {
-	uiControl: 'custom';
-	title: string;
-	value?: DataType;
-	component: (
-		args: ControlProps & { value: DataType },
-	) => React.ReactNode;
-};
+export type LEOFilterCustomControl<ControlProps = unknown> =
+	ControlProps & {
+		uiControl: 'custom';
+		title: string;
+		component: (args: ControlProps) => React.ReactNode;
+	};
 
 export type LEOFilterLocation = LEOFilterBase<
 	'location',
@@ -146,7 +141,7 @@ export type LEOFilterDateRange = LEOFilterBase<
 
 export type LEOFilter = NonNullable<
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	| LEOFilterCustomControl<any, any>
+	| LEOFilterCustomControl<any>
 	| LEOFilterSearch
 	| LEOFilterText
 	| LEOFilterTextarea
