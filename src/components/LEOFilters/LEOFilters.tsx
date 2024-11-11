@@ -112,7 +112,7 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 						return (
 							<Suspense
 								key={filterProps.title}
-								fallback={<div />}
+								fallback={<div aria-busy='true' />}
 							>
 								<div
 									className={`leo-filter-control ${filterProps.uiControl}`}
