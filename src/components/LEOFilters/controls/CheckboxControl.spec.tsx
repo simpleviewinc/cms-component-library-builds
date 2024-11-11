@@ -37,6 +37,8 @@ const filter: LEOFilter = {
 
 describe('CheckboxControl', () => {
 	it('should fire onChange', async () => {
+		const user = userEvent.setup();
+
 		const onChange = jest.fn();
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
@@ -49,7 +51,7 @@ describe('CheckboxControl', () => {
 			).toBeInTheDocument();
 		});
 
-		await userEvent.click(
+		await user.click(
 			screen.getByRole('checkbox', {
 				name: /Checkbox 1/i,
 			}),

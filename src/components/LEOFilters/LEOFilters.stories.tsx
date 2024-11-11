@@ -113,6 +113,9 @@ const exampleFilters: LEOFilter[] = [
 		startName: 'start',
 		endName: 'end',
 		showInputs: true,
+		prefix: '$',
+		minInputText: 'Min Price',
+		maxInputText: 'Max Price',
 		value: {
 			startingValue: 0,
 			endingValue: 100,

@@ -43,6 +43,8 @@ const filter: LEOFilter = {
 
 describe('LocationControl', () => {
 	it('should fire onChange', async () => {
+		const user = userEvent.setup();
+
 		const onChange = jest.fn();
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
@@ -53,7 +55,7 @@ describe('LocationControl', () => {
 			).toBeInTheDocument();
 		});
 
-		await userEvent.type(
+		await user.type(
 			screen.getByPlaceholderText(/Address.../i),
 			'123 Main St',
 		);

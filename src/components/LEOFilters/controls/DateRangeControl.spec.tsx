@@ -18,6 +18,8 @@ const filter: LEOFilter = {
 
 describe('DateRangeControl', () => {
 	it('should fire onChange', async () => {
+		const user = userEvent.setup();
+
 		const onChange = jest.fn();
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
@@ -31,7 +33,7 @@ describe('DateRangeControl', () => {
 			(el) => el.getAttribute('data-date') === '2024-01-01',
 		);
 
-		await userEvent.click(clickTarget as HTMLElement);
+		await user.click(clickTarget as HTMLElement);
 
 		expect(onChange).toHaveBeenCalledWith({
 			startDate: '2024-01-01T00:00:00-07:00',

@@ -170,7 +170,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						(
 							optionsRef.current
 								?.firstChild as HTMLDivElement
-						)?.scrollIntoView({
+						)?.scrollIntoView?.({
 							block: 'nearest',
 							behavior: 'smooth',
 						});

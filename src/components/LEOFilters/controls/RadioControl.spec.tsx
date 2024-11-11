@@ -38,6 +38,8 @@ const filter: LEOFilter = {
 
 describe('RadioControl', () => {
 	it('should fire onChange', async () => {
+		const user = userEvent.setup();
+
 		const onChange = jest.fn();
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
@@ -50,7 +52,7 @@ describe('RadioControl', () => {
 			).toBeInTheDocument();
 		});
 
-		await userEvent.click(
+		await user.click(
 			screen.getByRole('radio', {
 				name: /Radio 1/i,
 			}),
