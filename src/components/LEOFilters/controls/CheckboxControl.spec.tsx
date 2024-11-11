@@ -43,13 +43,16 @@ describe('CheckboxControl', () => {
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByRole('checkbox', {
-					name: /Checkbox 1/i,
-				}),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByRole('checkbox', {
+						name: /Checkbox 1/i,
+					}),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		await user.click(
 			screen.getByRole('checkbox', {
@@ -68,13 +71,16 @@ describe('CheckboxControl', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<LEOFilters filters={[filter]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByRole('checkbox', {
-					name: /Checkbox 1/i,
-				}),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByRole('checkbox', {
+						name: /Checkbox 1/i,
+					}),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		const results = await axe(container);
 

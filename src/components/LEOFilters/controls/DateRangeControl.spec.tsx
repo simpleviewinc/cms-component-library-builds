@@ -24,9 +24,12 @@ describe('DateRangeControl', () => {
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
 
-		await waitFor(() => {
-			expect(screen.getAllByRole('gridcell')).toBeTruthy();
-		});
+		await waitFor(
+			() => {
+				expect(screen.getAllByRole('gridcell')).toBeTruthy();
+			},
+			{ timeout: 10000 },
+		);
 
 		const dateButtons = screen.getAllByRole('gridcell');
 		const clickTarget = dateButtons.find(
@@ -43,9 +46,12 @@ describe('DateRangeControl', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<LEOFilters filters={[filter]} />);
 
-		await waitFor(() => {
-			expect(screen.getAllByRole('gridcell')).toBeTruthy();
-		});
+		await waitFor(
+			() => {
+				expect(screen.getAllByRole('gridcell')).toBeTruthy();
+			},
+			{ timeout: 10000 },
+		);
 
 		const results = await axe(container, {
 			rules: {

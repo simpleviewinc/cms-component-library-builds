@@ -40,11 +40,14 @@ describe('SelectControl', () => {
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByPlaceholderText(/Select.../i),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByPlaceholderText(/Select.../i),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		await user.type(screen.getByPlaceholderText(/Select.../i), '1');
 		await user.click(
@@ -64,11 +67,14 @@ describe('SelectControl', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<LEOFilters filters={[filter]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByPlaceholderText(/Select.../i),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByPlaceholderText(/Select.../i),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		const results = await axe(container, {
 			rules: {

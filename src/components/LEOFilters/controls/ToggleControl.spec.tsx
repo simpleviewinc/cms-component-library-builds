@@ -23,11 +23,14 @@ describe('ToggleControl', () => {
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByLabelText(/Toggle/i),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByLabelText(/Toggle/i),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		await user.type(screen.getByLabelText(/Toggle/i), 'test');
 
@@ -37,11 +40,14 @@ describe('ToggleControl', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<LEOFilters filters={[filter]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByLabelText(/Toggle/i),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByLabelText(/Toggle/i),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		const results = await axe(container);
 

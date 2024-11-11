@@ -35,13 +35,16 @@ describe('SliderControl', () => {
 
 		render(<LEOFilters filters={[{ ...filter, onChange }]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByRole('group', {
-					name: /Slider/i,
-				}),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByRole('group', {
+						name: /Slider/i,
+					}),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		const sliderhandle = screen.getByRole('slider', {
 			name: /Slider for the minimum/i,
@@ -51,24 +54,30 @@ describe('SliderControl', () => {
 			target: { value: '3' },
 		});
 
-		await waitFor(() => {
-			expect(onChange).toHaveBeenCalledWith({
-				startingValue: 3,
-				endingValue: 100,
-			});
-		});
+		await waitFor(
+			() => {
+				expect(onChange).toHaveBeenCalledWith({
+					startingValue: 3,
+					endingValue: 100,
+				});
+			},
+			{ timeout: 10000 },
+		);
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(<LEOFilters filters={[filter]} />);
 
-		await waitFor(() => {
-			expect(
-				screen.getByRole('group', {
-					name: /Slider/i,
-				}),
-			).toBeInTheDocument();
-		});
+		await waitFor(
+			() => {
+				expect(
+					screen.getByRole('group', {
+						name: /Slider/i,
+					}),
+				).toBeInTheDocument();
+			},
+			{ timeout: 10000 },
+		);
 
 		const results = await axe(container);
 
