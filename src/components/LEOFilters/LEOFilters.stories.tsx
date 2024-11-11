@@ -321,7 +321,9 @@ export const CustomFilters: StoryFn<typeof LEOFilters> = ({
 				{...args}
 			/>
 			<hr />
-			<p>Value: {myValue}</p>
+			<p>
+				Value: <code>{myValue}</code>
+			</p>
 		</>
 	);
 };
