@@ -16,6 +16,7 @@ export type LEOFilterBase<
 	uiControl: UIControl;
 	title: string;
 	value?: DataType;
+	hideTitle?: boolean;
 	onChange?:
 		| ((value: DataType) => void)
 		| React.Dispatch<React.SetStateAction<DataType>>;
@@ -25,6 +26,7 @@ export type LEOFilterCustomControl<ControlProps = unknown> =
 	ControlProps & {
 		uiControl: 'custom';
 		title: string;
+		hideTitle?: boolean;
 		component: (args: ControlProps) => React.ReactNode;
 	};
 

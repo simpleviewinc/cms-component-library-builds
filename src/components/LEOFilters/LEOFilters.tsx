@@ -69,6 +69,7 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 							const rest = {
 								...filterProps,
 								title: undefined,
+								hideTitle: undefined,
 								uiControl: undefined,
 								component: undefined,
 							};
@@ -84,13 +85,14 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 									className={`leo-filter-control ${filterProps.uiControl}`}
 									key={filterProps.title}
 								>
-									{!!filterProps.title && (
-										<div
-											className={`${styles['filter-label']} leo-filter-label`}
-										>
-											{filterProps.title}
-										</div>
-									)}
+									{!!filterProps.title &&
+										!filterProps.hideTitle && (
+											<div
+												className={`${styles['filter-label']} leo-filter-label`}
+											>
+												{filterProps.title}
+											</div>
+										)}
 									<CustomControl {...rest} />
 								</div>
 							);
@@ -109,6 +111,14 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 							return null;
 						}
 
+						const rest = {
+							...filterProps,
+							title: undefined,
+							hideTitle: undefined,
+							uiControl: undefined,
+							component: undefined,
+						};
+
 						return (
 							<Suspense
 								key={filterProps.title}
@@ -117,14 +127,15 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 								<div
 									className={`leo-filter-control ${filterProps.uiControl}`}
 								>
-									{!!filterProps.title && (
-										<div
-											className={`${styles['filter-label']} leo-filter-label`}
-										>
-											{filterProps.title}
-										</div>
-									)}
-									<Control {...filterProps} />
+									{!!filterProps.title &&
+										!filterProps.hideTitle && (
+											<div
+												className={`${styles['filter-label']} leo-filter-label`}
+											>
+												{filterProps.title}
+											</div>
+										)}
+									<Control {...rest} />
 								</div>
 							</Suspense>
 						);
