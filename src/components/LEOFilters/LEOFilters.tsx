@@ -33,7 +33,18 @@ export type LEOFiltersProps = {
  *
  * The `filters` prop should be an array of objects, each with the following properties:
  * - `title`: The text displayed above the filter control in the UI, also used for the `key` prop.
- * - `uiControl`: The UI control type that should be used for the filter.
+ * - `uiControl`: The UI control type that should be used for the filter, can be one of the following:
+ *   - `location`: A Distance and Address input
+ *   - `search`: A search input
+ *   - `text`: A text input
+ *   - `textarea`: A textarea input
+ *   - `select`: A Dropdown input
+ *   - `toggle`: An on/off Toggle input
+ *   - `slider`: A min/max Slider input
+ *   - `checkbox`: A checkbox input
+ *   - `radio`: A radio input
+ *   - `daterange`: A date picker
+ *   - `custom`: A custom filter component
  * - `onChange`: A callback function that is called when the filter control value changes, the new value is passed in as the only argument. (does not exist for custom filter components)
  * - `value`: The current value of the filter.
  *
