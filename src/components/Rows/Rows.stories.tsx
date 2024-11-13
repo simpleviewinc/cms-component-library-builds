@@ -148,3 +148,20 @@ ImageTidbitRow.args = {
 ImageTidbitRow.parameters = {
 	layout: 'fullscreen',
 };
+
+export const DateTidbitRow = Template.bind({});
+DateTidbitRow.args = {
+	dataArray: [
+		data[5],
+		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
+		data[3],
+		data[2],
+	],
+	listingsCategoryMap: testData.listingsCategoryMap,
+	componentType: 'dateTidbit',
+	rowTitle: 'Date Tidbit',
+	rowLink: link,
+};
+DateTidbitRow.parameters = {
+	layout: 'fullscreen',
+};

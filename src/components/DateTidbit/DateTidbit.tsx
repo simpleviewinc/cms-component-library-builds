@@ -1,52 +1,28 @@
 import React, { forwardRef } from 'react';
-import { CategoryType } from '../../types/data-types';
-import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { LinkAsset, WrapLink } from '../Link';
+import * as DataTypes from '../../types/data-types';
+import { getVariantType } from '../../utils/utils';
+import { WrapLink } from '../Link';
 import DateComponent from '../Date/DateComponent';
 import { Text } from '../Text';
 import LineClamp from '../LineClamp';
-
+import ErrorBoundary from '../ErrorBoundary';
 import styles from './DateTidbit.module.css';
 
 export type DateTidbitProps = {
+	/**
+	 * The object representing the data to display. Could be from a slide or a feed.
+	 */
+	data: DataTypes.DataType;
 	/**
 	 * Determines the heading tag associated with the title.
 	 */
 	heading?: HeadingType;
 	/**
-	 * The date to be displayed, should be an ISO 8601 formatted date string
+	 * An object with category IDs grouped into macro-categories.
 	 */
-	date?: string;
-	/**
-	 * The start date to be displayed, should be an ISO 8601 formatted date string
-	 */
-	startDate?: string;
-	/**
-	 * The end date to be displayed, should be an ISO 8601 formatted date string
-	 */
-	endDate?: string;
-	/**
-	 * The title text to be displayed
-	 */
-	title?: string;
-	/**
-	 * The description text to be displayed
-	 */
-	description?: string;
-	/**
-	 * The link to wrap the tidbit with
-	 */
-	link?: LinkAsset;
-	/**
-	 * The venue of the event, if applicable
-	 */
-	venue?: CategoryType;
-	/**
-	 * The event category, if applicable
-	 */
-	cat?: CategoryType;
+	listingsCategoryMap: DataTypes.CategoryMap;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -56,26 +32,30 @@ export type DateTidbitProps = {
 const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 	function DateTidbit(
 		{
-			date,
-			startDate,
-			endDate,
-			title,
-			description,
-			link,
-			venue,
-			cat: category,
+			data,
+			listingsCategoryMap,
 			heading = 3,
 			className = '',
 			...args
 		},
 		ref,
 	) {
+		const dataType = getVariantType({
+			type: data.type,
+			listingsCategoryMap,
+			primaryCategory: data.primary_cat,
+		});
 		const classes = getClasses({
 			classes: ['date-tidbit', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
-		const displayDate = date ?? startDate ?? endDate;
-		const hasDescription = !venue && !category;
+		const hasDescription =
+			data.description ?? data.teaser ?? undefined;
+		const displayDate =
+			data.date ??
+			data.nextDate ??
+			data.startDate ??
+			data.endDate;
 
 		return (
 			<ErrorBoundary name='DateTidbit'>
@@ -92,7 +72,7 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 						/>
 					)}
 					<div className={styles['text-wrapper']}>
-						{!!title && (
+						{!!data.title && (
 							<Text
 								as={`h${heading}`}
 								variant='textLg'
@@ -100,15 +80,50 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 								className={styles.title}
 							>
 								<WrapLink
-									link={link}
+									link={data.link}
 									className={styles['title-text']}
 								>
-									{title}
+									{data.title}
 								</WrapLink>
 							</Text>
 						)}
-						{hasDescription &&
-							!!description?.trim().length && (
+						{dataType === 'event' ? (
+							<>
+								{!!data.venue && (
+									<Text
+										variant='textSm'
+										weight='medium'
+									>
+										<WrapLink
+											className={`${styles.venue} ${styles['meta-text']}`}
+											link={
+												data.venue.url
+													? {
+															url: data
+																.venue
+																.url,
+															target: '_blank',
+													  }
+													: undefined
+											}
+										>
+											{data.venue.title}
+										</WrapLink>
+									</Text>
+								)}
+								{!!data.cat?.title && (
+									<Text
+										className={`${styles.cat} ${styles['meta-text']}`}
+										variant='textSm'
+										weight='medium'
+									>
+										{data.cat.title}
+									</Text>
+								)}
+							</>
+						) : (
+							hasDescription !== undefined &&
+							!!hasDescription?.trim().length && (
 								<LineClamp maxLine={2}>
 									<Text
 										as='p'
@@ -116,38 +131,10 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 										weight='regular'
 										className={styles.description}
 									>
-										{description}
+										{hasDescription}
 									</Text>
 								</LineClamp>
-							)}
-						{!!venue && (
-							<Text
-								variant='textSm'
-								weight='medium'
-							>
-								<WrapLink
-									className={`${styles.venue} ${styles['meta-text']}`}
-									link={
-										venue.url
-											? {
-													url: venue.url,
-													target: '_blank',
-											  }
-											: undefined
-									}
-								>
-									{venue.title}
-								</WrapLink>
-							</Text>
-						)}
-						{!!category?.title && (
-							<Text
-								className={`${styles.category} ${styles['meta-text']}`}
-								variant='textSm'
-								weight='medium'
-							>
-								{category.title}
-							</Text>
+							)
 						)}
 					</div>
 				</article>
