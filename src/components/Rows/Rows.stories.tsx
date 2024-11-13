@@ -162,8 +162,8 @@ IconTidbitRow.args = {
 	rowTitle: 'Icon Tidbit',
 	rowLink: link,
 };
-IconTidbitRow.parameters = {	
-  layout: 'fullscreen',
+IconTidbitRow.parameters = {
+	layout: 'fullscreen',
 };
 
 export const DateTidbitRow = Template.bind({});
