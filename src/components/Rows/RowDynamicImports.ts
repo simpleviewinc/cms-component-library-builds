@@ -19,8 +19,8 @@ const loadRowComponent = (type: RowComponentType) => {
 			return lazy(() => import('../ImageTidbit'));
 		case 'iconTidbit':
 			return lazy(() => import('../IconTidbit'));
-		// case 'dateTidbit':
-		//   return lazy(() => import('../DateTidbit'));
+		case 'dateTidbit':
+			return lazy(() => import('../DateTidbit'));
 		default:
 			return null;
 	}

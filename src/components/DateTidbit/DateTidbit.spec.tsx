@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import DateTidbit from './DateTidbit';
+import * as testData from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
 
@@ -10,53 +11,95 @@ describe('DateTidbit', () => {
 	it('should apply the heading prop correctly', () => {
 		render(
 			<DateTidbit
+				data={{
+					...testData.event,
+				}}
 				heading={6}
-				title='TestHeading'
+				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		expect(
 			screen.getByRole('heading', { level: 6 }),
-		).toHaveTextContent('TestHeading');
+		).toHaveTextContent(testData.event.title);
 	});
 
 	it('should render the title text', () => {
-		render(<DateTidbit title='Title' />);
-		expect(screen.getByText('Title')).toBeInTheDocument();
+		render(
+			<DateTidbit
+				data={{
+					...testData.event,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
+			/>,
+		);
+		expect(
+			screen.getByText(testData.event.title),
+		).toBeInTheDocument();
 	});
 
 	it('should render the description text', () => {
-		render(<DateTidbit description='Description' />);
-		expect(screen.getByText('Description')).toBeInTheDocument();
+		render(
+			<DateTidbit
+				data={{
+					...testData.slide,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
+			/>,
+		);
+		if (testData.slide.description) {
+			expect(
+				screen.getByText(testData.slide.description),
+			).toBeInTheDocument();
+		}
 	});
 
 	it('should render the title text with a link', () => {
 		render(
 			<DateTidbit
-				title='Title'
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.event,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
-		expect(screen.getByText('Title')).toBeInTheDocument();
+		const titleLink = screen.getByRole('link', {
+			name: testData.event.title,
+		});
+		expect(titleLink).toBeInTheDocument();
+		expect(titleLink).toHaveAttribute('href', testData.event.url);
 	});
 
-	it('should render the description text with a link', () => {
+	it('should render the venue text with a link', () => {
 		render(
 			<DateTidbit
-				description='Description'
-				link={{ url: 'https://simpleviewinc.com' }}
+				data={{
+					...testData.event,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
-		expect(screen.getByText('Description')).toBeInTheDocument();
+		const venueLink = screen.getByRole('link', {
+			name: testData.event.venue?.title,
+		});
+		expect(venueLink).toBeInTheDocument();
+		expect(venueLink).toHaveAttribute(
+			'href',
+			testData.event.venue?.url,
+		);
 	});
 
-	it('should not have any testable a11y violations', async () => {
+	it('should not have any testable a11y violations events', async () => {
 		const { container } = render(
 			<DateTidbit
-				title='Title'
-				description='Description'
-				date='2020-01-01T00:00:00.000Z'
-				startDate='2020-01-01T00:00:00.000Z'
-				endDate='2020-01-01T00:00:00.000Z'
+				data={{
+					...testData.event,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		const results = await axe(container);
@@ -64,8 +107,16 @@ describe('DateTidbit', () => {
 		expect(results).toHaveNoViolations();
 	});
 
-	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<DateTidbit />);
+	it('should not have any testable a11y violations default', async () => {
+		const { container } = render(
+			<DateTidbit
+				data={{
+					...testData.slide,
+				}}
+				heading={6}
+				listingsCategoryMap={testData.listingsCategoryMap}
+			/>,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();
