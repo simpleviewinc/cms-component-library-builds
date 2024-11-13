@@ -15,6 +15,7 @@ import { Text } from '../Text';
 import { CardProps } from '../Card';
 import { CoverProps } from '../Cover';
 import { TidbitProps } from '../Tidbit';
+import { IconTidbitProps } from '../IconTidbit';
 import { TileProps } from '../Tile';
 import { DateTidbitProps } from '../DateTidbit';
 import type { RowComponentType } from './types';
@@ -33,7 +34,7 @@ export enum MaxSlideCount {
 	'iconTile' = 7,
 	'postcard' = 3,
 	'imageTidbit' = 3,
-	// 'iconTidbit' = 3,
+	'iconTidbit' = 3,
 	'dateTidbit' = 3,
 }
 type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
@@ -77,6 +78,7 @@ export type RowsProps = {
 	Optional<TileProps, 'data'> &
 	Optional<IconTileProps, 'data'> &
 	Optional<PostcardProps, 'data'> &
+	Optional<IconTidbitProps, 'data'> &
 	Optional<ImageTidbitProps, 'data'> &
 	Optional<DateTidbitProps, 'data'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
