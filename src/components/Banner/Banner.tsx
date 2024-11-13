@@ -3,10 +3,7 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { CollectionsType } from '../../types/collections/CollectionsType';
 import { getClasses } from '../../lib/componentLib';
-import {
-	useCloudinaryAsset,
-	GenerateSourcesProps,
-} from '../../hooks';
+import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
 import Image from '../Image';
 import DateComponent from '../Date';
 import Link, { WrapLink } from '../Link';
@@ -78,30 +75,27 @@ export type BannerProps = {
  * - `--letter-spacing-description-override` overrides letter spacing of the description.
  */
 
-const Banner = forwardRef<
-	HTMLElement,
-	BannerProps
->(function Banner(
+const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 	{
-    data,
-    heading = 3,
+		data,
+		heading = 3,
 		fullwidth,
 		buttonText,
 		defaultSize,
 		sizes,
-    className = '',
-    ...args
-  },
+		className = '',
+		...args
+	},
 	ref,
 ) {
 	let displayDate: string | undefined;
-  if ('nextDate' in data && data.nextDate) {
+	if ('nextDate' in data && data.nextDate) {
 		displayDate = data.nextDate;
-  } else if ('startDate' in data && data.startDate) {
+	} else if ('startDate' in data && data.startDate) {
 		displayDate = data.startDate;
-  } else if ('endDate' in data && data.endDate) {
+	} else if ('endDate' in data && data.endDate) {
 		displayDate = data.endDate;
-  }
+	}
 	const classes = getClasses({
 		classes: [
 			'banner',
@@ -112,30 +106,46 @@ const Banner = forwardRef<
 		cssModules: [styles],
 	});
 
-  let assetSource = '';
-  let assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif' = 'jpg';
-  let altText = '';
-  let description = '';
+	let assetSource = '';
+	let assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif' = 'jpg';
+	let altText = '';
+	let description = '';
 
-  // format asset data from different collection feeds
-  if (data && 'asset' in data) {
-    if (data.asset && 'alt_text' in data.asset && data.asset.alt_text) {
+	// format asset data from different collection feeds
+	if (data && 'asset' in data) {
+		if (
+			data.asset &&
+			'alt_text' in data.asset &&
+			data.asset.alt_text
+		) {
 			altText = data.asset.alt_text;
-		} else if (data.asset && 'title' in data.asset && data.asset.title) {
+		} else if (
+			data.asset &&
+			'title' in data.asset &&
+			data.asset.title
+		) {
 			altText = data.asset.title;
 		}
-    if (data.asset && 'resource_raw' in data.asset && data.asset.resource_raw?.url) {
-      assetSource = data.asset?.resource_raw.url;
-    } else if (data.asset && 'resource' in data.asset && data.asset.resource?.raw?.public_id) {
-      assetSource = data.asset?.resource.raw.public_id;
-      assetFormat = data.asset.resource.raw.format ?? 'jpg';
-    }
-  } else {
-    assetSource = '';
-  }
+		if (
+			data.asset &&
+			'resource_raw' in data.asset &&
+			data.asset.resource_raw?.url
+		) {
+			assetSource = data.asset?.resource_raw.url;
+		} else if (
+			data.asset &&
+			'resource' in data.asset &&
+			data.asset.resource?.raw?.public_id
+		) {
+			assetSource = data.asset?.resource.raw.public_id;
+			assetFormat = data.asset.resource.raw.format ?? 'jpg';
+		}
+	} else {
+		assetSource = '';
+	}
 
-  const imgId = useId();
-  const generateSourcesArgs: GenerateSourcesProps = {
+	const imgId = useId();
+	const generateSourcesArgs: GenerateSourcesProps = {
 		asset: assetSource,
 		defaultSize: defaultSize ?? {
 			width: 600,
@@ -154,15 +164,15 @@ const Banner = forwardRef<
 			},
 		],
 		defaultFormat: assetFormat,
-  };
-  const { generateSources } = useCloudinaryAsset();
-  const { defaultSource, sources } = generateSources(
+	};
+	const { generateSources } = useCloudinaryAsset();
+	const { defaultSource, sources } = generateSources(
 		generateSourcesArgs,
-  );
+	);
 
-  if ('description' in data && data.description) {
+	if ('description' in data && data.description) {
 		description = data.description;
-  }
+	}
 
 	return (
 		<ErrorBoundary name='Banner'>

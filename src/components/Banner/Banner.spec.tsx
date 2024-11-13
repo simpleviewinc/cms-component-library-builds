@@ -20,18 +20,25 @@ describe('Banner', () => {
 		const imageEl = screen.getByRole('img', {
 			name: lodgingCollectionTestData[0].asset?.alt_text,
 		}) as HTMLImageElement;
-		const hasTitle = screen.getByText(lodgingCollectionTestData[0].title);
+		const hasTitle = screen.getByText(
+			lodgingCollectionTestData[0].title,
+		);
 		const hasDescription =
-			lodgingCollectionTestData[0].description && screen.getByText(
-				lodgingCollectionTestData[0].description,
-			);
+			lodgingCollectionTestData[0].description &&
+			screen.getByText(lodgingCollectionTestData[0].description);
 
 		expect(banner).toBeInTheDocument();
 		expect(hasTitle).toBeInTheDocument();
 		expect(hasDescription).toBeTruthy();
 		expect(imageEl).toBeInTheDocument();
-		if (lodgingCollectionTestData[0]?.asset?.resource?.raw?.public_id !== undefined) {
-			expect(imageEl.src).toMatch(lodgingCollectionTestData[0].asset?.resource?.raw.public_id);
+		if (
+			lodgingCollectionTestData[0]?.asset?.resource?.raw
+				?.public_id !== undefined
+		) {
+			expect(imageEl.src).toMatch(
+				lodgingCollectionTestData[0].asset?.resource?.raw
+					.public_id,
+			);
 		}
 	});
 

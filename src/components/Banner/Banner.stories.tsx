@@ -14,9 +14,9 @@ export default {
 
 const Template: StoryFn<typeof Banner> = (args: BannerProps) => {
 	return (
-	<div style={{ marginTop: '1rem' }}>
-		<Banner {...args} />
-	</div>
+		<div style={{ marginTop: '1rem' }}>
+			<Banner {...args} />
+		</div>
 	);
 };
 
@@ -26,7 +26,7 @@ Default.parameters = {
 };
 Default.args = {
 	data: lodgingCollectionTestData[0],
-	buttonText: 'CTA Button'
+	buttonText: 'CTA Button',
 };
 
 export const Event = Template.bind({});
@@ -35,7 +35,7 @@ Event.parameters = {
 };
 Event.args = {
 	data: eventCollectionTestData[0],
-	buttonText: 'CTA Button'
+	buttonText: 'CTA Button',
 };
 
 export const Trail = Template.bind({});
@@ -44,7 +44,7 @@ Trail.parameters = {
 };
 Trail.args = {
 	data: trailCollectionTestData[0],
-	buttonText: 'CTA Button'
+	buttonText: 'CTA Button',
 };
 
 export const Media = Template.bind({});
@@ -53,7 +53,7 @@ Media.parameters = {
 };
 Media.args = {
 	data: mediaGalleryAlbumCollectionTestData[0],
-	buttonText: 'CTA Button'
+	buttonText: 'CTA Button',
 };
 
 export const Blog = Template.bind({});
@@ -62,5 +62,5 @@ Blog.parameters = {
 };
 Blog.args = {
 	data: blogCollectionTestData[0],
-	buttonText: 'CTA Button'
+	buttonText: 'CTA Button',
 };

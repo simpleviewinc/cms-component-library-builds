@@ -57,7 +57,7 @@ const blogCollectionTestData: BlogCollectionType[] = [
 			words: 308,
 			minutes: 2,
 		},
-	}
+	},
 ];
 
 export default blogCollectionTestData;
