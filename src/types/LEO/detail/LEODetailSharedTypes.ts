@@ -9,6 +9,8 @@ export type LEODetailBaseType = {
 	description?: string;
 	latitude?: number;
 	longitude?: number;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	custom?: { [key: string]: any };
 };
 
 export type LEODetailTripAdvisorType = {

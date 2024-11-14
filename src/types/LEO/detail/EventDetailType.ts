@@ -1,3 +1,4 @@
+import { ListingType } from '../ListingType';
 import {
 	LEODetailBaseType,
 	LEODetailSocialType,
@@ -5,7 +6,7 @@ import {
 
 export type EventDetailType = LEODetailBaseType & {
 	dateRange?: string;
-	venue?: string;
+	venue?: ListingType
 	presentedBy?: string;
 	price?: string;
 	recurrence?: string;
@@ -13,4 +14,5 @@ export type EventDetailType = LEODetailBaseType & {
 	email?: string;
 	social?: LEODetailSocialType[];
 	weburl?: string;
+	phone?: string;
 };
