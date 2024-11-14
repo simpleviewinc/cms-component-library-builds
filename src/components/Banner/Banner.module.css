@@ -2,7 +2,7 @@
 	--display-banner: var(--display-banner-override, grid);
 	--line-clamp-max-line-override: var(--line-clamp-banner-override);
 	display: var(--display-banner);
-	justify-content: var(--justify-content-banner, flex-end);
+	justify-content: var(--justify-content-banner, flex-start);
 	gap: var(--gap-banner, 12px);
 	grid-template-columns: var(--grid-template-columns-banner, 1fr);
 	grid-template-rows: var(--grid-template-rows-banner, auto);
