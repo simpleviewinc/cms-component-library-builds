@@ -1,4 +1,7 @@
-import { LEODetailBaseType, LEODetailSocialType } from './LEODetailSharedTypes';
+import {
+	LEODetailBaseType,
+	LEODetailSocialType,
+} from './LEODetailSharedTypes';
 
 export type EventDetailType = LEODetailBaseType & {
 	dateRange?: string;
