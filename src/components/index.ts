@@ -106,6 +106,9 @@ export * from './InputToggle';
 export { default as Intro } from './Intro';
 export * from './Intro';
 
+export { default as LEOFilters } from './LEOFilters';
+export * from './LEOFilters';
+
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
 
