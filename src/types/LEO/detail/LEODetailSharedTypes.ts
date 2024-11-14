@@ -1,5 +1,7 @@
 import { ImageType } from '../../../components';
-import * as DataTypes from '../../data-types';
+import { EventType } from '../EventType';
+import { ListingType } from '../ListingType';
+import { OfferType } from '../OfferType';
 
 export type LEODetailBaseType = {
 	title?: string;
@@ -35,65 +37,57 @@ export type LEODetailSocialType = {
 };
 
 export type LEODetailAmenityTreeType = {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	[key: string]: any;
 	tabshortname: string;
 	amenitytabname: string;
-	altlabels: [
-		{
+	altlabels?: {
+		displayname: string;
+		locale: string;
+		value: string;
+	}[];
+	amenitytabid: number;
+	sortorder: number;
+	groups: {
+		altlabels?: {
 			displayname: string;
 			locale: string;
 			value: string;
-		},
-	];
-	amenitytabid: number;
-	sortorder: number;
-	groups: [
-		{
-			altlabels: [
-				{
-					displayname: string;
-					locale: string;
-					value: string;
-				},
-			];
-			amenitytabid: number;
+		}[];
+		amenitytabid: number;
+		sortorder: number;
+		amenitygroupname: string;
+		amenitygroupid: number;
+		fields: {
 			sortorder: number;
-			amenitygroupname: string;
+			label: string;
 			amenitygroupid: number;
-			fields: [
-				{
-					sortorder: number;
-					label: string;
-					amenitygroupid: number;
-					tabshortname: string;
-					amenitytabid: number;
-					fieldtype: string;
-					numeric: boolean;
-					shortname: string;
-					array: boolean;
-					fieldid: number;
-					typeid: number;
-					uniquename: string;
-					doc: {
-						tabshortname: string;
-						amenitytabid: number;
-						value: string;
-						label: string;
-						shortname: string;
-						amenitygroupid: number;
-						digits: number;
-						fieldid: number;
-						typeid: number;
-						type: string;
-						value_raw: boolean;
-						value_string: string;
-						uniquename: string;
-					};
-					localeLabel: string;
-				},
-			];
-			hasDoc: boolean[];
-		},
-	];
+			tabshortname: string;
+			amenitytabid: number;
+			fieldtype: string;
+			numeric: boolean;
+			shortname: string;
+			array: boolean;
+			fieldid: number;
+			typeid: number;
+			uniquename: string;
+			// eslint-disable-next-line @typescript-eslint/no-explicit-any
+			doc: any;
+			localeLabel: string;
+			description?: string;
+			altlabels?: {
+				displayname: string;
+				locale: string;
+				value: string;
+			}[];
+			values?: {
+				listid: number;
+				listvalue: string;
+				sortorder: number;
+			}[];
+		}[];
+		hasDoc: boolean[];
+	}[];
 };
 
 export type LEODetailHoursType = {
@@ -103,5 +97,5 @@ export type LEODetailHoursType = {
 
 export type LEODetailSimilarType = {
 	title: string;
-	data: DataTypes.DataType[];
+	data: Array<ListingType | OfferType | EventType>;
 };

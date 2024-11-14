@@ -6,7 +6,7 @@ import {
 
 export type EventDetailType = LEODetailBaseType & {
 	dateRange?: string;
-	venue?: ListingType
+	venue?: ListingType;
 	presentedBy?: string;
 	price?: string;
 	recurrence?: string;
