@@ -137,7 +137,10 @@ const HighlightCardSlide = forwardRef<
 							{title}
 						</Text>
 					</WrapLink>
-					<LineClamp maxLine={4}>
+					<LineClamp
+						className={styles['description-wrapper']}
+						maxLine={4}
+					>
 						<Text
 							className={styles.description}
 							variant='bodySm'
