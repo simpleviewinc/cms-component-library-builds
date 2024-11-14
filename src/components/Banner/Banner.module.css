@@ -61,8 +61,11 @@
 	);
 }
 
-:where(.banner .description) {
+:where(.banner .description-wrapper) {
 	margin-bottom: var(--margin-bottom-description, 1rem);
+}
+
+:where(.banner .description) {
 	font-size: var(
 		--font-size-description-override,
 		var(--font-size-body-sm)

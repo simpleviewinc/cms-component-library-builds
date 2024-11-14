@@ -223,7 +223,10 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 							{data.title}
 						</Text>
 					</WrapLink>
-					<LineClamp maxLine={5}>
+					<LineClamp
+						className={styles['description-wrapper']}
+						maxLine={5}
+					>
 						<Text
 							className={styles.description}
 							variant='bodySm'
