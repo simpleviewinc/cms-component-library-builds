@@ -5,7 +5,7 @@ import { OfferType } from '../OfferType';
 
 export type LEODetailBaseType = {
 	title?: string;
-	recid: number;
+	recid: string | number;
 	media?: ImageType[];
 	address?: string;
 	description?: string;
