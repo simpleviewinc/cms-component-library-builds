@@ -1,0 +1,51 @@
+:where(.carousel-position-indicator) {
+	--carousel-position-indicator-background-color-base: var(
+		--carousel-position-indicator-background-color-base-override,
+		var(--gray-500)
+	);
+	--carousel-position-indicator-background-transparency: var(
+		--carousel-position-indicator-background-transparency-override,
+		80%
+	);
+	--carousel-position-indicator-background-color: var(
+		--carousel-position-indicator-background-color-override,
+		color-mix(
+			in srgb,
+			var(--carousel-position-indicator-background-color-base),
+			transparent
+				var(
+					--carousel-position-indicator-background-transparency
+				)
+		)
+	);
+	width: var(--carousel-position-indicator-width, 100%);
+	height: var(--carousel-position-indicator-height, 0.5rem);
+	background-color: var(
+		--carousel-position-indicator-background-color,
+		var(--gray-500)
+	);
+	border-radius: var(
+		--carousel-position-indicator-border-radius,
+		4px
+	);
+	display: flex;
+	justify-content: stretch;
+	align-items: stretch;
+}
+
+:where(.carousel-position-indicator .indicator-bar) {
+	display: block;
+	height: 100%;
+	width: 100%;
+	border-radius: var(
+		--carousel-position-indicator-border-radius,
+		4px
+	);
+}
+
+:where(.carousel-position-indicator .indicator-bar.active) {
+	background-color: var(
+		--carousel-position-indicator-active-color,
+		var(--gray-500)
+	);
+}
