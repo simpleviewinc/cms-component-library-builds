@@ -181,18 +181,6 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 				className={classes}
 				{...args}
 			>
-				{displayDate !== undefined && (
-					<div
-						className={`${styles['date-wrapper']} ${styles['mobile-view']}`}
-					>
-						<DateComponent
-							className={styles['date-box']}
-							variant='sticker'
-							sizeVariant='sm'
-							date={displayDate}
-						/>
-					</div>
-				)}
 				<div className={styles['content-wrapper']}>
 					{displayDate !== undefined && (
 						<div
@@ -255,6 +243,18 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 						id={imgId}
 					/>
 				</div>
+				{displayDate !== undefined && (
+					<div
+						className={`${styles['date-wrapper']} ${styles['mobile-view']}`}
+					>
+						<DateComponent
+							className={styles['date-box']}
+							variant='sticker'
+							sizeVariant='sm'
+							date={displayDate}
+						/>
+					</div>
+				)}
 			</article>
 		</ErrorBoundary>
 	);

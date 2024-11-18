@@ -127,6 +127,7 @@
 }
 
 :where(.banner.with-date .date-wrapper) {
+	position: relative;
 	grid-row: var(--grid-row-date, 2);
 	grid-column: var(--grid-column-date, 1);
 	z-index: var(--layer-2);
