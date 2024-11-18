@@ -31,6 +31,7 @@
 }
 
 :where(.banner .image-wrapper) {
+	position: relative;
 	grid-row: var(--grid-row-image, 1 / span 2);
 	grid-column: var(--grid-column-image, 1);
 	width: var(--width-image-wrapper, 100%);
@@ -78,6 +79,7 @@
 		--letter-spacing-description-override,
 		var(--font-letterspacing-body-sm)
 	);
+	color: var(--color-description-override, var(--gray-600));
 }
 
 :where(.banner .banner-link-btn) {
@@ -122,13 +124,16 @@
 :where(.banner.with-date .image-wrapper) {
 	grid-row: var(--grid-row-image, 1 / span 2);
 	grid-column: var(--grid-column-image, 1);
-	position: relative;
 }
 
 :where(.banner.with-date .date-wrapper) {
 	grid-row: var(--grid-row-date, 2);
 	grid-column: var(--grid-column-date, 1);
 	z-index: var(--layer-2);
+}
+
+:where(.banner.with-date .date-wrapper :global(.date-sticker)) {
+	--date-sticker-day-font-weight-override: var(--font-weight-medium);
 }
 
 :where(.banner.with-date .content-wrapper) {
@@ -155,7 +160,6 @@
 		grid-row: var(--grid-row-image, 1);
 		grid-column: var(--grid-column-image, 1);
 		width: var(--width-image-wrapper, 325px);
-		position: relative;
 	}
 
 	:where(.banner .content-wrapper) {
@@ -240,5 +244,16 @@
 			--letter-spacing-description-override,
 			var(--font-letterspacing-body-md)
 		);
+	}
+
+	:where(.banner.with-date .date-wrapper :global(.date-sticker)) {
+		--date-sticker-inline-size-override: 75px;
+		--date-sticker-block-size-override: 75px;
+		--date-sticker-month-font-size-override: var(--font-size-text-sm);
+		--date-sticker-month-font-letterspacing-override: var(--font-letterspacing-text-sm);
+		--date-sticker-day-font-size-override: var(--font-size-display-md);
+		--date-sticker-day-font-weight-override: var(--font-weight-bold);
+		--date-sticker-day-font-letterspacing-override: var(--font-letterspacing-display-md);
+		--date-sticker-border-radius-override: 12px;
 	}
 }
