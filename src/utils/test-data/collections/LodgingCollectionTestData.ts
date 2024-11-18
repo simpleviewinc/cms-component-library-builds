@@ -323,6 +323,7 @@ const lodgingCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/AC-Hotel-Tucson_83EE062C-5056-A36A-09214F65A53BBEA7-83edd0845056a36_83eee651-5056-a36a-09fb5a156056ccc2',
 				},
 			},
+			alt_text: 'AC Alt Text',
 		},
 	},
 	{
@@ -496,6 +497,7 @@ const lodgingCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/20210725_153533_5876AD0B-E191-D40B-74F36D36C65079E7-5876a1cf9adcaa3_5876ecaa-e533-89df-aee1fb2071c2e1c5',
 				},
 			},
+			alt_text: 'Test Alt Text',
 		},
 	},
 	{
@@ -526,6 +528,7 @@ const lodgingCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/unnamed_D688B329-5056-A36A-0928FA4045A0C4FC-d688b0be5056a36_d688b9df-5056-a36a-09c26f9d6e0e6f64',
 				},
 			},
+			alt_text: 'The John Howard Hotel',
 		},
 	},
 	{
@@ -667,6 +670,7 @@ const lodgingCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/rose-apothecary-handcrafted-with-care-white-ikuna-ronin_B6467F69-5056-A36A-09B11F607F260399-b6467e725056a36_b64686f9-5056-a36a-092f9c39c4dc99d3',
 				},
 			},
+			alt_text: 'The Rose Hotel',
 		},
 	},
 	{
@@ -714,6 +718,7 @@ const lodgingCollectionTestData: ListingCollectionType[] = [
 						'crm/demo/wesley-armstrong-J041FFhtyOQ-unsplash_12387693-5056-A36A-094D2B905A2A538D-123875895056a36_123876ff-5056-a36a-09705a960dcfb758',
 				},
 			},
+			alt_text: 'Simpleview Ranch Alt Text',
 		},
 	},
 ];
