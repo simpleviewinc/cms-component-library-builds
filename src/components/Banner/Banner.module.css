@@ -250,11 +250,21 @@
 	:where(.banner.with-date .date-wrapper :global(.date-sticker)) {
 		--date-sticker-inline-size-override: 75px;
 		--date-sticker-block-size-override: 75px;
-		--date-sticker-month-font-size-override: var(--font-size-text-sm);
-		--date-sticker-month-font-letterspacing-override: var(--font-letterspacing-text-sm);
-		--date-sticker-day-font-size-override: var(--font-size-display-md);
-		--date-sticker-day-font-weight-override: var(--font-weight-bold);
-		--date-sticker-day-font-letterspacing-override: var(--font-letterspacing-display-md);
+		--date-sticker-month-font-size-override: var(
+			--font-size-text-sm
+		);
+		--date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--date-sticker-day-font-size-override: var(
+			--font-size-display-md
+		);
+		--date-sticker-day-font-weight-override: var(
+			--font-weight-bold
+		);
+		--date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-md
+		);
 		--date-sticker-border-radius-override: 12px;
 	}
 }
