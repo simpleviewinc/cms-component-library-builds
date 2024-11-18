@@ -32,7 +32,7 @@ export type DateProps = {
 	/**
 	 * Sets the size of the date when using the variant: `sticker`, `stickerVertical`, or `stickerHorizontal`. `stickerHorizontal` does not support size 'lg' and `stickerVertical` does not support size 'md'.
 	 */
-	sizeVariant?: 'sm' | 'md' | 'lg';
+	sizeVariant?: 'xs' | 'sm' | 'md' | 'lg';
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLTimeElement>;
 
@@ -70,10 +70,13 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 		}
 
 		if (process.env.NODE_ENV !== 'production') {
-			if (variant === 'stickerVertical' && sizeVariant === 'md') {
+			if (
+				variant === 'stickerVertical' &&
+				(sizeVariant === 'md' || sizeVariant === 'xs')
+			) {
 				/* eslint-disable-next-line no-console */
 				console.warn(
-					`Date component: This variant does not support the sizeVariant 'md'. The sizeVariant will be set to 'sm' instead.`,
+					`Date component: This variant does not support the sizeVariant ${sizeVariant}. The sizeVariant will be set to 'sm' instead.`,
 				);
 				size = 'sm';
 			}
@@ -86,6 +89,16 @@ const DateComponent = forwardRef<HTMLTimeElement, DateProps>(
 					`Date component: This variant does not support the sizeVariant 'lg'. The sizeVariant will be set to 'md' instead.`,
 				);
 				size = 'md';
+			}
+			if (
+				variant === 'stickerHorizontal' &&
+				sizeVariant === 'xs'
+			) {
+				/* eslint-disable-next-line no-console */
+				console.warn(
+					`Date component: This variant does not support the sizeVariant 'xs'. The sizeVariant will be set to 'sm' instead.`,
+				);
+				size = 'sm';
 			}
 			if (!isValidFormat && !!format) {
 				/* eslint-disable-next-line no-console */

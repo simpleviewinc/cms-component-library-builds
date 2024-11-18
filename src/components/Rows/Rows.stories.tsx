@@ -148,3 +148,37 @@ ImageTidbitRow.args = {
 ImageTidbitRow.parameters = {
 	layout: 'fullscreen',
 };
+
+export const IconTidbitRow = Template.bind({});
+IconTidbitRow.args = {
+	dataArray: [
+		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
+		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
+		{ ...data[3], icon: 18 },
+		{ ...data[2], icon: { name: 'cat', appearance: 'solid' } },
+	],
+	listingsCategoryMap: testData.listingsCategoryMap,
+	componentType: 'iconTidbit',
+	rowTitle: 'Icon Tidbit',
+	rowLink: link,
+};
+IconTidbitRow.parameters = {
+	layout: 'fullscreen',
+};
+
+export const DateTidbitRow = Template.bind({});
+DateTidbitRow.args = {
+	dataArray: [
+		data[5],
+		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
+		data[3],
+		data[2],
+	],
+	listingsCategoryMap: testData.listingsCategoryMap,
+	componentType: 'dateTidbit',
+	rowTitle: 'Date Tidbit',
+	rowLink: link,
+};
+DateTidbitRow.parameters = {
+	layout: 'fullscreen',
+};

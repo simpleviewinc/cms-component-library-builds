@@ -119,17 +119,15 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 		>(undefined);
 
 		const triggerChangeEvent = React.useCallback(
-			// onChange trigger fix per https://github.com/facebook/react/issues/11488
-			(input: HTMLInputElement) => {
-				// eslint-disable-next-line @typescript-eslint/no-explicit-any
-				const tracker = (input as any)?._valueTracker;
-				if (tracker) {
-					tracker.setValue('reset');
-				}
-				const event = new Event('change', {
-					bubbles: true,
-				});
-				input.dispatchEvent(event);
+			(input: HTMLInputElement, value?: string) => {
+				const desc = Object.getOwnPropertyDescriptor(
+					Object.getPrototypeOf(input),
+					'value',
+				);
+				desc?.set?.call(input, value || '');
+				input.dispatchEvent(
+					new Event('input', { bubbles: true }),
+				);
 			},
 			[],
 		);
@@ -158,7 +156,9 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						setActive(selectElRef.current?.value);
 						(
 							optionsRef.current?.querySelector(
-								`#${ID}-option-${selectElRef.current?.value}`,
+								`#${ID.replaceAll(':', '\\:')}-option-${
+									selectElRef.current?.value
+								}`,
 							) as HTMLDivElement
 						)?.scrollIntoView({
 							block: 'nearest',
@@ -170,7 +170,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 						(
 							optionsRef.current
 								?.firstChild as HTMLDivElement
-						)?.scrollIntoView({
+						)?.scrollIntoView?.({
 							block: 'nearest',
 							behavior: 'smooth',
 						});
@@ -230,8 +230,8 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 			(val: DropdownOption) => {
 				closeOptionsMenu();
 				if (selectElRef.current) {
+					triggerChangeEvent(selectElRef.current, val.value);
 					selectElRef.current.value = val.value;
-					triggerChangeEvent(selectElRef.current);
 				}
 				if (searchElRef.current) {
 					searchElRef.current.value = val.label;
@@ -274,7 +274,12 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 					optionsRef.current
 				) {
 					optionsRef.current
-						.querySelector(`#${ID}-option-${newActive}`)
+						.querySelector(
+							`#${ID.replaceAll(
+								':',
+								'\\:',
+							)}-option-${newActive}`,
+						)
 						?.scrollIntoView({
 							block: 'nearest',
 							behavior: 'smooth',
@@ -300,9 +305,9 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 				setVisible(options);
 				if (searchElRef.current) {
 					searchElRef.current.value = '';
-					triggerChangeEvent(searchElRef.current);
 				}
 				if (selectElRef.current) {
+					triggerChangeEvent(selectElRef.current);
 					selectElRef.current.value = '';
 				}
 				setClearStatus('selection cleared');

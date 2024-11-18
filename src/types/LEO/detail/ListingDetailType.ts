@@ -1,0 +1,26 @@
+import { PriceRatingType } from '../../../components';
+import {
+	LEODetailAmenityTreeType,
+	LEODetailBaseType,
+	LEODetailHoursType,
+	LEODetailPrimaryCategoryType,
+	LEODetailSimilarType,
+	LEODetailSocialType,
+	LEODetailTripAdvisorType,
+} from './LEODetailSharedTypes';
+
+export type ListingDetailType = LEODetailBaseType & {
+	region?: string;
+	primaryCategory?: LEODetailPrimaryCategoryType;
+	weburl?: string;
+	phone?: string;
+	email?: string;
+	hoursOfOperation?: LEODetailHoursType[];
+	priceScale?: PriceRatingType;
+	duration?: string;
+	tripAdvisor?: LEODetailTripAdvisorType;
+	social?: LEODetailSocialType[];
+	amenityTree?: LEODetailAmenityTreeType[];
+	meetingFacilities?: LEODetailAmenityTreeType[];
+	similar?: LEODetailSimilarType[];
+};

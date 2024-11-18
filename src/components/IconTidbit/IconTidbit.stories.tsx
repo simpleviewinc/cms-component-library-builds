@@ -1,6 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import IconTidbit, { type IconTidbitProps } from './IconTidbit';
+import * as testData from '../../utils/test-data';
 
 export default {
 	title: 'Widgets/Icon Tidbit',
@@ -30,18 +31,12 @@ const Template: StoryFn<IconTidbitStoryArgs> = (
 
 export const Icon = Template.bind({});
 Icon.args = {
-	icon: {
-		name: 'paw',
-		appearance: 'solid',
+	data: {
+		...testData.slide,
+		icon: { name: 'paw', appearance: 'solid' },
 	},
-	title: 'Title',
-	description: `Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Hey, take a look at the earthlings. Goodbye! Hey, take a look at the earthlings. Goodbye! Jaguar shark! So tell me - does it really exist? They're using our own satellites against us. And the clock is ticking.`,
+	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,
-	iconLabel: 'Paw icon',
-	link: {
-		url: 'https://simpleviewinc.com',
-		target: '_blank',
-	},
 	width: 600,
 };
 
@@ -54,19 +49,23 @@ Icon.argTypes = {
 			step: 100,
 		},
 		description:
-			'For Storybook testing only and is not a part of the Icon Tidbit compponent. Sets the max-width (px) of the parent container.',
+			'For Storybook testing only and is not a part of the Icon Tidbit component. Sets the max-width (px) of the parent container.',
 	},
 };
 
 export const Numeral = Template.bind({});
 Numeral.args = {
-	icon: 13,
-	title: 'Title',
-	description: `Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Hey, take a look at the earthlings. Goodbye! Hey, take a look at the earthlings. Goodbye! Jaguar shark! So tell me - does it really exist? They're using our own satellites against us. And the clock is ticking.`,
+	data: { ...testData.slide, icon: 13 },
+	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,
-	iconLabel: 'Number 13',
-	link: {
-		url: 'https://simpleviewinc.com',
-		target: '_blank',
+};
+
+export const Nav = Template.bind({});
+Nav.args = {
+	data: {
+		...testData.navItem,
+		icon: { name: 'home', appearance: 'solid' },
 	},
+	listingsCategoryMap: testData.listingsCategoryMap,
+	heading: 3,
 };

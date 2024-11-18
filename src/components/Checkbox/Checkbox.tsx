@@ -38,9 +38,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			label,
 			hint,
 			defaultChecked = false,
+			checked = false,
 			disabled = false,
 			indeterminate = false,
 			className = '',
+			onChange,
 			...props
 		},
 		ref,
@@ -55,7 +57,25 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			cssModules: [styles],
 		});
 
-		const [toggleState, toggle] = useToggle(defaultChecked);
+		let defaultValue = false;
+		if (typeof checked === 'boolean') {
+			defaultValue = checked;
+		} else if (typeof defaultChecked === 'boolean') {
+			defaultValue = defaultChecked;
+		}
+
+		const [toggleState, toggle] = useToggle(defaultValue);
+
+		const prevChecked = React.useRef(checked);
+		React.useEffect(() => {
+			if (
+				prevChecked.current !== checked &&
+				checked !== toggleState
+			) {
+				prevChecked.current = checked;
+				toggle();
+			}
+		}, [checked, toggle, toggleState]);
 
 		// handle possible bad data
 		const checkboxId = id || name;
@@ -69,7 +89,10 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			}
 		}
 
-		const handleToggle = () => {
+		const handleToggle = (
+			e: React.ChangeEvent<HTMLInputElement>,
+		) => {
+			onChange?.(e);
 			toggle();
 		};
 
