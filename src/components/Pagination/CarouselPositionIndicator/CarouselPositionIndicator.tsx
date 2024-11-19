@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
+import ErrorBoundary from '../../ErrorBoundary';
+import { SVComponent } from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import styles from './CarouselPositionIndicator.module.css';
 
 export type CarouselPositionIndicatorProps = {
