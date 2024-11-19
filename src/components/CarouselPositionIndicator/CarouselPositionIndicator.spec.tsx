@@ -2,21 +2,47 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import userEvent from '@testing-library/user-event';
 import CarouselPositionIndicator from './CarouselPositionIndicator';
 
 expect.extend(toHaveNoViolations);
 
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
-
 describe('CarouselPositionIndicator', () => {
-  it('should not have any testable a11y violations', async () => {
-    const { container } = render(
-      <CarouselPositionIndicator />,
-    );
-    const results = await axe(container);
+	it('should provide a default aria-label', () => {
+		render(
+			<CarouselPositionIndicator
+				page={2}
+				totalPages={6}
+			/>,
+		);
 
-    expect(results).toHaveNoViolations();
-  });
+		expect(
+			screen.getByLabelText(/Page 2 of 6/i),
+		).toBeInTheDocument();
+	});
+
+	it('should apply the aria-label prop', () => {
+		const ariaLabel = 'test-aria-label';
+
+		render(
+			<CarouselPositionIndicator
+				page={2}
+				totalPages={6}
+				aria-label={ariaLabel}
+			/>,
+		);
+
+		expect(screen.getByLabelText(ariaLabel)).toBeInTheDocument();
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<CarouselPositionIndicator
+				page={1}
+				totalPages={6}
+			/>,
+		);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
+	});
 });
