@@ -42,18 +42,18 @@ const CollectionHeader = forwardRef<
 >(function CollectionHeader(
 	{
 		className = '',
-		title: rowTitle,
-		heading: rowHeading = 2,
+		title,
+		heading = 2,
 		link: linkDetails = {
 			size: 'small',
 			variant: 'linkGray',
 		},
-		linkEndIcon: rowLinkEndIcon = {
+		linkEndIcon = {
 			name: 'chevron-right',
 			appearance: 'solid',
 			iconSize: 'sm',
 		},
-		buttonName: buttonLabel = 'View All',
+		buttonName = 'View All',
 		separator = false,
 		...otherProps
 	},
@@ -69,7 +69,7 @@ const CollectionHeader = forwardRef<
 		cssModules: [styles],
 	});
 
-	if (!rowTitle) {
+	if (!title) {
 		return null;
 	}
 
@@ -82,11 +82,11 @@ const CollectionHeader = forwardRef<
 			>
 				<Text
 					className={`${styles['row-title']}`}
-					as={`h${rowHeading}`}
+					as={`h${heading}`}
 					variant='displayXs'
 					weight='semibold'
 				>
-					{rowTitle}
+					{title}
 				</Text>
 				{!!linkDetails.to && (
 					<Link
@@ -95,8 +95,8 @@ const CollectionHeader = forwardRef<
 						size={linkDetails.size || 'small'}
 						variant={linkDetails.variant || 'linkGray'}
 					>
-						{buttonLabel}
-						{rowLinkEndIcon && <Icon {...rowLinkEndIcon} />}
+						{buttonName}
+						{linkEndIcon && <Icon {...linkEndIcon} />}
 					</Link>
 				)}
 			</div>
