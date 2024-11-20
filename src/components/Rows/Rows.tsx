@@ -10,8 +10,7 @@ import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { DataType } from '../../types/data-types';
 import loadRowComponent from './RowDynamicImports';
-import Link, { LinkProps } from '../Link';
-import { Text } from '../Text';
+import { LinkProps } from '../Link';
 import { CardProps } from '../Card';
 import { CoverProps } from '../Cover';
 import { TidbitProps } from '../Tidbit';
@@ -23,7 +22,8 @@ import { IconTileProps } from '../IconTile';
 import { PostcardProps } from '../Postcard';
 import { ImageTidbitProps } from '../ImageTidbit';
 import loadStyles from './RowDynamicModulesImport';
-import Icon, { IconProps } from '../Icon';
+import { IconProps } from '../Icon';
+import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import styles from './Rows.module.css';
 
 export enum MaxSlideCount {
@@ -96,10 +96,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		className = '',
 		rowTitle,
 		rowHeading = 2,
-		rowLink: linkDetails = {
-			size: 'small',
-			variant: 'linkGray',
-		},
+		rowLink,
 		rowLinkEndIcon = {
 			name: 'chevron-right',
 			appearance: 'solid',
@@ -188,34 +185,14 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 				className={classes}
 				{...args}
 			>
-				{!!rowTitle && (
-					<div className={styles['row-heading']}>
-						<Text
-							className={`${styles['row-title']}`}
-							as={`h${rowHeading}`}
-							variant='displayXs'
-							weight='semibold'
-						>
-							{rowTitle}
-						</Text>
-						{!!linkDetails.to && (
-							<Link
-								{...linkDetails}
-								to={linkDetails.to}
-								size={linkDetails.size || 'small'}
-								variant={
-									linkDetails.variant || 'linkGray'
-								}
-							>
-								{buttonLabel}
-								{rowLinkEndIcon && (
-									<Icon {...rowLinkEndIcon} />
-								)}
-							</Link>
-						)}
-					</div>
-				)}
-
+				<CollectionHeader
+					title={rowTitle}
+					heading={rowHeading}
+					link={rowLink}
+					linkEndIcon={rowLinkEndIcon}
+					buttonName={buttonLabel}
+					separator={componentType === 'tidbit'}
+				/>
 				<Suspense fallback={<div />}>
 					<div className={rowWrapperClasses.join(' ')}>
 						{filteredData.map((datum: DataType) => (
