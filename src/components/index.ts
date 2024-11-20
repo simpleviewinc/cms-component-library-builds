@@ -268,6 +268,9 @@ export * from './Counter';
 export { default as GuestCounter } from './GuestCounter';
 export * from './GuestCounter';
 
+export { default as HighlightCard } from './HighlightCard';
+export * from './HighlightCard';
+
 export { default as Rows } from './Rows';
 export * from './Rows';
 
