@@ -35,7 +35,7 @@ export type TileProps = {
  * - `--tile-transition-override`: Adjusts the transition duration and timing-function of the title.
  */
 const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
-	{ data, heading = 2, className = '', ...otherProps },
+	{ data, heading = 2, className = '', style, ...otherProps },
 	ref,
 ) {
 	const classes = getClasses({
@@ -49,8 +49,14 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 				className={classes}
 				ref={ref}
 				style={
-					{ '--tile-title-wrap': `${className === 'wrap-title' ? 'break-word' : 'normal'}`,
+					{
+						'--tile-title-wrap': `${
+							className === 'wrap-title'
+								? 'break-word'
+								: 'normal'
+						}`,
 						'--tile-image-background': `url(${data.asset.thumbnail})`,
+						...style,
 					} as React.CSSProperties
 				}
 				{...otherProps}

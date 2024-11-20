@@ -74,6 +74,7 @@
 	color: var(--tile-title-color);
 	max-width: 100%;
 	overflow-wrap: var(--tile-title-wrap-override, var(--tile-title-wrap));
+	hyphens: var(--tile-title-hyphen-override, auto);
 }
 
 @media (hover: hover) {

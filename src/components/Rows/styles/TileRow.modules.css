@@ -1,0 +1,237 @@
+:where(.rows.tile) {
+  --rows-display: grid;
+  --rows-columns: repeat(3, 1fr);
+  --rows-rows: repeat(1, 1fr);
+  --rows-gap: 0.25rem;
+
+  --tile-font-size: var(--font-size-text-sm);
+  --tile-line-height: var(--font-lineheight-text-sm);
+  --tile-font-letterspacing: var(--font-letterspacing-text-sm);
+  --tile-font-weight: var(--font-weight-bold);
+  --tile-min-height-override: 80px;
+  --tile-title-wrap-override: var(--tile-row-title-wrap-override, var(--tile-row-title-wrap));
+  --tile-row-title-wrap: break-word;
+}
+
+:where(.rows.tile :global(.tile)) {
+  height: 100%;
+}
+
+:where(.rows.tile :global(.tile :is(h1, h2, h3, h4, h5, h6))) {
+  font-size: var(--tile-font-size);
+  line-height: var(--tile-line-height);
+  letter-spacing: var(--tile-font-letterspacing);
+  font-weight: var(--tile-font-weight);
+}
+
+/* 4 across */
+:where(.rows.tile.slide-count-4) {
+  --rows-columns: repeat(2, 1fr);
+  --rows-rows: repeat(2, 1fr);
+}
+
+/* 5 across */
+:where(.rows.tile.slide-count-5) {
+  --rows-columns: repeat(12, 1fr);
+  --rows-rows: repeat(2, 1fr);
+}
+
+:where(.rows.tile.slide-count-5 .row-wrapper > :nth-child(1)) {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-5 .row-wrapper > :nth-child(2)) {
+  grid-column: 5 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-5 .row-wrapper > :nth-child(3)) {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-5 .row-wrapper > :nth-child(4)) {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+}
+
+:where(.rows.tile.slide-count-5 .row-wrapper > :nth-child(5)) {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+}
+
+/* 6 across */
+:where(.rows.tile.slide-count-6) {
+  --rows-columns: repeat(3, 1fr);
+  --rows-rows: repeat(2, 1fr);
+}
+
+/* 7 across */
+:where(.rows.tile.slide-count-7) {
+  --rows-columns: repeat(12, 1fr);
+  --rows-rows: repeat(3, 1fr);
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(1)) {
+  grid-column: 1 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(2)) {
+  grid-column: 5 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(3)) {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(4)) {
+  grid-column: 1 / span 6;
+  grid-row: 2;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(5)) {
+  grid-column: 7 / span 6;
+  grid-row: 2;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(6)) {
+  grid-column: 1 / span 6;
+  grid-row: 3;
+}
+
+:where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(7)) {
+  grid-column: 7 / span 6;
+  grid-row: 3;
+}
+
+@container (min-width: 37.5em) {
+  :where(.rows.tile) {
+    --rows-gap: 0.5rem;
+    --tile-font-size: var(--font-size-text-lg);
+    --tile-line-height: var(--font-lineheight-text-lg);
+    --tile-font-letterspacing: var(--font-letterspacing-text-lg);
+    --tile-min-height-override: 103px;
+  }
+
+  /* 4 across */
+  :where(.rows.tile.slide-count-4) {
+    --rows-columns: repeat(4, 1fr);
+    --rows-rows: repeat(1, 1fr);
+  }
+
+  /* 5 across */
+  :where(.rows.tile.slide-count-5) {
+    --tile-font-size: var(--font-size-text-md);
+    --tile-line-height: var(--font-lineheight-text-md);
+    --tile-font-letterspacing: var(--font-letterspacing-text-md);
+    --rows-columns: repeat(5, 1fr);
+    --rows-rows: repeat(1, 1fr);
+  }
+
+  :where(.rows.tile.slide-count-5 .row-wrapper > *) {
+    grid-column: unset;
+    grid-row: unset;
+  }
+
+  /* 7 across */
+  :where(.rows.tile.slide-count-7) {
+    --rows-columns: repeat(12, 1fr);
+    --rows-rows: repeat(2, 1fr);
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(1)) {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(2)) {
+    grid-column: 4 / span 3;
+    grid-row: 1;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(3)) {
+    grid-column: 7 / span 3;
+    grid-row: 1;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(4)) {
+    grid-column: 10 / span 3;
+    grid-row: 1;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(5)) {
+    grid-column: 1 / span 4;
+    grid-row: 2;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(6)) {
+    grid-column: 5 / span 4;
+    grid-row: 2;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > :nth-child(7)) {
+    grid-column: 9 / span 4;
+    grid-row: 2;
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.rows.tile) {
+    --rows-gap: 0.5rem;
+    --tile-font-size: var(--font-size-display-md);
+    --tile-line-height: var(--font-lineheight-display-md);
+    --tile-font-letterspacing: var(--font-letterspacing-display-md);
+    --tile-font-weight: var(--font-weight-semibold);
+    --tile-min-height-override: 200px;
+  }
+
+  /* 4 across */
+  :where(.rows.tile.slide-count-4) {
+    --tile-font-size: var(--font-size-display-sm);
+    --tile-line-height: var(--font-lineheight-display-sm);
+    --tile-font-letterspacing: var(--font-letterspacing-display-sm);
+    --tile-min-height-override: 150px;
+  }
+
+  /* 5 across */
+  :where(.rows.tile.slide-count-5) {
+    --tile-font-size: var(--font-size-text-lg);
+    --tile-line-height: var(--font-lineheight-text-lg);
+    --tile-font-letterspacing: var(--font-letterspacing-text-lg);
+    --tile-font-weight: var(--font-weight-bold);
+    --tile-min-height-override: 103px;
+  }
+
+  /* 6 across */
+  :where(.rows.tile.slide-count-6) {
+    --rows-columns: repeat(6, 1fr);
+    --rows-rows: repeat(1, 1fr);
+    --tile-font-size: var(--font-size-text-lg);
+    --tile-line-height: var(--font-lineheight-text-lg);
+    --tile-font-letterspacing: var(--font-letterspacing-text-lg);
+    --tile-font-weight: var(--font-weight-bold);
+    --tile-min-height-override: 103px;
+  }
+  
+  /* 7 across */
+  :where(.rows.tile.slide-count-7) {
+    --rows-gap: 0.75rem;
+    --rows-columns: repeat(7, 1fr);
+    --rows-rows: repeat(1, 1fr);
+
+    --tile-font-size: var(--font-size-text-lg);
+    --tile-line-height: var(--font-lineheight-text-lg);
+    --tile-font-letterspacing: var(--font-letterspacing-text-lg);
+    --tile-font-weight: var(--font-weight-bold);
+    --tile-min-height-override: 103px;
+  }
+
+  :where(.rows.tile.slide-count-7 .row-wrapper > *) {
+    grid-column: unset;
+    grid-row: unset;
+  }
+}
