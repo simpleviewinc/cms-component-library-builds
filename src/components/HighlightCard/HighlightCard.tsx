@@ -4,16 +4,16 @@ import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './HighlightCard.module.css';
 import { DataType } from '../../types/data-types';
-import Link, { LinkProps } from '../Link';
-import Icon, { IconProps } from '../Icon';
-import { Text } from '../Text';
+import { LinkProps } from '../Link';
+import { IconProps } from '../Icon';
 import HighlightCardSlide from './HighlightCardSlide/HighlightCardSlide';
+import CollectionHeader from '../CollectionHeader/CollectionHeader';
 
 export type HighlightCardProps = {
 	/**
 	 * The data array to render
 	 */
-	dataArray: DataType[];
+	dataArray?: DataType[];
 	/**
 	 * The title for the heading area
 	 */
@@ -55,14 +55,11 @@ export type HighlightCardProps = {
 const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 	function HighlightCard(
 		{
-			dataArray: dataArrayArg,
+			dataArray: dataArrayArg = [],
 			rowTitle,
 			rowHeading = 2,
 			heading = 3,
-			rowLink: linkDetails = {
-				size: 'small',
-				variant: 'linkGray',
-			},
+			rowLink,
 			rowLinkEndIcon = {
 				name: 'chevron-right',
 				appearance: 'solid',
@@ -122,34 +119,13 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 					className={classes}
 					{...otherProps}
 				>
-					{!!rowTitle && (
-						<div className={styles['row-heading']}>
-							<Text
-								className={`${styles['row-title']}`}
-								as={`h${rowHeading}`}
-								variant='displayXs'
-								weight='semibold'
-							>
-								{rowTitle}
-							</Text>
-							{!!linkDetails.to && (
-								<Link
-									{...linkDetails}
-									to={linkDetails.to}
-									size={linkDetails.size || 'small'}
-									variant={
-										linkDetails.variant ||
-										'linkGray'
-									}
-								>
-									{buttonLabel}
-									{rowLinkEndIcon && (
-										<Icon {...rowLinkEndIcon} />
-									)}
-								</Link>
-							)}
-						</div>
-					)}
+					<CollectionHeader
+						title={rowTitle}
+						heading={rowHeading}
+						link={rowLink}
+						linkEndIcon={rowLinkEndIcon}
+						buttonName={buttonLabel}
+					/>
 					<div
 						className={`row-wrapper ${styles['row-wrapper']} container wrapper ${styles['container-wrapper']}`}
 					>
