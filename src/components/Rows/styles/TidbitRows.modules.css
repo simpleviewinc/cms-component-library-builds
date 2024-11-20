@@ -1,0 +1,41 @@
+:where(.rows.tidbit) {
+	--rows-display: flex;
+	--rows-direction: column;
+	--rows-gap: 1.25rem;
+}
+
+@container (min-width: 37.5em) {
+	:where(.rows.tidbit) {
+		--rows-display: grid;
+		--rows-gap: 1.25rem;
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
+
+	:where(.rows.tidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+		--line-clamp-max-line-override: 3;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.rows.tidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
+
+	:where(.rows.tidbit.slide-count-3) :global(.tidbit .tidbit-title) {
+		font-size: var(--font-size-text-xl);
+		line-height: var(--font-lineheight-text-xl);
+	}
+
+	:where(.rows.tidbit.slide-count-3) :global(.tidbit .tidbit-description) {
+		font-size: var(--font-size-body-md);
+		line-height: var(--font-lineheight-body-md);
+	}
+
+	:where(.rows.tidbit.slide-count-4) {
+		--rows-columns: repeat(4, 1fr);
+		--line-clamp-max-line-override: 3;
+	}
+}
