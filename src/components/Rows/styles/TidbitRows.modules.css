@@ -15,7 +15,6 @@
 
 	:where(.rows.tidbit.slide-count-3) {
 		--rows-columns: repeat(3, 1fr);
-		--line-clamp-max-line-override: 3;
 	}
 }
 
@@ -24,18 +23,21 @@
 		--rows-columns: repeat(3, 1fr);
 	}
 
-	:where(.rows.tidbit.slide-count-3) :global(.tidbit .tidbit-title) {
-		font-size: var(--font-size-text-xl);
-		line-height: var(--font-lineheight-text-xl);
-	}
-
-	:where(.rows.tidbit.slide-count-3) :global(.tidbit .tidbit-description) {
-		font-size: var(--font-size-body-md);
-		line-height: var(--font-lineheight-body-md);
-	}
-
 	:where(.rows.tidbit.slide-count-4) {
 		--rows-columns: repeat(4, 1fr);
+	}
+
+	:where(.rows.tidbit:not(.slide-count-4)) {
 		--line-clamp-max-line-override: 3;
+		--tidbit-title-font-size-override: var(--font-size-text-xl);
+		--tidbit-title-lineheight-override: var(
+			--font-lineheight-text-xl
+		);
+		--tidbit-description-font-size-override: var(
+			--font-size-body-md
+		);
+		--tidbit-description-lineheight-override: var(
+			--font-lineheight-body-md
+		);
 	}
 }
