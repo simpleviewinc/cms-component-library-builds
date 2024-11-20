@@ -21,7 +21,8 @@ describe('Tile', () => {
 			`.${styles.image}`,
 		) as HTMLDivElement;
 
-		const gradient = 'linear-gradient(180deg,rgba(12, 17, 29, 0) 0%,rgba(12, 17, 29, 0.55) 100%))';
+		const gradient =
+			'linear-gradient(180deg,rgba(12, 17, 29, 0) 0%,rgba(12, 17, 29, 0.55) 100%))';
 
 		expect(imageElement).toHaveStyle(`background-image:
 			${gradient}, url("${slide.asset.thumbnail}")`);
