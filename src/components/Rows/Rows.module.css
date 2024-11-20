@@ -39,6 +39,12 @@
 	font-weight: var(--font-weight-semibold);
 }
 
+:where(.rows.tidbit .row-heading) {
+	padding-block-end: 0.75rem;
+	margin-block-end: 0.75rem;
+	border-bottom: 1px solid var(--gray-200);
+}
+
 :where(.rows .row-wrapper) {
 	display: var(--rows-display-override, var(--rows-display));
 	gap: var(--rows-gap-override, var(--rows-gap));
@@ -72,6 +78,11 @@
 
 	:where(.rows .row-heading) {
 		margin-block-end: var(--space-4);
+	}
+
+	:where(.rows.tidbit .row-heading) {
+		padding-block-end: 1rem;
+		margin-block-end: 1rem;
 	}
 
 	:where(.rows .row-heading :is(h1, h2, h3, h4, h5, h6)) {
