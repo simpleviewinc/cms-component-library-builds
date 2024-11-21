@@ -10,7 +10,7 @@
 	container-type: inline-size;
 }
 
-:where(.banner.fullwidth) {
+:where(.banner.full-width) {
 	max-width: 100%;
 }
 
@@ -92,6 +92,11 @@
 	inset: 0 var(--banner-padding-inline-override, var(--page-margin));
 	z-index: var(--layer-3);
 	content: '';
+}
+
+:where(.banner.full-width a.title-wraplink)::before,
+:where(.banner.full-width .banner-link-btn)::before {
+	inset: 0 var(--banner-padding-inline-override, 0);
 }
 
 :where(.banner .banner-link-btn span) {
