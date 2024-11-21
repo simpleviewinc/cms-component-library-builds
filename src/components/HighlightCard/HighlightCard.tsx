@@ -3,17 +3,17 @@ import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './HighlightCard.module.css';
-import { DataType } from '../../types/data-types';
 import { LinkProps } from '../Link';
 import { IconProps } from '../Icon';
 import HighlightCardSlide from './HighlightCardSlide/HighlightCardSlide';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
+import { CollectionsType } from '../../types/collections/CollectionsType';
 
 export type HighlightCardProps = {
 	/**
 	 * The data array to render
 	 */
-	dataArray?: DataType[];
+	dataArray?: CollectionsType[];
 	/**
 	 * The title for the heading area
 	 */
@@ -127,21 +127,21 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 						buttonName={buttonLabel}
 					/>
 					<div
-						className={`row-wrapper ${styles['row-wrapper']} container wrapper ${styles['container-wrapper']}`}
+						className={`row-wrapper ${styles['row-wrapper']} container-wrapper ${styles['container-wrapper']}`}
 					>
 						{dataArray.map((slide) => (
 							<HighlightCardSlide
-								key={`${id}-${slide.type}-${slide.recid}`}
-								title={slide.title}
-								description={slide.description}
-								date={slide.date}
-								assetSource={slide.assetSource}
-								assetFormat={slide.assetFormat}
-								assetAltText={slide.assetAltText}
-								aspectRatio={slide.aspectRatio}
-								buttonText={slide.buttonText}
-								url={slide.url}
-								heading={heading}
+								key={`${id}-${slide.title}`}
+								title={slide.title || ''}
+								// description={slide?.description}
+								// date={slide?.date}
+								// assetSource={slide?.assetSource}
+								// assetFormat={slide?.assetFormat}
+								// assetAltText={slide?.assetAltText}
+								// aspectRatio={slide?.aspectRatio}
+								// buttonText={slide?.buttonText}
+								// url={slide?.url}
+								// heading={heading}
 							/>
 						))}
 					</div>
