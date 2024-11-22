@@ -12,7 +12,9 @@ export default {
 	component: CoverBanner,
 } as Meta<typeof CoverBanner>;
 
-const Template: StoryFn<typeof CoverBanner> = (args: CoverBannerProps) => {
+const Template: StoryFn<typeof CoverBanner> = (
+	args: CoverBannerProps,
+) => {
 	return (
 		<div style={{ marginTop: '1rem' }}>
 			<CoverBanner {...args} />

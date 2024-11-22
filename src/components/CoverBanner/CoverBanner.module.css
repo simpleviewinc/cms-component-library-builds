@@ -30,7 +30,10 @@
 	grid-row: var(--grid-row-content, 1);
 	grid-column: var(--grid-column-content, 1);
 	z-index: var(--layer-3);
-	background-color: var(--background-color-content, var(--base-white));
+	background-color: var(
+		--background-color-content,
+		var(--base-white)
+	);
 	margin-inline: var(--margin-inline-content, 20px);
 	border-radius: var(--border-radius-content, 1rem 1rem 0 0);
 	padding: var(--padding-content, 24px);
@@ -72,7 +75,7 @@
 	);
 }
 
-:where(.cover-banner.with-date .date-wrapper){
+:where(.cover-banner.with-date .date-wrapper) {
 	position: relative;
 	margin-bottom: var(--margin-bottom-description, 1rem);
 	z-index: var(--layer-2);
@@ -125,9 +128,9 @@
 			--line-clamp-banner-override,
 			4
 		);
-			gap: var(--gap-banner, 0);
-			grid-template-columns: var(--grid-template-columns-banner, 1fr);
-			grid-template-rows: var(--grid-template-rows-banner, 1fr);
+		gap: var(--gap-banner, 0);
+		grid-template-columns: var(--grid-template-columns-banner, 1fr);
+		grid-template-rows: var(--grid-template-rows-banner, 1fr);
 	}
 
 	:where(.cover-banner .image-wrapper) {
@@ -218,7 +221,9 @@
 		);
 	}
 
-	:where(.cover-banner.with-date .date-wrapper :global(.date-sticker)) {
+	:where(
+			.cover-banner.with-date .date-wrapper :global(.date-sticker)
+		) {
 		--date-sticker-inline-size-override: 75px;
 		--date-sticker-block-size-override: 75px;
 		--date-sticker-month-font-size-override: var(
