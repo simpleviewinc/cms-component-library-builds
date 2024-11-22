@@ -4,6 +4,14 @@ import HighlightCard, {
 	type HighlightCardProps,
 } from './HighlightCard';
 import lodgingCollectionTestData from '../../utils/test-data/collections/LodgingCollectionTestData';
+import eventCollectionTestData from '../../utils/test-data/collections/EventCollectionTestData';
+import offerCollectionTestData from '../../utils/test-data/collections/OfferCollectionTestData';
+import attractionCollectionTestData from '../../utils/test-data/collections/AttractionCollectionTestData';
+import blogCollectionTestData from '../../utils/test-data/collections/BlogCollectionTestData';
+import bookDirectCollectionTestData from '../../utils/test-data/collections/BookDirectCollectionTestData';
+import { mediaGalleryAlbumCollectionTestData } from '../../utils/test-data/collections/MediaGalleryCollectionTestData';
+import navCollectionTestData from '../../utils/test-data/collections/NavigationCollectionTestData';
+import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
 
 export default {
 	title: 'Widgets/Highlight Card',
@@ -13,12 +21,24 @@ export default {
 const Template: StoryFn<typeof HighlightCard> = (
 	args: HighlightCardProps,
 ) => {
-	return <HighlightCard {...args} />;
+	return (
+		<div
+			style={{
+				paddingBlockStart: '1rem',
+				paddingBlockEnd: '3rem',
+			}}
+		>
+			<HighlightCard {...args} />
+		</div>
+	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	headingTitle: 'Lodging',
+	heading: 2,
+	slideHeading: 3,
+	fullwidth: false,
+	headingTitle: 'Four Slides',
 	headingButtonText: 'View All',
 	headingLink: {
 		to: {
@@ -32,5 +52,67 @@ Default.args = {
 		iconSize: 'sm',
 	},
 	buttonText: 'Read More',
-	dataArray: lodgingCollectionTestData.slice(0, 2),
+	dataArray: [
+		attractionCollectionTestData[0],
+		blogCollectionTestData[0],
+		bookDirectCollectionTestData[0],
+		eventCollectionTestData[0],
+	],
+};
+Default.parameters = {
+	layout: 'fullscreen',
+};
+
+export const ThreeSlides = Template.bind({});
+ThreeSlides.args = {
+	heading: 2,
+	slideHeading: 3,
+	fullwidth: false,
+	headingTitle: 'Three Slides',
+	headingButtonText: 'View All',
+	headingLink: {
+		to: {
+			url: 'https://www.simpleviewinc.com',
+			target: '_blank',
+		},
+	},
+	headingLinkEndIcon: {
+		name: 'chevron-right',
+		appearance: 'solid',
+		iconSize: 'sm',
+	},
+	buttonText: 'Read More',
+	dataArray: [
+		lodgingCollectionTestData[0],
+		mediaGalleryAlbumCollectionTestData[0],
+		navCollectionTestData[0],
+	],
+};
+ThreeSlides.parameters = {
+	layout: 'fullscreen',
+};
+
+export const TwoSlides = Template.bind({});
+TwoSlides.args = {
+	heading: 2,
+	slideHeading: 3,
+	fullwidth: false,
+	headingTitle: 'Two Slides',
+	headingButtonText: 'View All',
+	headingLink: {
+		to: {
+			url: 'https://www.simpleviewinc.com',
+			target: '_blank',
+		},
+	},
+	headingLinkEndIcon: {
+		name: 'chevron-right',
+		appearance: 'solid',
+		iconSize: 'sm',
+	},
+	buttonText: 'Read More',
+	dataArray: [offerCollectionTestData[0], trailCollectionTestData[0]],
+};
+TwoSlides.parameters = {
+	layout: 'fullscreen',
 };

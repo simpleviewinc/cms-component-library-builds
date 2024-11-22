@@ -143,7 +143,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 			},
 			headingButtonText = 'View All',
 			className = '',
-			fullwidth,
+			fullwidth = false,
 			buttonText = 'Read More',
 			...otherProps
 		},
@@ -204,7 +204,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 						buttonName={headingButtonText}
 					/>
 					<div
-						className={`row-wrapper ${styles['row-wrapper']} container-wrapper ${styles['container-wrapper']}`}
+						className={`container-wrapper ${styles['container-wrapper']}`}
 					>
 						{dataArray.map((slide) => {
 							const {
@@ -218,18 +218,22 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 							} = mapSlideData(slide);
 
 							return (
-								<HighlightCardSlide
-									key={`${id}-${slide.title}`}
-									title={title}
-									description={description}
-									date={displayDate}
-									assetSource={assetSource}
-									assetFormat={assetFormat}
-									assetAltText={assetAltText}
-									url={url}
-									buttonText={buttonText}
-									heading={slideHeading}
-								/>
+								<div
+									key={`${id}-${slide.title}-${url}`}
+									className={`container-root ${styles['container-root']}`}
+								>
+									<HighlightCardSlide
+										title={title}
+										description={description}
+										date={displayDate}
+										assetSource={assetSource}
+										assetFormat={assetFormat}
+										assetAltText={assetAltText}
+										url={url}
+										buttonText={buttonText}
+										heading={slideHeading}
+									/>
+								</div>
 							);
 						})}
 					</div>
