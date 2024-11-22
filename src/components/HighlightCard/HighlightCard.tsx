@@ -72,13 +72,13 @@ function mapSlideData(item: CollectionsType): {
 
 	let slideId = '';
 	// @ts-expect-error Not all collection types have _id
-	if (slide._id) {
+	if (item._id) {
 		// @ts-expect-error Not all collection types have _id
-		slideId = slide._id;
+		slideId = item._id;
 		// @ts-expect-error Not all collection types have recid
-	} else if (slide.recid) {
+	} else if (item.recid) {
 		// @ts-expect-error Not all collection types have recid
-		slideId = slide.recid;
+		slideId = item.recid;
 	} else {
 		slideId = `${item.title}-${item.link?.url || description}`;
 	}
