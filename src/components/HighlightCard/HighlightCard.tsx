@@ -18,6 +18,7 @@ function mapSlideData(item: CollectionsType): {
 	assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif';
 	assetAltText: string;
 	url?: string;
+	slideId: string;
 } {
 	let displayDate: string | undefined;
 	if ('nextDate' in item && item.nextDate) {
@@ -69,6 +70,19 @@ function mapSlideData(item: CollectionsType): {
 		description = item.description;
 	}
 
+	let slideId = '';
+	// @ts-expect-error Not all collection types have _id
+	if (slide._id) {
+		// @ts-expect-error Not all collection types have _id
+		slideId = slide._id;
+		// @ts-expect-error Not all collection types have recid
+	} else if (slide.recid) {
+		// @ts-expect-error Not all collection types have recid
+		slideId = slide.recid;
+	} else {
+		slideId = `${item.title}-${item.link?.url || description}`;
+	}
+
 	return {
 		title: item.title || '',
 		altText,
@@ -78,6 +92,7 @@ function mapSlideData(item: CollectionsType): {
 		assetFormat,
 		assetAltText: altText,
 		url: item.link?.url,
+		slideId,
 	};
 }
 
@@ -215,11 +230,13 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 								assetAltText,
 								assetFormat,
 								url,
+								slideId,
 							} = mapSlideData(slide);
 
 							return (
 								<div
-									key={`${id}-${slide.title}-${url}`}
+									key={`${id}-${slideId}`}
+									id={`${id}-${slideId}`}
 									className={`container-root ${styles['container-root']}`}
 								>
 									<HighlightCardSlide
