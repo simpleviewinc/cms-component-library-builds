@@ -9,6 +9,78 @@ import HighlightCardSlide from './HighlightCardSlide/HighlightCardSlide';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import { CollectionsType } from '../../types/collections/CollectionsType';
 
+function mapSlideData(item: CollectionsType): {
+	title: string;
+	altText: string;
+	description: string;
+	displayDate: string | undefined;
+	assetSource: string;
+	assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif';
+	assetAltText: string;
+	url?: string;
+} {
+	let displayDate: string | undefined;
+	if ('nextDate' in item && item.nextDate) {
+		displayDate = item.nextDate;
+	} else if ('startDate' in item && item.startDate) {
+		displayDate = item.startDate;
+	} else if ('endDate' in item && item.endDate) {
+		displayDate = item.endDate;
+	}
+
+	let assetSource = '';
+	let assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif' = 'jpg';
+	let altText = '';
+	let description = '';
+
+	if (item && 'asset' in item) {
+		if (
+			item.asset &&
+			'alt_text' in item.asset &&
+			item.asset.alt_text
+		) {
+			altText = item.asset.alt_text;
+		} else if (
+			item.asset &&
+			'title' in item.asset &&
+			item.asset.title
+		) {
+			altText = item.asset.title;
+		}
+		if (
+			item.asset &&
+			'resource_raw' in item.asset &&
+			item.asset.resource_raw?.url
+		) {
+			assetSource = item.asset?.resource_raw.url;
+		} else if (
+			item.asset &&
+			'resource' in item.asset &&
+			item.asset.resource?.raw?.public_id
+		) {
+			assetSource = item.asset?.resource.raw.public_id;
+			assetFormat = item.asset.resource.raw.format ?? 'jpg';
+		}
+	} else {
+		assetSource = '';
+	}
+
+	if ('description' in item && item.description) {
+		description = item.description;
+	}
+
+	return {
+		title: item.title || '',
+		altText,
+		description,
+		displayDate,
+		assetSource,
+		assetFormat,
+		assetAltText: altText,
+		url: item.link?.url,
+	};
+}
+
 export type HighlightCardProps = {
 	/**
 	 * The data array to render
@@ -17,31 +89,35 @@ export type HighlightCardProps = {
 	/**
 	 * The title for the heading area
 	 */
-	rowTitle?: string;
+	headingTitle?: string;
 	/**
 	 * The view all button name for the heding area
 	 */
-	rowButtonName?: string;
+	headingButtonText?: string;
 	/**
 	 * The link props for the view all button
 	 */
-	rowLink?: LinkProps;
+	headingLink?: LinkProps;
 	/**
 	 * The end icon for the view all button
 	 */
-	rowLinkEndIcon?: IconProps;
+	headingLinkEndIcon?: IconProps;
 	/**
-	 * The heading of the row component
-	 */
-	rowHeading?: HeadingType;
-	/**
-	 * The heading of the slides
+	 * The heading tag level for the heading title
 	 */
 	heading?: HeadingType;
+	/**
+	 * The heading tag level for the slide title
+	 */
+	slideHeading?: HeadingType;
 	/**
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
+	/**
+	 * The text of the read more button
+	 */
+	buttonText?: string;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -56,18 +132,19 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 	function HighlightCard(
 		{
 			dataArray: dataArrayArg = [],
-			rowTitle,
-			rowHeading = 2,
-			heading = 3,
-			rowLink,
-			rowLinkEndIcon = {
+			headingTitle,
+			heading = 2,
+			slideHeading = 3,
+			headingLink,
+			headingLinkEndIcon = {
 				name: 'chevron-right',
 				appearance: 'solid',
 				iconSize: 'sm',
 			},
-			rowButtonName: buttonLabel = 'View All',
+			headingButtonText = 'View All',
 			className = '',
 			fullwidth,
+			buttonText = 'Read More',
 			...otherProps
 		},
 		ref,
@@ -120,30 +197,41 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 					{...otherProps}
 				>
 					<CollectionHeader
-						title={rowTitle}
-						heading={rowHeading}
-						link={rowLink}
-						linkEndIcon={rowLinkEndIcon}
-						buttonName={buttonLabel}
+						title={headingTitle}
+						heading={heading}
+						link={headingLink}
+						linkEndIcon={headingLinkEndIcon}
+						buttonName={headingButtonText}
 					/>
 					<div
 						className={`row-wrapper ${styles['row-wrapper']} container-wrapper ${styles['container-wrapper']}`}
 					>
-						{dataArray.map((slide) => (
-							<HighlightCardSlide
-								key={`${id}-${slide.title}`}
-								title={slide.title || ''}
-								// description={slide?.description}
-								// date={slide?.date}
-								// assetSource={slide?.assetSource}
-								// assetFormat={slide?.assetFormat}
-								// assetAltText={slide?.assetAltText}
-								// aspectRatio={slide?.aspectRatio}
-								// buttonText={slide?.buttonText}
-								// url={slide?.url}
-								// heading={heading}
-							/>
-						))}
+						{dataArray.map((slide) => {
+							const {
+								title,
+								description,
+								displayDate,
+								assetSource,
+								assetAltText,
+								assetFormat,
+								url,
+							} = mapSlideData(slide);
+
+							return (
+								<HighlightCardSlide
+									key={`${id}-${slide.title}`}
+									title={title}
+									description={description}
+									date={displayDate}
+									assetSource={assetSource}
+									assetFormat={assetFormat}
+									assetAltText={assetAltText}
+									url={url}
+									buttonText={buttonText}
+									heading={slideHeading}
+								/>
+							);
+						})}
 					</div>
 				</div>
 			</ErrorBoundary>
