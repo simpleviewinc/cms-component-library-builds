@@ -4,6 +4,7 @@ import AlternatingBanner, {
 	AlternatingBannerProps,
 } from './AlternatingBanner';
 import lodgingCollectionTestData from '../../utils/test-data/collections/LodgingCollectionTestData';
+import tourCollectionTestData from '../../utils/test-data/collections/TourCollectionTestData';
 import eventCollectionTestData from '../../utils/test-data/collections/EventCollectionTestData';
 import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
 import blogCollectionTestData from '../../utils/test-data/collections/BlogCollectionTestData';
@@ -59,7 +60,7 @@ Default.args = {
 			buttonText: 'CTA Blog Button',
 		},
 		{
-			data: lodgingCollectionTestData[0],
+			data: tourCollectionTestData[0],
 		},
 	],
 	title: 'Alternating Banner',

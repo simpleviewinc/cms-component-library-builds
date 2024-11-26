@@ -28,7 +28,7 @@
 }
 
 :where(.alternating-banner .alternating-banner-heading a) {
-	max-width: fit-content;
+	width: fit-content;
 	margin-block-start: 0;
 }
 
