@@ -45,7 +45,7 @@
 }
 
 @media (min-width: 62.5em) {
-	:where(.highlight-card .container-wrapper) {
+	:where(.highlight-card:not(.slide-count-4) .container-wrapper) {
 		column-gap: 2.5rem;
 	}
 
