@@ -24,7 +24,11 @@ export default {
 const Template: StoryFn<typeof ComboNavbar> = (
 	args: ComboNavbarProps,
 ) => {
-	return <ComboNavbar {...args} />;
+	return (
+		<div style={{ containerType: 'inline-size' }}>
+			<ComboNavbar {...args} />
+		</div>
+	);
 };
 
 const CTAChildren = () => {

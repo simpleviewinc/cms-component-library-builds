@@ -24,7 +24,11 @@ export default {
 const Template: StoryFn<typeof CascadingNavbar> = (
 	args: CascadingNavbarProps,
 ) => {
-	return <CascadingNavbar {...args} />;
+	return (
+		<div style={{ containerType: 'inline-size' }}>
+			<CascadingNavbar {...args} />
+		</div>
+	);
 };
 
 const CTAChildren = () => {
