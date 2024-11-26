@@ -51,7 +51,7 @@ Default.args = {
 		appearance: 'solid',
 		iconSize: 'sm',
 	},
-	buttonText: 'Read More',
+	defaultButtonText: 'Read More',
 	dataArray: [
 		{
 			data: attractionCollectionTestData[0],
@@ -91,7 +91,7 @@ ThreeSlides.args = {
 		appearance: 'solid',
 		iconSize: 'sm',
 	},
-	buttonText: 'Read More',
+	defaultButtonText: 'Read More',
 	dataArray: [
 		{
 			data: lodgingCollectionTestData[0],
@@ -126,7 +126,7 @@ TwoSlides.args = {
 		appearance: 'solid',
 		iconSize: 'sm',
 	},
-	buttonText: 'Read More',
+	defaultButtonText: 'Read More',
 	dataArray: [
 		{
 			data: offerCollectionTestData[0],

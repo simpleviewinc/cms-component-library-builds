@@ -134,9 +134,9 @@ export type HighlightCardProps = {
 	 */
 	fullwidth?: boolean;
 	/**
-	 * The text of the read more button
+	 * The text of the read more button if not provided at the slide level
 	 */
-	buttonText?: string;
+	defaultButtonText?: string;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -163,7 +163,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 			headingButtonText = 'View All',
 			className = '',
 			fullwidth = false,
-			buttonText = 'Read More',
+			defaultButtonText = 'Read More',
 			...otherProps
 		},
 		ref,
@@ -253,7 +253,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 										url={url}
 										buttonText={
 											slide.buttonText ||
-											buttonText
+											defaultButtonText
 										}
 										heading={
 											slide.heading ||
