@@ -100,7 +100,11 @@ export type HighlightCardProps = {
 	/**
 	 * The data array to render
 	 */
-	dataArray?: CollectionsType[];
+	dataArray?: {
+		data: CollectionsType;
+		buttonText?: string;
+		heading?: HeadingType;
+	}[];
 	/**
 	 * The title for the heading area
 	 */
@@ -231,7 +235,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 								assetFormat,
 								url,
 								slideId,
-							} = mapSlideData(slide);
+							} = mapSlideData(slide.data);
 
 							return (
 								<div
@@ -247,8 +251,14 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 										assetFormat={assetFormat}
 										assetAltText={assetAltText}
 										url={url}
-										buttonText={buttonText}
-										heading={slideHeading}
+										buttonText={
+											slide.buttonText ||
+											buttonText
+										}
+										heading={
+											slide.heading ||
+											slideHeading
+										}
 									/>
 								</div>
 							);

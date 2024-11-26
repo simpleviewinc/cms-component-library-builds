@@ -19,7 +19,11 @@ describe('HighlightCard', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				dataArray={lodgingCollectionTestData.slice(0, 4)}
+				dataArray={lodgingCollectionTestData
+					.slice(0, 4)
+					.map((item) => ({
+						data: item,
+					}))}
 			/>,
 		);
 
@@ -37,7 +41,11 @@ describe('HighlightCard', () => {
 	it('should not render less than 2 slides', () => {
 		render(
 			<HighlightCard
-				dataArray={lodgingCollectionTestData.slice(0, 1)}
+				dataArray={lodgingCollectionTestData
+					.slice(0, 1)
+					.map((item) => ({
+						data: item,
+					}))}
 			/>,
 		);
 
@@ -50,7 +58,9 @@ describe('HighlightCard', () => {
 		render(
 			<HighlightCard
 				slideHeading={6}
-				dataArray={lodgingCollectionTestData}
+				dataArray={lodgingCollectionTestData.map((item) => ({
+					data: item,
+				}))}
 			/>,
 		);
 
@@ -68,7 +78,11 @@ describe('HighlightCard', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				dataArray={lodgingCollectionTestData.slice(0, 4)}
+				dataArray={lodgingCollectionTestData
+					.slice(0, 4)
+					.map((item) => ({
+						data: item,
+					}))}
 			/>,
 		);
 		const results = await axe(container);

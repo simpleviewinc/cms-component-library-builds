@@ -53,10 +53,20 @@ Default.args = {
 	},
 	buttonText: 'Read More',
 	dataArray: [
-		attractionCollectionTestData[0],
-		blogCollectionTestData[0],
-		bookDirectCollectionTestData[0],
-		eventCollectionTestData[0],
+		{
+			data: attractionCollectionTestData[0],
+			buttonText: 'Custom Text',
+			heading: 6,
+		},
+		{
+			data: blogCollectionTestData[0],
+		},
+		{
+			data: bookDirectCollectionTestData[0],
+		},
+		{
+			data: eventCollectionTestData[0],
+		},
 	],
 };
 Default.parameters = {
@@ -83,9 +93,15 @@ ThreeSlides.args = {
 	},
 	buttonText: 'Read More',
 	dataArray: [
-		lodgingCollectionTestData[0],
-		mediaGalleryAlbumCollectionTestData[0],
-		navCollectionTestData[0],
+		{
+			data: lodgingCollectionTestData[0],
+		},
+		{
+			data: mediaGalleryAlbumCollectionTestData[0],
+		},
+		{
+			data: navCollectionTestData[0],
+		},
 	],
 };
 ThreeSlides.parameters = {
@@ -111,7 +127,14 @@ TwoSlides.args = {
 		iconSize: 'sm',
 	},
 	buttonText: 'Read More',
-	dataArray: [offerCollectionTestData[0], trailCollectionTestData[0]],
+	dataArray: [
+		{
+			data: offerCollectionTestData[0],
+		},
+		{
+			data: trailCollectionTestData[0],
+		},
+	],
 };
 TwoSlides.parameters = {
 	layout: 'fullscreen',
