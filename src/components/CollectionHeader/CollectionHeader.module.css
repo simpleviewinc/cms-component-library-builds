@@ -31,6 +31,11 @@
 	margin-block-start: 6px;
 	flex-shrink: 0;
 	font-weight: var(--font-weight-semibold);
+	max-width: var(--collection-header-link-max-width, 20%);
+}
+
+:where(.collection-header :global(.link .icon)) {
+	flex-shrink: 0;
 }
 
 :where(.collection-header.with-separator) {
