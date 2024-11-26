@@ -34,6 +34,9 @@ export * from './ButtonWidget';
 export { default as Card } from './Card';
 export * from './Card';
 
+export { default as CascadingNavbar } from './CascadingNavbar';
+export * from './CascadingNavbar';
+
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 
@@ -42,6 +45,9 @@ export * from './CascadingNavigation';
 
 export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
+
+export { default as ComboNavbar } from './ComboNavbar';
+export * from './ComboNavbar';
 
 export { default as ComboNavigation } from './ComboNavigation';
 export * from './ComboNavigation';
@@ -164,9 +170,6 @@ export * from './MobileNavigation';
 
 export { default as NavCallsToAction } from './NavCallsToAction';
 export * from './NavCallsToAction';
-
-export { default as Navigation } from './Navigation';
-export * from './Navigation';
 
 export { default as NavItem } from './NavItem';
 export * from './NavItem';

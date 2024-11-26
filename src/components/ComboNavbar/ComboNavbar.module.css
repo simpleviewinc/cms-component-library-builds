@@ -1,3 +1,19 @@
+:where(.navbar) {
+	display: flex;
+	container-type: inline-size;
+}
+
+:where(.navbar nav) {
+	display: flex;
+	flex-grow: 1;
+}
+
+:where(.navbar .nav-wrapper) {
+	display: flex;
+	flex-direction: column-reverse;
+	flex-grow: 1;
+}
+
 :where(.combo-navbar) {
 	width: 100%;
 	inline-size: 100%;
@@ -71,9 +87,6 @@
 
 :where(.combo-navbar .mobile-tablet .mobile-logo) {
 	display: flex;
-}
-
-:where(.combo-navbar .mobile-logo :global(.link)) {
 	--logo-margin-inline-override: 24px;
 	--logo-margin-block-override: 28.345px;
 }
@@ -341,9 +354,6 @@
 		display: flex;
 		align-items: center;
 		max-width: var(--logo-max-width, 200px);
-	}
-
-	:where(.combo-navbar .desktop .logo :global(.link)) {
 		--logo-margin-inline-override: 40px;
 		--logo-margin-block-override: 38.555px;
 	}
@@ -443,9 +453,6 @@
 
 	:where(.combo-navbar .desktop .logo) {
 		max-width: var(--logo-max-width, unset);
-	}
-
-	:where(.combo-navbar .desktop .logo :global(.link)) {
 		--logo-margin-inline-override: 40px;
 		--logo-margin-block-override: 36.345px;
 	}

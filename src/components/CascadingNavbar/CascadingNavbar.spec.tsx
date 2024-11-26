@@ -2,8 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { NavigationVariants } from './navigation-types';
-import Navigation from './Navigation';
+import CascadingNavbar from './CascadingNavbar';
 import Link from '../Link';
 import { ImageProps } from '../Image';
 import {
@@ -13,10 +12,6 @@ import {
 import { NavListType } from '../../types/navigation/NavigationType';
 
 expect.extend(toHaveNoViolations);
-
-jest.mock('./variants/CascadingNavbar', () =>
-	jest.requireActual('./variants/CascadingNavbar'),
-);
 
 const logoUrl: ImageProps = {
 	id: 'logo',
@@ -59,16 +54,11 @@ describe('Navigation', () => {
 
 	it('renders a Cascading Navigation component via lazy loading', async () => {
 		render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				headerAttributesExtra={
-					{
-						'data-testid': 'cascading',
-					} as React.HTMLAttributes<HTMLDivElement>
-				}
+				data-testid='cascading'
 			/>,
 		);
 		const nav = await screen.findByTestId('cascading');
@@ -77,16 +67,11 @@ describe('Navigation', () => {
 
 	it('renders the logo component', async () => {
 		render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				headerAttributesExtra={
-					{
-						'data-testid': 'cascading',
-					} as React.HTMLAttributes<HTMLDivElement>
-				}
+				data-testid='cascading'
 			/>,
 		);
 		const navLogoImgs = await screen.findAllByAltText(
@@ -102,17 +87,12 @@ describe('Navigation', () => {
 
 	it('renders children correctly', async () => {
 		render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
 				headerWidgetsDesktop={childrenComponents}
-				headerAttributesExtra={
-					{
-						'data-testid': 'cascading',
-					} as React.HTMLAttributes<HTMLDivElement>
-				}
+				data-testid='cascading'
 			/>,
 		);
 		const childButton = await screen.findByTestId('cta-child');
@@ -121,16 +101,11 @@ describe('Navigation', () => {
 
 	it('renders the primary nav only', async () => {
 		render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav={false}
 				navLists={navLists}
 				logoAsset={logoUrl}
-				headerAttributesExtra={
-					{
-						'data-testid': 'primary',
-					} as React.HTMLAttributes<HTMLDivElement>
-				}
+				data-testid='primary'
 			/>,
 		);
 
@@ -141,27 +116,21 @@ describe('Navigation', () => {
 
 	it('renders the primary and secondary nav', async () => {
 		render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}
-				headerAttributesExtra={
-					{
-						'data-testid': 'secondary',
-					} as React.HTMLAttributes<HTMLDivElement>
-				}
+				data-testid='cascading'
 			/>,
 		);
-		const navComponent = await screen.findByTestId('secondary');
+		const navComponent = await screen.findByTestId('cascading');
 		expect(navComponent).toBeInTheDocument();
 		expect(navComponent).toHaveClass('show-secondary');
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<Navigation
-				type={NavigationVariants.cascading}
+			<CascadingNavbar
 				showSecondaryNav
 				navLists={navLists}
 				logoAsset={logoUrl}

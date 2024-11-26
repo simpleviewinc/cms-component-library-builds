@@ -1,10 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import Navigation from './Navigation';
-import {
-	NavigationProps,
-	NavigationVariants,
-} from './navigation-types';
+import ComboNavbar, { type ComboNavbarProps } from './ComboNavbar';
 import {
 	navTree,
 	navTreeTheSecond,
@@ -21,14 +17,14 @@ import NavigationCallout from '../NavigationCallout';
 import Icon from '../Icon';
 
 export default {
-	title: 'Widgets/Navigation',
-	component: Navigation,
-} as Meta<typeof Navigation>;
+	title: 'Widgets/Navbar/Combo Navbar',
+	component: ComboNavbar,
+} as Meta<typeof ComboNavbar>;
 
-const Template: StoryFn<typeof Navigation> = (
-	args: NavigationProps,
+const Template: StoryFn<typeof ComboNavbar> = (
+	args: ComboNavbarProps,
 ) => {
-	return <Navigation {...args} />;
+	return <ComboNavbar {...args} />;
 };
 
 const CTAChildren = () => {
@@ -210,36 +206,11 @@ const MenuCallouts = () => {
 	);
 };
 
-export const Cascading = Template.bind({});
-Cascading.parameters = {
+export const Default = Template.bind({});
+Default.parameters = {
 	layout: 'fullscreen',
 };
-Cascading.args = {
-	type: NavigationVariants.cascading,
-	navLists: [
-		{ items: navTree, id: 'nav-tree-1' },
-		{
-			items: navTreeTheSecond,
-			id: 'nav-tree-2',
-			type: 'secondary',
-		},
-	],
-	showSecondaryNav: true,
-	logoAsset: <DemoSvgWhite />,
-	logoLabel: 'Home',
-	logoLink: { url: '/' },
-	socialMedia,
-	ctaChildrenMobileHeader: <CTAChildren />,
-	ctaChildrenMobileFooter: <CTAChildrenFooter />,
-	headerWidgetsDesktop: <HeaderWidgetsDesktop />,
-};
-
-export const Combo = Template.bind({});
-Combo.parameters = {
-	layout: 'fullscreen',
-};
-Combo.args = {
-	type: NavigationVariants.combo,
+Default.args = {
 	navLists: [
 		{ items: navTree, id: 'nav-tree-1' },
 		{
@@ -280,7 +251,6 @@ Combo.args = {
 			title: 'Shortcut 5',
 		},
 	],
-	showSecondaryNav: true,
 	logoAsset: <DemoSvgWhite />,
 	logoLabel: 'Home',
 	logoLink: { url: '/' },
