@@ -31,7 +31,7 @@
 	margin-block-start: 6px;
 	flex-shrink: 0;
 	font-weight: var(--font-weight-semibold);
-	max-width: var(--collection-header-link-max-width, 20%);
+	max-width: var(--collection-header-link-max-width);
 }
 
 :where(.collection-header :global(.link .icon)) {
@@ -56,6 +56,10 @@
 			--colleciton-header-margin-block-end,
 			var(--space-4)
 		);
+	}
+
+	:where(.collection-header :global(.link)) {
+		max-width: var(--collection-header-link-max-width, 20%);
 	}
 
 	:where(.collection-header.with-separator) {
