@@ -34,6 +34,9 @@ export * from './ButtonWidget';
 export { default as Card } from './Card';
 export * from './Card';
 
+export { default as CarouselPositionIndicator } from './Pagination/CarouselPositionIndicator';
+export * from './Pagination/CarouselPositionIndicator';
+
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 

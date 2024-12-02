@@ -25,6 +25,14 @@
 
 :where(.tidbit .tidbit-title) {
 	color: var(--title-text-color);
+	font-size: var(
+		--tidbit-title-font-size-override,
+		var(--font-size-text-lg)
+	);
+	line-height: var(
+		--tidbit-title-lineheight-override,
+		var(--font-lineheight-text-lg)
+	);
 }
 
 :where(.tidbit .tidbit-meta-body),
@@ -36,6 +44,14 @@
 
 :where(.tidbit .tidbit-description) {
 	color: var(--meta-text-color);
+	font-size: var(
+		--tidbit-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--tidbit-description-lineheight-override,
+		var(--font-lineheight-body-sm)
+	);
 }
 
 :where(.tidbit :global(.text) .rating) {
@@ -115,12 +131,24 @@
 	}
 
 	:where(.tidbit .tidbit-title) {
-		font-size: var(--font-size-text-xl);
-		line-height: var(--font-lineheight-text-xl);
+		font-size: var(
+			--tidbit-title-font-size-override,
+			var(--font-size-text-xl)
+		);
+		line-height: var(
+			--tidbit-title-lineheight-override,
+			var(--font-lineheight-text-xl)
+		);
 	}
 
 	:where(.tidbit .tidbit-description) {
-		font-size: var(--font-size-body-md);
-		line-height: var(--font-lineheight-body-md);
+		font-size: var(
+			--tidbit-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--tidbit-description-lineheight-override,
+			var(--font-lineheight-body-md)
+		);
 	}
 }
