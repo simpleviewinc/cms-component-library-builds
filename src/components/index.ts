@@ -52,6 +52,9 @@ export * from './ComboNavigation';
 export { default as Cover } from './Cover';
 export * from './Cover';
 
+export { default as CoverBanner } from './CoverBanner';
+export * from './CoverBanner';
+
 export { default as Date } from './Date';
 export * from './Date';
 
