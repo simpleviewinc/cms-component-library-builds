@@ -1,0 +1,99 @@
+:where(.alternating-banner) {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-gap-override, 12px);
+	margin: 0 auto;
+}
+
+:where(.alternating-banner.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.alternating-banner.contained-width) {
+	padding-inline: var(
+		--alt-banner-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--alt-banner-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+:where(.alternating-banner .alternating-banner-heading) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-heading-gap-override, 8px);
+}
+
+:where(.alternating-banner .alternating-banner-heading a) {
+	width: fit-content;
+	margin-block-start: 0;
+	--collection-header-link-max-width: 100%;
+}
+
+:where(.alternating-banner .content) {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-content-gap-override, 60px);
+}
+
+:where(.alternating-banner .content :is(h1, h2, h3, h4, h5, h6)) {
+	--font-size-title-override: var(--font-size-text-xl);
+	--line-height-title-override: var(--font-lineheight-text-xl);
+	--letter-spacing-title-override: var(--font-letterspacing-text-xl);
+}
+
+@container (min-width: 37.5em) {
+	:where(.alternating-banner) {
+		gap: var(--alt-banner-gap-override, 16px);
+	}
+
+	:where(.alternating-banner .alternating-banner-heading) {
+		flex-direction: row;
+		gap: var(--alt-banner-heading-gap-override, 20px);
+		align-items: center;
+	}
+
+	:where(.alternating-banner .alternating-banner-heading a) {
+		margin-block-start: 6px;
+		--collection-header-link-max-width: 20%;
+	}
+
+	:where(.alternating-banner .alternating-banner-title) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	:where(.alternating-banner .content) {
+		gap: var(--alt-banner-list-gap-override, 80px);
+	}
+
+	:where(.alternating-banner .content :is(h1, h2, h3, h4, h5, h6)) {
+		--font-size-title-override: var(--font-size-display-sm);
+		--line-height-title-override: var(--font-lineheight-display-sm);
+		--letter-spacing-title-override: var(
+			--font-letterspacing-display-sm
+		);
+	}
+
+	:where(.alternating-banner .content article:nth-child(even)) {
+		--grid-column-image: 2;
+		--grid-column-content: 1;
+		--justify-content-banner: space-between;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.alternating-banner .content :is(h1, h2, h3, h4, h5, h6)) {
+		--font-size-title-override: var(--font-size-display-md);
+		--line-height-title-override: var(--font-lineheight-display-md);
+		--letter-spacing-title-override: var(
+			--font-letterspacing-display-md
+		);
+	}
+}

@@ -37,6 +37,9 @@ export * from './Card';
 export { default as CascadingNavbar } from './CascadingNavbar';
 export * from './CascadingNavbar';
 
+export { default as CarouselPositionIndicator } from './Pagination/CarouselPositionIndicator';
+export * from './Pagination/CarouselPositionIndicator';
+
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 
@@ -54,6 +57,9 @@ export * from './ComboNavigation';
 
 export { default as Cover } from './Cover';
 export * from './Cover';
+
+export { default as CoverBanner } from './CoverBanner';
+export * from './CoverBanner';
 
 export { default as Date } from './Date';
 export * from './Date';
@@ -270,6 +276,9 @@ export * from './Counter';
 
 export { default as GuestCounter } from './GuestCounter';
 export * from './GuestCounter';
+
+export { default as HighlightCard } from './HighlightCard';
+export * from './HighlightCard';
 
 export { default as Rows } from './Rows';
 export * from './Rows';
