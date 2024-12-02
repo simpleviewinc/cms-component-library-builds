@@ -1,3 +1,19 @@
+:where(.navbar) {
+	display: flex;
+	container-type: inline-size;
+}
+
+:where(.navbar nav) {
+	display: flex;
+	flex-grow: 1;
+}
+
+:where(.navbar .nav-wrapper) {
+	display: flex;
+	flex-direction: column-reverse;
+	flex-grow: 1;
+}
+
 :where(.cascading-navbar) {
 	width: 100%;
 	inline-size: 100%;

@@ -1,0 +1,275 @@
+:where(.banner) {
+	--display-banner: var(--display-banner-override, grid);
+	--line-clamp-max-line-override: var(--line-clamp-banner-override);
+	display: var(--display-banner);
+	justify-content: var(--justify-content-banner, flex-start);
+	gap: var(--gap-banner, 12px);
+	grid-template-columns: var(--grid-template-columns-banner, 1fr);
+	grid-template-rows: var(--grid-template-rows-banner, auto);
+	position: relative;
+	container-type: inline-size;
+}
+
+:where(.banner.full-width) {
+	max-width: 100%;
+}
+
+:where(.banner.contained-width) {
+	padding-inline: var(
+		--banner-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--banner-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+:where(.banner .content-wrapper) {
+	grid-row: var(--grid-row-content, 3);
+	grid-column: var(--grid-column-content, 1);
+}
+
+:where(.banner .image-wrapper) {
+	position: relative;
+	grid-row: var(--grid-row-image, 1 / span 2);
+	grid-column: var(--grid-column-image, 1);
+	width: var(--width-image-wrapper, 100%);
+}
+
+:where(.banner .img-cont) {
+	width: 100%;
+	border-radius: var(--border-radius-image, 16px);
+}
+
+:where(.banner:has(a):hover .title) {
+	text-decoration: underline;
+}
+
+:where(.banner .title) {
+	margin-bottom: var(--margin-bottom-title, 0.25rem);
+	font-size: var(
+		--font-size-title-override,
+		var(--font-size-display-xs)
+	);
+	line-height: var(
+		--line-height-title-override,
+		var(--font-lineheight-display-xs)
+	);
+	letter-spacing: var(
+		--letter-spacing-title-override,
+		var(--font-letterspacing-display-xs)
+	);
+}
+
+:where(.banner .description-wrapper) {
+	margin-bottom: var(--margin-bottom-description, 1rem);
+}
+
+:where(.banner .description) {
+	font-size: var(
+		--font-size-description-override,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--line-height-description-override,
+		var(--font-lineheight-body-sm)
+	);
+	letter-spacing: var(
+		--letter-spacing-description-override,
+		var(--font-letterspacing-body-sm)
+	);
+	color: var(--color-description-override, var(--gray-600));
+}
+
+:where(.banner .banner-link-btn) {
+	width: var(--width-button, fit-content);
+}
+
+:where(.banner a.title-wraplink)::before,
+:where(.banner .banner-link-btn)::before {
+	position: absolute;
+	inset: 0 var(--banner-padding-inline-override, var(--page-margin));
+	z-index: var(--layer-3);
+	content: '';
+}
+
+:where(.banner.full-width a.title-wraplink)::before,
+:where(.banner.full-width .banner-link-btn)::before {
+	inset: 0 var(--banner-padding-inline-override, 0);
+}
+
+:where(.banner .banner-link-btn span) {
+	z-index: var(--layer-4);
+}
+
+/* Date */
+:where(.banner.with-date) {
+	--display-banner: var(--display-banner-override, grid);
+	grid-template-columns: var(
+		--grid-template-columns-banner-with-date,
+		var(--grid-template-columns-banner, 1fr)
+	);
+	grid-template-rows: var(
+		--grid-template-rows-banner-with-date,
+		var(--grid-template-rows-banner, auto)
+	);
+}
+
+:where(.banner.with-date .date-wrapper.mobile-view) {
+	display: var(--display-date-wrapper-mobile, inline-block);
+	padding-block: var(--padding-block-date-wrapper-mobile, 14px);
+	padding-inline: var(--padding-inline-date-wrapper-mobile, 14px);
+}
+
+:where(.banner.with-date .date-wrapper.non-mobile-view) {
+	display: var(--display-date-wrapper-non-mobile, none);
+}
+
+:where(.banner.with-date .image-wrapper) {
+	grid-row: var(--grid-row-image, 1 / span 2);
+	grid-column: var(--grid-column-image, 1);
+}
+
+:where(.banner.with-date .date-wrapper) {
+	position: relative;
+	grid-row: var(--grid-row-date, 2);
+	grid-column: var(--grid-column-date, 1);
+	z-index: var(--layer-2);
+}
+
+:where(.banner.with-date .date-wrapper :global(.date-sticker)) {
+	--date-sticker-day-font-weight-override: var(--font-weight-medium);
+}
+
+:where(.banner.with-date .content-wrapper) {
+	grid-row: var(--grid-row-content, 3);
+	grid-column: var(--grid-column-content, 1);
+}
+
+@container (min-width: 37.5em) {
+	:where(.banner) {
+		--display-banner: var(--display-banner-override, grid);
+		--line-clamp-max-line-override: var(
+			--line-clamp-banner-override,
+			4
+		);
+		gap: var(--gap-banner, 2rem);
+		grid-template-columns: var(
+			--grid-template-columns-banner,
+			auto
+		);
+		grid-template-rows: var(--grid-template-rows-banner, 1fr);
+	}
+
+	:where(.banner .image-wrapper) {
+		grid-row: var(--grid-row-image, 1);
+		grid-column: var(--grid-column-image, 1);
+		width: var(--width-image-wrapper, 325px);
+	}
+
+	:where(.banner .content-wrapper) {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		grid-row: var(--grid-row-content, 1);
+		grid-column: var(--grid-column-content, 2);
+	}
+
+	:where(.banner .title) {
+		font-size: var(
+			--font-size-title-override,
+			var(--font-size-display-sm)
+		);
+		line-height: var(
+			--line-height-title-override,
+			var(--font-lineheight-display-sm)
+		);
+		letter-spacing: var(
+			--letter-spacing-title-override,
+			var(--font-letterspacing-display-sm)
+		);
+	}
+
+	/* Date */
+	:where(.banner.with-date .date-wrapper.mobile-view) {
+		display: var(--display-date-wrapper-mobile, none);
+	}
+
+	:where(.banner.with-date .date-wrapper.non-mobile-view) {
+		display: var(--display-date-wrapper-non-mobile, inline-block);
+		margin-bottom: var(
+			--margin-bottom-date-wrapper-non-mobile,
+			1rem
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.banner) {
+		--line-clamp-max-line-override: var(
+			--line-clamp-banner-override,
+			3
+		);
+		gap: var(--gap-banner, 3.25rem);
+	}
+
+	:where(.banner .image-wrapper) {
+		width: var(--width-image-wrapper, 600px);
+	}
+
+	:where(.banner .img-cont) {
+		border-radius: var(--border-radius-image, 20px);
+	}
+
+	:where(.banner .title) {
+		font-size: var(
+			--font-size-title-override,
+			var(--font-size-display-md)
+		);
+		line-height: var(
+			--line-height-title-override,
+			var(--font-lineheight-display-md)
+		);
+		letter-spacing: var(
+			--letter-spacing-title-override,
+			var(--font-letterspacing-display-md)
+		);
+	}
+
+	:where(.banner .description) {
+		font-size: var(
+			--font-size-description-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--line-height-description-override,
+			var(--font-lineheight-body-md)
+		);
+		letter-spacing: var(
+			--letter-spacing-description-override,
+			var(--font-letterspacing-body-md)
+		);
+	}
+
+	:where(.banner.with-date .date-wrapper :global(.date-sticker)) {
+		--date-sticker-inline-size-override: 75px;
+		--date-sticker-block-size-override: 75px;
+		--date-sticker-month-font-size-override: var(
+			--font-size-text-sm
+		);
+		--date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--date-sticker-day-font-size-override: var(
+			--font-size-display-md
+		);
+		--date-sticker-day-font-weight-override: var(
+			--font-weight-bold
+		);
+		--date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-md
+		);
+		--date-sticker-border-radius-override: 12px;
+	}
+}

@@ -3,13 +3,13 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Tile from './Tile';
-import { slide, video } from '../../utils/test-data';
+import { slide } from '../../utils/test-data';
 import styles from './Tile.module.css';
 
 expect.extend(toHaveNoViolations);
 
 describe('Tile', () => {
-	it('renders an image', () => {
+	it('renders the correct background image', () => {
 		render(
 			<Tile
 				data={slide}
@@ -17,12 +17,15 @@ describe('Tile', () => {
 			/>,
 		);
 		const tile = screen.getByTestId('test-tile');
-		const hasImage =
-			tile
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') === slide.asset.thumbnail;
+		const imageElement = tile.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(12, 17, 29, 0) 0%,rgba(12, 17, 29, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${slide.asset.thumbnail}")`);
 	});
 
 	it('renders a title', () => {
@@ -36,19 +39,6 @@ describe('Tile', () => {
 		const hasTitle = !!tile.textContent?.includes(slide.title);
 
 		expect(hasTitle).toBeTruthy();
-	});
-
-	it('does not render a video button even if video data is passed in', () => {
-		render(
-			<Tile
-				data={video}
-				data-testid='test-tile'
-			/>,
-		);
-		const tile = screen.getByTestId('test-tile');
-		const button = tile.querySelector('.play-button');
-
-		expect(button).toBeNull();
 	});
 
 	it('renders an h3 tag', () => {

@@ -1,0 +1,43 @@
+:where(.rows.tidbit) {
+	--rows-display: flex;
+	--rows-direction: column;
+	--rows-gap: 1.25rem;
+}
+
+@container (min-width: 37.5em) {
+	:where(.rows.tidbit) {
+		--rows-display: grid;
+		--rows-gap: 1.25rem;
+		--rows-columns: repeat(2, 1fr);
+		--rows-rows: repeat(1, 1fr);
+		--rows-flow: column;
+	}
+
+	:where(.rows.tidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.rows.tidbit.slide-count-3) {
+		--rows-columns: repeat(3, 1fr);
+	}
+
+	:where(.rows.tidbit.slide-count-4) {
+		--rows-columns: repeat(4, 1fr);
+	}
+
+	:where(.rows.tidbit:not(.slide-count-4)) {
+		--line-clamp-max-line-override: 3;
+		--tidbit-title-font-size-override: var(--font-size-text-xl);
+		--tidbit-title-lineheight-override: var(
+			--font-lineheight-text-xl
+		);
+		--tidbit-description-font-size-override: var(
+			--font-size-body-md
+		);
+		--tidbit-description-lineheight-override: var(
+			--font-lineheight-body-md
+		);
+	}
+}

@@ -1,0 +1,102 @@
+:where(.collection-header) {
+	display: flex;
+	margin-block-end: var(
+		--collection-header-margin-block-end,
+		var(--space-3)
+	);
+	gap: var(--collection-header-gap, var(--space-4));
+	max-width: 100%;
+}
+
+:where(.collection-header :is(h1, h2, h3, h4, h5, h6)) {
+	color: var(--collection-header-title-color, var(--base-black));
+	font-size: var(
+		--collection-header-title-font-size,
+		var(--font-size-display-xs)
+	);
+	line-height: var(
+		--collection-header-title-line-height,
+		var(--font-lineheight-display-xs)
+	);
+	letter-spacing: var(
+		--collection-header-title-letter-spacing,
+		var(--font-letterspacing-display-xs)
+	);
+	font-weight: var(
+		--collection-header-title-font-weight,
+		var(--font-weight-semibold)
+	);
+	width: max-content;
+	max-width: calc(
+		100% - var(--collection-header-link-max-width, 20%) -
+			var(--collection-header-gap, var(--space-4))
+	);
+	min-width: min-content;
+	flex: 0 0 max-content;
+}
+
+:where(.collection-header :global(.link)) {
+	margin-block-start: 6px;
+	font-weight: var(--font-weight-semibold);
+	flex: 0 0
+		minmax(
+			var(--collection-header-link-max-width, 20%),
+			max-content
+		);
+}
+
+:where(.collection-header :global(.link .icon)) {
+	flex-shrink: 0;
+	font-weight: var(--font-weight-semibold);
+}
+
+:where(.collection-header.with-separator) {
+	margin-block-end: var(
+		--collection-header-margin-block-end,
+		0.75rem
+	);
+	padding-block-end: var(
+		--collection-header-padding-block-end,
+		0.75rem
+	);
+	border-bottom: 1px solid var(--gray-200);
+}
+
+@container (min-width: 37.5em) {
+	:where(.collection-header) {
+		margin-block-end: var(
+			--colleciton-header-margin-block-end,
+			var(--space-4)
+		);
+	}
+
+	:where(.collection-header.with-separator) {
+		margin-block-end: var(
+			--collection-header-margin-block-end,
+			1rem
+		);
+		padding-block-end: var(
+			--collection-header-padding-block-end,
+			1rem
+		);
+	}
+
+	:where(.collection-header :is(h1, h2, h3, h4, h5, h6)) {
+		font-size: var(
+			--collection-header-title-font-size,
+			var(--font-size-display-sm)
+		);
+		line-height: var(
+			--collection-header-title-line-height,
+			var(--font-lineheight-display-sm)
+		);
+		letter-spacing: var(
+			--collection-header-title-letter-spacing,
+			var(--font-letterspacing-display-sm)
+		);
+		font-weight: var(
+			--collection-header-title-font-weight,
+			var(--font-weight-semibold)
+		);
+	}
+}

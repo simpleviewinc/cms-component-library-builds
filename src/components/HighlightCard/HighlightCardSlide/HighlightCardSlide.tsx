@@ -76,6 +76,7 @@ const HighlightCardSlide = forwardRef<
 		url,
 		heading = 3,
 		className = '',
+		style = {},
 		...otherProps
 	},
 	ref,
@@ -121,6 +122,12 @@ const HighlightCardSlide = forwardRef<
 			<article
 				className={classes}
 				ref={ref}
+				style={
+					{
+						'--image-aspect': `${aspect}`,
+						...style,
+					} as React.CSSProperties
+				}
 				{...otherProps}
 			>
 				<div className={styles['content-wrapper']}>

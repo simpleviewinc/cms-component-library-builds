@@ -16,6 +16,9 @@ export * from './Pagination/ActiveSlideIndicator';
 export { default as PlayButton } from './PlayButton';
 export * from './PlayButton';
 
+export { default as Banner } from './Banner';
+export * from './Banner';
+
 export { default as Billboard } from './Billboard';
 export * from './Billboard';
 
@@ -31,6 +34,12 @@ export * from './ButtonWidget';
 export { default as Card } from './Card';
 export * from './Card';
 
+export { default as CascadingNavbar } from './CascadingNavbar';
+export * from './CascadingNavbar';
+
+export { default as CarouselPositionIndicator } from './Pagination/CarouselPositionIndicator';
+export * from './Pagination/CarouselPositionIndicator';
+
 export { default as CarouselArrows } from './Pagination/CarouselArrows';
 export * from './Pagination/CarouselArrows';
 
@@ -40,11 +49,17 @@ export * from './CascadingNavigation';
 export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
 
+export { default as ComboNavbar } from './ComboNavbar';
+export * from './ComboNavbar';
+
 export { default as ComboNavigation } from './ComboNavigation';
 export * from './ComboNavigation';
 
 export { default as Cover } from './Cover';
 export * from './Cover';
+
+export { default as CoverBanner } from './CoverBanner';
+export * from './CoverBanner';
 
 export { default as Date } from './Date';
 export * from './Date';
@@ -162,9 +177,6 @@ export * from './MobileNavigation';
 export { default as NavCallsToAction } from './NavCallsToAction';
 export * from './NavCallsToAction';
 
-export { default as Navigation } from './Navigation';
-export * from './Navigation';
-
 export { default as NavItem } from './NavItem';
 export * from './NavItem';
 
@@ -264,6 +276,9 @@ export * from './Counter';
 
 export { default as GuestCounter } from './GuestCounter';
 export * from './GuestCounter';
+
+export { default as HighlightCard } from './HighlightCard';
+export * from './HighlightCard';
 
 export { default as Rows } from './Rows';
 export * from './Rows';
