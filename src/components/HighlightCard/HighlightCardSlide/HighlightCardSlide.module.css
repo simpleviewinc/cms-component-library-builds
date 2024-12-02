@@ -34,6 +34,15 @@
 	overflow: clip;
 }
 
+:where(.highlight-card-slide .image-wrapper:has(img)) {
+	aspect-ratio: var(--image-aspect);
+}
+
+:where(.highlight-card-slide .image-wrapper img) {
+	width: 100%;
+	height: 100%;
+}
+
 :where(.highlight-card-slide .image-wrapper .date-wrapper) {
 	position: absolute;
 	inset-inline-start: 0.25rem;

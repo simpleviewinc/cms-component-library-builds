@@ -5,6 +5,7 @@
 		var(--space-3)
 	);
 	gap: var(--collection-header-gap, var(--space-4));
+	max-width: 100%;
 }
 
 :where(.collection-header :is(h1, h2, h3, h4, h5, h6)) {
@@ -25,12 +26,23 @@
 		--collection-header-title-font-weight,
 		var(--font-weight-semibold)
 	);
+	width: max-content;
+	max-width: calc(
+		100% - var(--collection-header-link-max-width, 20%) -
+			var(--collection-header-gap, var(--space-4))
+	);
+	min-width: min-content;
+	flex: 0 0 max-content;
 }
 
 :where(.collection-header :global(.link)) {
 	margin-block-start: 6px;
 	font-weight: var(--font-weight-semibold);
-	max-width: var(--collection-header-link-max-width, 20%);
+	flex: 0 0
+		minmax(
+			var(--collection-header-link-max-width, 20%),
+			max-content
+		);
 }
 
 :where(.collection-header :global(.link .icon)) {
