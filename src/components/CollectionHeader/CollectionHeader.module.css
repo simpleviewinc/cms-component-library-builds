@@ -35,6 +35,7 @@
 
 :where(.collection-header :global(.link .icon)) {
 	flex-shrink: 0;
+	font-weight: var(--font-weight-semibold);
 }
 
 :where(.collection-header.with-separator) {
