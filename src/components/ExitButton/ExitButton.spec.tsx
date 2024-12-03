@@ -1,4 +1,3 @@
-/* eslint-disable testing-library/no-node-access */
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -7,16 +6,29 @@ import ExitButton from './ExitButton';
 
 expect.extend(toHaveNoViolations);
 
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
-
 describe('ExitButton', () => {
-  it('should not have any testable a11y violations', async () => {
-    const { container } = render(
-      <ExitButton />,
-    );
-    const results = await axe(container);
+	it('should handle the onClick prop natively', async () => {
+		const label = 'my-test-label';
+		const user = userEvent.setup();
+		const onClick = jest.fn();
 
-    expect(results).toHaveNoViolations();
-  });
+		render(
+			<ExitButton
+				label={label}
+				onClick={onClick}
+			/>,
+		);
+
+		const button = screen.getByLabelText(label);
+		await user.click(button);
+
+		expect(onClick).toHaveBeenCalledTimes(1);
+	});
+
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<ExitButton />);
+		const results = await axe(container);
+
+		expect(results).toHaveNoViolations();
+	});
 });
