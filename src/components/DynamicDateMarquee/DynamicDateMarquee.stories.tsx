@@ -14,7 +14,12 @@ const Template: StoryFn<typeof DynamicDateMarquee> = (
 	args: DynamicDateMarqueeProps,
 ) => {
 	return (
-		<div style={{ marginBlock: '2rem', containerType: 'inline-size' }}>
+		<div
+			style={{
+				marginBlock: '2rem',
+				containerType: 'inline-size',
+			}}
+		>
 			<DynamicDateMarquee {...args} />
 		</div>
 	);
@@ -37,7 +42,7 @@ Default.args = {
 	},
 	data: [
 		testData.event,
-		{ ...testData.event, recid: 101, },
+		{ ...testData.event, recid: 101 },
 		{ ...testData.event, recid: 102 },
 		{ ...testData.event, recid: 103 },
 		{ ...testData.event, recid: 104 },

@@ -141,28 +141,43 @@ const DynamicDateMarquee = forwardRef<
 		}
 		return <div />;
 	}
-		return (
-			<ErrorBoundary name='Dynamic Date Marquee'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					<CollectionHeader
-						className={styles.header}
-						title={headingTitle}
-						heading={heading}
-						link={headingLink}
-						linkEndIcon={headingLinkEndIcon}
-						buttonName={headingButtonText}
-					/>
-					<div className={styles['content-wrapper']}>
+	return (
+		<ErrorBoundary name='Dynamic Date Marquee'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				<CollectionHeader
+					className={styles.header}
+					title={headingTitle}
+					heading={heading}
+					link={headingLink}
+					linkEndIcon={headingLinkEndIcon}
+					buttonName={headingButtonText}
+				/>
+				<div className={styles['content-wrapper']}>
+					{sanitizedArr.map(
+						(datum, index) =>
+							index === 0 && (
+								<Cover
+									className={styles['slide-primary']}
+									key={datum.recid}
+									heading={slideHeading}
+									listingsCategoryMap={
+										listingsCategoryMap
+									}
+									data={datum}
+								/>
+							),
+					)}
+					<div className={styles['slide-secondary-wrapper']}>
 						{sanitizedArr.map(
 							(datum, index) =>
-								index === 0 && (
-									<Cover
+								index !== 0 && (
+									<DateTidbit
 										className={
-											styles['slide-primary']
+											styles['slide-secondary']
 										}
 										key={datum.recid}
 										heading={slideHeading}
@@ -173,34 +188,11 @@ const DynamicDateMarquee = forwardRef<
 									/>
 								),
 						)}
-						<div
-							className={
-								styles['slide-secondary-wrapper']
-							}
-						>
-							{sanitizedArr.map(
-								(datum, index) =>
-									index !== 0 && (
-										<DateTidbit
-											className={
-												styles[
-													'slide-secondary'
-												]
-											}
-											key={datum.recid}
-											heading={slideHeading}
-											listingsCategoryMap={
-												listingsCategoryMap
-											}
-											data={datum}
-										/>
-									),
-							)}
-						</div>
 					</div>
 				</div>
-			</ErrorBoundary>
-		);
+			</div>
+		</ErrorBoundary>
+	);
 });
 
 export default DynamicDateMarquee;

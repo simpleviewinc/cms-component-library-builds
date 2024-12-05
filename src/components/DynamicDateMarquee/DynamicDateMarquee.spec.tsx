@@ -57,9 +57,7 @@ describe('Dynamic Date Marquee', () => {
 					},
 				}}
 				data={eventsDataArr}
-				listingsCategoryMap={
-					testData.listingsCategoryMap
-				}
+				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 
@@ -79,11 +77,7 @@ describe('Dynamic Date Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[
-					testData.event,
-					testData.event,
-					testData.event,
-				]}
+				data={[testData.event, testData.event, testData.event]}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-date-marquee'
 			/>,
