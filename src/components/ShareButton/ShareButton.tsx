@@ -18,10 +18,6 @@ export type ShareButtonProps = {
 	 */
 	popoverArgs?: PopoverArgs;
 	/**
-	 * Arguments for the Button component
-	 */
-	buttonProps?: ButtonProps;
-	/**
 	 * Icon to display in the button
 	 */
 	buttonIcon?: ButtonProps['startIcon'];
@@ -29,12 +25,15 @@ export type ShareButtonProps = {
 	 * Text to display in the button
 	 */
 	buttonText?: string;
+	/**
+	 * The color variant to use
+	 */
+	colorVariant?: 'light' | 'dark';
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
 /**
- *
+ * A button that opens a popover with share options
  */
 const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
 	function ShareButton(
@@ -46,12 +45,18 @@ const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
 				appearance: 'solid',
 			},
 			buttonText,
+			colorVariant = 'light',
 			...otherProps
 		},
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['share-button', ...className.trim().split(' ')],
+			classes: [
+				'share-button',
+				colorVariant,
+				buttonText ? 'with-text' : 'icon-only',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -73,6 +78,13 @@ const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
 			HTMLButtonElement
 		>(popoverArgsActual);
 
+		const buttonProps: ButtonProps = {
+			...trigger,
+			label: ariaLabel,
+			variant: 'custom',
+			startIcon: buttonIcon,
+		};
+
 		return (
 			<ErrorBoundary name='ShareButton'>
 				<div
@@ -80,20 +92,10 @@ const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
 					className={classes}
 					{...sanitizedArgs}
 				>
-					{buttonText ? (
-						<Button
-							{...trigger}
-							startIcon={buttonIcon}
-							label={ariaLabel}
-						>
-							{buttonText}
-						</Button>
+					{buttonText?.length ? (
+						<Button {...buttonProps}>{buttonText}</Button>
 					) : (
-						<Button
-							{...trigger}
-							startIcon={buttonIcon}
-							label={ariaLabel}
-						/>
+						<Button {...buttonProps} />
 					)}
 					<PopoverStyles />
 					<article {...popover}>
