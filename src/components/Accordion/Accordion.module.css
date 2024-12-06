@@ -11,10 +11,14 @@
 }
 
 :where(.accordion.contained-width) {
-	padding-inline: var(--accordion-padding-inline-override,
-		var(--page-margin));
-	max-width: var(--accordion-max-width-override,
-		var(--width-content-with-margin));
+	padding-inline: var(
+		--accordion-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--accordion-max-width-override,
+		var(--width-content-with-margin)
+	);
 }
 
 :where(.accordion-tab) {

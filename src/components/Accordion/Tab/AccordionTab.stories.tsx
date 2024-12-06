@@ -5,7 +5,13 @@ import { Text } from '../../Text';
 import Button from '../../Button';
 
 const contentWithButton = (
-	<div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+	<div
+		style={{
+			display: 'flex',
+			flexDirection: 'column',
+			gap: '20px',
+		}}
+	>
 		<Text>
 			So you two dig up, dig up dinosaurs? Eventually, you do plan
 			to have dinosaurs on your dinosaur tour, right? Yeah, but
@@ -27,16 +33,14 @@ export default {
 	component: AccordionTab,
 } as Meta<typeof AccordionTab>;
 
-const Template: StoryFn<typeof AccordionTab> = (args: AccordionTabProps) => {
+const Template: StoryFn<typeof AccordionTab> = (
+	args: AccordionTabProps,
+) => {
 	const { children } = args;
 
 	return (
 		<div style={{ marginBlock: '2rem' }}>
-			<AccordionTab
-				{...args}
-			>
-				{children}
-			</AccordionTab>
+			<AccordionTab {...args}>{children}</AccordionTab>
 		</div>
 	);
 };
@@ -45,5 +49,5 @@ export const IndividualTab = Template.bind({});
 IndividualTab.args = {
 	children: contentWithButton,
 	id: 'test-id-1',
-	label: 'Test Label'
+	label: 'Test Label',
 };

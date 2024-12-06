@@ -17,9 +17,15 @@ const content = (
 	</Text>
 );
 const stringContent =
-		"So you two dig up, dig up dinosaurs? Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Eventually, you do plan to have dinosaurs on your dinosaur tour, right?";
+	"So you two dig up, dig up dinosaurs? Eventually, you do plan to have dinosaurs on your dinosaur tour, right? Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Eventually, you do plan to have dinosaurs on your dinosaur tour, right?";
 const contentWithButton = (
-	<div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+	<div
+		style={{
+			display: 'flex',
+			flexDirection: 'column',
+			gap: '20px',
+		}}
+	>
 		<Text>
 			So you two dig up, dig up dinosaurs? Eventually, you do plan
 			to have dinosaurs on your dinosaur tour, right? Yeah, but
@@ -48,7 +54,7 @@ const mapContent = (
 const htmlContent = (
 	<div>
 		<h3>HTML Content</h3>
-		<br/>
+		<br />
 		<p>This is a paragraph within an accordion tab.</p>
 		<ul>
 			<li>Item 1</li>

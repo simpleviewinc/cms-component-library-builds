@@ -1,133 +1,215 @@
 :where(.accordion-tab) {
-  --tab-button-background-color: var(--accordion-tab-background-color-override, var(--gray-200));
-  --tab-button-background-color-hover: var(--accordion-tab-background-color-hover-override, var(--gray-300));
-  --tab-button-background-color-active: var(--accordion-tab-background-color-active-override, var(--gray-200));
-  --tab-button-background-color-disabled: var(--accordion-tab-background-color-disabled-override, var(--gray-100));
+	--tab-button-background-color: var(
+		--accordion-tab-background-color-override,
+		var(--gray-200)
+	);
+	--tab-button-background-color-hover: var(
+		--accordion-tab-background-color-hover-override,
+		var(--gray-300)
+	);
+	--tab-button-background-color-active: var(
+		--accordion-tab-background-color-active-override,
+		var(--gray-200)
+	);
+	--tab-button-background-color-disabled: var(
+		--accordion-tab-background-color-disabled-override,
+		var(--gray-100)
+	);
 
-  --tab-button-text-color: var(--accordion-tab-text-color-override, var(--base-black));
-  --tab-button-text-color-hover: var(--accordion-tab-text-color-hover-override, var(--base-black));
-  --tab-button-text-color-active: var(--accordion-tab-text-color-active-override, var(--base-black));
-  --tab-button-text-color-disabled: var(--accordion-tab-text-color-disabled-override, var(--gray-400));
+	--tab-button-text-color: var(
+		--accordion-tab-text-color-override,
+		var(--base-black)
+	);
+	--tab-button-text-color-hover: var(
+		--accordion-tab-text-color-hover-override,
+		var(--base-black)
+	);
+	--tab-button-text-color-active: var(
+		--accordion-tab-text-color-active-override,
+		var(--base-black)
+	);
+	--tab-button-text-color-disabled: var(
+		--accordion-tab-text-color-disabled-override,
+		var(--gray-400)
+	);
 
-  --tab-icon-color: var(--accordion-tab-icon-color-override, var(--gray-700));
-  --tab-icon-color-hover: var(--accordion-tab-icon-color-hover-override, var(--gray-700));
-  --tab-icon-color-active: var(--accordion-tab-icon-color-active-override, var(--gray-700));
-  --tab-icon-color-disabled: var(--accordion-tab-icon-color-disabled-override, var(--gray-400));
+	--tab-icon-color: var(
+		--accordion-tab-icon-color-override,
+		var(--gray-700)
+	);
+	--tab-icon-color-hover: var(
+		--accordion-tab-icon-color-hover-override,
+		var(--gray-700)
+	);
+	--tab-icon-color-active: var(
+		--accordion-tab-icon-color-active-override,
+		var(--gray-700)
+	);
+	--tab-icon-color-disabled: var(
+		--accordion-tab-icon-color-disabled-override,
+		var(--gray-400)
+	);
 
-  --tab-padding: var(--accordion-tab-padding-override, 20px);
-  --tab-transition: var(--accordion-tab-transition-override, 0.3s ease);
+	--tab-padding: var(--accordion-tab-padding-override, 20px);
+	--tab-transition: var(
+		--accordion-tab-transition-override,
+		0.3s ease
+	);
 
-  position: relative;
+	position: relative;
 }
 
-:where(.accordion-tab .accordion-heading,
-  .accordion-tab .accordion-title) {
-  margin: 0;
+:where(
+		.accordion-tab .accordion-heading,
+		.accordion-tab .accordion-title
+	) {
+	margin: 0;
 }
 
 :where(.accordion-tab .accordion-trigger) {
-  display: block;
-  width: 100%;
-  padding: var(--tab-padding);
-  margin: 0;
-  font-family: var(--accordion-tab-font-family-override, var(--font-brand-body));
-  font-weight: var(--accordion-tab-font-weight-override, var(--font-weight-semibold));
-  font-size: var(--accordion-tab-font-size-override, var(--font-size-text-lg));
-  line-height: var(--accordion-tab-font-line-height-override, var(--font-lineheight-text-lg));
-  letter-spacing: var(--accordion-tab-font-letter-spacing-override, var(--font-letterspacing-text-lg));
-  text-align: start;
-  color: var(--tab-button-text-color);
-  border: var(--accordion-tab-border-override, none);
-  border-radius: var(--accordion-tab-border-radius-override, 12px);
-  background-color: var(--tab-button-background-color);
-  transition: background-color var(--tab-transition),
-    color var(--tab-transition);
+	display: block;
+	width: 100%;
+	padding: var(--tab-padding);
+	margin: 0;
+	font-family: var(
+		--accordion-tab-font-family-override,
+		var(--font-brand-body)
+	);
+	font-weight: var(
+		--accordion-tab-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	font-size: var(
+		--accordion-tab-font-size-override,
+		var(--font-size-text-lg)
+	);
+	line-height: var(
+		--accordion-tab-font-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	letter-spacing: var(
+		--accordion-tab-font-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
+	text-align: start;
+	color: var(--tab-button-text-color);
+	border: var(--accordion-tab-border-override, none);
+	border-radius: var(--accordion-tab-border-radius-override, 12px);
+	background-color: var(--tab-button-background-color);
+	transition: background-color var(--tab-transition),
+		color var(--tab-transition);
 }
 
 :where(.accordion-tab .accordion-title) {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  font: inherit;
-  line-height: inherit;
-  color: inherit;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	font: inherit;
+	line-height: inherit;
+	color: inherit;
 }
 
 :where(.accordion-tab .expander-icon) {
-  position: relative;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
+	position: relative;
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
 }
 
 :where(.accordion-tab .expander-icon :global(.icon)) {
-  color: var(--tab-icon-color);
-  transition: opacity var(--tab-transition);
+	color: var(--tab-icon-color);
+	transition: opacity var(--tab-transition);
 }
 
 :where(.accordion-tab .expander-icon .closed-icon) {
-  position: absolute;
-  top: 0;
-  left: 0;
-  opacity: 0;
+	position: absolute;
+	top: 0;
+	left: 0;
+	opacity: 0;
 }
 
 :where(.accordion-tab .accordion-inner) {
-  overflow: hidden;
-  transition: height var(--tab-transition);
+	overflow: hidden;
+	transition: height var(--tab-transition);
 }
 
 :where(.accordion-tab .accordion-content) {
-  padding: var(--tab-padding);
-  color: var(--accordion-tab-font-content-color-override, var(--gray-700));
-  font-size: var(--accordion-tab-content-font-size-override, var(--font-size-body-md));
-  line-height: var(--accordion-tab-content-line-height-override, var(--font-lineheight-body-md));
-  letter-spacing: var(--accordion-tab-content-letter-spacing-override, var(--font-letterspacing-body-md));
+	padding: var(--tab-padding);
+	color: var(
+		--accordion-tab-font-content-color-override,
+		var(--gray-700)
+	);
+	font-size: var(
+		--accordion-tab-content-font-size-override,
+		var(--font-size-body-md)
+	);
+	line-height: var(
+		--accordion-tab-content-line-height-override,
+		var(--font-lineheight-body-md)
+	);
+	letter-spacing: var(
+		--accordion-tab-content-letter-spacing-override,
+		var(--font-letterspacing-body-md)
+	);
 }
 
 :where(.accordion-tab.open .accordion-trigger) {
-  background-color: var(--tab-button-background-color-active);
-  color: var(--tab-button-text-color-active);
+	background-color: var(--tab-button-background-color-active);
+	color: var(--tab-button-text-color-active);
 }
 
 :where(.accordion-tab.open .accordion-trigger :global(.icon)) {
-  color: var(--tab-icon-color-active);
+	color: var(--tab-icon-color-active);
 }
 
 :where(.accordion-tab.open .expander-icon .open-icon) {
-  opacity: 0;
+	opacity: 0;
 }
 
 :where(.accordion-tab.open .expander-icon .closed-icon) {
-  opacity: 1;
+	opacity: 1;
 }
 
 :where(.accordion-tab.disabled .accordion-trigger) {
-  color: var(--tab-button-text-color-disabled);
-  background-color: var(--tab-button-background-color-disabled);
+	color: var(--tab-button-text-color-disabled);
+	background-color: var(--tab-button-background-color-disabled);
 }
 
 :where(.accordion-tab.disabled .accordion-trigger :global(.icon)) {
-  color: var(--tab-icon-color-disabled);
+	color: var(--tab-icon-color-disabled);
 }
 
 @media (hover: hover) {
-  :where(.accordion-tab:not(.disabled) .accordion-trigger):hover {
-    color: var(--tab-button-text-color-hover);
-    background-color: var(--tab-button-background-color-hover);
-  }
+	:where(.accordion-tab:not(.disabled) .accordion-trigger):hover {
+		color: var(--tab-button-text-color-hover);
+		background-color: var(--tab-button-background-color-hover);
+	}
 
-  :where(.accordion-tab:not(.disabled) .accordion-trigger):hover:where(:global(.icon)) {
-    color: var(--tab-icon-color-hover);
-  }
+	:where(
+			.accordion-tab:not(.disabled) .accordion-trigger
+		):hover:where(:global(.icon)) {
+		color: var(--tab-icon-color-hover);
+	}
 }
 
 @container (min-width: 37.5em) {
-  :where(.accordion-tab .accordion-trigger) {
-    font-weight: var(--accordion-tab-font-weight-override, var(--font-weight-semibold));
-    font-size: var(--accordion-tab-font-size-override, var(--font-size-text-xl));
-    line-height: var(--accordion-tab-font-line-height-override, var(--font-lineheight-text-xl));
-    letter-spacing: var(--accordion-tab-font-letter-spacing-override, var(--font-letterspacing-text-xl));
-  }
+	:where(.accordion-tab .accordion-trigger) {
+		font-weight: var(
+			--accordion-tab-font-weight-override,
+			var(--font-weight-semibold)
+		);
+		font-size: var(
+			--accordion-tab-font-size-override,
+			var(--font-size-text-xl)
+		);
+		line-height: var(
+			--accordion-tab-font-line-height-override,
+			var(--font-lineheight-text-xl)
+		);
+		letter-spacing: var(
+			--accordion-tab-font-letter-spacing-override,
+			var(--font-letterspacing-text-xl)
+		);
+	}
 }

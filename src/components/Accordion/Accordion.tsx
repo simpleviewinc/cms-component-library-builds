@@ -1,8 +1,5 @@
 import React, { forwardRef } from 'react';
-import {
-	SVComponent,
-	HeadingType,
-} from '../../types/shared';
+import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { IconProps } from '../Icon';
 import { LinkProps } from '../Link';

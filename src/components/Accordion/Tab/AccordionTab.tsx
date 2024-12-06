@@ -1,5 +1,8 @@
-import React, {	forwardRef, useContext } from 'react';
-import { SVComponentWithChildren,	HeadingType } from '../../../types/shared';
+import React, { forwardRef, useContext } from 'react';
+import {
+	SVComponentWithChildren,
+	HeadingType,
+} from '../../../types/shared';
 import { IconType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
 import { useExpander } from '../../../hooks/useExpander';
@@ -41,47 +44,50 @@ export type AccordionTabProps = {
  * The AccordionTab component is a child of the Accordion component. Each AccordionTab is a distinct element with its own open state, heading, and content.
  */
 const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
-  function AccordionTab(
-    {
-      id,
-      label,
-      children,
-      heading = 3,
-      openIcon = {
-        name: 'plus-circle',
-        appearance: 'regular',
-      },
-      closedIcon = {
-        name: 'minus-circle',
-        appearance: 'regular',
-      },
-      className = '',
-      disabled = false,
-      style = {},
-      ...otherProps
-    },
-    refEl,
-  ) {
-    const { defaultOpen } = useContext(AccordionContext);
+	function AccordionTab(
+		{
+			id,
+			label,
+			children,
+			heading = 3,
+			openIcon = {
+				name: 'plus-circle',
+				appearance: 'regular',
+			},
+			closedIcon = {
+				name: 'minus-circle',
+				appearance: 'regular',
+			},
+			className = '',
+			disabled = false,
+			style = {},
+			...otherProps
+		},
+		refEl,
+	) {
+		const { defaultOpen } = useContext(AccordionContext);
 
-    const isOpen = defaultOpen === 'all' || defaultOpen === id || defaultOpen?.includes(id);
+		const isOpen =
+			defaultOpen === 'all' ||
+			defaultOpen === id ||
+			defaultOpen?.includes(id);
 
-    const {
-      ref,
-      open,
-      height,
-      handleExpanderClick: toggleOpen,
-    } = useExpander<HTMLDivElement>(isOpen);
+		const {
+			ref,
+			open,
+			height,
+			handleExpanderClick: toggleOpen,
+		} = useExpander<HTMLDivElement>(isOpen);
 
-    const classes = getClasses({
-      classes: [
-        'accordion-tab',
-        open ? 'open' : '',
-        disabled ? 'disabled' : '',
-        ...className.trim().split(' '),
-      ],
-      cssModules: [styles],
-    });
+		const classes = getClasses({
+			classes: [
+				'accordion-tab',
+				open ? 'open' : '',
+				disabled ? 'disabled' : '',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
 		return (
 			<ErrorBoundary name='Accordion Tab'>
@@ -156,7 +162,7 @@ const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
 				</div>
 			</ErrorBoundary>
 		);
-  }
+	},
 );
 
 export default AccordionTab;

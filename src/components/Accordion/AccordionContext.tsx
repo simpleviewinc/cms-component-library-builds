@@ -1,7 +1,4 @@
-import React, {
-	createContext,
-	useMemo,
-} from 'react';
+import React, { createContext, useMemo } from 'react';
 import type { AccordionProps } from './Accordion';
 import ErrorBoundary from '../ErrorBoundary';
 
