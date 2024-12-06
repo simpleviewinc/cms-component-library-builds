@@ -32,7 +32,7 @@ export default function useExpander<T extends HTMLElement>(
 				window.removeEventListener(ev, resizeHandler),
 			);
 		};
-	}, [ref]);
+	}, [ref, open]);
 
 	function handleExpanderClick() {
 		setOpen(!open);
