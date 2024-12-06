@@ -6,8 +6,8 @@ import usePopover, {
 	PopoverArgs,
 } from '../../hooks/usePopover/usePopover';
 import Button, { ButtonProps } from '../Button';
-import Link from '../Link';
-import Icon, { IconProps } from '../Icon';
+import SocialIcon, { SocialTypeOption } from '../SocialIcon/SocialIcon';
+import { IconProps } from '../Icon';
 import styles from './ShareButton.module.css';
 
 export type ShareButtonProps = {
@@ -38,21 +38,42 @@ export type ShareButtonProps = {
 } & SVComponent &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
-const shareItems: {
+export type ShareButtonMenuItem = {
+	/**
+	 * A unique identifier for the menu item
+	 */
 	id: string;
-	title: string;
-	iconColor: string;
-	icon: {
-		name: IconProps['name'];
-		appearance: IconProps['appearance'];
-	};
+	/**
+	 * The `aria-label` text for the menu item
+	 */
+	label: string;
+	/**
+	 * The color of the icon for the share option (defaults to gray-600)
+	 */
+	iconColor?: string;
+	/**
+	 * The icon for the share option
+	 */
+	icon: SocialTypeOption;
+	/**
+	 * The icon for the share option when `icon` is set to `custom`
+	 */
+	customIcon?: IconProps;
+	/**
+	 * A function that returns the URL for the share option
+	 * @param args - { pageUrl, pageTitle }
+	 * @returns string
+	 */
 	getUrl: (args: { pageUrl: string; pageTitle: string }) => string;
-}[] = [
+};
+
+const shareMenuItems: ShareButtonMenuItem[] = [
 	{
 		id: 'email',
-		title: 'Email',
+		label: 'Share by Email',
 		iconColor: 'var(--gray-600)',
-		icon: {
+		icon: 'custom',
+		customIcon: {
 			name: 'envelope',
 			appearance: 'regular',
 		},
@@ -61,45 +82,33 @@ const shareItems: {
 	},
 	{
 		id: 'twitter',
-		title: 'Twitter',
+		label: 'Share on Twitter',
 		iconColor: 'var(--base-black)',
-		icon: {
-			name: 'x-twitter',
-			appearance: 'brands',
-		},
+		icon: 'twitter-x',
 		getUrl: ({ pageUrl, pageTitle }) =>
 			`https://twitter.com/share?url=${pageUrl}&text=${pageTitle}`,
 	},
 	{
 		id: 'facebook',
-		title: 'Facebook',
+		label: 'Share on Facebook',
 		iconColor: '#0865FE',
-		icon: {
-			name: 'facebook-f',
-			appearance: 'brands',
-		},
+		icon: 'facebook',
 		getUrl: ({ pageUrl }) =>
 			`https://www.facebook.com/sharer/sharer.php?u=${pageUrl}`,
 	},
 	{
 		id: 'linkedin',
-		title: 'LinkedIn',
+		label: 'Share on LinkedIn',
 		iconColor: '#006EAB',
-		icon: {
-			name: 'linkedin',
-			appearance: 'brands',
-		},
+		icon: 'linkedin',
 		getUrl: ({ pageUrl, pageTitle }) =>
 			`https://www.linkedin.com/shareArticle?url=${pageUrl}&title=${pageTitle}`,
 	},
 	{
 		id: 'reddit',
-		title: 'Reddit',
+		label: 'Share on Reddit',
 		iconColor: '#F54300',
-		icon: {
-			name: 'reddit',
-			appearance: 'brands',
-		},
+		icon: 'reddit',
 		getUrl: ({ pageUrl, pageTitle }) =>
 			`https://reddit.com/submit?url=${pageUrl}&title=${pageTitle}`,
 	},
@@ -107,6 +116,14 @@ const shareItems: {
 
 /**
  * A button that opens a popover with share options
+ *
+ * CSS Custom Properties:
+ * - `--share-button-backdrop-filter-override`: The backdrop filter to apply to the share button
+ * - `--share-button-background-color-override`: The background color to apply to the share button
+ * - `--share-button-background-color-hover-override`: The background color to apply to the share button on hover
+ * - `--share-button-background-color-disabled-override`: The background color to apply to the share button when disabled
+ * - `--share-button-disabled-text-opacity-override`: The opacity to apply to the text of the share button when disabled
+ * - `--share-button-menu-background-override`: The background color to apply to the share button menu
  */
 const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 	function ShareButton(
@@ -180,21 +197,29 @@ const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 						/>
 					)}
 					<PopoverStyles />
-					<article {...popover}>
+					<div
+						{...popover}
+						aria-label='Share Menu'
+					>
 						<div className={styles['share-menu']}>
-							{shareItems.map((item) => (
-								<Link
+							{shareMenuItems.map((item) => (
+								<SocialIcon
 									className={
 										styles['share-menu-item']
 									}
 									style={
 										{
 											'--icon-color':
-												item.iconColor,
+												item.iconColor ||
+												'var(--gray-600)',
 										} as CSSProperties
 									}
 									key={item.id}
-									to={{
+									socialName={item.icon}
+									customIcon={item.customIcon}
+									aria-label={item.label}
+									sizeVariant='md'
+									link={{
 										url: item.getUrl({
 											pageUrl: encodeURIComponent(
 												pageUrl ||
@@ -209,22 +234,10 @@ const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 										}),
 										target: '_blank',
 									}}
-								>
-									<Icon
-										className={
-											styles['share-menu-icon']
-										}
-										iconSize='md'
-										widthType='fixed'
-										name={item.icon.name}
-										appearance={
-											item.icon.appearance
-										}
-									/>
-								</Link>
+								/>
 							))}
 						</div>
-					</article>
+					</div>
 				</div>
 			</ErrorBoundary>
 		);
