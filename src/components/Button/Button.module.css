@@ -34,7 +34,7 @@
 }
 
 :where(.btn.icon-btn, .link.icon-btn) {
-	--icon-btn-size: 2.25rem;
+	--icon-btn-size: var(--icon-btn-size-override, 2.25rem);
 	padding-block: var(--block-padding);
 	display: flex;
 	justify-content: center;
@@ -253,7 +253,7 @@
 	--inline-padding: var(--space-2);
 	--block-padding: var(--space-2);
 	--icon-gap: var(--space-0);
-	--icon-btn-size: 2.25rem;
+	--icon-btn-size: var(--icon-btn-size-override, 2.25rem);
 }
 
 :where(
@@ -297,7 +297,7 @@
 	--inline-padding: 0.625rem;
 	--block-padding: 0.625rem;
 	--icon-gap: var(--space-0);
-	--icon-btn-size: 2.5rem;
+	--icon-btn-size: var(--icon-btn-size-override, 2.5rem);
 }
 
 :where(
@@ -333,7 +333,7 @@
 	--inline-padding: var(--space-3);
 	--block-padding: var(--space-3);
 	--icon-gap: var(--space-0);
-	--icon-btn-size: 2.75rem;
+	--icon-btn-size: var(--icon-btn-size-override, 2.75rem);
 }
 
 :where(
@@ -369,7 +369,7 @@
 	--inline-padding: 0.875rem;
 	--block-padding: 0.875rem;
 	--icon-gap: var(--space-0);
-	--icon-btn-size: 3rem;
+	--icon-btn-size: var(--icon-btn-size-override, 3rem);
 }
 
 :where(
@@ -405,7 +405,7 @@
 	--inline-padding: var(--space-4);
 	--block-padding: var(--space-4);
 	--icon-gap: var(--space-0);
-	--icon-btn-size: 3.5rem;
+	--icon-btn-size: var(--icon-btn-size-override, 3.5rem);
 }
 
 :where(

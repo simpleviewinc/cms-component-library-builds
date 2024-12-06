@@ -1,20 +1,16 @@
-import React, { forwardRef } from 'react';
+import React, { CSSProperties, forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './ShareButton.module.css';
 import usePopover, {
 	PopoverArgs,
 } from '../../hooks/usePopover/usePopover';
 import Button, { ButtonProps } from '../Button';
 import Link from '../Link';
 import Icon, { IconProps } from '../Icon';
+import styles from './ShareButton.module.css';
 
 export type ShareButtonProps = {
-	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
 	/**
 	 * Controls for the popover behavior
 	 */
@@ -28,7 +24,7 @@ export type ShareButtonProps = {
 	 */
 	buttonText?: string;
 	/**
-	 * The color variant to use
+	 * The color variant to use for the button (does not apply to the popover menu)
 	 */
 	colorVariant?: 'light' | 'dark';
 	/**
@@ -40,11 +36,12 @@ export type ShareButtonProps = {
 	 */
 	pageTitle?: string;
 } & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
 const shareItems: {
 	id: string;
 	title: string;
+	iconColor: string;
 	icon: {
 		name: IconProps['name'];
 		appearance: IconProps['appearance'];
@@ -54,9 +51,10 @@ const shareItems: {
 	{
 		id: 'email',
 		title: 'Email',
+		iconColor: 'var(--gray-600)',
 		icon: {
 			name: 'envelope',
-			appearance: 'solid',
+			appearance: 'regular',
 		},
 		getUrl: ({ pageUrl, pageTitle }) =>
 			`mailto:?subject=${pageTitle}&body=${pageUrl}`,
@@ -64,18 +62,20 @@ const shareItems: {
 	{
 		id: 'twitter',
 		title: 'Twitter',
+		iconColor: 'var(--base-black)',
 		icon: {
-			name: 'twitter',
+			name: 'x-twitter',
 			appearance: 'brands',
 		},
 		getUrl: ({ pageUrl, pageTitle }) =>
-			`mailto:?subject=${pageTitle}&body=${pageUrl} https://twitter.com/share?url=${pageUrl}&text=${pageTitle}`,
+			`https://twitter.com/share?url=${pageUrl}&text=${pageTitle}`,
 	},
 	{
 		id: 'facebook',
 		title: 'Facebook',
+		iconColor: '#0865FE',
 		icon: {
-			name: 'facebook',
+			name: 'facebook-f',
 			appearance: 'brands',
 		},
 		getUrl: ({ pageUrl }) =>
@@ -84,6 +84,7 @@ const shareItems: {
 	{
 		id: 'linkedin',
 		title: 'LinkedIn',
+		iconColor: '#006EAB',
 		icon: {
 			name: 'linkedin',
 			appearance: 'brands',
@@ -94,6 +95,7 @@ const shareItems: {
 	{
 		id: 'reddit',
 		title: 'Reddit',
+		iconColor: '#F54300',
 		icon: {
 			name: 'reddit',
 			appearance: 'brands',
@@ -106,7 +108,7 @@ const shareItems: {
 /**
  * A button that opens a popover with share options
  */
-const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
+const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 	function ShareButton(
 		{
 			className = '',
@@ -155,46 +157,73 @@ const ShareButton = forwardRef<HTMLDivElement, ShareButtonProps>(
 			...trigger,
 			label: ariaLabel,
 			variant: 'custom',
+			size: 'small',
 			startIcon: buttonIcon,
+			className: styles['share-button-trigger'],
+			...sanitizedArgs,
 		};
 
 		return (
 			<ErrorBoundary name='ShareButton'>
-				<div
-					ref={ref}
-					className={classes}
-					{...sanitizedArgs}
-				>
+				<div className={classes}>
 					{buttonText?.length ? (
-						<Button {...buttonProps}>{buttonText}</Button>
+						<Button
+							ref={ref}
+							{...buttonProps}
+						>
+							{buttonText}
+						</Button>
 					) : (
-						<Button {...buttonProps} />
+						<Button
+							ref={ref}
+							{...buttonProps}
+						/>
 					)}
 					<PopoverStyles />
-					<article
-						className={styles['share-menu']}
-						{...popover}
-					>
-						{shareItems.map((item) => (
-							<Link
-								key={item.id}
-								to={{
-									url: item.getUrl({
-										pageUrl:
-											pageUrl ||
-											window.location.href,
-										pageTitle:
-											pageTitle || document.title,
-									}),
-									target: '_blank',
-								}}
-							>
-								<Icon
-									name={item.icon.name}
-									appearance={item.icon.appearance}
-								/>
-							</Link>
-						))}
+					<article {...popover}>
+						<div className={styles['share-menu']}>
+							{shareItems.map((item) => (
+								<Link
+									className={
+										styles['share-menu-item']
+									}
+									style={
+										{
+											'--icon-color':
+												item.iconColor,
+										} as CSSProperties
+									}
+									key={item.id}
+									to={{
+										url: item.getUrl({
+											pageUrl: encodeURIComponent(
+												pageUrl ||
+													window.location
+														.href,
+											),
+											pageTitle:
+												encodeURIComponent(
+													pageTitle ||
+														document.title,
+												),
+										}),
+										target: '_blank',
+									}}
+								>
+									<Icon
+										className={
+											styles['share-menu-icon']
+										}
+										iconSize='md'
+										widthType='fixed'
+										name={item.icon.name}
+										appearance={
+											item.icon.appearance
+										}
+									/>
+								</Link>
+							))}
+						</div>
 					</article>
 				</div>
 			</ErrorBoundary>
