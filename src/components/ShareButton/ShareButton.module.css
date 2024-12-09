@@ -12,6 +12,7 @@
 		var(--backdrop-blur-sm)
 	);
 	border-radius: 100%;
+	padding-block-end: 1px;
 }
 
 :where(.share-button.with-text .share-button-trigger) {
