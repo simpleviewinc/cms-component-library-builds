@@ -86,8 +86,8 @@ const Template: StoryFn<typeof Accordion> = (args: AccordionProps) => {
 	);
 };
 
-export const AllTabsClosed = Template.bind({});
-AllTabsClosed.args = {
+export const Default = Template.bind({});
+Default.args = {
 	defaultOpen: 'none',
 	headingTitle: 'Accordion',
 	headingButtonText: 'View All',
@@ -107,27 +107,38 @@ AllTabsClosed.args = {
 		<>
 			<AccordionTab
 				id={`${idPrefix}-1`}
-				disabled
 				label='Button content'
 			>
 				{contentWithButton}
 			</AccordionTab>
 			<AccordionTab
 				id={`${idPrefix}-2`}
+				label='HTML content'
+			>
+				{htmlContent}
+			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-3`}
 				label='String content'
 			>
 				{stringContent}
 			</AccordionTab>
 			<AccordionTab
-				id={`${idPrefix}-3`}
+				id={`${idPrefix}-4`}
 				label='Accordion to Jeff with a really really long title that will wrap on a new line'
 			>
 				{content}
 			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-5`}
+				label='Map content'
+			>
+				{mapContent}
+			</AccordionTab>
 		</>
 	),
 };
-AllTabsClosed.parameters = {
+Default.parameters = {
 	layout: 'fullscreen',
 };
 
@@ -182,9 +193,9 @@ AllTabsOpen.parameters = {
 	layout: 'fullscreen',
 };
 
-export const FirstTabOpen = Template.bind({});
-FirstTabOpen.args = {
-	defaultOpen: `${idPrefix}-1`,
+export const OneTabOpen = Template.bind({});
+OneTabOpen.args = {
+	defaultOpen: `${idPrefix}-3`,
 	headingTitle: 'Accordion',
 	headingButtonText: 'View All',
 	headingLink: {
@@ -209,12 +220,24 @@ FirstTabOpen.args = {
 			</AccordionTab>
 			<AccordionTab
 				id={`${idPrefix}-2`}
-				label='Accordion to Jeff'
+				label='HTML content'
+			>
+				{htmlContent}
+			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-3`}
+				label='String content'
+			>
+				{stringContent}
+			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-4`}
+				label='Accordion to Jeff with a really really long title that will wrap on a new line'
 			>
 				{content}
 			</AccordionTab>
 			<AccordionTab
-				id={`${idPrefix}-3`}
+				id={`${idPrefix}-5`}
 				label='Map content'
 			>
 				{mapContent}
@@ -222,12 +245,12 @@ FirstTabOpen.args = {
 		</>
 	),
 };
-FirstTabOpen.parameters = {
+OneTabOpen.parameters = {
 	layout: 'fullscreen',
 };
 
-export const TwoTabsOpen = Template.bind({});
-TwoTabsOpen.args = {
+export const MultipleTabsOpen = Template.bind({});
+MultipleTabsOpen.args = {
 	defaultOpen: [`${idPrefix}-1`, `${idPrefix}-2`],
 	headingTitle: 'Accordion',
 	headingButtonText: 'View All',
@@ -253,19 +276,31 @@ TwoTabsOpen.args = {
 			</AccordionTab>
 			<AccordionTab
 				id={`${idPrefix}-2`}
-				label='Accordion to Jeff'
+				label='HTML content'
+			>
+				{htmlContent}
+			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-3`}
+				label='String content'
+			>
+				{stringContent}
+			</AccordionTab>
+			<AccordionTab
+				id={`${idPrefix}-4`}
+				label='Accordion to Jeff with a really really long title that will wrap on a new line'
 			>
 				{content}
 			</AccordionTab>
 			<AccordionTab
-				id={`${idPrefix}-3`}
-				label='Accordion to Jeff'
+				id={`${idPrefix}-5`}
+				label='Map content'
 			>
-				{content}
+				{mapContent}
 			</AccordionTab>
 		</>
 	),
 };
-TwoTabsOpen.parameters = {
+MultipleTabsOpen.parameters = {
 	layout: 'fullscreen',
 };
