@@ -77,6 +77,7 @@ const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
 			open,
 			height,
 			handleExpanderClick: toggleOpen,
+			loaded,
 		} = useExpander<HTMLDivElement>(isOpen);
 
 		const classes = getClasses({
@@ -156,7 +157,7 @@ const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
 							aria-hidden={!open}
 							ref={ref}
 						>
-							{open && children}
+							{loaded && children}
 						</div>
 					</div>
 				</div>
