@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import { SVComponent } from '../../types/shared';
 import Icon, { IconProps } from '../Icon';
 import type { POI, Coordinates } from './types';
@@ -81,20 +81,23 @@ export type MapProps = {
  * - `--info-window-offset`: The gap between the POI marker icon and the info window. [`10px`]
  */
 
-const Map: React.FC<MapProps> = ({
-	provider = MapProviders.google,
-	pois = [],
-	centerPoint,
-	zoom,
-	onPanHandler = () => {},
-	onPOISelectHandler = (_id: POI['recid']) => {},
-	defaultSelectedPOI = '',
-	apiKey = '',
-	listingsCategoryMap,
-	markerIcon,
-	width = '100%',
-	height = '100svh',
-}) => {
+const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
+	{
+		provider = MapProviders.google,
+		pois = [],
+		centerPoint,
+		zoom,
+		onPanHandler = () => {},
+		onPOISelectHandler = (_id: POI['recid']) => {},
+		defaultSelectedPOI = '',
+		apiKey = '',
+		listingsCategoryMap,
+		markerIcon,
+		width = '100%',
+		height = '100svh',
+	},
+	ref
+) {
 	let MapProvider: React.ReactNode;
 
 	let marker: React.ReactNode = (
@@ -130,6 +133,7 @@ const Map: React.FC<MapProps> = ({
 		default:
 			MapProvider = (
 				<GoogleMapProvider
+					ref={ref}
 					pois={pois}
 					centerPoint={
 						typeof centerPoint?.lat === 'number' &&
@@ -155,6 +159,6 @@ const Map: React.FC<MapProps> = ({
 	}
 
 	return <ErrorBoundary name='Map'>{MapProvider}</ErrorBoundary>;
-};
+});
 
 export default Map;
