@@ -96,7 +96,7 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 		width = '100%',
 		height = '100svh',
 	},
-	ref
+	ref,
 ) {
 	let MapProvider: React.ReactNode;
 
