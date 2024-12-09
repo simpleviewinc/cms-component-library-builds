@@ -51,7 +51,10 @@
 	);
 
 	--tab-padding: var(--accordion-tab-padding-override, 20px);
-	--tab-content-padding: var(--accordion-tab-contnet-padding-override, 16px 20px 32px);
+	--tab-content-padding: var(
+		--accordion-tab-contnet-padding-override,
+		16px 20px 32px
+	);
 	--tab-transition: var(
 		--accordion-tab-transition-override,
 		0.3s ease
@@ -197,7 +200,10 @@
 @container (min-width: 37.5em) {
 	:where(.accordion-tab) {
 		--tab-padding: var(--accordion-tab-padding-override, 24px);
-		--tab-content-padding: var(--accordion-tab-content-padding-override, 20px 24px 40px);
+		--tab-content-padding: var(
+			--accordion-tab-content-padding-override,
+			20px 24px 40px
+		);
 	}
 
 	:where(.accordion-tab .accordion-trigger) {
