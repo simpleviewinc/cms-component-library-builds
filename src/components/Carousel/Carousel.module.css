@@ -1,0 +1,57 @@
+:where(.carousel) {
+	--carousel-display: flex;
+	--carousel-direction: column;
+	--carousel-columns: repeat(12, 1fr);
+	--carousel-rows: repeat(2, 1fr);
+	--carousel-gap: var(--space-3);
+	--carousel-name: rows;
+	margin-inline: auto;
+}
+
+:where(.carousel.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.carousel.contained-width) {
+	padding-inline: var(
+		--carousel-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--carousel-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+:where(.carousel .row-wrapper) {
+	display: var(--carousel-display-override, var(--carousel-display));
+	gap: var(--carousel-gap-override, var(--carousel-gap));
+	flex-direction: var(
+		--carousel-direction-override,
+		var(--carousel-direction)
+	);
+	grid-template-columns: var(
+		--carousel-columns-override,
+		var(--carousel-columns)
+	);
+	grid-template-rows: var(--carousel-rows-override, var(--carousel-rows));
+}
+
+:where(.carousel .row-wrapper > .container-root) {
+	container-type: var(--container-type-override, inline-size);
+	container-name: var(--carousel-name-override, var(--carousel-name));
+	height: 100%;
+	width: 100%;
+}
+
+@container (min-width: 37.5em) {
+	:where(.carousel) {
+		--carousel-gap: var(--space-4);
+		--carousel-columns: min-max(min-content, 1fr);
+	}
+
+	:where(.carousel .row-title) {
+		font-size: var(--font-size-display-sm);
+	}
+}
+
