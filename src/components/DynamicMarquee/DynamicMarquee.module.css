@@ -73,6 +73,11 @@
 	gap: var(--marquee-secondary-content-gap-override, 8px);
 }
 
+:where(.dynamic-marquee .content-wrapper .slide-secondary-wrapper :global(.img-cont)) {
+	--postcard-aspect-tablet-override: var(--marquee-postcard-layout-image-aspect-ratio-override,
+				2100 / 1063);
+}
+
 @container (min-width: 37.5em) {
 	:where(.dynamic-marquee .header) {
 		margin-bottom: var(--marquee-margin-bottom-override, 16px);
@@ -140,6 +145,8 @@
 			--marquee-postcard-layout-image-aspect-ratio-override,
 			2100 / 1063
 		);
+		--postcard-aspect-tablet-override: var(--marquee-postcard-layout-image-aspect-ratio-override,
+				2100 / 1063);
 	}
 
 	:where(
@@ -148,7 +155,7 @@
 				.slide-secondary:global(.postcard-layout)
 		) {
 		--postcard-layout-image-width-override: var(
-			--marquee-postcard-layout-image-width,
+			--marquee-image-postcard-layout-image-width,
 			225px
 		);
 		--postcard-layout-max-width: var(--marquee-postcard-layout-image-max-width, 1000px);
@@ -244,7 +251,7 @@
 				:global(.postcard)
 		) {
 		--postcard-layout-image-width-override: var(
-			--marquee-postcard-layout-image-width,
+			--marquee-image-postcard-layout-image-width,
 			225px
 		);
 	}
@@ -255,7 +262,7 @@
 				.slide-secondary-wrapper
 				:global(.img-cont)
 		) {
-		--aspect-ratio-override: var(
+		--postcard-aspect-tablet-override: var(
 			--marquee-postcard-layout-image-aspect-ratio-override,
 			2100 / 1063
 		);
