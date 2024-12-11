@@ -79,6 +79,9 @@ export * from './DifficultySticker';
 export { default as DropdownInput } from './DropdownInput';
 export * from './DropdownInput';
 
+export { default as DynamicMarquee } from './DynamicMarquee';
+export * from './DynamicMarquee';
+
 export { default as ExpandButton } from './ExpandButton';
 export * from './ExpandButton';
 
