@@ -54,100 +54,83 @@ export type DynamicMarqueeProps = {
  * Dynamic Marquee displays data as a cover and three postcards.
  */
 
-const DynamicMarquee = forwardRef<
-	HTMLDivElement,
-	DynamicMarqueeProps
->(function DynamicMarquee(
-	{
-		data,
-		listingsCategoryMap,
-		slideHeading = 3,
-		heading = 2,
-		headingTitle,
-		headingLink,
-		headingLinkEndIcon = {
-			name: 'chevron-right',
-			appearance: 'solid',
-			iconSize: 'sm',
+const DynamicMarquee = forwardRef<HTMLDivElement, DynamicMarqueeProps>(
+	function DynamicMarquee(
+		{
+			data,
+			listingsCategoryMap,
+			slideHeading = 3,
+			heading = 2,
+			headingTitle,
+			headingLink,
+			headingLinkEndIcon = {
+				name: 'chevron-right',
+				appearance: 'solid',
+				iconSize: 'sm',
+			},
+			headingButtonText = 'View All',
+			fullwidth,
+			className = '',
+			...otherProps
 		},
-		headingButtonText = 'View All',
-		fullwidth,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'dynamic-marquee',
-			fullwidth ? 'full-width' : 'contained-width',
-			...className.trim().split(' '),
-		],
-		cssModules: [styles],
-	});
+		ref,
+	) {
+		const classes = getClasses({
+			classes: [
+				'dynamic-marquee',
+				fullwidth ? 'full-width' : 'contained-width',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
-  const sanitizedArr = data.slice(0, 4);
+		const sanitizedArr = data.slice(0, 4);
 
-	if (data.length > 4) {
-		if (
-			typeof process !== 'undefined' &&
-			process.env?.NODE_ENV !== 'production'
-		) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`Dynamic Marquee: Received too many slides in data. Only the first four will render.`,
-			);
+		if (data.length > 4) {
+			if (
+				typeof process !== 'undefined' &&
+				process.env?.NODE_ENV !== 'production'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`Dynamic Marquee: Received too many slides in data. Only the first four will render.`,
+				);
+			}
 		}
-	}
-	if (data.length < 4) {
-		if (
-			typeof process !== 'undefined' &&
-			process.env?.NODE_ENV !== 'production'
-		) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`Dynamic Marquee: Requires four slides to render but ${data.length} provided. Component will not render.`,
-			);
+		if (data.length < 4) {
+			if (
+				typeof process !== 'undefined' &&
+				process.env?.NODE_ENV !== 'production'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`Dynamic Marquee: Requires four slides to render but ${data.length} provided. Component will not render.`,
+				);
+			}
+			return <div />;
 		}
-		return <div />;
-	}
-	return (
-		<ErrorBoundary name='Dynamic Marquee'>
-			<div
-				ref={ref}
-				className={classes}
-				{...otherProps}
-			>
-				<CollectionHeader
-					className={styles.header}
-					title={headingTitle}
-					heading={heading}
-					link={headingLink}
-					linkEndIcon={headingLinkEndIcon}
-					buttonName={headingButtonText}
-				/>
-				<div className={styles['content-wrapper']}>
-					{sanitizedArr.map(
-						(datum, index) =>
-							index === 0 && (
-								<Cover
-									className={styles['slide-primary']}
-									key={datum.recid}
-									heading={slideHeading}
-									listingsCategoryMap={
-										listingsCategoryMap
-									}
-									data={datum}
-								/>
-							),
-					)}
-					<div className={styles['slide-secondary-wrapper']}>
+		return (
+			<ErrorBoundary name='Dynamic Marquee'>
+				<div
+					ref={ref}
+					className={classes}
+					{...otherProps}
+				>
+					<CollectionHeader
+						className={styles.header}
+						title={headingTitle}
+						heading={heading}
+						link={headingLink}
+						linkEndIcon={headingLinkEndIcon}
+						buttonName={headingButtonText}
+					/>
+					<div className={styles['content-wrapper']}>
 						{sanitizedArr.map(
 							(datum, index) =>
-								index !== 0 && (
-									<Postcard
+								index === 0 && (
+									<Cover
 										className={
-											styles['slide-secondary']
+											styles['slide-primary']
 										}
 										key={datum.recid}
 										heading={slideHeading}
@@ -158,11 +141,35 @@ const DynamicMarquee = forwardRef<
 									/>
 								),
 						)}
+						<div
+							className={
+								styles['slide-secondary-wrapper']
+							}
+						>
+							{sanitizedArr.map(
+								(datum, index) =>
+									index !== 0 && (
+										<Postcard
+											className={
+												styles[
+													'slide-secondary'
+												]
+											}
+											key={datum.recid}
+											heading={slideHeading}
+											listingsCategoryMap={
+												listingsCategoryMap
+											}
+											data={datum}
+										/>
+									),
+							)}
+						</div>
 					</div>
 				</div>
-			</div>
-		</ErrorBoundary>
-	);
-});
+			</ErrorBoundary>
+		);
+	},
+);
 
 export default DynamicMarquee;

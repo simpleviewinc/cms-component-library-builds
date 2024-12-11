@@ -11,7 +11,10 @@
 		--postcard-layout-title-line-height-override,
 		var(--font-lineheight-text-md)
 	);
-	--postcard-image-width: var(--postcard-layout-image-width-override, var(--postcard-layout-image-width, 100px));
+	--postcard-image-width: var(
+		--postcard-layout-image-width-override,
+		var(--postcard-layout-image-width, 100px)
+	);
 	--postcard-layout-border-radius: var(--radius-xl);
 	--postcard-layout-border-size: 1px;
 

@@ -1,8 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import DynamicMarquee, {
-	DynamicMarqueeProps,
-} from './DynamicMarquee';
+import DynamicMarquee, { DynamicMarqueeProps } from './DynamicMarquee';
 import * as testData from '../../utils/test-data';
 
 export default {
