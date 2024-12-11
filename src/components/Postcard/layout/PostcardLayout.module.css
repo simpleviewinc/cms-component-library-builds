@@ -11,13 +11,13 @@
 		--postcard-layout-title-line-height-override,
 		var(--font-lineheight-text-md)
 	);
-	--postcard-layout-image-width: 100px;
+	--postcard-image-width: var(--postcard-layout-image-width-override, var(--postcard-layout-image-width, 100px));
 	--postcard-layout-border-radius: var(--radius-xl);
 	--postcard-layout-border-size: 1px;
 
 	width: 100%;
 	max-width: 900px;
-	min-height: 125px;
+	min-height: var(--postcard-layout-min-height-override, 125px);
 	container-type: inline-size;
 	box-sizing: border-box;
 	position: relative;
@@ -51,7 +51,7 @@
 	position: relative;
 	max-width: var(--space-24);
 	background-color: lightgray;
-	min-width: var(--postcard-layout-image-width);
+	min-width: var(--postcard-image-width);
 	overflow: hidden;
 }
 
@@ -132,7 +132,7 @@
 	:where(.postcard-layout) {
 		--postcard-layout-image-width: 225px;
 		--postcard-layout-border-radius: var(--radius-2xl);
-		min-height: 225px;
+		min-height: var(--postcard-layout-min-height-override, 225px);
 	}
 
 	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
@@ -183,7 +183,7 @@
 @container (min-width: 56.25em) {
 	:where(.postcard-layout) {
 		--postcard-layout-image-width: 375px;
-		min-height: 250px;
+		min-height: var(--postcard-layout-min-height-override, 250px);
 	}
 
 	:where(
