@@ -73,9 +73,16 @@
 	gap: var(--marquee-secondary-content-gap-override, 8px);
 }
 
-:where(.dynamic-marquee .content-wrapper .slide-secondary-wrapper :global(.img-cont)) {
-	--postcard-aspect-tablet-override: var(--marquee-postcard-layout-image-aspect-ratio-override,
-				2100 / 1063);
+:where(
+		.dynamic-marquee
+			.content-wrapper
+			.slide-secondary-wrapper
+			:global(.img-cont)
+	) {
+	--postcard-aspect-tablet-override: var(
+		--marquee-postcard-layout-image-aspect-ratio-override,
+		2100 / 1063
+	);
 }
 
 @container (min-width: 37.5em) {
@@ -145,8 +152,10 @@
 			--marquee-postcard-layout-image-aspect-ratio-override,
 			2100 / 1063
 		);
-		--postcard-aspect-tablet-override: var(--marquee-postcard-layout-image-aspect-ratio-override,
-				2100 / 1063);
+		--postcard-aspect-tablet-override: var(
+			--marquee-postcard-layout-image-aspect-ratio-override,
+			2100 / 1063
+		);
 	}
 
 	:where(
@@ -158,7 +167,10 @@
 			--marquee-image-postcard-layout-image-width,
 			225px
 		);
-		--postcard-layout-max-width: var(--marquee-postcard-layout-image-max-width, 1000px);
+		--postcard-layout-max-width: var(
+			--marquee-postcard-layout-image-max-width,
+			1000px
+		);
 	}
 }
 
