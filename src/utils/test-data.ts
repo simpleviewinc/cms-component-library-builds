@@ -14,7 +14,7 @@ export const listingsCategoryMap: CategoryMap = {
 
 export const accommodation: DataType = {
 	_id: 'K239854BH5',
-	recid: 1,
+	recid: 11,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
 	description:
@@ -101,7 +101,7 @@ export const accommodation: DataType = {
 
 export const bookDirect: DataType = {
 	_id: 'K239854BH5',
-	recid: 1,
+	recid: 12,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
 	description:
@@ -424,7 +424,7 @@ export const tour: DataType = {
 
 export const event: DataType = {
 	_id: '4088354HUG34',
-	recid: 1,
+	recid: 13,
 	type: 'event',
 	title: 'The 1975 At Their Very Best Featuring Phoebe Bridgers',
 	description:
@@ -457,7 +457,7 @@ export const event: DataType = {
 
 export const blog: DataType = {
 	_id: '092454Y89G',
-	recid: 1,
+	recid: 14,
 	type: 'blog',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
 	link: {
@@ -487,7 +487,7 @@ export const blog: DataType = {
 
 export const trail: DataType = {
 	_id: '82498GH484',
-	recid: 1,
+	recid: 15,
 	type: 'trail',
 	title: 'Romero Pools',
 	description:
@@ -534,7 +534,7 @@ export const trail: DataType = {
 
 export const offer: DataType = {
 	_id: '835448N48FG8',
-	recid: 1,
+	recid: 16,
 	type: 'offer',
 	title: 'Kids Eat Free On Mondays',
 	description:
@@ -564,7 +564,7 @@ export const offer: DataType = {
 
 export const navItem: DataType = {
 	_id: '58080H8F4CN8',
-	recid: 1,
+	recid: 17,
 	type: 'navItem',
 	title: 'Things To Do',
 	description:
@@ -582,7 +582,7 @@ export const navItem: DataType = {
 
 export const video: DataType = {
 	_id: '5388VGH8CV',
-	recid: 1,
+	recid: 18,
 	type: 'slide',
 	title: 'Default Video Slide Title',
 	description:
@@ -604,7 +604,7 @@ export const video: DataType = {
 
 export const slide: DataType = {
 	_id: '54893HV848',
-	recid: 1,
+	recid: 19,
 	type: 'slide',
 	title: 'Default Slide Title',
 	description:
@@ -626,7 +626,7 @@ export const slide: DataType = {
 
 export const mediaGallery: DataType = {
 	_id: '4283498HGV4',
-	recid: 1,
+	recid: 20,
 	type: 'mediagallery',
 	title: 'Media Gallery Title',
 	description:
