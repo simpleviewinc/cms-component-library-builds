@@ -19,7 +19,7 @@
 	--postcard-layout-border-size: 1px;
 
 	width: 100%;
-	max-width: 900px;
+	max-width: var(--postcard-layout-max-width, 900px);
 	min-height: var(--postcard-layout-min-height-override, 125px);
 	container-type: inline-size;
 	box-sizing: border-box;
