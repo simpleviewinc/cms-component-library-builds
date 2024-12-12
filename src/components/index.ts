@@ -221,6 +221,9 @@ export * from './Rating';
 export { default as SearchInput } from './SearchInput';
 export * from './SearchInput';
 
+export { default as ShareButton } from './ShareButton';
+export * from './ShareButton';
+
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';
 
