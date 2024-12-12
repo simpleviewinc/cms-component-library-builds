@@ -31,6 +31,8 @@
 
 :where(.btn .icon, .link .icon) {
 	flex-shrink: 0;
+	transition: color var(--button-transition-override, 200ms linear),
+		opacity var(--button-transition-override, 200ms linear);
 }
 
 :where(.btn.icon-btn, .link.icon-btn) {
