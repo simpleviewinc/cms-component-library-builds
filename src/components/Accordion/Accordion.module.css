@@ -1,125 +1,38 @@
 :where(.accordion) {
-	--tab-button-background-color: var(--color-bg-meta);
-	--tab-button-background-color-hover: var(--color-bg-meta-hover);
-	--tab-button-background-color-active: var(--color-brand-primary);
-
-	--tab-button-text-color: var(--color-text-primary);
-	--tab-button-text-color-hover: var(--tab-button-text-color);
-	--tab-button-text-color-active: var(--color-white);
-
-	--tab-icon-color: var(--color-text-meta);
-	--tab-icon-color-hover: var(--tab-icon-color);
-	--tab-icon-color-active: var(--tab-button-text-color-active);
-
-	--tab-padding: 24px;
-	--tab-transition: 0.3s ease;
-
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
-	gap: 12px;
+	gap: var(--accordion-tabs-gap-override, 8px);
 	container-type: inline-size;
+}
+
+:where(.accordion.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.accordion.contained-width) {
+	padding-inline: var(
+		--accordion-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--accordion-max-width-override,
+		var(--width-content-with-margin)
+	);
 }
 
 :where(.accordion-tab) {
 	position: relative;
 }
 
-:where(
-		.accordion-tab .accordion-heading,
-		.accordion-tab .accordion-title
-	) {
-	margin: 0;
-}
-
-:where(.accordion-tab .accordion-trigger) {
-	display: block;
-	width: 100%;
-	padding: var(--tab-padding);
-	margin: 0;
-	font-family: var(--font-brand-body);
-	font-weight: var(--font-weight-6);
-	font-size: var(--font-size-1);
-	line-height: 1;
-	text-align: start;
-	color: var(--tab-button-text-color);
-	border: none;
-	border-radius: 16px;
-	background-color: var(--tab-button-background-color);
-	transition: background-color var(--tab-transition),
-		color var(--tab-transition);
-}
-
-:where(.accordion-tab .accordion-title) {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
-	font: inherit;
-	line-height: inherit;
-	color: inherit;
-}
-
-:where(.accordion-tab .expander-icon) {
-	position: relative;
-	display: block;
-	flex-shrink: 0;
-}
-
-:where(.accordion-tab .expander-icon :global(.icon)) {
-	font-size: var(--font-size-4);
-	color: var(--tab-icon-color);
-	transition: opacity var(--tab-transition);
-}
-
-:where(.accordion-tab .expander-icon .closed-icon) {
-	position: absolute;
-	top: 0;
-	left: 0;
-	opacity: 0;
-}
-
-:where(.accordion-tab .accordion-inner) {
-	overflow: hidden;
-	transition: height var(--tab-transition);
-}
-
-:where(.accordion-tab .accordion-content) {
-	padding: var(--tab-padding);
-}
-
-@container (min-width: 64em) {
-	:where(.accordion-tab .accordion-trigger) {
-		font-size: var(--font-size-3);
-		line-height: var(--font-lineheight-1);
-	}
-}
-
-:where(.accordion-tab.open .accordion-trigger) {
-	background-color: var(--tab-button-background-color-active);
-	color: var(--tab-button-text-color-active);
-}
-
-:where(.accordion-tab.open .accordion-trigger :global(.icon)) {
-	color: var(--tab-icon-color-active);
-}
-
-:where(.accordion-tab.open .expander-icon .open-icon) {
-	opacity: 0;
-}
-
-:where(.accordion-tab.open .expander-icon .closed-icon) {
-	opacity: 1;
-}
-
-@media (hover: hover) {
-	:where(.accordion-tab:not(.open) .accordion-trigger):hover {
-		color: var(--tab-button-text-color-hover);
-		background-color: var(--tab-button-background-color-hover);
+@container (min-width: 62.5em) {
+	:where(.accordion) {
+		margin: 0 auto;
+		max-width: var(--accordion-max-width-override, 900px);
 	}
 
-	:where(.accordion-tab:not(.open) .accordion-trigger):hover
-		:where(:global(.icon)) {
-		color: var(--tab-icon-color-hover);
+	:where(.accordion.contained-width) {
+		padding-inline: var(--accordion-padding-inline-override, 0);
+		max-width: var(--accordion-max-width-override, 900px);
 	}
 }

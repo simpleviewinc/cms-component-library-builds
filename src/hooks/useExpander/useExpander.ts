@@ -5,16 +5,21 @@ export type ExpanderReturn<T> = {
 	open: boolean;
 	height: string | number | undefined;
 	handleExpanderClick: () => void;
+	loaded: boolean;
 };
 
 export default function useExpander<T extends HTMLElement>(
 	defaultOpen = false,
 ): ExpanderReturn<T> {
 	const [open, setOpen] = useState<boolean>(defaultOpen);
+	const [loaded, setLoaded] = useState<boolean>(defaultOpen);
 	const [height, setHeight] = useState<number | undefined>(0);
 	const ref = useRef<T>(null);
 
 	useEffect(() => {
+		if (open && !loaded) {
+			setLoaded(true);
+		}
 		function resizeHandler() {
 			if (!ref?.current) return;
 
@@ -32,11 +37,11 @@ export default function useExpander<T extends HTMLElement>(
 				window.removeEventListener(ev, resizeHandler),
 			);
 		};
-	}, [ref]);
+	}, [ref, loaded, open]);
 
 	function handleExpanderClick() {
 		setOpen(!open);
 	}
 
-	return { ref, open, height, handleExpanderClick };
+	return { ref, open, height, handleExpanderClick, loaded };
 }
