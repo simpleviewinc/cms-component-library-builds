@@ -28,10 +28,10 @@ import { ImageTidbitProps } from '../ImageTidbit';
 import loadStyles from './CarouselDynamicModulesImport';
 import { IconProps } from '../Icon';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
-import styles from './Carousel.module.css';
 import CarouselArrows from '../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
 import CarouselPositionIndicator from '../Pagination/CarouselPositionIndicator';
+import styles from './Carousel.module.css';
 
 // tuple of [desktop, tablet, mobile]
 const slidesPerViewMap = {
@@ -144,7 +144,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 				const value = Number(target.dataset.slideNum);
 
 				swiperRef.current?.slideToLoop(value);
-				setActiveIndex(value);
+				// setActiveIndex(value);
 			}
 
 			dotsEl.addEventListener('click', handleDotsClick);
@@ -289,14 +289,14 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 							<CarouselPositionIndicator
 								className={styles['position-indicator']}
 								totalPages={dataArray.length}
-								page={activeIndex}
+								page={activeIndex + 1}
 							/>
 							<ActiveSlideIndicator
 								ref={dotsRef}
 								className={styles.dots}
 								totalSlides={dataArray.length}
 								activeSlide={activeIndex}
-								setActiveSlide={setActiveIndex}
+								// setActiveSlide={setActiveIndex}
 								colorVariant='dark'
 								size='large'
 							/>
