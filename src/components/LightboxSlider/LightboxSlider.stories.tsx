@@ -17,15 +17,11 @@ import { DataType } from '../../types/data-types';
 export type DemoProps = {
 	items?: DataType[];
 	showDots?: boolean;
-	thumbnails?: React.ReactElement[];
-	thumbnailSlidesPerView?: number;
 };
 
 const Demo = ({
 	items,
 	showDots = false,
-	thumbnails,
-	thumbnailSlidesPerView = 3,
 }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
@@ -64,8 +60,6 @@ const Demo = ({
 			>
 				<LightboxSlider
 					isOpen={lightBoxOpen}
-					thumbnails={thumbnails}
-					thumbnailSlidesPerView={thumbnailSlidesPerView}
 					showDots={showDots}
 					items={items.map((item) => ({
 						_id: item._id,
@@ -73,8 +67,8 @@ const Demo = ({
 							item.asset.videourl || item.asset.thumbnail,
 						type: item.asset.type,
 						defaultImage: item.asset.thumbnail,
-						caption:
-							'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+						caption: item.description || item.teaser,
+						credit: item.credit,
 					}))}
 				/>
 			</Lightbox>
@@ -101,80 +95,18 @@ const Template: StoryFn = (args) => <Demo {...args} />;
 export const StandardWithImages = Template.bind({});
 StandardWithImages.args = {
 	items: [accommodation, restaurant, attraction],
+	showDots: false,
 };
 
 export const StandardWithVideo = Template.bind({});
 StandardWithVideo.args = {
 	items: [video, event, tour],
+	showDots: false,
 };
 
-export const StandardWithVideoDotsThumbnails = Template.bind({});
+export const StandardWithVideoDots = Template.bind({});
 
-StandardWithVideoDotsThumbnails.args = {
+StandardWithVideoDots.args = {
 	items: [video, accommodation, restaurant, event, tour],
 	showDots: true,
-	thumbnailSlidesPerView: 3,
-	thumbnails: [video, accommodation, restaurant, event, tour].map(
-		(item) => (
-			<div
-				key={Math.random()}
-				style={{
-					height: '100px',
-					width: '100%',
-				}}
-			>
-				<Image
-					id={item.asset._id}
-					sources={[
-						{
-							imageUrl:
-								item.asset.videourl ||
-								item.asset.thumbnail,
-							minScreenWidth: '1440px',
-							imageFormat: 'avif',
-						},
-					]}
-					defaultSource={{
-						imageUrl: item.asset.thumbnail,
-						width: 640,
-						height: 996,
-					}}
-				/>
-			</div>
-		),
-	),
-};
-export const StandardWithVideoDotsThumbnailsAndLessThanThreeSlides =
-	Template.bind({});
-
-StandardWithVideoDotsThumbnailsAndLessThanThreeSlides.args = {
-	items: [video, event, tour],
-	showDots: true,
-	thumbnailSlidesPerView: 3,
-	thumbnails: [video, event, tour].map((item) => (
-		<div
-			key={Math.random()}
-			style={{
-				height: '100px',
-				width: '100%',
-			}}
-		>
-			<Image
-				id={item.asset._id}
-				sources={[
-					{
-						imageUrl:
-							item.asset.videourl || item.asset.thumbnail,
-						minScreenWidth: '1440px',
-						imageFormat: 'avif',
-					},
-				]}
-				defaultSource={{
-					imageUrl: item.asset.thumbnail,
-					width: 640,
-					height: 996,
-				}}
-			/>
-		</div>
-	)),
 };

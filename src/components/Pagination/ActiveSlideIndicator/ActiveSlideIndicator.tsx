@@ -25,6 +25,11 @@ export type ActiveSlideIndicatorProps = {
 	 * A function that changes the state of isOpen based on a user event, like a click.
 	 */
 	setActiveSlide?: React.Dispatch<React.SetStateAction<number>>;
+	handleIndicatorClick?: (
+		e:
+			| React.MouseEvent<HTMLElement>
+			| React.KeyboardEvent<HTMLElement>,
+	) => void;
 } & SVComponent;
 
 /**
@@ -41,6 +46,7 @@ const ActiveSlideIndicator = forwardRef<
 		totalSlides,
 		colorVariant = 'light',
 		setActiveSlide,
+		handleIndicatorClick,
 		...props
 	},
 	forwardedRef,
@@ -105,9 +111,13 @@ const ActiveSlideIndicator = forwardRef<
 			| React.MouseEvent<HTMLElement>
 			| React.KeyboardEvent<HTMLElement>,
 	) => {
-		const targetEl = e.target as HTMLElement;
-		if (setActiveSlide) {
-			setActiveSlide(Number(targetEl.dataset?.slideNum));
+		if (handleIndicatorClick) {
+        handleIndicatorClick(e);
+    } else {
+			const targetEl = e.target as HTMLElement;
+			if (setActiveSlide) {
+				setActiveSlide(Number(targetEl.dataset?.slideNum));
+			}
 		}
 	};
 

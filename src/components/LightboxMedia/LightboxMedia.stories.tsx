@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
-import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
+import LightboxMedia from './LightboxMedia';
+import LightboxButton from '../LightboxButton';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
+import { LightboxImageProps } from './LightboxImage';
 import Image from '../Image';
 import {
 	mediaGallery,
@@ -10,6 +12,7 @@ import {
 	restaurant,
 	attraction,
 	video,
+	slide,
 	tour,
 } from '../../utils/test-data';
 
@@ -39,20 +42,18 @@ const Demo = ({
 					margin: '5%',
 				}}
 			>
-				<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
-				<Image
-					id={mediaGallery.asset._id}
-					onClick={() => setLightBoxOpen(true)}
-					tabIndex={0}
-					onKeyDown={(event) =>
-						(event.key === 'Enter' ||
-							event.key === 'Space') &&
-						setLightBoxOpen(true)
-					}
-					defaultSource={{
-						imageUrl: mediaGallery.asset.thumbnail,
-					}}
-				/>
+				<LightboxButton
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
+				>
+					<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
+					<Image
+						id={mediaGallery.asset._id}
+						defaultSource={{
+							imageUrl: mediaGallery.asset.thumbnail,
+						}}
+					/>
+				</LightboxButton>
 			</div>
 			<LightboxMedia
 				isOpen={lightBoxOpen}
@@ -104,6 +105,7 @@ WithSingleVideo.args = {
 
 export const WithSlider = Template.bind({});
 const sliderItems = [
+	slide,
 	accommodation,
 	restaurant,
 	attraction,
@@ -117,13 +119,14 @@ const mappedSliderItems = sliderItems.map((item) => ({
 	type: item.asset.type,
 	defaultImage: item.asset.thumbnail,
 	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+	credit: item.credit
 }));
 
 WithSlider.args = {
 	type: 'slider',
 	media: {
 		items: mappedSliderItems,
-		showDots: true,
+		showDots: false,
 		isOpen: true,
 	},
 };

@@ -10,8 +10,6 @@ enum TextStyleVariants {
 	slideTitle = 'text-slide-title',
 	slideMeta = 'text-slide-meta',
 	slideBody = 'text-slide-body',
-	slideSponsored = 'text-slide-sponsored',
-	lightBoxCaption = 'text-lightbox-caption',
 	bulletText = 'text-bullet-text',
 
 	displayXs = 'display-xs',

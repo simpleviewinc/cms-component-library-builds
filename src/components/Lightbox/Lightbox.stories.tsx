@@ -4,7 +4,6 @@ import Lightbox from './Lightbox';
 import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import { Text } from '../Text';
-import Icon from '../Icon';
 import { mediaGallery } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
 
@@ -73,16 +72,8 @@ WithSingleImage.args = {
 				}}
 				altText={mediaGallery.asset.altText}
 			/>
-			<Text variant='lightBoxCaption'>
+			<Text variant='textSm' style={{ color: 'white' }}>
 				Lorem ipsum dolor sit amet, consectetur adipiscing elit
-			</Text>
-			<Text variant='lightBoxCaption'>
-				<Icon
-					name='camera-retro'
-					appearance='regular'
-					style={{ marginRight: '5px' }}
-				/>
-				{mediaGallery.credit}
 			</Text>
 		</div>
 	),

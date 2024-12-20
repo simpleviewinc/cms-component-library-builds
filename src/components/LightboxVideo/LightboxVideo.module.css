@@ -1,0 +1,27 @@
+:where(.lightbox-video .video) {
+  margin-bottom: 0.5rem;
+}
+
+:where(.lightbox-video .caption) {
+  color: var(--lightbox-video-caption-color-override, var(--base-white));
+  font-size: var(--lightbox-video-caption-font-size-override, var(--font-size-text-xs));
+  line-height: var(--lightbox-video-caption-line-height-override, var(--font-lineheight-text-xs));
+  letter-spacing: var(--lightbox-video-caption-letter-spacing-override, var(--font-letterspacing-text-xs));
+  font-weight: var(--lightbox-video-caption-font-weight-override, var(--font-weight-regular));
+}
+
+@container (min-width: 35em) {
+  :where(.lightbox-video .caption) {
+    font-size: var(--lightbox-video-caption-font-size-override, var(--font-size-text-sm));
+    line-height: var(--lightbox-video-caption-line-height-override, var(--font-lineheight-text-sm));
+    letter-spacing: var(--lightbox-video-caption-letter-spacing-override, var(--font-letterspacing-text-sm));
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.lightbox-video .caption) {
+    font-size: var(--lightbox-video-caption-font-size-override, var(--font-size-text-sm));
+    line-height: var(--lightbox-video-caption-line-height-override, var(--font-lineheight-text-sm));
+    letter-spacing: var(--lightbox-video-caption-letter-spacing-override, var(--font-letterspacing-text-sm));
+  }
+}

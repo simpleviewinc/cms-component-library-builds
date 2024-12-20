@@ -1,8 +1,10 @@
 import React, { useState, useEffect, forwardRef } from 'react';
+import { getClasses } from '../../lib/componentLib';
 import Video from '../Video';
 import { Text } from '../Text';
 import { SVComponent } from '../../types/shared';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './LightboxVideo.module.css';
 
 export type LightboxVideoProps = {
 	/**
@@ -55,6 +57,14 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 		},
 		ref,
 	) {
+
+		const classes = getClasses({
+			classes: [
+				'lightbox-video',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 		const [isVideoPlaying, setIsVideoPlaying] = useState(isPlaying);
 		const [resetVideo, setResetVideo] = useState(reset);
 		const [hasBeenPlayed, setHasBeenPlayed] = useState(false);
@@ -102,10 +112,11 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 			<ErrorBoundary name='Lightbox Video'>
 				<div
 					ref={ref}
-					className={className}
+					className={classes}
 					{...props}
 				>
 					<Video
+						className={styles.video}
 						source={source}
 						playing={isVideoPlaying}
 						onPlay={onPlayFunction}
@@ -113,7 +124,13 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 						reset={defaultResetState}
 						handleReset={onResetFunction}
 					/>
-					<Text variant='lightBoxCaption'>{caption}</Text>
+					<Text
+						className={styles.caption}
+						variant='textXs'
+						weight='regular'
+					>
+						{caption}
+					</Text>
 				</div>
 			</ErrorBoundary>
 		);

@@ -4,16 +4,9 @@ import { SVComponent } from '../../types/shared';
 import Lightbox from '../Lightbox';
 import LightboxSlider, { LightboxSliderProps } from '../LightboxSlider';
 import LightboxVideo, { LightboxVideoProps } from '../LightboxVideo';
-import Image, { ImageProps } from '../Image';
-import { Text } from '../Text';
-import Icon from '../Icon';
-import styles from './LightboxMedia.module.css';
+import LightboxImage, { LightboxImageProps } from './LightboxImage';
 import ErrorBoundary from '../ErrorBoundary';
-
-export type LightboxImageProps = {
-	caption?: string;
-	credit?: string;
-} & ImageProps;
+import styles from './LightboxMedia.module.css';
 
 export type LightboxMediaProps = {
 	/**
@@ -66,27 +59,13 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 						/>
 					);
 				case 'image':
-					if ('caption' in media && 'credit' in media) {
-						return (
-							<div>
-								<Image
-									{...(media as LightboxImageProps)}
-								/>
-								<Text variant='lightBoxCaption'>
-									{media.caption && media.caption}
-								</Text>
-								<Text variant='lightBoxCaption'>
-									<Icon
-										name='camera-retro'
-										appearance='regular'
-										style={{ marginRight: '5px' }}
-									/>
-									{media.credit && media.credit}
-								</Text>
-							</div>
-						);
-					}
-					return <Image {...(media as LightboxImageProps)} />;
+					return (
+						<div>
+							<LightboxImage
+								{...(media as LightboxImageProps)}
+							/>
+						</div>
+					);
 				default:
 					return <div>{/** No type found for item */}</div>;
 			}

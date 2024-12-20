@@ -7,8 +7,7 @@ import React, {
 } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
-import Icon from '../Icon';
-import Button from '../Button';
+import ExitButton from '../ExitButton';
 import LightboxSlider from '../LightboxSlider';
 import LightboxVideo from '../LightboxVideo';
 import styles from './Lightbox.module.css';
@@ -116,6 +115,7 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 
 		const classes = getClasses({
 			classes: [
+				'lightbox',
 				'modal',
 				isOpen ? 'open' : '',
 				...className.trim().split(' '),
@@ -149,23 +149,19 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 				>
 					<div className={styles.inner}>
 						<form method='dialog'>
-							<Button
-								aria-label='Close Modal Button'
+							<ExitButton
+								className={styles['lightbox-exit-button']}
+								label='Close Modal Button'
 								autoFocus
 								onClick={() => setIsOpen(false)}
 								aria-hidden={!isOpen}
 								disabled={!isOpen}
-							>
-								<Icon
-									name='xmark-large'
-									appearance='solid'
-								/>
-							</Button>
+							/>
 						</form>
 						<div className={styles['inner-inner']}>
 							<div
 								className={
-									styles['inner-button-wrapper']
+									styles['inner-wrapper']
 								}
 								aria-label='Content Wrapper'
 								aria-hidden
