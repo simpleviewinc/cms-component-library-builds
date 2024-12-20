@@ -23,6 +23,10 @@
 	aspect-ratio: var(--cover-image-aspect-ratio);
 }
 
+:where(.cover :global(.rating) .cover-img-cont, .cover :global(.rating) :global(.image)) {
+	aspect-ratio: unset;
+}
+
 :where(.cover :global(.img-cont)) {
 	--slide-media-bg-override: linear-gradient(
 		180deg,
