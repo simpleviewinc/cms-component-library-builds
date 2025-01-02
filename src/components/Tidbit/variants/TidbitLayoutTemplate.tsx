@@ -74,7 +74,7 @@ const TidbitLayoutTemplate = forwardRef<
 					weight='semibold'
 				>
 					{data.title}
-			</Text>
+				</Text>
 			</WrapLink>
 
 			{metaTextBody && (
