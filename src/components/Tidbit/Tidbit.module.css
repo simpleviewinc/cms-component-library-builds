@@ -9,6 +9,8 @@
 	inline-size: 100%;
 }
 
+/* TODO: title not read aloud on screen reader */
+
 :where(.tidbit .tidbit-title > a)::before {
 	content: '';
 	position: absolute;

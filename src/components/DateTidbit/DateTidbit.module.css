@@ -42,6 +42,10 @@
 	z-index: var(--layer-2);
 }
 
+:where(.date-tidbit .title-text .title) {
+	z-index: var(--layer-2);
+}
+
 :where(.date-tidbit a.title-text[href]):visited {
 	color: var(--title-text-color);
 }

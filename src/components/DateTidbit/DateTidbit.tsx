@@ -73,19 +73,19 @@ const DateTidbit = forwardRef<HTMLDivElement, DateTidbitProps>(
 					)}
 					<div className={styles['text-wrapper']}>
 						{!!data.title && (
-							<Text
-								as={`h${heading}`}
-								variant='textLg'
-								weight='semibold'
-								className={styles.title}
+							<WrapLink
+								link={data.link}
+								className={styles['title-text']}
 							>
-								<WrapLink
-									link={data.link}
-									className={styles['title-text']}
+								<Text
+									as={`h${heading}`}
+									variant='textLg'
+									weight='semibold'
+									className={styles.title}
 								>
 									{data.title}
-								</WrapLink>
-							</Text>
+								</Text>
+							</WrapLink>
 						)}
 						{dataType === 'event' ? (
 							<>
