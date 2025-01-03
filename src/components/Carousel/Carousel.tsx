@@ -170,7 +170,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			fetchStyles();
 		}, [componentType]);
 
-		const Component = loadCarouselComponent(componentType);
+		const Component = useMemo(
+			() => loadCarouselComponent(componentType),
+			[componentType],
+		);
 
 		const classNames = [
 			'carousel',
@@ -261,18 +264,17 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								modules={[A11y]}
 								spaceBetween={8}
 								slidesPerView={slidesPerView[2]}
-								// TODO: are we grouping or using single slides?
-								// slidesPerGroup={slidesPerView[2]}
+								slidesPerGroup={slidesPerView[2]}
 								breakpoints={{
 									600: {
 										slidesPerView: slidesPerView[1],
-										// slidesPerGroup:
-										// 	slidesPerView[1],
+										slidesPerGroup:
+											slidesPerView[1],
 									},
 									1000: {
 										slidesPerView: slidesPerView[0],
-										// slidesPerGroup:
-										// 	slidesPerView[0],
+										slidesPerGroup:
+											slidesPerView[0],
 									},
 								}}
 							>
