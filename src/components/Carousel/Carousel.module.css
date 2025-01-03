@@ -1,10 +1,5 @@
 :where(.carousel) {
-	--carousel-display: flex;
-	--carousel-direction: column;
-	--carousel-columns: repeat(12, 1fr);
-	--carousel-rows: repeat(2, 1fr);
-	--carousel-gap: var(--space-3);
-	--carousel-name: rows;
+	--carousel-name: carousel;
 	margin-inline: auto;
 }
 
@@ -23,25 +18,29 @@
 	);
 }
 
-:where(.carousel .row-wrapper) {
-	display: var(--carousel-display-override, var(--carousel-display));
-	gap: var(--carousel-gap-override, var(--carousel-gap));
-	flex-direction: var(
-		--carousel-direction-override,
-		var(--carousel-direction)
-	);
-	grid-template-columns: var(
-		--carousel-columns-override,
-		var(--carousel-columns)
-	);
-	grid-template-rows: var(--carousel-rows-override, var(--carousel-rows));
-}
-
-:where(.carousel .row-wrapper > .container-root) {
+:where(.carousel .carousel-wrapper > .container-root) {
 	container-type: var(--container-type-override, inline-size);
 	container-name: var(--carousel-name-override, var(--carousel-name));
 	height: 100%;
 	width: 100%;
+}
+
+:where(.carousel .dots) {
+	display: none;
+}
+
+@container (max-width: 37.5em) {
+	:where(.carousel.dots-mobile .dots) {
+		display: flex;
+	}
+
+	:where(.carousel.dots-mobile .arrow-buttons) {
+		display: none;
+	}
+
+	:where(.carousel.dots-mobile .position-indicator) {
+		display: none;
+	}
 }
 
 @container (min-width: 37.5em) {
@@ -50,8 +49,29 @@
 		--carousel-columns: min-max(min-content, 1fr);
 	}
 
-	:where(.carousel .row-title) {
-		font-size: var(--font-size-display-sm);
+	:where(.carousel.dots-tablet.dots) {
+		display: flex;
+	}
+
+	:where(.carousel.dots-tablet.arrow-buttons) {
+		display: none;
+	}
+
+	:where(.carousel.dots-tablet.position-indicator) {
+		display: none;
 	}
 }
 
+@container (min-width: 62.5em) {
+	:where(.carousel.dots-desktop.dots) {
+		display: flex;
+	}
+
+	:where(.carousel.dots-desktop.arrow-buttons) {
+		display: none;
+	}
+
+	:where(.carousel.dots-desktop.position-indicator) {
+		display: none;
+	}
+}

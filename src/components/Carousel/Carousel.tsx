@@ -5,6 +5,7 @@ import React, {
 	useState,
 	useId,
 	useRef,
+	useMemo,
 } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y } from 'swiper';
@@ -32,19 +33,6 @@ import CarouselArrows from '../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
 import CarouselPositionIndicator from '../Pagination/CarouselPositionIndicator';
 import styles from './Carousel.module.css';
-
-// tuple of [desktop, tablet, mobile]
-const slidesPerViewMap = {
-	card: [4, 2, 1],
-	cover: [3, 2, 1],
-	tidbit: [3, 2, 1],
-	tile: [4, 3, 3],
-	iconTile: [5, 4, 3],
-	postcard: [2, 2, 1],
-	imageTidbit: [3, 2, 1],
-	iconTidbit: [2, 2, 1],
-	dateTidbit: [3, 2, 1],
-};
 
 type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
 
@@ -93,6 +81,19 @@ export type CarouselProps = {
 	Optional<DateTidbitProps, 'data'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
+// tuple of [desktop, tablet, mobile]
+const slidesPerViewMap = {
+	card: [4, 2, 1],
+	cover: [3, 2, 1],
+	tidbit: [3, 2, 1],
+	tile: [4, 3, 3],
+	iconTile: [5, 4, 3],
+	postcard: [2, 2, 1],
+	imageTidbit: [3, 2, 1],
+	iconTidbit: [2, 2, 1],
+	dateTidbit: [3, 2, 1],
+};
+
 /**
  * Takes an array of data and renders it as a Carousel of components
  * of given `componentType`. It also can optionally render a heading area
@@ -123,6 +124,11 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 		ref,
 	) {
 		const ID = useId();
+
+		const slidesPerView = useMemo(() => {
+			return slidesPerViewMap?.[componentType] || [1, 1, 1];
+		}, [componentType]);
+
 		const [additionalStyles, setAdditionalStyles] = useState<{
 			[key: string]: string;
 		} | null>(null);
@@ -134,7 +140,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 		useEffect(() => {
 			const dotsEl = dotsRef?.current;
 
-			if (!dotsEl) return () => {};
+			if (!dotsEl || !swiperRef?.current) return () => {};
 
 			function handleDotsClick(event: MouseEvent) {
 				const target = event.target as HTMLElement;
@@ -144,7 +150,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 				const value = Number(target.dataset.slideNum);
 
 				swiperRef.current?.slideToLoop(value);
-				// setActiveIndex(value);
+				setActiveIndex(value);
 			}
 
 			dotsEl.addEventListener('click', handleDotsClick);
@@ -152,7 +158,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			return () => {
 				dotsEl.removeEventListener('click', handleDotsClick);
 			};
-		}, []);
+		}, [dotsRef, swiperRef]);
 
 		useEffect(() => {
 			const fetchStyles = async () => {
@@ -166,18 +172,19 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
 		const Component = loadCarouselComponent(componentType);
 
-		if (!Component || dataArray.length === 0) {
-			return <div />;
-		}
+		const classNames = [
+			'carousel',
+			fullwidth ? 'full-width' : 'contained-width',
+			componentType,
+			`slide-count-${dataArray.length}`,
+		];
+
+		if (slidesPerView[0] === 1) classNames.push('dots-desktop');
+		if (slidesPerView[1] === 1) classNames.push('dots-tablet');
+		if (slidesPerView[2] === 1) classNames.push('dots-mobile');
 
 		const classes = getClasses({
-			classes: [
-				'carousel',
-				fullwidth ? 'full-width' : 'contained-width',
-				componentType,
-				`slide-count-${dataArray.length}`,
-				...className.trim().split(' '),
-			],
+			classes: [...classNames, ...className.trim().split(' ')],
 			cssModules: additionalStyles
 				? [styles, additionalStyles]
 				: [styles],
@@ -201,20 +208,24 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			}
 		}
 
+		if (!Component || dataArray.length === 0) {
+			return null;
+		}
+
 		const CarouselWrapperClasses = [
-			styles['Carousel-wrapper'],
-			additionalStyles?.['Carousel-wrapper'],
+			styles['carousel-wrapper'],
+			additionalStyles?.['carousel-wrapper'],
 			styles['container-wrapper'],
 		];
 
 		function handleArrowClick(dir: string) {
-			if (dir === 'prev') swiperRef.current?.slidePrev();
-			if (dir === 'next') swiperRef.current?.slideNext();
+			if (dir === 'prev') {
+				swiperRef.current?.slidePrev();
+			}
+			if (dir === 'next') {
+				swiperRef.current?.slideNext();
+			}
 		}
-
-		const slidesPerView = slidesPerViewMap?.[componentType] || [
-			1, 1, 1,
-		];
 
 		return (
 			<ErrorBoundary name={`Carousel ${componentType}`}>
@@ -250,17 +261,18 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								modules={[A11y]}
 								spaceBetween={8}
 								slidesPerView={slidesPerView[2]}
-								slidesPerGroup={slidesPerView[2]}
+								// TODO: are we grouping or using single slides?
+								// slidesPerGroup={slidesPerView[2]}
 								breakpoints={{
 									600: {
 										slidesPerView: slidesPerView[1],
-										slidesPerGroup:
-											slidesPerView[1],
+										// slidesPerGroup:
+										// 	slidesPerView[1],
 									},
 									1000: {
 										slidesPerView: slidesPerView[0],
-										slidesPerGroup:
-											slidesPerView[0],
+										// slidesPerGroup:
+										// 	slidesPerView[0],
 									},
 								}}
 							>
@@ -296,7 +308,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								className={styles.dots}
 								totalSlides={dataArray.length}
 								activeSlide={activeIndex}
-								// setActiveSlide={setActiveIndex}
+								setActiveSlide={setActiveIndex}
 								colorVariant='dark'
 								size='large'
 							/>
