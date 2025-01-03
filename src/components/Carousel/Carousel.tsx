@@ -305,8 +305,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								totalPages={Math.ceil(
 									dataArray.length / slidesPerView[0],
 								)}
-								page={Math.ceil(
-									activeIndex / slidesPerView[0] + 1,
+								page={Math.min(
+									Math.ceil(
+										activeIndex / slidesPerView[0] +
+											1,
+									),
+									Math.ceil(
+										dataArray.length /
+											slidesPerView[0],
+									),
 								)}
 							/>
 							<CarouselPositionIndicator
@@ -314,8 +321,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								totalPages={Math.ceil(
 									dataArray.length / slidesPerView[1],
 								)}
-								page={Math.ceil(
-									activeIndex / slidesPerView[1] + 1,
+								page={Math.min(
+									Math.ceil(
+										activeIndex / slidesPerView[1] +
+											1,
+									),
+									Math.ceil(
+										dataArray.length /
+											slidesPerView[1],
+									),
 								)}
 							/>
 							<CarouselPositionIndicator
@@ -323,8 +337,15 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								totalPages={Math.ceil(
 									dataArray.length / slidesPerView[2],
 								)}
-								page={Math.ceil(
-									activeIndex / slidesPerView[2] + 1,
+								page={Math.min(
+									Math.ceil(
+										activeIndex / slidesPerView[2] +
+											1,
+									),
+									Math.ceil(
+										dataArray.length /
+											slidesPerView[2],
+									),
 								)}
 							/>
 							<ActiveSlideIndicator
