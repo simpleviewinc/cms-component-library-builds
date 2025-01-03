@@ -301,9 +301,31 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								))}
 							</Swiper>
 							<CarouselPositionIndicator
-								className={styles['position-indicator']}
-								totalPages={dataArray.length}
-								page={activeIndex + 1}
+								className={`${styles['position-indicator']} ${styles.desktop}`}
+								totalPages={Math.ceil(
+									dataArray.length / slidesPerView[0],
+								)}
+								page={Math.ceil(
+									activeIndex / slidesPerView[0] + 1,
+								)}
+							/>
+							<CarouselPositionIndicator
+								className={`${styles['position-indicator']} ${styles.tablet}`}
+								totalPages={Math.ceil(
+									dataArray.length / slidesPerView[1],
+								)}
+								page={Math.ceil(
+									activeIndex / slidesPerView[1] + 1,
+								)}
+							/>
+							<CarouselPositionIndicator
+								className={`${styles['position-indicator']} ${styles.mobile}`}
+								totalPages={Math.ceil(
+									dataArray.length / slidesPerView[2],
+								)}
+								page={Math.ceil(
+									activeIndex / slidesPerView[2] + 1,
+								)}
 							/>
 							<ActiveSlideIndicator
 								ref={dotsRef}

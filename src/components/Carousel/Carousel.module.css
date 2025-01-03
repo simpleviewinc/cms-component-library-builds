@@ -29,6 +29,14 @@
 	display: none;
 }
 
+:where(.carousel .position-indicator) {
+	display: none;
+}
+
+:where(.carousel:not(.dots-mobile) .position-indicator.mobile) {
+	display: flex;
+}
+
 @container (max-width: 37.5em) {
 	:where(.carousel.dots-mobile .dots) {
 		display: flex;
@@ -60,6 +68,14 @@
 	:where(.carousel.dots-tablet.position-indicator) {
 		display: none;
 	}
+
+	:where(.carousel .position-indicator.mobile) {
+		display: none;
+	}
+
+	:where(.carousel:not(.dots-tablet) .position-indicator.tablet) {
+		display: flex;
+	}
 }
 
 @container (min-width: 62.5em) {
@@ -73,5 +89,13 @@
 
 	:where(.carousel.dots-desktop.position-indicator) {
 		display: none;
+	}
+
+	:where(.carousel .position-indicator.tablet) {
+		display: none;
+	}
+
+	:where(.carousel:not(.dots-desktop) .position-indicator.desktop) {
+		display: flex;
 	}
 }
