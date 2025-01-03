@@ -126,7 +126,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 		const ID = useId();
 
 		const slidesPerView = useMemo(() => {
-			return slidesPerViewMap?.[componentType] || [1, 1, 1];
+			return slidesPerViewMap?.[componentType] || [2, 2, 1];
 		}, [componentType]);
 
 		const [additionalStyles, setAdditionalStyles] = useState<{
