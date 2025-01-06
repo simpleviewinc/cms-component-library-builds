@@ -59,7 +59,6 @@
 }
 
 :where(.lightbox.modal[open] .inner-inner) {
-	display: flex;
 	width: 100%;
 	container-type: inline-size;
 	align-items: start;
