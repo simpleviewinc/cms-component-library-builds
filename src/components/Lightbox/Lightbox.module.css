@@ -1,9 +1,21 @@
 :where(.lightbox.modal) {
-	--lightbox-button-height: var(--lightbox-button-height-override, 44px);
+	--lightbox-button-height: var(
+		--lightbox-button-height-override,
+		44px
+	);
 	--lightbox-padding-top: var(--lightbox-padding-top-override, 24px);
-	--lightbox-padding-bottom: var(--lightbox-padding-bottom-override, 24px);
-	--lightbox-button-margin-top: var(--lightbox-button-margin-top-override, 0);
-	--lightbox-button-margin-bottom: var(--lightbox-button-margin-bottom-override, 21.5px);
+	--lightbox-padding-bottom: var(
+		--lightbox-padding-bottom-override,
+		24px
+	);
+	--lightbox-button-margin-top: var(
+		--lightbox-button-margin-top-override,
+		0
+	);
+	--lightbox-button-margin-bottom: var(
+		--lightbox-button-margin-bottom-override,
+		21.5px
+	);
 	margin: 0;
 	padding: 0;
 	inline-size: 100%;
@@ -11,7 +23,10 @@
 	block-size: 100%;
 	max-block-size: 100%;
 	border: none;
-	background-color: var(--lightbox-background-color, rgba(0, 0, 0, 0.85));
+	background-color: var(
+		--lightbox-background-color,
+		rgba(0, 0, 0, 0.85)
+	);
 	backdrop-filter: blur(4px);
 	border-radius: 0;
 }
@@ -45,17 +60,28 @@
 :where(.lightbox.modal[open] .inner) {
 	display: grid;
 	padding: 0;
-	grid-template-rows: calc(var(--lightbox-button-height) + var(--lightbox-button-margin-top) + var(--lightbox-button-margin-bottom)) minmax(0, 100px);
+	grid-template-rows: calc(
+			var(--lightbox-button-height) +
+				var(--lightbox-button-margin-top) +
+				var(--lightbox-button-margin-bottom)
+		) minmax(0, 100px);
 	inline-size: 100%;
 	max-inline-size: 100%;
 	block-size: 100%;
 	max-block-size: 100%;
 	pointer-events: none;
-	padding-inline: var(--lightbox-padding-inline-override,
-		var(--page-margin));
-	padding-block: var(--lightbox-padding-top-override,
-		var(--lightbox-padding-top)) var(--lightbox-padding-bottom-override,
-		var(--lightbox-padding-bottom));
+	padding-inline: var(
+		--lightbox-padding-inline-override,
+		var(--page-margin)
+	);
+	padding-block: var(
+			--lightbox-padding-top-override,
+			var(--lightbox-padding-top)
+		)
+		var(
+			--lightbox-padding-bottom-override,
+			var(--lightbox-padding-bottom)
+		);
 }
 
 :where(.lightbox.modal[open] .inner-inner) {
@@ -77,7 +103,8 @@
 
 :where(.lightbox.modal[open] form) {
 	display: block;
-	margin-block: var(--lightbox-button-margin-top) var(--lightbox-button-margin-bottom);
+	margin-block: var(--lightbox-button-margin-top)
+		var(--lightbox-button-margin-bottom);
 	width: fit-content;
 	height: fit-content;
 	justify-self: end;
@@ -89,12 +116,18 @@
 
 @container (min-width: 35em) {
 	:where(.lightbox.modal[open] form) {
-		--lightbox-padding-block: var(--lightbox-padding-block-override, 40px);
+		--lightbox-padding-block: var(
+			--lightbox-padding-block-override,
+			40px
+		);
 	}
 }
 
 @container (min-width: 62.5em) {
 	:where(.lightbox.modal[open] form) {
-		--lightbox-padding-block: var(--lightbox-padding-block-override, 28px);
+		--lightbox-padding-block: var(
+			--lightbox-padding-block-override,
+			28px
+		);
 	}
 }

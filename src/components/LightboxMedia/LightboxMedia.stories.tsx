@@ -114,7 +114,7 @@ const sliderItems = [
 	video,
 	tour,
 	mediaGallery,
-	mediaGalleryTall
+	mediaGalleryTall,
 ];
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
@@ -122,7 +122,7 @@ const mappedSliderItems = sliderItems.map((item) => ({
 	type: item.asset.type,
 	defaultImage: item.asset.thumbnail,
 	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
-	credit: item.credit
+	credit: item.credit,
 }));
 
 WithSlider.args = {

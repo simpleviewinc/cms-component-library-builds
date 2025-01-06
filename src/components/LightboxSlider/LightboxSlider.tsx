@@ -11,7 +11,9 @@ import LightboxVideo from '../LightboxVideo';
 import LightboxImage from '../LightboxMedia/LightboxImage';
 import { Text } from '../Text';
 import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
-import CarouselArrows, { CarouselArrowsProps } from '../Pagination/CarouselArrows';
+import CarouselArrows, {
+	CarouselArrowsProps,
+} from '../Pagination/CarouselArrows';
 import styles from './LightboxSlider.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
@@ -54,7 +56,8 @@ export type LightboxSliderProps = {
 	 * The items to render in the slider.
 	 */
 	items: LightboxSliderItemType[];
-} & Omit<CarouselArrowsProps, 'onButtonClick'> & SVComponentWithChildren;
+} & Omit<CarouselArrowsProps, 'onButtonClick'> &
+	SVComponentWithChildren;
 
 /**
  * The Lightbox Slider is used for displaying a slider in the lightbox suite and is used in the Lightbox Media component.
@@ -79,7 +82,6 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		}: LightboxSliderProps,
 		forwardedRef,
 	) {
-
 		const [initialized, setInitialized] = useState(false);
 		const [activeIndex, setActiveIndex] = useState(0);
 		const [isPlaying, setIsPlaying] = useState(false);
@@ -173,7 +175,11 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							<LightboxImage
 								key={item._id}
 								id={item._id}
-								defaultSource={{ imageUrl: item.defaultImage || item.source }}
+								defaultSource={{
+									imageUrl:
+										item.defaultImage ||
+										item.source,
+								}}
 								caption={item.caption}
 								credit={item.credit}
 							/>

@@ -112,8 +112,8 @@ const ActiveSlideIndicator = forwardRef<
 			| React.KeyboardEvent<HTMLElement>,
 	) => {
 		if (handleIndicatorClick) {
-        handleIndicatorClick(e);
-    } else {
+			handleIndicatorClick(e);
+		} else {
 			const targetEl = e.target as HTMLElement;
 			if (setActiveSlide) {
 				setActiveSlide(Number(targetEl.dataset?.slideNum));

@@ -62,8 +62,14 @@ WithSingleImage.args = {
 				}}
 				altText={mediaGallery.asset.altText}
 			/>
-			<Text variant='textSm' style={{ color: 'white' }}>
-				This is custom styling as it is taking the children components that have been passed and are rendering them exactly. Please use the LightboxMedia component for a styled, yet customizable experience.
+			<Text
+				variant='textSm'
+				style={{ color: 'white' }}
+			>
+				This is custom styling as it is taking the children
+				components that have been passed and are rendering them
+				exactly. Please use the LightboxMedia component for a
+				styled, yet customizable experience.
 			</Text>
 		</div>
 	),

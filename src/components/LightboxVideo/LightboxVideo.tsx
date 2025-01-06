@@ -61,12 +61,8 @@ const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 		},
 		ref,
 	) {
-
 		const classes = getClasses({
-			classes: [
-				'lightbox-video',
-				...className.trim().split(' '),
-			],
+			classes: ['lightbox-video', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 		const [isVideoPlaying, setIsVideoPlaying] = useState(isPlaying);

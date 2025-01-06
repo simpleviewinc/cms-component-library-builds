@@ -11,7 +11,7 @@ import {
 	video,
 	event,
 	tour,
-	mediaGalleryTall
+	mediaGalleryTall,
 } from '../../utils/test-data';
 import { DataType } from '../../types/data-types';
 
@@ -20,10 +20,7 @@ export type DemoProps = {
 	showDots?: boolean;
 };
 
-const Demo = ({
-	items,
-	showDots = false,
-}: DemoProps) => {
+const Demo = ({ items, showDots = false }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
 	>(false);
@@ -98,6 +95,13 @@ StandardWithVideo.args = {
 export const StandardWithVideoDots = Template.bind({});
 
 StandardWithVideoDots.args = {
-	items: [video, accommodation, restaurant, event, tour, mediaGalleryTall],
+	items: [
+		video,
+		accommodation,
+		restaurant,
+		event,
+		tour,
+		mediaGalleryTall,
+	],
 	showDots: true,
 };

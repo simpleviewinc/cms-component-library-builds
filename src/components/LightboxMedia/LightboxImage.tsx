@@ -17,7 +17,7 @@ export type LightboxImageProps = {
 	 */
 	credit?: string;
 } & ImageProps &
-  PhotoCreditProps &
+	PhotoCreditProps &
 	SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -26,45 +26,48 @@ export type LightboxImageProps = {
  */
 
 const LightboxImage = forwardRef<HTMLDivElement, LightboxImageProps>(
-  function LightboxImage({ credit, caption, className = '', ...args }, ref) {
-    const classes = getClasses({
-      classes: ['lightbox-image', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
+	function LightboxImage(
+		{ credit, caption, className = '', ...args },
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['lightbox-image', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-    return (
-		<ErrorBoundary name='LightboxImage'>
-			<div
-				ref={ref}
-				className={classes}
-			>
-				<div className={styles['lightbox-img-cont']}>
-					<div className={styles['lightbox-image']}>
-						<Image {...args} />
-					</div>
-					{credit && (
-						<div
-							className={styles['lightbox-photo-credit']}
-						>
-							<PhotoCredit
-								title={credit}
-							/>
+		return (
+			<ErrorBoundary name='LightboxImage'>
+				<div
+					ref={ref}
+					className={classes}
+				>
+					<div className={styles['lightbox-img-cont']}>
+						<div className={styles['lightbox-image']}>
+							<Image {...args} />
 						</div>
+						{credit && (
+							<div
+								className={
+									styles['lightbox-photo-credit']
+								}
+							>
+								<PhotoCredit title={credit} />
+							</div>
+						)}
+					</div>
+					{caption && (
+						<Text
+							className={styles.caption}
+							variant='textXs'
+							weight='regular'
+						>
+							{caption}
+						</Text>
 					)}
 				</div>
-				{caption && (
-					<Text
-						className={styles.caption}
-						variant='textXs'
-						weight='regular'
-					>
-							{caption}
-					</Text>
-				)}
-			</div>
-		</ErrorBoundary>
-	);
-  },
+			</ErrorBoundary>
+		);
+	},
 );
 
 export default LightboxImage;
