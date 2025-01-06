@@ -26,14 +26,14 @@
 		.lightbox-slider
 			[class~='swiper-slide']:has(:global(.lightbox-video))
 	) {
-	display: none;
+	pointer-events: none;
 }
 
 :where(
 		.lightbox-slider
 			[class~='swiper-slide']:has(:global(.lightbox-video.active))
 	) {
-	display: unset;
+	pointer-events: all;
 }
 
 :where(.lightbox-slider .grid-wrapper) {
