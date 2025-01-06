@@ -22,8 +22,9 @@ export type LightboxImageProps = {
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
- * The image component used in the Lightbox suite.
+ * The image component used in the lightbox suite and is used in the Lightbox Media component.
  */
+
 const LightboxImage = forwardRef<HTMLDivElement, LightboxImageProps>(
   function LightboxImage({ credit, caption, className = '', ...args }, ref) {
     const classes = getClasses({

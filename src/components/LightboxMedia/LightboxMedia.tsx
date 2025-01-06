@@ -33,6 +33,10 @@ export type LightboxMediaProps = {
 } & SVComponent &
 	React.HTMLAttributes<HTMLDivElement>;
 
+/**
+ * The primary component for rendering media in lightboxes. This component can render a single video or image, or a slider depending on the data passed. Should be used in conjunction with the Lightbox Button as a trigger.
+ */
+
 const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 	function LightboxMedia(
 		{ type, media, isOpen, setIsOpen, className = '', ...args },

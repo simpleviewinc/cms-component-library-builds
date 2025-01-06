@@ -41,6 +41,10 @@ export type LightboxVideoProps = {
 	isOpen: boolean | boolean[];
 } & SVComponent;
 
+/**
+ * The Lightbox Video is for displaying videos inside the lightbox suite and is used in the Lightbox Media component.
+ */
+
 const LightboxVideo = forwardRef<HTMLDivElement, LightboxVideoProps>(
 	function LightboxVideo(
 		{
