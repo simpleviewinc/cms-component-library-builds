@@ -56,6 +56,10 @@ export type LightboxSliderProps = {
 	items: LightboxSliderItemType[];
 } & Omit<CarouselArrowsProps, 'onButtonClick'> & SVComponentWithChildren;
 
+/**
+ * The Lightbox Slider is used for displaying a slider in the lightbox suite and is used in the Lightbox Media component.
+ */
+
 const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 	function LightboxSlider(
 		{
@@ -76,6 +80,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 		forwardedRef,
 	) {
 
+		const [initialized, setInitialized] = useState(false);
 		const [activeIndex, setActiveIndex] = useState(0);
 		const [isPlaying, setIsPlaying] = useState(false);
 		const [resetVideo, setResetVideo] = useState(false);
@@ -87,6 +92,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			classes: [
 				'lightbox-slider',
 				...className.trim().split(' '),
+				initialized ? 'initialized' : '',
 			],
 			cssModules: [styles],
 		});
@@ -107,6 +113,7 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 			// -> this forces index to 0 only on component mount, which is correct behavior
 			setActiveIndex(0);
 			setResetVideo(false);
+			setInitialized(true);
 		}, []);
 
 		useEffect(() => {
@@ -178,19 +185,23 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 							key={item._id}
 							data-key={item._id}
 						>
-							<LightboxVideo
-								key={item._id}
-								source={item.source}
-								caption={item.caption}
-								isPlaying={checkIfPlaying(item._id)}
-								onPlay={() => setIsPlaying(true)}
-								onPause={() => setIsPlaying(false)}
-								reset={resetVideo}
-								handleReset={(bool) =>
-									handleUpdateReset(bool)
-								}
-								isOpen={isOpen}
-							/>
+							{({ isActive }) => (
+								<LightboxVideo
+									key={item._id}
+									className={isActive ? 'active' : ''}
+									source={item.source}
+									caption={item.caption}
+									isPlaying={checkIfPlaying(item._id)}
+									onPlay={() => setIsPlaying(true)}
+									onPause={() => setIsPlaying(false)}
+									reset={resetVideo}
+									handleReset={(bool) =>
+										handleUpdateReset(bool)
+									}
+									isOpen={isOpen}
+									aria-hidden={!isActive}
+								/>
+							)}
 						</SwiperSlide>
 					);
 				default:
@@ -217,6 +228,16 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 					className={classes}
 				>
 					<div className={styles['grid-wrapper']}>
+						<CarouselArrows
+							className={styles['navigation-buttons']}
+							size={carouselArrowSize}
+							variant={carouselArrowVariant}
+							prevIcon={carouselArrowPrevIcon}
+							nextIcon={carouselArrowNextIcon}
+							isPrevDisabled={carouselArrowIsPrevDisabled}
+							isNextDisabled={carouselArrowIsNextDisabled}
+							onButtonClick={handleCarouselButtonClick}
+						/>
 						<div className={styles['slider-cont']}>
 							<Swiper
 								className={styles.slider}
@@ -237,26 +258,12 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								modules={modules}
 							>
 								{items.map((item) => {
-									return resolveSliderItemComponent(item);
+									return resolveSliderItemComponent(
+										item,
+									);
 								})}
 							</Swiper>
 						</div>
-						<CarouselArrows
-							className={styles['navigation-buttons']}
-							size={carouselArrowSize}
-							variant={carouselArrowVariant}
-							prevIcon={carouselArrowPrevIcon}
-							nextIcon={carouselArrowNextIcon}
-							isPrevDisabled={
-								carouselArrowIsPrevDisabled
-							}
-							isNextDisabled={
-								carouselArrowIsNextDisabled
-							}
-							onButtonClick={
-								handleCarouselButtonClick
-							}
-						/>
 						{swiperRef && (
 							<Text
 								className={
@@ -276,14 +283,16 @@ const LightboxSlider = forwardRef<HTMLDivElement, LightboxSliderProps>(
 								colorVariant='light'
 								size='large'
 								handleIndicatorClick={(e) => {
-									const targetEl = e.target as HTMLElement;
+									const targetEl =
+										e.target as HTMLElement;
 									swiperRef?.current?.slideTo(
-										Number(targetEl.dataset?.slideNum) + 1,
+										Number(
+											targetEl.dataset?.slideNum,
+										) + 1,
 									);
 									setActiveIndex(
 										Number(
-											targetEl.dataset
-												?.slideNum,
+											targetEl.dataset?.slideNum,
 										),
 									);
 								}}

@@ -14,12 +14,22 @@ import styles from './Lightbox.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type LightboxProps = {
+	/**
+	 * The open status of the lightbox.
+	 */
 	isOpen: boolean | boolean[];
+	/**
+	 * The state setter of the open status.
+	 */
 	setIsOpen: React.Dispatch<
 		React.SetStateAction<boolean | boolean[]>
 	>;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDialogElement>;
+
+/**
+ * Lightbox will display supplied children as a dialog popup that fills the screen. Intended to be used in conjunction with the Lightbox Button as a trigger.
+ */
 
 const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 	function Lightbox(
@@ -125,72 +135,75 @@ const Lightbox = forwardRef<HTMLDialogElement, LightboxProps>(
 
 		return (
 			<ErrorBoundary name='Lightbox'>
-				<dialog
-					className={classes}
-					ref={instanceRef}
-					{...args}
-					role='presentation'
-					onMouseDown={(e) => {
-						pointer.current = {
-							x: e.clientX,
-							y: e.clientY,
-						};
-					}}
-					onMouseUp={(e) => {
-						const { x, y } = pointer.current;
-						if (
-							Math.abs(e.clientX - x) < 10 &&
-							Math.abs(e.clientY - y) < 10 &&
-							e.target === e?.currentTarget
-						) {
-							setIsOpen(false);
-						}
-					}}
-				>
-					<div className={styles.inner}>
-						<form method='dialog'>
-							<ExitButton
-								className={styles['lightbox-exit-button']}
-								label='Close Modal Button'
-								autoFocus
-								onClick={() => setIsOpen(false)}
-								aria-hidden={!isOpen}
-								disabled={!isOpen}
-							/>
-						</form>
-						<div className={styles['inner-inner']}>
-							<div
-								className={
-									styles['inner-wrapper']
-								}
-								aria-label='Content Wrapper'
-								aria-hidden
-								onClick={(event) =>
-									event.stopPropagation()
-								}
-							>
-								{React.Children.map(
-									children,
-									(child) => {
-										if (
-											(child as ReactElement)
-												.type ===
-												LightboxSlider ||
-											(child as ReactElement)
-												.type === LightboxVideo
-										) {
-											return React.cloneElement(
-												child as ReactElement,
-												LightboxIsOpenProps,
-											);
-										}
-										return child;
-									},
-								)}
+				{isOpen && (
+					<dialog
+						className={classes}
+						ref={instanceRef}
+						{...args}
+						role='presentation'
+						onMouseDown={(e) => {
+							pointer.current = {
+								x: e.clientX,
+								y: e.clientY,
+							};
+						}}
+						onMouseUp={(e) => {
+							const { x, y } = pointer.current;
+							if (
+								Math.abs(e.clientX - x) < 10 &&
+								Math.abs(e.clientY - y) < 10 &&
+								e.target === e?.currentTarget
+							) {
+								setIsOpen(false);
+							}
+						}}
+					>
+						<div className={styles.inner}>
+							<form method='dialog'>
+								<ExitButton
+									className={
+										styles['lightbox-exit-button']
+									}
+									label='Close Modal Button'
+									autoFocus
+									onClick={() => setIsOpen(false)}
+									aria-hidden={!isOpen}
+									disabled={!isOpen}
+								/>
+							</form>
+							<div className={styles['inner-inner']}>
+								<div
+									className={styles['inner-wrapper']}
+									aria-label='Content Wrapper'
+									aria-hidden
+									onClick={(event) =>
+										event.stopPropagation()
+									}
+								>
+									{React.Children.map(
+										children,
+										(child) => {
+											if (
+												(child as ReactElement)
+													.type ===
+													LightboxSlider ||
+												(child as ReactElement)
+													.type ===
+													LightboxVideo
+											) {
+												return React.cloneElement(
+													child as ReactElement,
+													LightboxIsOpenProps,
+												);
+											}
+											return child;
+										},
+									)}
+								</div>
 							</div>
 						</div>
-					</div>
-				</dialog>
+					</dialog>
+				)}
 			</ErrorBoundary>
 		);
 	},
