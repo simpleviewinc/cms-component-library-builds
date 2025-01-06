@@ -11,6 +11,7 @@ import {
 	video,
 	event,
 	tour,
+	mediaGalleryTall
 } from '../../utils/test-data';
 import { DataType } from '../../types/data-types';
 
@@ -76,37 +77,27 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox Slider',
-	component: Demo,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'LightboxSlider is for displaying any supplied children as a slider inside of a Lightbox component. The slider is toggled visible on click of a specified button.',
-			},
-		},
-	},
-};
-
-export default meta;
+export default {
+	title: 'Widgets/Lightbox/Lightbox Slider',
+	component: LightboxSlider,
+} as Meta<typeof LightboxSlider>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const StandardWithImages = Template.bind({});
 StandardWithImages.args = {
-	items: [accommodation, restaurant, attraction],
+	items: [accommodation, restaurant, attraction, mediaGalleryTall],
 	showDots: false,
 };
 
 export const StandardWithVideo = Template.bind({});
 StandardWithVideo.args = {
-	items: [video, event, tour],
+	items: [video, event, tour, mediaGalleryTall],
 	showDots: false,
 };
 
 export const StandardWithVideoDots = Template.bind({});
 
 StandardWithVideoDots.args = {
-	items: [video, accommodation, restaurant, event, tour],
+	items: [video, accommodation, restaurant, event, tour, mediaGalleryTall],
 	showDots: true,
 };

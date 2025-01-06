@@ -45,20 +45,10 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox',
-	component: Demo,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'Lightbox is for displaying any supplied children as a Lightbox on click of some arbritrary button.',
-			},
-		},
-	},
-};
-
-export default meta;
+export default {
+	title: 'Widgets/Lightbox/Lightbox',
+	component: Lightbox,
+} as Meta<typeof Lightbox>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const WithSingleImage = Template.bind({});
@@ -73,7 +63,7 @@ WithSingleImage.args = {
 				altText={mediaGallery.asset.altText}
 			/>
 			<Text variant='textSm' style={{ color: 'white' }}>
-				Lorem ipsum dolor sit amet, consectetur adipiscing elit
+				This is custom styling as it is taking the children components that have been passed and are rendering them exactly. Please use the LightboxMedia component for a styled, yet customizable experience.
 			</Text>
 		</div>
 	),

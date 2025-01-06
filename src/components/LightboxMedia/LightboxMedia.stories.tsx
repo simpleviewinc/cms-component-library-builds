@@ -14,6 +14,7 @@ import {
 	video,
 	slide,
 	tour,
+	mediaGalleryTall,
 } from '../../utils/test-data';
 
 export type DemoProps = {
@@ -65,20 +66,10 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox Media',
+export default {
+	title: 'Widgets/Lightbox/Lightbox Media',
 	component: LightboxMedia,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'LightboxMedia is for displaying a Lightbox of the LightboxSlider, LightboxVideo, or other Lightbox formats.',
-			},
-		},
-	},
-};
-
-export default meta;
+} as Meta<typeof LightboxMedia>;
 
 const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 
@@ -89,6 +80,17 @@ WithSingleImage.args = {
 		id: '1',
 		defaultSource: { imageUrl: mediaGallery.asset.thumbnail },
 		credit: mediaGallery.credit,
+		caption: 'Test caption',
+	},
+};
+
+export const WithSingleTallImage = Template.bind({});
+WithSingleTallImage.args = {
+	type: 'image',
+	media: {
+		id: '1',
+		defaultSource: { imageUrl: mediaGalleryTall.asset.thumbnail },
+		credit: mediaGalleryTall.credit,
 		caption: 'Test caption',
 	},
 };
@@ -112,6 +114,7 @@ const sliderItems = [
 	video,
 	tour,
 	mediaGallery,
+	mediaGalleryTall
 ];
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
