@@ -2,7 +2,9 @@
 import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
+import userEvent from '@testing-library/user-event';
+import LightboxMedia from './LightboxMedia';
+import { LightboxImageProps } from './LightboxImage';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
 import LightboxButton from '../LightboxButton';
@@ -47,6 +49,7 @@ describe('LightboxMedia', () => {
 					}}
 				>
 					<LightboxButton
+						data-testid='lightbox-btn'
 						isOpen={lightBoxOpen}
 						setIsOpen={setLightBoxOpen}
 					>
@@ -84,7 +87,8 @@ describe('LightboxMedia', () => {
 		expect(component).toBeInTheDocument();
 	});
 
-	it('renders video element and caption', () => {
+	it('renders video element and caption', async () => {
+		const user = userEvent.setup();
 		const testSource = 'https://youtu.be/UYvYYGDJ8Ko';
 		const testCaption = 'Test caption';
 		render(
@@ -98,11 +102,13 @@ describe('LightboxMedia', () => {
 			/>,
 		);
 
+		await user.click(screen.getByTestId('lightbox-btn'));
 		const renderedCaption = screen.getByText(testCaption);
 		expect(renderedCaption).toBeDefined();
 	});
 
-	it('renders slider source, credit, and caption', () => {
+	it('renders slider source, credit, and caption', async () => {
+		const user = userEvent.setup();
 		const testUrl = mediaGallery.asset.thumbnail;
 		const testCredit = 'Test credit';
 		const testCaption = 'Test caption';
@@ -117,6 +123,7 @@ describe('LightboxMedia', () => {
 				}}
 			/>,
 		);
+		await user.click(screen.getByTestId('lightbox-btn'));
 		const imageComponent = screen.getByTestId('lightbox-media');
 		const imageSource = imageComponent.querySelector('img');
 		expect(imageSource).toHaveAttribute('src', testUrl);
@@ -128,7 +135,8 @@ describe('LightboxMedia', () => {
 		expect(renderedCaption).toBeDefined();
 	});
 
-	it('renders slider sources and captions', () => {
+	it('renders slider sources and captions', async () => {
+		const user = userEvent.setup();
 		const testItems = [mediaGallery, accommodation, restaurant];
 		const mappedTestSliderItems = testItems.map((item) => ({
 			_id: item._id,
@@ -148,6 +156,7 @@ describe('LightboxMedia', () => {
 				}}
 			/>,
 		);
+		await user.click(screen.getByTestId('lightbox-btn'));
 		const sliderComponent = screen.getByTestId('lightbox-media');
 		const mediaSources =
 			sliderComponent.querySelectorAll('img, video');
