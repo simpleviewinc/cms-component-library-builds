@@ -644,6 +644,26 @@ export const mediaGallery: DataType = {
 	icon: 'face-grin',
 };
 
+export const mediaGalleryTall: DataType = {
+	_id: '4283498HGV4T',
+	recid: 20,
+	type: 'mediagallery',
+	title: 'Media Gallery Title 2',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	credit: 'Filip Kvasnak',
+	link: { url: '/media-gallery/album/1' },
+	asset: {
+		_id: '4283498HGV5T',
+		type: 'image',
+		altText: 'Media Gallery Image taken by Filip Kvasnak',
+		thumbnail:
+			'https://images.unsplash.com/photo-1734545503371-9a45282044d8?q=80&w=1950&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
+	},
+	albumCount: 52,
+	icon: 'face-grin',
+};
+
 // https://primary-rc.simpleviewcms.com/plugins/core/svapi/?service=weatherv2&endpoint=latlng&serviceArgs=%7B%22lat%22%3A32.2217%2C%22lng%22%3A-110.9264%2C%22unit%22%3A%22f%22%7D
 export const weather: WeatherAPIResponse = {
 	success: true,
