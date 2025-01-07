@@ -537,7 +537,7 @@
 		width: 100%;
 		min-height: 198px;
 	}
-	
+
 	:where(.mosaic1 > *:nth-child(3n - 2)) {
 		height: 100%;
 		grid-area: slide1;
@@ -562,7 +562,7 @@
 	:where(.mosaic1 > *) {
 		min-height: 348px;
 	}
-	
+
 	:where(.mosaic1 > *:nth-child(3n - 2)) {
 		height: 100%;
 	}
@@ -595,7 +595,7 @@
 		width: 100%;
 		min-height: 239.5px;
 	}
-	
+
 	:where(.mosaic2 > *:nth-child(4n - 3)) {
 		height: 100%;
 		grid-area: slide1;
@@ -618,13 +618,15 @@
 	:where(.mosaic2) {
 		grid-template:
 			'slide1 slide2 slide2' auto
-			'slide1 slide3 slide4' auto / calc(650 / 1388 * 100%) minmax(0, 1fr) minmax(0, 1fr);
+			'slide1 slide3 slide4' auto / calc(
+				650 / 1388 * 100%
+			) minmax(0, 1fr) minmax(0, 1fr);
 	}
 
 	:where(.mosaic2 > *) {
 		min-height: 316px;
 	}
-	
+
 	:where(.mosaic2 > *:nth-child(4n - 3)) {
 		height: 100%;
 		grid-area: slide1;
