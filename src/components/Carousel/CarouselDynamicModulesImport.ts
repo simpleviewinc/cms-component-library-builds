@@ -10,16 +10,22 @@ const loadStyles = async (type: CarouselComponentType) => {
 			module = await import('./styles/CoverCarousel.modules.css');
 			break;
 		case 'tidbit':
-			module = await import('./styles/TidbitCarousel.modules.css');
+			module = await import(
+				'./styles/TidbitCarousel.modules.css'
+			);
 			break;
 		case 'tile':
 			module = await import('./styles/TileCarousel.modules.css');
 			break;
 		case 'iconTile':
-			module = await import('./styles/IconTileCarousel.modules.css');
+			module = await import(
+				'./styles/IconTileCarousel.modules.css'
+			);
 			break;
 		case 'postcard':
-			module = await import('./styles/PostcardCarousel.modules.css');
+			module = await import(
+				'./styles/PostcardCarousel.modules.css'
+			);
 			break;
 		case 'imageTidbit':
 			module = await import(
@@ -27,10 +33,14 @@ const loadStyles = async (type: CarouselComponentType) => {
 			);
 			break;
 		case 'iconTidbit':
-			module = await import('./styles/IconTidbitCarousel.modules.css');
+			module = await import(
+				'./styles/IconTidbitCarousel.modules.css'
+			);
 			break;
 		case 'dateTidbit':
-			module = await import('./styles/DateTidbitCarousel.modules.css');
+			module = await import(
+				'./styles/DateTidbitCarousel.modules.css'
+			);
 			break;
 		default:
 			module = null;
