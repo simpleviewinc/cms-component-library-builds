@@ -25,16 +25,37 @@
 	width: 100%;
 }
 
+:where(.carousel .suspense-fallback) {
+	height: 14rem;
+}
+
 :where(.carousel .dots) {
 	display: none;
 }
 
 :where(.carousel .position-indicator) {
 	display: none;
+	width: 12.5rem;
+	margin: 0 auto;
 }
 
 :where(.carousel:not(.dots-mobile) .position-indicator.mobile) {
 	display: flex;
+}
+
+:where(.carousel .slides-wrapper) {
+	position: relative;
+	margin-block-end: 1rem;
+}
+
+:where(.carousel .slides-wrapper .arrow-buttons) {
+	display: none;
+	position: absolute;
+	top: 50%;
+	left: 0;
+	right: 0;
+	z-index: var(--layer-1);
+	translate: 0 -50%;
 }
 
 @container (max-width: 37.5em) {
@@ -57,15 +78,20 @@
 		--carousel-columns: min-max(min-content, 1fr);
 	}
 
-	:where(.carousel.dots-tablet.dots) {
+	:where(.carousel .slides-wrapper) {
+		margin-block-end: 1.25rem;
+		padding-inline: 2.75rem;
+	}
+
+	:where(.carousel .slides-wrapper .arrow-buttons) {
 		display: flex;
 	}
 
-	:where(.carousel.dots-tablet.arrow-buttons) {
-		display: none;
+	:where(.carousel.dots-tablet .dots) {
+		display: flex;
 	}
 
-	:where(.carousel.dots-tablet.position-indicator) {
+	:where(.carousel.dots-tablet .position-indicator) {
 		display: none;
 	}
 
@@ -79,15 +105,20 @@
 }
 
 @container (min-width: 62.5em) {
-	:where(.carousel.dots-desktop.dots) {
+	:where(.carousel .slides-wrapper) {
+		padding-inline: 3.75rem;
+	}
+
+	:where(.carousel .slides-wrapper :global(.carousel-arrows) button) {
+		width: 44px;
+		height: 44px;
+	}
+
+	:where(.carousel.dots-desktop .dots) {
 		display: flex;
 	}
 
-	:where(.carousel.dots-desktop.arrow-buttons) {
-		display: none;
-	}
-
-	:where(.carousel.dots-desktop.position-indicator) {
+	:where(.carousel.dots-desktop .position-indicator) {
 		display: none;
 	}
 

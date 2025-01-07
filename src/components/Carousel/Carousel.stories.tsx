@@ -37,8 +37,7 @@ const Template: StoryFn<typeof Carousel> = ({
 	return (
 		<div
 			style={{
-				marginBlockStart: '1rem',
-				marginBlockEnd: '5rem',
+				paddingBlock: '1rem 5rem',
 			}}
 		>
 			<Carousel
@@ -50,20 +49,20 @@ const Template: StoryFn<typeof Carousel> = ({
 	);
 };
 
-export const CardRow = Template.bind({});
-CardRow.args = {
+export const CardCarousel = Template.bind({});
+CardCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'card',
 	carouselTitle: 'Card',
 	carouselLink: link,
 };
-CardRow.parameters = {
+CardCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const CoverRow = Template.bind({});
-CoverRow.args = {
+export const CoverCarousel = Template.bind({});
+CoverCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
@@ -71,12 +70,12 @@ CoverRow.args = {
 	carouselTitle: 'Cover',
 	carouselLink: link,
 };
-CoverRow.parameters = {
+CoverCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const TidbitRow = Template.bind({});
-TidbitRow.args = {
+export const TidbitCarousel = Template.bind({});
+TidbitCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 4,
@@ -84,60 +83,60 @@ TidbitRow.args = {
 	carouselTitle: 'Tidbit',
 	carouselLink: link,
 };
-TidbitRow.parameters = {
+TidbitCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const TileRow = Template.bind({});
-TileRow.args = {
+export const TileCarousel = Template.bind({});
+TileCarousel.args = {
 	dataArray: data,
 	heading: 6,
 	componentType: 'tile',
 	carouselTitle: 'Tile',
 	carouselLink: link,
 };
-TileRow.parameters = {
+TileCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const IconTileRow = Template.bind({});
-IconTileRow.args = {
+export const IconTileCarousel = Template.bind({});
+IconTileCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTile',
 	carouselTitle: 'Icon Tile',
 	carouselLink: link,
 };
-IconTileRow.parameters = {
+IconTileCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const PostcardRow = Template.bind({});
-PostcardRow.args = {
+export const PostcardCarousel = Template.bind({});
+PostcardCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'postcard',
 	carouselTitle: 'Postcard',
 	carouselLink: link,
 };
-PostcardRow.parameters = {
+PostcardCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const ImageTidbitRow = Template.bind({});
-ImageTidbitRow.args = {
+export const ImageTidbitCarousel = Template.bind({});
+ImageTidbitCarousel.args = {
 	dataArray: data,
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'imageTidbit',
 	carouselTitle: 'Image Tidbit',
 	carouselLink: link,
 };
-ImageTidbitRow.parameters = {
+ImageTidbitCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const IconTidbitRow = Template.bind({});
-IconTidbitRow.args = {
+export const IconTidbitCarousel = Template.bind({});
+IconTidbitCarousel.args = {
 	dataArray: [
 		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
 		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
@@ -149,12 +148,12 @@ IconTidbitRow.args = {
 	carouselTitle: 'Icon Tidbit',
 	carouselLink: link,
 };
-IconTidbitRow.parameters = {
+IconTidbitCarousel.parameters = {
 	layout: 'fullscreen',
 };
 
-export const DateTidbitRow = Template.bind({});
-DateTidbitRow.args = {
+export const DateTidbitCarousel = Template.bind({});
+DateTidbitCarousel.args = {
 	dataArray: [
 		data[5],
 		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
@@ -166,6 +165,35 @@ DateTidbitRow.args = {
 	carouselTitle: 'Date Tidbit',
 	carouselLink: link,
 };
-DateTidbitRow.parameters = {
+DateTidbitCarousel.parameters = {
+	layout: 'fullscreen',
+};
+
+export const SuspenseFallback = Template.bind({});
+SuspenseFallback.args = {
+	dataArray: data,
+	listingsCategoryMap: testData.listingsCategoryMap,
+	componentType: 'card',
+	carouselTitle: 'Custom Suspense Fallback',
+	carouselLink: link,
+	fallback: (
+		<div
+			style={{
+				width: '100%',
+				height: '358px',
+				display: 'flex',
+				justifyContent: 'center',
+				alignItems: 'center',
+				border: '1px solid var(--gray-300)',
+				borderRadius: '1rem',
+				fontSize: '2rem',
+				fontWeight: 'bold',
+			}}
+		>
+			Loading...
+		</div>
+	),
+};
+SuspenseFallback.parameters = {
 	layout: 'fullscreen',
 };

@@ -69,6 +69,10 @@ export type CarouselProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
+	/**
+	 * Fallback component to render while the slide component is loading. Defaults to a 224px high blank space.
+	 */
+	fallback?: React.ReactNode;
 } & SVComponent &
 	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
 	Optional<CoverProps, 'data'> &
@@ -119,6 +123,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			componentType,
 			listingsCategoryMap,
 			fullwidth,
+			fallback,
 			...args
 		},
 		ref,
@@ -245,13 +250,13 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 						buttonName={buttonLabel}
 						separator={componentType === 'tidbit'}
 					/>
-					<Suspense fallback={<div />}>
-						<div
-							className={CarouselWrapperClasses.join(' ')}
-						>
+					<div className={CarouselWrapperClasses.join(' ')}>
+						<div className={styles['slides-wrapper']}>
 							<CarouselArrows
 								className={styles['arrow-buttons']}
 								onButtonClick={handleArrowClick}
+								size='small'
+								variant='outline'
 							/>
 							<Swiper
 								onBeforeInit={(swiper) => {
@@ -285,80 +290,88 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 											styles['container-root']
 										}
 									>
-										<Component
-											className={
-												styles[
-													'component-container'
-												]
+										<Suspense
+											fallback={
+												fallback || (
+													<div
+														className={
+															styles[
+																'suspense-fallback'
+															]
+														}
+													/>
+												)
 											}
-											listingsCategoryMap={
-												listingsCategoryMap
-											}
-											data={datum}
-											{...args}
-										/>
+										>
+											<Component
+												className={
+													styles[
+														'component-container'
+													]
+												}
+												listingsCategoryMap={
+													listingsCategoryMap
+												}
+												data={datum}
+												{...args}
+											/>
+										</Suspense>
 									</SwiperSlide>
 								))}
 							</Swiper>
-							<CarouselPositionIndicator
-								className={`${styles['position-indicator']} ${styles.desktop}`}
-								totalPages={Math.ceil(
-									dataArray.length / slidesPerView[0],
-								)}
-								page={Math.min(
-									Math.ceil(
-										activeIndex / slidesPerView[0] +
-											1,
-									),
-									Math.ceil(
-										dataArray.length /
-											slidesPerView[0],
-									),
-								)}
-							/>
-							<CarouselPositionIndicator
-								className={`${styles['position-indicator']} ${styles.tablet}`}
-								totalPages={Math.ceil(
-									dataArray.length / slidesPerView[1],
-								)}
-								page={Math.min(
-									Math.ceil(
-										activeIndex / slidesPerView[1] +
-											1,
-									),
-									Math.ceil(
-										dataArray.length /
-											slidesPerView[1],
-									),
-								)}
-							/>
-							<CarouselPositionIndicator
-								className={`${styles['position-indicator']} ${styles.mobile}`}
-								totalPages={Math.ceil(
-									dataArray.length / slidesPerView[2],
-								)}
-								page={Math.min(
-									Math.ceil(
-										activeIndex / slidesPerView[2] +
-											1,
-									),
-									Math.ceil(
-										dataArray.length /
-											slidesPerView[2],
-									),
-								)}
-							/>
-							<ActiveSlideIndicator
-								ref={dotsRef}
-								className={styles.dots}
-								totalSlides={dataArray.length}
-								activeSlide={activeIndex}
-								setActiveSlide={setActiveIndex}
-								colorVariant='dark'
-								size='large'
-							/>
 						</div>
-					</Suspense>
+						<CarouselPositionIndicator
+							className={`${styles['position-indicator']} ${styles.desktop}`}
+							totalPages={Math.ceil(
+								dataArray.length / slidesPerView[0],
+							)}
+							page={Math.min(
+								Math.ceil(
+									activeIndex / slidesPerView[0] + 1,
+								),
+								Math.ceil(
+									dataArray.length / slidesPerView[0],
+								),
+							)}
+						/>
+						<CarouselPositionIndicator
+							className={`${styles['position-indicator']} ${styles.tablet}`}
+							totalPages={Math.ceil(
+								dataArray.length / slidesPerView[1],
+							)}
+							page={Math.min(
+								Math.ceil(
+									activeIndex / slidesPerView[1] + 1,
+								),
+								Math.ceil(
+									dataArray.length / slidesPerView[1],
+								),
+							)}
+						/>
+						<CarouselPositionIndicator
+							className={`${styles['position-indicator']} ${styles.mobile}`}
+							totalPages={Math.ceil(
+								dataArray.length / slidesPerView[2],
+							)}
+							page={Math.min(
+								Math.ceil(
+									activeIndex / slidesPerView[2] + 1,
+								),
+								Math.ceil(
+									dataArray.length / slidesPerView[2],
+								),
+							)}
+						/>
+						<ActiveSlideIndicator
+							ref={dotsRef}
+							className={styles.dots}
+							totalSlides={dataArray.length}
+							activeSlide={activeIndex}
+							setActiveSlide={setActiveIndex}
+							colorVariant='dark'
+							size='large'
+						/>
+					</div>
 				</div>
 			</ErrorBoundary>
 		);
