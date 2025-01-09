@@ -191,6 +191,13 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 		if (slidesPerView[1] === 1) classNames.push('dots-tablet');
 		if (slidesPerView[2] === 1) classNames.push('dots-mobile');
 
+		if (dataArray.length <= slidesPerView[0])
+			classNames.push('no-swiping-desktop');
+		if (dataArray.length <= slidesPerView[1])
+			classNames.push('no-swiping-tablet');
+		if (dataArray.length <= slidesPerView[2])
+			classNames.push('no-swiping-mobile');
+
 		const classes = getClasses({
 			classes: [...classNames, ...className.trim().split(' ')],
 			cssModules: additionalStyles
@@ -265,6 +272,9 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								onActiveIndexChange={(swiper) => {
 									setActiveIndex(swiper.realIndex);
 								}}
+								allowTouchMove={
+									dataArray.length > slidesPerView[2]
+								}
 								loop
 								modules={[A11y]}
 								spaceBetween={8}
@@ -272,11 +282,17 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								slidesPerGroup={slidesPerView[2]}
 								breakpoints={{
 									600: {
+										allowTouchMove:
+											dataArray.length >
+											slidesPerView[1],
 										slidesPerView: slidesPerView[1],
 										slidesPerGroup:
 											slidesPerView[1],
 									},
 									1000: {
+										allowTouchMove:
+											dataArray.length >
+											slidesPerView[0],
 										slidesPerView: slidesPerView[0],
 										slidesPerGroup:
 											slidesPerView[0],
