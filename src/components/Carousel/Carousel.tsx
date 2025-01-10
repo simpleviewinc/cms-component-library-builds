@@ -97,6 +97,17 @@ const slidesPerViewMap = {
 	iconTidbit: [2, 2, 1],
 	dateTidbit: [3, 2, 1],
 };
+const spaceBetweenMap = {
+	card: [8, 8, 0],
+	cover: [8, 8, 0],
+	tidbit: [20, 20, 0],
+	tile: [8, 8, 4],
+	iconTile: [8, 8, 0],
+	postcard: [8, 8, 0],
+	imageTidbit: [20, 20, 0],
+	iconTidbit: [20, 20, 0],
+	dateTidbit: [20, 20, 0],
+};
 
 /**
  * Takes an array of data and renders it as a Carousel of components
@@ -132,6 +143,10 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
 		const slidesPerView = useMemo(() => {
 			return slidesPerViewMap?.[componentType] || [2, 2, 1];
+		}, [componentType]);
+
+		const spaceBetween = useMemo(() => {
+			return spaceBetweenMap?.[componentType] || [8, 8, 4];
 		}, [componentType]);
 
 		const [additionalStyles, setAdditionalStyles] = useState<{
@@ -277,7 +292,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 								}
 								loop
 								modules={[A11y]}
-								spaceBetween={8}
+								spaceBetween={spaceBetween[2]}
 								slidesPerView={slidesPerView[2]}
 								slidesPerGroup={slidesPerView[2]}
 								breakpoints={{
@@ -288,6 +303,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 										slidesPerView: slidesPerView[1],
 										slidesPerGroup:
 											slidesPerView[1],
+										spaceBetween: spaceBetween[1],
 									},
 									1000: {
 										allowTouchMove:
@@ -296,6 +312,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 										slidesPerView: slidesPerView[0],
 										slidesPerGroup:
 											slidesPerView[0],
+										spaceBetween: spaceBetween[0],
 									},
 								}}
 							>
