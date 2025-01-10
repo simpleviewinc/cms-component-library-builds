@@ -34,6 +34,9 @@ export * from './ButtonWidget';
 export { default as Card } from './Card';
 export * from './Card';
 
+export { default as Carousel } from './Carousel';
+export * from './Carousel';
+
 export { default as CascadingNavbar } from './CascadingNavbar';
 export * from './CascadingNavbar';
 
