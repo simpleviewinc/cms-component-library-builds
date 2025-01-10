@@ -11,25 +11,29 @@ export type LEOSidebarLayoutProps = SVComponentWithChildren &
  * To be used in the LEO Detail component. This is the layout for the contact info and other similar content of a LEO detail page.
  */
 
-const LEOSidebarLayout = forwardRef<HTMLDivElement, LEOSidebarLayoutProps>(
-  function LEOSidebarLayout({ children, className = '', ...otherProps }, ref) {
-    const classes = getClasses({
-      classes: ['leo-sidebar-layout', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
+const LEOSidebarLayout = forwardRef<
+	HTMLDivElement,
+	LEOSidebarLayoutProps
+>(function LEOSidebarLayout(
+	{ children, className = '', ...otherProps },
+	ref,
+) {
+	const classes = getClasses({
+		classes: ['leo-sidebar-layout', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-    return (
-      <ErrorBoundary name='LEOSidebarLayout'>
-        <div
-          ref={ref}
-          className={classes}
-          {...otherProps}
-        >
-          {children}
-        </div>
-      </ErrorBoundary>
-    );
-  },
-);
+	return (
+		<ErrorBoundary name='LEOSidebarLayout'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{children}
+			</div>
+		</ErrorBoundary>
+	);
+});
 
 export default LEOSidebarLayout;

@@ -1,6 +1,8 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import LEOSidebarLayout, { type LEOSidebarLayoutProps } from './LEOSidebarLayout';
+import LEOSidebarLayout, {
+	type LEOSidebarLayoutProps,
+} from './LEOSidebarLayout';
 import listingData from '../../../utils/test-data/LEO/ListingTestData';
 import Icon from '../../Icon';
 import { Text } from '../../Text';
@@ -13,16 +15,14 @@ import Billboard from '../../Billboard';
 import { Accordion, AccordionTab } from '../../Accordion';
 
 export default {
-  title: 'Widgets / LEO Sidebar Layout',
-  component: LEOSidebarLayout,
+	title: 'Widgets / LEO Sidebar Layout',
+	component: LEOSidebarLayout,
 } as Meta<typeof LEOSidebarLayout>;
 
 const Template: StoryFn<typeof LEOSidebarLayout> = (
-  args: LEOSidebarLayoutProps,
+	args: LEOSidebarLayoutProps,
 ) => {
-  return (
-		<LEOSidebarLayout {...args} />
-  );
+	return <LEOSidebarLayout {...args} />;
 };
 
 const MockMobileTemplate: StoryFn<typeof LEOSidebarLayout> = (
@@ -38,7 +38,7 @@ const MockMobileTemplate: StoryFn<typeof LEOSidebarLayout> = (
 			<div
 				style={{
 					display: 'flex',
-          flexDirection: 'column-reverse',
+					flexDirection: 'column-reverse',
 					gap: '2rem',
 				}}
 			>
