@@ -107,7 +107,7 @@
 
 @container (min-width: 9.9375em) {
 	:where(.tile) {
-		--content-padding-inline: 12px;
+		--content-padding-inline: var(--tile-padding-inline-override, 12px);
 		--tile-min-height: 103px;
 	}
 
@@ -120,8 +120,8 @@
 
 @container (min-width: 17.1875em) {
 	:where(.tile) {
-		--content-padding-block: 28px;
-		--content-padding-inline: 28px;
+		--content-padding-block: var(--tile-padding-block-override, 28px);
+		--content-padding-inline: var(--tile-padding-inline-override, 28px);
 		--tile-min-height: 150px;
 		--tile-border-radius: 16px;
 	}
@@ -136,8 +136,8 @@
 
 @container (min-width: 23.4375em) {
 	:where(.tile) {
-		--content-padding-block: 32px;
-		--content-padding-inline: 32px;
+		--content-padding-block: var(--tile-padding-block-override, 32px);
+		--content-padding-inline: var(--tile-padding-inline-override, 32px);
 		--tile-min-height: 200px;
 	}
 
