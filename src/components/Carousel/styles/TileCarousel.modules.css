@@ -1,0 +1,53 @@
+:where(.carousel.tile) {
+  --tile-font-size: var(--carousel-tile-font-size-override, var(--font-size-text-sm));
+  --tile-line-height: var(--carousel-tile-line-height-override, var(--font-lineheight-text-sm));
+  --tile-font-letterspacing: var(--carousel-tile-font-letterspacing-override, var(--font-letterspacing-text-sm));
+  --tile-font-weight: var(--carousel-tile-font-weight-override, var(--font-weight-bold));
+  --tile-min-height-override: var(--carousel-tile-min-height-override, 80px);
+}
+
+:where(.carousel.tile :global(.swiper-slide)) {
+  height: auto !important;
+}
+
+:where(.carousel.tile :global(.tile)) {
+  --tile-padding-block-override: var(--carousel-tile-padding-block-override, 0.75rem);
+  --tile-padding-inline-override: var(--carousel-tile-padding-inline-override, 0.5rem);
+  height: 100%;
+}
+
+:where(.carousel.tile :global(.tile :is(h1, h2, h3, h4, h5, h6))) {
+  font-size: var(--tile-font-size);
+  line-height: var(--tile-line-height);
+  letter-spacing: var(--tile-font-letterspacing);
+  font-weight: var(--tile-font-weight);
+}
+
+@container (min-width: 37.5em) {
+  :where(.carousel.tile) {
+    --tile-font-size: var(--font-size-text-lg);
+    --tile-line-height: var(--font-lineheight-text-lg);
+    --tile-font-letterspacing: var(--font-letterspacing-text-lg);
+    --tile-min-height-override: 103px;
+  }
+
+  :where(.carousel.tile :global(.tile)) {
+    --tile-padding-block-override: var(--carousel-tile-padding-block-override, 0.75rem);
+    --tile-padding-inline-override: var(--carousel-tile-padding-inline-override, 0.75rem);
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.carousel.tile) {
+    --tile-font-size: var(--font-size-display-sm);
+    --tile-line-height: var(--font-lineheight-display-sm);
+    --tile-font-letterspacing: var(--font-letterspacing-display-sm);
+    --tile-font-weight: var(--font-weight-semibold);
+    --tile-min-height-override: 150px;
+  }
+  
+  :where(.carousel.tile :global(.tile)) {
+    --tile-padding-block-override: var(--carousel-tile-padding-block-override, 1.75rem);
+    --tile-padding-inline-override: var(--carousel-tile-padding-inline-override, 1.75rem);
+  }
+}
