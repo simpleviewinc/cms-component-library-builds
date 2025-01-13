@@ -102,7 +102,7 @@ const spaceBetweenMap = {
 	cover: [8, 8, 0],
 	tidbit: [20, 20, 0],
 	tile: [8, 8, 4],
-	iconTile: [8, 8, 0],
+	iconTile: [8, 8, 4],
 	postcard: [8, 8, 0],
 	imageTidbit: [20, 20, 0],
 	iconTidbit: [20, 20, 0],

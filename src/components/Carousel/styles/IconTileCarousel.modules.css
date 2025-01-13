@@ -1,0 +1,67 @@
+:where(.carousel.iconTile) {
+  --icon-tile-font-size: var(--carousel-tile-font-size-override,
+      var(--font-size-text-xs));
+  --icon-tile-line-height: var(--carousel-tile-line-height-override,
+      var(--font-lineheight-text-xs));
+  --icon-tile-font-letterspacing: var(--carousel-tile-font-letterspacing-override,
+      var(--font-letterspacing-text-xs));
+  --icon-tile-font-weight: var(--carousel-tile-font-weight-override,
+      var(--font-weight-semibold));
+  --icon-tile-min-height-override: var(--carousel-tile-min-height-override,
+      80px);
+}
+
+:where(.carousel.iconTile :global(.swiper-slide)) {
+  height: auto !important;
+}
+
+:where(.carousel.iconTile :global(.icon-tile)) {
+  --icon-tile-padding-block-override: var(--carousel-tile-padding-block-override,
+      0.75rem);
+  --icon-tile-padding-inline-override: var(--carousel-tile-padding-inline-override,
+      0.5rem);
+  --icon-font-size-override: 1.125rem;
+  height: 100%;
+}
+
+:where(.carousel.iconTile :global(.icon-tile :is(h1, h2, h3, h4, h5, h6))) {
+  font-size: var(--icon-tile-font-size);
+  line-height: var(--icon-tile-line-height);
+  letter-spacing: var(--icon-tile-font-letterspacing);
+  font-weight: var(--icon-tile-font-weight);
+}
+
+@container (min-width: 37.5em) {
+  :where(.carousel.iconTile) {
+    --icon-tile-font-size: var(--font-size-text-md);
+    --icon-tile-line-height: var(--font-lineheight-text-md);
+    --icon-tile-font-letterspacing: var(--font-letterspacing-text-md);
+    --icon-font-size-override: 1.5rem;
+    --icon-tile-min-height-override: 94px;
+  }
+
+  :where(.carousel.iconTile :global(.icon-tile)) {
+    --icon-tile-padding-block-override: var(--carousel-tile-padding-block-override,
+        1.25rem);
+    --icon-tile-padding-inline-override: var(--carousel-tile-padding-inline-override,
+        1.25rem);
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.carousel.iconTile) {
+    --icon-tile-font-size: var(--font-size-text-xl);
+    --icon-tile-line-height: var(--font-lineheight-text-xl);
+    --icon-tile-font-letterspacing: var(--font-letterspacing-text-xl);
+    --icon-tile-font-weight: var(--font-weight-semibold);
+    --icon-tile-min-height-override: 132px;
+  }
+  
+  :where(.carousel.iconTile :global(.icon-tile)) {
+    --icon-tile-padding-block-override: var(--carousel-tile-padding-block-override,
+    1.25rem);
+    --icon-tile-padding-inline-override: var(--carousel-tile-padding-inline-override,
+    2.5rem);
+    --icon-font-size-override: 2.25rem;
+  }
+}
