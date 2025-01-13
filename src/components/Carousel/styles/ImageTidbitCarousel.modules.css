@@ -1,0 +1,11 @@
+@media (min-width: 35em) {
+	:where(.carousel :global(.image-tidbit)) {
+		grid-template-columns: 100px minmax(0, 1fr);
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(.carousel :global(.image-tidbit)) {
+		grid-template-columns: 125px minmax(0, 1fr);
+	}
+}

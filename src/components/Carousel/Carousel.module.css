@@ -58,7 +58,7 @@
 	translate: 0 -50%;
 }
 
-@container (max-width: 37.5em) {
+@container (max-width: 37.49em) {
 	:where(.carousel.dots-mobile .dots) {
 		display: flex;
 	}
