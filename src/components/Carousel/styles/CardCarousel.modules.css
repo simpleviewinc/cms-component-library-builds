@@ -1,5 +1,32 @@
-:where(.carousel.card :global(.card .card-title)) {
-	font-size: var(--font-size-text-md);
-	line-height: var(--font-lineheight-text-md);
-  letter-spacing: var(--font-letterspacing-text-md);
+:where(.carousel.card) {
+	--card-title-font-size: var(--font-size-text-md);
+	--card-title-line-height: var(--font-lineheight-text-md);
+	--card-title-letter-spacing: var(--font-letterspacing-text-md);
+	--card-meta-font-size: var(--font-size-text-xs);
+	--card-meta-line-height: var(--font-lineheight-text-xs);
+	--card-meta-letter-spacing: var(--font-letterspacing-text-xs);
+	--card-content-padding-block-top: 16px;
+	--card-content-padding-block-top-with-tag: 20px;
+	--card-content-padding-block-bottom: 16px;
+	--card-content-padding-inline: 20px;
+	--card-details-gap: 4px;
+	--card-favorite-button-inset: 20px 20px auto auto;
+}
+
+:where(.carousel.card :global(.card)) {
+	height: 100%;
+	--card-height: 100%;
+	--card-detail-grow: 1;
+}
+
+:where(.carousel.card :global(.swiper-slide)) {
+	height: auto !important;
+}
+
+@container (min-width: 37.5em) {
+	:where(.carousel.card) {
+		--card-title-font-size: var(--font-size-text-lg);
+		--card-title-line-height: var(--font-lineheight-text-lg);
+		--card-title-letter-spacing: var(--font-letterspacing-text-lg);
+	}
 }
