@@ -1,11 +1,21 @@
-@media (min-width: 35em) {
-	:where(.carousel :global(.image-tidbit)) {
+:where(.carousel.imageTidbit :global(.image-tidbit)) {
+	grid-template-columns: 100px minmax(0, 1fr);
+}
+
+:where(.carousel.imageTidbit :global(.image-tidbit .title)) {
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+}
+
+@container (min-width: 35em) {
+	:where(.carousel.imageTidbit :global(.image-tidbit)) {
 		grid-template-columns: 100px minmax(0, 1fr);
 	}
 }
 
-@media (min-width: 62.5em) {
-	:where(.carousel :global(.image-tidbit)) {
+@container (min-width: 62.5em) {
+	:where(.carousel.imageTidbit :global(.image-tidbit)) {
 		grid-template-columns: 125px minmax(0, 1fr);
 	}
 }
