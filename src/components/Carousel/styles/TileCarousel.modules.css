@@ -46,13 +46,22 @@
 
 @container (min-width: 37.5em) {
 	:where(.carousel.tile) {
-		--tile-font-size: var(--carousel-tile-font-size-override,
-				var(--font-size-text-lg));
-		--tile-line-height: var(--carousel-tile-line-height-override,
-				var(--font-lineheight-text-lg));
-		--tile-font-letterspacing: var(--carousel-tile-font-letterspacing-override,
-				var(--font-letterspacing-text-lg));
-		--tile-min-height-override: var(--carousel-tile-min-height-override, 103px);
+		--tile-font-size: var(
+			--carousel-tile-font-size-override,
+			var(--font-size-text-lg)
+		);
+		--tile-line-height: var(
+			--carousel-tile-line-height-override,
+			var(--font-lineheight-text-lg)
+		);
+		--tile-font-letterspacing: var(
+			--carousel-tile-font-letterspacing-override,
+			var(--font-letterspacing-text-lg)
+		);
+		--tile-min-height-override: var(
+			--carousel-tile-min-height-override,
+			103px
+		);
 	}
 
 	:where(.carousel.tile :global(.tile)) {
@@ -69,15 +78,26 @@
 
 @container (min-width: 62.5em) {
 	:where(.carousel.tile) {
-		--tile-font-size: var(--carousel-tile-font-size-override,
-				var(--font-size-display-sm));
-		--tile-line-height: var(--carousel-tile-line-height-override,
-				var(--font-lineheight-display-sm));
-		--tile-font-letterspacing: var(--carousel-tile-font-letterspacing-override,
-				var(--font-letterspacing-display-sm));
-		--tile-font-weight: var(--carousel-tile-font-weight-override,
-				var(--font-weight-semibold));
-		--tile-min-height-override: var(--carousel-tile-min-height-override, 150px);
+		--tile-font-size: var(
+			--carousel-tile-font-size-override,
+			var(--font-size-display-sm)
+		);
+		--tile-line-height: var(
+			--carousel-tile-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
+		--tile-font-letterspacing: var(
+			--carousel-tile-font-letterspacing-override,
+			var(--font-letterspacing-display-sm)
+		);
+		--tile-font-weight: var(
+			--carousel-tile-font-weight-override,
+			var(--font-weight-semibold)
+		);
+		--tile-min-height-override: var(
+			--carousel-tile-min-height-override,
+			150px
+		);
 	}
 
 	:where(.carousel.tile :global(.tile)) {
