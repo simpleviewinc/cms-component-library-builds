@@ -158,6 +158,10 @@
 		display: flex;
 	}
 
+	:where(.carousel.dots-tablet:not(.dots-desktop) .dots) {
+		display: none;
+	}
+
 	:where(.carousel.dots-desktop .position-indicator) {
 		display: none;
 	}
