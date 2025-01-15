@@ -20,7 +20,7 @@
 		80px
 	);
 	--tile-title-wrap-override: var(
-		--tile-row-title-wrap-override,
+		--tile-carousel-title-wrap-override,
 		var(--tile-carousel-title-wrap)
 	);
 	--tile-carousel-title-wrap: break-word;
