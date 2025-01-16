@@ -1,12 +1,11 @@
 /* eslint-disable testing-library/no-node-access */
 import React from 'react';
-import { render, screen } from '@testing-library/react';
+import { waitFor, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Cover from './Cover';
 import * as testData from '../../utils/test-data';
 import styles from './Cover.module.css';
-import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
 expect.extend(toHaveNoViolations);
 
@@ -383,7 +382,7 @@ describe('Cover', () => {
 		expect(hasLinks).toBeTruthy();
 	});
 
-	it('renders a video button', () => {
+	it('renders a video button', async () => {
 		render(
 			<Cover
 				data={testData.video}
@@ -391,12 +390,13 @@ describe('Cover', () => {
 				data-testid='test-cover'
 			/>,
 		);
-		const cover = screen.getByTestId('test-cover');
-		const hasVideoButton = !!cover.querySelector(
-			`.${mediaStyles['play-button']}`,
-		);
-
-		expect(hasVideoButton).toBeTruthy();
+		await waitFor(() => {
+			expect(
+				screen.getByRole('button', {
+					name: /Play Video/i,
+				}),
+			).toBeInTheDocument();
+		});
 	});
 
 	it('toggles the Tripbuilder button', async () => {
