@@ -1,0 +1,7 @@
+:where(.carousel.postcard :global(.postcard)) {
+	height: 100%;
+}
+
+:where(.carousel.card :global(.swiper-slide)) {
+	height: auto !important;
+}
