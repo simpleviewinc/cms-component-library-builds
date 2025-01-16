@@ -29,11 +29,10 @@
 }
 
 :where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
-	--cover-max-width-override: var(
-		--date-marquee-cover-max-width-override,
-		100%
+	--cover-min-height-override: var(
+		--date-marquee-cover-min-height-override,
+		300px
 	);
-	min-height: var(--date-marquee-cover-min-height-override, 300px);
 }
 
 :where(
@@ -42,28 +41,7 @@
 			.slide-primary
 			:global(.img-cont)
 	) {
-	--aspect-ratio: var(
-		--date-marquee-image-cover-aspect-ratio-override,
-		unset
-	) !important;
 	height: 100%;
-}
-
-:where(
-		.dynamic-date-marquee
-			.content-wrapper
-			.slide-primary
-			:global(.image)
-	) {
-	--cover-image-aspect-ratio: var(
-		--date-marquee-image-cover-aspect-ratio-override,
-		unset
-	);
-	--aspect-ratio: var(
-		--date-marquee-image-cover-aspect-ratio-override,
-		unset
-	);
-	min-height: var(--date-marquee-image-min-height-override, 300px);
 }
 
 :where(
@@ -84,10 +62,7 @@
 	}
 
 	:where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
-		--cover-details-max-width-override: var(
-			--date-marquee-cover-max-width-override,
-			500px
-		);
+		--cover-min-height-override: var(--date-marquee-cover-min-height-override, 470px);
 	}
 }
 
@@ -102,6 +77,10 @@
 			500px
 		);
 		height: 100%;
+	}
+
+	:where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
+		--cover-min-height-override: var(--date-marquee-cover-min-height-override, 500px);
 	}
 
 	:where(
@@ -122,39 +101,6 @@
 		padding: var(
 			--date-marquee-secondary-content-padding-override,
 			20px 0
-		);
-	}
-
-	:where(
-			.dynamic-date-marquee
-				.content-wrapper
-				.slide-primary
-				:global(.img-cont)
-		) {
-		height: 100%;
-		--aspect-ratio: var(
-			--date-marquee-image-cover-aspect-ratio-override,
-			unset
-		) !important;
-	}
-
-	:where(
-			.dynamic-date-marquee
-				.content-wrapper
-				.slide-primary
-				:global(.image)
-		) {
-		--cover-image-aspect-ratio: var(
-			--date-marquee-image-cover-aspect-ratio-override,
-			unset
-		);
-		--aspect-ratio: var(
-			--date-marquee-image-cover-aspect-ratio-override,
-			unset
-		);
-		min-height: var(
-			--date-marquee-image-min-height-override,
-			500px
 		);
 	}
 }
