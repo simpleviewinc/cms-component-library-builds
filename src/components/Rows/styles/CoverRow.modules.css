@@ -2,6 +2,8 @@
 	--rows-display: flex;
 	--rows-direction: column;
 	--rows-gap: 0.5rem;
+	--cover-min-height-override: 208px;
+	height: 100%;
 }
 
 @container (min-width: 37.5em) {
@@ -11,6 +13,7 @@
 		--rows-columns: repeat(2, 1fr);
 		--rows-rows: repeat(1, 1fr);
 		--rows-flow: column;
+		--cover-min-height-override: 247px;
 	}
 }
 
@@ -19,24 +22,16 @@
 		--rows-columns: repeat(2, 1fr);
 		--rows-rows: 1fr;
 		--rows-gap: 1.25rem;
-		--cover-max-width-override: 686px;
+		--cover-min-height-override: 456px;
 	}
 
 	:where(.rows.cover.slide-count-3) {
 		--rows-columns: repeat(3, 1fr);
-	}
-}
-
-/* 4 across transitions to desktop layout late due to content overflow */
-@container (min-width: 75em) {
-	:where(.rows.cover.slide-count-4) {
-		--rows-columns: repeat(2, 1fr);
-		--rows-rows: 1fr;
-		--rows-gap: 1.25rem;
-		--cover-max-width-override: 686px;
+		--cover-min-height-override: 301px;
 	}
 
 	:where(.rows.cover.slide-count-4) {
 		--rows-columns: repeat(4, 1fr);
+		--cover-min-height-override: 203px;
 	}
 }
