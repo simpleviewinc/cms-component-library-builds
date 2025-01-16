@@ -45,7 +45,7 @@ Default.args = {
 	listingsCategoryMap: testData.listingsCategoryMap,
 	hidePhotoCredit: true,
 	hidePhotoCreditIcon: false,
-	width: 600,
+	width: 580,
 };
 
 export const Attraction = Template.bind({});
@@ -55,14 +55,14 @@ Attraction.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Blog = Template.bind({});
 Blog.args = {
 	data: testData.blog,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Event = Template.bind({});
@@ -72,7 +72,7 @@ Event.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Lodging = Template.bind({});
@@ -82,21 +82,21 @@ Lodging.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const MediaGallery = Template.bind({});
 MediaGallery.args = {
 	data: testData.mediaGallery,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const NavItem = Template.bind({});
 NavItem.args = {
 	data: testData.navItem,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Offer = Template.bind({});
@@ -106,7 +106,7 @@ Offer.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Restaurant = Template.bind({});
@@ -116,7 +116,7 @@ Restaurant.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Tour = Template.bind({});
@@ -126,7 +126,7 @@ Tour.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Trail = Template.bind({});
@@ -136,12 +136,12 @@ Trail.args = {
 		hasTripBuilder: true,
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };
 
 export const Video = Template.bind({});
 Video.args = {
 	data: testData.video,
 	listingsCategoryMap: testData.listingsCategoryMap,
-	width: 600,
+	width: 580,
 };

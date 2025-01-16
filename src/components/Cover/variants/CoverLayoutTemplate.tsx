@@ -159,7 +159,7 @@ const CoverLayoutTemplate = forwardRef<
 				aria-label={data.title}
 				className={styles.image}
 			/>
-			{data.recid && (
+			{data.hasTripBuilder && data.recid && (
 				<FavoriteButton
 					favoritesData={{
 						type: data.type,

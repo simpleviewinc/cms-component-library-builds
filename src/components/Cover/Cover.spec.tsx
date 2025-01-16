@@ -23,13 +23,11 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.accommodation.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
 			testData.accommodation.title,
@@ -40,7 +38,11 @@ describe('Cover', () => {
 		);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.accommodation.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
@@ -59,13 +61,11 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.restaurant.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
 			testData.restaurant.title,
@@ -77,7 +77,11 @@ describe('Cover', () => {
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!cover.querySelector('.price-scale');
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.restaurant.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
@@ -97,13 +101,11 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.event.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
 			testData.event.title,
@@ -116,7 +118,11 @@ describe('Cover', () => {
 			testData.event.cat &&
 			cover.textContent?.includes(testData.event.cat.title);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.event.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
@@ -136,12 +142,11 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') === testData.tour.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
 			testData.tour.title,
@@ -156,7 +161,11 @@ describe('Cover', () => {
 			testData.tour.subcats &&
 			cover.textContent?.includes(testData.tour.subcats[0].title);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.tour.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
@@ -173,11 +182,9 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.trail.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTitle = cover.textContent?.includes(
 			testData.trail.title,
 		);
@@ -189,7 +196,11 @@ describe('Cover', () => {
 			?.toLowerCase()
 			.includes('moderate');
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.trail.asset.thumbnail}")`);
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasDistance).toBeTruthy();
@@ -205,11 +216,9 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.attraction.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTitle = cover.textContent?.includes(
 			testData.attraction.title,
 		);
@@ -225,7 +234,11 @@ describe('Cover', () => {
 			);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.attraction.asset.thumbnail}")`);
 		expect(hasTitle).toBeTruthy();
 		expect(hasRegion).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
@@ -241,18 +254,22 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') === testData.blog.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTitle = cover.textContent?.includes(
 			testData.blog.title,
 		);
-		const hasCategory = cover.textContent?.includes(
-			testData.blog.cats![0].title,
-		);
+		const hasCategory =
+			testData.blog.cats && cover.textContent?.includes(
+				testData.blog.cats[0].title,
+			);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.blog.asset.thumbnail}")`);
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
 	});
@@ -269,25 +286,28 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.offer.asset.thumbnail;
+				const imageElement = cover.querySelector(
+					`.${styles.image}`,
+				) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
 			testData.offer.title,
 		);
-		const hasLocation = testData.offer.listings!.every((listing) =>
-			cover.textContent?.includes(listing.title),
-		);
+		const hasLocation =
+			testData.offer.listings && testData.offer.listings.every(
+				(listing) => cover.textContent?.includes(listing.title),
+			);
 		const hasValidDate =
 			cover.textContent?.includes('Feb 13, 2023') &&
 			cover.textContent?.includes('Feb 15, 2023');
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.offer.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasLocation).toBeTruthy();
@@ -303,11 +323,9 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-		const hasImage =
-			cover
-				.querySelector('.img-cont .image')
-				?.getAttribute('src') ===
-			testData.mediaGallery.asset.thumbnail;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTitle = cover.textContent?.includes(
 			testData.mediaGallery.title,
 		);
@@ -317,7 +335,11 @@ describe('Cover', () => {
 				`${testData.mediaGallery.albumCount}`,
 			);
 
-		expect(hasImage).toBeTruthy();
+		const gradient =
+			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
+
+		expect(imageElement).toHaveStyle(`background-image:
+			${gradient}, url("${testData.mediaGallery.asset.thumbnail}")`);
 		expect(hasTitle).toBeTruthy();
 		expect(hasAlbumCount).toBeTruthy();
 	});
@@ -392,7 +414,7 @@ describe('Cover', () => {
 		);
 		const cover = screen.getByTestId('test-cover');
 		const tbButton = cover.querySelector(
-			`.${mediaStyles['tb-button']}`,
+			`.${styles['favorite-button']}`,
 		) as HTMLButtonElement;
 		const tbIcon = tbButton.querySelector('svg');
 
