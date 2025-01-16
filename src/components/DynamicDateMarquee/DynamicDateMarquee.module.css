@@ -62,7 +62,10 @@
 	}
 
 	:where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
-		--cover-min-height-override: var(--date-marquee-cover-min-height-override, 470px);
+		--cover-min-height-override: var(
+			--date-marquee-cover-min-height-override,
+			470px
+		);
 	}
 }
 
@@ -80,7 +83,10 @@
 	}
 
 	:where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
-		--cover-min-height-override: var(--date-marquee-cover-min-height-override, 500px);
+		--cover-min-height-override: var(
+			--date-marquee-cover-min-height-override,
+			500px
+		);
 	}
 
 	:where(

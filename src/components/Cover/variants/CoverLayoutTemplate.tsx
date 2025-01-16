@@ -48,7 +48,7 @@ const CoverLayoutTemplate = forwardRef<
 		classes: [
 			'cover-template',
 			data.asset.type === 'video' ? 'has-video' : '',
-			...className.trim().split(' ')
+			...className.trim().split(' '),
 		],
 		cssModules: [styles],
 	});
@@ -110,9 +110,7 @@ const CoverLayoutTemplate = forwardRef<
 					<>
 						<p className='sr-only'>
 							{stickerTitle}{' '}
-							{stickerTitle === '1'
-								? 'Photo'
-								: 'Photos'}
+							{stickerTitle === '1' ? 'Photo' : 'Photos'}
 						</p>
 						<Sticker
 							aria-hidden='true'
@@ -168,7 +166,7 @@ const CoverLayoutTemplate = forwardRef<
 				/>
 			)}
 			{data.asset.type === 'video' && data.asset.videourl && (
-				<Suspense fallback={<div/>}>
+				<Suspense fallback={<div />}>
 					<LightboxButton
 						isOpen={lightBoxOpen}
 						setIsOpen={setLightBoxOpen}

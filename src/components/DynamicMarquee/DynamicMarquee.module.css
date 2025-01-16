@@ -74,7 +74,10 @@
 	}
 
 	:where(.dynamic-marquee .content-wrapper :global(.cover)) {
-	--cover-min-height-override: var(--marquee-cover-min-height-override, 400px);
+		--cover-min-height-override: var(
+			--marquee-cover-min-height-override,
+			400px
+		);
 	}
 
 	:where(
@@ -165,7 +168,10 @@
 	}
 
 	:where(.dynamic-marquee .content-wrapper :global(.cover)) {
-		--cover-min-height-override: var(--marquee-cover-min-height-override, 100%);
+		--cover-min-height-override: var(
+			--marquee-cover-min-height-override,
+			100%
+		);
 	}
 
 	:where(

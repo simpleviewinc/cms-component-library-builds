@@ -260,9 +260,8 @@ describe('Cover', () => {
 			testData.blog.title,
 		);
 		const hasCategory =
-			testData.blog.cats && cover.textContent?.includes(
-				testData.blog.cats[0].title,
-			);
+			testData.blog.cats &&
+			cover.textContent?.includes(testData.blog.cats[0].title);
 
 		const gradient =
 			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
@@ -285,9 +284,9 @@ describe('Cover', () => {
 			/>,
 		);
 		const cover = screen.getByTestId('test-cover');
-				const imageElement = cover.querySelector(
-					`.${styles.image}`,
-				) as HTMLDivElement;
+		const imageElement = cover.querySelector(
+			`.${styles.image}`,
+		) as HTMLDivElement;
 		const hasTbButton = !!cover.querySelector(
 			`.${styles['favorite-button']}`,
 		);
@@ -295,8 +294,9 @@ describe('Cover', () => {
 			testData.offer.title,
 		);
 		const hasLocation =
-			testData.offer.listings && testData.offer.listings.every(
-				(listing) => cover.textContent?.includes(listing.title),
+			testData.offer.listings &&
+			testData.offer.listings.every((listing) =>
+				cover.textContent?.includes(listing.title),
 			);
 		const hasValidDate =
 			cover.textContent?.includes('Feb 13, 2023') &&
