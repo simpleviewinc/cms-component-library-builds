@@ -29,11 +29,10 @@
 }
 
 :where(.dynamic-marquee .content-wrapper :global(.cover)) {
-	--cover-max-width-override: var(
-		--marquee-cover-max-width-override,
-		100%
+	--cover-min-height-override: var(
+		--marquee-cover-min-height-override,
+		300px
 	);
-	min-height: var(--marquee-cover-min-height-override, 300px);
 }
 
 :where(
@@ -42,28 +41,7 @@
 			.slide-primary
 			:global(.img-cont)
 	) {
-	--aspect-ratio: var(
-		--marquee-cover-image-aspect-ratio-override,
-		unset
-	) !important;
 	height: 100%;
-}
-
-:where(
-		.dynamic-marquee
-			.content-wrapper
-			.slide-primary
-			:global(.image :first-of-type)
-	) {
-	--cover-image-aspect-ratio: var(
-		--marquee-cover-image-aspect-ratio-override,
-		unset
-	);
-	--aspect-ratio: var(
-		--marquee-cover-image-aspect-ratio-override,
-		unset
-	);
-	min-height: var(--marquee-image-min-height-override, 300px);
 }
 
 :where(.dynamic-marquee .content-wrapper .slide-secondary-wrapper) {
@@ -96,38 +74,7 @@
 	}
 
 	:where(.dynamic-marquee .content-wrapper :global(.cover)) {
-		--cover-details-max-width-override: var(
-			--marquee-cover-max-width-override,
-			400px
-		);
-	}
-
-	:where(
-			.dynamic-marquee
-				.content-wrapper
-				.slide-primary
-				:global(.img-cont)
-		) {
-		--aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			754/360
-		) !important;
-	}
-
-	:where(
-			.dynamic-marquee
-				.content-wrapper
-				.slide-primary
-				:global(.image)
-		) {
-		--cover-image-aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			754/360
-		);
-		--aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			754/360
-		);
+	--cover-min-height-override: var(--marquee-cover-min-height-override, 400px);
 	}
 
 	:where(
@@ -215,33 +162,10 @@
 				:global(.img-cont)
 		) {
 		height: 100%;
-		--aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			unset
-		) !important;
-	}
-
-	:where(
-			.dynamic-marquee
-				.content-wrapper
-				.slide-primary
-				:global(.image)
-		) {
-		--cover-image-aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			unset
-		);
-		--aspect-ratio: var(
-			--marquee-cover-image-aspect-ratio-override,
-			unset
-		);
 	}
 
 	:where(.dynamic-marquee .content-wrapper :global(.cover)) {
-		--cover-details-max-width-override: var(
-			--marquee-cover-max-width-override,
-			500px
-		);
+		--cover-min-height-override: var(--marquee-cover-min-height-override, 100%);
 	}
 
 	:where(
