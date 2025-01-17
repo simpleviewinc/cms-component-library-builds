@@ -66,7 +66,7 @@
 :where(.image-tidbit.navItem .title) {
 	font-size: var(
 		--image-tidbit-navitem-title-font-size,
-		var(--font-size-display-ms)
+		var(--font-size-display-sm)
 	);
 	line-height: var(
 		--image-tidbit-navitem-title-line-height,
