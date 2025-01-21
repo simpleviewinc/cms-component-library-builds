@@ -1,8 +1,14 @@
 :where(.carousel.postcard) {
 	--postcard-layout-image-width: 100px;
-	--postcard-layout-title-font-size-override: var(--font-size-text-md);
-	--postcard-layout-title-letter-spacing-override: var(--font-letterspacing-text-md);
-	--postcard-layout-title-line-height-override: var(--font-lineheight-text-md);
+	--postcard-layout-title-font-size-override: var(
+		--font-size-text-md
+	);
+	--postcard-layout-title-letter-spacing-override: var(
+		--font-letterspacing-text-md
+	);
+	--postcard-layout-title-line-height-override: var(
+		--font-lineheight-text-md
+	);
 }
 
 :where(.carousel.postcard :global(.postcard)) {
@@ -16,9 +22,15 @@
 @container (min-width: 37.5em) {
 	:where(.carousel.postcard) {
 		--postcard-layout-image-width: 225px;
-		--postcard-layout-title-font-size-override: var(--font-size-text-xl);
-		--postcard-layout-title-letter-spacing-override: var(--font-letterspacing-text-xl);
-		--postcard-layout-title-line-height-override: var(--font-lineheight-text-xl);
+		--postcard-layout-title-font-size-override: var(
+			--font-size-text-xl
+		);
+		--postcard-layout-title-letter-spacing-override: var(
+			--font-letterspacing-text-xl
+		);
+		--postcard-layout-title-line-height-override: var(
+			--font-lineheight-text-xl
+		);
 		--postcard-layout-photo-credit-display: block;
 	}
 }
