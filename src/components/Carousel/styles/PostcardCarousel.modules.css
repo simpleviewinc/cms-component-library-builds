@@ -9,6 +9,8 @@
 	--postcard-layout-title-line-height-override: var(
 		--font-lineheight-text-md
 	);
+	--postcard-layout-img-photo-credit-display: none;
+	--postcard-layout-content-photo-credit-display: flex;
 }
 
 :where(.carousel.postcard :global(.postcard)) {
@@ -31,7 +33,8 @@
 		--postcard-layout-title-line-height-override: var(
 			--font-lineheight-text-xl
 		);
-		--postcard-layout-photo-credit-display: block;
+		--postcard-layout-img-photo-credit-display: block;
+		--postcard-layout-content-photo-credit-display: none;
 	}
 }
 
