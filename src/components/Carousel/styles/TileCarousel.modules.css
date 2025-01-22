@@ -26,6 +26,13 @@
 	--tile-carousel-title-wrap: break-word;
 }
 
+:where(.carousel.tile .carousel-wrapper .container-root) {
+	container-type: var(--container-type-override, inline-size);
+	container-name: var(--carousel-name-override, var(--carousel-name));
+	height: 100%;
+	width: 100%;
+}
+
 :where(.carousel.tile :global(.swiper-slide)) {
 	height: auto !important;
 }
