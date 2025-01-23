@@ -60,11 +60,13 @@
 :where(.lightbox.modal[open] .inner) {
 	display: grid;
 	padding: 0;
-	grid-template-rows: calc(
+	grid-template-rows:
+		calc(
 			var(--lightbox-button-height) +
 				var(--lightbox-button-margin-top) +
 				var(--lightbox-button-margin-bottom)
-		) minmax(0, 100px);
+		)
+		minmax(0, 100px);
 	inline-size: 100%;
 	max-inline-size: 100%;
 	block-size: 100%;
