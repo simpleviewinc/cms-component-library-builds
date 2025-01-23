@@ -1,5 +1,5 @@
 :where(.lightbox-video .video) {
-	border-radius: var(--lightbox-video-border-radius-override, 0.5rem);
+	border-radius: var(--lightbox-video-border-radius-override, 0);
 	overflow: var(--lightbox-video-overflow-override, hidden);
 }
 

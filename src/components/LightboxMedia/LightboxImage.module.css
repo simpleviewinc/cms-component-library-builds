@@ -65,7 +65,7 @@
 	max-height: var(--lightbox-image-image-max-height-override, 75vh);
 	border-radius: var(
 		--lightbox-image-image-border-radius-override,
-		0.5rem
+		0
 	);
 }
 
