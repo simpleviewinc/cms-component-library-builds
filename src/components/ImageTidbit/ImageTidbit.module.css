@@ -76,6 +76,7 @@
 		--image-tidbit-navitem-title-letter-spacing,
 		var(--font-letterspacing-display-sm)
 	);
+	z-index: var(--layer-2);
 }
 
 :where(.image-tidbit .meta-text),

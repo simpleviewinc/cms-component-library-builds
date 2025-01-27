@@ -90,6 +90,7 @@
 	:where(.carousel) {
 		--carousel-gap: var(--space-4);
 		--carousel-columns: min-max(min-content, 1fr);
+		--collection-header-margin-block-end: var(--space-3);
 	}
 
 	:where(.carousel :global(.collection-header)) {
@@ -141,6 +142,10 @@
 }
 
 @container (min-width: 62.5em) {
+	:where(.carousel) {
+		--collection-header-margin-block-end: var(--space-4);
+	}
+
 	:where(.carousel :global(.collection-header)) {
 		padding-inline: 3.75rem;
 	}

@@ -39,16 +39,16 @@ const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
 				className={classes}
 			>
 				{!!data.description?.trim().length && (
-					<LineClamp maxLine={2}>
-						<Text
-							className={styles.description}
-							as='p'
-							variant='bodyXs'
-							weight='medium'
-						>
+					<Text
+						className={styles.description}
+						as='div'
+						variant='bodyXs'
+						weight='medium'
+					>
+						<LineClamp maxLine={2}>
 							{data.description}
-						</Text>
-					</LineClamp>
+						</LineClamp>
+					</Text>
 				)}
 				{!!data.credit && !!photoCredit && (
 					<PhotoCredit

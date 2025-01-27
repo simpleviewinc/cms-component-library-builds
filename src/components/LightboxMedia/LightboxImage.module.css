@@ -1,0 +1,104 @@
+:where(.lightbox-image) {
+	display: inline-block;
+}
+
+:where(.lightbox-image .lightbox-img-cont) {
+	position: relative;
+	width: fit-content;
+	margin: 0 auto;
+	line-height: 0;
+}
+
+:where(.lightbox-image .lightbox-img-cont .lightbox-image) {
+	width: fit-content;
+}
+
+:where(.lightbox-image .lightbox-img-cont .lightbox-photo-credit) {
+	align-self: var(--lightbox-photo-credit-alignment, end);
+	justify-self: var(--lightbox-photo-credit-justification, end);
+	padding: var(--lightbox-photo-credit-padding, 0.5rem);
+	position: absolute;
+	bottom: var(--lightbox-photo-credit-bottom, 0);
+	right: var(--lightbox-photo-credit-top, 0);
+}
+
+:where(.lightbox-image .caption) {
+	margin-top: var(
+		--lightbox-image-caption-margin-top-override,
+		0.5rem
+	);
+	text-align: var(
+		--lightbox-image-caption-text-align-override,
+		center
+	);
+	color: var(
+		--lightbox-image-caption-color-override,
+		var(--base-white)
+	);
+	font-size: var(
+		--lightbox-image-caption-font-size-override,
+		var(--font-size-text-xs)
+	);
+	line-height: var(
+		--lightbox-image-caption-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	letter-spacing: var(
+		--lightbox-image-caption-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	font-weight: var(
+		--lightbox-image-caption-font-weight-override,
+		var(--font-weight-regular)
+	);
+}
+
+:where(.lightbox-image img) {
+	background-color: var(
+		--lightbox-image-image-background-color-override,
+		transparent
+	);
+	background-image: var(
+		--lightbox-image-image-background-image-override,
+		none
+	);
+	max-height: var(--lightbox-image-image-max-height-override, 75vh);
+	border-radius: var(
+		--lightbox-image-image-border-radius-override,
+		0
+	);
+}
+
+@container (min-width: 35em) {
+	:where(.lightbox-image .caption) {
+		font-size: var(
+			--lightbox-image-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		line-height: var(
+			--lightbox-image-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		letter-spacing: var(
+			--lightbox-image-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.lightbox-image .caption) {
+		font-size: var(
+			--lightbox-image-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		line-height: var(
+			--lightbox-image-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		letter-spacing: var(
+			--lightbox-image-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+}
