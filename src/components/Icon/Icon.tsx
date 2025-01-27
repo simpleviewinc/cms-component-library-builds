@@ -113,8 +113,7 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	const fixedSize = `calc(${size} + 2px)`;
 	const wrapperStyles = {
 		'--icon-font-size': size,
-		width: isFixedWidth ? fixedSize : 'inherit',
-		height: isFixedWidth ? fixedSize : 'inherit',
+		'--icon-container-size': isFixedWidth ? fixedSize : 'inherit',
 	} as React.CSSProperties;
 
 	return (

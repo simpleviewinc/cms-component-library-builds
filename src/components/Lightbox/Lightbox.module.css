@@ -1,4 +1,21 @@
-:where(.modal) {
+:where(.lightbox.modal) {
+	--lightbox-button-height: var(
+		--lightbox-button-height-override,
+		44px
+	);
+	--lightbox-padding-top: var(--lightbox-padding-top-override, 24px);
+	--lightbox-padding-bottom: var(
+		--lightbox-padding-bottom-override,
+		24px
+	);
+	--lightbox-button-margin-top: var(
+		--lightbox-button-margin-top-override,
+		0
+	);
+	--lightbox-button-margin-bottom: var(
+		--lightbox-button-margin-bottom-override,
+		21.5px
+	);
 	margin: 0;
 	padding: 0;
 	inline-size: 100%;
@@ -6,22 +23,26 @@
 	block-size: 100%;
 	max-block-size: 100%;
 	border: none;
-	background-color: var(--stone-11);
+	background-color: var(
+		--lightbox-background-color,
+		rgba(0, 0, 0, 0.85)
+	);
+	backdrop-filter: blur(4px);
 	border-radius: 0;
 }
 
-:where(.modal *) {
+:where(.lightbox.modal *) {
 	user-select: none;
 	-moz-user-select: none;
 	-webkit-user-select: none;
 	-ms-user-select: none;
 }
 
-:where(.modal *:fullscreen) {
+:where(.lightbox.modal *:fullscreen) {
 	pointer-events: all;
 }
 
-:where(dialog.modal) {
+:where(dialog.lightbox.modal) {
 	display: block !important;
 	position: fixed;
 	height: 0;
@@ -29,65 +50,86 @@
 	pointer-events: none;
 }
 
-:where(dialog.modal[open]) {
+:where(dialog.lightbox.modal[open]) {
 	cursor: pointer;
-	height: unset;
-	position: unset;
+	height: 100%;
 	opacity: 1;
 	pointer-events: all;
 }
 
-:where(.modal[open] .inner) {
+:where(.lightbox.modal[open] .inner) {
 	display: grid;
 	padding: 0;
-	grid-template-rows: auto 1fr auto;
+	grid-template-rows:
+		calc(
+			var(--lightbox-button-height) +
+				var(--lightbox-button-margin-top) +
+				var(--lightbox-button-margin-bottom)
+		)
+		minmax(0, 100px);
 	inline-size: 100%;
 	max-inline-size: 100%;
 	block-size: 100%;
 	max-block-size: 100%;
 	pointer-events: none;
+	padding-inline: var(
+		--lightbox-padding-inline-override,
+		var(--page-margin)
+	);
+	padding-block: var(
+			--lightbox-padding-top-override,
+			var(--lightbox-padding-top)
+		)
+		var(
+			--lightbox-padding-bottom-override,
+			var(--lightbox-padding-bottom)
+		);
 }
 
-:where(.modal[open] .inner-inner) {
-	display: flex;
-	width: 100vw;
+:where(.lightbox.modal[open] .inner-inner) {
+	width: 100%;
 	container-type: inline-size;
+	align-items: start;
+	justify-content: center;
+	margin: 0 auto;
 }
 
-:where(.modal[open] .inner-inner .inner-button-wrapper) {
+:where(.lightbox.modal[open] .inner-inner .inner-wrapper) {
 	position: relative;
 	height: fit-content;
-	margin: 5% auto 3rem auto !important;
-	width: 90%;
-	max-width: 90% !important;
+	width: 100%;
 	cursor: default;
 	pointer-events: all;
+	text-align: center;
 }
 
-@container (min-width: 1100px) {
-	:where(.modal[open] .inner-inner .inner-button-wrapper) {
-		margin: auto auto 3rem !important;
-		max-width: 60% !important;
-	}
-}
-
-@container (min-width: 1700px) {
-	:where(.modal[open] .inner-inner .inner-button-wrapper) {
-		max-width: 1100px !important;
-	}
-}
-
-:where(.modal[open] form) {
-	margin: 2% 2% 2% auto;
+:where(.lightbox.modal[open] form) {
+	display: block;
+	margin-block: var(--lightbox-button-margin-top)
+		var(--lightbox-button-margin-bottom);
 	width: fit-content;
+	height: fit-content;
+	justify-self: end;
 }
 
-:where(.modal[open] form button) {
-	width: 50px;
-	height: 50px;
-	border-radius: 50%;
-	color: var(--stone-0);
-	border: none;
-	background-color: var(--stone-12);
+:where(.lightbox.modal[open] form button) {
 	pointer-events: all;
+}
+
+@container (min-width: 35em) {
+	:where(.lightbox.modal[open] form) {
+		--lightbox-padding-block: var(
+			--lightbox-padding-block-override,
+			40px
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.lightbox.modal[open] form) {
+		--lightbox-padding-block: var(
+			--lightbox-padding-block-override,
+			28px
+		);
+	}
 }

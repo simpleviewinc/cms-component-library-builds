@@ -63,14 +63,19 @@ const TidbitLayoutTemplate = forwardRef<
 				</Text>
 			)}
 
-			<Text
-				className={styles['tidbit-title']}
-				as={`h${heading}`}
-				variant='textLg'
-				weight='semibold'
+			<WrapLink
+				className={styles['title-text']}
+				link={data.link}
 			>
-				<WrapLink link={data.link}>{data.title}</WrapLink>
-			</Text>
+				<Text
+					className={styles['tidbit-title']}
+					as={`h${heading}`}
+					variant='textLg'
+					weight='semibold'
+				>
+					{data.title}
+				</Text>
+			</WrapLink>
 
 			{metaTextBody && (
 				<Text

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { useState, lazy, forwardRef, Suspense } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import {
 	SVComponentWithChildren,
@@ -6,7 +6,8 @@ import {
 } from '../../../types/shared';
 import { Text } from '../../Text';
 import { DataType } from '../../../types/data-types';
-import SlideMedia from '../../SlideMedia';
+import FavoriteButton from '../../FavoriteButton';
+import { WrapLink } from '../../Link';
 import Sticker from '../../Sticker';
 import DateComponent from '../../Date';
 import DifficultySticker from '../../DifficultySticker';
@@ -37,125 +38,107 @@ const CoverLayoutTemplate = forwardRef<
 		stickerType,
 		stickerTitle,
 		className = '',
+		style,
 		children,
 		...otherProps
 	},
 	ref,
 ) {
 	const classes = getClasses({
-		classes: ['cover-template', ...className.trim().split(' ')],
+		classes: [
+			'cover-template',
+			data.asset.type === 'video' ? 'has-video' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
+
+	const [lightBoxOpen, setLightBoxOpen] = useState<
+		boolean | boolean[]
+	>(false);
+
+	const LightboxButton = lazy(() => import('../../LightboxButton'));
+	const LightboxMedia = lazy(() => import('../../LightboxMedia'));
+	const PlayButton = lazy(() => import('../../PlayButton'));
 
 	return (
 		<article
 			className={classes}
 			ref={ref}
 			aria-labelledby={`${data._id}_title`}
+			style={
+				{
+					'--cover-title-wrap': `${
+						className === 'wrap-title'
+							? 'break-word'
+							: 'normal'
+					}`,
+					'--cover-image-background': `url(${data.asset.thumbnail})`,
+					...style,
+				} as React.CSSProperties
+			}
 			{...otherProps}
 		>
-			{!!data.isDTN && (
-				<Text
-					as='span'
-					variant='textXs'
-					weight='medium'
-					className={styles.sponsored}
-				>
-					Sponsored
-				</Text>
-			)}
-
-			<div className={styles['cover-inner']}>
-				<SlideMedia
-					asset={{
-						id: data.asset._id,
-						defaultSource: {
-							imageUrl: data.asset.thumbnail,
-						},
-						altText: data.asset.altText,
-						videoSource:
-							data.asset.type === 'video'
-								? data.asset.videourl
-								: undefined,
-						videoAltText:
-							data.asset.type === 'video'
-								? data.asset.altText
-								: undefined,
-					}}
-					type={data.asset.type}
-					hasTripBuilder={data.hasTripBuilder}
-					favoritesData={
-						data.recid
-							? {
-									type: data.type,
-									id: data.recid,
-							  }
-							: undefined
-					}
-					favBtnPadding={20}
-					link={data.link}
-					aria-label={data.title}
-					aspectRatio={[328, 200]}
-				/>
-
-				<div className={styles.details}>
-					{stickerType === 'sticker' && stickerTitle && (
-						<Sticker
+			<div className={styles.details}>
+				{stickerType === 'sticker' && stickerTitle && (
+					<Sticker
+						className={styles['cover-tag']}
+						colorVariant='brand'
+						size='small'
+						title={stickerTitle}
+					/>
+				)}
+				{stickerType === 'date' && data.nextDate && (
+					<DateComponent
+						className={styles['date-box']}
+						variant='sticker'
+						sizeVariant='sm'
+						date={data.nextDate}
+					/>
+				)}
+				{stickerType === 'difficulty' &&
+					data.difficulty &&
+					['easy', 'moderate', 'difficult'].includes(
+						data.difficulty,
+					) && (
+						<DifficultySticker
 							className={styles['cover-tag']}
-							colorVariant='brand'
-							size='small'
+							level={data.difficulty}
+						/>
+					)}
+				{stickerType === 'media' && stickerTitle && (
+					<>
+						<p className='sr-only'>
+							{stickerTitle}{' '}
+							{stickerTitle === '1' ? 'Photo' : 'Photos'}
+						</p>
+						<Sticker
+							aria-hidden='true'
+							className={styles['cover-media-tag']}
+							startIcon={{
+								name: 'camera',
+								appearance: 'regular',
+							}}
+							colorVariant='dark'
+							size='large'
 							title={stickerTitle}
 						/>
-					)}
-					{stickerType === 'date' && data.nextDate && (
-						<DateComponent
-							className={styles['date-box']}
-							variant='sticker'
-							sizeVariant='sm'
-							date={data.nextDate}
-						/>
-					)}
-					{stickerType === 'difficulty' &&
-						data.difficulty &&
-						['easy', 'moderate', 'difficult'].includes(
-							data.difficulty,
-						) && (
-							<DifficultySticker
-								className={styles['cover-tag']}
-								level={data.difficulty}
-							/>
-						)}
-					{stickerType === 'media' && stickerTitle && (
-						<>
-							<p className='sr-only'>
-								{stickerTitle}{' '}
-								{stickerTitle === '1'
-									? 'Photo'
-									: 'Photos'}
-							</p>
-							<Sticker
-								aria-hidden='true'
-								className={styles['cover-media-tag']}
-								startIcon={{
-									name: 'camera',
-									appearance: 'regular',
-								}}
-								colorVariant='dark'
-								size='large'
-								title={stickerTitle}
-							/>
-						</>
-					)}
-					{stickerType === 'blog' && data.cats && (
-						<Text
-							className={styles['cover-header-tag']}
-							variant='textXs'
-							weight='medium'
-						>
-							{data.cats[0].title}
-						</Text>
-					)}
+					</>
+				)}
+				{stickerType === 'blog' && data.cats && (
+					<Text
+						className={styles['cover-header-tag']}
+						variant='textXs'
+						weight='medium'
+					>
+						{data.cats[0].title}
+					</Text>
+				)}
 
+				<WrapLink
+					className={styles['cover-title-wrapper']}
+					link={data.link}
+				>
 					<Text
 						className={styles['cover-title']}
 						id={`${data._id}_title`}
@@ -165,10 +148,52 @@ const CoverLayoutTemplate = forwardRef<
 					>
 						{data.title}
 					</Text>
-
-					{children}
-				</div>
+				</WrapLink>
+				{children}
 			</div>
+
+			<div
+				role='img'
+				aria-label={data.title}
+				className={styles.image}
+			/>
+			{data.hasTripBuilder && data.recid && (
+				<FavoriteButton
+					favoritesData={{
+						type: data.type,
+						id: data.recid,
+					}}
+				/>
+			)}
+			{data.asset.type === 'video' && data.asset.videourl && (
+				<Suspense fallback={<div />}>
+					<LightboxButton
+						isOpen={lightBoxOpen}
+						setIsOpen={setLightBoxOpen}
+						aria-label='Play Video'
+						aria-atomic
+						aria-relevant='all'
+						aria-live='polite'
+						className={styles['play-button']}
+					>
+						<PlayButton
+							size='large'
+							isButton={false}
+						/>
+					</LightboxButton>
+					<LightboxMedia
+						media={{
+							source: data.asset.videourl,
+							caption: data.asset.altText,
+							isOpen: lightBoxOpen,
+						}}
+						type='video'
+						isOpen={lightBoxOpen}
+						setIsOpen={setLightBoxOpen}
+						aria-hidden={!lightBoxOpen}
+					/>
+				</Suspense>
+			)}
 		</article>
 	);
 });
