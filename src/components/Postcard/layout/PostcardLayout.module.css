@@ -11,10 +11,7 @@
 		--postcard-layout-title-line-height-override,
 		var(--font-lineheight-text-md)
 	);
-	--postcard-image-width: var(
-		--postcard-layout-image-width-override,
-		var(--postcard-layout-image-width, 100px)
-	);
+	--image-width: var(--postcard-layout-image-width, 100px);
 	--postcard-layout-border-radius: var(--radius-xl);
 	--postcard-layout-border-size: 1px;
 
@@ -54,7 +51,7 @@
 	position: relative;
 	max-width: var(--space-24);
 	background-color: lightgray;
-	min-width: var(--postcard-image-width);
+	min-width: var(--postcard-layout-image-width, var(--image-width));
 	overflow: hidden;
 }
 
@@ -69,9 +66,7 @@
 }
 
 :where(
-		.postcard-layout
-			.image-wrapper
-			:global(.img-cont):not(a, button)
+		.postcard-layout .image-wrapper:global(.img-cont):not(a, button)
 	) {
 	pointer-events: none;
 }
@@ -121,7 +116,11 @@
 }
 
 :where(.postcard-layout .image-wrapper :global(.photo-credit)) {
-	display: none;
+	display: var(--postcard-layout-img-photo-credit-display, none);
+	position: absolute;
+	bottom: var(--space-4);
+	right: var(--space-4);
+	z-index: var(--layer-5);
 }
 
 :where(.postcard-layout .sponsored) {
@@ -134,9 +133,13 @@
 	color: var(--gray-500);
 }
 
+:where(.postcard-layout .content-wrapper :global(.photo-credit)) {
+	display: var(--postcard-layout-content-photo-credit-display, flex);
+}
+
 @container (min-width: 35em) {
 	:where(.postcard-layout) {
-		--postcard-layout-image-width: 225px;
+		--image-width: var(--postcard-layout-image-width, 225px);
 		--postcard-layout-border-radius: var(--radius-2xl);
 		min-height: var(--postcard-layout-min-height-override, 225px);
 	}
@@ -150,18 +153,13 @@
 
 	:where(
 			.postcard-layout
-				.image-wrapper
-				:global(.img-cont .favorite-button)
+				.image-wrapper:global(.img-cont .favorite-button)
 		) {
 		--image-padding: var(--space-4);
 	}
 
 	:where(.postcard-layout .image-wrapper :global(.photo-credit)) {
-		position: absolute;
-		display: block;
-		bottom: var(--space-4);
-		right: var(--space-4);
-		z-index: var(--layer-5);
+		display: var(--postcard-layout-img-photo-credit-display, block);
 	}
 
 	:where(.postcard-layout .content-wrapper) {
@@ -185,20 +183,22 @@
 	}
 
 	:where(.postcard-layout .content-wrapper :global(.photo-credit)) {
-		display: none;
+		display: var(
+			--postcard-layout-content-photo-credit-display,
+			none
+		);
 	}
 }
 
 @container (min-width: 56.25em) {
 	:where(.postcard-layout) {
-		--postcard-layout-image-width: 375px;
+		--image-width: var(--postcard-layout-image-width, 375px);
 		min-height: var(--postcard-layout-min-height-override, 250px);
 	}
 
 	:where(
 			.postcard-layout
-				.image-wrapper
-				:global(.img-cont .favorite-button)
+				.image-wrapper:global(.img-cont .favorite-button)
 		) {
 		--image-padding: 28px;
 	}
