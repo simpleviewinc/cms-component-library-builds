@@ -21,6 +21,8 @@ const slideCountMap = {
 	billboard3: 3,
 	billboard4: 4,
 	billboard5: 5,
+	mosaic1: 3,
+	mosaic2: 4,
 };
 const defaultVariant = 'variant1';
 
@@ -130,4 +132,14 @@ Billboard4.args = {
 export const Billboard5 = Template.bind({});
 Billboard5.args = {
 	variant: 'billboard5',
+};
+
+export const Mosaic1 = Template.bind({});
+Mosaic1.args = {
+	variant: 'mosaic1',
+};
+
+export const Mosaic2 = Template.bind({});
+Mosaic2.args = {
+	variant: 'mosaic2',
 };

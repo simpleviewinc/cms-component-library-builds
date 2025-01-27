@@ -48,7 +48,7 @@ describe('Lightbox', () => {
 		expect(
 			screen.getAllByText('I should be rendered in a Lightbox')
 				.length,
-		).toBe(2);
+		).toBe(1);
 	});
 	it('adds open class when clicked', async () => {
 		const user = userEvent.setup();

@@ -11,22 +11,16 @@ import {
 	video,
 	event,
 	tour,
+	mediaGalleryTall,
 } from '../../utils/test-data';
 import { DataType } from '../../types/data-types';
 
 export type DemoProps = {
 	items?: DataType[];
 	showDots?: boolean;
-	thumbnails?: React.ReactElement[];
-	thumbnailSlidesPerView?: number;
 };
 
-const Demo = ({
-	items,
-	showDots = false,
-	thumbnails,
-	thumbnailSlidesPerView = 3,
-}: DemoProps) => {
+const Demo = ({ items, showDots = false }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
 	>(false);
@@ -64,8 +58,6 @@ const Demo = ({
 			>
 				<LightboxSlider
 					isOpen={lightBoxOpen}
-					thumbnails={thumbnails}
-					thumbnailSlidesPerView={thumbnailSlidesPerView}
 					showDots={showDots}
 					items={items.map((item) => ({
 						_id: item._id,
@@ -73,8 +65,8 @@ const Demo = ({
 							item.asset.videourl || item.asset.thumbnail,
 						type: item.asset.type,
 						defaultImage: item.asset.thumbnail,
-						caption:
-							'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+						caption: item.description || item.teaser,
+						credit: item.credit,
 					}))}
 				/>
 			</Lightbox>
@@ -82,99 +74,34 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox Slider',
-	component: Demo,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'LightboxSlider is for displaying any supplied children as a slider inside of a Lightbox component. The slider is toggled visible on click of a specified button.',
-			},
-		},
-	},
-};
-
-export default meta;
+export default {
+	title: 'Widgets/Lightbox/Lightbox Slider',
+	component: LightboxSlider,
+} as Meta<typeof LightboxSlider>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const StandardWithImages = Template.bind({});
 StandardWithImages.args = {
-	items: [accommodation, restaurant, attraction],
+	items: [accommodation, restaurant, attraction, mediaGalleryTall],
+	showDots: false,
 };
 
 export const StandardWithVideo = Template.bind({});
 StandardWithVideo.args = {
-	items: [video, event, tour],
+	items: [video, event, tour, mediaGalleryTall],
+	showDots: false,
 };
 
-export const StandardWithVideoDotsThumbnails = Template.bind({});
+export const StandardWithVideoDots = Template.bind({});
 
-StandardWithVideoDotsThumbnails.args = {
-	items: [video, accommodation, restaurant, event, tour],
+StandardWithVideoDots.args = {
+	items: [
+		video,
+		accommodation,
+		restaurant,
+		event,
+		tour,
+		mediaGalleryTall,
+	],
 	showDots: true,
-	thumbnailSlidesPerView: 3,
-	thumbnails: [video, accommodation, restaurant, event, tour].map(
-		(item) => (
-			<div
-				key={Math.random()}
-				style={{
-					height: '100px',
-					width: '100%',
-				}}
-			>
-				<Image
-					id={item.asset._id}
-					sources={[
-						{
-							imageUrl:
-								item.asset.videourl ||
-								item.asset.thumbnail,
-							minScreenWidth: '1440px',
-							imageFormat: 'avif',
-						},
-					]}
-					defaultSource={{
-						imageUrl: item.asset.thumbnail,
-						width: 640,
-						height: 996,
-					}}
-				/>
-			</div>
-		),
-	),
-};
-export const StandardWithVideoDotsThumbnailsAndLessThanThreeSlides =
-	Template.bind({});
-
-StandardWithVideoDotsThumbnailsAndLessThanThreeSlides.args = {
-	items: [video, event, tour],
-	showDots: true,
-	thumbnailSlidesPerView: 3,
-	thumbnails: [video, event, tour].map((item) => (
-		<div
-			key={Math.random()}
-			style={{
-				height: '100px',
-				width: '100%',
-			}}
-		>
-			<Image
-				id={item.asset._id}
-				sources={[
-					{
-						imageUrl:
-							item.asset.videourl || item.asset.thumbnail,
-						minScreenWidth: '1440px',
-						imageFormat: 'avif',
-					},
-				]}
-				defaultSource={{
-					imageUrl: item.asset.thumbnail,
-					width: 640,
-					height: 996,
-				}}
-			/>
-		</div>
-	)),
 };

@@ -34,6 +34,9 @@ export * from './ButtonWidget';
 export { default as Card } from './Card';
 export * from './Card';
 
+export { default as Carousel } from './Carousel';
+export * from './Carousel';
+
 export { default as CascadingNavbar } from './CascadingNavbar';
 export * from './CascadingNavbar';
 
@@ -78,6 +81,12 @@ export * from './DifficultySticker';
 
 export { default as DropdownInput } from './DropdownInput';
 export * from './DropdownInput';
+
+export { default as DynamicDateMarquee } from './DynamicDateMarquee';
+export * from './DynamicDateMarquee';
+
+export { default as DynamicMarquee } from './DynamicMarquee';
+export * from './DynamicMarquee';
 
 export { default as ExpandButton } from './ExpandButton';
 export * from './ExpandButton';
@@ -218,6 +227,9 @@ export * from './Rating';
 export { default as SearchInput } from './SearchInput';
 export * from './SearchInput';
 
+export { default as ShareButton } from './ShareButton';
+export * from './ShareButton';
+
 export { default as SkipLink } from './SkipLink';
 export * from './SkipLink';
 
@@ -264,6 +276,9 @@ export * from './Video';
 
 export { default as ErrorBoundary } from './ErrorBoundary';
 export * from './ErrorBoundary';
+
+export { default as ExitButton } from './ExitButton';
+export * from './ExitButton';
 
 export { default as NavLogo } from './NavLogo';
 export * from './NavLogo';

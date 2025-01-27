@@ -4,7 +4,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { Text } from '../Text';
-import { Accordion, AccordionTab } from './Accordion';
+import Accordion from './Accordion';
+import AccordionTab from './Tab/AccordionTab';
 import styles from './Accordion.module.css';
 
 expect.extend(toHaveNoViolations);
@@ -111,6 +112,36 @@ describe('Accordion', () => {
 
 		expect(
 			[children[1], children[2]].every(
+				(child) => !child.classList.contains('open'),
+			),
+		).toBeTruthy();
+	});
+
+	it('renders an accordion with only the first and second tabs open', async () => {
+		render(
+			<Accordion
+				defaultOpen={[`${idPrefix}-1`, `${idPrefix}-2`]}
+				data-testid='test-accordion'
+			>
+				{accordionChildren}
+			</Accordion>,
+		);
+		const children = [
+			screen.getByTestId('test-accordion-tab-1'),
+			screen.getByTestId('test-accordion-tab-2'),
+			screen.getByTestId('test-accordion-tab-3'),
+		];
+
+		await waitFor(() => {
+			expect(children[0].classList.contains('open')).toBeTruthy();
+		});
+
+		await waitFor(() => {
+			expect(children[1].classList.contains('open')).toBeTruthy();
+		});
+
+		expect(
+			[children[2]].every(
 				(child) => !child.classList.contains('open'),
 			),
 		).toBeTruthy();

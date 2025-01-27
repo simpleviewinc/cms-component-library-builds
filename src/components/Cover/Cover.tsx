@@ -42,7 +42,19 @@ export type CoverProps = {
 	React.HTMLAttributes<HTMLElement>;
 
 /**
- * Cover displays data as an image with a text overlay and features a zoom effect when hovered. If needed to handle specific breakpoints, using the CSS: `.cover {max-width: 100%}` will allow the component to grow to 100% of the parent.
+ * Cover displays data as an image with a text overlay and features a zoom effect when hovered.
+ *
+ * The following are some of the CSS variables can be utilized for easy conditional rendering to override default styles:
+ * - `--cover-min-height-override` overrides the minimum height of the Cover.
+ * - `--cover-height-override` overrides the 100% height of the Cover.
+ * - `--cover-border-radius-override` overrides the Cover's border radius
+ * - `--cover-padding-inline-override` overrides the inline padding of the Cover.
+ * - `--cover-padding-block-top-override` & `--cover-padding-block-bottom-override` overrides the block padding of the Cover.
+ * - `--cover-color-override` overrides the font color of the Cover text.
+ * - `--cover-details-max-width-override` overrides the width of the text content displayed in the Cover.
+ *
+ * - `--cover-bg-image-overlay-override` overrides the image overlay.
+ * - `--cover-transition-override` overrides the hover transition of the Cover image.
  */
 
 const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(

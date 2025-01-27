@@ -110,6 +110,9 @@ const CarouselPositionIndicator = forwardRef<
 				ref={ref}
 				className={classes}
 				role='figure'
+				aria-live='polite'
+				aria-relevant='all'
+				aria-atomic
 				aria-label={
 					ariaLabel || `Page ${page} of ${totalPages}`
 				}

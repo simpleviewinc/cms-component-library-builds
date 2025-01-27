@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
-import LightboxMedia, { LightboxImageProps } from './LightboxMedia';
+import LightboxMedia from './LightboxMedia';
+import LightboxButton from '../LightboxButton';
 import { LightboxSliderProps } from '../LightboxSlider';
 import { LightboxVideoProps } from '../LightboxVideo';
+import { LightboxImageProps } from './LightboxImage';
 import Image from '../Image';
 import {
 	mediaGallery,
@@ -10,7 +12,9 @@ import {
 	restaurant,
 	attraction,
 	video,
+	slide,
 	tour,
+	mediaGalleryTall,
 } from '../../utils/test-data';
 
 export type DemoProps = {
@@ -39,20 +43,18 @@ const Demo = ({
 					margin: '5%',
 				}}
 			>
-				<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
-				<Image
-					id={mediaGallery.asset._id}
-					onClick={() => setLightBoxOpen(true)}
-					tabIndex={0}
-					onKeyDown={(event) =>
-						(event.key === 'Enter' ||
-							event.key === 'Space') &&
-						setLightBoxOpen(true)
-					}
-					defaultSource={{
-						imageUrl: mediaGallery.asset.thumbnail,
-					}}
-				/>
+				<LightboxButton
+					isOpen={lightBoxOpen}
+					setIsOpen={setLightBoxOpen}
+				>
+					<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
+					<Image
+						id={mediaGallery.asset._id}
+						defaultSource={{
+							imageUrl: mediaGallery.asset.thumbnail,
+						}}
+					/>
+				</LightboxButton>
 			</div>
 			<LightboxMedia
 				isOpen={lightBoxOpen}
@@ -64,20 +66,10 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox Media',
+export default {
+	title: 'Widgets/Lightbox/Lightbox Media',
 	component: LightboxMedia,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'LightboxMedia is for displaying a Lightbox of the LightboxSlider, LightboxVideo, or other Lightbox formats.',
-			},
-		},
-	},
-};
-
-export default meta;
+} as Meta<typeof LightboxMedia>;
 
 const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 
@@ -88,6 +80,17 @@ WithSingleImage.args = {
 		id: '1',
 		defaultSource: { imageUrl: mediaGallery.asset.thumbnail },
 		credit: mediaGallery.credit,
+		caption: 'Test caption',
+	},
+};
+
+export const WithSingleTallImage = Template.bind({});
+WithSingleTallImage.args = {
+	type: 'image',
+	media: {
+		id: '1',
+		defaultSource: { imageUrl: mediaGalleryTall.asset.thumbnail },
+		credit: mediaGalleryTall.credit,
 		caption: 'Test caption',
 	},
 };
@@ -104,12 +107,14 @@ WithSingleVideo.args = {
 
 export const WithSlider = Template.bind({});
 const sliderItems = [
+	slide,
 	accommodation,
 	restaurant,
 	attraction,
 	video,
 	tour,
 	mediaGallery,
+	mediaGalleryTall,
 ];
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
@@ -117,13 +122,14 @@ const mappedSliderItems = sliderItems.map((item) => ({
 	type: item.asset.type,
 	defaultImage: item.asset.thumbnail,
 	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+	credit: item.credit,
 }));
 
 WithSlider.args = {
 	type: 'slider',
 	media: {
 		items: mappedSliderItems,
-		showDots: true,
+		showDots: false,
 		isOpen: true,
 	},
 };
