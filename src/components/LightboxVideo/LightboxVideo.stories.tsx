@@ -59,20 +59,10 @@ const Demo = ({
 	);
 };
 
-const meta: Meta<typeof LightboxVideo> = {
-	title: 'Widgets/Lightbox Video',
+export default {
+	title: 'Widgets/Lightbox/Lightbox Video',
 	component: LightboxVideo,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'LightboxVideo is for displaying a supplied video inside of a Lightbox',
-			},
-		},
-	},
-};
-
-export default meta;
+} as Meta<typeof LightboxVideo>;
 
 const Template: StoryFn<typeof LightboxVideo> = (args) => (
 	<Demo {...args} />

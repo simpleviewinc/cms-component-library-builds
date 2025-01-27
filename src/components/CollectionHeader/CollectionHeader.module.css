@@ -27,12 +27,19 @@
 		var(--font-weight-semibold)
 	);
 	width: max-content;
+	max-width: 100%;
+	min-width: min-content;
+	flex: 0 0 max-content;
+}
+
+:where(
+		.collection-header:has(:global(.link))
+			:is(h1, h2, h3, h4, h5, h6)
+	) {
 	max-width: calc(
 		100% - var(--collection-header-link-max-width, 20%) -
 			var(--collection-header-gap, var(--space-4))
 	);
-	min-width: min-content;
-	flex: 0 0 max-content;
 }
 
 :where(.collection-header :global(.link)) {

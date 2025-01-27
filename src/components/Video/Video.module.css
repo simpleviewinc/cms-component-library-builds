@@ -4,10 +4,10 @@
 }
 
 :where(.video-player) {
-	width: 100%;
-	aspect-ratio: 16 / 9;
+	width: var(--video-width-override, 100%);
+	aspect-ratio: var(--video-aspectratio-override, 16 / 9);
 }
 
 :where(.video.vertical .video-player) {
-	aspect-ratio: 9 / 16;
+	aspect-ratio: var(--video-aspectratio-override, 9 / 16);
 }

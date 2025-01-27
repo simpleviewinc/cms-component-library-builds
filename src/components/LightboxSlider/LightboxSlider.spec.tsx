@@ -70,39 +70,9 @@ describe('LightboxSlider', () => {
 
 		expect(
 			screen.getAllByRole('button', {
-				name: /Jump to slide \d/i,
+				name: /Slide \d of \d/i,
 			}),
 		).toHaveLength(numberOfSlides);
-	});
-
-	it('should render thumbnails', () => {
-		const thumbnails = itemArray.map((item, i) => (
-			<div
-				data-testid={`slide-${i + 1}`}
-				key={Math.random()}
-			/>
-		));
-
-		render(
-			<LightboxSlider
-				isOpen
-				items={mappedLightboxSliderItems}
-				thumbnails={thumbnails}
-			/>,
-		);
-
-		expect(screen.getByTestId('thumbnail'));
-	});
-
-	it('should not render thumbnails if none provided', () => {
-		render(
-			<LightboxSlider
-				items={mappedLightboxSliderItems}
-				isOpen
-			/>,
-		);
-
-		expect(screen.queryByTestId('thumbnail')).toBeNull();
 	});
 
 	it('should not have any testable a11y violations', async () => {

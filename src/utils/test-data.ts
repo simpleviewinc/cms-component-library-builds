@@ -14,7 +14,7 @@ export const listingsCategoryMap: CategoryMap = {
 
 export const accommodation: DataType = {
 	_id: 'K239854BH5',
-	recid: 1,
+	recid: 11,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
 	description:
@@ -639,6 +639,26 @@ export const mediaGallery: DataType = {
 		altText: 'Media Gallery Image taken by Lamar Jackson',
 		thumbnail:
 			'https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
+	},
+	albumCount: 52,
+	icon: 'face-grin',
+};
+
+export const mediaGalleryTall: DataType = {
+	_id: '4283498HGV4T',
+	recid: 20,
+	type: 'mediagallery',
+	title: 'Media Gallery Title 2',
+	description:
+		"I gave it a cold? I gave it a virus. A computer virus. Must go faster. Do you have any idea how long it takes those cups to decompose. Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should.",
+	credit: 'Filip Kvasnak',
+	link: { url: '/media-gallery/album/1' },
+	asset: {
+		_id: '4283498HGV5T',
+		type: 'image',
+		altText: 'Media Gallery Image taken by Filip Kvasnak',
+		thumbnail:
+			'https://images.unsplash.com/photo-1734545503371-9a45282044d8?q=80&w=1950&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
 	},
 	albumCount: 52,
 	icon: 'face-grin',

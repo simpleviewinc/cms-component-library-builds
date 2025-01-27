@@ -46,6 +46,7 @@
 
 :where(.image-tidbit .title) {
 	color: var(--title-text-color);
+	z-index: var(--layer-2);
 }
 
 :where(.image-tidbit .meta-text),

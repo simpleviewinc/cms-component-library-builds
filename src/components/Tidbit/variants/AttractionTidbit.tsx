@@ -4,7 +4,7 @@ import TidbitLayoutTemplate, {
 } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import { WrapLink } from '../../Link';
-import Image from '../../Image';
+import Rating from '../../Rating';
 import styles from '../Tidbit.module.css';
 
 const AttractionTidbit = forwardRef<
@@ -29,12 +29,10 @@ const AttractionTidbit = forwardRef<
 				target: '_blank',
 			}}
 		>
-			<Image
-				id='rating-image'
-				defaultSource={{
-					imageUrl: data.rating.image,
-				}}
-				alt={`${data.rating.rating} star rating`}
+			<Rating
+				ratingType='tripAdvisor'
+				tripAdvisorRatingImageUrl={data.rating.image}
+				rating={data.rating.rating}
 			/>
 		</WrapLink>
 	) : undefined;

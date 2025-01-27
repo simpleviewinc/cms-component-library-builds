@@ -16,10 +16,18 @@
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	inline-size: 100%;
+	height: 100%;
 }
 
 :where(.cover .cover-img-cont, .cover :global(.image)) {
 	aspect-ratio: var(--cover-image-aspect-ratio);
+}
+
+:where(
+		.cover :global(.rating) .cover-img-cont,
+		.cover :global(.rating) :global(.image)
+	) {
+	aspect-ratio: unset;
 }
 
 :where(.cover :global(.img-cont)) {
@@ -85,6 +93,7 @@
 	padding-block: var(--content-padding-block-top)
 		var(--content-padding-block-bottom);
 	pointer-events: none;
+	max-width: var(--cover-details-max-width-override, 100%);
 }
 
 :where(.cover .details) :where(a, button) {
