@@ -18,6 +18,8 @@ enum MarqueeStyleVariants {
 	billboard3 = 'billboard-variant3',
 	billboard4 = 'billboard-variant4',
 	billboard5 = 'billboard-variant5',
+	mosaic1 = 'mosaic-variant1',
+	mosaic2 = 'mosaic-variant2',
 }
 
 export type MarqueeProps = {

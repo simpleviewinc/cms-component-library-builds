@@ -1,4 +1,3 @@
-@layer ui.patterns.lightboxMedia {
-	@layer base {
-	}
+:where(.lightbox-media) {
+	position: relative;
 }

@@ -20,6 +20,10 @@ export type LightboxButtonProps = {
 	'aria-label'?: string;
 } & SVComponentWithChildren;
 
+/**
+ * Lightbox Button is the button that should be used in conjunction with the Lightbox suite. It is set to handle keyboard accessibility for dialogs.
+ */
+
 const LightboxButton = forwardRef<
 	HTMLButtonElement,
 	LightboxButtonProps

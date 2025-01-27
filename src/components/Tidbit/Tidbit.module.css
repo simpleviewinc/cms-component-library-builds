@@ -35,6 +35,10 @@
 	);
 }
 
+:where(.tidbit a.title-text[href]):visited {
+	color: var(--title-text-color);
+}
+
 :where(.tidbit .tidbit-meta-body),
 :where(.tidbit .tidbit-meta-title) {
 	--text-base-color-override: var(--meta-text-color);
