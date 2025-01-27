@@ -88,7 +88,7 @@ const CollectionHeader = forwardRef<
 				>
 					{rowTitle}
 				</Text>
-				{!!linkDetails.to && (
+				{!!linkDetails.to && !!linkDetails.to.url && (
 					<Link
 						{...linkDetails}
 						to={linkDetails.to}

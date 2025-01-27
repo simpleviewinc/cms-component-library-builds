@@ -35,15 +35,15 @@ const MediaGalleryCover = forwardRef<
 			className={classes}
 		>
 			{!!data.description?.trim().length && (
-				<LineClamp maxLine={2}>
-					<Text
-						className={styles.description}
-						variant='bodyXs'
-						weight='medium'
-					>
+				<Text
+					className={styles.description}
+					variant='bodyXs'
+					weight='medium'
+				>
+					<LineClamp maxLine={2}>
 						{data.description}
-					</Text>
-				</LineClamp>
+					</LineClamp>
+				</Text>
 			)}
 		</CoverLayoutTemplate>
 	);

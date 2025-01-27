@@ -10,6 +10,7 @@ import React, {
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
+import 'swiper/swiper.min.css';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -92,8 +93,8 @@ const slidesPerViewMap = {
 	tidbit: [3, 2, 1],
 	tile: [4, 3, 3],
 	iconTile: [5, 4, 3],
-	postcard: [2, 2, 1],
-	imageTidbit: [3, 2, 1],
+	postcard: [2, 1, 1],
+	imageTidbit: [2, 1, 1],
 	iconTidbit: [2, 1, 1],
 	dateTidbit: [3, 2, 1],
 };
@@ -102,7 +103,7 @@ const spaceBetweenMap = {
 	cover: [8, 8, 0],
 	tidbit: [20, 20, 0],
 	tile: [8, 8, 4],
-	iconTile: [8, 8, 0],
+	iconTile: [8, 8, 4],
 	postcard: [8, 8, 0],
 	imageTidbit: [20, 20, 0],
 	iconTidbit: [20, 20, 0],

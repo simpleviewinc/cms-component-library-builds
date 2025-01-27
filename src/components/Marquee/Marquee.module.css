@@ -8,7 +8,7 @@
 
 	position: relative;
 	display: grid;
-	gap: 4px;
+	gap: var(--marquee-gap-override, 0.25rem);
 	inline-size: 100%;
 }
 
@@ -507,5 +507,142 @@
 
 	:where(.billboard5 > *:nth-child(5n - 4)) {
 		aspect-ratio: 65/75;
+	}
+}
+
+/*----- mosaic 1 -----*/
+:where(.mosaic1) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.mosaic1 > *) {
+	inline-size: 100%;
+	min-height: 225px;
+}
+
+:where(.mosaic1 > *:nth-child(3n - 2)) {
+	height: 100%;
+	min-height: 350px;
+}
+
+@container (min-width: 37.5em) {
+	:where(.mosaic1) {
+		grid-template:
+			'slide1 slide2' auto
+			'slide1 slide3' auto / 50% minmax(0, 1fr);
+	}
+
+	:where(.mosaic1 > *) {
+		width: 100%;
+		min-height: 198px;
+	}
+
+	:where(.mosaic1 > *:nth-child(3n - 2)) {
+		height: 100%;
+		grid-area: slide1;
+	}
+
+	:where(.mosaic1 > *:nth-child(3n - 1)) {
+		grid-area: slide2;
+	}
+
+	:where(.mosaic1 > *:nth-child(3n)) {
+		grid-area: slide3;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.mosaic1) {
+		grid-template:
+			'slide1 slide2' auto
+			'slide1 slide3' auto / 50% minmax(0, 1fr);
+	}
+
+	:where(.mosaic1 > *) {
+		min-height: 348px;
+	}
+
+	:where(.mosaic1 > *:nth-child(3n - 2)) {
+		height: 100%;
+	}
+}
+
+/*----- mosaic 2 -----*/
+:where(.mosaic2) {
+	grid-template-columns: minmax(0, 1fr);
+	gap: var(--space-1);
+}
+
+:where(.mosaic2 > *) {
+	inline-size: 100%;
+	min-height: 225px;
+}
+
+:where(.mosaic2 > *:nth-child(3n - 2)) {
+	height: 100%;
+	min-height: 350px;
+}
+
+@container (min-width: 37.5em) {
+	:where(.mosaic2) {
+		grid-template:
+			'slide1 slide2' auto
+			'slide3 slide4' auto / 50% minmax(0, 1fr);
+	}
+
+	:where(.mosaic2 > *) {
+		width: 100%;
+		min-height: 239.5px;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 3)) {
+		height: 100%;
+		grid-area: slide1;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 2)) {
+		grid-area: slide2;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 1)) {
+		grid-area: slide3;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n)) {
+		grid-area: slide4;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.mosaic2) {
+		grid-template:
+			'slide1 slide2 slide2' auto
+			'slide1 slide3 slide4' auto / calc(650 / 1388 * 100%)
+			minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	:where(.mosaic2 > *) {
+		min-height: 316px;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 3)) {
+		height: 100%;
+		grid-area: slide1;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 2)) {
+		grid-area: slide2;
+		min-height: 430px;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n - 1)) {
+		grid-area: slide3;
+		min-height: 316px;
+	}
+
+	:where(.mosaic2 > *:nth-child(4n)) {
+		grid-area: slide4;
+		min-height: 316px;
 	}
 }

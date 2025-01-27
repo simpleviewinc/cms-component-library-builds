@@ -10,6 +10,14 @@
 		--icon-font-size-override,
 		var(--icon-font-size, 1rem)
 	);
+	width: var(
+		--icon-container-size-override,
+		var(--icon-container-size)
+	);
+	height: var(
+		--icon-container-size-override,
+		var(--icon-container-size)
+	);
 }
 
 :where(.icon svg) {

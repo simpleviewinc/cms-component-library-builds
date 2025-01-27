@@ -1,0 +1,61 @@
+:where(.carousel.imageTidbit) {
+	--image-tidbit-image-width: 100px;
+	--image-tidbit-title-font-size: var(--font-size-text-lg);
+	--image-tidbit-title-line-height: var(--font-lineheight-text-lg);
+	--image-tidbit-title-letter-spacing: var(
+		--font-letterspacing-text-lg
+	);
+	--image-tidbit-navitem-title-font-size: var(--font-size-display-sm);
+	--image-tidbit-navitem-title-line-height: var(
+		--font-lineheight-display-sm
+	);
+	--image-tidbit-navitem-title-letter-spacing: var(
+		--font-letterspacing-display-sm
+	);
+	--image-tidbit-description-font-size: var(--font-size-body-sm);
+	--image-tidbit-description-line-height: var(
+		--font-lineheight-body-sm
+	);
+	--image-tidbit-description-letter-spacing: var(
+		--font-letterspacing-body-sm
+	);
+	--image-tidbit-meta-font-size: var(--font-size-text-sm);
+	--image-tidbit-meta-line-height: var(--font-lineheight-text-sm);
+	--image-tidbit-meta-letter-spacing: var(
+		--font-letterspacing-text-sm
+	);
+}
+
+@container (min-width: 37.5em) {
+	:where(.carousel.imageTidbit) {
+		--image-tidbit-image-width: 125px;
+		--image-tidbit-title-font-size: var(--font-size-display-xs);
+		--image-tidbit-title-line-height: var(
+			--font-lineheight-display-xs
+		);
+		--image-tidbit-title-letter-spacing: var(
+			--font-letterspacing-display-xs
+		);
+		--image-tidbit-navitem-title-font-size: var(
+			--font-size-display-md
+		);
+		--image-tidbit-navitem-title-line-height: var(
+			--font-lineheight-display-md
+		);
+		--image-tidbit-navitem-title-letter-spacing: var(
+			--font-letterspacing-display-md
+		);
+		--image-tidbit-description-font-size: var(--font-size-body-md);
+		--image-tidbit-description-line-height: var(
+			--font-lineheight-body-md
+		);
+		--image-tidbit-description-letter-spacing: var(
+			--font-letterspacing-body-md
+		);
+		--image-tidbit-meta-font-size: var(--font-size-text-md);
+		--image-tidbit-meta-line-height: var(--font-lineheight-text-md);
+		--image-tidbit-meta-letter-spacing: var(
+			--font-letterspacing-text-md
+		);
+	}
+}
