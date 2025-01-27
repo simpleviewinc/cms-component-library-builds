@@ -36,20 +36,10 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 	);
 };
 
-const meta: Meta = {
-	title: 'Widgets/Lightbox Button',
+export default {
+	title: 'Widgets/Lightbox/Lightbox Button',
 	component: LightboxButton,
-	parameters: {
-		docs: {
-			description: {
-				component:
-					'Lightbox is for displaying any supplied children as a Lightbox on click of some arbritrary button.',
-			},
-		},
-	},
-};
-
-export default meta;
+} as Meta<typeof LightboxButton>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const ImageAsButton = Template.bind({});

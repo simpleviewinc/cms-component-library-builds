@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { forwardRef } from 'react';
 import GoogleMap from 'google-map-react';
 import Marker from './GoogleMapMarker';
 import type { POI, Coordinates } from '../types';
@@ -52,112 +52,120 @@ export type GoogleMapProps = {
 	listingsCategoryMap: ListingCategoryMap;
 } & React.HTMLAttributes<HTMLElement>;
 
-const GoogleMapProvider: React.FC<GoogleMapProps> = ({
-	apiKey = '',
-	centerPoint,
-	zoom,
-	onPanHandler = () => {},
-	pois = [],
-	markerIcon,
-	onPOISelectHandler = () => {},
-	listingsCategoryMap,
-	defaultSelectedPOI,
-	width = '100%',
-	height = '100svh',
-	...otherProps
-}) => {
-	const [selectedPOI, setSelectedPOI] = React.useState<
-		POI['recid'] | undefined
-	>(defaultSelectedPOI);
+const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
+	function GoogleMapProvider(
+		{
+			apiKey = '',
+			centerPoint,
+			zoom,
+			onPanHandler = () => {},
+			pois = [],
+			markerIcon,
+			onPOISelectHandler = () => {},
+			listingsCategoryMap,
+			defaultSelectedPOI,
+			width = '100%',
+			height = '100svh',
+			...otherProps
+		},
+		ref,
+	) {
+		const [selectedPOI, setSelectedPOI] = React.useState<
+			POI['recid'] | undefined
+		>(defaultSelectedPOI);
 
-	const validatedPOIs = pois.filter((poi) => {
-		if (
-			!!poi.latitude &&
-			!!poi.longitude &&
-			poi.latitude >= -90 &&
-			poi.latitude <= 90 &&
-			poi.longitude >= -180 &&
-			poi.longitude <= 180
-		) {
-			// has a location and valid lat & long
-			return true;
-		}
-		return false;
-	});
-
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
-	function getMapBounds(map: any, maps: any) {
-		const bounds = new maps.LatLngBounds();
-
-		validatedPOIs.forEach((poi: POI) => {
-			bounds.extend(new maps.LatLng(poi.latitude, poi.longitude));
-		});
-		return bounds;
-	}
-
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
-	function bindResizeListener(map: any, maps: any, bounds: any) {
-		maps.event.addDomListenerOnce(map, 'idle', () => {
-			maps.event.addDomListener(window, 'resize', () => {
-				map.fitBounds(bounds);
-			});
-		});
-	}
-
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
-	function apiIsLoaded(map: any, maps: any) {
-		if (!centerPoint && !!pois.length) {
-			const bounds = getMapBounds(map, maps);
-			map.fitBounds(bounds);
-			bindResizeListener(map, maps, bounds);
-		}
-
-		map.addListener('center_changed', onPanHandler);
-	}
-
-	return (
-		<div
-			className={`${styles.container} map-container`}
-			style={
-				{
-					'--map-width': width,
-					'--map-height': height,
-					...otherProps.style,
-				} as React.CSSProperties
+		const validatedPOIs = pois.filter((poi) => {
+			if (
+				!!poi.latitude &&
+				!!poi.longitude &&
+				poi.latitude >= -90 &&
+				poi.latitude <= 90 &&
+				poi.longitude >= -180 &&
+				poi.longitude <= 180
+			) {
+				// has a location and valid lat & long
+				return true;
 			}
-			{...otherProps}
-		>
-			<GoogleMap
-				bootstrapURLKeys={{ key: apiKey }}
-				defaultCenter={{
-					lat: centerPoint?.lat || 0,
-					lng: centerPoint?.long || 0,
-				}}
-				defaultZoom={zoom || 1}
-				yesIWantToUseGoogleMapApiInternals
-				options={{
-					clickableIcons: false,
-				}}
-				onGoogleApiLoaded={({ map, maps }) =>
-					apiIsLoaded(map, maps)
+			return false;
+		});
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+		function getMapBounds(map: any, maps: any) {
+			const bounds = new maps.LatLngBounds();
+
+			validatedPOIs.forEach((poi: POI) => {
+				bounds.extend(
+					new maps.LatLng(poi.latitude, poi.longitude),
+				);
+			});
+			return bounds;
+		}
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+		function bindResizeListener(map: any, maps: any, bounds: any) {
+			maps.event.addDomListenerOnce(map, 'idle', () => {
+				maps.event.addDomListener(window, 'resize', () => {
+					map.fitBounds(bounds);
+				});
+			});
+		}
+
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
+		function apiIsLoaded(map: any, maps: any) {
+			if (!centerPoint && !!pois.length) {
+				const bounds = getMapBounds(map, maps);
+				map.fitBounds(bounds);
+				bindResizeListener(map, maps, bounds);
+			}
+
+			map.addListener('center_changed', onPanHandler);
+		}
+
+		return (
+			<div
+				className={`${styles.container} map-container`}
+				style={
+					{
+						'--map-width': width,
+						'--map-height': height,
+						...otherProps.style,
+					} as React.CSSProperties
 				}
+				ref={ref}
+				{...otherProps}
 			>
-				{validatedPOIs.map((poi) => (
-					<Marker
-						key={poi.recid}
-						lat={poi.latitude || 0}
-						lng={poi.longitude || 0}
-						data={poi}
-						icon={markerIcon}
-						handler={onPOISelectHandler}
-						selectedPOI={selectedPOI}
-						setSelectedPOI={setSelectedPOI}
-						listingsCategoryMap={listingsCategoryMap}
-					/>
-				))}
-			</GoogleMap>
-		</div>
-	);
-};
+				<GoogleMap
+					bootstrapURLKeys={{ key: apiKey }}
+					defaultCenter={{
+						lat: centerPoint?.lat || 0,
+						lng: centerPoint?.long || 0,
+					}}
+					defaultZoom={zoom || 1}
+					yesIWantToUseGoogleMapApiInternals
+					options={{
+						clickableIcons: false,
+					}}
+					onGoogleApiLoaded={({ map, maps }) =>
+						apiIsLoaded(map, maps)
+					}
+				>
+					{validatedPOIs.map((poi) => (
+						<Marker
+							key={poi.recid}
+							lat={poi.latitude || 0}
+							lng={poi.longitude || 0}
+							data={poi}
+							icon={markerIcon}
+							handler={onPOISelectHandler}
+							selectedPOI={selectedPOI}
+							setSelectedPOI={setSelectedPOI}
+							listingsCategoryMap={listingsCategoryMap}
+						/>
+					))}
+				</GoogleMap>
+			</div>
+		);
+	},
+);
 
 export default GoogleMapProvider;

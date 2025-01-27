@@ -217,18 +217,6 @@
 	);
 }
 
-:where(.text-lightbox-caption) {
-	color: var(--stone-1);
-	padding: var(--size-1);
-	font-family: var(
-		--text-lightbox-caption-text-font-family-override,
-		var(--_base-font-family)
-	);
-	font-size: var(--font-size-1);
-	font-weight: var(--font-weight-1);
-	text-align: start;
-}
-
 :where(.text-bullet-text) {
 	font-family: var(
 		--text-bullet-text-font-family-override,
@@ -274,18 +262,6 @@
 		--text-slide-body-color-override,
 		var(--_sponsored-color)
 	);
-}
-
-:where(.text-lightbox-caption) {
-	color: var(--stone-1);
-	padding: var(--size-1);
-	font-family: var(
-		--text-lightbox-caption-text-font-family-override,
-		var(--_base-font-family)
-	);
-	font-size: min(1.3vw, var(--font-size-1));
-	font-weight: var(--font-weight-1);
-	text-align: start;
 }
 
 :where(.text-bullet-text) {
