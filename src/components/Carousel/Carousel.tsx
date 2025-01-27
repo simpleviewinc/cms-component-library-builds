@@ -93,7 +93,7 @@ const slidesPerViewMap = {
 	tidbit: [3, 2, 1],
 	tile: [4, 3, 3],
 	iconTile: [5, 4, 3],
-	postcard: [2, 2, 1],
+	postcard: [2, 1, 1],
 	imageTidbit: [2, 1, 1],
 	iconTidbit: [2, 2, 1],
 	dateTidbit: [3, 2, 1],
