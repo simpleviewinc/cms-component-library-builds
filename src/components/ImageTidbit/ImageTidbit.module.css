@@ -4,7 +4,10 @@
 
 	position: relative;
 	display: grid;
-	grid-template-columns: 100px minmax(0, 1fr);
+	grid-template-columns: var(--image-tidbit-image-width, 100px) minmax(
+			0,
+			1fr
+		);
 	align-items: start;
 	gap: var(--space-3);
 	inline-size: 100%;
@@ -46,12 +49,69 @@
 
 :where(.image-tidbit .title) {
 	color: var(--title-text-color);
+	font-size: var(
+		--image-tidbit-title-font-size,
+		var(--font-size-text-lg)
+	);
+	line-height: var(
+		--image-tidbit-title-line-height,
+		var(--font-lineheight-text-lg)
+	);
+	letter-spacing: var(
+		--image-tidbit-title-letter-spacing,
+		var(--font-letterspacing-text-lg)
+	);
+}
+
+:where(.image-tidbit.navItem .title) {
+	font-size: var(
+		--image-tidbit-navitem-title-font-size,
+		var(--font-size-display-sm)
+	);
+	line-height: var(
+		--image-tidbit-navitem-title-line-height,
+		var(--font-lineheight-display-sm)
+	);
+	letter-spacing: var(
+		--image-tidbit-navitem-title-letter-spacing,
+		var(--font-letterspacing-display-sm)
+	);
 	z-index: var(--layer-2);
 }
 
 :where(.image-tidbit .meta-text),
 :where(.image-tidbit .description) {
 	color: var(--meta-text-color);
+}
+
+:where(.image-tidbit .meta-text) {
+	font-size: var(
+		--image-tidbit-meta-font-size,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--image-tidbit-meta-line-height,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--image-tidbit-meta-letter-spacing,
+		var(--font-letterspacing-text-sm)
+	);
+}
+
+:where(.image-tidbit .description) {
+	font-size: var(
+		--image-tidbit-description-font-size,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--image-tidbit-description-line-height,
+		var(--font-lineheight-body-sm)
+	);
+	letter-spacing: var(
+		--image-tidbit-description-letter-spacing,
+		var(--font-letterspacing-body-sm)
+	);
 }
 
 :where(.image-tidbit .rating) {
@@ -116,29 +176,72 @@
 
 @container (min-width: 35em) {
 	:where(.image-tidbit) {
-		grid-template-columns: 125px minmax(0, 1fr);
+		grid-template-columns: var(--image-tidbit-image-width, 125px) minmax(
+				0,
+				1fr
+			);
 		gap: var(--space-4);
 	}
 
 	:where(.image-tidbit)
 		:where(.meta-text, .meta-text :global(.text)) {
-		font-size: var(--font-size-text-md);
-		line-height: var(--font-lineheight-text-md);
+		font-size: var(
+			--image-tidbit-meta-font-size,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--image-tidbit-meta-line-height,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-meta-letter-spacing,
+			var(--font-letterspacing-text-md)
+		);
 	}
 
 	:where(.image-tidbit .title) {
-		font-size: var(--font-size-display-xs);
-		line-height: var(--font-lineheight-display-xs);
+		font-size: var(
+			--image-tidbit-title-font-size,
+			var(--font-size-display-xs)
+		);
+		line-height: var(
+			--image-tidbit-title-line-height,
+			var(--font-lineheight-display-xs)
+		);
+		letter-spacing: var(
+			--image-tidbit-title-letter-spacing,
+			var(--font-letterspacing-display-xs)
+		);
 	}
 
 	:where(.image-tidbit .description) {
-		font-size: var(--font-size-body-md);
-		line-height: var(--font-lineheight-body-md);
+		font-size: var(
+			--image-tidbit-description-font-size,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--image-tidbit-description-line-height,
+			var(--font-lineheight-body-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-description-letter-spacing,
+			var(--font-letterspacing-body-md)
+		);
 	}
 
 	:where(.image-tidbit.navItem .title) {
-		font-size: var(--font-size-display-md);
-		line-height: var(--font-lineheight-display-md);
+		font-size: var(
+			--image-tidbit-navitem-title-font-size,
+			var(--font-size-display-md)
+		);
+		line-height: var(
+			--image-tidbit-navitem-title-line-height,
+			var(--font-lineheight-display-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-navitem-title-letter-spacing,
+			var(--font-letterspacing-display-md)
+		);
 	}
 
 	:where(.image-tidbit) :where(.mg-camera-icon, .time-range-icon) {
