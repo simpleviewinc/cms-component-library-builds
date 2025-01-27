@@ -10,6 +10,7 @@ import React, {
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
+import 'swiper/swiper.min.css';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
