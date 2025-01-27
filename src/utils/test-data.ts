@@ -101,7 +101,7 @@ export const accommodation: DataType = {
 
 export const bookDirect: DataType = {
 	_id: 'K239854BH5',
-	recid: 12,
+	recid: 2,
 	type: 'listing',
 	title: 'Hilton El Conquistador Golf Resort and Spa',
 	description:
@@ -217,7 +217,7 @@ export const bookDirect: DataType = {
 
 export const restaurant: DataType = {
 	_id: 'SWFH4H224098',
-	recid: 2,
+	recid: 3,
 	type: 'listing',
 	title: 'Contigo Latin Kitchen',
 	description:
@@ -322,7 +322,7 @@ export const restaurant: DataType = {
 
 export const attraction: DataType = {
 	_id: 'ASDNFO234U09',
-	recid: 3,
+	recid: 4,
 	type: 'listing',
 	title: 'Topgolf Range & Restaurant',
 	description:
@@ -378,7 +378,7 @@ export const attraction: DataType = {
 
 export const tour: DataType = {
 	_id: '0824093498GH',
-	recid: 4,
+	recid: 5,
 	type: 'listing',
 	title: 'Mexican Food Tour',
 	description:
@@ -424,7 +424,7 @@ export const tour: DataType = {
 
 export const event: DataType = {
 	_id: '4088354HUG34',
-	recid: 13,
+	recid: 6,
 	type: 'event',
 	title: 'The 1975 At Their Very Best Featuring Phoebe Bridgers',
 	description:
@@ -457,7 +457,7 @@ export const event: DataType = {
 
 export const blog: DataType = {
 	_id: '092454Y89G',
-	recid: 14,
+	recid: 7,
 	type: 'blog',
 	title: '11 Best Brunch Spots Around Tucson Eastside',
 	link: {
@@ -487,7 +487,7 @@ export const blog: DataType = {
 
 export const trail: DataType = {
 	_id: '82498GH484',
-	recid: 15,
+	recid: 8,
 	type: 'trail',
 	title: 'Romero Pools',
 	description:
@@ -534,7 +534,7 @@ export const trail: DataType = {
 
 export const offer: DataType = {
 	_id: '835448N48FG8',
-	recid: 16,
+	recid: 9,
 	type: 'offer',
 	title: 'Kids Eat Free On Mondays',
 	description:
@@ -564,7 +564,7 @@ export const offer: DataType = {
 
 export const navItem: DataType = {
 	_id: '58080H8F4CN8',
-	recid: 17,
+	recid: 10,
 	type: 'navItem',
 	title: 'Things To Do',
 	description:
@@ -582,7 +582,7 @@ export const navItem: DataType = {
 
 export const video: DataType = {
 	_id: '5388VGH8CV',
-	recid: 18,
+	recid: 11,
 	type: 'slide',
 	title: 'Default Video Slide Title',
 	description:
@@ -604,7 +604,7 @@ export const video: DataType = {
 
 export const slide: DataType = {
 	_id: '54893HV848',
-	recid: 19,
+	recid: 12,
 	type: 'slide',
 	title: 'Default Slide Title',
 	description:
@@ -626,7 +626,7 @@ export const slide: DataType = {
 
 export const mediaGallery: DataType = {
 	_id: '4283498HGV4',
-	recid: 20,
+	recid: 13,
 	type: 'mediagallery',
 	title: 'Media Gallery Title',
 	description:
