@@ -18,6 +18,7 @@ const VideoBillboard = forwardRef<HTMLElement, VideoBillboardProps>(
 			hideButtonLink = false,
 			buttonText = 'Learn More',
 			hideSubtitle = false,
+			hideDescription = false,
 			video = undefined,
 			className = '',
 			...otherProps
@@ -49,6 +50,7 @@ const VideoBillboard = forwardRef<HTMLElement, VideoBillboardProps>(
 					hideButtonLink={hideButtonLink}
 					buttonText={buttonText}
 					hideSubtitle={hideSubtitle}
+					hideDescription={hideDescription}
 					video={video}
 					variant='video'
 				/>
