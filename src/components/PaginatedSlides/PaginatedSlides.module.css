@@ -1,0 +1,7 @@
+:where(.paginated-slides) {}
+
+:where(.paginated-slides .slides-cont) {}
+
+:where(.paginated-slides .slides-cont .slide) {}
+
+:where(.paginated-slides .pagination-cont) {}

@@ -200,6 +200,9 @@ export * from './OfferDateValid';
 
 export * from './Panel';
 
+export { default as PaginatedSlides } from './PaginatedSlides';
+export * from './PaginatedSlides';
+
 export { default as PhotoCredit } from './PhotoCredit';
 export * from './PhotoCredit';
 
