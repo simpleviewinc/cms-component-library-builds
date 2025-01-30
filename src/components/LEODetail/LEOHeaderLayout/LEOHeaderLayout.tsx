@@ -44,7 +44,6 @@ export type LEOHeaderLayoutProps = {
  *
  *  The following are some of the CSS variables can be utilized for easy conditional rendering to override default styles:
  * - `--leo-header-min-height-override` overrides the minimum height of the LEO Header.
- * - `--leo-header-max-height-override` overrides the 100% height of the LEO Header.
  * - `--leo-header-content-wrapper-margin-inline-override` overrides the inline padding of the LEO Header content.
  * - `--leo-header-content-wrapper-margin-block-override` overrides the block padding of the LEO Header content.
 

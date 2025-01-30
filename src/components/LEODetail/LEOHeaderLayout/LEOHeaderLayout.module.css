@@ -134,11 +134,6 @@
 	:where(.leo-header-layout .header-wrapper) {
 		grid-template-columns: var(--leo-header-grid-template-columns-override, 331fr 425fr);
 		grid-template-rows: 1fr;
-		max-height: var(--leo-header-max-height-override, 411px);
-	}
-
-	:where(.leo-header-layout .image-wrapper .image) {
-		max-height: var(--leo-header-max-height-override, 411px);
 	}
 
 	:where(.leo-header-layout .cta-wrapper) {
