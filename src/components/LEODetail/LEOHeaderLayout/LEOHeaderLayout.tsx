@@ -18,7 +18,7 @@ export type LEOHeaderLayoutProps = {
 	/**
 	 * Sets the image that displays.
 	 */
-	asset: MediaType[];
+	asset: MediaType;
 	/**
 	 * Sets the format of the asset.
 	 */
@@ -41,6 +41,17 @@ export type LEOHeaderLayoutProps = {
 
 /**
  * To be used in the LEO Detail component. This is the layout for the header content of a LEO detail page.
+ *
+ *  The following are some of the CSS variables can be utilized for easy conditional rendering to override default styles:
+ * - `--leo-header-min-height-override` overrides the minimum height of the LEO Header.
+ * - `--leo-header-max-height-override` overrides the 100% height of the LEO Header.
+ * - `--leo-header-content-wrapper-margin-inline-override` overrides the inline padding of the LEO Header content.
+ * - `--leo-header-content-wrapper-margin-block-override` overrides the block padding of the LEO Header content.
+
+ * - `--leo-header-title-font-size-override` overrides the title font size.
+ * - `--leo-header-title-letter-spacing-override` overrides the title letter spacing.
+ * - `--leo-header-title-line-height-override` overrides the title line height.
+ * - `--leo-header-title-font-weight-override` overrides the title font weight.
  */
 
 const LEOHeaderLayout = forwardRef<
@@ -66,18 +77,37 @@ const LEOHeaderLayout = forwardRef<
 		cssModules: [styles],
 	});
 	const [isOpen, setIsOpen] = useState<boolean | boolean[]>(false);
-	const [mainAsset, setMainAssets] = useState<ImageType>();
+	const [mainAsset, setMainAsset] = useState<ImageType>();
+	const [slideCount, setSlideCount] = useState<number | null>(null);
 
-	let slideCount = null;
-
-	if ((sliderMedia as LightboxSliderProps).items.length) {
-		slideCount = (sliderMedia as LightboxSliderProps).items.length;
-	}
+	useEffect(()=>{
+		if ((sliderMedia as LightboxSliderProps).items.length) {
+			setSlideCount((sliderMedia as LightboxSliderProps).items.length);
+			if (!asset) {
+				const sliderFirstAsset = (
+					sliderMedia as LightboxSliderProps
+				).items.find((item) => item.type === 'image');
+				if (sliderFirstAsset) {
+					const defaultAsset = {
+						id: sliderFirstAsset._id,
+						defaultSource: {
+							imageUrl:
+								sliderFirstAsset.defaultImage ||
+								sliderFirstAsset.source,
+						},
+						caption: sliderFirstAsset.caption,
+						credit: sliderFirstAsset.credit
+					};
+					setMainAsset(defaultAsset);
+				}
+			}
+		}
+	}, [asset, sliderMedia]);
 
 	const { generateSources } = useCloudinaryAsset();
 		useEffect(() => {
 			if (assetFormat !== undefined && asset) {
-				const assetSrc = asset[0].mediaurl;
+				const assetSrc = asset.mediaurl;
 				const { defaultSource, sources } = generateSources({
 					asset: assetSrc || '',
 					...assetFormat,
@@ -86,17 +116,17 @@ const LEOHeaderLayout = forwardRef<
 				const formattedAssets = {
 					sources,
 					defaultSource,
-					altText: asset[0].mediadesc,
+					altText: asset.mediadesc,
 					loading: assetFormat.loading
 						? assetFormat.loading
 						: 'lazy',
 					dimensions: assetFormat.dimensions
 						? assetFormat.dimensions
 						: 'auto',
-					id: `${asset[0].mediaid || asset[0].mediaurl || new Date()}`,
+					id: `${asset.mediaid || asset.mediaurl || new Date()}`,
 				};
 
-				setMainAssets(formattedAssets);
+				setMainAsset(formattedAssets);
 			}
 		}, [assetFormat, asset, generateSources]);
 

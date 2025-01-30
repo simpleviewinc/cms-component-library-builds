@@ -49,7 +49,7 @@
 	justify-content: end;
 	grid-row: 1;
 	grid-column: 1;
-	padding: var(--leo-header-cta-padding-override, 24px);
+	padding: var(--leo-header-cta-padding-override, 20px 24px);
 }
 
 :where(.leo-header-layout .cta-wrapper [popover]) {
@@ -85,6 +85,10 @@
 	:where(.leo-header-layout .image-wrapper) {
 		grid-row: 1;
 		grid-column: 1;
+	}
+
+	:where(.leo-header-layout .image-wrapper .lightbox-expand-button) {
+		margin: var(--leo-header-expand-button-padding-override, 20px);
 	}
 
 	:where(.leo-header-layout .cta-wrapper) {

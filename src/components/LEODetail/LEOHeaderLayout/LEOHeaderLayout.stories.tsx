@@ -103,7 +103,7 @@ Default.args = {
 			type: listingData[0].categories[0].catname,
 		} : undefined,
 	title: listingData[0].title,
-	asset: listingData[0].media,
+	asset: listingData[0].media?.[0],
 	assetFormat,
 };
 
