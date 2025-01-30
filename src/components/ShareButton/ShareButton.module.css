@@ -30,20 +30,21 @@
 }
 
 :where(.share-button.light .share-button-trigger) {
+	color: var(--share-button-color-override, var(--gray-800));
 	background-color: var(
 		--share-button-background-color-override,
 		var(--base-white)
 	);
-	border: 1px solid var(--gray-300);
+	border: var(--share-button-border-override, 1px solid var(--gray-300));
 }
 
 :where(.share-button.dark .share-button-trigger) {
-	color: var(--base-white);
+	color: var(--share-button-color-override, var(--base-white));
 	background-color: var(
 		--share-button-background-color-override,
 		rgba(0, 0, 0, 0.5)
 	);
-	border: none;
+	border: var(--share-button-border-override, none);
 }
 
 @media (hover: hover) {
