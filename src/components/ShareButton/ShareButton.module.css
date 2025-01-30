@@ -35,7 +35,10 @@
 		--share-button-background-color-override,
 		var(--base-white)
 	);
-	border: var(--share-button-border-override, 1px solid var(--gray-300));
+	border: var(
+		--share-button-border-override,
+		1px solid var(--gray-300)
+	);
 }
 
 :where(.share-button.dark .share-button-trigger) {

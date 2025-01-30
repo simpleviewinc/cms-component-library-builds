@@ -6,7 +6,10 @@ import Image from '../Image';
 import ExpandButton from '../ExpandButton';
 import { mediaGallery } from '../../utils/test-data';
 
-const Demo = ({ children, customButton }: Omit<LightboxButtonProps, 'isOpen' | 'setIsOpen' >) => {
+const Demo = ({
+	children,
+	customButton,
+}: Omit<LightboxButtonProps, 'isOpen' | 'setIsOpen'>) => {
 	const [isOpen, setIsOpen] = useState<boolean | boolean[]>(false);
 
 	return (
@@ -77,6 +80,6 @@ TextAsButton.args = {
 
 export const ButtonWithinButton = Template.bind({});
 ButtonWithinButton.args = {
-	customButton: <ExpandButton icon={{ name: 'image' }}/>,
+	customButton: <ExpandButton icon={{ name: 'image' }} />,
 	children: '(5)',
 };

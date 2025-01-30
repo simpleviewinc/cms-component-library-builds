@@ -2,14 +2,21 @@ import React, { useState, useEffect, forwardRef } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponentWithChildren } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import LightboxMedia, { LightboxMediaProps } from '../../LightboxMedia/LightboxMedia';
+import LightboxMedia, {
+	LightboxMediaProps,
+} from '../../LightboxMedia/LightboxMedia';
 import LightboxButton from '../../LightboxButton';
 import Image, { ImageType } from '../../Image';
-import FavoriteButton, { FavoriteButtonProps } from '../../FavoriteButton';
+import FavoriteButton, {
+	FavoriteButtonProps,
+} from '../../FavoriteButton';
 import ShareButton, { ShareButtonProps } from '../../ShareButton';
 import ExpandButton from '../../ExpandButton';
 import { MediaType } from '../../../types/LEO/LEOSharedTypes';
-import { GenerateSourcesProps, useCloudinaryAsset } from '../../../hooks';
+import {
+	GenerateSourcesProps,
+	useCloudinaryAsset,
+} from '../../../hooks';
 import { Text } from '../../Text';
 import styles from './LEOHeaderLayout.module.css';
 import { LightboxSliderProps } from '../../LightboxSlider';
@@ -79,9 +86,11 @@ const LEOHeaderLayout = forwardRef<
 	const [mainAsset, setMainAsset] = useState<ImageType>();
 	const [slideCount, setSlideCount] = useState<number | null>(null);
 
-	useEffect(()=>{
+	useEffect(() => {
 		if ((sliderMedia as LightboxSliderProps).items.length) {
-			setSlideCount((sliderMedia as LightboxSliderProps).items.length);
+			setSlideCount(
+				(sliderMedia as LightboxSliderProps).items.length,
+			);
 			if (!asset) {
 				const sliderFirstAsset = (
 					sliderMedia as LightboxSliderProps
@@ -95,7 +104,7 @@ const LEOHeaderLayout = forwardRef<
 								sliderFirstAsset.source,
 						},
 						caption: sliderFirstAsset.caption,
-						credit: sliderFirstAsset.credit
+						credit: sliderFirstAsset.credit,
 					};
 					setMainAsset(defaultAsset);
 				}
@@ -104,30 +113,30 @@ const LEOHeaderLayout = forwardRef<
 	}, [asset, sliderMedia]);
 
 	const { generateSources } = useCloudinaryAsset();
-		useEffect(() => {
-			if (assetFormat !== undefined && asset) {
-				const assetSrc = asset.mediaurl;
-				const { defaultSource, sources } = generateSources({
-					asset: assetSrc || '',
-					...assetFormat,
-				});
+	useEffect(() => {
+		if (assetFormat !== undefined && asset) {
+			const assetSrc = asset.mediaurl;
+			const { defaultSource, sources } = generateSources({
+				asset: assetSrc || '',
+				...assetFormat,
+			});
 
-				const formattedAssets = {
-					sources,
-					defaultSource,
-					altText: asset.mediadesc,
-					loading: assetFormat.loading
-						? assetFormat.loading
-						: 'lazy',
-					dimensions: assetFormat.dimensions
-						? assetFormat.dimensions
-						: 'auto',
-					id: `${asset.mediaid || asset.mediaurl || new Date()}`,
-				};
+			const formattedAssets = {
+				sources,
+				defaultSource,
+				altText: asset.mediadesc,
+				loading: assetFormat.loading
+					? assetFormat.loading
+					: 'lazy',
+				dimensions: assetFormat.dimensions
+					? assetFormat.dimensions
+					: 'auto',
+				id: `${asset.mediaid || asset.mediaurl || new Date()}`,
+			};
 
-				setMainAsset(formattedAssets);
-			}
-		}, [assetFormat, asset, generateSources]);
+			setMainAsset(formattedAssets);
+		}
+	}, [assetFormat, asset, generateSources]);
 
 	return (
 		<ErrorBoundary name='LEO Header Layout'>
@@ -173,7 +182,9 @@ const LEOHeaderLayout = forwardRef<
 						<div className={styles.image}>
 							{mainAsset && (
 								<Image
-									defaultSource={mainAsset.defaultSource}
+									defaultSource={
+										mainAsset.defaultSource
+									}
 									id={mainAsset.id}
 									altText={mainAsset.altText}
 									sources={mainAsset.sources}

@@ -37,13 +37,19 @@ const childrenEls = (
 			gap: '0.25rem',
 		}}
 	>
-		<Text variant='textSm'>
-			{listingData[0].region}
-		</Text>
+		<Text variant='textSm'>{listingData[0].region}</Text>
 		<Text variant='textSm'>
 			{listingData[0].primary_category?.subcatname}
 		</Text>
-		{listingData[0].weburl && <Link style={{ maxWidth: 'fit-content', marginTop: '20px' }} to={{ url: listingData[0].weburl }} variant='primary'>Visit Website</Link>}
+		{listingData[0].weburl && (
+			<Link
+				style={{ maxWidth: 'fit-content', marginTop: '20px' }}
+				to={{ url: listingData[0].weburl }}
+				variant='primary'
+			>
+				Visit Website
+			</Link>
+		)}
 	</div>
 );
 
@@ -97,11 +103,13 @@ Default.args = {
 		showDots: false,
 		isOpen: true,
 	},
-	favoritesData: (listingData[0].recid && listingData[0].categories?.[0].catname) ?
-		{
-			id: listingData[0].recid,
-			type: listingData[0].categories[0].catname,
-		} : undefined,
+	favoritesData:
+		listingData[0].recid && listingData[0].categories?.[0].catname
+			? {
+					id: listingData[0].recid,
+					type: listingData[0].categories[0].catname,
+			  }
+			: undefined,
 	title: listingData[0].title,
 	asset: listingData[0].media?.[0],
 	assetFormat,
