@@ -1,15 +1,15 @@
 :where(.favorite-button) {
-	--fav-button-color: var(--base-white);
-	--fav-button-active-color: var(--error-500);
-	--fav-button-background: rgba(0, 0, 0, 0.5);
-	--fav-button-background-hover: rgba(0, 0, 0, 0.7);
-	--fav-button-border: none;
-	--fav-button-transition: 0.3s ease;
+	--fav-button-color: var(--fav-button-color-override, var(--base-white));
+	--fav-button-active-color: var(--fav-button-active-color-override, var(--error-500));
+	--fav-button-background: var(--fav-button-background-override, rgba(0, 0, 0, 0.5));
+	--fav-button-background-hover: var(--fav-button-background-hover-override, rgba(0, 0, 0, 0.7));
+	--fav-button-border: var(--fav-button-border-override, none);
+	--fav-button-transition: var(--fav-button-transition-override, 0.3s ease);
 
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	padding: 6.5px 6px 5.5px;
+	padding: var(--fav-button-padding-override, 6.5px 6px 5.5px);
 	margin: 0;
 	width: 2rem;
 	height: 2rem;
