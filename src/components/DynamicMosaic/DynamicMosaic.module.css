@@ -1,0 +1,123 @@
+:where(.dynamic-mosaic) {
+	container-type: inline-size;
+	container-name: mosaic;
+	position: relative;
+	margin: 0 auto;
+}
+
+:where(.dynamic-mosaic .cover-container) {
+	container-name: covers;
+	container-type: inline-size;
+}
+
+:where(.dynamic-mosaic.full-width) {
+	max-width: 100%;
+}
+
+:where(.dynamic-mosaic.contained-width) {
+	padding-inline: var(
+		--mosaic-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--mosaic-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+:where(.dynamic-mosaic .header) {
+	margin-bottom: var(--mosaic-margin-bottom-override, 12px);
+}
+
+:where(.dynamic-mosaic :global(.cover)) {
+	--cover-border-radius-override: var(--marquee-cover-border-radius-override, 0);
+	--cover-padding-block-top: 0;
+	--cover-padding-block-bottom: 12px;
+	--cover-padding-inline: 16px;
+}
+
+:where(.dynamic-mosaic .cover-container:first-of-type :global(.cover)) {
+	--cover-title-font-size-override: var(--font-size-text-xl);
+	--cover-title-line-height-override: var(--font-lineheight-text-xl);
+	--cover-title-letter-spacing-override: var(--font-letterspacing-text-xl);
+}
+
+@container mosaic (min-width: 37.5em) {
+	:where(.dynamic-mosaic .header) {
+		margin-bottom: var(--mosaic-margin-bottom-override, 16px);
+	}
+
+	:where(.dynamic-mosaic :global(.cover)) {
+		--cover-padding-block-top: 0;
+		--cover-padding-block-bottom: 12px;
+		--cover-padding-inline: 20px;
+		--cover-title-font-size-override: var(--font-size-text-lg);
+		--cover-title-line-height-override: var(--font-lineheight-text-lg);
+		--cover-title-letter-spacing-override: var(--font-letterspacing-text-lg);
+	}
+
+	:where(.dynamic-mosaic.three-slides .cover-container:first-of-type :global(.cover)) {
+		--cover-title-font-size-override: var(--font-size-text-xl);
+		--cover-title-line-height-override: var(--font-lineheight-text-xl);
+		--cover-title-letter-spacing-override: var(--font-letterspacing-text-xl);
+	}
+}
+
+@container mosaic (min-width: 62.5em) {
+	:where(.dynamic-mosaic.three-slides :global(.cover)) {
+		--cover-padding-block-top: 0;
+		--cover-padding-block-bottom: 20px;
+		--cover-padding-inline: 32px;
+		--cover-title-font-size-override: var(--mosaic-title-font-size-override, var(--font-size-display-sm));
+		--cover-title-line-height-override: var(--mosaic-title-line-height-override, var(--font-lineheight-display-sm));
+		--cover-title-letter-spacing-override: var(--mosaic-title-letter-spacing-override, var(--font-letterspacing-display-sm));
+		--cover-details-font-size-override: var(--mosaic-details-font-size-override, var(--font-size-text-md));
+		--cover-details-line-height-override: var(--mosaic-details-line-height-override, var(--font-lineheight-text-md));
+		--cover-details-letter-spacing-override: var(--mosaic-details-letter-spacing-override, var(--font-letterspacing-text-md));
+		/* --cover-description-font-size-override: var(--mosaic-description-font-size-override, var(--font-size-body-md));
+		--cover-description-line-height-override: var(--mosaic-description-line-height-override, var(--font-lineheight-body-md));
+		--cover-description-letter-spacing-override: var(--mosaic-description-letter-spacing-override, var(--font-letterspacing-body-md)); */
+	}
+	
+	:where(.dynamic-mosaic.four-slides :global(.cover)) {
+		--cover-padding-block-top: 0;
+		--cover-padding-block-bottom: 20px;
+		--cover-padding-inline: 24px;
+		--cover-title-font-size-override: var(--mosaic-title-font-size-override, var(--font-size-text-xl));
+		--cover-title-line-height-override: var(--mosaic-title-line-height-override, var(--font-lineheight-text-xl));
+		--cover-title-letter-spacing-override: var(--mosaic-title-letter-spacing-override, var(--font-letterspacing-text-xl));
+		--cover-details-font-size-override: var(--mosaic-details-font-size-override, var(--font-size-text-xs));
+		--cover-details-line-height-override: var(--mosaic-details-line-height-override, var(--font-lineheight-text-xs));
+		--cover-details-letter-spacing-override: var(--mosaic-details-letter-spacing-override, var(--font-letterspacing-text-xs));
+		/* --cover-description-font-size-override: var(--mosaic-description-font-size-override, var(--font-size-body-md));
+		--cover-description-line-height-override: var(--mosaic-description-line-height-override, var(--font-lineheight-body-md));
+		--cover-description-letter-spacing-override: var(--mosaic-description-letter-spacing-override, var(--font-letterspacing-body-md)); */
+	}
+	
+	:where(.dynamic-mosaic.four-slides .cover-container:nth-of-type(2) :global(.cover)) {
+		--cover-title-font-size-override: var(--mosaic-title-font-size-override, var(--font-size-display-sm));
+		--cover-title-line-height-override: var(--mosaic-title-line-height-override, var(--font-lineheight-display-sm));
+		--cover-title-letter-spacing-override: var(--mosaic-title-letter-spacing-override, var(--font-letterspacing-display-sm));
+		--cover-details-font-size-override: var(--mosaic-details-font-size-override, var(--font-size-text-md));
+		--cover-details-line-height-override: var(--mosaic-details-line-height-override, var(--font-lineheight-text-md));
+		--cover-details-letter-spacing-override: var(--mosaic-details-letter-spacing-override, var(--font-letterspacing-text-md));
+		/* --cover-description-font-size-override: var(--mosaic-description-font-size-override, var(--font-size-body-md));
+		--cover-description-line-height-override: var(--mosaic-description-line-height-override, var(--font-lineheight-body-md));
+		--cover-description-letter-spacing-override: var(--mosaic-description-letter-spacing-override, var(--font-letterspacing-body-md)); */
+	}
+	
+	:where(.dynamic-mosaic .cover-container:first-of-type :global(.cover)) {
+		--cover-padding-block-top: 0;
+		--cover-padding-block-bottom: 20px;
+		--cover-padding-inline: 32px;
+		--cover-title-font-size-override: var(--mosaic-title-font-size-override, var(--font-size-display-md));
+		--cover-title-line-height-override: var(--mosaic-title-line-height-override, var(--font-lineheight-display-md));
+		--cover-title-letter-spacing-override: var(--mosaic-title-letter-spacing-override, var(--font-letterspacing-display-md));
+		--cover-details-font-size-override: var(--mosaic-details-font-size-override, var(--font-size-text-lg));
+		--cover-details-line-height-override: var(--mosaic-details-line-height-override, var(--font-lineheight-text-lg));
+		--cover-details-letter-spacing-override: var(--mosaic-details-letter-spacing-override, var(--font-letterspacing-text-lg));
+		/* --cover-description-font-size-override: var(--mosaic-description-font-size-override, var(--font-size-body-md));
+		--cover-description-line-height-override: var(--mosaic-description-line-height-override, var(--font-lineheight-body-md));
+		--cover-description-letter-spacing-override: var(--mosaic-description-letter-spacing-override, var(--font-letterspacing-body-md)); */
+	}
+}
