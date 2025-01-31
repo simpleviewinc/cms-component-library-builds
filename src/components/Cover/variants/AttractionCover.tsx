@@ -39,6 +39,7 @@ const AttractionCard = forwardRef<
 
 			{!!data.rating && (
 				<Rating
+					className={styles['cover-rating']}
 					rating={data.rating.rating}
 					colorVariant='white'
 					ratingLink={data.rating.link}

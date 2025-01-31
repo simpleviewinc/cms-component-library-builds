@@ -41,6 +41,7 @@ const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 
 				{!!data.rating && (
 					<Rating
+						className={styles['cover-rating']}
 						rating={data.rating.rating}
 						colorVariant='white'
 						tripAdvisorRatingImageUrl={data.rating.image}
