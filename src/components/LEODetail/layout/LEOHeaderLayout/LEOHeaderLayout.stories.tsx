@@ -3,7 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import LEOHeaderLayout, {
 	type LEOHeaderLayoutProps,
 } from './LEOHeaderLayout';
-import { Text } from '../../Text';
+import { Text } from '../../../Text';
 import {
 	mediaGallery,
 	accommodation,
@@ -13,10 +13,10 @@ import {
 	slide,
 	tour,
 	mediaGalleryTall,
-} from '../../../utils/test-data';
-import listingData from '../../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../../hooks';
-import Link from '../../Link';
+} from '../../../../utils/test-data';
+import listingData from '../../../../utils/test-data/LEO/ListingTestData';
+import { GenerateSourcesProps } from '../../../../hooks';
+import Link from '../../../Link';
 
 export default {
 	title: 'Widgets / LEO Header Layout',

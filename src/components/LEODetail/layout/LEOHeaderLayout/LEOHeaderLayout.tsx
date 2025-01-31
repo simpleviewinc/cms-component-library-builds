@@ -1,25 +1,25 @@
 import React, { useState, useEffect, forwardRef } from 'react';
-import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../types/shared';
-import { getClasses } from '../../../lib/componentLib';
+import ErrorBoundary from '../../../ErrorBoundary';
+import { SVComponentWithChildren } from '../../../../types/shared';
+import { getClasses } from '../../../../lib/componentLib';
 import LightboxMedia, {
 	LightboxMediaProps,
-} from '../../LightboxMedia/LightboxMedia';
-import LightboxButton from '../../LightboxButton';
-import Image, { ImageType } from '../../Image';
+} from '../../../LightboxMedia/LightboxMedia';
+import LightboxButton from '../../../LightboxButton';
+import Image, { ImageType } from '../../../Image';
 import FavoriteButton, {
 	FavoriteButtonProps,
-} from '../../FavoriteButton';
-import ShareButton, { ShareButtonProps } from '../../ShareButton';
-import ExpandButton from '../../ExpandButton';
-import { MediaType } from '../../../types/LEO/LEOSharedTypes';
+} from '../../../FavoriteButton';
+import ShareButton, { ShareButtonProps } from '../../../ShareButton';
+import ExpandButton from '../../../ExpandButton';
+import { MediaType } from '../../../../types/LEO/LEOSharedTypes';
 import {
 	GenerateSourcesProps,
 	useCloudinaryAsset,
-} from '../../../hooks';
-import { Text } from '../../Text';
+} from '../../../../hooks';
+import { Text } from '../../../Text';
 import styles from './LEOHeaderLayout.module.css';
-import { LightboxSliderProps } from '../../LightboxSlider';
+import { LightboxSliderProps } from '../../../LightboxSlider';
 
 export type LEOHeaderLayoutProps = {
 	/**
@@ -41,8 +41,8 @@ export type LEOHeaderLayoutProps = {
 	 * Sets the title.
 	 */
 	title: string;
+	favoritesData?: FavoriteButtonProps['favoritesData']
 } & SVComponentWithChildren &
-	FavoriteButtonProps &
 	ShareButtonProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -153,7 +153,7 @@ const LEOHeaderLayout = forwardRef<
 			>
 				<div className={styles['header-wrapper']}>
 					<div className={styles['cta-wrapper']}>
-						<FavoriteButton favoritesData={favoritesData} />
+						{favoritesData && <FavoriteButton favoritesData={favoritesData} />}
 						<ShareButton
 							colorVariant='dark'
 							popoverArgs={

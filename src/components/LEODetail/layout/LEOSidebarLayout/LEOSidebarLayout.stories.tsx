@@ -3,16 +3,16 @@ import { Meta, StoryFn } from '@storybook/react';
 import LEOSidebarLayout, {
 	type LEOSidebarLayoutProps,
 } from './LEOSidebarLayout';
-import listingData from '../../../utils/test-data/LEO/ListingTestData';
-import Icon from '../../Icon';
-import { Text } from '../../Text';
-import Rating from '../../Rating';
-import { WrapLink } from '../../Link';
-import SocialIcon from '../../SocialIcon';
-import { accommodation, socialMedia } from '../../../utils/test-data';
-import { SocialTypes } from '../../SocialIcon/SocialIcon';
-import Billboard from '../../Billboard';
-import { Accordion, AccordionTab } from '../../Accordion';
+import listingData from '../../../../utils/test-data/LEO/ListingTestData';
+import Icon from '../../../Icon';
+import { Text } from '../../../Text';
+import Rating from '../../../Rating';
+import { WrapLink } from '../../../Link';
+import SocialIcon from '../../../SocialIcon';
+import { accommodation, socialMedia } from '../../../../utils/test-data';
+import { SocialTypes } from '../../../SocialIcon/SocialIcon';
+import Billboard from '../../../Billboard';
+import { Accordion, AccordionTab } from '../../../Accordion';
 
 export default {
 	title: 'Widgets / LEO Sidebar Layout',
