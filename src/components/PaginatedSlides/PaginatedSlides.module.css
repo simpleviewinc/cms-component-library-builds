@@ -1,7 +1,21 @@
-:where(.paginated-slides) {}
+:where(.paginated-slides) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paginated-slides-pagination-gap, 1.25rem);
+  max-width: 100%;
+}
 
-:where(.paginated-slides .slides-cont) {}
+:where(.paginated-slides .slides-cont) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--paginated-slides-slides-gap, 0.75rem);
+  max-width: 100%;
+}
 
-:where(.paginated-slides .slides-cont .slide) {}
+:where(.paginated-slides .slides-cont .slide) {
+  max-width: 100%;
+}
 
-:where(.paginated-slides .pagination-cont) {}
+:where(.paginated-slides .pagination-cont) {
+  max-width: 100%;
+}

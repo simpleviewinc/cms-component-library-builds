@@ -29,6 +29,10 @@ export type PaginatedSlidesProps = {
 
 /**
  * The `PaginatedSlides` component renders children and pagination controls.
+ *
+ * CSS Variables:
+ * - `--paginated-slides-pagination-gap`: gap between the slides and pagination
+ * - `--paginated-slides-slides-gap`: gap between the slides
  */
 const PaginatedSlides = forwardRef<
 	HTMLDivElement,
