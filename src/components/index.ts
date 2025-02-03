@@ -88,6 +88,9 @@ export * from './DynamicDateMarquee';
 export { default as DynamicMarquee } from './DynamicMarquee';
 export * from './DynamicMarquee';
 
+export { default as DynamicMosaic } from './DynamicMosaic';
+export * from './DynamicMosaic';
+
 export { default as ExpandButton } from './ExpandButton';
 export * from './ExpandButton';
 
