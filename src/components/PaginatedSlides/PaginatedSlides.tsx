@@ -16,13 +16,17 @@ export type PaginatedSlidesProps = {
 	 */
 	onPageChange?: (targetPage: number) => void;
 	/**
-	 * Sets the `aria-label` attribute on the `Pagination` component
+	 * Sets the `aria-label` attribute on the `Pagination` component (See `Pagination` component for default value)
 	 */
 	paginationAriaLabel?: string;
 	/**
 	 * Override the default behavior of hiding `Pagination` if there is only one page
 	 */
 	alwaysShowPagination?: boolean;
+	/**
+	 * Sets the `aria-label` attribute on the `PaginatedSlides` component
+	 */
+	'aria-label'?: string;
 } & SVComponentWithChildren &
 	Omit<PaginationProps, 'aria-label' | 'handleClick'> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
@@ -33,6 +37,9 @@ export type PaginatedSlidesProps = {
  * CSS Variables:
  * - `--paginated-slides-pagination-gap`: gap between the slides and pagination
  * - `--paginated-slides-slides-gap`: gap between the slides
+ * - `--paginated-slides-max-width`: max width of the container
+ * - `--paginated-slides-max-slide-width`: max width of the slides
+ * - `--paginated-slides-max-pagination-width`: max width of the pagination controls
  */
 const PaginatedSlides = forwardRef<
 	HTMLDivElement,
@@ -55,12 +62,17 @@ const PaginatedSlides = forwardRef<
 		cssModules: [styles],
 	});
 
+	const ariaLabel = otherProps['aria-label'] || 'Paginated List';
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
+
 	return (
 		<ErrorBoundary name='PaginatedSlides'>
 			<section
 				ref={ref}
 				className={classes}
-				{...otherProps}
+				aria-label={ariaLabel}
+				{...sanitizedArgs}
 			>
 				<div className={`${styles['slides-cont']} slides-cont`}>
 					{Children.map(children, (child) => {

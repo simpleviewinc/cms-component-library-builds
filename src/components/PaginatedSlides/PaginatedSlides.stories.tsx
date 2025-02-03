@@ -84,4 +84,9 @@ Default.argTypes = {
 			type: false,
 		},
 	},
+	'aria-label': {
+		table: {
+			defaultValue: { summary: 'Paginated List' },
+		},
+	},
 };
