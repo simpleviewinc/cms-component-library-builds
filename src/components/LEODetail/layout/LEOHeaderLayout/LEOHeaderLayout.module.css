@@ -43,6 +43,7 @@
 	grid-column: 1;
 	grid-row: 1;
 	height: 100%;
+	aspect-ratio: var(--leo-header-asset-aspect-ratio);
 }
 
 :where(.leo-header-layout .image-wrapper .image picture),
@@ -118,6 +119,11 @@
 	:where(.leo-header-layout .image-wrapper) {
 		grid-row: 1;
 		grid-column: 1;
+	}
+
+	:where(.leo-header-layout .image) {
+		aspect-ratio: unset;
+		min-height: var(--leo-header-min-height-override, 300px);
 	}
 
 	:where(.leo-header-layout .image-wrapper .lightbox-expand-button) {
