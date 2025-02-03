@@ -1,37 +1,29 @@
-:where(.leo-detail-layout) {
-
-}
-
 :where(.leo-detail-layout :global(.accordion-tab)) {
-	--accordion-tab-background-color-override: transparent;
-	--accordion-tab-background-color-active-override: transparent;
-	--accordion-tab-background-color-hover-override: transparent;
-	--accordion-tab-border-bottom-override: 1px solid var(--gray-300);
-	--accordion-tab-border-radius-override: 0;
-	--accordion-tab-content-padding-override: 32px 0 20px;
+	--accordion-tab-background-color-override: var(--leo-detail-accordion-tab-background-color-override, transparent);
+	--accordion-tab-background-color-active-override: var(--leo-detail-accordion-tab-background-color-active-override, transparent);
+	--accordion-tab-background-color-hover-override: var(--leo-detail-accordion-tab-background-color-hover-override, transparent);
+	--accordion-tab-border-bottom-override: var(--leo-detail-accordion-tab-border-bottom-override, 1px solid var(--gray-300));
+	--accordion-tab-border-radius-override: var(--leo-detail-accordion-tab-border-radius-override, 0);
+	--accordion-tab-content-padding-override: var(--leo-detail-accordion-tab-content-padding-override, 32px 0 20px);
 	
-	--accordion-tab-padding-override: 20px 0;
+	--accordion-tab-padding-override: var(--leo-detail-accordion-tab-padding-override, 20px 0);
 }
 
 :where(.leo-detail-layout .content-wrapper) {
 	padding-inline: var(--leo-detail-content-padding-inline-override,
 			var(--page-margin));
-	padding-block: 40px 80px;
+	padding-block: var(--leo-detail-content-padding-block-override, 40px 80px);
 	max-width: var(--leo-detail-content-max-width-override,
 			var(--width-content-with-margin));
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
+	display: var(--leo-detail-content-display-override, flex);
+	flex-direction: var(--leo-detail-content-flex-direction-override, column);
+	gap: var(--leo-detail-content-gap-override, 24px);
 }
 
 @media (min-width: 37.5em) {
-	:where(.leo-detail-layout) {
-	}
-	
 	:where(.leo-detail-layout .content-wrapper) {
-		display: flex;
-		flex-direction: row-reverse;
-		gap: 40px;
+		flex-direction: var(--leo-detail-content-flex-direction-override, row-reverse);
+		gap: var(--leo-detail-content-gap-override, 40px);
 	}
 
 	:where(.leo-detail-layout .accordion-wrapper) {
@@ -40,11 +32,7 @@
 }
 
 @media (min-width: 62.5em) {
-	:where(.leo-detail-layout) {
-	
-	}
-
 	:where(.leo-detail-layout .content-wrapper) {
-		gap: 60px;
+		gap: var(--leo-detail-content-gap-override, 60px);
 	}
 }

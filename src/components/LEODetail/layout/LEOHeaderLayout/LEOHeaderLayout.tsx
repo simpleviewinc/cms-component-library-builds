@@ -18,8 +18,8 @@ import {
 	useCloudinaryAsset,
 } from '../../../../hooks';
 import { Text } from '../../../Text';
-import styles from './LEOHeaderLayout.module.css';
 import { LightboxSliderProps } from '../../../LightboxSlider';
+import styles from './LEOHeaderLayout.module.css';
 
 export type LEOHeaderLayoutProps = {
 	/**
@@ -41,7 +41,10 @@ export type LEOHeaderLayoutProps = {
 	 * Sets the title.
 	 */
 	title: string;
-	favoritesData?: FavoriteButtonProps['favoritesData']
+	/**
+	 * Sets favorite button information.
+	 */
+	favoritesData?: FavoriteButtonProps['favoritesData'];
 } & SVComponentWithChildren &
 	ShareButtonProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
@@ -71,6 +74,8 @@ const LEOHeaderLayout = forwardRef<
 		assetFormat,
 		title,
 		popoverArgs,
+		buttonIcon,
+		buttonText,
 		style,
 		children,
 		className = '',
@@ -87,14 +92,14 @@ const LEOHeaderLayout = forwardRef<
 	const [slideCount, setSlideCount] = useState<number | null>(null);
 
 	useEffect(() => {
-		if ((sliderMedia as LightboxSliderProps).items.length) {
+		if ((sliderMedia as LightboxSliderProps)?.items.length) {
 			setSlideCount(
 				(sliderMedia as LightboxSliderProps).items.length,
 			);
 			if (!asset) {
 				const sliderFirstAsset = (
 					sliderMedia as LightboxSliderProps
-				).items.find((item) => item.type === 'image');
+				)?.items.find((item) => item.type === 'image');
 				if (sliderFirstAsset) {
 					const defaultAsset = {
 						id: sliderFirstAsset._id,
@@ -127,7 +132,7 @@ const LEOHeaderLayout = forwardRef<
 				altText: asset.mediadesc,
 				loading: assetFormat.loading
 					? assetFormat.loading
-					: 'lazy',
+					: 'eager',
 				dimensions: assetFormat.dimensions
 					? assetFormat.dimensions
 					: 'auto',
@@ -167,6 +172,8 @@ const LEOHeaderLayout = forwardRef<
 									dismiss: 'auto',
 								}
 							}
+							buttonIcon={buttonIcon}
+							buttonText={buttonText}
 						/>
 					</div>
 					<div className={styles['content-wrapper']}>

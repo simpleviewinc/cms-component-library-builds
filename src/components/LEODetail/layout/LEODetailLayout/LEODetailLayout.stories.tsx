@@ -16,7 +16,6 @@ import {
 	socialMedia
 } from '../../../../utils/test-data';
 import listingData, { listingsCategoryMapping } from '../../../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../../../hooks';
 import Link, { WrapLink } from '../../../Link';
 import Icon from '../../../Icon';
 import { Text } from '../../../Text';
@@ -26,7 +25,7 @@ import Map, { MapProviders } from '../../../Map';
 import { SocialTypes } from '../../../SocialIcon/SocialIcon';
 
 export default {
-	title: 'Widgets / LEO Detail Layout',
+	title: 'Widgets  / LEO Detail / LEO Detail Layout',
 	component: LEODetailLayout,
 } as Meta<typeof LEODetailLayout>;
 
@@ -169,7 +168,6 @@ const sidebarChildrenEls = (
 	</div>
 );
 
-export const Default = Template.bind({});
 const sliderItems = [
 	slide,
 	accommodation,
@@ -190,27 +188,6 @@ const mappedSliderItems = sliderItems.map((item) => ({
 	credit: item.credit,
 }));
 
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 600,
-		aspect: 390 / 260,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 662 / 441,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 const mapContent = (
 	<div>
 		<Map
@@ -221,6 +198,7 @@ const mapContent = (
 	</div>
 );
 
+export const Default = Template.bind({});
 Default.args = {
 	headerChildren: headerChildrenEls,
 	sidebarChildren: sidebarChildrenEls,
@@ -233,7 +211,6 @@ Default.args = {
 	data: listingData[0],
 	title: listingData[0].title,
 	asset: listingData[0].media?.[0],
-	assetFormat,
 	defaultOpenAccordionTab: '1',
 	accordionTabs: [
 		{

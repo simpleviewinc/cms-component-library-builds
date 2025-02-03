@@ -37,12 +37,31 @@ export type LEODetailLayoutProps = {
 	accordionTabs?: (AccordionTabProps & {
 		children?: React.ReactNode;
 	})[];
+	/**
+	 * Sets the default open tab, if any, for the Accordion.
+	 */
 	defaultOpenAccordionTab: AccordionProps['defaultOpen'];
+	/**
+	 * Overrides the Share Button icon.
+	 */
+	shareButtonIcon?: LEOHeaderLayoutProps['buttonIcon'];
+	/**
+	 * Sets the Share Button text.
+	 */
+	shareButtonText?: LEOHeaderLayoutProps['buttonText'];
 } & SVComponentWithChildren &
 	Omit<LEOSidebarLayoutProps, 'children'> &
 	Omit<
 		LEOHeaderLayoutProps,
-		'children' | 'colorVariant' | 'variant' | 'title'
+		| 'children'
+		| 'colorVariant'
+		| 'variant'
+		| 'title'
+		| 'favoritesData'
+		| 'pageUrl'
+		| 'pageTitle'
+		| 'buttonIcon'
+		| 'buttonText'
 	> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -50,14 +69,20 @@ export type LEODetailLayoutProps = {
  * To be used in the LEO Detail component. This is the layout for the Detail content of a LEO detail page.
  *
  *  The following are some of the CSS variables can be utilized for easy conditional rendering to override default styles:
- * - `--leo-detail-min-height-override` overrides the minimum height of the LEO Detail.
- * - `--leo-detail-content-wrapper-margin-inline-override` overrides the inline padding of the LEO Detail content.
- * - `--leo-detail-content-wrapper-margin-block-override` overrides the block padding of the LEO Detail content.
-
- * - `--leo-detail-title-font-size-override` overrides the title font size.
- * - `--leo-detail-title-letter-spacing-override` overrides the title letter spacing.
- * - `--leo-detail-title-line-height-override` overrides the title line height.
- * - `--leo-detail-title-font-weight-override` overrides the title font weight.
+ * - `--leo-detail-content-display-override` overrides the display type of the LEO Detail.
+ * - `--leo-detail-content-max-width-override` overrides the max-width of the LEO Detail.
+ * - `--leo-detail-content-padding-inline-override` overrides the inline padding of the LEO Detail content.
+ * - `--leo-detail-content-padding-block-override` overrides the block padding of the LEO Detail content.
+ * - `--leo-detail-content-gap-override` overrides the content gap.
+ *
+ *
+ * - `--leo-detail-accordion-tab-background-color-override` overrides the background color of the Accordion tab in the LEO Detail
+ * - `--leo-detail-accordion-tab-background-color-active-override` overrides the active background color of the Accordion tab in the LEO Detail
+ * - `--leo-detail-accordion-tab-background-color-hover-override` overrides the hover state of the background color of the Accordion tab in the LEO Detail
+ * - `--leo-detail-accordion-tab-border-bottom-override` overrides the border bottom of the Accordion tab in the LEO Detail
+ * - `--leo-detail-accordion-tab-border-radius-override` overrides the border radius of the Accordion tab in the LEO Detail
+ * - `--leo-detail-accordion-tab-content-padding-override` overrides the content padding of the Accordion in the LEO Detail
+ * - `--leo-detail-accordion-tab-padding-override` overrides the tab padding of the Accordion in the LEO Detail
  */
 
 const LEODetailLayout = forwardRef<
@@ -68,24 +93,52 @@ const LEODetailLayout = forwardRef<
 		data,
 		sliderMedia,
 		leoType,
-		assetFormat,
+		assetFormat = {
+			defaultSize: {
+				width: 600,
+				aspect: 390 / 260,
+			},
+			sizes: [
+				{
+					minScreenWidth: '1000px',
+					width: 2160,
+					aspect: 332 / 230,
+				},
+				{
+					minScreenWidth: '600px',
+					width: 1024,
+					aspect: 662 / 441,
+				},
+			],
+			defaultFormat: 'jpg',
+			formats: ['avif', 'webp', 'jpg'],
+			gravity: { x: 1100, y: 600 },
+		},
 		popoverArgs,
 		headerChildren,
 		sidebarChildren,
 		accordionTabs,
 		defaultOpenAccordionTab,
+		shareButtonIcon,
+		shareButtonText,
 		className = '',
 		...otherProps
 	},
 	ref,
 ) {
 	const classes = getClasses({
-		classes: [
-			'leo-detail-layout',
-			...className.trim().split(' '),
-		],
+		classes: ['leo-detail-layout', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
+
+	let leoMedia = data.media?.[0];
+	if (!data.media && (data as OfferType)) {
+		leoMedia = {
+			mediaurl: (data as OfferType).mediaurl,
+			mediatype: (data as OfferType).mediatype,
+			mediaid: (data as OfferType).mediaid,
+		};
+	}
 
 	return (
 		<ErrorBoundary name='LEO Detail Layout'>
@@ -94,23 +147,27 @@ const LEODetailLayout = forwardRef<
 				className={classes}
 				{...otherProps}
 			>
-				<LEOHeaderLayout
-					sliderMedia={sliderMedia}
-					favoritesData={
-						data.recid
-							? {
-									id: data.recid,
-									type: leoType,
-							  }
-							: undefined
-					}
-					asset={data.media?.[0] || { mediaurl: data.absolute_primary_url }}
-					assetFormat={assetFormat}
-					title={data.title}
-					popoverArgs={popoverArgs}
-				>
-					{headerChildren}
-				</LEOHeaderLayout>
+				{leoMedia && (
+					<LEOHeaderLayout
+						sliderMedia={sliderMedia}
+						favoritesData={
+							data.recid
+								? {
+										id: data.recid,
+										type: leoType,
+									}
+								: undefined
+						}
+						asset={leoMedia}
+						assetFormat={assetFormat}
+						title={data.title}
+						popoverArgs={popoverArgs}
+						buttonIcon={shareButtonIcon}
+						buttonText={shareButtonText}
+					>
+						{headerChildren}
+					</LEOHeaderLayout>
+				)}
 				<div className={styles['content-wrapper']}>
 					<LEOSidebarLayout>
 						{sidebarChildren}
