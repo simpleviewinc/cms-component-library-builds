@@ -185,6 +185,7 @@ const LEODetailLayout = forwardRef<
 										key={tab.id}
 										id={tab.id}
 										label={tab.label}
+										heading={2}
 									>
 										{tab.children}
 									</AccordionTab>

@@ -7,6 +7,13 @@
 	--accordion-tab-content-padding-override: var(--leo-detail-accordion-tab-content-padding-override, 32px 0 20px);
 	
 	--accordion-tab-padding-override: var(--leo-detail-accordion-tab-padding-override, 20px 0);
+	--accordion-tab-title-gap-override: var(--leo-detail-accordion-tab-title-gap-override, 20px);
+	--accordion-tab-title-justify-content-override: var(--leo-detail-accordion-tab-title-justify-content-override, start);
+
+	--accordion-tab-font-weight-override: var(--leo-detail-accordion-tab-font-weight-override, var(--font-weight-semibold));
+	--accordion-tab-font-size-override: var(--leo-detail-accordion-tab-font-size-override, var(--font-size-display-xs));
+	--accordion-tab-font-line-height-override: var(--leo-detail-accordion-tab-font-line-height-override, var(--font-lineheight-display-xs));
+	--accordion-tab-font-letter-spacing-override: var(--leo-detail-accordion-tab-font-letter-spacing-override, var(--font-letterspacing-display-xs));
 }
 
 :where(.leo-detail-layout .content-wrapper) {
@@ -32,6 +39,15 @@
 }
 
 @media (min-width: 62.5em) {
+	:where(.leo-detail-layout :global(.accordion-tab)) {
+			--accordion-tab-content-padding-override: var(--leo-detail-accordion-tab-content-padding-override, 32px 20px 20px);
+			
+				--accordion-tab-padding-override: var(--leo-detail-accordion-tab-padding-override, 20px);
+		--accordion-tab-font-size-override: var(--leo-detail-accordion-tab-font-size-override, var(--font-size-display-sm));
+		--accordion-tab-font-line-height-override: var(--leo-detail-accordion-tab-font-line-height-override, var(--font-lineheight-display-sm));
+		--accordion-tab-font-letter-spacing-override: var(--leo-detail-accordion-tab-font-letter-spacing-override, var(--font-letterspacing-display-sm));
+	}
+
 	:where(.leo-detail-layout .content-wrapper) {
 		gap: var(--leo-detail-content-gap-override, 60px);
 	}

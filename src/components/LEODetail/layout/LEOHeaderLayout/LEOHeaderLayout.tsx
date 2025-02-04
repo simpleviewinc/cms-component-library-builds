@@ -180,6 +180,7 @@ const LEOHeaderLayout = forwardRef<
 						<Text
 							className={styles.title}
 							variant='displayXs'
+							as='h1'
 						>
 							{title}
 						</Text>
