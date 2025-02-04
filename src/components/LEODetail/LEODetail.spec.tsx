@@ -10,7 +10,6 @@ import LEODetail from './LEODetail';
 expect.extend(toHaveNoViolations);
 
 describe('LEO Detail', () => {
-
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEODetail

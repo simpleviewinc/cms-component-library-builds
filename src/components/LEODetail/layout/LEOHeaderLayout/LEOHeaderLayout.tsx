@@ -158,7 +158,11 @@ const LEOHeaderLayout = forwardRef<
 			>
 				<div className={styles['header-wrapper']}>
 					<div className={styles['cta-wrapper']}>
-						{favoritesData && <FavoriteButton favoritesData={favoritesData} />}
+						{favoritesData && (
+							<FavoriteButton
+								favoritesData={favoritesData}
+							/>
+						)}
 						<ShareButton
 							colorVariant='dark'
 							popoverArgs={

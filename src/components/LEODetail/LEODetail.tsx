@@ -21,7 +21,6 @@ export type LEODetailProps = {
 	 * An object with category IDs grouped into macro-categories.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
-
 } & SVComponentWithChildren &
 	Omit<LEODetailLayoutProps, 'leoType'> &
 	React.HTMLAttributes<HTMLElement>;
@@ -31,12 +30,7 @@ export type LEODetailProps = {
  */
 const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 	function LEODetail(
-		{
-			data,
-			listingsCategoryMap,
-			className = '',
-			...otherProps
-		},
+		{ data, listingsCategoryMap, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({

@@ -13,9 +13,11 @@ import {
 	slide,
 	tour,
 	mediaGalleryTall,
-	socialMedia
+	socialMedia,
 } from '../../../../utils/test-data';
-import listingData, { listingsCategoryMapping } from '../../../../utils/test-data/LEO/ListingTestData';
+import listingData, {
+	listingsCategoryMapping,
+} from '../../../../utils/test-data/LEO/ListingTestData';
 import Link, { WrapLink } from '../../../Link';
 import Icon from '../../../Icon';
 import { Text } from '../../../Text';

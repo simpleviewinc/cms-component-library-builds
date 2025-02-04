@@ -12,15 +12,11 @@ export default {
 	component: LEODetail,
 	parameters: {
 		layout: 'fullscreen',
-	}
+	},
 } as Meta<typeof LEODetail>;
 
 const Template: StoryFn<typeof LEODetail> = (args: LEODetailProps) => {
-	return (
-		<LEODetail
-			{...args}
-		/>
-	);
+	return <LEODetail {...args} />;
 };
 
 export const Attraction = Template.bind({});

@@ -22,7 +22,7 @@ const RestaurantDetail = forwardRef<
 			<LEODetailLayout
 				ref={ref}
 				className={classes}
-        leoType='restaurant'
+				leoType='restaurant'
 				{...otherProps}
 			/>
 		</ErrorBoundary>

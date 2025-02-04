@@ -96,7 +96,10 @@
 		var(--font-letterspacing-text-lg)
 	);
 	text-align: start;
-	color: var(--accordion-tab-color-override, var(--tab-button-text-color));
+	color: var(
+		--accordion-tab-color-override,
+		var(--tab-button-text-color)
+	);
 	border: var(--accordion-tab-border-override, none);
 	border-bottom: var(--accordion-tab-border-bottom-override, none);
 	border-radius: var(--accordion-tab-border-radius-override, 12px);
@@ -108,7 +111,10 @@
 :where(.accordion-tab .accordion-title) {
 	display: flex;
 	align-items: center;
-	justify-content: var(--accordion-tab-title-justify-content-override, space-between);
+	justify-content: var(
+		--accordion-tab-title-justify-content-override,
+		space-between
+	);
 	gap: var(--accordion-tab-title-gap-override, 16px);
 	font: inherit;
 	line-height: inherit;

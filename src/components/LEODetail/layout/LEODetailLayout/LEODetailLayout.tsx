@@ -8,7 +8,10 @@ import type { LEOSidebarLayoutProps } from '../LEOSidebarLayout/LEOSidebarLayout
 import LEOHeaderLayout from '../LEOHeaderLayout/LEOHeaderLayout';
 import type { LEOHeaderLayoutProps } from '../LEOHeaderLayout/LEOHeaderLayout';
 import { Accordion, AccordionTab } from '../../../Accordion';
-import type { AccordionProps, AccordionTabProps } from '../../../Accordion';
+import type {
+	AccordionProps,
+	AccordionTabProps,
+} from '../../../Accordion';
 import type { ListingType } from '../../../../types/LEO/ListingType';
 import type { EventType } from '../../../../types/LEO/EventType';
 import type { OfferType } from '../../../../types/LEO/OfferType';
@@ -156,7 +159,7 @@ const LEODetailLayout = forwardRef<
 								? {
 										id: data.recid,
 										type: leoType,
-									}
+								  }
 								: undefined
 						}
 						asset={leoMedia}
