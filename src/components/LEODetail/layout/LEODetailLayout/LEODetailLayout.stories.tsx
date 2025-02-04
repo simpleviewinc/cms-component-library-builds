@@ -210,7 +210,6 @@ Default.args = {
 	leoType: 'attraction',
 	data: listingData[0],
 	title: listingData[0].title,
-	asset: listingData[0].media?.[0],
 	defaultOpenAccordionTab: '1',
 	accordionTabs: [
 		{

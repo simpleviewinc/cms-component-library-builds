@@ -40,7 +40,7 @@ export type LEODetailLayoutProps = {
 	/**
 	 * Sets the default open tab, if any, for the Accordion.
 	 */
-	defaultOpenAccordionTab: AccordionProps['defaultOpen'];
+	defaultOpenAccordionTab?: AccordionProps['defaultOpen'];
 	/**
 	 * Overrides the Share Button icon.
 	 */
@@ -62,6 +62,7 @@ export type LEODetailLayoutProps = {
 		| 'pageTitle'
 		| 'buttonIcon'
 		| 'buttonText'
+		| 'asset'
 	> &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -118,7 +119,7 @@ const LEODetailLayout = forwardRef<
 		headerChildren,
 		sidebarChildren,
 		accordionTabs,
-		defaultOpenAccordionTab,
+		defaultOpenAccordionTab = 'none',
 		shareButtonIcon,
 		shareButtonText,
 		className = '',

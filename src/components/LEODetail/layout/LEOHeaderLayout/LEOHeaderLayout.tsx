@@ -29,7 +29,7 @@ export type LEOHeaderLayoutProps = {
 	/**
 	 * Sets the format of the asset.
 	 */
-	assetFormat: {
+	assetFormat?: {
 		loading?: 'lazy' | 'eager';
 		dimensions?: 'auto' | 'unset';
 	} & Omit<GenerateSourcesProps, 'asset'>;
@@ -150,7 +150,7 @@ const LEOHeaderLayout = forwardRef<
 				className={classes}
 				style={
 					{
-						'--leo-header-asset-aspect-ratio': `${assetFormat.defaultSize.aspect}`,
+						'--leo-header-asset-aspect-ratio': `${assetFormat?.defaultSize.aspect}`,
 						...style,
 					} as React.CSSProperties
 				}
