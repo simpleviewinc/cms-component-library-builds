@@ -173,6 +173,12 @@
 	text-shadow: var(--text-shadow-md);
 }
 
+:where(.cover .details .description) {
+	font-size: var(--cover-description-font-size-override, var(--font-size-body-xs));
+	line-height: var(--cover-description-line-height-override, var(--font-lineheight-body-xs));
+	letter-spacing: var(--cover-description-letter-spacing-override, var(--font-letterspacing-body-xs));
+}
+
 :where(.cover .details p),
 :where(.cover .details .description) {
 	text-shadow: var(--text-shadow-sm);

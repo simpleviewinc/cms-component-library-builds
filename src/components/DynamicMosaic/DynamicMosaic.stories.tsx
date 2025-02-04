@@ -40,12 +40,11 @@ Default.args = {
 	},
 	data: [
 		testData.slide,
-		testData.restaurant,
-		testData.attraction,
-		testData.offer,
-		testData.accommodation,
-		testData.blog,
-		testData.event,
+		testData.mediaGallery,
+		testData.slide,
+		testData.slide,
+		testData.slide,
+		testData.slide,
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 };
