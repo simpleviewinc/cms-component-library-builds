@@ -96,7 +96,6 @@
 			--leo-detail-accordion-tab-content-padding-override,
 			32px 20px 20px
 		);
-
 		--accordion-tab-padding-override: var(
 			--leo-detail-accordion-tab-padding-override,
 			20px
