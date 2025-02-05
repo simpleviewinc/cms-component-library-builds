@@ -84,7 +84,9 @@ const DynamicMosaic = forwardRef<HTMLDivElement, DynamicMosaicProps>(
 		const classes = getClasses({
 			classes: [
 				'dynamic-mosaic',
-				sanitizedArr.length === 3 ? 'three-slides' : 'four-slides',
+				sanitizedArr.length === 3
+					? 'three-slides'
+					: 'four-slides',
 				fullwidth ? 'full-width' : 'contained-width',
 				...className.trim().split(' '),
 			],
@@ -137,14 +139,25 @@ const DynamicMosaic = forwardRef<HTMLDivElement, DynamicMosaicProps>(
 						}
 					>
 						{sanitizedArr.map((datum) => (
-							<div key={datum.recid} className={styles['cover-container']}>
+							<div
+								key={datum.recid}
+								className={styles['cover-container']}
+							>
 								<Cover
 									className={styles['slide-primary']}
 									heading={slideHeading}
 									listingsCategoryMap={
 										listingsCategoryMap
 									}
-									data={hideDescription ? { ...datum, description: undefined } : datum}
+									data={
+										hideDescription
+											? {
+													...datum,
+													description:
+														undefined,
+											  }
+											: datum
+									}
 								/>
 							</div>
 						))}
