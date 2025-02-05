@@ -60,7 +60,10 @@
 	justify-self: end;
 	align-self: end;
 	margin: var(--leo-header-expand-button-margin-override, 24px);
-	--block-padding: var(--leo-header-expand-button-block-padding-override, 9px);
+	--block-padding: var(
+		--leo-header-expand-button-block-padding-override,
+		9px
+	);
 	--icon-gap: var(--leo-header-expand-button-gap-override, 0.5rem);
 }
 
