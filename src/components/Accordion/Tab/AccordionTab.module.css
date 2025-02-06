@@ -55,6 +55,10 @@
 		--accordion-tab-content-padding-override,
 		16px 20px 32px
 	);
+	--tab-content-font-weight: var(
+		--accordion-tab-content-font-weight-override,
+		var(--font-weight-regular)
+	);
 	--tab-transition: var(
 		--accordion-tab-transition-override,
 		0.3s ease
@@ -163,6 +167,7 @@
 		--accordion-tab-content-letter-spacing-override,
 		var(--font-letterspacing-body-md)
 	);
+	font-weight: var(--tab-content-font-weight);
 }
 
 :where(.accordion-tab.open .accordion-trigger) {
