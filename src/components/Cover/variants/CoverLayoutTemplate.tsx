@@ -143,7 +143,7 @@ const CoverLayoutTemplate = forwardRef<
 						className={styles['cover-title']}
 						id={`${data._id}_title`}
 						as={`h${heading}`}
-						variant='textLg'
+						variant='textMd'
 						weight='semibold'
 					>
 						{data.title}

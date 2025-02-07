@@ -41,6 +41,7 @@ const RestaurantCover = forwardRef<
 			)}
 			{!!data.rating && (
 				<Rating
+					className={styles['cover-rating']}
 					rating={data.rating.rating}
 					colorVariant='white'
 					tripAdvisorRatingImageUrl={data.rating.image}
