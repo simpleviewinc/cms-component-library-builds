@@ -15,6 +15,12 @@ export type LightboxButtonProps = {
 		React.SetStateAction<boolean | boolean[]>
 	>;
 	/**
+	 * If using a button component within the Lightbox button, pass the component to avoid dom errors.
+	 */
+	customButton?: React.ReactElement<
+		React.ButtonHTMLAttributes<HTMLButtonElement>
+	>;
+	/**
 	 * An optional aria-label override.
 	 */
 	'aria-label'?: string;
@@ -28,7 +34,14 @@ const LightboxButton = forwardRef<
 	HTMLButtonElement,
 	LightboxButtonProps
 >(function LightboxButton(
-	{ isOpen, setIsOpen, className = '', children, ...args },
+	{
+		isOpen,
+		setIsOpen,
+		customButton,
+		className = '',
+		children,
+		...args
+	},
 	ref,
 ) {
 	const ariaLabel = args?.['aria-label'] || 'Open Lightbox Popup';
@@ -62,27 +75,34 @@ const LightboxButton = forwardRef<
 		handlePopup(event, usedKeyboard);
 	}
 
-	return (
-		<button
-			ref={ref}
-			className={classes}
-			{...sanitizedArgs}
-			aria-label={ariaLabel}
-			onClickCapture={(event) => handlePopup(event)}
-			tabIndex={0}
-			onKeyDown={(event) => {
-				if (
-					event.key === 'Enter' ||
-					event.key === 'Space' ||
-					event.code === 'Enter' ||
-					event.code === 'Space'
-				) {
-					handlePopupWithKeyboard(event);
-				}
-			}}
-		>
-			{children}
-		</button>
+	const buttonProps = {
+		ref,
+		className: classes,
+		...sanitizedArgs,
+		'aria-label': ariaLabel,
+		onClickCapture: (event: React.SyntheticEvent) =>
+			handlePopup(event),
+		tabIndex: 0,
+		onKeyDown: (event: React.KeyboardEvent) => {
+			if (
+				event.key === 'Enter' ||
+				event.key === 'Space' ||
+				event.code === 'Enter' ||
+				event.code === 'Space'
+			) {
+				handlePopupWithKeyboard(event);
+			}
+		},
+	};
+
+	return customButton ? (
+		React.cloneElement(
+			customButton,
+			buttonProps,
+			...React.Children.toArray(children),
+		)
+	) : (
+		<button {...buttonProps}>{children}</button>
 	);
 });
 
