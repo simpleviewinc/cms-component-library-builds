@@ -19,13 +19,6 @@ Classic.args = {
 	variant: 'classic',
 	photoCredit: testData.slide.credit,
 };
-Classic.argTypes = {
-	hideDescription: {
-		table: {
-			disable: true,
-		},
-	},
-};
 
 export const Slim = Template.bind({});
 Slim.args = {
@@ -87,11 +80,6 @@ Carousel.args = {
 	photoCredit: testData.slide.credit,
 };
 Carousel.argTypes = {
-	hideDescription: {
-		table: {
-			disable: true,
-		},
-	},
 	photoCredit: {
 		table: {
 			disable: true,
@@ -151,11 +139,6 @@ Sponsored.args = {
 	photoCredit: testData.slide.credit,
 };
 Sponsored.argTypes = {
-	hideDescription: {
-		table: {
-			disable: true,
-		},
-	},
 	hideButtonLink: {
 		table: {
 			disable: true,
