@@ -95,8 +95,8 @@ const slidesPerViewMap = {
 	iconTile: [5, 4, 3],
 	postcard: [2, 1, 1],
 	imageTidbit: [2, 1, 1],
-	iconTidbit: [2, 2, 1],
-	dateTidbit: [3, 2, 1],
+	iconTidbit: [2, 1, 1],
+	dateTidbit: [2, 1, 1],
 };
 const spaceBetweenMap = {
 	card: [8, 8, 0],

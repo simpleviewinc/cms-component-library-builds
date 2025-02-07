@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
-import LightboxButton from './LightboxButton';
+import LightboxButton, { LightboxButtonProps } from './LightboxButton';
 import Lightbox from '../Lightbox';
 import Image from '../Image';
+import ExpandButton from '../ExpandButton';
 import { mediaGallery } from '../../utils/test-data';
-import { SVComponentWithChildren } from '../../types/shared';
 
-const Demo = ({ children }: SVComponentWithChildren) => {
+const Demo = ({
+	children,
+	customButton,
+}: Omit<LightboxButtonProps, 'isOpen' | 'setIsOpen'>) => {
 	const [isOpen, setIsOpen] = useState<boolean | boolean[]>(false);
 
 	return (
@@ -22,6 +25,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 				<LightboxButton
 					isOpen={isOpen}
 					setIsOpen={setIsOpen}
+					customButton={customButton}
 				>
 					{children}
 				</LightboxButton>
@@ -72,4 +76,10 @@ ImageAsButton.argTypes = {
 export const TextAsButton = Template.bind({});
 TextAsButton.args = {
 	children: <h5>Click the text to open popup.</h5>,
+};
+
+export const ButtonWithinButton = Template.bind({});
+ButtonWithinButton.args = {
+	customButton: <ExpandButton icon={{ name: 'image' }} />,
+	children: '(5)',
 };

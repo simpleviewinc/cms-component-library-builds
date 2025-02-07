@@ -88,6 +88,9 @@ export * from './DynamicDateMarquee';
 export { default as DynamicMarquee } from './DynamicMarquee';
 export * from './DynamicMarquee';
 
+export { default as DynamicMosaic } from './DynamicMosaic';
+export * from './DynamicMosaic';
+
 export { default as ExpandButton } from './ExpandButton';
 export * from './ExpandButton';
 
@@ -135,6 +138,9 @@ export * from './LEOFilters';
 
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
+
+export { default as LEODetail } from './LEODetail';
+export * from './LEODetail';
 
 export { default as LEOModule } from './LEOModule';
 export * from './LEOModule';
@@ -199,6 +205,9 @@ export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 
 export * from './Panel';
+
+export { default as PaginatedSlides } from './PaginatedSlides';
+export * from './PaginatedSlides';
 
 export { default as PhotoCredit } from './PhotoCredit';
 export * from './PhotoCredit';

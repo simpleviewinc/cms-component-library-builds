@@ -24,6 +24,7 @@ const CarouselBillboard = forwardRef<
 		hideButtonLink = false,
 		buttonText = 'Learn More',
 		hideSubtitle = false,
+		hideDescription = false,
 		className = '',
 		...otherProps
 	},
@@ -129,6 +130,7 @@ const CarouselBillboard = forwardRef<
 								hideButtonLink={hideButtonLink}
 								buttonText={item.ctaLabel || buttonText}
 								hideSubtitle={hideSubtitle}
+								hideDescription={hideDescription}
 								variant='carousel'
 							/>
 						</SwiperSlide>

@@ -17,6 +17,7 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 			hideButtonLink = false,
 			buttonText = 'Learn More',
 			hideSubtitle = false,
+			hideDescription = false,
 			className = '',
 			...otherProps
 		},
@@ -47,6 +48,7 @@ const ClassicBillboard = forwardRef<HTMLElement, ClassicBillboardProps>(
 					hideButtonLink={hideButtonLink}
 					buttonText={buttonText}
 					hideSubtitle={hideSubtitle}
+					hideDescription={hideDescription}
 				/>
 			</BillboardLayoutTemplate>
 		);
