@@ -1,25 +1,25 @@
 import React, { useState, useEffect, forwardRef } from 'react';
-import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../types/shared';
-import { getClasses } from '../../../lib/componentLib';
+import ErrorBoundary from '../../../ErrorBoundary';
+import { SVComponentWithChildren } from '../../../../types/shared';
+import { getClasses } from '../../../../lib/componentLib';
 import LightboxMedia, {
 	LightboxMediaProps,
-} from '../../LightboxMedia/LightboxMedia';
-import LightboxButton from '../../LightboxButton';
-import Image, { ImageType } from '../../Image';
+} from '../../../LightboxMedia/LightboxMedia';
+import LightboxButton from '../../../LightboxButton';
+import Image, { ImageType } from '../../../Image';
 import FavoriteButton, {
 	FavoriteButtonProps,
-} from '../../FavoriteButton';
-import ShareButton, { ShareButtonProps } from '../../ShareButton';
-import ExpandButton from '../../ExpandButton';
-import { MediaType } from '../../../types/LEO/LEOSharedTypes';
+} from '../../../FavoriteButton';
+import ShareButton, { ShareButtonProps } from '../../../ShareButton';
+import ExpandButton from '../../../ExpandButton';
+import { MediaType } from '../../../../types/LEO/LEOSharedTypes';
 import {
 	GenerateSourcesProps,
 	useCloudinaryAsset,
-} from '../../../hooks';
-import { Text } from '../../Text';
+} from '../../../../hooks';
+import { Text } from '../../../Text';
+import { LightboxSliderProps } from '../../../LightboxSlider';
 import styles from './LEOHeaderLayout.module.css';
-import { LightboxSliderProps } from '../../LightboxSlider';
 
 export type LEOHeaderLayoutProps = {
 	/**
@@ -29,7 +29,7 @@ export type LEOHeaderLayoutProps = {
 	/**
 	 * Sets the format of the asset.
 	 */
-	assetFormat: {
+	assetFormat?: {
 		loading?: 'lazy' | 'eager';
 		dimensions?: 'auto' | 'unset';
 	} & Omit<GenerateSourcesProps, 'asset'>;
@@ -41,8 +41,11 @@ export type LEOHeaderLayoutProps = {
 	 * Sets the title.
 	 */
 	title: string;
+	/**
+	 * Sets favorite button information.
+	 */
+	favoritesData?: FavoriteButtonProps['favoritesData'];
 } & SVComponentWithChildren &
-	FavoriteButtonProps &
 	ShareButtonProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -71,6 +74,8 @@ const LEOHeaderLayout = forwardRef<
 		assetFormat,
 		title,
 		popoverArgs,
+		buttonIcon,
+		buttonText,
 		style,
 		children,
 		className = '',
@@ -87,14 +92,14 @@ const LEOHeaderLayout = forwardRef<
 	const [slideCount, setSlideCount] = useState<number | null>(null);
 
 	useEffect(() => {
-		if ((sliderMedia as LightboxSliderProps).items.length) {
+		if ((sliderMedia as LightboxSliderProps)?.items.length) {
 			setSlideCount(
 				(sliderMedia as LightboxSliderProps).items.length,
 			);
 			if (!asset) {
 				const sliderFirstAsset = (
 					sliderMedia as LightboxSliderProps
-				).items.find((item) => item.type === 'image');
+				)?.items.find((item) => item.type === 'image');
 				if (sliderFirstAsset) {
 					const defaultAsset = {
 						id: sliderFirstAsset._id,
@@ -127,7 +132,7 @@ const LEOHeaderLayout = forwardRef<
 				altText: asset.mediadesc,
 				loading: assetFormat.loading
 					? assetFormat.loading
-					: 'lazy',
+					: 'eager',
 				dimensions: assetFormat.dimensions
 					? assetFormat.dimensions
 					: 'auto',
@@ -145,7 +150,7 @@ const LEOHeaderLayout = forwardRef<
 				className={classes}
 				style={
 					{
-						'--leo-header-asset-aspect-ratio': `${assetFormat.defaultSize.aspect}`,
+						'--leo-header-asset-aspect-ratio': `${assetFormat?.defaultSize.aspect}`,
 						...style,
 					} as React.CSSProperties
 				}
@@ -153,7 +158,11 @@ const LEOHeaderLayout = forwardRef<
 			>
 				<div className={styles['header-wrapper']}>
 					<div className={styles['cta-wrapper']}>
-						<FavoriteButton favoritesData={favoritesData} />
+						{favoritesData && (
+							<FavoriteButton
+								favoritesData={favoritesData}
+							/>
+						)}
 						<ShareButton
 							colorVariant='dark'
 							popoverArgs={
@@ -167,12 +176,15 @@ const LEOHeaderLayout = forwardRef<
 									dismiss: 'auto',
 								}
 							}
+							buttonIcon={buttonIcon}
+							buttonText={buttonText}
 						/>
 					</div>
 					<div className={styles['content-wrapper']}>
 						<Text
 							className={styles.title}
 							variant='displayXs'
+							as='h1'
 						>
 							{title}
 						</Text>

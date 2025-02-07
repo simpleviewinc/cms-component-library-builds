@@ -136,6 +136,9 @@ export * from './LEOFilters';
 export { default as FilterOverlay } from './FilterOverlay';
 export * from './FilterOverlay';
 
+export { default as LEODetail } from './LEODetail';
+export * from './LEODetail';
+
 export { default as LEOModule } from './LEOModule';
 export * from './LEOModule';
 

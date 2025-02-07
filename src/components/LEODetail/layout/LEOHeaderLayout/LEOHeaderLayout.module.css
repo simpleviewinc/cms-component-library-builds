@@ -43,6 +43,7 @@
 	grid-column: 1;
 	grid-row: 1;
 	height: 100%;
+	aspect-ratio: var(--leo-header-asset-aspect-ratio);
 }
 
 :where(.leo-header-layout .image-wrapper .image picture),
@@ -58,7 +59,12 @@
 	grid-row: 1;
 	justify-self: end;
 	align-self: end;
-	margin: var(--leo-header-expand-button-padding-override, 24px);
+	margin: var(--leo-header-expand-button-margin-override, 24px);
+	--block-padding: var(
+		--leo-header-expand-button-block-padding-override,
+		9px
+	);
+	--icon-gap: var(--leo-header-expand-button-gap-override, 0.5rem);
 }
 
 :where(.leo-header-layout .cta-wrapper) {
@@ -120,8 +126,13 @@
 		grid-column: 1;
 	}
 
+	:where(.leo-header-layout .image) {
+		aspect-ratio: unset;
+		min-height: var(--leo-header-min-height-override, 300px);
+	}
+
 	:where(.leo-header-layout .image-wrapper .lightbox-expand-button) {
-		margin: var(--leo-header-expand-button-padding-override, 20px);
+		margin: var(--leo-header-expand-button-margin-override, 20px);
 	}
 
 	:where(.leo-header-layout .cta-wrapper) {
