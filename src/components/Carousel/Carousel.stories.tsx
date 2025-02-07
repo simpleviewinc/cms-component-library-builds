@@ -158,7 +158,7 @@ DateTidbitCarousel.args = {
 		data[5],
 		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
 		data[3],
-		data[2],
+		{ date: '2025-01-23T00:00:00-17:00', ...data[2] },
 	],
 	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'dateTidbit',
