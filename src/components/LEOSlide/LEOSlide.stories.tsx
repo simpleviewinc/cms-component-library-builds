@@ -22,7 +22,7 @@ export default {
 			description:
 				'For Storybook testing only and is not a part of the Icon Tile compponent. Sets the max-width (px) of the parent container.',
 		},
-	}
+	},
 } as Meta<typeof LEOSlide>;
 
 type LEOSlideStoryArgs = LEOSlideProps & {
@@ -138,9 +138,16 @@ Offer.args = {
 // 	imageAspectRatio: [332, 225],
 // };
 
-const MapTemplate: StoryFn<LEOSlideStoryArgs> = (args: LEOSlideStoryArgs) => {
+const MapTemplate: StoryFn<LEOSlideStoryArgs> = (
+	args: LEOSlideStoryArgs,
+) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { width, pageLayoutType, onMapButtonClickHandler, ...restArgs } = {
+	const {
+		width,
+		pageLayoutType,
+		onMapButtonClickHandler,
+		...restArgs
+	} = {
 		...args,
 	};
 	const [slideId, setSlideId] = useState<string>('');
