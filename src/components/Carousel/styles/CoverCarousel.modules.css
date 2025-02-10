@@ -1,15 +1,15 @@
 :where(.carousel.cover) {
-  --cover-min-height-override: 200px;
+	--cover-min-height-override: 200px;
 }
 
 :where(.carousel.cover :global(.swiper-slide)) {
-  container-type: var(--container-type-override, inline-size);
-  container-name: var(--carousel-name-override, var(--carousel-name));
-  height: auto !important;
+	container-type: var(--container-type-override, inline-size);
+	container-name: var(--carousel-name-override, var(--carousel-name));
+	height: auto !important;
 }
 
 @container (min-width: 62.5em) {
-  :where(.carousel.cover) {
-    --cover-min-height-override: 250px;
-  }
+	:where(.carousel.cover) {
+		--cover-min-height-override: 250px;
+	}
 }
