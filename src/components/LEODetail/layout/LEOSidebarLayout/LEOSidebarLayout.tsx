@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
-import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../types/shared';
-import { getClasses } from '../../../lib/componentLib';
+import ErrorBoundary from '../../../ErrorBoundary';
+import { SVComponentWithChildren } from '../../../../types/shared';
+import { getClasses } from '../../../../lib/componentLib';
 import styles from './LEOSidebarLayout.module.css';
 
 export type LEOSidebarLayoutProps = SVComponentWithChildren &

@@ -52,8 +52,12 @@
 
 	--tab-padding: var(--accordion-tab-padding-override, 20px);
 	--tab-content-padding: var(
-		--accordion-tab-contnet-padding-override,
+		--accordion-tab-content-padding-override,
 		16px 20px 32px
+	);
+	--tab-content-font-weight: var(
+		--accordion-tab-content-font-weight-override,
+		var(--font-weight-regular)
 	);
 	--tab-transition: var(
 		--accordion-tab-transition-override,
@@ -96,8 +100,12 @@
 		var(--font-letterspacing-text-lg)
 	);
 	text-align: start;
-	color: var(--tab-button-text-color);
+	color: var(
+		--accordion-tab-color-override,
+		var(--tab-button-text-color)
+	);
 	border: var(--accordion-tab-border-override, none);
+	border-bottom: var(--accordion-tab-border-bottom-override, none);
 	border-radius: var(--accordion-tab-border-radius-override, 12px);
 	background-color: var(--tab-button-background-color);
 	transition: background-color var(--tab-transition),
@@ -107,8 +115,11 @@
 :where(.accordion-tab .accordion-title) {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
+	justify-content: var(
+		--accordion-tab-title-justify-content-override,
+		space-between
+	);
+	gap: var(--accordion-tab-title-gap-override, 16px);
 	font: inherit;
 	line-height: inherit;
 	color: inherit;
@@ -156,6 +167,7 @@
 		--accordion-tab-content-letter-spacing-override,
 		var(--font-letterspacing-body-md)
 	);
+	font-weight: var(--tab-content-font-weight);
 }
 
 :where(.accordion-tab.open .accordion-trigger) {

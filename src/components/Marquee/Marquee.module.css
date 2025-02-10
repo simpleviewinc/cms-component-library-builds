@@ -579,7 +579,7 @@
 	min-height: 225px;
 }
 
-:where(.mosaic2 > *:nth-child(3n - 2)) {
+:where(.mosaic2 > *:nth-child(4n - 3)) {
 	height: 100%;
 	min-height: 350px;
 }

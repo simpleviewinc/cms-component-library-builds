@@ -118,6 +118,7 @@ export type ClassicBillboardProps = {
 	hideButtonLink?: boolean;
 	buttonText?: string;
 	hideSubtitle?: boolean;
+	hideDescription?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -147,6 +148,7 @@ export type CarouselBillboardProps = {
 	hideButtonLink?: boolean;
 	buttonText?: string;
 	hideSubtitle?: boolean;
+	hideDescription?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -164,6 +166,7 @@ export type VideoBillboardProps = {
 	hideButtonLink?: boolean;
 	buttonText?: string;
 	hideSubtitle?: boolean;
+	hideDescription?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
