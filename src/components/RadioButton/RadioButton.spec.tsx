@@ -50,7 +50,7 @@ describe('RadioButton', () => {
 						hint={hint}
 						name={name}
 						value={name}
-						variant={size}
+						sizeVariant={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -62,6 +62,22 @@ describe('RadioButton', () => {
 			const radio = screen.getByTestId(size).parentElement;
 			expect(radio?.parentElement).toHaveClass(size);
 		});
+	});
+
+	it('should apply the button as a radio button', () => {
+		render(
+			<RadioButton
+				label={label}
+				hint={hint}
+				name={name}
+				value={name}
+				variant='button'
+				data-testid='button'
+				key='button'
+			/>
+		);
+			const radio = screen.getByTestId('button').parentElement;
+			expect(radio?.parentElement).toHaveClass('button');
 	});
 
 	it('should apply the disabled prop', () => {

@@ -3,6 +3,8 @@ import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './RadioButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import Button, { ButtonProps } from '../Button';
+import buttonStyles from "../Button/Button.module.css";
 
 export type RadioButtonProps = {
 	/**
@@ -10,13 +12,29 @@ export type RadioButtonProps = {
 	 */
 	label: string;
 	/**
-	 * Sets the size of the toggle.
+	 * Sets the look of the radio button.
 	 */
-	variant?: 'sm' | 'lg';
+	variant?: 'default' | 'button';
 	/**
-	 * Sets the label body text.
+	 * Sets the size of the radio button. The medium size is only viable with the `button` variant and will default to 'sm' if selected with the `default` variant.
+	 */
+	sizeVariant?: 'sm' | 'md' | 'lg';
+	/**
+	 * Sets the label body text. This will not show when the variant is `button`.
 	 */
 	hint?: string;
+	/**
+	 * Sets the look of the button uses as the radio button.
+	 */
+	buttonVariant?: ButtonProps['variant'];
+	/**
+	 * Sets a Font Awesome icon to be used as the start icon for the button uses as the radio button.
+	 */
+	buttonStartIcon?: ButtonProps['startIcon'];
+	/**
+	 * Sets a Font Awesome icon to be used as the end icon for the button uses as the radio button.
+	 */
+	buttonEndIcon?: ButtonProps['endIcon'];
 } & SVComponent &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
@@ -27,7 +45,11 @@ export type RadioButtonProps = {
 const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 	function RadioButton(
 		{
-			variant = 'sm',
+			sizeVariant = 'sm',
+			variant = 'default',
+			buttonVariant = 'secondaryGray',
+			buttonStartIcon,
+			buttonEndIcon,
 			id,
 			name,
 			label,
@@ -41,7 +63,12 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['radio', variant, ...className.trim().split(' ')],
+			classes: [
+				'radio',
+				(variant === 'default' && sizeVariant === 'md') ? 'sm' : sizeVariant,
+				variant,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -62,6 +89,12 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 				);
 			}
 		}
+
+		const buttonSizes: Record<string, 'small' | 'medium' | 'large'> = {
+			sm: 'small',
+			md: 'medium',
+			lg: 'large'
+		};
 
 		return (
 			<ErrorBoundary name='Radio Button'>
@@ -94,9 +127,29 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 							htmlFor={radioId}
 							id={`${radioId}-label`}
 						>
-							{label}
+							{variant === 'default' ? (
+								label
+							) : (
+								<Button
+									className={`${
+										styles['label-as-button']
+									} ${
+										checked
+											? buttonStyles.active
+											: ''
+									}`}
+									as='span'
+									variant={buttonVariant}
+									size={buttonSizes[sizeVariant]}
+									startIcon={buttonStartIcon}
+									endIcon={buttonEndIcon}
+									disabled={disabled}
+								>
+									{label}
+								</Button>
+							)}
 						</label>
-						{hint && (
+						{variant === 'default' && hint && (
 							<span
 								className={styles['hint-text']}
 								id={`${radioId}-hinttext`}
