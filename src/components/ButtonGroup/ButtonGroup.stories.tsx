@@ -36,7 +36,6 @@ Default.args = {
 		<>
 			<Button
 				key='Button1'
-				buttonType='button'
 				label='This is a label'
 				size='large'
 				startIcon={{
@@ -51,7 +50,6 @@ Default.args = {
 			</Button>
 			<Button
 				key='Button2'
-				buttonType='button'
 				label='This is a label'
 				size='large'
 				startIcon={{

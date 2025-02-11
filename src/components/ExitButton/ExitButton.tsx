@@ -11,7 +11,6 @@ export type ExitButtonProps = Omit<
 	| 'startIcon'
 	| 'endIcon'
 	| 'children'
-	| 'buttonType'
 > & {
 	/**
 	 * The icon to be displayed on the button, should be an object with required `name`
@@ -51,7 +50,6 @@ const ExitButton = forwardRef<HTMLButtonElement, ExitButtonProps>(
 				size='large'
 				className={classes}
 				label={label}
-				buttonType='button'
 				startIcon={{
 					name: icon?.name ?? 'xmark',
 					appearance: icon?.appearance ?? 'solid',
