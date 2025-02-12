@@ -145,9 +145,9 @@
 }
 
 :where(.radio.button:has(.radio-root[data-state='off']:focus-visible) .label-as-button) {
-	outline: var(--ring-gray) !important;
+	outline: var(--radio-button-focus-outline-inactive-override, var(--ring-gray)) !important;
 }
 
 :where(.radio.button:has(.radio-root[data-state='on']:focus-visible) .label-as-button) {
-	outline: var(--ring-brand) !important;
+	outline: var(--radio-button-focus-outline-active-override, var(--ring-brand)) !important;
 }
