@@ -1,6 +1,6 @@
 :where(.rating) {
 	position: relative;
-	z-index: 2;
+	z-index: var(--rating-z-index-override, 2);
 	display: inline-flex;
 	gap: var(--space-1);
 	align-items: center;
