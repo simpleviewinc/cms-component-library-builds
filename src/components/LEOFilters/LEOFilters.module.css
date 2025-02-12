@@ -14,7 +14,7 @@
 }
 
 :where(.leo-filters fieldset),
-:where(.leo-filters) :global(.radio-group) {
+:where(.leo-filters) :global(.radio-group.default) {
 	border: none;
 	border-radius: 0;
 	padding: 0;
@@ -26,7 +26,7 @@
 
 @container (min-width: 37.5em) {
 	:where(.leo-filters fieldset),
-	:where(.leo-filters) :global(.radio-group) {
+	:where(.leo-filters) :global(.radio-group.default) {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
 		column-gap: var(--space-5);

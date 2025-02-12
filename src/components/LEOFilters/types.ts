@@ -2,6 +2,7 @@ import { CheckboxProps } from '../Checkbox';
 import { DatePickerProps } from '../DatePicker';
 import { DropdownInputProps } from '../DropdownInput';
 import { InputToggleProps } from '../InputToggle';
+import { RadioButtonProps } from '../RadioButton';
 import { RadioGroupProps } from '../RadioGroup';
 import type { SearchInputProps } from '../SearchInput';
 import { SliderInputProps } from '../SliderInput';
@@ -113,6 +114,8 @@ export type LEOFilterRadio = LEOFilterBase<
 	'radio',
 	{
 		variant?: RadioGroupProps['variant'];
+		sizeVariant?: RadioGroupProps['sizeVariant'];
+		buttonVariant?: RadioGroupProps['buttonVariant'];
 		groupName: RadioGroupProps['groupName'];
 	},
 	{
@@ -120,6 +123,9 @@ export type LEOFilterRadio = LEOFilterBase<
 		name: string;
 		hint?: string;
 		value?: boolean;
+		disabled?: boolean;
+		buttonStartIcon?: RadioButtonProps['buttonStartIcon']
+		buttonEndIcon?: RadioButtonProps['buttonEndIcon']
 	}[]
 >;
 
