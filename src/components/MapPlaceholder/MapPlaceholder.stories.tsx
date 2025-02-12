@@ -46,7 +46,6 @@ MapPlaceholder.args = {
 		name: 'location-dot',
 		appearance: 'solid',
 	},
-	buttonType: 'button',
 };
 MapPlaceholder.argTypes = {
 	children: {
