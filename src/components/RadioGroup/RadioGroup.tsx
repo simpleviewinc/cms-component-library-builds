@@ -8,6 +8,8 @@ import React, {
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './RadioGroup.module.css';
+import { ButtonProps } from '../Button';
+import { RadioButtonProps } from '../RadioButton';
 import ErrorBoundary from '../ErrorBoundary';
 
 export type RadioGroupProps = {
@@ -16,13 +18,25 @@ export type RadioGroupProps = {
 	 */
 	groupName: string;
 	/**
-	 * Sets the size of the radio buttons.
+	 * Sets the look of the radio button.
 	 */
-	variant?: 'sm' | 'lg';
+	variant?: RadioButtonProps['variant'];
+	/**
+	 * Sets the size of the radio button. The medium size is only viable with the `button` variant and will default to 'sm' if selected with the `default` variant.
+	 */
+	sizeVariant?: RadioButtonProps['sizeVariant'];
 	/**
 	 * Sets the default radio button to be selected based off it's value.
 	 */
 	defaultSelectionValue?: string;
+	/**
+	 * Sets the look of the button uses as the radio button.
+	 */
+	buttonVariant?: ButtonProps['variant'];
+	/**
+	 * Allows the radio buttons to remove selections when the active radio button is clicked (will act like a toggle).
+	 */
+	clearable?: boolean;
 } & SVComponentWithChildren &
 	React.HTMLAttributes<HTMLDivElement>;
 
@@ -32,10 +46,15 @@ export type RadioGroupProps = {
 const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 	function Radio(
 		{
-			variant = 'sm',
+			sizeVariant = 'sm',
+			variant = 'default',
 			groupName,
 			defaultSelectionValue = '',
 			onChange,
+			onClick,
+			onKeyDown,
+			buttonVariant = 'secondaryGray',
+			clearable = false,
 			className = '',
 			children,
 			...props
@@ -46,6 +65,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 			classes: [
 				'radio-group',
 				variant,
+				sizeVariant,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -79,6 +99,28 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 			setSelectedButton(selectedValue);
 		};
 
+		const handleButtonClick = (
+			e: React.SyntheticEvent<HTMLInputElement>,
+		) => {
+			// console.log({ e });
+			const clickedButton = e.target as HTMLInputElement;
+			// console.log({ clickedButton });
+			if (clearable === true && clickedButton?.checked === true) {
+				// console.log('clearable');
+				setSelectedButton('');
+			}
+		};
+
+		const handleKeyDown = (
+			e: React.KeyboardEvent<HTMLInputElement>,
+		) => {
+			if (e.key === ' ' || e.key === 'Enter') {
+				handleButtonClick(
+					e as React.SyntheticEvent<HTMLInputElement>,
+				);
+			}
+		};
+
 		const clonedChildren = React.Children.map(children, (child) => {
 			if (isValidElement(child)) {
 				if (
@@ -92,13 +134,18 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 								c as React.ReactElement,
 								{
 									variant,
+									sizeVariant,
+									buttonVariant,
 									name: radioName,
 									checked:
 										c.props.checked === true ||
 										c.props.value ===
 											selectedButton,
+									onClick: onClick || handleButtonClick,
+									onKeyDown: onKeyDown || handleKeyDown,
 									onChange:
 										onChange || handleButtonChange,
+									...c.props,
 								},
 							);
 						},
@@ -106,11 +153,16 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 				}
 				return cloneElement(child as React.ReactElement, {
 					variant,
+					sizeVariant,
+					buttonVariant,
 					name: radioName,
 					checked:
 						child.props.checked === true ||
 						child.props.value === selectedButton,
+					onClick: onClick || handleButtonClick,
+					onKeyDown: onKeyDown || handleKeyDown,
 					onChange: onChange || handleButtonChange,
+					...child.props,
 				});
 			}
 			return child;

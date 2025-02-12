@@ -1,5 +1,11 @@
 :where(.radio-group) {
-	display: flex;
-	flex-direction: column;
-	row-gap: var(--space-1);
+	display: var(--radio-group-default-display-override, flex);
+	flex-direction: var(--radio-group-default-flex-direction-override, column);
+	row-gap: var(--radio-group-default-row-gap-override, var(--space-1));
+}
+
+:where(.radio-group.button) {
+	flex-direction: var(--radio-group-button-flex-direction-override, row);
+	flex-wrap: var(--radio-group-button-flex-wrap-override, wrap);
+	gap: var(--radio-group-button-gap-override, var(--space-2));
 }
