@@ -4,7 +4,7 @@ import { getClasses } from '../../lib/componentLib';
 import styles from './RadioButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 import Button, { ButtonProps } from '../Button';
-import buttonStyles from "../Button/Button.module.css";
+import buttonStyles from '../Button/Button.module.css';
 
 export type RadioButtonProps = {
 	/**
@@ -65,7 +65,9 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 		const classes = getClasses({
 			classes: [
 				'radio',
-				(variant === 'default' && sizeVariant === 'md') ? 'sm' : sizeVariant,
+				variant === 'default' && sizeVariant === 'md'
+					? 'sm'
+					: sizeVariant,
 				variant,
 				...className.trim().split(' '),
 			],
@@ -90,10 +92,13 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 			}
 		}
 
-		const buttonSizes: Record<string, 'small' | 'medium' | 'large'> = {
+		const buttonSizes: Record<
+			string,
+			'small' | 'medium' | 'large'
+		> = {
 			sm: 'small',
 			md: 'medium',
-			lg: 'large'
+			lg: 'large',
 		};
 
 		return (

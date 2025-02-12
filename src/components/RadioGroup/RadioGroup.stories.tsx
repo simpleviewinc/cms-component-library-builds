@@ -12,8 +12,14 @@ export default {
 const GroupTemplate: StoryFn<typeof RadioGroup> = (
 	args: RadioGroupProps,
 ) => {
-	const { groupName, variant, sizeVariant, defaultSelectionValue, children, ...rest } =
-		args;
+	const {
+		groupName,
+		variant,
+		sizeVariant,
+		defaultSelectionValue,
+		children,
+		...rest
+	} = args;
 
 	return (
 		<RadioGroup

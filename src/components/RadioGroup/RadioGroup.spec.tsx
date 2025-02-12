@@ -62,7 +62,7 @@ describe('RadioGroup', () => {
 				variant='button'
 				data-testid='button'
 				key='button'
-			/>
+			/>,
 		);
 
 		const radio = screen.getByTestId('button');

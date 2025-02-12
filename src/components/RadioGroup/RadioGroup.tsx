@@ -141,8 +141,10 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 										c.props.checked === true ||
 										c.props.value ===
 											selectedButton,
-									onClick: onClick || handleButtonClick,
-									onKeyDown: onKeyDown || handleKeyDown,
+									onClick:
+										onClick || handleButtonClick,
+									onKeyDown:
+										onKeyDown || handleKeyDown,
 									onChange:
 										onChange || handleButtonChange,
 									...c.props,

@@ -6,11 +6,7 @@ import { IconProps } from '../Icon';
 
 export type ExitButtonProps = Omit<
 	ButtonProps,
-	| 'size'
-	| 'variant'
-	| 'startIcon'
-	| 'endIcon'
-	| 'children'
+	'size' | 'variant' | 'startIcon' | 'endIcon' | 'children'
 > & {
 	/**
 	 * The icon to be displayed on the button, should be an object with required `name`

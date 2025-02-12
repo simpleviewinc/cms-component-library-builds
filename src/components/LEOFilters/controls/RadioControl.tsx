@@ -32,11 +32,14 @@ const RadioControl = ({
 	};
 
 	const handleButtonClick = (
-		e: React.MouseEvent<HTMLInputElement>
+		e: React.MouseEvent<HTMLInputElement>,
 	) => {
 		const selectedButton = e.target as HTMLInputElement;
 		isClearedRef.current = false;
-		if (clearable === true && selectedButton?.ariaChecked === 'true') {
+		if (
+			clearable === true &&
+			selectedButton?.ariaChecked === 'true'
+		) {
 			clearSelection();
 		}
 	};
@@ -65,17 +68,15 @@ const RadioControl = ({
 		}
 	};
 
-	const handleChange = (
-		e: React.KeyboardEvent<HTMLInputElement>,
-	) => {
+	const handleChange = (e: React.KeyboardEvent<HTMLInputElement>) => {
 		const selectedButton = e.target as HTMLInputElement;
 		if (isClearedRef.current === false) {
 			const { value: selectedValue } = selectedButton;
 			let newVals = values;
-				newVals = [...(values || [])].map((val) => ({
-					...val,
-					value: val.name === selectedValue || false,
-				}));
+			newVals = [...(values || [])].map((val) => ({
+				...val,
+				value: val.name === selectedValue || false,
+			}));
 			setValues(newVals);
 			handler?.(newVals);
 		}

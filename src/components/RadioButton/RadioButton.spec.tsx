@@ -74,10 +74,10 @@ describe('RadioButton', () => {
 				variant='button'
 				data-testid='button'
 				key='button'
-			/>
+			/>,
 		);
-			const radio = screen.getByTestId('button').parentElement;
-			expect(radio?.parentElement).toHaveClass('button');
+		const radio = screen.getByTestId('button').parentElement;
+		expect(radio?.parentElement).toHaveClass('button');
 	});
 
 	it('should apply the disabled prop', () => {

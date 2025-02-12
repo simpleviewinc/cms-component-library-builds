@@ -124,8 +124,8 @@ export type LEOFilterRadio = LEOFilterBase<
 		hint?: string;
 		value?: boolean;
 		disabled?: boolean;
-		buttonStartIcon?: RadioButtonProps['buttonStartIcon']
-		buttonEndIcon?: RadioButtonProps['buttonEndIcon']
+		buttonStartIcon?: RadioButtonProps['buttonStartIcon'];
+		buttonEndIcon?: RadioButtonProps['buttonEndIcon'];
 	}[]
 >;
 
