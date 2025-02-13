@@ -25,7 +25,10 @@ export type MapProps = {
 	/**
 	 * Defaults to `[]`. An array of points of interest to be rendered on the map.
 	 */
-	pois?: POI[];
+	pois?: {
+		poi: POI;
+		markerIcon?: React.ReactNode | MapIconOpts | string;
+	}[];
 	/**
 	 * Defaults to `MapProvider` determined center post scaling to fit pois. Sets the center point of the rendered map.
 	 */
@@ -100,30 +103,50 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 ) {
 	let MapProvider: React.ReactNode;
 
-	let marker: React.ReactNode = (
-		<div className='sv-map-marker-component'>
-			{MapMarkerDefaultSVG}
-		</div>
-	);
+	const formatMarker = (
+		submittedMarker: React.ReactNode | MapIconOpts | string,
+	): React.ReactNode => {
+		let marker: React.ReactNode = (
+			<div className='sv-map-marker-component'>
+				{MapMarkerDefaultSVG}
+			</div>
+		);
+		if (React.isValidElement(submittedMarker)) {
+			marker = (
+				<div className='sv-map-marker-component'>
+					{submittedMarker}
+				</div>
+			);
+		} else if (
+			typeof submittedMarker === 'object' &&
+			(submittedMarker as MapIconOpts)?.name
+		) {
+			marker = (
+				<Icon
+					className='sv-map-marker-icon'
+					{...(submittedMarker as MapIconOpts)}
+					iconSize='custom'
+					customSize={undefined}
+					widthType='fixed'
+				/>
+			);
+		}
+		return marker;
+	};
+	const marker = formatMarker(markerIcon);
 
-	if (React.isValidElement(markerIcon)) {
-		marker = (
-			<div className='sv-map-marker-component'>{markerIcon}</div>
-		);
-	} else if (
-		typeof markerIcon === 'object' &&
-		(markerIcon as MapIconOpts)?.name
-	) {
-		marker = (
-			<Icon
-				className='sv-map-marker-icon'
-				{...(markerIcon as MapIconOpts)}
-				iconSize='custom'
-				customSize={undefined}
-				widthType='fixed'
-			/>
-		);
-	}
+	const poisWithFormattedMarker = pois.map((poi) => {
+		if (poi.markerIcon) {
+			return ({
+				...poi,
+				markerIcon: formatMarker(poi.markerIcon) as React.ReactNode,
+			});
+		}
+		return { ...poi } as {
+			poi: POI;
+			markerIcon?: React.ReactNode;
+		};
+	});
 
 	switch (provider) {
 		// case MapProviders.somethingElse:
@@ -134,7 +157,7 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 			MapProvider = (
 				<GoogleMapProvider
 					ref={ref}
-					pois={pois}
+					pois={poisWithFormattedMarker}
 					centerPoint={
 						typeof centerPoint?.lat === 'number' &&
 						typeof centerPoint?.long === 'number'

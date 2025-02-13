@@ -9,7 +9,10 @@ export type GoogleMapProps = {
 	/**
 	 * Defaults to `[]`. An array of points of interest to be rendered on the map.
 	 */
-	pois?: POI[];
+	pois?: {
+		poi: POI;
+		markerIcon?: React.ReactNode;
+	}[];
 	/**
 	 * Defaults to `MapProvider` determined center post scaling to fit pois. Sets the center point of the rendered map.
 	 */
@@ -73,29 +76,33 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 		const [selectedPOI, setSelectedPOI] = React.useState<
 			POI['recid'] | undefined
 		>(defaultSelectedPOI);
+		const [validPOIs, setValidPOIs] = React.useState(pois);
 
-		const validatedPOIs = pois.filter((poi) => {
-			if (
-				!!poi.latitude &&
-				!!poi.longitude &&
-				poi.latitude >= -90 &&
-				poi.latitude <= 90 &&
-				poi.longitude >= -180 &&
-				poi.longitude <= 180
-			) {
-				// has a location and valid lat & long
-				return true;
-			}
-			return false;
-		});
+		React.useEffect(()=>{
+			const validatedPOIs = pois.filter((poi) => {
+				if (
+					!!poi.poi.latitude &&
+					!!poi.poi.longitude &&
+					poi.poi.latitude >= -90 &&
+					poi.poi.latitude <= 90 &&
+					poi.poi.longitude >= -180 &&
+					poi.poi.longitude <= 180
+				) {
+					// has a location and valid lat & long
+					return true;
+				}
+				return false;
+			});
+			setValidPOIs(validatedPOIs);
+		}, [pois]);
 
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any -- This is the type from the google-map-react library
 		function getMapBounds(map: any, maps: any) {
 			const bounds = new maps.LatLngBounds();
 
-			validatedPOIs.forEach((poi: POI) => {
+			validPOIs.forEach((poi) => {
 				bounds.extend(
-					new maps.LatLng(poi.latitude, poi.longitude),
+					new maps.LatLng(poi.poi.latitude, poi.poi.longitude),
 				);
 			});
 			return bounds;
@@ -149,19 +156,21 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 						apiIsLoaded(map, maps)
 					}
 				>
-					{validatedPOIs.map((poi) => (
-						<Marker
-							key={poi.recid}
-							lat={poi.latitude || 0}
-							lng={poi.longitude || 0}
-							data={poi}
-							icon={markerIcon}
-							handler={onPOISelectHandler}
-							selectedPOI={selectedPOI}
-							setSelectedPOI={setSelectedPOI}
-							listingsCategoryMap={listingsCategoryMap}
-						/>
-					))}
+					{validPOIs.map((poi) => {
+						return (
+							<Marker
+								key={poi.poi.recid}
+								lat={poi.poi.latitude || 0}
+								lng={poi.poi.longitude || 0}
+								data={poi.poi}
+								icon={poi.markerIcon || markerIcon}
+								handler={onPOISelectHandler}
+								selectedPOI={selectedPOI}
+								setSelectedPOI={setSelectedPOI}
+								listingsCategoryMap={listingsCategoryMap}
+							/>
+						);
+					})}
 				</GoogleMap>
 			</div>
 		);

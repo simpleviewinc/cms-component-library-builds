@@ -1,10 +1,11 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn, } from '@storybook/react';
 import React from 'react';
 import listingData, {
 	listingsCategoryMapping,
 } from '../../utils/test-data/LEO/ListingTestData';
 import Map, { MapProviders, type MapProps } from './Map';
 import RatePin from '../RatePin';
+import Icon from '../Icon';
 
 export default {
 	title: 'Widgets/Map',
@@ -77,7 +78,7 @@ export const GoogleMaps = Template.bind({});
 GoogleMaps.args = {
 	provider: MapProviders.google,
 	defaultSelectedPOI: listingData[0].recid,
-	pois: [listingData[0], listingData[1]],
+	pois: [{ poi: listingData[0] }, { poi: listingData[1] }],
 	listingsCategoryMap: listingsCategoryMapping,
 };
 GoogleMaps.parameters = {
@@ -85,6 +86,34 @@ GoogleMaps.parameters = {
 };
 
 GoogleMaps.argTypes = {
+	markerIcon: {
+		options: Object.keys(mapMarkers),
+		mapping: mapMarkers,
+		control: {
+			type: 'select',
+			labels: mapMakerLabels,
+		},
+	},
+};
+
+export const GoogleMapsWithUniquePOIMarkers = Template.bind({});
+GoogleMapsWithUniquePOIMarkers.args = {
+	provider: MapProviders.google,
+	defaultSelectedPOI: listingData[0].recid,
+	pois: [
+		{ poi: listingData[0], markerIcon: <RatePin rate={299} /> },
+		{ poi: listingData[1], markerIcon: <RatePin rate={99} /> },
+		{ poi: listingData[2], markerIcon: <Icon name='location-smile' appearance='solid' iconSize='2xl' style={{ color: 'orange' }} /> },
+		{ poi: listingData[3] },
+		{ poi: listingData[4], markerIcon: <RatePin rate={79} /> },
+	],
+	listingsCategoryMap: listingsCategoryMapping,
+};
+GoogleMapsWithUniquePOIMarkers.parameters = {
+	layout: 'fullscreen',
+};
+
+GoogleMapsWithUniquePOIMarkers.argTypes = {
 	markerIcon: {
 		options: Object.keys(mapMarkers),
 		mapping: mapMarkers,
