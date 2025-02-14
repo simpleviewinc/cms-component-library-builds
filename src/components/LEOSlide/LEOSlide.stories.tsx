@@ -141,10 +141,10 @@ Offer.args = {
 const MapTemplate: StoryFn<LEOSlideStoryArgs> = (
 	args: LEOSlideStoryArgs,
 ) => {
-	// eslint-disable-next-line @typescript-eslint/no-unused-vars
 	const {
 		width,
 		pageLayoutType,
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		onMapButtonClickHandler,
 		...restArgs
 	} = {
