@@ -929,7 +929,7 @@ const listingData: ListingType[] = [
 		taid: 85704,
 		wctid: '',
 		ares_endrange: '',
-		latitude: 32.200,
+		latitude: 32.2,
 		taoptin: 1,
 		address2: '',
 		address3: '',
@@ -1173,7 +1173,7 @@ const listingData: ListingType[] = [
 		isListing: true,
 		loc: {
 			type: 'Point',
-			coordinates: [-110.9688, 32.200],
+			coordinates: [-110.9688, 32.2],
 		},
 	},
 	{

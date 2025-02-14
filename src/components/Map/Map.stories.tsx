@@ -1,4 +1,4 @@
-import { Meta, StoryFn, } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import listingData, {
 	listingsCategoryMapping,
@@ -103,7 +103,17 @@ GoogleMapsWithUniquePOIMarkers.args = {
 	pois: [
 		{ poi: listingData[0], markerIcon: <RatePin rate={299} /> },
 		{ poi: listingData[1], markerIcon: <RatePin rate={99} /> },
-		{ poi: listingData[2], markerIcon: <Icon name='location-smile' appearance='solid' iconSize='2xl' style={{ color: 'orange' }} /> },
+		{
+			poi: listingData[2],
+			markerIcon: (
+				<Icon
+					name='location-smile'
+					appearance='solid'
+					iconSize='2xl'
+					style={{ color: 'orange' }}
+				/>
+			),
+		},
 		{ poi: listingData[3] },
 		{ poi: listingData[4], markerIcon: <RatePin rate={79} /> },
 	],

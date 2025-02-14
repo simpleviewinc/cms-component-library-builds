@@ -78,7 +78,7 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 		>(defaultSelectedPOI);
 		const [validPOIs, setValidPOIs] = React.useState(pois);
 
-		React.useEffect(()=>{
+		React.useEffect(() => {
 			const validatedPOIs = pois.filter((poi) => {
 				if (
 					!!poi.poi.latitude &&
@@ -102,7 +102,10 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 
 			validPOIs.forEach((poi) => {
 				bounds.extend(
-					new maps.LatLng(poi.poi.latitude, poi.poi.longitude),
+					new maps.LatLng(
+						poi.poi.latitude,
+						poi.poi.longitude,
+					),
 				);
 			});
 			return bounds;
@@ -167,7 +170,9 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 								handler={onPOISelectHandler}
 								selectedPOI={selectedPOI}
 								setSelectedPOI={setSelectedPOI}
-								listingsCategoryMap={listingsCategoryMap}
+								listingsCategoryMap={
+									listingsCategoryMap
+								}
 							/>
 						);
 					})}

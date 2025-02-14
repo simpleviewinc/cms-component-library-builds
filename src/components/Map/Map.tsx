@@ -137,10 +137,12 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 
 	const poisWithFormattedMarker = pois.map((poi) => {
 		if (poi.markerIcon) {
-			return ({
+			return {
 				...poi,
-				markerIcon: formatMarker(poi.markerIcon) as React.ReactNode,
-			});
+				markerIcon: formatMarker(
+					poi.markerIcon,
+				) as React.ReactNode,
+			};
 		}
 		return { ...poi } as {
 			poi: POI;

@@ -20,7 +20,7 @@ NOTE: The `onPanHandler` is not testable with jsdom, mouse drag events are only 
 
 const mapMarkerCustomSVG = (
 	<svg
-	data-testid='svg-marker'
+		data-testid='svg-marker'
 		xmlns='http://www.w3.org/2000/svg'
 		xmlSpace='preserve'
 		viewBox='0 0 512 512'
