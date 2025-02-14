@@ -117,7 +117,9 @@ const RadioButton = forwardRef<HTMLInputElement, RadioButtonProps>(
 							data-state={checked ? 'on' : 'off'}
 							aria-labelledby={`${radioId}-label`}
 							aria-describedby={
-								(variant !== 'button' && hint) ? `${radioId}-hinttext` : undefined
+								variant !== 'button' && hint
+									? `${radioId}-hinttext`
+									: undefined
 							}
 							disabled={disabled}
 							{...props}
