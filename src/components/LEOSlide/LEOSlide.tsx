@@ -23,7 +23,7 @@ export type LEOSlideProps = {
 	/**
 	 * An option to set/override the size of the Slide. Small is column format, large is row format. Large will shift to share the small format when the viewport is mobile. Small will override the Large variant on desktop views.
 	 */
-	sizeVariant?: 'sm' | 'lg';
+	sizeVariant?: 'sm' | 'md' | 'lg';
 	/**
 	 * Determines the heading tag in the Cover's content section.
 	 */
