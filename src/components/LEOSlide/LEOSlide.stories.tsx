@@ -11,12 +11,31 @@ import { GenerateSourcesProps } from '../../hooks';
 export default {
 	title: 'Widgets/LEO Slide',
 	component: LEOSlide,
+	argTypes: {
+		width: {
+			control: {
+				type: 'number',
+				min: 100,
+				max: 2000,
+				step: 10,
+			},
+			description:
+				'For Storybook testing only and is not a part of the Icon Tile compponent. Sets the max-width (px) of the parent container.',
+		},
+	},
 } as Meta<typeof LEOSlide>;
 
-const Template: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
+type LEOSlideStoryArgs = LEOSlideProps & {
+	width?: number;
+};
+
+const Template: StoryFn<LEOSlideStoryArgs> = (
+	args: LEOSlideStoryArgs,
+) => {
+	const { width = 850, ...rest } = args;
 	return (
-		<div style={{ maxWidth: '787px' }}>
-			<LEOSlide {...args} />
+		<div style={{ maxWidth: `${width}px` }}>
+			<LEOSlide {...rest} />
 		</div>
 	);
 };
@@ -49,6 +68,7 @@ Attraction.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	width: 850,
 };
 
 export const Lodging = Template.bind({});
@@ -57,6 +77,7 @@ Lodging.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	width: 850,
 };
 
 export const BookDirect = Template.bind({});
@@ -67,6 +88,7 @@ BookDirect.args = {
 	listingsCategoryMap: listingsCategoryMapping,
 	numberOfDeals: 4,
 	pageLayoutType: 'map',
+	width: 850,
 };
 
 export const Restaurant = Template.bind({});
@@ -75,6 +97,7 @@ Restaurant.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	width: 850,
 };
 
 export const Event = Template.bind({});
@@ -84,6 +107,7 @@ Event.args = {
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 	ticketUpgradesUrl: 'https://www.simpleviewinc.com/',
+	width: 850,
 };
 
 export const Tour = Template.bind({});
@@ -92,15 +116,16 @@ Tour.args = {
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	width: 850,
 };
 
 export const Offer = Template.bind({});
-
 Offer.args = {
 	data: offerData[0],
 	assetFormat,
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
+	width: 850,
 };
 
 // export const Viator = Template.bind({});
@@ -113,14 +138,21 @@ Offer.args = {
 // 	imageAspectRatio: [332, 225],
 // };
 
-const MapTemplate: StoryFn<typeof LEOSlide> = (args: LEOSlideProps) => {
+const MapTemplate: StoryFn<LEOSlideStoryArgs> = (
+	args: LEOSlideStoryArgs,
+) => {
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	const { pageLayoutType, onMapButtonClickHandler, ...restArgs } = {
+	const {
+		width,
+		pageLayoutType,
+		onMapButtonClickHandler,
+		...restArgs
+	} = {
 		...args,
 	};
 	const [slideId, setSlideId] = useState<string>('');
 	return (
-		<div style={{ maxWidth: '787px' }}>
+		<div style={{ maxWidth: `${width}px` }}>
 			<LEOSlide
 				pageLayoutType={pageLayoutType}
 				onMapButtonClickHandler={setSlideId}
@@ -140,4 +172,5 @@ Map.args = {
 	hasTripBuilder: true,
 	listingsCategoryMap: listingsCategoryMapping,
 	pageLayoutType: 'map',
+	width: 850,
 };
