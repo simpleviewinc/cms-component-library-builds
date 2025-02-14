@@ -242,6 +242,10 @@
 	align-items: center;
 }
 
+:where(.cover :global(.rating)) {
+	--rating-z-index-override: var(--layer-4);
+}
+
 :where(.cover.cover-trail :global(.difficulty-sticker)) {
 	display: inline-flex;
 }
