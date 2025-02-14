@@ -102,11 +102,8 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 		const handleButtonClick = (
 			e: React.SyntheticEvent<HTMLInputElement>,
 		) => {
-			// console.log({ e });
 			const clickedButton = e.target as HTMLInputElement;
-			// console.log({ clickedButton });
 			if (clearable === true && clickedButton?.checked === true) {
-				// console.log('clearable');
 				setSelectedButton('');
 			}
 		};
@@ -114,10 +111,17 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
 		const handleKeyDown = (
 			e: React.KeyboardEvent<HTMLInputElement>,
 		) => {
+			const clickedButton = e.target as HTMLInputElement;
 			if (e.key === ' ' || e.key === 'Enter') {
-				handleButtonClick(
-					e as React.SyntheticEvent<HTMLInputElement>,
-				);
+				e.preventDefault();
+				if (
+					clearable === true &&
+					clickedButton?.checked === true
+				) {
+					setSelectedButton('');
+				} else {
+					setSelectedButton(clickedButton.value);
+				}
 			}
 		};
 
