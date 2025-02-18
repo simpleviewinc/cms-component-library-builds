@@ -135,27 +135,27 @@ LEOFunction.args = {
 			value: [
 				{
 					label: 'Today',
-					name: 'radio-1',
+					name: 'today',
 					value: false,
 				},
 				{
 					label: 'Tomorrow',
-					name: 'radio-2',
+					name: 'tomorrow',
 					value: false,
 				},
 				{
 					label: 'This Weekend',
-					name: 'radio-3',
+					name: 'weekend',
 					value: false,
 				},
 				{
 					label: 'This Week',
-					name: 'radio-4',
+					name: 'week',
 					value: true,
 				},
 				{
 					label: 'This Month',
-					name: 'radio-5',
+					name: 'month',
 					value: false,
 				},
 			],
