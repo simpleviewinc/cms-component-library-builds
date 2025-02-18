@@ -434,11 +434,13 @@
 
 :where(
 		.btn:not([disabled], [aria-disabled='true']):active,
+		.btn:not([disabled], [aria-disabled='true']).active,
 		.btn:not(
 				[disabled],
 				[aria-disabled='true']
 			)[aria-pressed='true'],
 		.link:not([disabled], [aria-disabled='true']):active,
+		.link:not([disabled], [aria-disabled='true']).active,
 		.link:not(
 				[disabled],
 				[aria-disabled='true']
@@ -451,12 +453,14 @@
 
 :where(
 		.btn-link:not([disabled], [aria-disabled='true']):active span,
+		.btn-link:not([disabled], [aria-disabled='true']).active span,
 		.btn-link:not(
 				[disabled],
 				[aria-disabled='true']
 			)[aria-pressed='true']
 			span,
 		.link:not([disabled], [aria-disabled='true']):active span,
+		.link:not([disabled], [aria-disabled='true']).active span,
 		.link:not(
 				[disabled],
 				[aria-disabled='true']

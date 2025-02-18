@@ -7,7 +7,7 @@ export default {
 	component: RadioButton,
 } as Meta<typeof RadioButton>;
 
-const FoundationsTemplate: StoryFn<typeof RadioButton> = (args) => {
+const Template: StoryFn<typeof RadioButton> = (args) => {
 	// Allows checked to toggle via UI Story controls
 	const [isChecked, setisChecked] = useState(false);
 
@@ -24,19 +24,30 @@ const FoundationsTemplate: StoryFn<typeof RadioButton> = (args) => {
 	);
 };
 
-export const Standard = FoundationsTemplate.bind({});
+export const Standard = Template.bind({});
 Standard.args = {
 	id: 'test',
 	name: 'remember-user',
 	label: 'Remember me',
 	hint: 'Save my login details for next time.',
-	variant: 'sm',
+	sizeVariant: 'sm',
+	disabled: false,
+};
+
+export const Buttons = Template.bind({});
+Buttons.args = {
+	id: 'test',
+	name: 'remember-user',
+	label: 'Remember me',
+	hint: 'Save my login details for next time.',
+	sizeVariant: 'md',
+	variant: 'button',
 	disabled: false,
 };
 
 Standard.argTypes = {
 	id: {
-		description: 'Sets the unique id of the toggle.',
+		description: 'Sets the unique id of the radio button.',
 		type: { name: 'string', required: true },
 		table: {
 			type: {
@@ -45,7 +56,7 @@ Standard.argTypes = {
 		},
 	},
 	name: {
-		description: 'Sets the name of the toggle.',
+		description: 'Sets the name of the radio button.',
 		type: { name: 'string', required: true },
 		table: {
 			type: {
@@ -55,7 +66,7 @@ Standard.argTypes = {
 	},
 	disabled: {
 		description:
-			'Boolean to disable the user interacting with the toggle.',
+			'Boolean to disable the user interacting with the radio button.',
 		table: {
 			type: {
 				summary: 'boolean',

@@ -132,7 +132,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 				aria-label={`${ariaLabel}`}
 			>
 				<Button
-					buttonType='button'
 					label='Previous'
 					size='medium'
 					variant='secondaryGray'
@@ -150,7 +149,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					Page {currentPage} of {totalPages}
 				</Text>
 				<Button
-					buttonType='button'
 					label='Next'
 					size='medium'
 					variant='secondaryGray'
@@ -172,7 +170,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 				aria-label={`${ariaLabel}`}
 			>
 				<Button
-					buttonType='button'
 					label='Previous'
 					size='medium'
 					variant='linkGray'
@@ -228,7 +225,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 						return (
 							<li key={elem.id}>
 								<Button
-									buttonType='button'
 									label={label}
 									size='medium'
 									variant='secondaryGray'
@@ -257,7 +253,6 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					})}
 				</ul>
 				<Button
-					buttonType='button'
 					label='Next'
 					size='medium'
 					variant='linkGray'

@@ -41,7 +41,7 @@ describe('RadioGroup', () => {
 				{sizes.map((size) => (
 					<RadioGroup
 						groupName={name}
-						variant={size}
+						sizeVariant={size}
 						data-testid={size}
 						key={size}
 					/>
@@ -55,7 +55,21 @@ describe('RadioGroup', () => {
 		});
 	});
 
-	it('should apply the defalut value', () => {
+	it('should apply the variant prop', () => {
+		render(
+			<RadioGroup
+				groupName={name}
+				variant='button'
+				data-testid='button'
+				key='button'
+			/>,
+		);
+
+		const radio = screen.getByTestId('button');
+		expect(radio).toHaveClass('button');
+	});
+
+	it('should apply the default value', () => {
 		render(
 			<RadioGroup
 				groupName={name}
@@ -81,7 +95,7 @@ describe('RadioGroup', () => {
 		render(
 			<RadioGroup
 				groupName='test-form'
-				variant='sm'
+				sizeVariant='sm'
 			>
 				<RadioButton
 					id='test1'
