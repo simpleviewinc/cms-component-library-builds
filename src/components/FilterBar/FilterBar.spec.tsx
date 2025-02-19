@@ -122,9 +122,7 @@ describe('FilterBar', () => {
 			'.search-result-string',
 		);
 		const stringText = stringElement?.textContent;
-		expect(stringText).toContain(
-			'Showing 123456789 results',
-		);
+		expect(stringText).toContain('Showing 123456789 results');
 	});
 
 	it('should apply the singluar resultCount prop when filters applied', () => {

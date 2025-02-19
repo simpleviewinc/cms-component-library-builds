@@ -32,7 +32,10 @@
 	width: 212px;
 	padding: 24px 28px 20px;
 	border: 1px solid var(--gray-300);
-	box-shadow: var(--guest-counter-popover-box-shadow-override, var(--shadow-2xl));
+	box-shadow: var(
+		--guest-counter-popover-box-shadow-override,
+		var(--shadow-2xl)
+	);
 	border-radius: var(--radius-2xl);
 }
 
