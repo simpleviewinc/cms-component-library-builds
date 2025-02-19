@@ -6,9 +6,9 @@ import Button from '../Button';
 import Icon from '../Icon';
 import DatePicker from '../DatePicker';
 import GuestCounter from '../GuestCounter';
+import ButtonGroup from '../ButtonGroup';
 import { usePopover } from '../../hooks';
 import styles from './FilterBar.module.css';
-import ButtonGroup from '../ButtonGroup';
 
 export type FilterBarBookDirectProps = {
 	/**

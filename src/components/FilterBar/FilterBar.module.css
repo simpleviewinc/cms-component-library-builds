@@ -1,7 +1,6 @@
 :where(.filter-bar .default) {
 	display: flex;
 	flex-direction: column;
-	gap: var(--space-4);
 	position: relative;
 	padding: var(--space-4) var(--space-6);
 	width: 100%;
@@ -35,6 +34,7 @@
 	display: inline;
 }
 
+:where(.filter-bar .default.book-direct .search-filter),
 :where(.filter-bar .default.book-direct .controls),
 :where(.filter-bar .default .search-result-string),
 :where(.filter-bar .default .selected-filters) {
@@ -45,6 +45,16 @@
 :where(.filter-bar .default .controls .filter-button-wrapper) {
 	position: relative;
 	flex-shrink: 0;
+}
+
+:where(
+		.filter-bar
+			.default
+			.controls
+			.filter-button-wrapper
+			:global(.btn.btn-secondary-gray).filter-button
+	) {
+	--button-block-padding-override: 11px;
 }
 
 :where(
@@ -62,15 +72,15 @@
 
 /* Book Direct */
 :where(.filter-bar .default.book-direct) {
-	padding: var(--space-4) 0;
+	padding: var(--filter-bar-book-direct-padding-override, var(--space-4) 0);
 }
 
 :where(.filter-bar .default.book-direct .header) {
-	justify-content: center;
+	justify-content: var(--filter-bar-book-direct-header-justify-content-override, center);
 }
 
 :where(.filter-bar .default .controls-wrapper) {
-	width: 95%;
+	width: var(--filter-bar-controls-width-override, 95%);
 }
 
 :where(.filter-bar .book-direct .book-direct-buttons) {
@@ -80,16 +90,17 @@
 	width: 100%;
 }
 
+:where(.filter-bar .book-direct .book-direct-buttons .bd .trigger-button-date),
+:where(.filter-bar .book-direct .book-direct-buttons .bd button) {
+	box-shadow: none;
+}
+
 :where(.filter-bar .book-direct .book-direct-buttons .bd) {
 	flex-grow: 1;
 }
 
 :where(.filter-bar .default.book-direct .controls) {
 	max-width: fit-content;
-}
-
-:where(.filter-bar .default.book-direct .search-filter) {
-	max-width: 200px;
 }
 
 :where(
@@ -128,7 +139,7 @@
 	display: flex;
 	flex-direction: row;
 	align-items: center;
-	justify-content: space-around;
+	justify-content: center;
 	gap: var(--space-1);
 	width: 100%;
 }
@@ -141,7 +152,7 @@
 }
 
 :where(.filter-bar .book-direct .book-direct-buttons .date-arrow) {
-	color: var(--gray-400);
+	color: var(--filter-bar-book-direct-arrow-color-override, var(--gray-400));
 }
 
 :where(.filter-bar .book-direct .bd :global(.popover)) {
@@ -150,8 +161,8 @@
 }
 
 :where(.filter-bar .book-direct :global(.guest-counter)) {
-	--padding-override: 10px 20px;
-	--min-width-override: 60px;
+	--padding-override: var(--filter-bar-book-direct-guest-counter-padding-override, 10px 20px);
+	--min-width-override: var(--filter-bar-book-direct-guest-counter-min-width-override, 60px);
 }
 
 :where(.filter-bar .book-direct :global(.calendar)) {
@@ -242,19 +253,19 @@
 	}
 }
 
-@media (min-width: 23.438em) {
+@media (min-width: 23.438rem) {
 	:where(.filter-bar .book-direct :global(.calendar .row)) {
 		--gap-override: unset;
 	}
 
 	:where(.filter-bar .book-direct :global(.guest-counter)) {
-		--padding-override: unset;
-		--min-width-override: unset;
+		--padding-override: var(--filter-bar-book-direct-guest-counter-padding-override, unset);
+		--min-width-override: var(--filter-bar-book-direct-guest-counter-min-width-override, unset);
 	}
 
 	:where(.filter-bar .book-direct .bd :global(.popover)[popover]) {
 		padding: var(
-			--guest-counter-popover-padding-override,
+			--filter-bar-guest-counter-popover-padding-override,
 			60px 28px 36px
 		);
 	}
@@ -266,25 +277,39 @@
 				.trigger-button-date
 				> span
 		) {
-		gap: var(--space-2);
+		gap: var(--filter-bar-book-direct-date-trigger-gap-override, var(--space-2));
 	}
 
 	:where(.filter-bar .default.book-direct) {
-		padding: var(--space-4) var(--space-6);
+		padding: var(--filter-bar-book-direct-padding-override, var(--space-4) var(--space-6));
 	}
 
 	:where(.filter-bar .default.book-direct .header) {
-		justify-content: space-between;
+		justify-content: var(--filter-bar-book-direct-header-justify-content-override, space-between);
 	}
 
 	:where(.filter-bar .default .controls-wrapper) {
-		width: 100%;
+		width: var(--filter-bar-controls-width-override, 100%);
+	}
+
+	:where(.filter-bar .default.book-direct .controls) {
+		display: var(--filter-bar-book-direct-controls-display-override, none);
 	}
 }
 
-@media (min-width: 37.5em) {
+@media (min-width: 37.5rem) {
 	:where(.filter-bar .default.book-direct) {
-		padding: var(--space-4) var(--space-6);
+		padding: var(--filter-bar-book-direct-padding-override, var(--space-4) var(--space-6));
+	}
+
+	:where(.filter-bar .default .search-result-string) {
+		display: block;
+		font-size: var(--font-size-text-sm);
+		letter-spacing: var(--font-letterspacing-text-sm);
+		line-height: var(--font-lineheight-text-sm);
+		font-weight: var(--font-weight-medium);
+		color: var(--gray-700);
+		text-wrap: var(--filter-bar-result-text-wrap-override, nowrap);
 	}
 
 	:where(.filter-bar .default .search-result-string .count) {
@@ -298,6 +323,21 @@
 		gap: var(--space-2);
 	}
 
+	:where(.filter-bar .default .selected-filters) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+		margin-top: 0;
+	}
+
+	:where(.filter-bar .default.active-filters .selected-filters) {
+		margin-top: var(--space-4);
+	}
+
+	:where(.filter-bar .default.book-direct .selected-filters) {
+		display: var(--filter-bar-book-direct-selected-filters-display-override, none);
+	}
+
 	:where(.filter-bar .book-direct .book-direct-buttons) {
 		width: unset;
 	}
@@ -307,9 +347,7 @@
 	}
 
 	:where(.filter-bar .default.book-direct .controls) {
-		display: flex;
-		gap: var(--space-2);
-		width: fit-content;
+		display: var(--filter-bar-book-direct-controls-display-override, none);
 	}
 
 	:where(
@@ -323,7 +361,7 @@
 	}
 }
 
-@media (min-width: 62.5em) {
+@media (min-width: 62.5rem) {
 	:where(.filter-bar .default .search-result-string) {
 		display: block;
 		font-size: var(--font-size-text-sm);
@@ -332,5 +370,17 @@
 		font-weight: var(--font-weight-medium);
 		color: var(--gray-700);
 		text-wrap: nowrap;
+	}
+	
+	:where(.filter-bar .default.book-direct .controls) {
+		display: var(--filter-bar-book-direct-controls-display-override, flex);
+		gap: var(--space-2);
+		width: fit-content;
+	}
+
+	:where(.filter-bar .default .selected-filters) {
+		display: var(--filter-bar-book-direct-selected-filters-display-override, flex);
+		flex-wrap: wrap;
+		gap: var(--space-2);
 	}
 }

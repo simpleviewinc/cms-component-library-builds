@@ -123,7 +123,7 @@ describe('FilterBar', () => {
 		);
 		const stringText = stringElement?.textContent;
 		expect(stringText).toContain(
-			'123456789 Listings match your filters',
+			'Showing 123456789 results',
 		);
 	});
 
@@ -143,7 +143,7 @@ describe('FilterBar', () => {
 			'.search-result-string',
 		);
 		const stringText = stringElement?.textContent;
-		expect(stringText).toContain('1 Listing matches your filters');
+		expect(stringText).toContain('Showing 1 result');
 	});
 
 	it('renders the correct badge count base on the number of selected filters', () => {

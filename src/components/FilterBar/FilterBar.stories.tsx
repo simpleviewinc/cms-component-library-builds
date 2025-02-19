@@ -5,15 +5,37 @@ import FilterBar, { type FilterBarProps } from './FilterBar';
 export default {
 	title: 'UI Controls/LEO/Filter Bar',
 	component: FilterBar,
+	parameters: {
+		layout: 'fullscreen',
+	},
+	argTypes: {
+		width: {
+			control: {
+				type: 'number',
+				min: 100,
+				max: 2000,
+				step: 50,
+			},
+			description:
+				'For Storybook testing only and is not a part of the Icon Tile compponent. Sets the max-width (px) of the parent container.',
+		},
+	},
 } as Meta<typeof FilterBar>;
 
-const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
+type FilterBarStoryArgs = FilterBarProps & {
+	width?: number;
+};
+
+const Template: StoryFn<FilterBarStoryArgs> = (
+	args: FilterBarStoryArgs,
+) => {
 	const {
 		selectedFilters,
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		setSelectedFilters,
 		startDate: startDateArg,
 		endDate: endDateArg,
+		width,
 		...restArgs
 	} = {
 		...args,
@@ -42,9 +64,7 @@ const Template: StoryFn<typeof FilterBar> = (args: FilterBarProps) => {
 		useState(selectedFilters);
 
 	return (
-		<div style={{ maxWidth: '886px' }}>
-			<style>{`body.sb-show-main.sb-main-padded {padding: 0};`}</style>{' '}
-			{/* remove storybook default padding for this story*/}
+		<div style={{ maxWidth: width ? `${width}px` : '100%' }}>
 			<FilterBar
 				selectedFilters={selectedSBFilters}
 				setSelectedFilters={setSelectedSBFilters}
@@ -107,6 +127,7 @@ BookDirect.args = {
 	],
 	startDate: new Date().toISOString(),
 	endDate: new Date().toISOString(),
+	width: 886,
 };
 
 BookDirect.argTypes = {

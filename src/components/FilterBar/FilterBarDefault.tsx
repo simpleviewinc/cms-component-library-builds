@@ -186,18 +186,6 @@ const FilterBarDefault = forwardRef<
 		setSearchFilterValue('');
 	};
 
-	const matchingSearchResultsString = () => {
-		if (resultCount === 1) {
-			// returns grammar for singular result
-			return `${pageType.charAt(0).toUpperCase()}${pageType
-				.slice(1, -1)
-				.toLowerCase()} matches`;
-		}
-		return `${pageType.charAt(0).toUpperCase()}${pageType
-			.slice(1)
-			.toLowerCase()} match`;
-	};
-
 	useEffect(() => {
 		if (selectedFilters.length > 0) {
 			setBadgeCountValue(selectedFilters.length);
@@ -234,7 +222,7 @@ const FilterBarDefault = forwardRef<
 										event.key === 'Space') &&
 									setFilterOverlayOpen(true)
 								}
-								size='large'
+								size='medium'
 								variant='secondaryGray'
 								endIcon={{ name: 'sliders-simple' }}
 							>
@@ -294,22 +282,9 @@ const FilterBarDefault = forwardRef<
 						)}
 				</div>
 				<span className={styles['search-result-string']}>
-					{selectedFilters.length > 0 ? (
-						<>
-							<span className={styles.count}>
-								{resultCount}
-							</span>{' '}
-							{matchingSearchResultsString()} your filters
-						</>
-					) : (
-						<>
-							Showing{' '}
-							<span className={styles.count}>
-								{resultCount}
-							</span>{' '}
-							{resultCount === 1 ? 'result' : 'results'}
-						</>
-					)}
+					Showing{' '}
+					<span className={styles.count}>{resultCount}</span>{' '}
+					{resultCount === 1 ? 'result' : 'results'}
 				</span>
 			</div>
 			<div className={styles['selected-filters']}>
