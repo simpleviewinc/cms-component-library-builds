@@ -133,3 +133,33 @@
 	) {
 	background-color: var(--gray-300);
 }
+
+:where(.radio.button .radio-wrapper),
+:where(.radio.button .radio-root) {
+	width: 0;
+	opacity: 0;
+}
+
+:where(.radio.button .label) {
+	padding-left: 0;
+}
+
+:where(
+		.radio.button:has(.radio-root[data-state='off']:focus-visible)
+			.label-as-button
+	) {
+	outline: var(
+		--radio-button-focus-outline-inactive-override,
+		var(--ring-gray)
+	) !important;
+}
+
+:where(
+		.radio.button:has(.radio-root[data-state='on']:focus-visible)
+			.label-as-button
+	) {
+	outline: var(
+		--radio-button-focus-outline-active-override,
+		var(--ring-brand)
+	) !important;
+}

@@ -268,7 +268,6 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 					{...args}
 				>
 					<Button
-						buttonType='button'
 						label='Minus button'
 						startIcon={{
 							appearance: 'solid',
@@ -299,7 +298,6 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 						aria-relevant='all'
 					/>
 					<Button
-						buttonType='button'
 						label='Plus button'
 						startIcon={{
 							appearance: 'solid',

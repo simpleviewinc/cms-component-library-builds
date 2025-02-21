@@ -11,8 +11,14 @@
 	gap: var(--icon-gap-override, var(--icon-gap));
 	align-items: center;
 	margin: 0;
-	padding-inline: var(--inline-padding);
-	padding-block: calc(var(--block-padding) - var(--border-width));
+	padding-inline: var(
+		--button-inline-padding-override,
+		var(--inline-padding)
+	);
+	padding-block: var(
+		--button-block-padding-override,
+		calc(var(--block-padding) - var(--border-width))
+	);
 	font-family: var(--font-family);
 	font-size: var(--font-size);
 	line-height: var(--line-height);
@@ -434,11 +440,13 @@
 
 :where(
 		.btn:not([disabled], [aria-disabled='true']):active,
+		.btn:not([disabled], [aria-disabled='true']).active,
 		.btn:not(
 				[disabled],
 				[aria-disabled='true']
 			)[aria-pressed='true'],
 		.link:not([disabled], [aria-disabled='true']):active,
+		.link:not([disabled], [aria-disabled='true']).active,
 		.link:not(
 				[disabled],
 				[aria-disabled='true']
@@ -451,12 +459,14 @@
 
 :where(
 		.btn-link:not([disabled], [aria-disabled='true']):active span,
+		.btn-link:not([disabled], [aria-disabled='true']).active span,
 		.btn-link:not(
 				[disabled],
 				[aria-disabled='true']
 			)[aria-pressed='true']
 			span,
 		.link:not([disabled], [aria-disabled='true']):active span,
+		.link:not([disabled], [aria-disabled='true']).active span,
 		.link:not(
 				[disabled],
 				[aria-disabled='true']

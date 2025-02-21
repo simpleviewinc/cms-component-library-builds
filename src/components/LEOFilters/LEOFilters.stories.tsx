@@ -151,7 +151,8 @@ const exampleFilters: LEOFilter[] = [
 	{
 		uiControl: 'radio',
 		title: 'Radio',
-		variant: 'lg',
+		sizeVariant: 'lg',
+		variant: 'default',
 		groupName: 'radio-group',
 		value: [
 			{
@@ -173,6 +174,42 @@ const exampleFilters: LEOFilter[] = [
 				label: 'Radio 4',
 				name: 'radio-4',
 				value: false,
+			},
+		],
+	},
+	{
+		uiControl: 'radio',
+		title: 'Radio as Buttons',
+		sizeVariant: 'lg',
+		variant: 'button',
+		groupName: 'radio-group-buttons',
+		clearable: true,
+		value: [
+			{
+				label: 'Today',
+				name: 'radio-today',
+				value: false,
+			},
+			{
+				label: 'Tomorrow',
+				name: 'radio-tomorrow',
+				value: false,
+			},
+			{
+				label: 'This Weekend',
+				name: 'radio-weekend',
+				value: false,
+			},
+			{
+				label: 'This Week',
+				name: 'radio-week',
+				value: true,
+			},
+			{
+				label: 'This Month',
+				name: 'radio-month',
+				value: false,
+				disabled: true,
 			},
 		],
 	},

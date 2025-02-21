@@ -25,7 +25,6 @@ Button.args = {
 		name: 'angle-right',
 		appearance: 'regular',
 	},
-	buttonType: 'button',
 	label: 'This is a label',
 	children: 'Click Me',
 };
@@ -38,7 +37,6 @@ IconButton.args = {
 		name: 'face-sunglasses',
 		appearance: 'solid',
 	},
-	buttonType: 'button',
 	label: 'This is a label',
 };
 
@@ -116,7 +114,6 @@ CustomButton.args = {
 		name: 'chevron-right',
 		appearance: 'regular',
 	},
-	buttonType: 'button',
 	label: 'This is a label',
 	children: 'Custom Button',
 };

@@ -44,10 +44,6 @@ export type ButtonProps = {
 	 */
 	endIcon?: IconProps;
 	/**
-	 * Sets the button type.
-	 */
-	buttonType?: 'submit' | 'button' | 'reset';
-	/**
 	 * Sets the aria-label if there is no children content and only an icon in the button.
 	 */
 	label?: string;
@@ -55,6 +51,10 @@ export type ButtonProps = {
 	 * Sets the `popovertarget` attribute for the button
 	 */
 	popovertarget?: string;
+	/**
+	 * Sets the html tag to be used for the root.
+	 */
+	as?: React.ElementType;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -79,7 +79,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 			size = 'medium',
 			variant = 'primary',
 			label,
-			buttonType = 'button',
+			as: Component = 'button',
 			startIcon,
 			endIcon,
 			...props
@@ -123,10 +123,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
 		return (
 			<ErrorBoundary name='Button'>
-				<button
+				<Component
 					ref={ref}
 					className={classes}
-					type={buttonType}
 					aria-label={label && label}
 					{...props}
 				>
@@ -157,7 +156,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 							iconSize={endIconSize}
 						/>
 					)}
-				</button>
+				</Component>
 			</ErrorBoundary>
 		);
 	},

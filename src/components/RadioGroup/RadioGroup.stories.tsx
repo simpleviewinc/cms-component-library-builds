@@ -2,6 +2,7 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import RadioButton from '../RadioButton';
 import RadioGroup, { RadioGroupProps } from './RadioGroup';
+import LEOFilters from '../LEOFilters';
 
 export default {
 	title: 'UI Controls/Inputs/Radio Group',
@@ -11,14 +12,22 @@ export default {
 const GroupTemplate: StoryFn<typeof RadioGroup> = (
 	args: RadioGroupProps,
 ) => {
-	const { groupName, variant, defaultSelectionValue, children } =
-		args;
+	const {
+		groupName,
+		variant,
+		sizeVariant,
+		defaultSelectionValue,
+		children,
+		...rest
+	} = args;
 
 	return (
 		<RadioGroup
 			groupName={groupName}
 			variant={variant}
+			sizeVariant={sizeVariant}
 			defaultSelectionValue={defaultSelectionValue}
+			{...rest}
 		>
 			{children}
 		</RadioGroup>
@@ -29,7 +38,8 @@ export const Standard = GroupTemplate.bind({});
 Standard.args = {
 	groupName: 'remember-user',
 	defaultSelectionValue: 'test2-value',
-	variant: 'lg',
+	variant: 'default',
+	sizeVariant: 'lg',
 	children: (
 		<>
 			<RadioButton
@@ -37,6 +47,7 @@ Standard.args = {
 				value='test1-value'
 				label='Remember me'
 				hint='The value is "test1-value"'
+				buttonStartIcon={{ name: 'cat' }}
 			/>
 			<RadioButton
 				id='test2'
@@ -76,113 +87,142 @@ Standard.argTypes = {
 	},
 };
 
-type LEOFilterRadioButton = {
-	value?: {
-		label: string;
-		name: string;
-		value?: boolean;
-		hint?: string;
-	}[];
-	onChange?: (
-		value: {
-			label: string;
-			name: string;
-			value?: boolean;
-			hint?: string;
-		}[],
-	) => void | React.Dispatch<
-		React.SetStateAction<
-			{
-				label: string;
-				name: string;
-				value?: boolean;
-				hint?: string;
-			}[]
-		>
-	>;
-} & Omit<RadioGroupProps, 'defaultValue'> &
-	React.HTMLAttributes<HTMLDivElement>;
+const FunctionalTemplate: StoryFn<typeof LEOFilters> = (args) => (
+	<LEOFilters {...args} />
+);
 
-const FunctionalTemplate: StoryFn<LEOFilterRadioButton> = ({
-	value,
-	onChange,
-	...otherProps
-}: LEOFilterRadioButton) => {
-	const props = { ...otherProps } as Omit<
-		LEOFilterRadioButton,
-		'value' | 'onChange' | 'defaultValue'
-	>;
-	const values = value as LEOFilterRadioButton['value'];
-	const handler = onChange as LEOFilterRadioButton['onChange'];
-	const [newValues, setNewValues] = React.useState(values || []);
-
-	return (
-		<RadioGroup
-			onChange={(e) => {
-				const { value: selectedValue } =
-					e.target as HTMLInputElement;
-				const newVals = newValues.map((val) => ({
-					...val,
-					value: val.name === selectedValue || false,
-				}));
-				setNewValues(newVals);
-				// eslint-disable-next-line no-console
-				console.log(
-					'The new values triggered on the onChange event:',
-					newVals,
-				);
-				handler?.(newVals);
-			}}
-			{...props}
-		>
-			{newValues?.map((item) => {
-				return (
-					<RadioButton
-						label={item.label}
-						id={item.name}
-						value={item.name}
-						key={item.name}
-						checked={item.value}
-						hint={item.hint}
-					/>
-				);
-			})}
-		</RadioGroup>
-	);
-};
 export const LEOFunction = FunctionalTemplate.bind({});
 LEOFunction.args = {
-	groupName: 'radio-group',
-	value: [
+	filters: [
 		{
-			label: 'LEO Radio 1',
-			name: 'radio-1',
-			hint: 'this is a hint',
-			value: false,
+			uiControl: 'radio',
+			title: 'Radio as standard radio',
+			sizeVariant: 'lg',
+			variant: 'default',
+			groupName: 'radio-group',
+			value: [
+				{
+					label: 'LEO Radio 1',
+					name: 'radio-1',
+					hint: 'this is a hint',
+					value: false,
+				},
+				{
+					label: 'LEO Radio 2',
+					name: 'radio-2',
+					hint: 'this is another hint',
+					value: true,
+				},
+				{
+					label: 'LEO Radio 3',
+					name: 'radio-3',
+					value: false,
+				},
+				{
+					label: 'LEO Radio 4',
+					name: 'radio-4',
+					value: false,
+				},
+			],
 		},
 		{
-			label: 'LEO Radio 2',
-			name: 'radio-2',
-			hint: 'this is another hint',
-			value: true,
+			uiControl: 'radio',
+			title: 'Radio Buttons as clearable buttons',
+			sizeVariant: 'lg',
+			variant: 'button',
+			groupName: 'radio-group-button',
+			clearable: true,
+			value: [
+				{
+					label: 'Today',
+					name: 'today',
+					value: false,
+				},
+				{
+					label: 'Tomorrow',
+					name: 'tomorrow',
+					value: false,
+				},
+				{
+					label: 'This Weekend',
+					name: 'weekend',
+					value: false,
+				},
+				{
+					label: 'This Week',
+					name: 'week',
+					value: true,
+				},
+				{
+					label: 'This Month',
+					name: 'month',
+					value: false,
+				},
+			],
 		},
 		{
-			label: 'LEO Radio 3',
-			name: 'radio-3',
-			value: false,
-		},
-		{
-			label: 'LEO Radio 4',
-			name: 'radio-4',
-			value: false,
+			uiControl: 'radio',
+			title: 'Radio Buttons for Search as clearable buttons',
+			sizeVariant: 'md',
+			variant: 'button',
+			groupName: 'radio-group-button-search',
+			clearable: true,
+			value: [
+				{
+					label: 'Listings (20)',
+					name: 'listing',
+					buttonStartIcon: { name: 'list' },
+					value: false,
+				},
+				{
+					label: 'Blog (14)',
+					name: 'blog',
+					buttonStartIcon: { name: 'file-alt' },
+					value: false,
+				},
+				{
+					label: 'Articles (10)',
+					name: 'articles',
+					buttonStartIcon: { name: 'newspaper' },
+					value: false,
+				},
+				{
+					label: 'Pages (6)',
+					name: 'pages',
+					buttonStartIcon: {
+						name: 'window',
+						appearance: 'regular',
+					},
+					value: true,
+				},
+				{
+					label: 'Offers (5)',
+					name: 'offers',
+					buttonStartIcon: {
+						name: 'ticket',
+						appearance: 'regular',
+					},
+					value: false,
+				},
+				{
+					label: 'Events (1)',
+					name: 'events',
+					buttonStartIcon: { name: 'calendar-days' },
+					value: false,
+				},
+				{
+					label: 'Other (0)',
+					name: 'other',
+					buttonStartIcon: { name: 'trash' },
+					disabled: true,
+					value: false,
+				},
+			],
 		},
 	],
 };
-
-LEOFunction.argTypes = {
-	defaultSelectionValue: {
-		table: {
-			disable: true,
-		},
+LEOFunction.parameters = {
+	controls: {
+		disable: true,
 	},
 };
