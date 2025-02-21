@@ -929,7 +929,7 @@ const listingData: ListingType[] = [
 		taid: 85704,
 		wctid: '',
 		ares_endrange: '',
-		latitude: 32.254,
+		latitude: 32.2,
 		taoptin: 1,
 		address2: '',
 		address3: '',
@@ -1156,7 +1156,7 @@ const listingData: ListingType[] = [
 			catid: 26,
 		},
 		parentid: 11,
-		longitude: -110.9742,
+		longitude: -110.9688,
 		regionid: 3,
 		title: 'Simpleview Lodging Listing 1',
 		primary_site: 'primary',
@@ -1173,11 +1173,11 @@ const listingData: ListingType[] = [
 		isListing: true,
 		loc: {
 			type: 'Point',
-			coordinates: [-110.9742, 32.254],
+			coordinates: [-110.9688, 32.2],
 		},
 	},
 	{
-		recid: 199,
+		recid: 203,
 		social: [
 			{
 				fieldname: 'URL',
@@ -1202,7 +1202,7 @@ const listingData: ListingType[] = [
 		taid: 85704,
 		wctid: '',
 		ares_endrange: '',
-		latitude: 32.254,
+		latitude: 32.356,
 		taoptin: 1,
 		address2: '',
 		address3: '',
@@ -1429,9 +1429,9 @@ const listingData: ListingType[] = [
 			catid: 26,
 		},
 		parentid: 11,
-		longitude: -110.9742,
+		longitude: -110.9743,
 		regionid: 3,
-		title: 'Simpleview Lodging Listing 1',
+		title: 'Simpleview Lodging Listing 2',
 		primary_site: 'primary',
 		sites: ['cms', 'primary'],
 		hasTripAdvisor: true,
@@ -1474,7 +1474,7 @@ const listingData: ListingType[] = [
 		isListing: true,
 		loc: {
 			type: 'Point',
-			coordinates: [-110.9742, 32.254],
+			coordinates: [-110.9743, 32.356],
 		},
 	},
 ];
