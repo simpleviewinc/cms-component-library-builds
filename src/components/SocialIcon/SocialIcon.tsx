@@ -6,6 +6,16 @@ import Icon, { IconProps } from '../Icon';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './SocialIcon.module.css';
 
+export enum LEOSocialMap {
+	serviceid_4 = 'facebook',
+	serviceid_1 = 'twitter-x',
+	serviceid_2 = 'youtube',
+	serviceid_10 = 'linkedin',
+	serviceid_12 = 'pinterest',
+	serviceid_13 = 'instagram',
+	serviceid_17 = 'snapchat',
+}
+
 export enum SocialTypes {
 	'facebook' = 'facebook-f',
 	'instagram' = 'instagram',

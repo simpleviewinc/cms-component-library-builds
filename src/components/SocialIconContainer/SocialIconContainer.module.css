@@ -29,7 +29,7 @@
 :where(.social-icons .list) {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
+	justify-content: var(--social-icon-list-justification-override, space-between);
 	align-items: center;
 	flex: 1 0 0;
 	gap: var(--social-icon-gap-override, var(--space-5));
