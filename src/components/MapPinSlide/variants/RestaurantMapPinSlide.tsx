@@ -4,6 +4,8 @@ import MapPinSlideLayoutTemplate, {
 	MapPinSlideLayoutTemplateProps,
 } from './MapPinSlideLayoutTemplate';
 import LineClamp from '../../LineClamp';
+import type { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import styles from '../MapPinSlide.module.css';
 
 const RestaurantMapPinSlide = forwardRef<
@@ -30,10 +32,14 @@ const RestaurantMapPinSlide = forwardRef<
 			className={classes}
 			{...otherProps}
 		>
-			{!!data.primary_category && (
+			{(!!(data as ListingType).primary_category ||
+				(data as ListingDetailType).primaryCategory) && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
-						{data.primary_category.subcatname}
+						{(data as ListingType).primary_category
+							?.subcatname ||
+							(data as ListingDetailType).primaryCategory
+								?.subcatname}
 					</p>
 				</LineClamp>
 			)}

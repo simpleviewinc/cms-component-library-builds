@@ -8,11 +8,12 @@ import SlideMedia from '../../SlideMedia';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import { WrapLink } from '../../Link';
-import { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import styles from '../MapPinSlide.module.css';
 
 export type MapPinSlideLayoutTemplateProps = {
-	data: ListingType;
+	data: ListingType | ListingDetailType;
 	heading?: HeadingType;
 	showRating?: boolean;
 } & SVComponentWithChildren &
@@ -40,35 +41,55 @@ const MapPinSlideLayoutTemplate = forwardRef<
 		cssModules: [styles],
 	});
 	const rating = (() => {
-		if (data.tripadvisor?.rating)
+		const hasTripAdvisor =
+			(data as ListingType).tripadvisor?.rating ||
+			(data as ListingDetailType).tripAdvisor;
+		const taRating =
+			(data as ListingType).tripadvisor?.rating ||
+			(data as ListingDetailType).tripAdvisor?.rating;
+		const taRatingLink =
+			(data as ListingType).tripadvisor?.taurl ||
+			(data as ListingDetailType).tripAdvisor?.reviewLink;
+		const taRatingImageUrl =
+			(data as ListingType).tripadvisor?.ratingimage ||
+			(data as ListingDetailType).tripAdvisor?.ratingImage;
+
+		if (hasTripAdvisor && taRating && taRatingLink && taRatingImageUrl)
 			return {
-				rating: data.tripadvisor.rating,
-				ratingLink: data.tripadvisor.taurl,
-				tripAdvisorRatingImageUrl: data.tripadvisor.ratingimage,
-			};
-		if (data.yelp?.rating)
-			return {
-				rating: data.yelp.rating,
-				ratingLink: data.yelp.url,
+				rating: taRating,
+				ratingLink: taRatingLink,
+				tripAdvisorRatingImageUrl: taRatingImageUrl,
 			};
 		return null;
 	})();
+
+	const linkUrl =
+		(data as ListingType).url || (data as ListingDetailType).weburl;
+
+	const mediaId = (data as ListingType).media?.[0].mediaid || (data as ListingDetailType).media?.[0].id;
+	const mediaUrl = (data as ListingType).media?.[0].mediathumburl || (data as ListingType).media?.[0].mediaurl || (data as ListingType).primary_image_url || (data as ListingDetailType).media?.[0].defaultSource.imageUrl;
+	const mediaAltText =
+		(data as ListingType).media?.[0]?.medianame || (data as ListingDetailType).media?.[0].altText || `${data.title}`;
 
 	return (
 		<div
 			className={classes}
 			ref={ref}
-			aria-labelledby={`${data._id}_title`}
+			aria-labelledby={`${data.recid}_title`}
 			{...otherProps}
 		>
 			<div className={styles.details}>
 				<WrapLink
-					link={data.url ? { url: data.url } : undefined}
+					link={
+						linkUrl
+							? {	url: linkUrl }
+							: undefined
+					}
 					className={styles['wrap-link']}
 				>
 					<Text
 						className={styles['map-pin-slide-title']}
-						id={`${data._id}_title`}
+						id={`${data.recid}_title`}
 						as={`h${heading}`}
 						variant='textSm'
 						weight='semibold'
@@ -86,23 +107,14 @@ const MapPinSlideLayoutTemplate = forwardRef<
 			</div>
 
 			{!!data.media?.length &&
-				!!(
-					data.media[0]?.mediathumburl ||
-					data.media[0]?.mediaurl ||
-					data.primary_image_url
-				) && (
+				!!(mediaId && mediaUrl && mediaAltText) && (
 					<SlideMedia
 						asset={{
-							id: String(data.media[0].mediaid),
+							id: String(mediaId),
 							defaultSource: {
-								imageUrl: (data.media[0]
-									?.mediathumburl ||
-									data.media[0]?.mediaurl ||
-									data.primary_image_url) as string,
+								imageUrl: (mediaUrl) as string,
 							},
-							altText:
-								data.media[0]?.medianame ||
-								`${data.title}`,
+							altText: mediaAltText,
 						}}
 						type='image'
 						aspectRatio={[1, 1]}
