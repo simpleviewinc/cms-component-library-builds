@@ -1,0 +1,5 @@
+:where(.leo-detail-lodging .sidebar-wrapper) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--leo-lodging-detail-sidebar-gap-override, var(--space-8));
+}

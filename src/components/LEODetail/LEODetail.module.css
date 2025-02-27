@@ -1,0 +1,222 @@
+:where(.leo-detail .hide-on-mobile) {
+  display: none;
+}
+
+:where(.leo-detail:global(.leo-detail-layout)) {
+  --leo-detail-content-padding-block-override: var(--leo-detail-content-padding-block-override, 24px 40px);
+  --leo-detail-content-gap-override: var(--leo-detail-content-gap-override, 16px);
+}
+
+:where(.leo-detail .link-button-content) {
+  display: var(--leo-detail-link-button-content-display-override, flex);
+  gap: var(--leo-detail-link-button-content-gap-override, var(--space-1));
+}
+
+/* HEADER */
+:where(.leo-detail .header-wrapper .header-text-content) {
+  display: var(--leo-detail-header-text-content-display-override, flex);
+  flex-direction: var(--leo-detail-header-text-content-flex-direction-size-override, column);
+  gap: var(--leo-detail-header-text-content-gap-override, 4px);
+  margin-bottom: var(--leo-detail-header-text-content-margin-bottom-override, 24px);
+  margin-top: var(--leo-detail-header-text-content-margin-top-override, 4px);
+}
+
+:where(.leo-detail .header-wrapper .header-text-content p) {
+  font-size: var(--leo-detail-header-text-font-size-override, var(--font-size-text-sm));
+  line-height: var(--leo-detail-header-text-line-height-override, var(--font-lineheight-text-sm));
+  letter-spacing: var(--leo-detail-header-text-letter-spacing-override, var(--font-letterspacing-text-sm));
+}
+
+/* SIDEBAR */
+:where(.leo-detail .sidebar-detail :global(.text)) {
+  --text-base-color-override: var(--leo-detail-sidebar-text-color-override, var(--gray-900));
+}
+
+:where(.leo-detail .sidebar-detail) {
+  display: var(--leo-detail-sidebar-detail-display-override, flex);
+  gap: var(--leo-detail-sidebar-detail-gap-override, 10px);
+}
+
+:where(.leo-detail .sidebar-detail .contact-link) {
+  color: var(--leo-detail-contact-link-color-override, var(--gray-900));
+  font-size: var(--leo-detail-contact-link-font-size-override, var(--font-size-text-sm));
+  line-height: var(--leo-detail-contact-link-line-height-override, var(--font-lineheight-text-sm));
+  letter-spacing: var(--leo-detail-contact-link-letter-spacing-override, var(--font-letterspacing-text-sm));
+  font-weight: var(--leo-detail-contact-link-font-weight-override, var(--font-weight-medium));
+  text-decoration: var(--leo-detail-contact-link-text-decoration-override, none);
+  font-style: var(--leo-detail-contact-link-font-style-override, normal);
+}
+
+:where(.leo-detail .sidebar-detail .contact-link):visited {
+  color: var(--leo-detail-contact-link-color-visited-override, var(--gray-900));
+}
+
+:where(.leo-detail .sidebar-detail :global(.icon)) {
+  flex-shrink: 0;
+}
+
+:where(.leo-detail .sidebar-listing-contact-details) {
+  display: var(--leo-detail-sidebar-listing-content-details-display-override, flex);
+  flex-direction: var(--leo-detail-sidebar-listing-content-details-flex-direction-size-override, column);
+  gap: var(--leo-detail-sidebar-listing-content-details-gap-override, 12px);
+}
+
+:where(.leo-detail .sidebar-detail .contact-icon) {
+  --icon-color-override: var(--leo-detail-contact-icon-color-override, var(--brand-700));
+}
+
+:where(.leo-detail .phone-numbers) {
+  display: var(--leo-detail-sidebar-phone-numbers-display-override, flex);
+  flex-direction: var(--leo-detail-sidebar-phone-numbers-flex-direction-size-override, column);
+}
+
+:where(.leo-detail .phone-numbers .tollfree) {
+  font-size: var(--leo-detail-contact-link-tollfree-font-size-override, var(--font-size-text-sm));
+  line-height: var(--leo-detail-contact-link-tollfree-line-height-override, var(--font-lineheight-text-sm));
+  letter-spacing: var(--leo-detail-contact-link-tollfree-letter-spacing-override, var(--font-letterspacing-text-sm));
+  font-weight: var(--leo-detail-contact-link-tollfree-font-weight-override, var(--font-weight-semibold));
+  text-decoration: var(--leo-detail-contact-link-tollfree-text-decoration-override, none);
+  font-style: var(--leo-detail-contact-link-tollfree-font-style-override, normal);
+}
+
+:where(.leo-detail .tripadvisor-reviews .tripadvisor) {
+  display: var(--leo-detail-sidebar-tripadvisor-display-override, flex);
+  flex-direction: var(--leo-detail-sidebar-tripadvisor-flex-direction-size-override, column);
+  gap: var(--leo-detail-sidebar-tripadvisor-gap-override, var(--space-1));
+}
+
+/* SOCIALS */
+:where(.leo-detail .socials) {
+  --social-icon-padding-inline-override: var(--leo-detail-socials-padding-inline-override, 0);
+  --social-icon-padding-block-override: var(--leo-detail-socials-padding-block-override, 0);
+}
+
+:where(.leo-detail .socials ul) {
+  --social-icon-list-justification-override: var(--leo-detail-social-icon-list-justification-override, start);
+  --social-icon-gap-override: var(--leo-detail-social-icon-gap-override, 12px);
+}
+
+:where(.leo-detail .socials ul li) {
+  padding: 0;
+}
+
+:where(.leo-detail .socials .social-icon) {
+  --social-icon-color-override: var(--leo-sidebar-social-icon-color-override, var(--gray-700));
+  border: var(--leo-detail-social-icon-border-override, 1px solid var(--gray-300));
+  box-shadow: var(--leo-detail-social-icon-box-shadow-override, var(--shadow-xs));
+}
+
+/* ACCORDION */
+:where(.leo-detail :global(.accordion) [data-inner-html] p) {
+  margin: var(--leo-detail-default-accordion-text-margin-override, 20px 0 0);
+  font-size: var(--leo-detail-default-accordion-text-font-size-override, var(--font-size-body-md));
+  line-height: var(--leo-detail-default-accordion-text-line-height-override, var(--font-lineheight-body-md));
+  letter-spacing: var(--leo-detail-default-accordion-text-letter-spacing-override, var(--font-letterspacing-body-md));
+  font-weight: var(--leo-detail-default-accordion-text-font-weight-override, var(--font-weight-medium));
+}
+
+/* AMENITIES */
+:where(.leo-detail .amenities-table) {
+  width: var(--leo-detail-amenities-table-width-override, 100%);
+}
+
+:where(.leo-detail .amenities-table th) {
+  text-align: var(--leo-detail-amenities-title-text-align-override, left);
+  font-size: var(--leo-detail-amenities-title-font-size-override, var(--font-size-text-xl));
+  color: var(--leo-detail-amenities-title-color-override, var(--base-black));
+}
+
+:where(.leo-detail .amenities-table .description:not(.boolean)) {
+  font-weight: var(--leo-detail-amenities-title-font-weight-override, var(--font-weight-bold));
+}
+
+:where(.leo-detail .amenities-table tr.group-name th:not(.description)) {
+  padding-top: var(--leo-detail-amenities-title-padding-top-override, var(--space-6));
+}
+
+:where(.leo-detail .amenities-table tbody:first-child tr.group-name:first-child th) {
+  padding-top: 0;
+}
+
+:where(.leo-detail .amenities-table table) {
+  padding-inline-start: var(--leo-detail-amenities-table-padding-inline-start-override, var(--space-4));
+}
+
+/* MAP */
+:where(.leo-detail .map-tab [data-map-marker]) {
+  --map-marker-position-override: var(--leo-detail-map-marker-position-override, absolute);
+  --map-marker-translate-override: var(--leo-detail-map-marker-translate-override, -50% 0);
+  --map-marker-width-override: var(--leo-detail-map-marker-width-override, max-content);
+  --map-marker-height-override: var(--leo-detail-map-marker-height-override, auto);
+  --map-marker-padding-override: var(--leo-detail-map-marker-padding-override, 36px 0 0);
+}
+
+/* EVENTS AND OFFERS */
+:where(.leo-detail .events-offers) {
+  display: var(--leo-detail-events-and-offers-display-override, flex);
+  flex-direction: var(--leo-detail-events-and-offers-flex-direction-size-override, column);
+  gap: var(--leo-detail-events-and-offers-gap-override, 12px);
+}
+
+@media (min-width: 37.5em) {
+  :where(.leo-detail .hide-on-mobile) {
+    display: unset;
+  }
+
+  :where(.leo-detail:global(.leo-detail-layout)) {
+    --leo-detail-content-padding-block-override: var(--leo-detail-content-padding-block-override, 40px 80px);
+    --leo-detail-content-gap-override: var(--leo-detail-content-gap-override, 40px);
+  }
+
+  :where(.leo-detail .link-button.icons .link-button-content) {
+    gap: var(--leo-detail-link-button-two-icons-content-gap-override, var(--space-2));
+    font-size: var(--leo-detail-link-button-two-icons-content-font-size-override, var(--font-size-text-md));
+    line-height: var(--leo-detail-link-button-two-icons-content-line-height-override, var(--font-lineheight-text-md));
+    letter-spacing: var(--leo-detail-link-button-two-icons-content-letter-spacing-override, var(--font-letterspacing-text-md));
+    font-weight: var(--leo-detail-link-button-two-icons-content-font-weight-override, var(--font-weight-semibold));
+  }
+
+  :where(.leo-detail .sidebar-listing-contact-details) {
+    gap: var(--leo-detail-sidebar-listing-content-details-gap-override,16px);
+  }
+
+  :where(.leo-detail .socials ul) {
+    --social-icon-list-justification-override: var(--leo-detail-social-icon-list-justification-override, start);
+    --social-icon-gap-override: var(--leo-detail-social-icon-gap-override, 8px);
+  }
+}
+
+@media (min-width: 62.5em) {
+  :where(.leo-detail:global(.leo-detail-layout)) {
+    --leo-detail-content-padding-block-override: var(--leo-detail-content-padding-block-override, 40px 80px);
+    --leo-detail-content-gap-override: var(--leo-detail-content-gap-override, 60px);
+  }
+
+  :where(.leo-detail .header-wrapper .header-text-content p) {
+    font-size: var(--leo-detail-header-text-font-size-override, var(--font-size-text-md));
+    line-height: var(--leo-detail-header-text-line-height-override, var(--font-lineheight-text-md));
+    letter-spacing: var(--leo-detail-header-text-letter-spacing-override, var(--font-letterspacing-text-md));
+  }
+  
+  :where(.leo-detail .sidebar-detail .detail-text) {
+    font-size: var(--leo-detail-contact-link-font-size-override, var(--font-size-text-md));
+    line-height: var(--leo-detail-contact-link-line-height-override, var(--font-lineheight-text-md));
+    letter-spacing: var(--leo-detail-contact-link-letter-spacing-override, var(--font-letterspacing-text-md));
+  }
+
+  :where(.leo-detail .sidebar-detail .contact-link) {
+    font-size: var(--leo-detail-contact-link-font-size-override, var(--font-size-text-md));
+    line-height: var(--leo-detail-contact-link-line-height-override, var(--font-lineheight-text-md));
+    letter-spacing: var(--leo-detail-contact-link-letter-spacing-override, var(--font-letterspacing-text-md));
+  }
+
+  :where(.leo-detail .phone-numbers .tollfree) {
+    font-size: var(--leo-detail-contact-link-tollfree-font-size-override, var(--font-size-text-md));
+    line-height: var(--leo-detail-contact-link-tollfree-line-height-override, var(--font-lineheight-text-md));
+    letter-spacing: var(--leo-detail-contact-link-tollfree-letter-spacing-override, var(--font-letterspacing-text-md));
+  }
+
+  :where(.leo-detail .socials ul) {
+    --social-icon-gap-override: var(--leo-detail-social-icon-gap-override, 12px);
+  }
+}

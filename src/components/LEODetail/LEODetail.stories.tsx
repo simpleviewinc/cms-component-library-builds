@@ -1,11 +1,10 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import LEODetail, { LEODetailProps } from './LEODetail';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
-import eventData from '../../utils/test-data/LEO/EventTestData';
-import offerData from '../../utils/test-data/LEO/OfferTestData';
+import { listingsDetailCategoryMap, attractionDetailTestData, lodgingDetailTestData, restaurantDetailTestData, tourDetailTestData } from '../../utils/test-data/LEO/detail/ListingDetailTestData';
+import { eventDetailTestData } from '../../utils/test-data/LEO/detail/EventDetailTestData';
+import { offerDetailTestData } from '../../utils/test-data/LEO/detail/OfferDetailTestData';
+import { listingsCategoryMap } from '../../utils/test-data';
 
 export default {
 	title: 'Widgets/LEO Detail',
@@ -21,42 +20,43 @@ const Template: StoryFn<typeof LEODetail> = (args: LEODetailProps) => {
 
 export const Attraction = Template.bind({});
 Attraction.args = {
-	data: listingData[0],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: attractionDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Lodging = Template.bind({});
 Lodging.args = {
-	data: listingData[3],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: lodgingDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
+	nonLEOListingCategoryMap: listingsCategoryMap,
 };
 
 export const BookDirect = Template.bind({});
 BookDirect.args = {
-	data: listingData[4],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: lodgingDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Restaurant = Template.bind({});
 Restaurant.args = {
-	data: listingData[2],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: restaurantDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Event = Template.bind({});
 Event.args = {
-	data: eventData[0],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: eventDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Tour = Template.bind({});
 Tour.args = {
-	data: listingData[1],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: tourDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Offer = Template.bind({});
 Offer.args = {
-	data: offerData[0],
-	listingsCategoryMap: listingsCategoryMapping,
+	data: offerDetailTestData,
+	listingsCategoryMap: listingsDetailCategoryMap,
 };
