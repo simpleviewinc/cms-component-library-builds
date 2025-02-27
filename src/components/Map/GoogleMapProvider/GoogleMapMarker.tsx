@@ -69,6 +69,7 @@ const Marker = ({
 			className={`${styles.marker} ${
 				selectedPOI === data.recid && styles.active
 			}`}
+			data-map-marker
 		>
 			<button
 				ref={btnRef}

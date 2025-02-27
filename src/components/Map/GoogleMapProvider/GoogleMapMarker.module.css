@@ -8,6 +8,7 @@
 	--map-marker-translate: var(--map-marker-translate-override, -50% -50%);
 	--map-marker-width: var(--map-marker-width-override, 100%);
 	--map-marker-height: var(--map-marker-height-override, 100svh);
+	--map-marker-padding: var(--map-marker-padding-override, 24px 24px 88px);
 }
 
 :where(.btn) {
@@ -76,7 +77,7 @@
 	justify-content: center;
 	width: var(--map-marker-width);
 	height: var(--map-marker-height);
-	padding: 24px 24px 88px;
+	padding: var(--map-marker-padding);
 	pointer-events: none;
 }
 
