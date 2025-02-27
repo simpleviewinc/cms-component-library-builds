@@ -3,7 +3,7 @@ import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import type { LEODetailAmenityTreeType } from '../../../types/LEO/detail/LEODetailSharedTypes';
-import styles from './Amenities.module.css';
+import styles from '../LEODetail.module.css';
 
 export type AmenitiesProps = {
 	amenities: LEODetailAmenityTreeType[];
@@ -25,19 +25,19 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 				{...otherProps}
 			>
 				{amenities.map((amenity) => (
-					<tbody
-						key={amenity.amenitytabid}
-						className='content'
-					>
-						{amenity.groups.map((group) => (
-							<React.Fragment key={group.amenitygroupid}>
-								<tr>
+					<tbody key={amenity.amenitytabid}>
+						{amenity.groups.map((group, index) => (
+							<React.Fragment
+								key={group.amenitygroupid}
+							>
+								<tr className={styles['group-name']} data-index={index}>
 									<th>{group.amenitygroupname}</th>
 								</tr>
-								{group.fields.map((field) => (
+								{group.fields.map((field, i) => (
 									<tr
-										className='amenity'
+										className={styles.amenity}
 										key={field.fieldid}
+										data-index={i}
 									>
 										<td>
 											{field.fieldtype ===
@@ -51,13 +51,21 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 											{field.fieldtype ===
 												'Text Area' && (
 												<>
-													<span className={styles.description}>
+													<span
+														className={
+															styles.description
+														}
+													>
 														{`${field.label}: `}
 													</span>
 													<span
-														className='value text-area'
-                            // eslint-disable-next-line react/no-danger
-														dangerouslySetInnerHTML={{ __html: field.doc.value }}
+														className={`${styles.value} ${styles['text-area']}`}
+														// eslint-disable-next-line react/no-danger
+														dangerouslySetInnerHTML={{
+															__html: field
+																.doc
+																.value,
+														}}
 													/>
 												</>
 											)}
@@ -71,7 +79,11 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 													>
 														{`${field.label}: `}
 													</span>
-													<span className='value'>
+													<span
+														className={
+															styles.value
+														}
+													>
 														<a
 															href={`mailto:${field.doc.value}`}
 															target='_blank'
@@ -98,7 +110,11 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 													>
 														{`${field.label}: `}
 													</span>
-													<span className='value'>
+													<span
+														className={
+															styles.value
+														}
+													>
 														<a
 															href={
 																field
@@ -118,28 +134,55 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 												field.doc
 													.valuearray && (
 													<table>
-														<tr>
-															<th className={styles.description}>
-																{field.label}
-															</th>
-														</tr>
+														<tbody>
+															<tr
+																className={
+																	styles[
+																		'group-name'
+																	]
+																}
+															>
+																<th
+																	className={
+																		styles.description
+																	}
+																>
+																	{
+																		field.label
+																	}
+																</th>
+															</tr>
+														</tbody>
 														<tbody className='value-array'>
 															{field.doc.valuearray.map(
 																(value: {
 																	listid: number;
 																	value: string;
 																}) => (
-																	<tr key={value.listid}>
-																		<td>{value.value}</td>
+																	<tr
+																		key={
+																			value.listid
+																		}
+																	>
+																		<td>
+																			{
+																				value.value
+																			}
+																		</td>
 																	</tr>
-																)
+																),
 															)}
 														</tbody>
 													</table>
 												)}
-											{field.fieldtype === 'Currency' && (
+											{field.fieldtype ===
+												'Currency' && (
 												<>
-													<span className={styles.description}>
+													<span
+														className={
+															styles.description
+														}
+													>
 														{`${field.label}: `}
 													</span>
 													<span className='value'>
@@ -159,11 +202,22 @@ const Amenities = forwardRef<HTMLTableElement, AmenitiesProps>(
 												field.fieldtype,
 											) && (
 												<>
-													<span className={styles.description}>
+													<span
+														className={
+															styles.description
+														}
+													>
 														{`${field.label}: `}
 													</span>
-													<span className='value'>
-														{field.doc.value}
+													<span
+														className={
+															styles.value
+														}
+													>
+														{
+															field.doc
+																.value
+														}
 													</span>
 												</>
 											)}

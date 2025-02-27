@@ -1,18 +1,18 @@
 import React from "react";
 import type { ListingDetailType } from "../../../types/LEO/detail/ListingDetailType";
-import Amenities from "./Amenities";
-import Map, { MapProviders } from "../../Map";
-import Postcard from "../../Postcard";
 import type { EventType } from "../../../types/LEO/EventType";
 import type { OfferType } from "../../../types/LEO/OfferType";
 import type { CategoryMap } from "../../../types/data-types";
 import type { ListingCategoryMap } from "../../../types/LEO/LEOSharedTypes";
+import Amenities from "./Amenities";
+import Map, { MapProviders } from "../../Map";
+import Postcard from "../../Postcard";
 import styles from '../LEODetail.module.css';
 
 const buildAccordionTabs = (
 	listingData: ListingDetailType,
 	listingsCategoryMap: ListingCategoryMap,
-	nonLEOListingCategoryMap?: CategoryMap,
+	nonLEOListingCategoryMap?: CategoryMap, // this should be able to be removed once the slide types are updated to have one consolidated map and data type
 ) => {
 	const accordionTabEls = [];
 	if (listingData.description !== undefined) {
@@ -21,6 +21,7 @@ const buildAccordionTabs = (
 			label: 'Overview',
 			children: (
 				<span
+					data-inner-html
 					// eslint-disable-next-line react/no-danger
 					dangerouslySetInnerHTML={{
 						__html: listingData.description,
@@ -33,9 +34,9 @@ const buildAccordionTabs = (
 		accordionTabEls.push({
 			id: 'map',
 			label: 'Map',
+			className: styles['map-tab'],
 			children: (
 				<Map
-					className={styles['map-tab']}
 					provider={MapProviders.google}
 					pois={[{ poi: listingData }]}
 					zoom={15}
@@ -48,7 +49,7 @@ const buildAccordionTabs = (
 							: undefined
 					}
 					listingsCategoryMap={listingsCategoryMap}
-					height='400px' // todo: fix how the POI marker slide displays
+					height='400px'
 				/>
 			),
 		});
@@ -79,13 +80,18 @@ const buildAccordionTabs = (
 						(datum as EventType).media?.[0] &&
 						(datum as EventType).media?.[0].mediaurl
 					) {
+
 						return (
 							<Postcard
 								key={datum.recid}
 								data={{
 									_id: String(datum.recid),
+									recid: Number(datum.recid),
 									type: 'event',
 									title: datum.title,
+									link: datum.url
+										? { url: datum.url }
+										: undefined,
 									asset: {
 										_id: (datum as EventType)
 											.media?.[0]
@@ -123,6 +129,7 @@ const buildAccordionTabs = (
 											.categories?.[0]
 											.catName as string,
 									},
+									hasTripBuilder: true,
 								}}
 								listingsCategoryMap={
 									nonLEOListingCategoryMap
@@ -142,8 +149,16 @@ const buildAccordionTabs = (
 									_id: String(
 										(datum as OfferType).mediaid,
 									),
+									recid: Number(datum.recid),
 									type: 'offer',
 									title: datum.title,
+									link: datum.url
+										? { url: datum.url }
+										: undefined,
+									startDate: (datum as OfferType)
+										.redeemstart,
+									endDate: (datum as OfferType)
+										.redeemend,
 									asset: {
 										_id: String(
 											(datum as OfferType)
@@ -157,6 +172,18 @@ const buildAccordionTabs = (
 										thumbnail: (datum as OfferType)
 											.mediaurl as string,
 									},
+									listings: [{
+										id: Number(
+											(datum as OfferType)
+												.listings?.[0]?._id,
+										),
+										title: (datum as OfferType)
+											.listings?.[0]
+											?.title as string,
+										url: (datum as OfferType)
+											.listings?.[0]?.url,
+									}],
+									hasTripBuilder: true,
 								}}
 								listingsCategoryMap={
 									nonLEOListingCategoryMap
