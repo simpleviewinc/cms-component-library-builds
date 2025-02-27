@@ -41,7 +41,9 @@ describe('LEO Detail', () => {
 	});
 
 	it('should render custom header children', async () => {
-		const headerChildren = <div data-testid='header-child'>Test</div>;
+		const headerChildren = (
+			<div data-testid='header-child'>Test</div>
+		);
 		render(
 			<LEODetail
 				data={lodgingDetailTestData}
