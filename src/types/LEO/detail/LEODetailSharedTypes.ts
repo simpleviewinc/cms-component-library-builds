@@ -20,6 +20,7 @@ export type LEODetailTripAdvisorType = {
 	rankText?: string;
 	reviewCount?: number;
 	reviewLink?: string;
+	ratingImage?: string;
 };
 
 export type LEODetailPrimaryCategoryType = {
