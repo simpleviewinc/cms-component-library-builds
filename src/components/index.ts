@@ -142,8 +142,8 @@ export * from './FilterOverlay';
 export { default as LEODetail } from './LEODetail';
 export * from './LEODetail';
 
-export { default as LEOModule } from './LEOModule';
-export * from './LEOModule';
+export { default as LEOList } from './LEOList';
+export * from './LEOList';
 
 export { default as LEOSlide } from './LEOSlide';
 export * from './LEOSlide';
