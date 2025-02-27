@@ -60,7 +60,7 @@ export const lodgingDetailTestData: ListingDetailType = {
 	longitude: -110.87396872014719,
 	media: [
 		{
-			id: '138_3_10613',
+			id: '138_3_10611',
 			sources: [
 				{
 					imageUrl:
@@ -137,7 +137,7 @@ export const lodgingDetailTestData: ListingDetailType = {
 			loading: 'eager',
 		},
 		{
-			id: '138_3_10613',
+			id: '138_3_10612',
 			sources: [
 				{
 					imageUrl:
@@ -1745,7 +1745,7 @@ export const lodgingDetailTestData: ListingDetailType = {
 	similar: [
 		{
 			title: 'Offers',
-			data: offerData,
+			data: [{ ...offerData[0], recid: '4001' }, { ...offerData[0], recid: '4002' }, ...offerData],
 		},
 		{
 			title: 'Events',

@@ -12,7 +12,6 @@ import FavoriteButton, {
 } from '../../../FavoriteButton';
 import ShareButton, { ShareButtonProps } from '../../../ShareButton';
 import ExpandButton from '../../../ExpandButton';
-import { MediaType } from '../../../../types/LEO/LEOSharedTypes';
 import {
 	GenerateSourcesProps,
 	useCloudinaryAsset,
@@ -25,7 +24,8 @@ export type LEOHeaderLayoutProps = {
 	/**
 	 * Sets the image that displays.
 	 */
-	asset: MediaType;
+	// asset: MediaType;
+	asset: ImageType;
 	/**
 	 * Sets the format of the asset.
 	 */
@@ -120,7 +120,7 @@ const LEOHeaderLayout = forwardRef<
 	const { generateSources } = useCloudinaryAsset();
 	useEffect(() => {
 		if (assetFormat !== undefined && asset) {
-			const assetSrc = asset.mediaurl;
+			const assetSrc = asset.defaultSource.imageUrl;
 			const { defaultSource, sources } = generateSources({
 				asset: assetSrc || '',
 				...assetFormat,
@@ -129,14 +129,14 @@ const LEOHeaderLayout = forwardRef<
 			const formattedAssets = {
 				sources,
 				defaultSource,
-				altText: asset.mediadesc,
+				altText: asset.altText,
 				loading: assetFormat.loading
 					? assetFormat.loading
 					: 'eager',
 				dimensions: assetFormat.dimensions
 					? assetFormat.dimensions
 					: 'auto',
-				id: `${asset.mediaid || asset.mediaurl || new Date()}`,
+				id: `${asset.id || asset.defaultSource.imageUrl || new Date()}`,
 			};
 
 			setMainAsset(formattedAssets);

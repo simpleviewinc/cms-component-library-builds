@@ -45,10 +45,10 @@
 
 @container (min-width: 37.5em) {
 	:where(.social-icons .list) {
-		justify-content: center;
+		justify-content: var(--social-icon-list-justification-override, center);
 	}
 
 	:where(.social-icons:has(.title) .list) {
-		justify-content: space-between;
+		justify-content: var(--social-icon-list-justification-override, space-between);
 	}
 }
