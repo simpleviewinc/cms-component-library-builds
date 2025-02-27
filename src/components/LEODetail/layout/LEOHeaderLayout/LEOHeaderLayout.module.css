@@ -98,6 +98,7 @@
 	letter-spacing: var(--leo-header-title-letter-spacing);
 	line-height: var(--leo-header-title-line-height);
 	font-weight: var(--leo-header-title-font-weight);
+	max-width: var(--leo-header-title-max-width-override, 500px);
 }
 
 @media (min-width: 37.5em) {
