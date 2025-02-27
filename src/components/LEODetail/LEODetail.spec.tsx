@@ -40,6 +40,36 @@ describe('LEO Detail', () => {
 		expect(hasImage).toBeTruthy();
 	});
 
+	it('should render custom header children', async () => {
+		const headerChildren = <div data-testid='header-child'>Test</div>;
+		render(
+			<LEODetail
+				data={lodgingDetailTestData}
+				listingsCategoryMap={listingsCategoryMapping}
+				headerChildren={headerChildren}
+				data-testid='test-detail'
+			/>,
+		);
+		const child = screen.getByTestId('header-child');
+		expect(child).toBeInTheDocument();
+	});
+
+	it('should render custom sidebar children', async () => {
+		const sidebarChildren = (
+			<div data-testid='sidebar-child'>Test</div>
+		);
+		render(
+			<LEODetail
+				data={lodgingDetailTestData}
+				listingsCategoryMap={listingsCategoryMapping}
+				sidebarChildren={sidebarChildren}
+				data-testid='test-detail'
+			/>,
+		);
+		const child = screen.getByTestId('sidebar-child');
+		expect(child).toBeInTheDocument();
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEODetail
