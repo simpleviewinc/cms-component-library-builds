@@ -41,12 +41,14 @@ const LodgingMapPinSlide = forwardRef<
 					avg. rate
 				</p>
 			)}
-			{(!!(data as ListingType).primary_category || (data as ListingDetailType).primaryCategory) && (
+			{(!!(data as ListingType).primary_category ||
+				(data as ListingDetailType).primaryCategory) && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
-						{
-							(data as ListingType).primary_category?.subcatname || (data as ListingDetailType).primaryCategory?.subcatname
-						}
+						{(data as ListingType).primary_category
+							?.subcatname ||
+							(data as ListingDetailType).primaryCategory
+								?.subcatname}
 					</p>
 				</LineClamp>
 			)}

@@ -10,52 +10,53 @@ import SocialIcon from '../../SocialIcon';
 import styles from '../LEODetail.module.css';
 
 export type SocialsProps = {
-  /**
-   * Array of social media links
-   */
-  socials: ListingDetailType['social'];
+	/**
+	 * Array of social media links
+	 */
+	socials: ListingDetailType['social'];
 } & SVComponent &
-  React.HtmlHTMLAttributes<HTMLDivElement>;
+	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const Socials = forwardRef<HTMLDivElement, SocialsProps>(
-  function Socials({ socials, className = '', ...otherProps }, ref) {
-    const classes = getClasses({
-      classes: ['socials', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
+	function Socials({ socials, className = '', ...otherProps }, ref) {
+		const classes = getClasses({
+			classes: ['socials', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-    return (
-		<ErrorBoundary name='Socials'>
-			<SocialIconContainer
-				ref={ref}
-				className={classes}
-				{...otherProps}
-			>
-				{socials !== undefined && socials.map((item) => (
-          <li key={item.smserviceid}>
-            <SocialIcon
-              className={styles['social-icon']}
-              socialName={
-                LEOSocialMap[
-                  `serviceid_${item.smserviceid}` as keyof typeof LEOSocialMap
-                ] as keyof typeof SocialTypes
-              }
-              sizeVariant='md'
-              link={
-                item.value
-                  ? {
-                      url: item.value,
-                      target: '_blank',
-                    }
-                  : undefined
-              }
-            />
-          </li>
-				))}
-			</SocialIconContainer>
-		</ErrorBoundary>
-	);
-  },
+		return (
+			<ErrorBoundary name='Socials'>
+				<SocialIconContainer
+					ref={ref}
+					className={classes}
+					{...otherProps}
+				>
+					{socials !== undefined &&
+						socials.map((item) => (
+							<li key={item.smserviceid}>
+								<SocialIcon
+									className={styles['social-icon']}
+									socialName={
+										LEOSocialMap[
+											`serviceid_${item.smserviceid}` as keyof typeof LEOSocialMap
+										] as keyof typeof SocialTypes
+									}
+									sizeVariant='md'
+									link={
+										item.value
+											? {
+													url: item.value,
+													target: '_blank',
+											  }
+											: undefined
+									}
+								/>
+							</li>
+						))}
+				</SocialIconContainer>
+			</ErrorBoundary>
+		);
+	},
 );
 
 export default Socials;

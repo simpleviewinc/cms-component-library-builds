@@ -136,7 +136,11 @@ const LEOHeaderLayout = forwardRef<
 				dimensions: assetFormat.dimensions
 					? assetFormat.dimensions
 					: 'auto',
-				id: `${asset.id || asset.defaultSource.imageUrl || new Date()}`,
+				id: `${
+					asset.id ||
+					asset.defaultSource.imageUrl ||
+					new Date()
+				}`,
 			};
 
 			setMainAsset(formattedAssets);

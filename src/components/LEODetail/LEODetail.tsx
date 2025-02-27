@@ -37,7 +37,13 @@ export type LEODetailProps = {
  */
 const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 	function LEODetail(
-		{ data, listingsCategoryMap, nonLEOListingCategoryMap, className = '', ...otherProps },
+		{
+			data,
+			listingsCategoryMap,
+			nonLEOListingCategoryMap,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -56,15 +62,17 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 			isEvent: (data as EventDetailType).recurrence !== undefined,
 			isOffer: (data as OfferDetailType).venue !== undefined,
 			listingsCategoryMap,
-			primaryCategory:
-				(data as ListingDetailType).primaryCategory?.catid
+			primaryCategory: (data as ListingDetailType).primaryCategory
+				?.catid,
 		});
 
-		const getSliderArray = (array:ImageType[]) => {
+		const getSliderArray = (array: ImageType[]) => {
 			const mappedArray = array.map((media) => ({
 				_id: media.id,
 				source: media.defaultSource.imageUrl,
-				type: media.defaultSource.imageUrl ? 'image' : 'video' as 'image' | 'video',
+				type: media.defaultSource.imageUrl
+					? 'image'
+					: ('video' as 'image' | 'video'),
 				defaultImage: media.defaultSource.imageUrl,
 				caption: media.caption,
 				credit: media.credit,
@@ -72,7 +80,9 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 			return mappedArray;
 		};
 
-		const sliderArray = data.media ? getSliderArray(data.media) : undefined;
+		const sliderArray = data.media
+			? getSliderArray(data.media)
+			: undefined;
 		let sliderMedia: LEOHeaderLayoutProps['sliderMedia'];
 		if (sliderArray) {
 			sliderMedia = {
@@ -80,7 +90,7 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				showDots: false,
 				isOpen: true,
 			};
-		};
+		}
 
 		const sharedProps = {
 			className: classes,

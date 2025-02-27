@@ -54,7 +54,12 @@ const MapPinSlideLayoutTemplate = forwardRef<
 			(data as ListingType).tripadvisor?.ratingimage ||
 			(data as ListingDetailType).tripAdvisor?.ratingImage;
 
-		if (hasTripAdvisor && taRating && taRatingLink && taRatingImageUrl)
+		if (
+			hasTripAdvisor &&
+			taRating &&
+			taRatingLink &&
+			taRatingImageUrl
+		)
 			return {
 				rating: taRating,
 				ratingLink: taRatingLink,
@@ -66,10 +71,18 @@ const MapPinSlideLayoutTemplate = forwardRef<
 	const linkUrl =
 		(data as ListingType).url || (data as ListingDetailType).weburl;
 
-	const mediaId = (data as ListingType).media?.[0].mediaid || (data as ListingDetailType).media?.[0].id;
-	const mediaUrl = (data as ListingType).media?.[0].mediathumburl || (data as ListingType).media?.[0].mediaurl || (data as ListingType).primary_image_url || (data as ListingDetailType).media?.[0].defaultSource.imageUrl;
+	const mediaId =
+		(data as ListingType).media?.[0].mediaid ||
+		(data as ListingDetailType).media?.[0].id;
+	const mediaUrl =
+		(data as ListingType).media?.[0].mediathumburl ||
+		(data as ListingType).media?.[0].mediaurl ||
+		(data as ListingType).primary_image_url ||
+		(data as ListingDetailType).media?.[0].defaultSource.imageUrl;
 	const mediaAltText =
-		(data as ListingType).media?.[0]?.medianame || (data as ListingDetailType).media?.[0].altText || `${data.title}`;
+		(data as ListingType).media?.[0]?.medianame ||
+		(data as ListingDetailType).media?.[0].altText ||
+		`${data.title}`;
 
 	return (
 		<div
@@ -80,11 +93,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 		>
 			<div className={styles.details}>
 				<WrapLink
-					link={
-						linkUrl
-							? {	url: linkUrl }
-							: undefined
-					}
+					link={linkUrl ? { url: linkUrl } : undefined}
 					className={styles['wrap-link']}
 				>
 					<Text
@@ -112,7 +121,7 @@ const MapPinSlideLayoutTemplate = forwardRef<
 						asset={{
 							id: String(mediaId),
 							defaultSource: {
-								imageUrl: (mediaUrl) as string,
+								imageUrl: mediaUrl as string,
 							},
 							altText: mediaAltText,
 						}}

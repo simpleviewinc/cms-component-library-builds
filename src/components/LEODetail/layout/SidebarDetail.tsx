@@ -8,19 +8,13 @@ import styles from '../LEODetail.module.css';
 
 export type SidebarDetailProps = {
 	icon?: IconProps;
-  textProps: TextProps;
+	textProps: TextProps;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const SidebarDetail = forwardRef<HTMLDivElement, SidebarDetailProps>(
 	function SidebarDetail(
-		{
-			icon,
-			textProps,
-			children,
-			className = '',
-			...otherProps
-		},
+		{ icon, textProps, children, className = '', ...otherProps },
 		ref,
 	) {
 		const classes = getClasses({
@@ -43,7 +37,12 @@ const SidebarDetail = forwardRef<HTMLDivElement, SidebarDetailProps>(
 							className={icon.className}
 						/>
 					)}
-					<Text className={styles['detail-text']} {...textProps}>{children}</Text>
+					<Text
+						className={styles['detail-text']}
+						{...textProps}
+					>
+						{children}
+					</Text>
 				</div>
 			</ErrorBoundary>
 		);

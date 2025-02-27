@@ -113,13 +113,17 @@ const sidebarChildrenEls = (
 			)}
 			{lodgingDetailTestData.tripAdvisor?.reviewLink && (
 				<WrapLink
-					link={{ url: lodgingDetailTestData.tripAdvisor.reviewLink }}
+					link={{
+						url: lodgingDetailTestData.tripAdvisor
+							.reviewLink,
+					}}
 				>
 					<Text
 						as='div'
 						variant='textMd'
 					>
-						{lodgingDetailTestData.tripAdvisor.reviewCount} Reviews
+						{lodgingDetailTestData.tripAdvisor.reviewCount}{' '}
+						Reviews
 						<Icon
 							name='chevron-right'
 							appearance='light'
@@ -143,7 +147,9 @@ const sidebarChildrenEls = (
 		<WrapLink
 			style={{ display: 'flex', gap: '0.5rem' }}
 			link={
-				lodgingDetailTestData.weburl ? { url: lodgingDetailTestData.weburl } : null
+				lodgingDetailTestData.weburl
+					? { url: lodgingDetailTestData.weburl }
+					: null
 			}
 		>
 			<Icon

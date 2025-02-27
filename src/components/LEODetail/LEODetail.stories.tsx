@@ -1,7 +1,13 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
 import LEODetail, { LEODetailProps } from './LEODetail';
-import { listingsDetailCategoryMap, attractionDetailTestData, lodgingDetailTestData, restaurantDetailTestData, tourDetailTestData } from '../../utils/test-data/LEO/detail/ListingDetailTestData';
+import {
+	listingsDetailCategoryMap,
+	attractionDetailTestData,
+	lodgingDetailTestData,
+	restaurantDetailTestData,
+	tourDetailTestData,
+} from '../../utils/test-data/LEO/detail/ListingDetailTestData';
 import { eventDetailTestData } from '../../utils/test-data/LEO/detail/EventDetailTestData';
 import { offerDetailTestData } from '../../utils/test-data/LEO/detail/OfferDetailTestData';
 import { listingsCategoryMap } from '../../utils/test-data';

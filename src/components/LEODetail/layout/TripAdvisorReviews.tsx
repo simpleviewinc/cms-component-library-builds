@@ -47,9 +47,7 @@ const TripAdvisorReviews = forwardRef<
 								tripAdvisorRatingImageUrl={
 									tripAdvisor.ratingImage
 								}
-								ratingLink={
-									tripAdvisor.reviewLink
-								}
+								ratingLink={tripAdvisor.reviewLink}
 							/>
 						)}
 						{tripAdvisor?.rankText && (
@@ -64,8 +62,7 @@ const TripAdvisorReviews = forwardRef<
 							<WrapLink
 								className={styles['reviews-link']}
 								link={{
-									url: tripAdvisor
-										.reviewLink,
+									url: tripAdvisor.reviewLink,
 								}}
 							>
 								<Text
@@ -73,11 +70,7 @@ const TripAdvisorReviews = forwardRef<
 									variant='textSm'
 									weight='medium'
 								>
-									{
-										tripAdvisor
-											.reviewCount
-									}{' '}
-									Reviews
+									{tripAdvisor.reviewCount} Reviews
 									<Icon
 										name='chevron-right'
 										appearance='regular'

@@ -43,13 +43,13 @@ const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
 			startIcon = {
 				name: 'globe',
 				appearance: 'regular',
-        iconSize: 'md'
+				iconSize: 'md',
 			},
 			useEndIcon,
 			endIcon = {
 				name: 'chevron-right',
 				appearance: 'regular',
-        iconSize: 'md'
+				iconSize: 'md',
 			},
 			className = '',
 			...otherProps
@@ -57,7 +57,11 @@ const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['link-button', useEndIcon ? 'icons' : '', ...className.trim().split(' ')],
+			classes: [
+				'link-button',
+				useEndIcon ? 'icons' : '',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 
@@ -72,7 +76,7 @@ const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
 				>
 					<span className={styles['link-button-content']}>
 						<Icon {...startIcon} />
-              {text}
+						{text}
 						{useEndIcon && <Icon {...endIcon} />}
 					</span>
 				</Link>

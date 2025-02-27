@@ -57,7 +57,9 @@ const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
 			isEvent: false,
 			isOffer: false,
 			listingsCategoryMap,
-			primaryCategory: (data as ListingType).primary_category?.catid || (data as ListingDetailType).primaryCategory?.catid,
+			primaryCategory:
+				(data as ListingType).primary_category?.catid ||
+				(data as ListingDetailType).primaryCategory?.catid,
 		});
 
 		const sharedProps = {

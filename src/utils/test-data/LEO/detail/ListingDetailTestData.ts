@@ -30,7 +30,8 @@ export const lodgingDetailTestData: ListingDetailType = {
 		rankText: 'Ranked #4 of 142 hotels in Tucson',
 		reviewCount: 2970,
 		reviewLink: 'https://www.simpleviewinc.com',
-		ratingImage: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
+		ratingImage:
+			'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
 	},
 	social: [
 		{
@@ -1745,7 +1746,11 @@ export const lodgingDetailTestData: ListingDetailType = {
 	similar: [
 		{
 			title: 'Offers',
-			data: [{ ...offerData[0], recid: '4001' }, { ...offerData[0], recid: '4002' }, ...offerData],
+			data: [
+				{ ...offerData[0], recid: '4001' },
+				{ ...offerData[0], recid: '4002' },
+				...offerData,
+			],
 		},
 		{
 			title: 'Events',
@@ -1803,7 +1808,8 @@ export const attractionDetailTestData: ListingDetailType = {
 		rankText: 'Ranked #4 of 142 hotels in Tucson',
 		reviewCount: 2970,
 		reviewLink: 'https://www.simpleviewinc.com',
-		ratingImage: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
+		ratingImage:
+			'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
 	},
 	social: [
 		{
@@ -2924,7 +2930,8 @@ export const tourDetailTestData: ListingDetailType = {
 		rankText: 'Ranked #4 of 142 hotels in Tucson',
 		reviewCount: 2970,
 		reviewLink: 'https://www.simpleviewinc.com',
-		ratingImage: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
+		ratingImage:
+			'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
 	},
 	description:
 		'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
@@ -3215,7 +3222,8 @@ export const restaurantDetailTestData: ListingDetailType = {
 		rankText: 'Ranked #4 of 142 hotels in Tucson',
 		reviewCount: 2970,
 		reviewLink: 'https://www.simpleviewinc.com',
-		ratingImage: 'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
+		ratingImage:
+			'https://www.tripadvisor.com/img/cdsi/img2/ratings/traveler/4.0-41254-5.svg',
 	},
 	social: [
 		{

@@ -50,7 +50,12 @@ const SidebarListingContactDetails = forwardRef<
 							iconSize: 'md',
 						}}
 					>
-						<a className={styles['contact-link']} href={`//maps.google.com/maps/?daddr=${listingData.address}`}>{listingData.address}</a>
+						<a
+							className={styles['contact-link']}
+							href={`//maps.google.com/maps/?daddr=${listingData.address}`}
+						>
+							{listingData.address}
+						</a>
 					</SidebarDetail>
 				)}
 				{listingData.phone && (
@@ -68,13 +73,23 @@ const SidebarListingContactDetails = forwardRef<
 						}}
 					>
 						<span className={styles['phone-numbers']}>
-							<a className={styles['contact-link']} href={`tel:${listingData.phone}`}>
+							<a
+								className={styles['contact-link']}
+								href={`tel:${listingData.phone}`}
+							>
 								{listingData.phone}
 							</a>
 							{listingData.tollfree && (
 								<span>
-									<span className={styles.tollfree}>Toll Free: </span>
-									<a className={styles['contact-link']} href={`tel:${listingData.tollfree}`}>
+									<span className={styles.tollfree}>
+										Toll Free:{' '}
+									</span>
+									<a
+										className={
+											styles['contact-link']
+										}
+										href={`tel:${listingData.tollfree}`}
+									>
 										{listingData.tollfree}
 									</a>
 								</span>
@@ -96,7 +111,12 @@ const SidebarListingContactDetails = forwardRef<
 							iconSize: 'md',
 						}}
 					>
-						<a className={styles['contact-link']} href={`mailto:${listingData.email}`} >{listingData.email}</a>
+						<a
+							className={styles['contact-link']}
+							href={`mailto:${listingData.email}`}
+						>
+							{listingData.email}
+						</a>
 					</SidebarDetail>
 				)}
 			</address>

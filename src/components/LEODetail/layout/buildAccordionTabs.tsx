@@ -1,12 +1,12 @@
-import React from "react";
-import type { ListingDetailType } from "../../../types/LEO/detail/ListingDetailType";
-import type { EventType } from "../../../types/LEO/EventType";
-import type { OfferType } from "../../../types/LEO/OfferType";
-import type { CategoryMap } from "../../../types/data-types";
-import type { ListingCategoryMap } from "../../../types/LEO/LEOSharedTypes";
-import Amenities from "./Amenities";
-import Map, { MapProviders } from "../../Map";
-import Postcard from "../../Postcard";
+import React from 'react';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
+import type { EventType } from '../../../types/LEO/EventType';
+import type { OfferType } from '../../../types/LEO/OfferType';
+import type { CategoryMap } from '../../../types/data-types';
+import type { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
+import Amenities from './Amenities';
+import Map, { MapProviders } from '../../Map';
+import Postcard from '../../Postcard';
 import styles from '../LEODetail.module.css';
 
 const buildAccordionTabs = (
@@ -80,7 +80,6 @@ const buildAccordionTabs = (
 						(datum as EventType).media?.[0] &&
 						(datum as EventType).media?.[0].mediaurl
 					) {
-
 						return (
 							<Postcard
 								key={datum.recid}
@@ -172,17 +171,19 @@ const buildAccordionTabs = (
 										thumbnail: (datum as OfferType)
 											.mediaurl as string,
 									},
-									listings: [{
-										id: Number(
-											(datum as OfferType)
-												.listings?.[0]?._id,
-										),
-										title: (datum as OfferType)
-											.listings?.[0]
-											?.title as string,
-										url: (datum as OfferType)
-											.listings?.[0]?.url,
-									}],
+									listings: [
+										{
+											id: Number(
+												(datum as OfferType)
+													.listings?.[0]?._id,
+											),
+											title: (datum as OfferType)
+												.listings?.[0]
+												?.title as string,
+											url: (datum as OfferType)
+												.listings?.[0]?.url,
+										},
+									],
 									hasTripBuilder: true,
 								}}
 								listingsCategoryMap={

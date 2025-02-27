@@ -21,9 +21,7 @@ describe('LEO Detail', () => {
 
 		const hasRegion =
 			lodgingDetailTestData.region &&
-			detail.textContent?.includes(
-				lodgingDetailTestData.region,
-			);
+			detail.textContent?.includes(lodgingDetailTestData.region);
 		const hasSubcat =
 			lodgingDetailTestData.primaryCategory?.subcatname &&
 			detail.textContent?.includes(
@@ -51,9 +49,7 @@ describe('LEO Detail', () => {
 			detail.textContent?.includes(lodgingDetailTestData.phone);
 		const hasEmail =
 			lodgingDetailTestData.email &&
-			detail.textContent?.includes(
-				lodgingDetailTestData.email,
-			);
+			detail.textContent?.includes(lodgingDetailTestData.email);
 		expect(hasAddress).toBeTruthy();
 		expect(hasPhone).toBeTruthy();
 		expect(hasEmail).toBeTruthy();
@@ -87,10 +83,8 @@ describe('LEO Detail', () => {
 		);
 		const detail = screen.getByTestId('test-detail');
 
-		const hasOverviewTab =
-			detail.querySelector('#overview');
-		const hasMapTab =
-			detail.querySelector('#map');
+		const hasOverviewTab = detail.querySelector('#overview');
+		const hasMapTab = detail.querySelector('#map');
 		expect(hasOverviewTab).toBeInTheDocument();
 		expect(hasMapTab).toBeInTheDocument();
 	});

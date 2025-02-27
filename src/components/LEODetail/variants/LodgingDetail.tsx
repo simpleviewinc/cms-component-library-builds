@@ -51,10 +51,15 @@ const LodgingDetail = forwardRef<HTMLDivElement, LEOLodgingDetailProps>(
 		const headerChildrenEls = (
 			<div className={styles['header-content-wrapper']}>
 				{listingData.region && listingData.primaryCategory && (
-					<HeaderText text={[listingData.region, listingData.primaryCategory.subcatname]}/>
+					<HeaderText
+						text={[
+							listingData.region,
+							listingData.primaryCategory.subcatname,
+						]}
+					/>
 				)}
 				{listingData.weburl && (
-					<UrlButton url={listingData.weburl}/>
+					<UrlButton url={listingData.weburl} />
 				)}
 			</div>
 		);
@@ -83,7 +88,11 @@ const LodgingDetail = forwardRef<HTMLDivElement, LEOLodgingDetailProps>(
 			</div>
 		);
 
-		const accordionTabEls = buildAccordionTabs(listingData, listingsCategoryMap, nonLEOListingCategoryMap);
+		const accordionTabEls = buildAccordionTabs(
+			listingData,
+			listingsCategoryMap,
+			nonLEOListingCategoryMap,
+		);
 
 		return (
 			<ErrorBoundary name='Lodging Detail'>

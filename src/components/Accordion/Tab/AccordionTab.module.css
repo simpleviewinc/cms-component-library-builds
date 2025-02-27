@@ -59,9 +59,18 @@
 		--accordion-tab-content-font-weight-override,
 		var(--font-weight-regular)
 	);
-	--accordion-tab-content-font-size: var(--accordion-tab-content-font-size-override, var(--font-size-body-md));
-	--accordion-tab-content-line-height: var(--accordion-tab-content-line-height-override, var(--font-lineheight-body-md));
-	--accordion-tab-content-letter-spacing: var(--accordion-tab-content-letter-spacing-override, var(--font-letterspacing-body-md));
+	--accordion-tab-content-font-size: var(
+		--accordion-tab-content-font-size-override,
+		var(--font-size-body-md)
+	);
+	--accordion-tab-content-line-height: var(
+		--accordion-tab-content-line-height-override,
+		var(--font-lineheight-body-md)
+	);
+	--accordion-tab-content-letter-spacing: var(
+		--accordion-tab-content-letter-spacing-override,
+		var(--font-letterspacing-body-md)
+	);
 	--tab-transition: var(
 		--accordion-tab-transition-override,
 		0.3s ease
