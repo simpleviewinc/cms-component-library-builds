@@ -26,6 +26,6 @@
 :where(.column-list .column-list-wrapper > .container-root) {
   container-type: var(--container-type-override, inline-size);
   container-name: var(--column-list-name-override, var(--column-list-name));
-  height: 100%;
-  width: 100%;
+  height: var(--column-list-height-override, 100%);
+  width: var(--column-list-width-override, 100%);
 }

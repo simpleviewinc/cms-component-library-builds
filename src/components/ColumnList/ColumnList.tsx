@@ -24,7 +24,6 @@ import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import loadColumnListComponent from './ColumnListDynamicImports';
 import loadStyles from './ColumnListDynamicModulesImport';
 import styles from './ColumnList.module.css';
-import { listingsCategoryMap } from '../../utils/test-data';
 
 type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
 export type ColumnListProps = {
