@@ -52,6 +52,9 @@ export * from './CascadingNavigation';
 export { default as Checkbox } from './Checkbox';
 export * from './Checkbox';
 
+export { default as ColumnList } from './ColumnList';
+export * from './ColumnList';
+
 export { default as ComboNavbar } from './ComboNavbar';
 export * from './ComboNavbar';
 
