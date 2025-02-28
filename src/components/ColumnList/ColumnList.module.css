@@ -1,0 +1,31 @@
+:where(.column-list) {
+  --column-list-name: column-list;
+  --column-list-display: flex;
+  --column-list-direction: column;
+  --column-list-gap: 20px;
+  margin-inline: auto;
+}
+
+:where(.column-list.fullwidth) {
+  max-width: 100%;
+}
+
+:where(.column-list.contained-width) {
+  padding-inline: var(--column-list-padding-inline-override,
+    var(--page-margin));
+  max-width: var(--column-list-max-width-override,
+    var(--width-content-with-margin));
+}
+
+:where(.column-list .column-list-wrapper) {
+  display: var(--column-list-display-override, var(--column-list-display));
+  gap: var(--column-list-gap-override, var(--column-list-gap));
+  flex-direction: var(--column-list-direction-override, var(--column-list-direction));
+}
+
+:where(.column-list .column-list-wrapper > .container-root) {
+  container-type: var(--container-type-override, inline-size);
+  container-name: var(--column-list-name-override, var(--column-list-name));
+  height: 100%;
+  width: 100%;
+}
