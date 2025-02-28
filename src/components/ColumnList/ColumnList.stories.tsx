@@ -26,9 +26,9 @@ const link: LinkProps = {
 export default {
 	title: 'Widgets/Column List',
 	component: ColumnList,
-  parameters: {
-    layout: 'fullscreen'
-  }
+	parameters: {
+		layout: 'fullscreen',
+	},
 } as Meta<typeof ColumnList>;
 
 // Card

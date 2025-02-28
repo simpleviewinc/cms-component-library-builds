@@ -7,19 +7,27 @@ const loadStyles = async (type: ColumnListComponentType) => {
 			module = await import('./styles/CardColumnList.module.css');
 			break;
 		case 'cover':
-			module = await import('./styles/CoverColumnList.module.css');
+			module = await import(
+				'./styles/CoverColumnList.module.css'
+			);
 			break;
 		case 'tidbit':
-			module = await import('./styles/TidbitColumnList.module.css');
+			module = await import(
+				'./styles/TidbitColumnList.module.css'
+			);
 			break;
 		case 'tile':
 			module = await import('./styles/TileColumnList.module.css');
 			break;
 		case 'iconTile':
-			module = await import('./styles/IconTileColumnList.module.css');
+			module = await import(
+				'./styles/IconTileColumnList.module.css'
+			);
 			break;
 		case 'postcard':
-			module = await import('./styles/PostcardColumnList.module.css');
+			module = await import(
+				'./styles/PostcardColumnList.module.css'
+			);
 			break;
 		case 'imageTidbit':
 			module = await import(
@@ -27,10 +35,14 @@ const loadStyles = async (type: ColumnListComponentType) => {
 			);
 			break;
 		case 'iconTidbit':
-			module = await import('./styles/IconTidbitColumnList.module.css');
+			module = await import(
+				'./styles/IconTidbitColumnList.module.css'
+			);
 			break;
 		case 'dateTidbit':
-			module = await import('./styles/DateTidbitColumnList.module.css');
+			module = await import(
+				'./styles/DateTidbitColumnList.module.css'
+			);
 			break;
 		default:
 			module = null;

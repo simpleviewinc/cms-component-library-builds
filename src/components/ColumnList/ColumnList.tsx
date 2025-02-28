@@ -144,10 +144,7 @@ const ColumnList = forwardRef<HTMLDivElement, ColumnListProps>(
 			}
 		}
 
-		if (
-			!Component ||
-			dataArray.length === 0
-		) {
+		if (!Component || dataArray.length === 0) {
 			return <div />;
 		}
 
@@ -172,7 +169,11 @@ const ColumnList = forwardRef<HTMLDivElement, ColumnListProps>(
 						buttonName={buttonLabel}
 					/>
 					<Suspense fallback={<div />}>
-						<div className={columnListWrapperClasses.join(' ')}>
+						<div
+							className={columnListWrapperClasses.join(
+								' ',
+							)}
+						>
 							{dataArray.map((datum: DataType) => (
 								<div
 									className={styles['container-root']}

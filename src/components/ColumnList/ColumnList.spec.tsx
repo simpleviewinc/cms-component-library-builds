@@ -79,7 +79,9 @@ describe('Column List', () => {
 			'imageTidbit',
 		];
 		componentTypes.forEach(async (componentType) => {
-			const testDataID = `test-column-lists-${componentType as string}`;
+			const testDataID = `test-column-lists-${
+				componentType as string
+			}`;
 			// eslint-disable-next-line testing-library/no-unnecessary-act
 			await act(async () => {
 				render(
