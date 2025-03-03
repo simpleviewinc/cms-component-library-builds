@@ -29,7 +29,7 @@ describe('useCookies', () => {
 
 	it('should get a specific cookie', () => {
 		document.cookie = 'testCookie=testValue';
-    document.cookie = 'testCookie2=testValue2';
+		document.cookie = 'testCookie2=testValue2';
 
 		const { result } = renderHook(() => useCookies());
 		const { getCookie } = result.current;

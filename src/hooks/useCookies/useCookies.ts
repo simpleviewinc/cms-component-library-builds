@@ -19,12 +19,14 @@ const useCookies = () => {
 			(prev: CookiesType, curr: string) => {
 				const [key, value] = curr.split('='); // cookie name is before the '=' and value is after
 				return { ...prev, [key]: value };
-			}, {});
+			},
+			{},
+		);
 
 		return result;
 	};
 
-	const getCookie = (name:string): string | undefined => {
+	const getCookie = (name: string): string | undefined => {
 		const allCookies = getCookies();
 		return allCookies[name];
 	};
@@ -38,15 +40,16 @@ const useCookies = () => {
 				keyof CookieType
 			>
 		).forEach((val) => {
-			if (args[val] !== undefined) {
-				terms[val] = args[val];
+			const argsVal = args[val];
+			if (argsVal !== undefined) {
+				terms[val] = argsVal;
 			}
 		});
 
 		let cookieString = '';
-    Object.entries(terms).forEach(([key, value]) => {
-      cookieString += `${key}=${value}; `;
-    });
+		Object.entries(terms).forEach(([key, value]) => {
+			cookieString += `${key}=${value}; `;
+		});
 
 		(['secure'] as Array<keyof CookieType>).forEach((val) => {
 			if (args[val] === true) {
@@ -57,7 +60,7 @@ const useCookies = () => {
 		document.cookie = cookieString;
 	};
 
-	const removeCookie = (name:string): void => {
+	const removeCookie = (name: string): void => {
 		document.cookie = `${name}=; max-age=0;`;
 	};
 
@@ -65,7 +68,7 @@ const useCookies = () => {
 		getCookies,
 		getCookie,
 		setCookie,
-		removeCookie
+		removeCookie,
 	};
 };
 

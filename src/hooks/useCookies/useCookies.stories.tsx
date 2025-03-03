@@ -1,8 +1,8 @@
-import React, { useState } from "react";
+import React, { useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import type { CookieType } from "./useCookies";
-import useCookies from "./useCookies";
-import { Button, Text } from "../../components";
+import type { CookieType } from './useCookies';
+import useCookies from './useCookies';
+import { Button, Text } from '../../components';
 
 type CookieComponentProps = {
 	cookieName: CookieType['name'];
@@ -69,17 +69,17 @@ const CookieComponent: React.FC<CookieComponentProps> = ({
 				}}
 			>
 				<Text as='li'>
-					Use the below `Set Cookie` button using the props defined
-          in the Storybook controls.
+					Use the below `Set Cookie` button using the props
+					defined in the Storybook controls.
 				</Text>
 				<Text as='li'>
-					Click the `Get All Cookies` button in the `All Cookies`
-          section to see all cookies.
+					Click the `Get All Cookies` button in the `All
+					Cookies` section to see all cookies.
 				</Text>
 				<Text as='li'>
-					Click the `Get Test Cookie` button to retrieve the value
-					for the cookie matching the `cookieName` in the
-					Storybook control.
+					Click the `Get Test Cookie` button to retrieve the
+					value for the cookie matching the `cookieName` in
+					the Storybook control.
 				</Text>
 				<Text as='li'>
 					Cookies should persist even if browser is reloaded.
@@ -90,8 +90,8 @@ const CookieComponent: React.FC<CookieComponentProps> = ({
 					update when the cookie is removed.
 				</Text>
 				<Text as='li'>
-					The steps at the bottom of the page can be used to manually
-          the test the cookies in the browser.
+					The steps at the bottom of the page can be used to
+					manually the test the cookies in the browser.
 				</Text>
 			</ul>
 			<div
@@ -144,7 +144,10 @@ const CookieComponent: React.FC<CookieComponentProps> = ({
 							marginBottom: '0.5rem',
 						}}
 					>
-						<h6>All Cookies (list will auto update when cookies are removed):</h6>
+						<h6>
+							All Cookies (list will auto update when
+							cookies are removed):
+						</h6>
 						<Button
 							size='small'
 							onClick={handleGetCookies}
@@ -213,7 +216,7 @@ const CookieComponent: React.FC<CookieComponentProps> = ({
 					</li>
 					<li>
 						All cookies can be viewed here. They can be
-            inspected and / or removed.
+						inspected and / or removed.
 					</li>
 				</ol>
 			</Text>
@@ -234,6 +237,6 @@ export const Default = Template.bind({});
 Default.args = {
 	cookieName: 'testValue',
 	cookieValue: 'Test_cookie_for_Storybook_purposes',
-  cookieMaxAge: 3600,
-  cookiePath: '/',
+	cookieMaxAge: 3600,
+	cookiePath: '/',
 };
