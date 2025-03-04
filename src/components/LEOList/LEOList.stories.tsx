@@ -52,7 +52,12 @@ Lodging.parameters = {
 
 Lodging.args = {
 	showMap: true,
-	map: <Map listingsCategoryMap={listingsCategoryMapping} />,
+	map: (
+		<Map
+			pois={[{ poi: listingData[3] }]}
+			listingsCategoryMap={listingsCategoryMapping}
+		/>
+	),
 	filterBarArgs: {
 		resultCount: 182,
 		pageType: 'listings',
