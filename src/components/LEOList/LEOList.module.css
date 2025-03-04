@@ -1,10 +1,5 @@
 :where(.leo-list) {
-  position: relative;
-}
-
-:where(.leo-list .map-cont) {
-	display: none;
-  z-index: var(--layer-2);
+	position: relative;
 }
 
 :where(.leo-list .results-cont),
@@ -17,7 +12,7 @@
 }
 
 :where(.leo-list .filter-bar-cont) {
-  width: 100%;
+	width: 100%;
 }
 
 :where(.leo-list .results-cont .sponsored-results) {
@@ -27,8 +22,9 @@
 :where(.leo-list .results-cont .sponsored-results),
 :where(.leo-list .results-cont .results) {
 	width: 100%;
-	max-width: 21.75rem;
 	padding-inline: 1.5rem;
+	/* TODO: Remove max width when finished with CMSUI-910 */
+	max-width: 21.75rem;
 }
 
 :where(.leo-list .results-cont .sponsored-results .results-list) {
@@ -55,19 +51,39 @@
 }
 
 :where(.leo-list .sticky-button) {
-  position: sticky;
-  bottom: 2rem;
-  left: 0;
-  z-index: var(--layer-3);
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  padding-block-start: 1rem;
-  pointer-events: none;
+	position: sticky;
+	bottom: 2rem;
+	left: 0;
+	z-index: var(--layer-3);
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	padding-block-start: 1rem;
+	pointer-events: none;
 }
 
 :where(.leo-list .sticky-button > *) {
-  pointer-events: all;
+	pointer-events: all;
+}
+
+:where(.leo-list .results-cont .sponsored-results:global(.map-visible)),
+:where(.leo-list .results-cont .results:global(.map-visible)) {
+	display: none;
+}
+
+:where(.leo-list .map-cont) {
+	display: none;
+	z-index: var(--layer-2);
+}
+
+:where(.leo-list .map-cont:global(.map-visible)) {
+	display: block;
+	width: 100%;
+	--map-height-override: var(
+		--leo-list-mobile-map-height,
+		calc(100svh - 74px)
+	);
+	height: var(--map-height-override);
 }
 
 @media (min-width: 37.5em) {
@@ -78,20 +94,34 @@
 }
 
 @media (min-width: 62.5em) {
-  :where(.leo-list) {
-    display: grid;
-    grid-template-columns: 5.8fr 4.2fr;
-  }
+	:where(.leo-list) {
+		display: grid;
+		grid-template-columns: 5.8fr 4.2fr;
+	}
 
-  :where(.leo-list .map-cont) {
-    display: block;
-    position: sticky;
-    align-self: start;
-    top: 0;
-    right: 0;
-  }
+	:where(
+			.leo-list
+				.results-cont
+				.sponsored-results:global(.map-visible)
+		),
+	:where(.leo-list .results-cont .results:global(.map-visible)) {
+		display: block;
+	}
 
-  :where(.leo-list .sticky-button) {
-    display: none;
-  }
+	:where(.leo-list .map-cont) {
+		display: block;
+		position: sticky;
+		align-self: start;
+		top: 0;
+		right: 0;
+		--map-height-override: var(
+			--leo-list-mobile-map-height,
+			calc(100svh)
+		);
+		height: var(--map-height-override);
+	}
+
+	:where(.leo-list .sticky-button) {
+		display: none;
+	}
 }

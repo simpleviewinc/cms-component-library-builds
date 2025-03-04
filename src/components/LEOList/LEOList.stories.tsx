@@ -7,6 +7,8 @@ import listingData, {
 } from '../../utils/test-data/LEO/ListingTestData';
 import LEOSlide from '../LEOSlide';
 import { GenerateSourcesProps } from '../../hooks/useCloudinaryAsset';
+import { FilterBarProps } from '../FilterBar';
+import { PaginatedSlidesProps } from '../PaginatedSlides';
 
 export default {
 	title: 'Modules/LEO List',
@@ -47,12 +49,20 @@ export const Lodging = Template.bind({});
 Lodging.parameters = {
 	layout: 'fullscreen',
 };
+
 Lodging.args = {
 	showMap: true,
 	map: <Map listingsCategoryMap={listingsCategoryMapping} />,
-	resultCount: 182,
-	currentPage: 1,
-	totalPages: 21,
+	filterBarArgs: {
+		resultCount: 182,
+		pageType: 'listings',
+		selectedFilters: [],
+		useBookDirect: false,
+	} as FilterBarProps,
+	paginatedSlidesArgs: {
+		currentPage: 1,
+		totalPages: 21,
+	} as PaginatedSlidesProps,
 	sponsoredResults: (
 		<>
 			{[...Array(3)].map((_, i) => (

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -7,8 +7,8 @@ import FilterBar, { FilterBarProps } from '../FilterBar';
 import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
-import styles from './LEOList.module.css';
 import Button from '../Button';
+import styles from './LEOList.module.css';
 
 export type LEOListProps = {
 	/**
@@ -35,15 +35,15 @@ export type LEOListProps = {
 	 * Children to display in the map area
 	 */
 	map?: React.ReactNode;
+	/**
+	 * Arguments for the Filter Bar component
+	 */
+	filterBarArgs?: Omit<FilterBarProps, 'children'>;
+	/**
+	 * Arguments for the Paginated Slides component
+	 */
+	paginatedSlidesArgs?: Omit<PaginatedSlidesProps, 'children'>;
 } & SVComponent &
-	Omit<
-		FilterBarProps,
-		'children' | 'className' | 'style' | 'results'
-	> &
-	Omit<
-		PaginatedSlidesProps,
-		'children' | 'className' | 'style' | 'aria-label' | 'results'
-	> &
 	Omit<React.HtmlHTMLAttributes<HTMLDivElement>, 'results'>;
 
 /**
@@ -52,42 +52,33 @@ export type LEOListProps = {
 const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 	function LEOList(
 		{
-			// LEOList
 			className = '',
 			showMap = false,
 			filters = [],
 			sponsoredResults,
 			results,
 			map,
-			// FilterBar
-			pageType = 'listings',
-			resultCount = 0,
-			selectedFilters = [],
-			setSelectedFilters,
-			useBookDirect = false,
-			startDate,
-			endDate,
-			setStartDate,
-			setEndDate,
-			guestCount,
-			onGuestCountChange,
-			// PaginatedSlides
-			currentPage = 1,
-			totalPages = 1,
-			onPageChange,
-			paginationAriaLabel,
-			alwaysShowPagination = false,
-			// ...rest
+			filterBarArgs = {
+				pageType: 'listings',
+				resultCount: 0,
+				selectedFilters: [],
+			},
+			paginatedSlidesArgs = {
+				currentPage: 1,
+				totalPages: 1,
+			},
 			...otherProps
 		},
 		ref,
 	) {
-		const shouldShowMap = !!showMap && !!map;
+		const hasMap = !!showMap && !!map;
+
+		const [isMapVisible, setIsMapVisible] = useState(false);
 
 		const classes = getClasses({
 			classes: [
 				'leo-list',
-				shouldShowMap ? 'with-map' : 'without-map',
+				hasMap ? 'with-map' : 'without-map',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -100,7 +91,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 					className={classes}
 					{...otherProps}
 				>
-					{!shouldShowMap && (
+					{!hasMap && (
 						<div
 							className={`filters-cont ${styles['filters-cont']}`}
 						>
@@ -114,24 +105,16 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 							className={`filter-bar-cont ${styles['filter-bar-cont']}`}
 						>
 							<FilterBar
-								pageType={pageType}
-								resultCount={resultCount}
-								selectedFilters={selectedFilters}
-								setSelectedFilters={setSelectedFilters}
-								useBookDirect={useBookDirect}
-								startDate={startDate}
-								endDate={endDate}
-								setStartDate={setStartDate}
-								setEndDate={setEndDate}
-								guestCount={guestCount}
-								onGuestCountChange={onGuestCountChange}
+								{...(filterBarArgs as FilterBarProps)}
 							>
 								<LEOFilters filters={filters} />
 							</FilterBar>
 						</div>
 						{!!sponsoredResults && (
 							<div
-								className={`sponsored-results ${styles['sponsored-results']}`}
+								className={`sponsored-results ${
+									styles['sponsored-results']
+								}${isMapVisible ? ' map-visible' : ''}`}
 							>
 								<span
 									className={`result-heading ${styles['result-heading']}`}
@@ -147,7 +130,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						)}
 						{!!results && (
 							<div
-								className={`results ${styles.results}`}
+								className={`results ${styles.results}${
+									isMapVisible ? ' map-visible' : ''
+								}`}
 							>
 								<span
 									className={`result-heading ${styles['result-heading']}`}
@@ -155,36 +140,48 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									<span
 										className={`count ${styles.count}`}
 									>
-										({resultCount})
+										({filterBarArgs.resultCount})
 									</span>{' '}
 									All Results
 								</span>
 								<PaginatedSlides
-									currentPage={currentPage}
-									totalPages={totalPages}
-									onPageChange={onPageChange}
-									aria-label={paginationAriaLabel}
-									alwaysShowPagination={
-										alwaysShowPagination
-									}
+									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
 								>
 									{results}
 								</PaginatedSlides>
 							</div>
 						)}
 					</div>
-					{!!shouldShowMap && (
+					{!!hasMap && (
 						<div
-							className={`map-cont ${styles['map-cont']}`}
+							className={`map-cont ${styles['map-cont']}${
+								isMapVisible ? ' map-visible' : ''
+							}`}
 						>
 							{map}
 						</div>
 					)}
-					{!!shouldShowMap && (
+					{!!hasMap && (
 						<div
 							className={`sticky-button ${styles['sticky-button']}`}
 						>
-							<Button size='xlarge'>Map</Button>
+							<Button
+								onClick={() =>
+									setIsMapVisible((prev) => !prev)
+								}
+								size='xlarge'
+								startIcon={{
+									name: isMapVisible
+										? 'xmark'
+										: 'map-location-dot',
+									appearance: 'regular',
+								}}
+								aria-label={`${
+									isMapVisible ? 'Close' : 'Open'
+								} Map`}
+							>
+								{isMapVisible ? 'Close Map' : 'Map'}
+							</Button>
 						</div>
 					)}
 				</div>
