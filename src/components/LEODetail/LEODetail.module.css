@@ -192,35 +192,51 @@
 
 /* HOURS OF OPERATION */
 :where(.leo-detail .hours-open) {
-	display: var(--leo-detail-hours-open-display-override,
-		flex);
-	flex-direction: var(--leo-detail-hours-open-flex-direction-size-override,
-		row);
-	gap: var(--leo-detail-hours-open-gap-override,
-		var(--space-3));
-	font-size: var(--leo-detail-hours-open-text-font-size-override,
-		var(--font-size-text-sm));
-	line-height: var(--leo-detail-hours-open-text-line-height-override,
-		var(--font-lineheight-text-sm));
-	letter-spacing: var(--leo-detail-hours-open-text-letter-spacing-override,
-		var(--font-letterspacing-text-sm));
-	font-weight: var(--leo-detail-hours-open-text-font-weight-override,
-		var(--font-weight-medium));
+	display: var(--leo-detail-hours-open-display-override, flex);
+	flex-direction: var(
+		--leo-detail-hours-open-flex-direction-size-override,
+		row
+	);
+	gap: var(--leo-detail-hours-open-gap-override, var(--space-3));
+	font-size: var(
+		--leo-detail-hours-open-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--leo-detail-hours-open-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--leo-detail-hours-open-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	font-weight: var(
+		--leo-detail-hours-open-text-font-weight-override,
+		var(--font-weight-medium)
+	);
 }
 
 :where(.leo-detail .hours-open .days),
 :where(.leo-detail .hours-open .hours) {
-	display: var(--leo-detail-hours-open-day-layout-display-override,
-		flex);
-	flex-direction: var(--leo-detail-hours-open-day-layout-flex-direction-size-override,
-		column);
-	gap: var(--leo-detail-hours-open-day-layout-gap-override,
-		var(--space-2));
+	display: var(
+		--leo-detail-hours-open-day-layout-display-override,
+		flex
+	);
+	flex-direction: var(
+		--leo-detail-hours-open-day-layout-flex-direction-size-override,
+		column
+	);
+	gap: var(
+		--leo-detail-hours-open-day-layout-gap-override,
+		var(--space-2)
+	);
 }
 
 :where(.leo-detail .hours-open .days .day) {
-	font-weight: var(--leo-detail-hours-open-day-font-weight-override,
-		var(--font-weight-bold));
+	font-weight: var(
+		--leo-detail-hours-open-day-font-weight-override,
+		var(--font-weight-bold)
+	);
 }
 
 /* SOCIALS */
@@ -507,12 +523,18 @@
 	}
 
 	:where(.leo-detail .hours-open) {
-		font-size: var(--leo-detail-detail-hours-open-text-font-size-override,
-			var(--font-size-text-md));
-		line-height: var(--leo-detail-detail-hours-open-text-line-height-override,
-			var(--font-lineheight-text-md));
-		letter-spacing: var(--leo-detail-detail-hours-open-text-letter-spacing-override,
-			var(--font-letterspacing-text-md));
+		font-size: var(
+			--leo-detail-detail-hours-open-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-detail-hours-open-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-detail-hours-open-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
 	}
 
 	:where(.leo-detail .socials ul) {

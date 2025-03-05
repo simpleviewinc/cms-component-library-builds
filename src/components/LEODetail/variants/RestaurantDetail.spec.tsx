@@ -21,7 +21,9 @@ describe('LEO Detail', () => {
 
 		const hasRegion =
 			restaurantDetailTestData.region &&
-			detail.textContent?.includes(restaurantDetailTestData.region);
+			detail.textContent?.includes(
+				restaurantDetailTestData.region,
+			);
 		const hasSubcat =
 			restaurantDetailTestData.primaryCategory?.subcatname &&
 			detail.textContent?.includes(
@@ -41,17 +43,24 @@ describe('LEO Detail', () => {
 		);
 		const detail = screen.getByTestId('test-detail');
 
-    const hasPriceScale = detail.querySelector('.price-wrapper');
-    const hasHoursOfOperations = detail.querySelector('.hours-open');
+		const hasPriceScale = detail.querySelector('.price-wrapper');
+		const hasHoursOfOperations =
+			detail.querySelector('.hours-open');
 		const hasAddress =
 			restaurantDetailTestData.address &&
-			detail.textContent?.includes(restaurantDetailTestData.address);
+			detail.textContent?.includes(
+				restaurantDetailTestData.address,
+			);
 		const hasPhone =
 			restaurantDetailTestData.phone &&
-			detail.textContent?.includes(restaurantDetailTestData.phone);
+			detail.textContent?.includes(
+				restaurantDetailTestData.phone,
+			);
 		const hasEmail =
 			restaurantDetailTestData.email &&
-			detail.textContent?.includes(restaurantDetailTestData.email);
+			detail.textContent?.includes(
+				restaurantDetailTestData.email,
+			);
 		expect(hasPriceScale).toBeTruthy();
 		expect(hasHoursOfOperations).toBeTruthy();
 		expect(hasAddress).toBeTruthy();

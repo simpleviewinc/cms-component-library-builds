@@ -62,7 +62,9 @@ const RestaurantDetail = forwardRef<
 					]}
 				/>
 			)}
-			{listingData.weburl && <UrlButton url={listingData.weburl} />}
+			{listingData.weburl && (
+				<UrlButton url={listingData.weburl} />
+			)}
 		</div>
 	);
 
@@ -71,7 +73,9 @@ const RestaurantDetail = forwardRef<
 			<div className={styles['contact-wrapper']}>
 				{listingData.priceScale && (
 					<div className={styles['price-wrapper']}>
-						<span className={styles['price-wrapper-label']}>Price: </span>
+						<span className={styles['price-wrapper-label']}>
+							Price:{' '}
+						</span>
 						<PriceScale level={listingData.priceScale} />
 					</div>
 				)}

@@ -5,12 +5,12 @@ import { getClasses } from '../../../lib/componentLib';
 import styles from '../LEODetail.module.css';
 
 export type HoursOpenProps = {
-  hoursOfOperation: {
-    days: string;
-    hours: string;
-  }[];
+	hoursOfOperation: {
+		days: string;
+		hours: string;
+	}[];
 } & SVComponent &
-  React.HtmlHTMLAttributes<HTMLDivElement>;
+	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const HoursOpen = forwardRef<HTMLDivElement, HoursOpenProps>(
 	function HoursOpen(
@@ -18,10 +18,7 @@ const HoursOpen = forwardRef<HTMLDivElement, HoursOpenProps>(
 		ref,
 	) {
 		const classes = getClasses({
-			classes: [
-				'hours-open',
-				...className.trim().split(' '),
-			],
+			classes: ['hours-open', ...className.trim().split(' ')],
 			cssModules: [styles],
 		});
 
