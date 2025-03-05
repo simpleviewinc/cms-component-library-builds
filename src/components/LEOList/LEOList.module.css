@@ -11,6 +11,10 @@
 	align-items: center;
 }
 
+:where(.leo-list .filters-cont) {
+	display: none;
+}
+
 :where(.leo-list .filter-bar-cont) {
 	width: 100%;
 }
@@ -95,8 +99,28 @@
 
 @media (min-width: 62.5em) {
 	:where(.leo-list) {
+		display: flex;
+	}
+
+	:where(.leo-list:global(.with-map)) {
 		display: grid;
 		grid-template-columns: 5.8fr 4.2fr;
+	}
+
+	:where(.leo-list:not(:global(.with-map)) .filter-bar-cont) {
+		display: none;
+	}
+
+	:where(.leo-list:not(:global(.with-map)) .filters-cont) {
+		display: block;
+		padding-block: 2.5rem;
+		padding-inline: 3.75rem;
+		flex: 0 1 33.75rem;
+	}
+
+	:where(.leo-list:not(:global(.with-map)) .results-cont) {
+		padding-block-start: 1.25rem;
+		flex: 1 1 60.75rem;
 	}
 
 	:where(

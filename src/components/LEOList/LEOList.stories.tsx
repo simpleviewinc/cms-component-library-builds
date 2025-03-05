@@ -54,7 +54,9 @@ Lodging.args = {
 	showMap: true,
 	map: (
 		<Map
-			pois={[{ poi: listingData[3] }]}
+			pois={listingData.map((datum) => ({
+				poi: datum,
+			}))}
 			listingsCategoryMap={listingsCategoryMapping}
 		/>
 	),
