@@ -16,10 +16,6 @@ export type LEOListProps = {
 	 */
 	showMap?: boolean;
 	/**
-	 * Controls whether to show the date range and guest count controls for Book Direct
-	 */
-	useBookDirect?: boolean;
-	/**
 	 * Filter controls
 	 */
 	filters?: LEOFilter[];
