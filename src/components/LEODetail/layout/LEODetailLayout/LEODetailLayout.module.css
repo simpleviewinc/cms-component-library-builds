@@ -53,6 +53,34 @@
 		--leo-detail-accordion-tab-font-letter-spacing-override,
 		var(--font-letterspacing-display-xs)
 	);
+	--accordion-tab-icon-color-override: var(
+		--leo-detail-accordion-tab-icon-color-override,
+		var(--gray-400)
+	);
+	--accordion-tab-icon-color-hover-override: var(
+		--leo-detail-accordion-tab-icon-color-hover-override,
+		var(--gray-400)
+	);
+	--accordion-tab-icon-color-active-override: var(
+		--leo-detail-accordion-tab-icon-color-active-override,
+		var(--gray-400)
+	);
+	--accordion-tab-icon-color-disabled-override: var(
+		--leo-detail-accordion-tab-icon-color-disabled-override,
+		var(--gray-400)
+	);
+	--accordion-tab-content-font-size-override: var(
+		--leo-detail-accordion-content-font-size-override,
+		var(--font-size-body-md)
+	);
+	--accordion-tab-content-line-height-override: var(
+		--leo-detail-accordion-content-line-height-override,
+		var(--font-lineheight-body-md)
+	);
+	--accordion-tab-content-letter-spacing-override: var(
+		--leo-detail-accordion-content-letter-spacing-override,
+		var(--font-letterspacing-body-md)
+	);
 }
 
 :where(.leo-detail-layout .content-wrapper) {

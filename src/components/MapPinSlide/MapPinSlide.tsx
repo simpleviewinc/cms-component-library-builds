@@ -1,7 +1,8 @@
 import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { ListingType } from '../../types/LEO/ListingType';
+import type { ListingType } from '../../types/LEO/ListingType';
+import type { ListingDetailType } from '../../types/LEO/detail/ListingDetailType';
 import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import LodgingMapPinSlide from './variants/LodgingMapPinSlide';
 import AttractionMapPinSlide from './variants/AttractionMapPinSlide';
@@ -15,7 +16,7 @@ export type MapPinSlideProps = {
 	/**
 	 * The object representing the data to display. Should be from a listing.
 	 */
-	data: ListingType;
+	data: ListingType | ListingDetailType;
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
@@ -56,7 +57,9 @@ const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
 			isEvent: false,
 			isOffer: false,
 			listingsCategoryMap,
-			primaryCategory: data.primary_category?.catid,
+			primaryCategory:
+				(data as ListingType).primary_category?.catid ||
+				(data as ListingDetailType).primaryCategory?.catid,
 		});
 
 		const sharedProps = {

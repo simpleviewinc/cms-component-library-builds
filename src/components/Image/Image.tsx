@@ -50,6 +50,10 @@ export type ImageType = {
 	 * Photo credit for the image
 	 */
 	credit?: string;
+	/**
+	 * Caption relating to the image
+	 */
+	caption?: string;
 };
 
 export type ImageProps = ImageType &

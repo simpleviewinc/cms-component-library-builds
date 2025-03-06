@@ -4,6 +4,8 @@ import MapPinSlideLayoutTemplate, {
 	MapPinSlideLayoutTemplateProps,
 } from './MapPinSlideLayoutTemplate';
 import LineClamp from '../../LineClamp';
+import type { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import styles from '../MapPinSlide.module.css';
 
 const LodgingMapPinSlide = forwardRef<
@@ -16,7 +18,7 @@ const LodgingMapPinSlide = forwardRef<
 	const classes = getClasses({
 		classes: [
 			'map-pin-slide-accommodation',
-			data.booking_price_avg ? 'booking' : '',
+			(data as ListingType).booking_price_avg ? 'booking' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -31,18 +33,22 @@ const LodgingMapPinSlide = forwardRef<
 			{...otherProps}
 			className={classes}
 		>
-			{!!data.booking_price_avg && (
+			{!!(data as ListingType).booking_price_avg && (
 				<p className={styles['meta-text-booking']}>
 					<span className={styles['average-price']}>
-						${data.booking_price_avg}
+						${(data as ListingType).booking_price_avg}
 					</span>{' '}
 					avg. rate
 				</p>
 			)}
-			{!!data.primary_category && (
+			{(!!(data as ListingType).primary_category ||
+				(data as ListingDetailType).primaryCategory) && (
 				<LineClamp maxLine={2}>
 					<p className={styles['meta-text']}>
-						{data.primary_category.subcatname}
+						{(data as ListingType).primary_category
+							?.subcatname ||
+							(data as ListingDetailType).primaryCategory
+								?.subcatname}
 					</p>
 				</LineClamp>
 			)}

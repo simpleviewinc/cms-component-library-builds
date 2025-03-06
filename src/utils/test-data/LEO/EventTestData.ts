@@ -85,9 +85,9 @@ const eventData: EventType[] = [
 		categories: [
 			{
 				calendarid: 1,
-				catname: 'Simpleview Test Data',
+				catname: 'Test Category',
 				catid: 100,
-				catName: 'Simpleview Test Data',
+				catName: 'Test Category',
 				catId: 100,
 			},
 			{

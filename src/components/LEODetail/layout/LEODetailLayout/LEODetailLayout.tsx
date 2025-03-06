@@ -12,16 +12,16 @@ import type {
 	AccordionProps,
 	AccordionTabProps,
 } from '../../../Accordion';
-import type { ListingType } from '../../../../types/LEO/ListingType';
-import type { EventType } from '../../../../types/LEO/EventType';
-import type { OfferType } from '../../../../types/LEO/OfferType';
+import type { ListingDetailType } from '../../../../types/LEO/detail/ListingDetailType';
+import type { EventDetailType } from '../../../../types/LEO/detail/EventDetailType';
+import type { OfferDetailType } from '../../../../types/LEO/detail/OfferDetailType';
 import styles from './LEODetailLayout.module.css';
 
 export type LEODetailLayoutProps = {
 	/**
 	 * The object representing the data to display.
 	 */
-	data: ListingType | EventType | OfferType;
+	data: ListingDetailType | EventDetailType | OfferDetailType;
 	/**
 	 * The type of LEO slide being rendered
 	 */
@@ -135,14 +135,7 @@ const LEODetailLayout = forwardRef<
 		cssModules: [styles],
 	});
 
-	let leoMedia = data.media?.[0];
-	if (!data.media && (data as OfferType)) {
-		leoMedia = {
-			mediaurl: (data as OfferType).mediaurl,
-			mediatype: (data as OfferType).mediatype,
-			mediaid: (data as OfferType).mediaid,
-		};
-	}
+	const leoMedia = data.media?.[0];
 
 	return (
 		<ErrorBoundary name='LEO Detail Layout'>
@@ -151,7 +144,7 @@ const LEODetailLayout = forwardRef<
 				className={classes}
 				{...otherProps}
 			>
-				{leoMedia && (
+				{leoMedia && data.title && (
 					<LEOHeaderLayout
 						sliderMedia={sliderMedia}
 						favoritesData={
@@ -176,7 +169,6 @@ const LEODetailLayout = forwardRef<
 					<LEOSidebarLayout>
 						{sidebarChildren}
 					</LEOSidebarLayout>
-
 					{accordionTabs && (
 						<div className={styles['accordion-wrapper']}>
 							<Accordion
@@ -189,7 +181,11 @@ const LEODetailLayout = forwardRef<
 										key={tab.id}
 										id={tab.id}
 										label={tab.label}
-										heading={2}
+										heading={tab.heading || 2}
+										openIcon={tab.openIcon}
+										closedIcon={tab.closedIcon}
+										disabled={tab.disabled}
+										className={tab.className}
 									>
 										{tab.children}
 									</AccordionTab>
