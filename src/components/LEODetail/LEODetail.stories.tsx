@@ -47,6 +47,7 @@ export const Restaurant = Template.bind({});
 Restaurant.args = {
 	data: restaurantDetailTestData,
 	listingsCategoryMap: listingsDetailCategoryMap,
+	nonLEOListingCategoryMap: listingsCategoryMap,
 };
 
 export const Event = Template.bind({});
