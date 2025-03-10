@@ -9,6 +9,7 @@ import PaginatedSlides, {
 } from '../PaginatedSlides';
 import Button from '../Button';
 import styles from './LEOList.module.css';
+import ButtonGroup from '../ButtonGroup';
 
 export type LEOListProps = {
 	/**
@@ -79,6 +80,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			],
 			cssModules: [styles],
 		});
+
+		function openFiltersMenu() {
+			// TODO: implement openFiltersMenu
+		}
 
 		return (
 			<ErrorBoundary name='LEOList'>
@@ -157,27 +162,52 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 							{map}
 						</div>
 					)}
-					{!!hasMap && (
+					{(!!hasMap || !!filterBarArgs.useBookDirect) && (
 						<div
 							className={`sticky-button ${styles['sticky-button']}`}
 						>
-							<Button
-								onClick={() =>
-									setIsMapVisible((prev) => !prev)
-								}
-								size='xlarge'
-								startIcon={{
-									name: isMapVisible
-										? 'xmark'
-										: 'map-location-dot',
-									appearance: 'regular',
-								}}
-								aria-label={`${
-									isMapVisible ? 'Close' : 'Open'
-								} Map`}
-							>
-								{isMapVisible ? 'Close Map' : 'Map'}
-							</Button>
+							<ButtonGroup>
+								{!!filterBarArgs.useBookDirect && (
+									<Button
+										onClick={openFiltersMenu}
+										size='xlarge'
+										startIcon={{
+											name: 'sliders-simple',
+											appearance: 'regular',
+										}}
+									>
+										Filters
+										{!!filterBarArgs.selectedFilters
+											.length &&
+											` (${filterBarArgs.selectedFilters.length})`}
+									</Button>
+								)}
+								{!!hasMap && (
+									<Button
+										onClick={() =>
+											setIsMapVisible(
+												(prev) => !prev,
+											)
+										}
+										size='xlarge'
+										startIcon={{
+											name: isMapVisible
+												? 'xmark'
+												: 'map-location-dot',
+											appearance: 'regular',
+										}}
+										aria-label={`${
+											isMapVisible
+												? 'Close'
+												: 'Open'
+										} Map`}
+									>
+										{isMapVisible
+											? 'Close Map'
+											: 'Map'}
+									</Button>
+								)}
+							</ButtonGroup>
 						</div>
 					)}
 				</div>
