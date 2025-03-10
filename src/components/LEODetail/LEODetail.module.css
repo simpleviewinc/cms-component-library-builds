@@ -282,6 +282,10 @@
 }
 
 /* ACCORDION */
+:where(.leo-detail :global(.accordion)) {
+	--accordion-tabs-gap-override: var(--leo-detail-accordion-tabs-gap-override, 40px)
+}
+
 :where(.leo-detail :global(.accordion) [data-inner-html] p) {
 	margin: var(
 		--leo-detail-default-accordion-text-margin-override,
@@ -542,5 +546,9 @@
 			--leo-detail-social-icon-gap-override,
 			12px
 		);
+	}
+
+	:where(.leo-detail :global(.accordion)) {
+		--accordion-tabs-gap-override: var(--leo-detail-accordion-tabs-gap-override, 60px)
 	}
 }
