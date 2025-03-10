@@ -283,7 +283,10 @@
 
 /* ACCORDION */
 :where(.leo-detail :global(.accordion)) {
-	--accordion-tabs-gap-override: var(--leo-detail-accordion-tabs-gap-override, 40px)
+	--accordion-tabs-gap-override: var(
+		--leo-detail-accordion-tabs-gap-override,
+		40px
+	);
 }
 
 :where(.leo-detail :global(.accordion) [data-inner-html] p) {
@@ -549,6 +552,9 @@
 	}
 
 	:where(.leo-detail :global(.accordion)) {
-		--accordion-tabs-gap-override: var(--leo-detail-accordion-tabs-gap-override, 60px)
+		--accordion-tabs-gap-override: var(
+			--leo-detail-accordion-tabs-gap-override,
+			60px
+		);
 	}
 }
