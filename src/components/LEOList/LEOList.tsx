@@ -40,6 +40,10 @@ export type LEOListProps = {
 	 * Arguments for the Paginated Slides component
 	 */
 	paginatedSlidesArgs?: Omit<PaginatedSlidesProps, 'children'>;
+	/**
+	 * Function to handle clearing all filters
+	 */
+	onFiltersClear?: () => null;
 } & SVComponent &
 	Omit<React.HtmlHTMLAttributes<HTMLDivElement>, 'results'>;
 
@@ -64,6 +68,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 				currentPage: 1,
 				totalPages: 1,
 			},
+			onFiltersClear,
 			...otherProps
 		},
 		ref,
@@ -85,6 +90,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			// TODO: implement openFiltersMenu
 		}
 
+		function closeFiltersMenu() {
+			// TODO: implement closeFiltersMenu
+		}
+
 		return (
 			<ErrorBoundary name='LEOList'>
 				<div
@@ -97,6 +106,16 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 							className={`filters-cont ${styles['filters-cont']}`}
 						>
 							<LEOFilters filters={filters} />
+							<Button
+								size='xlarge'
+								variant='secondaryGray'
+								onClick={() => {
+									onFiltersClear?.();
+									closeFiltersMenu();
+								}}
+							>
+								Clear All
+							</Button>
 						</div>
 					)}
 					<div
@@ -109,6 +128,35 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 								{...(filterBarArgs as FilterBarProps)}
 							>
 								<LEOFilters filters={filters} />
+								<div
+									className={`sticky-button ${styles['sticky-button']}`}
+								>
+									<ButtonGroup>
+										<Button
+											size='small'
+											startIcon={{
+												name: 'trash-can',
+												appearance: 'regular',
+											}}
+											onClick={() => {
+												onFiltersClear?.();
+												closeFiltersMenu();
+											}}
+										>
+											Clear All
+										</Button>
+										<Button
+											size='small'
+											startIcon={{
+												name: 'check',
+												appearance: 'regular',
+											}}
+											onClick={closeFiltersMenu}
+										>
+											Apply
+										</Button>
+									</ButtonGroup>
+								</div>
 							</FilterBar>
 						</div>
 						{!!sponsoredResults && (
