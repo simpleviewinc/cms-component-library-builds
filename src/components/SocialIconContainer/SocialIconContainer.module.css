@@ -29,7 +29,10 @@
 :where(.social-icons .list) {
 	display: flex;
 	flex-wrap: wrap;
-	justify-content: space-between;
+	justify-content: var(
+		--social-icon-list-justification-override,
+		space-between
+	);
 	align-items: center;
 	flex: 1 0 0;
 	gap: var(--social-icon-gap-override, var(--space-5));
@@ -45,10 +48,16 @@
 
 @container (min-width: 37.5em) {
 	:where(.social-icons .list) {
-		justify-content: center;
+		justify-content: var(
+			--social-icon-list-justification-override,
+			center
+		);
 	}
 
 	:where(.social-icons:has(.title) .list) {
-		justify-content: space-between;
+		justify-content: var(
+			--social-icon-list-justification-override,
+			space-between
+		);
 	}
 }

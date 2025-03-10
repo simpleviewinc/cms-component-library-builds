@@ -12,7 +12,7 @@
 	--filter-spacing-bottom: 0px;
 	--filter-spacing-left: 0px;
 	--filter-pane-width: 100%;
-	--filter-pane-max-width: 390px;
+	--filter-pane-max-width: unset;
 	--filter-pane-margin: var(--filter-spacing-top) 0 0
 		var(--filter-spacing-left);
 	--filter-pane-border-radius: 1rem 1rem 0 0;
@@ -106,12 +106,12 @@
 
 @media (min-width: 37.5em) {
 	:where(dialog.filter-modal) {
-		--filter-spacing-top: 60px;
+		--filter-spacing-top: 24px;
 		--filter-spacing-bottom: 24px;
 		--filter-spacing-left: 24px;
 		--filter-pane-max-width: 500px;
-		--filter-pane-margin: var(--filter-spacing-top) auto auto
-			var(--filter-spacing-left);
+		--filter-pane-margin: var(--filter-spacing-top) auto
+			var(--filter-spacing-top) var(--filter-spacing-left);
 		--filter-pane-border-radius: 1rem;
 		height: fit-content;
 	}
@@ -125,5 +125,15 @@
 		max-height: calc(var(--visible-filter-height) - 60px - 24px);
 		padding-bottom: 40px;
 		height: fit-content;
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(dialog.filter-modal) {
+		--filter-spacing-top: 60px;
+		--filter-spacing-bottom: 24px;
+		--filter-spacing-left: 24px;
+		--filter-pane-margin: var(--filter-spacing-top) auto auto
+			var(--filter-spacing-left);
 	}
 }

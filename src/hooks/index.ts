@@ -6,6 +6,9 @@ export * from './useBuildNavTree';
 export { default as useCloudinaryAsset } from './useCloudinaryAsset';
 export * from './useCloudinaryAsset';
 
+export { default as useCookies } from './useCookies';
+export * from './useCookies';
+
 export { default as useDropdownToggle } from './useDropdownToggle';
 
 export * from './useExpander';

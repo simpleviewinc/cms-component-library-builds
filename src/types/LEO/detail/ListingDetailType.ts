@@ -14,6 +14,7 @@ export type ListingDetailType = LEODetailBaseType & {
 	primaryCategory?: LEODetailPrimaryCategoryType;
 	weburl?: string;
 	phone?: string;
+	tollfree?: string;
 	email?: string;
 	hoursOfOperation?: LEODetailHoursType[];
 	priceScale?: PriceRatingType;
