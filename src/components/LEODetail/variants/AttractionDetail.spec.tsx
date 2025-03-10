@@ -21,7 +21,9 @@ describe('LEO Detail', () => {
 
 		const hasRegion =
 			attractionDetailTestData.region &&
-			detail.textContent?.includes(attractionDetailTestData.region);
+			detail.textContent?.includes(
+				attractionDetailTestData.region,
+			);
 		const hasSubcat =
 			attractionDetailTestData.primaryCategory?.subcatname &&
 			detail.textContent?.includes(
@@ -43,19 +45,25 @@ describe('LEO Detail', () => {
 
 		const hasAddress =
 			attractionDetailTestData.address &&
-			detail.textContent?.includes(attractionDetailTestData.address);
+			detail.textContent?.includes(
+				attractionDetailTestData.address,
+			);
 		const hasPhone =
 			attractionDetailTestData.phone &&
-			detail.textContent?.includes(attractionDetailTestData.phone);
+			detail.textContent?.includes(
+				attractionDetailTestData.phone,
+			);
 		const hasEmail =
 			attractionDetailTestData.email &&
-			detail.textContent?.includes(attractionDetailTestData.email);
-    const hasHoursOfOperations =
+			detail.textContent?.includes(
+				attractionDetailTestData.email,
+			);
+		const hasHoursOfOperations =
 			detail.querySelector('.hours-open');
 		expect(hasAddress).toBeTruthy();
 		expect(hasPhone).toBeTruthy();
 		expect(hasEmail).toBeTruthy();
-    expect(hasHoursOfOperations).toBeTruthy();
+		expect(hasHoursOfOperations).toBeTruthy();
 	});
 
 	it('should display trip advisor', async () => {

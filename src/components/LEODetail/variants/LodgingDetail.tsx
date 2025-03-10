@@ -1,7 +1,8 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailVariantType } from './types';import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
+import type { LEODetailVariantType } from './types';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
 import buildAccordionTabs from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
