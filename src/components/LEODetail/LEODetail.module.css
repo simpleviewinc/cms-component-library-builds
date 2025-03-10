@@ -388,6 +388,7 @@
 
 /* EVENTS AND OFFERS */
 :where(.leo-detail .events-offers) {
+	container-type: inline-size;
 	display: var(--leo-detail-events-and-offers-display-override, flex);
 	flex-direction: var(
 		--leo-detail-events-and-offers-flex-direction-size-override,
