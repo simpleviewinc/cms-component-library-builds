@@ -3,6 +3,18 @@
 	--icon-size: 50px;
 	--icon-color: var(--brand-500);
 	--info-window-offset: 10px;
+
+	--map-marker-position: var(--map-marker-position-override, fixed);
+	--map-marker-translate: var(
+		--map-marker-translate-override,
+		-50% -50%
+	);
+	--map-marker-width: var(--map-marker-width-override, 100%);
+	--map-marker-height: var(--map-marker-height-override, 100svh);
+	--map-marker-padding: var(
+		--map-marker-padding-override,
+		24px 24px 88px
+	);
 }
 
 :where(.btn) {
@@ -61,17 +73,17 @@
 }
 
 :where(.info) {
-	position: fixed;
+	position: var(--map-marker-position);
 	top: 0;
 	left: 0;
-	translate: -50% -50%;
+	translate: var(--map-marker-translate);
 	z-index: var(--layer-important);
 	display: flex;
 	align-items: end;
 	justify-content: center;
-	width: 100%;
-	height: 100svh;
-	padding: 24px 24px 88px;
+	width: var(--map-marker-width);
+	height: var(--map-marker-height);
+	padding: var(--map-marker-padding);
 	pointer-events: none;
 }
 

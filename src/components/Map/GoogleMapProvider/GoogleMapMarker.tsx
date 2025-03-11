@@ -2,7 +2,8 @@ import React from 'react';
 import { POI } from '../types';
 import { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
 import MapPinSlide from '../../MapPinSlide';
-import { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingType } from '../../../types/LEO/ListingType';
+import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import styles from './GoogleMapMarker.module.css';
 
 export type MarkerProps = {
@@ -11,7 +12,7 @@ export type MarkerProps = {
 	// eslint-disable-next-line react/no-unused-prop-types
 	lng: number;
 	icon: React.ReactNode;
-	data: ListingType;
+	data: ListingType | ListingDetailType;
 	selectedPOI: POI['recid'] | undefined;
 	setSelectedPOI: React.Dispatch<
 		React.SetStateAction<POI['recid'] | undefined>
@@ -68,6 +69,7 @@ const Marker = ({
 			className={`${styles.marker} ${
 				selectedPOI === data.recid && styles.active
 			}`}
+			data-map-marker
 		>
 			<button
 				ref={btnRef}

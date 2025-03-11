@@ -1,7 +1,7 @@
 import React, { forwardRef } from 'react';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
+import type { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import LodgingDetail from './variants/LodgingDetail';
 import AttractionDetail from './variants/AttractionDetail';
 import EventDetail from './variants/EventDetail';
@@ -10,27 +10,40 @@ import RestaurantDetail from './variants/RestaurantDetail';
 import TourDetail from './variants/TourDetail';
 import { getListingVariantType } from '../../utils/utils';
 import ErrorBoundary from '../ErrorBoundary';
-import type { ListingType } from '../../types/LEO/ListingType';
-import type { EventType } from '../../types/LEO/EventType';
-import type { OfferType } from '../../types/LEO/OfferType';
+import type { ListingDetailType } from '../../types/LEO/detail/ListingDetailType';
+import type { EventDetailType } from '../../types/LEO/detail/EventDetailType';
+import type { OfferDetailType } from '../../types/LEO/detail/OfferDetailType';
 import type { LEODetailLayoutProps } from './layout/LEODetailLayout/LEODetailLayout';
+import type { CategoryMap } from '../../types/data-types';
+import type { ImageType } from '../Image';
+import type { LEOHeaderLayoutProps } from './layout/LEOHeaderLayout/LEOHeaderLayout';
 import styles from './LEODetail.module.css';
 
 export type LEODetailProps = {
 	/**
-	 * An object with category IDs grouped into macro-categories.
+	 * An object with category IDs grouped into macro-categories for listings data.
 	 */
 	listingsCategoryMap: ListingCategoryMap;
+	/**
+	 * An object with category IDs grouped into macro-categories for non-listings data.
+	 */
+	nonLEOListingCategoryMap?: CategoryMap;
 } & SVComponentWithChildren &
 	Omit<LEODetailLayoutProps, 'leoType'> &
 	React.HTMLAttributes<HTMLElement>;
 
 /**
- * The LEO Detail displays data for LEO layouts with an image with a text
+ * The LEO Detail displays data in set LEO layouts with an image, relevant text and accordion.
  */
 const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 	function LEODetail(
-		{ data, listingsCategoryMap, className = '', ...otherProps },
+		{
+			data,
+			listingsCategoryMap,
+			nonLEOListingCategoryMap,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
@@ -43,20 +56,52 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 		});
 
 		const dataType = getListingVariantType({
-			isListing: (data as ListingType).isListing ?? false,
-			isEvent: (data as EventType).eventid !== undefined,
-			isOffer: (data as OfferType).couponid !== undefined,
+			isListing:
+				(data as ListingDetailType).primaryCategory !==
+				undefined,
+			isEvent: (data as EventDetailType).recurrence !== undefined,
+			isOffer: (data as OfferDetailType).venue !== undefined,
 			listingsCategoryMap,
-			primaryCategory:
-				(data as ListingType).primary_category?.catid ||
-				(data as EventType).categories?.[0]?.catid ||
-				(data as OfferType).categories?.[0]?.categoryid,
+			primaryCategory: (data as ListingDetailType).primaryCategory
+				?.catid,
 		});
+
+		const getSliderArray = (array: ImageType[]) => {
+			const mappedArray = array.map((media) => ({
+				_id: media.id,
+				source: media.defaultSource.imageUrl,
+				type: media.defaultSource.imageUrl
+					? 'image'
+					: ('video' as 'image' | 'video'),
+				defaultImage: media.defaultSource.imageUrl,
+				caption: media.caption,
+				credit: media.credit,
+			}));
+			return mappedArray;
+		};
+
+		const sliderArray = data.media
+			? getSliderArray(data.media)
+			: undefined;
+		let sliderMedia: LEOHeaderLayoutProps['sliderMedia'];
+		if (sliderArray) {
+			sliderMedia = {
+				items: sliderArray,
+				showDots: false,
+				isOpen: true,
+			};
+		}
 
 		const sharedProps = {
 			className: classes,
 			ref,
+			listingsCategoryMap,
+			sliderMedia,
 			...otherProps,
+		};
+
+		const sharedListingProps = {
+			nonLEOListingCategoryMap,
 		};
 
 		switch (dataType) {
@@ -64,8 +109,9 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Lodging LEO Detail'>
 						<LodgingDetail
-							data={data as ListingType}
+							data={data as ListingDetailType}
 							{...sharedProps}
+							{...sharedListingProps}
 						/>
 					</ErrorBoundary>
 				);
@@ -73,8 +119,9 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Restaurant LEO Detail'>
 						<RestaurantDetail
-							data={data as ListingType}
+							data={data as ListingDetailType}
 							{...sharedProps}
+							{...sharedListingProps}
 						/>
 					</ErrorBoundary>
 				);
@@ -82,7 +129,7 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Event LEO Detail'>
 						<EventDetail
-							data={data as EventType}
+							data={data as EventDetailType}
 							{...sharedProps}
 						/>
 					</ErrorBoundary>
@@ -91,8 +138,9 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Tour LEO Detail'>
 						<TourDetail
-							data={data as ListingType}
+							data={data as ListingDetailType}
 							{...sharedProps}
+							{...sharedListingProps}
 						/>
 					</ErrorBoundary>
 				);
@@ -100,8 +148,9 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Attraction LEO Detail'>
 						<AttractionDetail
-							data={data as ListingType}
+							data={data as ListingDetailType}
 							{...sharedProps}
+							{...sharedListingProps}
 						/>
 					</ErrorBoundary>
 				);
@@ -109,7 +158,7 @@ const LEODetail = forwardRef<HTMLDivElement, LEODetailProps>(
 				return (
 					<ErrorBoundary name='Offer LEO Detail'>
 						<OfferDetail
-							data={data as OfferType}
+							data={data as OfferDetailType}
 							{...sharedProps}
 						/>
 					</ErrorBoundary>

@@ -15,9 +15,8 @@ import {
 	mediaGalleryTall,
 	socialMedia,
 } from '../../../../utils/test-data';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../../../utils/test-data/LEO/ListingTestData';
+import { listingsCategoryMapping } from '../../../../utils/test-data/LEO/ListingTestData';
+import { lodgingDetailTestData } from '../../../../utils/test-data/LEO/detail/ListingDetailTestData';
 import Link, { WrapLink } from '../../../Link';
 import Icon from '../../../Icon';
 import { Text } from '../../../Text';
@@ -45,14 +44,14 @@ const headerChildrenEls = (
 			gap: '0.25rem',
 		}}
 	>
-		<Text variant='textSm'>{listingData[0].region}</Text>
+		<Text variant='textSm'>{lodgingDetailTestData.region}</Text>
 		<Text variant='textSm'>
-			{listingData[0].primary_category?.subcatname}
+			{lodgingDetailTestData.primaryCategory?.subcatname}
 		</Text>
-		{listingData[0].weburl && (
+		{lodgingDetailTestData.weburl && (
 			<Link
 				style={{ maxWidth: 'fit-content', marginTop: '20px' }}
-				to={{ url: listingData[0].weburl }}
+				to={{ url: lodgingDetailTestData.weburl }}
 				variant='primary'
 			>
 				Visit Website
@@ -75,7 +74,7 @@ const sidebarChildrenEls = (
 				appearance='light'
 			/>
 			<Text variant='textMd'>
-				{listingData[0].address1} {listingData[0].address2}
+				{lodgingDetailTestData.address}
 			</Text>
 		</div>
 		<div style={{ display: 'flex', gap: '0.5rem' }}>
@@ -83,19 +82,14 @@ const sidebarChildrenEls = (
 				name='phone'
 				appearance='light'
 			/>
-			<Text>{listingData[0].phone}</Text>
+			<Text>{lodgingDetailTestData.phone}</Text>
 		</div>
 		<div style={{ display: 'flex', gap: '0.5rem' }}>
 			<Icon
 				name='envelope'
 				appearance='light'
 			/>
-			<Text variant='textMd'>{listingData[0].email}</Text>
-		</div>
-		<div>
-			<Text variant='textMd'>
-				{listingData[0]?.amenities?.[0]?.value}
-			</Text>
+			<Text variant='textMd'>{lodgingDetailTestData.email}</Text>
 		</div>
 		<div
 			style={{
@@ -104,28 +98,32 @@ const sidebarChildrenEls = (
 				gap: '0.5rem',
 			}}
 		>
-			{listingData[0].tripadvisor?.rating && (
+			{lodgingDetailTestData.tripAdvisor?.rating && (
 				<Rating
-					rating={listingData[0].tripadvisor?.rating}
+					rating={lodgingDetailTestData.tripAdvisor?.rating}
 					tripAdvisorRatingImageUrl={
-						listingData[0].tripadvisor.ratingimage
+						lodgingDetailTestData.tripAdvisor.ratingImage
 					}
 				/>
 			)}
-			{listingData[0].tripadvisor?.rankstring && (
+			{lodgingDetailTestData.tripAdvisor?.rankText && (
 				<Text variant='textMd'>
-					{listingData[0].tripadvisor.rankstring}
+					{lodgingDetailTestData.tripAdvisor.rankText}
 				</Text>
 			)}
-			{listingData[0].tripadvisor?.taurl && (
+			{lodgingDetailTestData.tripAdvisor?.reviewLink && (
 				<WrapLink
-					link={{ url: listingData[0].tripadvisor.taurl }}
+					link={{
+						url: lodgingDetailTestData.tripAdvisor
+							.reviewLink,
+					}}
 				>
 					<Text
 						as='div'
 						variant='textMd'
 					>
-						{listingData[0].tripadvisor.reviews} Reviews
+						{lodgingDetailTestData.tripAdvisor.reviewCount}{' '}
+						Reviews
 						<Icon
 							name='chevron-right'
 							appearance='light'
@@ -149,7 +147,9 @@ const sidebarChildrenEls = (
 		<WrapLink
 			style={{ display: 'flex', gap: '0.5rem' }}
 			link={
-				listingData[0].url ? { url: listingData[0].url } : null
+				lodgingDetailTestData.weburl
+					? { url: lodgingDetailTestData.weburl }
+					: null
 			}
 		>
 			<Icon
@@ -210,8 +210,8 @@ Default.args = {
 		isOpen: true,
 	},
 	leoType: 'attraction',
-	data: listingData[0],
-	title: listingData[0].title,
+	data: lodgingDetailTestData,
+	title: lodgingDetailTestData.title,
 	defaultOpenAccordionTab: '1',
 	accordionTabs: [
 		{
