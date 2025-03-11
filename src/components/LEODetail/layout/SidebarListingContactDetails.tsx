@@ -3,6 +3,7 @@ import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
+import type { EventDetailType } from '../../../types/LEO/detail/EventDetailType';
 import SidebarDetail from './SidebarDetail';
 import styles from '../LEODetail.module.css';
 
@@ -10,7 +11,7 @@ export type SidebarListingContactDetailsProps = {
 	/**
 	 * Data used to populate Sidebar Contact info
 	 */
-	listingData: ListingDetailType;
+	listingData: ListingDetailType | EventDetailType;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -79,7 +80,7 @@ const SidebarListingContactDetails = forwardRef<
 							>
 								{listingData.phone}
 							</a>
-							{listingData.tollfree && (
+							{(listingData as ListingDetailType).tollfree && (
 								<span>
 									<span className={styles.tollfree}>
 										Toll Free:{' '}
@@ -88,9 +89,9 @@ const SidebarListingContactDetails = forwardRef<
 										className={
 											styles['contact-link']
 										}
-										href={`tel:${listingData.tollfree}`}
+										href={`tel:${(listingData as ListingDetailType).tollfree}`}
 									>
-										{listingData.tollfree}
+										{(listingData as ListingDetailType).tollfree}
 									</a>
 								</span>
 							)}
