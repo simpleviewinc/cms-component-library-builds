@@ -61,9 +61,19 @@ export type FilterBarProps = {
 	 */
 	guestCount?: number;
 	/**
-	 * React state setter for the gues count if using the Book Direct variant.
+	 * React state setter for the guest count if using the Book Direct variant.
 	 */
 	onGuestCountChange?: (target: number) => void;
+	/**
+	 * Whether or not the filter overlay is open
+	 */
+	isFilterOverlayOpen?: boolean;
+	/**
+	 * React state setter for filter overlay open/close
+	 */
+	setIsFilterOverlayOpen?: React.Dispatch<
+		React.SetStateAction<boolean>
+	>;
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -84,6 +94,8 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 			setEndDate,
 			guestCount,
 			onGuestCountChange,
+			isFilterOverlayOpen = false,
+			setIsFilterOverlayOpen,
 			className = '',
 			children,
 			...args
@@ -98,8 +110,17 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 			],
 			cssModules: [styles],
 		});
-		const [filterOverlayOpen, setFilterOverlayOpen] =
-			useState<boolean>(false);
+		const [
+			filterOverlayOpenFallback,
+			setFilterOverlayOpenFallback,
+		] = useState<boolean>(isFilterOverlayOpen);
+
+		// use the provided state setter or fallback to internal state
+		const filterOverlayOpen = setIsFilterOverlayOpen
+			? isFilterOverlayOpen
+			: filterOverlayOpenFallback;
+		const setFilterOverlayOpen =
+			setIsFilterOverlayOpen || setFilterOverlayOpenFallback;
 
 		return (
 			<ErrorBoundary name='FilterBar'>

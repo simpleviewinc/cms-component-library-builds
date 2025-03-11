@@ -35,7 +35,10 @@ export type LEOListProps = {
 	/**
 	 * Arguments for the Filter Bar component
 	 */
-	filterBarArgs?: Omit<FilterBarProps, 'children'>;
+	filterBarArgs?: Omit<
+		FilterBarProps,
+		'children' | 'isFilterOverlayOpen' | 'setIsFilterOverlayOpen'
+	>;
 	/**
 	 * Arguments for the Paginated Slides component
 	 */
@@ -76,6 +79,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 		const hasMap = !!showMap && !!map;
 
 		const [isMapVisible, setIsMapVisible] = useState(false);
+		const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
 
 		const classes = getClasses({
 			classes: [
@@ -85,14 +89,6 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			],
 			cssModules: [styles],
 		});
-
-		function openFiltersMenu() {
-			// TODO: implement openFiltersMenu
-		}
-
-		function closeFiltersMenu() {
-			// TODO: implement closeFiltersMenu
-		}
 
 		return (
 			<ErrorBoundary name='LEOList'>
@@ -111,7 +107,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 								variant='secondaryGray'
 								onClick={() => {
 									onFiltersClear?.();
-									closeFiltersMenu();
+									setIsFilterMenuOpen(false);
 								}}
 							>
 								Clear All
@@ -126,6 +122,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						>
 							<FilterBar
 								{...(filterBarArgs as FilterBarProps)}
+								isFilterOverlayOpen={isFilterMenuOpen}
+								setIsFilterOverlayOpen={
+									setIsFilterMenuOpen
+								}
 							>
 								<LEOFilters filters={filters} />
 								<div
@@ -140,7 +140,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 											}}
 											onClick={() => {
 												onFiltersClear?.();
-												closeFiltersMenu();
+												setIsFilterMenuOpen(
+													false,
+												);
 											}}
 										>
 											Clear All
@@ -151,7 +153,11 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 												name: 'check',
 												appearance: 'regular',
 											}}
-											onClick={closeFiltersMenu}
+											onClick={() =>
+												setIsFilterMenuOpen(
+													false,
+												)
+											}
 										>
 											Apply
 										</Button>
@@ -217,7 +223,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 							<ButtonGroup>
 								{!!filterBarArgs.useBookDirect && (
 									<Button
-										onClick={openFiltersMenu}
+										onClick={() =>
+											setIsFilterMenuOpen(true)
+										}
 										size='xlarge'
 										startIcon={{
 											name: 'sliders-simple',
