@@ -91,7 +91,7 @@ const AttractionDetail = forwardRef<
 	);
 
 	return (
-		<ErrorBoundary name='Restaurant Detail'>
+		<ErrorBoundary name='Attraction Detail'>
 			<LEODetailLayout
 				ref={ref}
 				className={classes}
