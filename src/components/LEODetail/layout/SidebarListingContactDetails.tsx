@@ -80,7 +80,8 @@ const SidebarListingContactDetails = forwardRef<
 							>
 								{listingData.phone}
 							</a>
-							{(listingData as ListingDetailType).tollfree && (
+							{(listingData as ListingDetailType)
+								.tollfree && (
 								<span>
 									<span className={styles.tollfree}>
 										Toll Free:{' '}
@@ -89,9 +90,17 @@ const SidebarListingContactDetails = forwardRef<
 										className={
 											styles['contact-link']
 										}
-										href={`tel:${(listingData as ListingDetailType).tollfree}`}
+										href={`tel:${
+											(
+												listingData as ListingDetailType
+											).tollfree
+										}`}
 									>
-										{(listingData as ListingDetailType).tollfree}
+										{
+											(
+												listingData as ListingDetailType
+											).tollfree
+										}
 									</a>
 								</span>
 							)}

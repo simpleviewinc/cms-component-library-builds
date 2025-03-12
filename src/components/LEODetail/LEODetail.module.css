@@ -45,7 +45,12 @@
 	);
 }
 
-:where(.leo-detail .header-wrapper .header-text-content a.link-wrapper:hover) {
+:where(
+		.leo-detail
+			.header-wrapper
+			.header-text-content
+			a.link-wrapper:hover
+	) {
 	text-decoration: underline;
 }
 
@@ -78,29 +83,49 @@
 }
 
 :where(.leo-detail .sidebar-text-detail span) {
-	color: var(--leo-detail-sidebar-detail-text-color-override,
-			var(--gray-900));
-	font-size: var(--leo-detail-sidebar-detail-text-font-size-override,
-			var(--font-size-text-sm));
-	line-height: var(--leo-detail-sidebar-detail-text-line-height-override,
-			var(--font-lineheight-text-sm));
-	letter-spacing: var(--leo-detail-sidebar-detail-text-letter-spacing-override,
-			var(--font-letterspacing-text-sm));
-	font-weight: var(--leo-detail-sidebar-detail-text-font-weight-override,
-			var(--font-weight-medium));
+	color: var(
+		--leo-detail-sidebar-detail-text-color-override,
+		var(--gray-900)
+	);
+	font-size: var(
+		--leo-detail-sidebar-detail-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--leo-detail-sidebar-detail-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--leo-detail-sidebar-detail-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	font-weight: var(
+		--leo-detail-sidebar-detail-text-font-weight-override,
+		var(--font-weight-medium)
+	);
 }
 
 :where(.leo-detail .sidebar-text-detail .detail-header) {
-	color: var(--leo-detail-sidebar-detail-text-header-color-override,
-			var(--gray-900));
-	font-size: var(--leo-detail-sidebar-detail-text-header-font-size-override,
-			var(--font-size-text-sm));
-	line-height: var(--leo-detail-sidebar-detail-text-header-line-height-override,
-			var(--font-lineheight-text-sm));
-	letter-spacing: var(--leo-detail-sidebar-detail-text-header-letter-spacing-override,
-			var(--font-letterspacing-text-sm));
-	font-weight: var(--leo-detail-sidebar-detail-text-header-font-weight-override,
-			var(--font-weight-bold));
+	color: var(
+		--leo-detail-sidebar-detail-text-header-color-override,
+		var(--gray-900)
+	);
+	font-size: var(
+		--leo-detail-sidebar-detail-text-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--leo-detail-sidebar-detail-text-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--leo-detail-sidebar-detail-text-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	font-weight: var(
+		--leo-detail-sidebar-detail-text-header-font-weight-override,
+		var(--font-weight-bold)
+	);
 }
 
 :where(.leo-detail .sidebar-text-detail .detail-text-link) {
@@ -528,22 +553,34 @@
 	}
 
 	:where(.leo-detail .sidebar-text-detail span) {
-		font-size: var(--leo-detail-sidebar-detail-text-font-size-override,
-				var(--font-size-text-md));
-		line-height: var(--leo-detail-sidebar-detail-text-line-height-override,
-				var(--font-lineheight-text-md));
-		letter-spacing: var(--leo-detail-sidebar-detail-text-letter-spacing-override,
-				var(--font-letterspacing-text-md));
-		}
-	
+		font-size: var(
+			--leo-detail-sidebar-detail-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-sidebar-detail-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-sidebar-detail-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
 	:where(.leo-detail .sidebar-text-detail .detail-header) {
-		font-size: var(--leo-detail-sidebar-detail-text-header-font-size-override,
-				var(--font-size-text-md));
-		line-height: var(--leo-detail-sidebar-detail-text-header-line-height-override,
-				var(--font-lineheight-text-md));
-		letter-spacing: var(--leo-detail-sidebar-detail-text-header-letter-spacing-override,
-				var(--font-letterspacing-text-md));
-		}
+		font-size: var(
+			--leo-detail-sidebar-detail-text-header-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-sidebar-detail-text-header-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-sidebar-detail-text-header-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
 
 	:where(.leo-detail .sidebar-detail .detail-text) {
 		font-size: var(

@@ -10,7 +10,7 @@ export type HeaderTextProps = {
 	/**
 	 * An array of string to render as styled text.
 	 */
-	text: (string | { text: string, url?: string})[];
+	text: (string | { text: string; url?: string })[];
 	/**
 	 * Overrides the text styling.
 	 */
@@ -53,18 +53,28 @@ const HeaderText = forwardRef<HTMLDivElement, HeaderTextProps>(
 											{content}
 										</Text>
 									);
-								};
-									return (
-										<WrapLink key={content.text} className={styles['link-wrapper']} link={content.url ? { url: content.url } : null}>
-											<Text
-												className={styles.subcat}
-												{...textProps}
-												>
-												{content.text}
-											</Text>
-										</WrapLink>
-									);
-						})}
+								}
+								return (
+									<WrapLink
+										key={content.text}
+										className={
+											styles['link-wrapper']
+										}
+										link={
+											content.url
+												? { url: content.url }
+												: null
+										}
+									>
+										<Text
+											className={styles.subcat}
+											{...textProps}
+										>
+											{content.text}
+										</Text>
+									</WrapLink>
+								);
+							})}
 					</div>
 				</div>
 			</ErrorBoundary>

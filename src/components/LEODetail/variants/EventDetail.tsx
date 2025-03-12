@@ -42,7 +42,10 @@ const EventDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
 				{eventData.venue && eventData.dateRange && (
 					<HeaderText
 						text={[
-							{ text: eventData.venue.title, url: eventData.venue.url },
+							{
+								text: eventData.venue.title,
+								url: eventData.venue.url,
+							},
 							eventData.dateRange,
 						]}
 					/>
@@ -56,7 +59,9 @@ const EventDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
 		const sidebarChildrenEls = (
 			<div className={styles['sidebar-wrapper']}>
 				<div className={styles['event-detail-wrapper']}>
-					<div className={styles['event-text-detail-wrapper']}>
+					<div
+						className={styles['event-text-detail-wrapper']}
+					>
 						<SidebarTextDetail
 							header='Presented By: '
 							body={eventData.presentedBy}
