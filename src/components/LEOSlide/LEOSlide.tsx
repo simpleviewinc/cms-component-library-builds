@@ -17,6 +17,7 @@ import TourSlide from './variants/TourSlide';
 import { getListingVariantType } from '../../utils/utils';
 import ErrorBoundary from '../ErrorBoundary';
 import { LEOSlideLayoutProps } from './layout/LEOSlideLayout';
+import { POI } from '../Map/types';
 import styles from './LEOSlide.module.css';
 
 export type LEOSlideProps = {
@@ -36,8 +37,12 @@ export type LEOSlideProps = {
 	 * React state setter for the selected slide to be focused on the map when in the `'map'` `pageLayoutType`.
 	 */
 	onMapButtonClickHandler?: React.Dispatch<
-		React.SetStateAction<string>
+		React.SetStateAction<POI['recid']>
 	>;
+	/**
+	 * Callback function to run when the "view on map" button is pressed
+	 */
+	onMapButtonClickCallback?: () => void;
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
@@ -80,6 +85,7 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 			pageLayoutType = 'default',
 			hasTripBuilder = false,
 			onMapButtonClickHandler,
+			onMapButtonClickCallback,
 			rateLabel = 'Starting At',
 			numberOfDeals = 0,
 			children,
@@ -125,6 +131,7 @@ const LEOSlide = forwardRef<HTMLDivElement, LEOSlideProps>(
 		const sharedMapProps = {
 			pageLayoutType,
 			onMapButtonClickHandler,
+			onMapButtonClickCallback,
 		};
 
 		switch (dataType) {

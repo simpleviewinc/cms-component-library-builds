@@ -47,6 +47,14 @@ export type LEOListProps = {
 	 * Function to handle clearing all filters
 	 */
 	onFiltersClear?: () => null;
+	/**
+	 * React state for handling map open state on mobile/tablet
+	 */
+	isMapVisible?: boolean;
+	/**
+	 * React state setter for handling map open state on mobile/tablet
+	 */
+	setIsMapVisible?: React.Dispatch<React.SetStateAction<boolean>>;
 } & SVComponent &
 	Omit<React.HtmlHTMLAttributes<HTMLDivElement>, 'results'>;
 
@@ -72,13 +80,24 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 				totalPages: 1,
 			},
 			onFiltersClear,
+			isMapVisible: isMapVisibleArg,
+			setIsMapVisible: setIsMapVisibleArg,
 			...otherProps
 		},
 		ref,
 	) {
 		const hasMap = !!showMap && !!map;
 
-		const [isMapVisible, setIsMapVisible] = useState(false);
+		const [isMapVisibleFallback, setIsMapVisibleFallback] =
+			useState(false);
+
+		// use the provided state setter or fallback to internal state
+		const isMapVisible = setIsMapVisibleArg
+			? isMapVisibleArg
+			: isMapVisibleFallback;
+		const setIsMapVisible =
+			setIsMapVisibleArg || setIsMapVisibleFallback;
+
 		const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
 
 		const classes = getClasses({

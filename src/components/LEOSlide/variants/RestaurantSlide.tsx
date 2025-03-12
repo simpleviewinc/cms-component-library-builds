@@ -22,6 +22,7 @@ const RestaurantSlide = forwardRef<
 		imageAspectRatio,
 		pageLayoutType,
 		onMapButtonClickHandler,
+		onMapButtonClickCallback,
 		className = '',
 		...otherProps
 	},
@@ -92,6 +93,9 @@ const RestaurantSlide = forwardRef<
 						slideId={`${listingData.recid}`}
 						onMapButtonClickHandler={
 							onMapButtonClickHandler
+						}
+						onMapButtonClickCallback={
+							onMapButtonClickCallback
 						}
 					/>
 				)}

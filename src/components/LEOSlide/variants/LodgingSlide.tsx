@@ -23,6 +23,7 @@ const LodgingSlide = forwardRef<
 		imageAspectRatio,
 		pageLayoutType,
 		onMapButtonClickHandler,
+		onMapButtonClickCallback,
 		rateLabel,
 		numberOfDeals,
 		className = '',
@@ -174,6 +175,9 @@ const LodgingSlide = forwardRef<
 						slideId={`${listingData.recid}`}
 						onMapButtonClickHandler={
 							onMapButtonClickHandler
+						}
+						onMapButtonClickCallback={
+							onMapButtonClickCallback
 						}
 					/>
 				)}
