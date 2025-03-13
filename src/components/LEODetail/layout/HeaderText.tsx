@@ -10,7 +10,7 @@ export type HeaderTextProps = {
 	/**
 	 * An array of string to render as styled text.
 	 */
-	text: (string | { text: string, url?: string})[];
+	text: (string | { text: string; url?: string })[];
 	/**
 	 * Overrides the text styling.
 	 */

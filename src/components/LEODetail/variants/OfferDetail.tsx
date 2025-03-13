@@ -67,7 +67,7 @@ const OfferDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
 				<div className={styles['hide-on-mobile']}>
 					<SidebarListingContactDetails
 						listingData={offerData}
-						/>
+					/>
 				</div>
 				{offerData.weburl && (
 					<UrlButton
