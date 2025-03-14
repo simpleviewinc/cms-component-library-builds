@@ -1,0 +1,8 @@
+:where(.leo-detail-attraction .sidebar-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(
+		--leo-attraction-detail-sidebar-gap-override,
+		var(--space-8)
+	);
+}

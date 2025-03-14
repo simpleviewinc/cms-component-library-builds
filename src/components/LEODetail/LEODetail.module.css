@@ -282,6 +282,13 @@
 }
 
 /* ACCORDION */
+:where(.leo-detail :global(.accordion)) {
+	--accordion-tabs-gap-override: var(
+		--leo-detail-accordion-tabs-gap-override,
+		40px
+	);
+}
+
 :where(.leo-detail :global(.accordion) [data-inner-html] p) {
 	margin: var(
 		--leo-detail-default-accordion-text-margin-override,
@@ -384,6 +391,7 @@
 
 /* EVENTS AND OFFERS */
 :where(.leo-detail .events-offers) {
+	container-type: inline-size;
 	display: var(--leo-detail-events-and-offers-display-override, flex);
 	flex-direction: var(
 		--leo-detail-events-and-offers-flex-direction-size-override,
@@ -541,6 +549,13 @@
 		--social-icon-gap-override: var(
 			--leo-detail-social-icon-gap-override,
 			12px
+		);
+	}
+
+	:where(.leo-detail :global(.accordion)) {
+		--accordion-tabs-gap-override: var(
+			--leo-detail-accordion-tabs-gap-override,
+			60px
 		);
 	}
 }

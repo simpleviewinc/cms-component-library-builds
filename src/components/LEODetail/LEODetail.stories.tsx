@@ -28,6 +28,7 @@ export const Attraction = Template.bind({});
 Attraction.args = {
 	data: attractionDetailTestData,
 	listingsCategoryMap: listingsDetailCategoryMap,
+	nonLEOListingCategoryMap: listingsCategoryMap,
 };
 
 export const Lodging = Template.bind({});
