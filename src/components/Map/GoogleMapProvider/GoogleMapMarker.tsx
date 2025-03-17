@@ -17,7 +17,7 @@ export type MarkerProps = {
 	setSelectedPOI: React.Dispatch<
 		React.SetStateAction<POI['recid'] | undefined>
 	>;
-	listingsCategoryMap: ListingCategoryMap;
+	listingsCategoryMap?: ListingCategoryMap;
 	handler: (_id: POI['recid']) => void;
 } & React.HTMLAttributes<HTMLElement>;
 
@@ -79,7 +79,7 @@ const Marker = ({
 			>
 				<span aria-hidden='true'>{icon}</span>
 			</button>
-			{selectedPOI === data.recid ? (
+			{(selectedPOI === data.recid && listingsCategoryMap) ? (
 				<div className={styles.info}>
 					<MapPinSlide
 						data={data}

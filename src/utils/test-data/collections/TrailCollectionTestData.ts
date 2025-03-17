@@ -177,6 +177,10 @@ const trailCollectionTestData: TrailCollectionType[] = [
 			type: 'Point',
 			coordinates: [-111.1670981, 32.2846228],
 		},
+		address: 'Tucson, AZ 85743',
+		link: {
+			url: 'http://simpleviewinc.com',
+		},
 		created: '2023-03-30T18:01:57.547Z',
 		core_cms_tags_ids: [
 			'5ea0a6e75c34192cb9e776d7',
