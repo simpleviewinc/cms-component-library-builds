@@ -130,6 +130,7 @@
 	);
 }
 
+:where(.leo-detail .sidebar-detail :global(.icon)),
 :where(.leo-detail .sidebar-detail .contact-icon) {
 	--icon-color-override: var(
 		--leo-detail-contact-icon-color-override,
