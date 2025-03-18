@@ -12,14 +12,15 @@ export type LightboxMediaProps = {
 	/**
 	 * Sets the media type to display.
 	 */
-	type: 'slider' | 'video' | 'image';
+	type: 'slider' | 'video' | 'image' | 'component';
 	/**
 	 * The media object to display.
 	 */
 	media:
 		| LightboxSliderProps
 		| LightboxVideoProps
-		| LightboxImageProps;
+		| LightboxImageProps
+		| React.ReactElement;
 	/**
 	 * A variable to track if the Lightbox is open.
 	 */
@@ -69,6 +70,10 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 								{...(media as LightboxImageProps)}
 							/>
 						</div>
+					);
+				case 'component':
+					return (
+						(media as React.ReactElement)
 					);
 				default:
 					return <div>{/** No type found for item */}</div>;
