@@ -4,12 +4,13 @@ import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import { Text, TextProps } from '../../Text';
 import styles from '../LEODetail.module.css';
+import { WrapLink } from '../../Link';
 
 export type HeaderTextProps = {
 	/**
 	 * An array of string to render as styled text.
 	 */
-	text: string[];
+	text: (string | { text: string; url?: string })[];
 	/**
 	 * Overrides the text styling.
 	 */
@@ -41,15 +42,39 @@ const HeaderText = forwardRef<HTMLDivElement, HeaderTextProps>(
 				>
 					<div className={styles['header-text-content']}>
 						{text.length > 0 &&
-							text.map((content) => (
-								<Text
-									className={styles.subcat}
-									key={content}
-									{...textProps}
-								>
-									{content}
-								</Text>
-							))}
+							text.map((content) => {
+								if (typeof content === 'string') {
+									return (
+										<Text
+											className={styles.subcat}
+											key={content}
+											{...textProps}
+										>
+											{content}
+										</Text>
+									);
+								}
+								return (
+									<WrapLink
+										key={content.text}
+										className={
+											styles['link-wrapper']
+										}
+										link={
+											content.url
+												? { url: content.url }
+												: null
+										}
+									>
+										<Text
+											className={styles.subcat}
+											{...textProps}
+										>
+											{content.text}
+										</Text>
+									</WrapLink>
+								);
+							})}
 					</div>
 				</div>
 			</ErrorBoundary>
