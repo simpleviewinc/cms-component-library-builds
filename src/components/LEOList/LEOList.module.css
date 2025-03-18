@@ -131,6 +131,8 @@
 		padding-block: 2.5rem;
 		padding-inline: 3.75rem;
 		flex: 0 1 33.75rem;
+		border-right: 1px solid var(--gray-200);
+		box-shadow: var(--shadow-sm);
 	}
 
 	:where(.leo-list:not(:global(.with-map)) .results-cont) {
