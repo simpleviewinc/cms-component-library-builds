@@ -1,6 +1,9 @@
 import React, { forwardRef } from 'react';
 import type { TrailData } from '../TrailDetail';
-import type { AccordionProps, AccordionTabProps } from '../../Accordion';
+import type {
+	AccordionProps,
+	AccordionTabProps,
+} from '../../Accordion';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -8,23 +11,29 @@ import { Accordion, AccordionTab } from '../../Accordion';
 import styles from '../TrailDetail.module.css';
 
 export type TrailAccordionProps = {
-  /**
-   * Sets the Accordion Tabs.
-   */
-  accordionTabs?: (AccordionTabProps & {
-    children?: React.ReactNode;
-  })[];
-  /**
-   * Sets the default open tab, if any, for the Accordion.
-   */
-  defaultOpenAccordionTab?: AccordionProps['defaultOpen'];
+	/**
+	 * Sets the Accordion Tabs.
+	 */
+	accordionTabs?: (AccordionTabProps & {
+		children?: React.ReactNode;
+	})[];
+	/**
+	 * Sets the default open tab, if any, for the Accordion.
+	 */
+	defaultOpenAccordionTab?: AccordionProps['defaultOpen'];
 } & SVComponent &
-  TrailData &
-  React.HtmlHTMLAttributes<HTMLDivElement>;
+	TrailData &
+	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const TrailAccordion = forwardRef<HTMLDivElement, TrailAccordionProps>(
 	function TrailAccordion(
-		{ data, accordionTabs, defaultOpenAccordionTab, className = '', ...otherProps },
+		{
+			data,
+			accordionTabs,
+			defaultOpenAccordionTab,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({

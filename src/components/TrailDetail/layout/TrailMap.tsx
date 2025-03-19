@@ -4,10 +4,12 @@ import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import Map, { MapProps, MapProviders } from '../../Map';
-import MapPlaceholder, { MapPlaceholderProps } from '../../MapPlaceholder';
+import MapPlaceholder, {
+	MapPlaceholderProps,
+} from '../../MapPlaceholder';
 import LightboxButton from '../../LightboxButton';
 import ExpandButton, { ExpandButtonProps } from '../../ExpandButton';
-import LightboxMedia  from '../../LightboxMedia/LightboxMedia';
+import LightboxMedia from '../../LightboxMedia/LightboxMedia';
 import styles from '../TrailDetail.module.css';
 
 export type TrailMapProps = {
@@ -40,36 +42,37 @@ export type TrailMapProps = {
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
-	function TrailMap({
-		data,
-		useMapPlaceholder,
-		hideMapExpandButton = false,
-		mapProps = {
-			provider: MapProviders.google,
-			centerPoint: {
-				lat: data.geolocation.coordinates[1],
-				long: data.geolocation.coordinates[0],
-			},
-			zoom: 14
-		},
-		mapExpandButtonText,
-		mapExpandButtonIcon,
-		mapPlaceholderProps = {
-			buttonText: 'View Map',
-			placeholderImage: {
-				altText: 'Map Placeholder',
-				defaultSource: {
-					imageUrl:
-						'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
+	function TrailMap(
+		{
+			data,
+			useMapPlaceholder,
+			hideMapExpandButton = false,
+			mapProps = {
+				provider: MapProviders.google,
+				centerPoint: {
+					lat: data.geolocation.coordinates[1],
+					long: data.geolocation.coordinates[0],
 				},
-				id: 'placeholder',
+				zoom: 14,
 			},
-			variant: 'primary',
-			startIcon: { name: 'expand' }
+			mapExpandButtonText,
+			mapExpandButtonIcon,
+			mapPlaceholderProps = {
+				buttonText: 'View Map',
+				placeholderImage: {
+					altText: 'Map Placeholder',
+					defaultSource: {
+						imageUrl:
+							'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
+					},
+					id: 'placeholder',
+				},
+				variant: 'primary',
+				startIcon: { name: 'expand' },
+			},
+			className = '',
+			...otherProps
 		},
-		className = '',
-		...otherProps
-	},
 		ref,
 	) {
 		const classes = getClasses({
@@ -81,29 +84,22 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 			false,
 		);
 
-		const mapComponent = (
-			<Map
-				{...mapProps}
-			/>
-		);
+		const mapComponent = <Map {...mapProps} />;
 
 		const lightboxComponent = (
 			<>
 				<LightboxButton
-					className={
-						styles[
-							'lightbox-expand-button'
-						]
-					}
+					className={styles['lightbox-expand-button']}
 					isOpen={isOpen}
 					setIsOpen={setIsOpen}
 					customButton={
 						<ExpandButton
-							icon={mapExpandButtonIcon || {
-								name: 'expand',
-								appearance:
-									'sharp-regular',
-							}}
+							icon={
+								mapExpandButtonIcon || {
+									name: 'expand',
+									appearance: 'sharp-regular',
+								}
+							}
 						/>
 					}
 				>

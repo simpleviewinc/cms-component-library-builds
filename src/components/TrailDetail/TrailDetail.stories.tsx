@@ -43,7 +43,9 @@ const mappedSliderItems = sliderItems.map((item) => ({
 	credit: item.credit,
 }));
 
-const Template: StoryFn<typeof TrailDetail> = (args: TrailDetailProps) => {
+const Template: StoryFn<typeof TrailDetail> = (
+	args: TrailDetailProps,
+) => {
 	return <TrailDetail {...args} />;
 };
 

@@ -1,2 +1,2 @@
-export { default } from  './TrailDetail';
+export { default } from './TrailDetail';
 export * from './TrailDetail';

@@ -79,7 +79,7 @@ const Marker = ({
 			>
 				<span aria-hidden='true'>{icon}</span>
 			</button>
-			{(selectedPOI === data.recid && listingsCategoryMap) ? (
+			{selectedPOI === data.recid && listingsCategoryMap ? (
 				<div className={styles.info}>
 					<MapPinSlide
 						data={data}

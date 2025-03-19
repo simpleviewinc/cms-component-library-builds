@@ -8,7 +8,7 @@ import Icon from '../../Icon';
 import Link from '../../Link';
 import DifficultySticker, {
 	DifficultyStickerProps,
-  DifficultyLevel
+	DifficultyLevel,
 } from '../../DifficultySticker';
 import DateComponent from '../../Date';
 import styles from '../TrailDetail.module.css';
@@ -38,7 +38,15 @@ const TrailTextDetails = forwardRef<
 	HTMLDivElement,
 	TrailTextDetailsProps
 >(function TrailTextDetails(
-	{ data, region, distanceMeasure, ascentMeasure, dateFormat, className = '', ...otherProps },
+	{
+		data,
+		region,
+		distanceMeasure,
+		ascentMeasure,
+		dateFormat,
+		className = '',
+		...otherProps
+	},
 	ref,
 ) {
 	const classes = getClasses({
@@ -153,7 +161,7 @@ const TrailTextDetails = forwardRef<
 								</span>
 								{data.start_date && (
 									<DateComponent
-                    format={dateFormat}
+										format={dateFormat}
 										date={data.start_date}
 									/>
 								)}
@@ -164,7 +172,7 @@ const TrailTextDetails = forwardRef<
 								}`}
 								{data.end_date && (
 									<DateComponent
-                    format={dateFormat}
+										format={dateFormat}
 										date={data.end_date}
 									/>
 								)}

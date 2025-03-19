@@ -72,9 +72,7 @@ const LightboxMedia = forwardRef<HTMLDivElement, LightboxMediaProps>(
 						</div>
 					);
 				case 'component':
-					return (
-						(media as React.ReactElement)
-					);
+					return media as React.ReactElement;
 				default:
 					return <div>{/** No type found for item */}</div>;
 			}
