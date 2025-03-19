@@ -3,10 +3,10 @@ import type { TrailData } from '../TrailDetail';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import Map, { MapProviders } from '../../Map';
-import MapPlaceholder from '../../MapPlaceholder';
+import Map, { MapProps, MapProviders } from '../../Map';
+import MapPlaceholder, { MapPlaceholderProps } from '../../MapPlaceholder';
 import LightboxButton from '../../LightboxButton';
-import ExpandButton from '../../ExpandButton';
+import ExpandButton, { ExpandButtonProps } from '../../ExpandButton';
 import LightboxMedia  from '../../LightboxMedia/LightboxMedia';
 import styles from '../TrailDetail.module.css';
 
@@ -18,14 +18,58 @@ export type TrailMapProps = {
 	/**
 	 * Show the map expand button that will open the map in a lightbox.
 	 */
-	showMapExpandButton: boolean;
+	hideMapExpandButton?: boolean;
+	/**
+	 * Text overrride for the map's expand button.
+	 */
+	mapExpandButtonText?: string;
+	/**
+	 * Icon overrride for the map's expand button.
+	 */
+	mapExpandButtonIcon?: ExpandButtonProps['icon'];
+	/**
+	 * Props to overrride the map defaults.
+	 */
+	mapProps?: MapProps;
+	/**
+	 * Props to overrride the map placeholder defaults.
+	 */
+	mapPlaceholderProps?: MapPlaceholderProps;
 } & SVComponent &
 	TrailData &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
-	function TrailMap(
-		{ data, useMapPlaceholder, showMapExpandButton, className = '', ...otherProps },
+	function TrailMap({
+		data,
+		useMapPlaceholder,
+		hideMapExpandButton = false,
+		mapProps = {
+			provider: MapProviders.google,
+			centerPoint: {
+				lat: data.geolocation.coordinates[1],
+				long: data.geolocation.coordinates[0],
+			},
+			zoom: 14
+		},
+		mapExpandButtonText,
+		mapExpandButtonIcon,
+		mapPlaceholderProps = {
+			buttonText: 'View Map',
+			placeholderImage: {
+				altText: 'Map Placeholder',
+				defaultSource: {
+					imageUrl:
+						'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
+				},
+				id: 'placeholder',
+			},
+			variant: 'primary',
+			startIcon: { name: 'expand' }
+		},
+		className = '',
+		...otherProps
+	},
 		ref,
 	) {
 		const classes = getClasses({
@@ -37,6 +81,43 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 			false,
 		);
 
+		const mapComponent = (
+			<Map
+				{...mapProps}
+			/>
+		);
+
+		const lightboxComponent = (
+			<>
+				<LightboxButton
+					className={
+						styles[
+							'lightbox-expand-button'
+						]
+					}
+					isOpen={isOpen}
+					setIsOpen={setIsOpen}
+					customButton={
+						<ExpandButton
+							icon={mapExpandButtonIcon || {
+								name: 'expand',
+								appearance:
+									'sharp-regular',
+							}}
+						/>
+					}
+				>
+					{`${mapExpandButtonText || 'View Trail Map'}`}
+				</LightboxButton>
+				<LightboxMedia
+					isOpen={isOpen}
+					setIsOpen={setIsOpen}
+					type='component'
+					media={mapComponent}
+				/>
+			</>
+		);
+
 		return (
 			<ErrorBoundary name='Trail Map'>
 				<div
@@ -45,82 +126,16 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 					{...otherProps}
 				>
 					{useMapPlaceholder ? (
-						<MapPlaceholder
-							buttonText='View Map'
-							placeholderImage={{
-								altText: 'Map Placeholder',
-								defaultSource: {
-									height: 980,
-									imageUrl:
-										'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
-									width: 626,
-								},
-								id: 'placeholder',
-							}}
-							variant='primary'
-							startIcon={{ name: 'expand' }}
-						>
-							<Map
-								provider={MapProviders.google}
-								centerPoint={{
-									lat: data.geolocation
-										.coordinates[1],
-									long: data.geolocation
-										.coordinates[0],
-								}}
-								zoom={14}
-							/>
+						<MapPlaceholder {...mapPlaceholderProps}>
+							{mapComponent}
+							{hideMapExpandButton !== true &&
+								lightboxComponent}
 						</MapPlaceholder>
 					) : (
 						<>
-							<Map
-								provider={MapProviders.google}
-								centerPoint={{
-									lat: data.geolocation
-										.coordinates[1],
-									long: data.geolocation
-										.coordinates[0],
-								}}
-								zoom={14}
-							/>
-              {showMapExpandButton !== false && (
-                <>
-                  <LightboxButton
-                    className={
-                      styles['lightbox-expand-button']
-                    }
-                    isOpen={isOpen}
-                    setIsOpen={setIsOpen}
-                    customButton={
-                      <ExpandButton
-                        icon={{
-                          name: 'expand',
-                          appearance: 'sharp-regular',
-                        }}
-                      />
-                    }
-                  >
-                    View Trail Map
-                  </LightboxButton>
-                  <LightboxMedia
-                    isOpen={isOpen}
-                    setIsOpen={setIsOpen}
-                    type='component'
-                    media={
-                      <Map
-                        provider={MapProviders.google}
-                        centerPoint={{
-                          lat: data.geolocation
-                            .coordinates[1],
-                          long: data.geolocation
-                            .coordinates[0],
-                        }}
-                        zoom={14}
-                      />
-                    }
-                  />
-                </>
-              )}
+							{mapComponent}
+							{hideMapExpandButton !== true &&
+								lightboxComponent}
 						</>
 					)}
 				</div>

@@ -21,11 +21,11 @@ export type TrailTextDetailsProps = {
 	/**
 	 * Sets the measurement type of the distance;
 	 */
-	distanceMeasure: string;
+	distanceMeasure?: string;
 	/**
 	 * Sets the measurement type of the ascent;
 	 */
-	ascentMeasure: string;
+	ascentMeasure?: string;
 	/**
 	 * Sets the format of the dates for best time of year;
 	 */

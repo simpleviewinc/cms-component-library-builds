@@ -1,13 +1,13 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import type { TrailCollectionType } from '../../types/collections/TrailCollectionType';
-import type { ShareButtonProps } from '../ShareButton';
 import type { TrailImageProps } from './layout/TrailImage';
 import type { TrailMapProps } from './layout/TrailMap';
 import type { TrailAccordionProps } from './layout/TrailAccordion';
 import type { TrailTextDetailsProps } from './layout/TrailTextDetails';
+import type { TrailCtaProps } from './layout/TrailCta';
 import TrailImage from './layout/TrailImage';
 import TrailMap from './layout/TrailMap';
 import TrailAccordion from './layout/TrailAccordion';
@@ -22,14 +22,22 @@ export type TrailData = {
 	data: TrailCollectionType;
 };
 
-export type TrailDetailProps =
-	SVComponentWithChildren &
+export type TrailDetailProps = {
+	/**
+	 * Hide the accordion component.
+	 */
+	hideAccordion?: boolean;
+	/**
+	 * A React element to override the existing detail text.
+	 */
+	detailTextOverride?: React.ReactNode;
+} & SVComponent &
 	TrailData &
+	TrailCtaProps &
 	TrailAccordionProps &
 	TrailImageProps &
 	TrailMapProps &
 	TrailTextDetailsProps &
-	ShareButtonProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -45,17 +53,21 @@ const TrailDetail = forwardRef<HTMLDivElement, TrailDetailProps>(
 			ascentMeasure = 'ft',
 			dateFormat,
 			assetFormat,
+			imageExpandButtonIcon,
+			imageExpandButtonText,
       sliderMedia,
-      popoverArgs,
+			hideAccordion = false,
       accordionTabs,
       defaultOpenAccordionTab = 'overview',
-      buttonText: shareButtonText,
-      buttonIcon: shareButtonIcon,
+			shareButtonProps,
       useMapPlaceholder,
-			showMapExpandButton,
-      children,
+			hideMapExpandButton,
+			mapPlaceholderProps,
+			mapExpandButtonIcon,
+			mapExpandButtonText,
+			mapProps,
+			detailTextOverride,
 			className = '',
-      style,
 			...otherProps
 		},
 		ref,
@@ -70,24 +82,10 @@ const TrailDetail = forwardRef<HTMLDivElement, TrailDetailProps>(
 				<div
 					ref={ref}
 					className={classes}
-					style={
-						{
-							'--leo-header-asset-aspect-ratio': `${assetFormat?.defaultSize.aspect}`,
-							...style,
-						} as React.CSSProperties
-					}
 					{...otherProps}
 				>
-					<div className={styles['cta-wrapper']}>
-						<TrailCta
-							data={data}
-							popoverArgs={popoverArgs}
-							buttonIcon={shareButtonIcon}
-							buttonText={shareButtonText}
-						/>
-					</div>
 					<div className={styles['content-wrapper']}>
-						{children || (
+						{detailTextOverride || (
 							<TrailTextDetails
 								data={data}
 								dateFormat={dateFormat}
@@ -97,29 +95,47 @@ const TrailDetail = forwardRef<HTMLDivElement, TrailDetailProps>(
 							/>
 						)}
 					</div>
-					<div className={styles['accordion-wrapper']}>
-						<TrailAccordion
-							data={data}
-							accordionTabs={accordionTabs}
-							defaultOpenAccordionTab={
-								defaultOpenAccordionTab
-							}
-						/>
-					</div>
+					{hideAccordion === false && (
+						<div className={styles['accordion-wrapper']}>
+							<TrailAccordion
+								data={data}
+								accordionTabs={accordionTabs}
+								defaultOpenAccordionTab={
+									defaultOpenAccordionTab
+								}
+							/>
+						</div>
+					)}
 					<div className={styles['image-wrapper']}>
 						{data.asset && (
 							<TrailImage
 								data={data}
 								sliderMedia={sliderMedia}
 								assetFormat={assetFormat}
+								imageExpandButtonIcon={
+									imageExpandButtonIcon
+								}
+								imageExpandButtonText={
+									imageExpandButtonText
+								}
 							/>
 						)}
+					</div>
+					<div className={styles['cta-wrapper']}>
+						<TrailCta
+							data={data}
+							shareButtonProps={shareButtonProps}
+						/>
 					</div>
 					<div className={styles['map-wrapper']}>
 						<TrailMap
 							data={data}
 							useMapPlaceholder={useMapPlaceholder}
-							showMapExpandButton={showMapExpandButton}
+							hideMapExpandButton={hideMapExpandButton}
+							mapPlaceholderProps={mapPlaceholderProps}
+							mapProps={mapProps}
+							mapExpandButtonIcon={mapExpandButtonIcon}
+							mapExpandButtonText={mapExpandButtonText}
 						/>
 					</div>
 				</div>

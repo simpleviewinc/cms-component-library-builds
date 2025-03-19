@@ -1,11 +1,11 @@
 :where(.trail-detail) {
-  display: grid;
-  grid-template-rows: 260px auto;
-  grid-template-areas: 
+  display: var(--trail-detail-map-display-override, grid);
+  grid-template-rows: var(--trail-detail-map-grid-rows-override, 260px auto);
+  grid-template-areas: var(--trail-detail-map-grid-area-override,
     "image-cta"
     "details"
     "map"
-    "accordion";
+    "accordion");
 }
 
 :where(.trail-detail .image-wrapper) {
@@ -26,18 +26,17 @@
 
 :where(.trail-detail .accordion-wrapper) {
   grid-area: accordion;
-  align-items: center;
 }
 
 :where(.trail-detail .map-wrapper .trail-map),
 :where(.trail-detail .content-wrapper),
 :where(.trail-detail .accordion-wrapper) {
-  padding-inline: 24px;
+  padding-inline: var(--trail-detail-map-wrapper-padding-override, 24px);
 }
 
 /* ACCORDION */
 :where(.trail-detail .accordion-wrapper) {
-  margin-bottom: 40px;
+  margin-bottom: var(--trail-detail-map-accordion-margin-bottom-override, 40px);
 }
 
 :where(.trail-detail .accordion-wrapper .trail-accordion :global(.accordion-tab)) {
@@ -98,17 +97,17 @@
 
 /* CONTENT */
 :where(.trail-detail .content-wrapper .trail-text-details) {
-  padding-top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-  margin-bottom: 40px;
+  display: var(--trail-detail-details-text-display-override, flex);
+  flex-direction: var(--trail-detail-details-text-flex-direction-override, column);
+  gap: var(--trail-detail-details-text-gap-override, var(--space-8));
+  padding-top: var(--trail-detail-details-text-padding-top-override, 20px);
+  margin-bottom: var(--trail-detail-details-text-margin-bottom-override, 40px);
 }
 
 :where(.trail-detail .content-wrapper .trail-text-details .content-header) {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+  display: var(--trail-detail-header-text-display-override,  flex);
+  flex-direction: var(--trail-detail-header-text-flex-direction-override,  column);
+  gap: var(--trail-detail-header-text-gap-override, var(--space-1));
 }
 
 :where(.trail-detail .content-wrapper .trail-text-details .info),
@@ -116,7 +115,7 @@
 :where(.trail-detail .content-wrapper .trail-text-details .info-about) {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--trail-detail-info-text-gap-override, var(--space-4));
 }
 
 :where(.trail-detail .content-wrapper .info-text) {
@@ -172,7 +171,7 @@
       var(--font-letterspacing-text-md));
   font-weight: var(--trail-detail-url-link-font-weight-override,
       var(--font-weight-semibold));
-  --icon-gap: 8px;
+  --icon-gap: var(--trail-detail-url-link-icon-gap-override, var(--space-2));
 }
 
 :where(.trail-detail .content-wrapper .url):hover,
@@ -185,19 +184,19 @@
 
 :where(.trail-detail .content-wrapper .info-address) {
   display: flex;
-  gap: 10px;
+  gap: var(--trail-detail-address-text-gap-override, 10px);
 }
 
 /* CTA */
 :where(.trail-detail .cta-wrapper) {
-  justify-self: end;
-  padding: 24px;
+  justify-self: var(--trail-detail-cta-justify-self-override, end);
+  padding: var(--trail-detail-cta-padding-override, var(--space-8));
 }
 
 :where(.trail-detail .cta-wrapper .trail-cta) {
   display: flex;
   width: fit-content;
-  gap: 12px;
+  gap: var(--trail-detail-cta-gap-override, var(--space-3));
 }
 
 :where(.trail-detail .cta-wrapper [popover]) {
@@ -223,40 +222,54 @@
 }
 
 :where(.trail-detail .image-wrapper .trail-image button.lightbox-expand-button) {
-  position: absolute;
-  bottom: 20px;
-  right: 24px;
+  position: var(--trail-detail-image-expand-button-position-override, absolute);
+  bottom: var(--trail-detail-image-expand-button-bottom-override, 20px);
+  right: var(--trail-detail-image-expand-button-right-override, 24px);
 }
 
 /* MAP */
 :where(.trail-detail .map-wrapper :global(.map-container)) {
-  --map-height-override: 234px;
+  --map-height-override: var(--trail-detail-map-height-override, 234px);
 }
 
 :where(.trail-detail .map-wrapper .trail-map) {
   position: relative;
-  margin-bottom: 40px;
+  margin-bottom: var(--trail-detail-map-margin-bottom-override, 40px);
 }
 
 :where(.trail-detail .map-wrapper .trail-map button.lightbox-expand-button) {
-  position: absolute;
-  right: 36px;
-  bottom: 12px;
-  --icon-gap: 8px;
+  position: var(--trail-detail-map-expand-button-position-override, absolute);
+  right: var(--trail-detail-map-expand-button-bottom-override, 36px);
+  bottom: var(--trail-detail-map-expand-button-right-override, 12px);
+  --icon-gap: var(--trail-detail-map-expand-button-icon-gap-override, 8px);
 }
 
 :where(.trail-detail .map-wrapper .trail-map dialog :global(.map-container)) {
-  --map-height-override: calc(100svh - 131px);
+  --map-height-override: var(--trail-detail-map-dialog-height-override, calc(100svh - 131px));
+}
+
+:where(.trail-detail .map-wrapper .trail-map:has(:global(.map-placeholder))) {
+  height: var(--trail-detail-map-height-override, 234px);
+}
+
+:where(.trail-detail .map-wrapper :global(.map-placeholder)) {
+  --map-placeholder-height-override: var(--trail-detail-map-palceholder-height-override, 100%);
+  --map-placeholder-aspect-ratio-override: var(--trail-detail-map-placeholder-aspect-override, unset);
+}
+
+:where(.trail-detail .map-wrapper :global(.map-placeholder) button) {
+  height: var(--trail-detail-map-placeholder-button-height-override, fit-content);
+  width: var(--trail-detail-map-placeholder-button-width-override, fit-content);
 }
 
 @media (min-width: 37.5em) {
   :where(.trail-detail) {
-    grid-template-columns: minmax(0, 300px) minmax(0, 300px) minmax(232px, 1fr);
-    grid-template-rows: 337px auto;
-    grid-template-areas:
+    grid-template-columns: var(--trail-detail-map-grid-columns-override, minmax(0, 300px) minmax(0, 300px) minmax(232px, 1fr));
+    grid-template-rows: var(--trail-detail-map-grid-rows-override, 337px minmax(100px, auto) minmax(auto, max-content));
+    grid-template-areas: var(--trail-detail-map-grid-area-override,
       "image image map"
       "details details details"
-      "accordion accordion accordion";
+      "accordion accordion accordion");
   }
   
   :where(.trail-detail .image-wrapper) {
@@ -268,34 +281,34 @@
   }
 
   :where(.trail-detail .map-wrapper .trail-map) {
-    padding-inline: 0;
+    padding-inline: var(--trail-detail-map-inline-padding-override, 0);
   }
 
   :where(.trail-detail .content-wrapper),
   :where(.trail-detail .accordion-wrapper) {
-    padding-inline: 40px;
+    padding-inline: var(--trail-detail-map-wrapper-padding-override, 40px);
   }
 
   /* CONTENT */
   :where(.trail-detail .content-wrapper .trail-text-details) {
-    padding-top: 28px;
-    margin-bottom: 20px;
+    padding-top: var(--trail-detail-details-text-padding-top-override, 28px);
+    margin-bottom: var(--trail-detail-details-text-margin-bottom-override, 20px);
   }
 
   :where(.trail-detail .content-wrapper :global(.difficulty-sticker)) {
-    margin-bottom: 4px;
+    margin-bottom: var(--trail-detail-difficulty-sticker-margin-bottom-override, 4px);
   }
 
   :where(.trail-detail .content-wrapper .trail-text-details .info) {
-    gap: 12px;
+    gap: var(--trail-detail-info-text-gap-override, var(--space-3));
   }
 
   :where(.trail-detail .content-wrapper .trail-text-details .info-unit) {
-    gap: 12px;
+    gap: var(--trail-detail-info-unit-text-gap-override, var(--space-3));
   }
 
   :where(.trail-detail .content-wrapper .trail-text-details .info-about) {
-    gap: 16px;
+    gap: var(--trail-detail-info-about-text-gap-override, var(--space-4));
   }
 
   :where(.trail-detail .content-wrapper .title) {
@@ -339,24 +352,24 @@
   }
 
   :where(.trail-detail .content-wrapper .info-address) {
-    gap: 12px;
+    gap: var(--trail-detail-address-text-gap-override, var(--space-3));
   }
 
   /* CTA */
   :where(.trail-detail .cta-wrapper :global(.favorite-button)) {
-    --fav-button-color-override: var(--gray-800);
-    --fav-button-background-override: var(--base-white);
-    --fav-button-border-override: 1px solid var(--gray-300);
+    --fav-button-color-override: var(--trail-detail-fav-button-color-override, var(--gray-800));
+    --fav-button-background-override: var(--trail-detail-fav-button-background-override, var(--base-white));
+    --fav-button-border-override: var(--trail-detail-fav-button-border-override, 1px solid var(--gray-300));
 
-    --fav-button-background-hover-override: var(--gray-200);
-    --fav-button-padding-override: 6.5px 4px 5.5px;
+    --fav-button-background-hover-override: var(--trail-detail-fav-button-background-hover-override, var(--gray-200));
+    --fav-button-padding-override: var(--trail-detail-fav-button-padding-override, 6.5px 4px 5.5px);
   }
 
   :where(.trail-detail .cta-wrapper :global(.share-button)) {
-    --share-button-color-override: var(--gray-800);
-    --share-button-background-color-override: var(--base-white);
-    --share-button-border-override: 1px solid var(--gray-300);
-    --share-button-background-color-hover-override: var(--gray-200);
+    --share-button-color-override: var(--trail-detail-share-button-color-override, var(--gray-800));
+    --share-button-background-color-override: var(--trail-detail-share-button-background-override, var(--base-white));
+    --share-button-border-override: var(--trail-detail-share-button-border-override, 1px solid var(--gray-300));
+    --share-button-background-color-hover-override: var(--trail-detail-share-button-background-hover-override, var(--gray-200));
   }
 
   /* IMAGE */
@@ -372,59 +385,66 @@
     object-fit: cover;
   }
 
-  :where(.trail-detail .image-wrapper button) {
-    right: 20px
+  :where(.trail-detail .image-wrapper .trail-image button.lightbox-expand-button) {
+    right: var(--trail-detail-image-expand-button-right-override, 20px);
   }
 
   /* MAP */
   :where(.trail-detail .map-wrapper :global(.map-container)) {
-    --map-height-override: 337px;
+    --map-height-override: var(--trail-detail-map-height-override, 337px);
   }
 
   :where(.trail-detail .map-wrapper .trail-map) {
-    margin: 0;
+    margin: var(--trail-detail-map-margin-bottom-override, 0);
   }
 
-  :where(.trail-detail .map-wrapper .trail-map button) {
-    right: 20px;
-    bottom: 20px;
+  :where(.trail-detail .map-wrapper .trail-map button.lightbox-expand-button) {
+    right: var(--trail-detail-map-expand-button-bottom-override, 20px);
+    bottom: var(--trail-detail-map-expand-button-right-override, 20px);
   }
 
   :where(.trail-detail .map-wrapper .trail-map dialog :global(.map-container)) {
-    --map-height-override: calc(100svh - 131px);
+    --map-height-override: var(--trail-detail-map-dialog-height-override, calc(100svh - 131px));
+  }
+
+  :where(.trail-detail .map-wrapper .trail-map:has(:global(.map-placeholder))) {
+    height: var(--trail-detail-map-height-override, 100%);
   }
 }
 
 @media (min-width: 62.5em) {
   :where(.trail-detail) {
-    grid-template-columns: 600px 1fr 1fr;
-    grid-template-areas:
+    grid-template-columns: var(--trail-detail-map-grid-columns-override, 600px 1fr 1fr);
+    grid-template-areas: var(--trail-detail-map-grid-area-override,
       "image map map"
       "details map map"
-      "accordion map map";
+      "accordion map map");
   }
 
   /* CONTENT */
   :where(.trail-detail .content-wrapper .trail-text-details .info) {
-    gap: 16px;
+    gap: var(--trail-detail-info-text-gap-override, var(--space-4));
   }
 
   /* CTA */
   :where(.trail-detail .cta-wrapper) {
-    justify-self: end;
-    padding: 24px 19px;
+    padding: var(--trail-detail-cta-padding-override, 24px 19px);
   }
 
   /* MAP */
   :where(.trail-detail .map-wrapper :global(.map-container)) {
-    --map-height-override: 920px;
+    --map-height-override: var(--trail-detail-map-height-override, 920px);
   }
 
-  :where(.trail-detail .map-wrapper .trail-map button) {
-    display: none;
+  :where(.trail-detail .map-wrapper .trail-map button.lightbox-expand-button) {
+    display: var(--trail-detail-map-expand-button-display-override, none);
   }
   
   :where(.trail-detail .map-wrapper .trail-map dialog :global(.map-container)) {
-    --map-height-override: calc(100svh - 131px);
+    --map-height-override: var(--trail-detail-map-dialog-height-override,calc(100svh - 131px));
+  }
+
+  :where(.trail-detail .map-wrapper :global(.map-placeholder)) {
+    --map-placeholder-height-override: var(--trail-detail-map-height-override, 920px);
   }
 }

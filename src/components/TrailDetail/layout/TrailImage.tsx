@@ -11,7 +11,7 @@ import LightboxMedia, {
 import { GenerateSourcesProps, useCloudinaryAsset } from '../../../hooks';
 import Image from '../../Image';
 import LightboxButton from '../../LightboxButton';
-import ExpandButton from '../../ExpandButton';
+import ExpandButton, { ExpandButtonProps } from '../../ExpandButton';
 import styles from '../TrailDetail.module.css';
 
 export type TrailImageProps = {
@@ -25,95 +25,104 @@ export type TrailImageProps = {
 	assetFormat?: {
 		loading?: 'lazy' | 'eager';
 		dimensions?: 'auto' | 'unset';
-	} & Omit<GenerateSourcesProps, 'asset'>;
+  } & Omit<GenerateSourcesProps, 'asset'>,
+  /**
+   * Text overrride for the image's expand button.
+   */
+  imageExpandButtonText?: string;
+  /**
+   * Icon overrride for the image's expand button.
+   */
+  imageExpandButtonIcon?: ExpandButtonProps['icon'];
+
 } & SVComponent &
-  TrailData &
+	TrailData &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const TrailImage = forwardRef<HTMLDivElement, TrailImageProps>(
-  function TrailImage({ data, sliderMedia, assetFormat, className = '', ...otherProps }, ref) {
+  function TrailImage({ data, sliderMedia, assetFormat, imageExpandButtonText, imageExpandButtonIcon, className = '', ...otherProps }, ref) {
     const classes = getClasses({
       classes: ['trail-image', ...className.trim().split(' ')],
       cssModules: [styles],
     });
 
-        const [isOpen, setIsOpen] = useState<boolean | boolean[]>(
-          false,
-        );
-        const [mainAsset, setMainAsset] = useState<ImageType>();
-        const [slideCount, setSlideCount] = useState<number | null>(
-          null,
-        );
+    const [isOpen, setIsOpen] = useState<boolean | boolean[]>(
+      false,
+    );
+    const [mainAsset, setMainAsset] = useState<ImageType>();
+    const [slideCount, setSlideCount] = useState<number | null>(
+      null,
+    );
 
-        useEffect(() => {
-          if ((sliderMedia as LightboxSliderProps)?.items.length) {
-            setSlideCount(
-              (sliderMedia as LightboxSliderProps).items.length,
-            );
-            if (!data.asset) {
-              const sliderFirstAsset = (
-                sliderMedia as LightboxSliderProps
-              )?.items.find((item) => item.type === 'image');
-              if (sliderFirstAsset) {
-                const defaultAsset = {
-                  id: sliderFirstAsset._id,
-                  defaultSource: {
-                    imageUrl:
-                      sliderFirstAsset.defaultImage ||
-                      sliderFirstAsset.source,
-                  },
-                  caption: sliderFirstAsset.caption,
-                  credit: sliderFirstAsset.credit,
-                };
-                setMainAsset(defaultAsset);
-              }
-            }
-          }
-        }, [data, sliderMedia]);
-
-        const { generateSources } = useCloudinaryAsset();
-        useEffect(() => {
-          if (data.asset) {
-            const assetSrc = data.asset.resource_raw.url;
-            const fallbackAssetFormat = assetFormat || {
-              defaultSize: {
-                width: 600,
-                aspect: 600 / 260,
+    useEffect(() => {
+      if ((sliderMedia as LightboxSliderProps)?.items.length) {
+        setSlideCount(
+          (sliderMedia as LightboxSliderProps).items.length,
+        );
+        if (!data.asset) {
+          const sliderFirstAsset = (
+            sliderMedia as LightboxSliderProps
+          )?.items.find((item) => item.type === 'image');
+          if (sliderFirstAsset) {
+            const defaultAsset = {
+              id: sliderFirstAsset._id,
+              defaultSource: {
+                imageUrl:
+                  sliderFirstAsset.defaultImage ||
+                  sliderFirstAsset.source,
               },
-              sizes: [
-                {
-                  minScreenWidth: '600px',
-                  width: 600,
-                  aspect: 600 / 337,
-                },
-              ],
-              defaultFormat: 'jpg',
-              formats: ['avif', 'webp', 'jpg'],
-              gravity: { x: 1100, y: 600 },
+              caption: sliderFirstAsset.caption,
+              credit: sliderFirstAsset.credit,
             };
-            const { defaultSource, sources } = generateSources({
-              asset: assetSrc || '',
-              ...fallbackAssetFormat,
-            });
-
-            const formattedAssets = {
-              sources,
-              defaultSource,
-              altText: data.asset.title,
-              loading: assetFormat?.loading
-                ? assetFormat.loading
-                : 'eager',
-              dimensions: assetFormat?.dimensions
-                ? assetFormat.dimensions
-                : 'auto',
-              id: `${
-                data.asset.id || data.asset.resource_raw.url || new Date()
-              }`,
-            };
-
-            setMainAsset(formattedAssets);
+            setMainAsset(defaultAsset);
           }
-        }, [assetFormat, data, generateSources]);
+        }
+      }
+    }, [data, sliderMedia]);
+
+    const { generateSources } = useCloudinaryAsset();
+    useEffect(() => {
+      if (data.asset) {
+        const assetSrc = data.asset.resource_raw.url;
+        const fallbackAssetFormat = assetFormat || {
+          defaultSize: {
+            width: 600,
+            aspect: 600 / 260,
+          },
+          sizes: [
+            {
+              minScreenWidth: '600px',
+              width: 600,
+              aspect: 600 / 337,
+            },
+          ],
+          defaultFormat: 'jpg',
+          formats: ['avif', 'webp', 'jpg'],
+          gravity: { x: 1100, y: 600 },
+        };
+        const { defaultSource, sources } = generateSources({
+          asset: assetSrc || '',
+          ...fallbackAssetFormat,
+        });
+
+        const formattedAssets = {
+          sources,
+          defaultSource,
+          altText: data.asset.title,
+          loading: assetFormat?.loading
+            ? assetFormat.loading
+            : 'eager',
+          dimensions: assetFormat?.dimensions
+            ? assetFormat.dimensions
+            : 'auto',
+          id: `${
+            data.asset.id || data.asset.resource_raw.url || new Date()
+          }`,
+        };
+
+        setMainAsset(formattedAssets);
+      }
+    }, [assetFormat, data, generateSources]);
 
     return (
 		<ErrorBoundary name='Trail Image'>
@@ -141,14 +150,16 @@ const TrailImage = forwardRef<HTMLDivElement, TrailImageProps>(
 							setIsOpen={setIsOpen}
 							customButton={
 								<ExpandButton
-									icon={{
-										name: 'images',
-										appearance: 'sharp-regular',
-									}}
+									icon={
+										imageExpandButtonIcon || {
+											name: 'images',
+											appearance: 'sharp-regular',
+										}
+									}
 								/>
 							}
 						>
-							{`(${slideCount})`}
+							{imageExpandButtonText || `(${slideCount})`}
 						</LightboxButton>
 						<LightboxMedia
 							isOpen={isOpen}

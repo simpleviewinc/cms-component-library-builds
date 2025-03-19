@@ -8,9 +8,12 @@ import FavoriteButton from '../../FavoriteButton';
 import ShareButton from '../../ShareButton';
 import styles from '../TrailDetail.module.css';
 
-export type TrailCtaProps =
-  SVComponent &
-	ShareButtonProps &
+export type TrailCtaProps = {
+	/**
+	 * props for the share button styling.
+	 */
+	shareButtonProps?: ShareButtonProps;
+} & SVComponent &
 	TrailData &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -18,9 +21,18 @@ const TrailCta = forwardRef<HTMLDivElement, TrailCtaProps>(
 	function TrailCta(
 		{
 			data,
-			popoverArgs,
-			buttonText: shareButtonText,
-			buttonIcon: shareButtonIcon,
+			shareButtonProps = {
+				colorVariant: 'dark',
+				popoverArgs: {
+					placement: {
+						anchor: 'relative',
+						position: 'bottom',
+						alignment: 'end',
+						gap: 5,
+					},
+					dismiss: 'auto',
+				},
+			},
 			className = '',
 			...otherProps
 		},
@@ -49,22 +61,7 @@ const TrailCta = forwardRef<HTMLDivElement, TrailCtaProps>(
 					{favoritesData && (
 						<FavoriteButton favoritesData={favoritesData} />
 					)}
-					<ShareButton
-						colorVariant='dark'
-						popoverArgs={
-							popoverArgs || {
-								placement: {
-									anchor: 'relative',
-									position: 'bottom',
-									alignment: 'end',
-									gap: 5,
-								},
-								dismiss: 'auto',
-							}
-						}
-						buttonIcon={shareButtonIcon}
-						buttonText={shareButtonText}
-					/>
+					<ShareButton {...shareButtonProps} />
 				</div>
 			</ErrorBoundary>
 		);
