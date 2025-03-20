@@ -45,6 +45,15 @@
 	);
 }
 
+:where(
+		.leo-detail
+			.header-wrapper
+			.header-text-content
+			a.link-wrapper:hover
+	) {
+	text-decoration: underline;
+}
+
 :where(.leo-detail .header-wrapper .header-text-content p) {
 	font-size: var(
 		--leo-detail-header-text-font-size-override,
@@ -73,6 +82,61 @@
 	gap: var(--leo-detail-sidebar-detail-gap-override, 10px);
 }
 
+:where(.leo-detail .sidebar-text-detail span) {
+	color: var(
+		--leo-detail-sidebar-detail-text-color-override,
+		var(--gray-900)
+	);
+	font-size: var(
+		--leo-detail-sidebar-detail-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--leo-detail-sidebar-detail-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--leo-detail-sidebar-detail-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	font-weight: var(
+		--leo-detail-sidebar-detail-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+}
+
+:where(.leo-detail .sidebar-text-detail .detail-header) {
+	color: var(
+		--leo-detail-sidebar-detail-text-header-color-override,
+		var(--gray-900)
+	);
+	font-size: var(
+		--leo-detail-sidebar-detail-text-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--leo-detail-sidebar-detail-text-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--leo-detail-sidebar-detail-text-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	font-weight: var(
+		--leo-detail-sidebar-detail-text-header-font-weight-override,
+		var(--font-weight-bold)
+	);
+}
+
+:where(.leo-detail .sidebar-text-detail .detail-text-link) {
+	display: inline;
+}
+
+:where(.leo-detail .sidebar-text-detail a.detail-text-link:hover) {
+	text-decoration: underline;
+}
+
+:where(.leo-detail .sidebar-detail),
 :where(.leo-detail .sidebar-detail .contact-link) {
 	color: var(
 		--leo-detail-contact-link-color-override,
@@ -115,6 +179,7 @@
 	flex-shrink: 0;
 }
 
+:where(.leo-detail .contact-wrapper),
 :where(.leo-detail .sidebar-listing-contact-details) {
 	display: var(
 		--leo-detail-sidebar-listing-content-details-display-override,
@@ -130,6 +195,7 @@
 	);
 }
 
+:where(.leo-detail .sidebar-detail :global(.icon)),
 :where(.leo-detail .sidebar-detail .contact-icon) {
 	--icon-color-override: var(
 		--leo-detail-contact-icon-color-override,
@@ -282,6 +348,13 @@
 }
 
 /* ACCORDION */
+:where(.leo-detail :global(.accordion)) {
+	--accordion-tabs-gap-override: var(
+		--leo-detail-accordion-tabs-gap-override,
+		40px
+	);
+}
+
 :where(.leo-detail :global(.accordion) [data-inner-html] p) {
 	margin: var(
 		--leo-detail-default-accordion-text-margin-override,
@@ -384,6 +457,7 @@
 
 /* EVENTS AND OFFERS */
 :where(.leo-detail .events-offers) {
+	container-type: inline-size;
 	display: var(--leo-detail-events-and-offers-display-override, flex);
 	flex-direction: var(
 		--leo-detail-events-and-offers-flex-direction-size-override,
@@ -431,6 +505,7 @@
 		);
 	}
 
+	:where(.leo-detail .contact-wrapper),
 	:where(.leo-detail .sidebar-listing-contact-details) {
 		gap: var(
 			--leo-detail-sidebar-listing-content-details-gap-override,
@@ -473,6 +548,36 @@
 		);
 		letter-spacing: var(
 			--leo-detail-header-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-text-detail span) {
+		font-size: var(
+			--leo-detail-sidebar-detail-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-sidebar-detail-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-sidebar-detail-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-text-detail .detail-header) {
+		font-size: var(
+			--leo-detail-sidebar-detail-text-header-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-sidebar-detail-text-header-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-sidebar-detail-text-header-letter-spacing-override,
 			var(--font-letterspacing-text-md)
 		);
 	}
@@ -541,6 +646,13 @@
 		--social-icon-gap-override: var(
 			--leo-detail-social-icon-gap-override,
 			12px
+		);
+	}
+
+	:where(.leo-detail :global(.accordion)) {
+		--accordion-tabs-gap-override: var(
+			--leo-detail-accordion-tabs-gap-override,
+			60px
 		);
 	}
 }

@@ -1,10 +1,8 @@
 import React, { forwardRef } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailLayoutProps } from '../layout/LEODetailLayout/LEODetailLayout';
+import type { LEODetailVariantType } from './types';
 import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import type { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
-import type { CategoryMap } from '../../../types/data-types';
 import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
 import buildAccordionTabs from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
@@ -16,21 +14,9 @@ import UrlButton from '../layout/UrlButton';
 import HeaderText from '../layout/HeaderText';
 import styles from './RestaurantDetail.module.css';
 
-export type LEORestaurantDetailProps = {
-	/**
-	 * An object with category IDs grouped into macro-categories for non leo slide types.
-	 */
-	nonLEOListingCategoryMap?: CategoryMap;
-	/**
-	 * An object with category IDs grouped into macro-categories for leo slide types.
-	 */
-	listingsCategoryMap: ListingCategoryMap;
-} & Omit<LEODetailLayoutProps, 'leoType'> &
-	React.HTMLAttributes<HTMLDivElement>;
-
 const RestaurantDetail = forwardRef<
 	HTMLDivElement,
-	Omit<LEORestaurantDetailProps, 'leoType'>
+	LEODetailVariantType
 >(function RestaurantDetail(
 	{
 		data,

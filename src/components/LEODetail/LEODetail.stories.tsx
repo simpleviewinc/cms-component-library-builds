@@ -28,6 +28,7 @@ export const Attraction = Template.bind({});
 Attraction.args = {
 	data: attractionDetailTestData,
 	listingsCategoryMap: listingsDetailCategoryMap,
+	nonLEOListingCategoryMap: listingsCategoryMap,
 };
 
 export const Lodging = Template.bind({});
@@ -35,12 +36,6 @@ Lodging.args = {
 	data: lodgingDetailTestData,
 	listingsCategoryMap: listingsDetailCategoryMap,
 	nonLEOListingCategoryMap: listingsCategoryMap,
-};
-
-export const BookDirect = Template.bind({});
-BookDirect.args = {
-	data: lodgingDetailTestData,
-	listingsCategoryMap: listingsDetailCategoryMap,
 };
 
 export const Restaurant = Template.bind({});
