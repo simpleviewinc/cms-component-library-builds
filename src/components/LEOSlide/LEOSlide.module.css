@@ -159,7 +159,7 @@
 	opacity: 0;
 }
 
-@media (min-width: 37.5em) {
+@container (min-width: 37.5em) {
 	:where(.leo-slide:not(.sm)) {
 		--content-padding-block: var(--space-6) var(--space-5);
 
@@ -284,7 +284,7 @@
 	}
 }
 
-@media (min-width: 62.5em) {
+@container (min-width: 62.5em) {
 	:where(.leo-slide:not(.sm):not(.md) :global(.listing-img-cont)) {
 		--listing-media-width: var(
 			--leo-slide-img-width-override,

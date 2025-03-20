@@ -2,6 +2,17 @@
 	position: relative;
 }
 
+:where(.leo-list .results-cont) {
+	container-type: var(
+		--leo-list-results-container-type-override,
+		inline-size
+	);
+	container-name: var(
+		--leo-list-results-container-name-override,
+		leo-list-results
+	);
+}
+
 :where(.leo-list .results-cont),
 :where(.leo-list :global(.slides-cont)) {
 	width: 100%;
@@ -115,6 +126,14 @@
 @media (min-width: 62.5em) {
 	:where(.leo-list) {
 		display: flex;
+	}
+
+	:where(.leo-list .filter-bar-cont) {
+		margin-block-end: 0.5rem;
+	}
+
+	:where(.leo-list .sponsored-results) {
+		margin-block-end: 1.75rem;
 	}
 
 	:where(.leo-list:global(.with-map)) {

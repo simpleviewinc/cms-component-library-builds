@@ -46,7 +46,7 @@ export const Events: StoryFn<typeof LEOList> = (args: LEOListProps) => {
 		{
 			uiControl: 'radio',
 			title: 'Date Presets',
-			showTitle: false,
+			hideTitle: true,
 			sizeVariant: 'lg',
 			variant: 'button',
 			groupName: 'date-presets',

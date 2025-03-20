@@ -184,43 +184,53 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 								</div>
 							</FilterBar>
 						</div>
-						{!!sponsoredResults && (
-							<div
-								className={`sponsored-results ${
-									styles['sponsored-results']
-								}${isMapVisible ? ' map-visible' : ''}`}
-							>
-								<span
-									className={`result-heading ${styles['result-heading']}`}
-								>
-									Sponsored Results
-								</span>
+						{!!sponsoredResults &&
+							paginatedSlidesArgs?.currentPage === 1 && (
 								<div
-									className={`results-list ${styles['results-list']}`}
+									className={`sponsored-results ${
+										styles['sponsored-results']
+									}${
+										isMapVisible
+											? ' map-visible'
+											: ''
+									}`}
 								>
-									{sponsoredResults}
+									<span
+										className={`result-heading ${styles['result-heading']}`}
+									>
+										Sponsored Results
+									</span>
+									<div
+										className={`results-list ${styles['results-list']}`}
+									>
+										{sponsoredResults}
+									</div>
 								</div>
-							</div>
-						)}
+							)}
 						{!!results && (
 							<div
 								className={`results ${styles.results}${
 									isMapVisible ? ' map-visible' : ''
 								}`}
 							>
-								{!!sponsoredResults && (
-									<span
-										className={`result-heading ${styles['result-heading']}`}
-									>
+								{!!sponsoredResults &&
+									paginatedSlidesArgs?.currentPage ===
+										1 && (
 										<span
-											className={`count ${styles.count}`}
+											className={`result-heading ${styles['result-heading']}`}
 										>
-											({filterBarArgs.resultCount}
-											)
-										</span>{' '}
-										All Results
-									</span>
-								)}
+											<span
+												className={`count ${styles.count}`}
+											>
+												(
+												{
+													filterBarArgs.resultCount
+												}
+												)
+											</span>{' '}
+											All Results
+										</span>
+									)}
 								<PaginatedSlides
 									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
 								>
