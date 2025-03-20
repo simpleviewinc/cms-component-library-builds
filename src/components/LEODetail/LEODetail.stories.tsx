@@ -38,12 +38,6 @@ Lodging.args = {
 	nonLEOListingCategoryMap: listingsCategoryMap,
 };
 
-export const BookDirect = Template.bind({});
-BookDirect.args = {
-	data: lodgingDetailTestData,
-	listingsCategoryMap: listingsDetailCategoryMap,
-};
-
 export const Restaurant = Template.bind({});
 Restaurant.args = {
 	data: restaurantDetailTestData,
