@@ -24,6 +24,7 @@ export type TrailCollectionType = {
 	descent?: string;
 	start_date?: string;
 	end_date?: string;
+	address?: string;
 	geolocation: {
 		type: 'Point';
 		coordinates: [number, number];
