@@ -2,7 +2,7 @@
 	--map-width-override: 100%;
 	--map-height-override: 100%;
 
-	position: relative;
+	position: var(--map-placeholder-position-override, relative);
 	width: var(--map-placeholder-width-override, 100%);
 	height: var(--map-placeholder-height-override, auto);
 	aspect-ratio: var(

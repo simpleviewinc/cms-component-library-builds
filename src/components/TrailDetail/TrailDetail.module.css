@@ -741,10 +741,23 @@
 	}
 
 	/* MAP */
+	:where(.trail-detail .map-wrapper) {
+		position: relative;
+	}
+
+	:where(.trail-detail .map-wrapper .trail-map) {
+		position: var(--trail-detail-map-position-override,
+				sticky);
+		top: var(--trail-detail-map-top-override,
+				0);
+		right: var(--trail-detail-map-right-override,
+				0);
+	}
+
 	:where(.trail-detail .map-wrapper :global(.map-container)) {
 		--map-height-override: var(
 			--trail-detail-map-height-override,
-			920px
+			100svh
 		);
 	}
 
@@ -775,8 +788,16 @@
 
 	:where(.trail-detail .map-wrapper :global(.map-placeholder)) {
 		--map-placeholder-height-override: var(
-			--trail-detail-map-height-override,
-			920px
+			--trail-detail-map-placeholder-height-override,
+			100svh
 		);
+		--map-placeholder-position-override: var(
+			--trail-detail-map-placeholder-position-override,
+			sticky
+		);
+		top: var(--trail-detail-map-placeholder-top-override,
+				0);
+		right: var(--trail-detail-map-placeholder-right-override,
+				0);
 	}
 }
