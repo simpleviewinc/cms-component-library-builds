@@ -746,12 +746,9 @@
 	}
 
 	:where(.trail-detail .map-wrapper .trail-map) {
-		position: var(--trail-detail-map-position-override,
-				sticky);
-		top: var(--trail-detail-map-top-override,
-				0);
-		right: var(--trail-detail-map-right-override,
-				0);
+		position: var(--trail-detail-map-position-override, sticky);
+		top: var(--trail-detail-map-top-override, 0);
+		right: var(--trail-detail-map-right-override, 0);
 	}
 
 	:where(.trail-detail .map-wrapper :global(.map-container)) {
@@ -795,9 +792,7 @@
 			--trail-detail-map-placeholder-position-override,
 			sticky
 		);
-		top: var(--trail-detail-map-placeholder-top-override,
-				0);
-		right: var(--trail-detail-map-placeholder-right-override,
-				0);
+		top: var(--trail-detail-map-placeholder-top-override, 0);
+		right: var(--trail-detail-map-placeholder-right-override, 0);
 	}
 }
