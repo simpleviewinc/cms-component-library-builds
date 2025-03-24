@@ -141,3 +141,9 @@
 	) {
 	stroke: var(--gray-300);
 }
+
+:where(.checkbox .children) {
+	display: flex;
+	align-items: center;
+	height: 100%;
+}
