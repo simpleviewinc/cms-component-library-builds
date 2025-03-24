@@ -67,6 +67,6 @@ export const Default = Template.bind({});
 Default.args = {
 	description:
 		'This website stores data such as cookies to enable essential site functionality, as well as marketing, personalization and analytics. By remaining on this website you indicate your consent.',
-	link: { url: 'http://simpleviewinc.com/privacy' },
+	link: { url: 'http://simpleviewinc.com/privacy', target: '_blank' },
 	linkText: 'Read our Privacy Policy.',
 };
