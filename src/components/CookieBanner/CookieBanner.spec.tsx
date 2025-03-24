@@ -7,7 +7,7 @@ import CookieBanner from './CookieBanner';
 expect.extend(toHaveNoViolations);
 
 describe('Cookie Banner', () => {
-  const testDescription = 'Test description';
+	const testDescription = 'Test description';
 
 	beforeEach(() => {
 		// Clear all cookies before each test
@@ -21,47 +21,65 @@ describe('Cookie Banner', () => {
 		});
 	});
 
-  it('renders correctly', () => {
-		render(<CookieBanner description={testDescription} data-testid='cookie-banner-test' />);
-    const cookieBanner = screen.getByTestId('cookie-banner-test');
+	it('renders correctly', () => {
+		render(
+			<CookieBanner
+				description={testDescription}
+				data-testid='cookie-banner-test'
+			/>,
+		);
+		const cookieBanner = screen.getByTestId('cookie-banner-test');
 
 		expect(cookieBanner).toBeInTheDocument();
 		expect(screen.getByText(testDescription)).toBeInTheDocument();
 	});
 
-  it('does not display banner when cookie is set', () => {
+	it('does not display banner when cookie is set', () => {
 		document.cookie = 'cookie-banner-seen=true';
-    render(
-			<CookieBanner description={testDescription} data-testid='cookie-banner-test' />,
+		render(
+			<CookieBanner
+				description={testDescription}
+				data-testid='cookie-banner-test'
+			/>,
 		);
-    const cookieBanner = screen.queryByTestId('cookie-banner-test');
+		const cookieBanner = screen.queryByTestId('cookie-banner-test');
 
 		expect(cookieBanner).not.toBeInTheDocument();
-  });
+	});
 
-  it('displays banner when cookie is not set', () => {
-		render(<CookieBanner description={testDescription} data-testid='cookie-banner-test' />);
-    const cookieBanner = screen.getByTestId('cookie-banner-test');
+	it('displays banner when cookie is not set', () => {
+		render(
+			<CookieBanner
+				description={testDescription}
+				data-testid='cookie-banner-test'
+			/>,
+		);
+		const cookieBanner = screen.getByTestId('cookie-banner-test');
 
 		expect(cookieBanner).toBeInTheDocument();
-  });
+	});
 
-  it('clicking accept button sets cookie and hides banner', () => {
-    render(<CookieBanner description={testDescription} data-testid='cookie-banner-test' />);
-    const cookieBanner = screen.getByTestId('cookie-banner-test');
+	it('clicking accept button sets cookie and hides banner', () => {
+		render(
+			<CookieBanner
+				description={testDescription}
+				data-testid='cookie-banner-test'
+			/>,
+		);
+		const cookieBanner = screen.getByTestId('cookie-banner-test');
 
-    expect(cookieBanner).toBeInTheDocument();
+		expect(cookieBanner).toBeInTheDocument();
 		const button = screen.getByText('Accept');
 		fireEvent.click(button);
 		expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-  });
+	});
 
-  it('should not have any testable a11y violations', async () => {
-    const { container } = render(
-		<CookieBanner description={testDescription} />,
-	);
-    const results = await axe(container);
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<CookieBanner description={testDescription} />,
+		);
+		const results = await axe(container);
 
-    expect(results).toHaveNoViolations();
-  });
+		expect(results).toHaveNoViolations();
+	});
 });
