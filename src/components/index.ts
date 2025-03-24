@@ -280,6 +280,9 @@ export * from './Tidbit';
 export { default as Tile } from './Tile';
 export * from './Tile';
 
+export { default as TrailDetail } from './TrailDetail';
+export * from './TrailDetail';
+
 export { default as FavoriteCounter } from './FavoriteCounter';
 export * from './FavoriteCounter';
 

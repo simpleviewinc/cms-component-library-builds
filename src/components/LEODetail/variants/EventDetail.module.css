@@ -1,0 +1,23 @@
+:where(.leo-detail-event .sidebar-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--leo-event-detail-sidebar-gap-override, var(--space-8));
+}
+
+:where(.leo-detail-event .event-detail-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--leo-event-detail-sidebar-gap-override, var(--space-4));
+}
+
+:where(.leo-detail-event .event-text-detail-wrapper) {
+	display: var(
+		--leo-event-detail-sidebar-detail-text-display-override,
+		flex
+	);
+	flex-direction: var(
+		--leo-event-detail-sidebar-detail-text-flex-direction-size-override,
+		column
+	);
+	gap: var(--leo-event-detail-sidebar-detail-text-gap-override, 12px);
+}

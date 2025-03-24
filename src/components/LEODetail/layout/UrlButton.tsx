@@ -22,7 +22,7 @@ export type UrlButtonProps = {
 	/**
 	 * The link's starting icon.
 	 */
-	startIcon?: IconProps;
+	startIcon?: IconProps | null;
 	/**
 	 * A control to use the ending icon. Must be true to be able to use `endIcon`.
 	 */
@@ -75,7 +75,7 @@ const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
 					{...otherProps}
 				>
 					<span className={styles['link-button-content']}>
-						<Icon {...startIcon} />
+						{startIcon !== null && <Icon {...startIcon} />}
 						{text}
 						{useEndIcon && <Icon {...endIcon} />}
 					</span>

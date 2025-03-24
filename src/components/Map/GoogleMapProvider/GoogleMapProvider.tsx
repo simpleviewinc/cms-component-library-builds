@@ -62,7 +62,7 @@ export type GoogleMapProps = {
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: ListingCategoryMap;
+	listingsCategoryMap?: ListingCategoryMap;
 } & React.HTMLAttributes<HTMLElement>;
 
 const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(

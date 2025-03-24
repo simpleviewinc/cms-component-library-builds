@@ -2,10 +2,13 @@
 	--map-width-override: 100%;
 	--map-height-override: 100%;
 
-	position: relative;
-	width: 100%;
-	height: auto;
-	aspect-ratio: var(--aspect-ratio);
+	position: var(--map-placeholder-position-override, relative);
+	width: var(--map-placeholder-width-override, 100%);
+	height: var(--map-placeholder-height-override, auto);
+	aspect-ratio: var(
+		--map-placeholder-aspect-ratio-override,
+		var(--aspect-ratio)
+	);
 }
 
 :where(.map-placeholder .map-btn) {
@@ -39,6 +42,9 @@
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	aspect-ratio: var(--aspect-ratio);
+	aspect-ratio: var(
+		--map-placeholder-aspect-ratio-override,
+		var(--aspect-ratio)
+	);
 	filter: blur(2px);
 }

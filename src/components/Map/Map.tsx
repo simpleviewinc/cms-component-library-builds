@@ -78,7 +78,7 @@ export type MapProps = {
 	/**
 	 * An object with category IDs grouped into macro-categories.
 	 */
-	listingsCategoryMap: ListingCategoryMap;
+	listingsCategoryMap?: ListingCategoryMap;
 } & SVComponent &
 	React.HTMLAttributes<HTMLElement>;
 
