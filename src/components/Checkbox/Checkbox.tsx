@@ -33,7 +33,6 @@ export type CheckboxProps = {
  * The Checkbox component renders a styled checkbox.
  *
  * _Note_: The `hint` prop is ignored if passing in `children`.
- *
  * _Note 2_: If passing in `children`, you are responsible for toggling the checkbox if the child content is clicked.
  */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
