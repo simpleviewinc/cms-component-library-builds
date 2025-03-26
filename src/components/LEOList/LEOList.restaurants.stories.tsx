@@ -225,7 +225,12 @@ export const Restaurants: StoryFn<typeof LEOList> = (
 				},
 			],
 		},
-		// TODO: pricescale (CMSUI-921)
+		{
+			uiControl: 'pricescale',
+			title: 'Price',
+			variant: 'lg',
+			value: [],
+		},
 	]);
 
 	React.useEffect(() => {
