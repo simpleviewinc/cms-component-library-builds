@@ -33,8 +33,6 @@ export type CheckboxProps = {
  * The Checkbox component renders a styled checkbox.
  *
  * _Note_: The `hint` prop is ignored if passing in `children`.
- *
- * _Note 2_: If passing in `children`, you are responsible for toggling the checkbox if the child content is clicked.
  */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 	function Checkbox(
@@ -147,7 +145,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 							onChange={handleToggle}
 							name={name}
 							data-state={toggleState ? 'on' : 'off'}
-							aria-labelledby={`${name}-label`}
+							aria-labelledby={
+								children
+									? `${name}-label ${name}-sr-label`
+									: `${name}-label`
+							}
 							aria-describedby={
 								hint ? `${name}-hinttext` : undefined
 							}
@@ -167,17 +169,32 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 						</span>
 					</span>
 					<span className={styles.label}>
-						<label
-							htmlFor={checkboxId}
-							id={`${name}-label`}
-							className={children ? 'sr-only' : ''}
-						>
-							{label}
-						</label>
-						{!!children && (
-							<span className={styles.children}>
-								{children}
-							</span>
+						{children ? (
+							<>
+								<label
+									className={styles.children}
+									htmlFor={checkboxId}
+									id={`${name}-label`}
+								>
+									{children}
+								</label>
+								<span
+									id={`${name}-sr-label`}
+									className={
+										children ? 'sr-only' : ''
+									}
+								>
+									{label}
+								</span>
+							</>
+						) : (
+							<label
+								htmlFor={checkboxId}
+								id={`${name}-label`}
+								className={children ? 'sr-only' : ''}
+							>
+								{label}
+							</label>
 						)}
 						{!!hint && !children && (
 							<span
