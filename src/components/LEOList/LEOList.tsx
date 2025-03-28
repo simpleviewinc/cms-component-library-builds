@@ -104,6 +104,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			classes: [
 				'leo-list',
 				hasMap ? 'with-map' : 'without-map',
+				filterBarArgs.useBookDirect
+					? 'with-bookdirect'
+					: 'without-bookdirect',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -159,17 +162,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<LEOFilters
-									filters={
-										filterBarArgs.useBookDirect
-											? filters
-											: filters.filter(
-													({ uiControl }) =>
-														uiControl !==
-														'search',
-											  )
-									}
-								/>
+								<LEOFilters filters={filters} />
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}
 								>

@@ -121,6 +121,10 @@
 	height: var(--map-height-override);
 }
 
+:where(.leo-list.without-bookdirect .filter-bar-cont :global(.leo-filter-control.search)) {
+	display: none;
+}
+
 @media (min-width: 37.5em) {
 	:where(.leo-list .results-cont .sponsored-results),
 	:where(.leo-list .results-cont .results) {
