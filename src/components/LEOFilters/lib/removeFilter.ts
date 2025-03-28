@@ -2,53 +2,64 @@ import type { LEOFilter } from "../types";
 
 const removeFilter = (prevFilters: LEOFilter[], id: string, subId?: string):LEOFilter[] => {
   const inputId: {id: string, value: any, type?: string} = { id: '', value: undefined, type: 'input' };
-
+  const inputIdArr: {id: string, value: any, type?: string}[] = [];
   const filters:LEOFilter[] = prevFilters.map((filter) => {
-    console.log({ id });
-      if (id === 'address' && filter.title === 'Location') {
-        inputId.id = id;
-        inputId.value = '';
-        return {
-          ...filter,
-          value: {
-            ...filter.value,
-            address: ''
-          }
-        };
-      }
-      if (id === 'distance' && filter.title === 'Location') {
-        inputId.id = id;
-				inputId.value = 'any';
-        return {
-          ...filter,
-          value: {
-            ...filter.value,
-            distance: 'any',
-          },
-        };
-      }
-      if (filter.title === id) {
-        inputId.type = filter.uiControl;
-        if (subId) {
-          inputId.id = subId;
-          if (Array.isArray(filter.value)) {
-            inputId.id = subId;
-					  inputId.value = false;
-            return {
-              ...filter,
-              value: filter.value.map((subFilter: LEOFilter) =>
-                subFilter.name === subId
-                  ? { ...subFilter, value: false }
-                  : subFilter,
-              ) || undefined,
-            };
-          }
-          return { ...filter, value: undefined };
+    if ((id === 'address' && filter.title === 'Location') || (id.toLowerCase() === 'search' && filter.title === 'Search')) {
+      inputId.id = (id).toLowerCase();
+      inputId.value = '';
+      return {
+        ...filter,
+        value: {
+          ...filter.value,
+          address: ''
+        }
+      };
+    }
+    if (id === 'distance' && filter.title === 'Location') {
+      inputId.value = 'any';
+      return {
+        ...filter,
+        value: {
+          ...filter.value,
+          distance: 'any',
+        },
+      };
+    }
+    if (filter.title === 'Slider') {
+      inputIdArr.push({ id: 'start', value: filter.min || 0, type: filter.uiControl });
+      inputIdArr.push({ id: 'end', value: filter.max || 9999999, type: filter.uiControl });
+      return {
+        ...filter,
+        value: {
+          startingValue: filter.min || 0,
+          endingValue: filter.max || 9999999
+        }
+      };
+    }
+    if (filter.title === id) {
+      inputId.type = filter.uiControl;
+      if (subId) {
+        inputId.id = subId;
+        inputId.value = false;
+        if (Array.isArray(filter.value)) {
+          return {
+            ...filter,
+            value: filter.value.map((subFilter: LEOFilter) =>
+              subFilter.name === subId
+                ? { ...subFilter, value: false }
+                : subFilter,
+            ) || undefined,
+          };
         }
         return { ...filter, value: undefined };
       }
+      return { ...filter, value: undefined };
+    }
       return filter;
     });
+  if (inputIdArr.length > 0) {
+    return [filters, inputIdArr];
+  }
   return [filters, inputId];
 };
 
