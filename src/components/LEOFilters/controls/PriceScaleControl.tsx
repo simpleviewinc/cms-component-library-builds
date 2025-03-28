@@ -54,6 +54,7 @@ const PriceScaleControl = ({
 					<PriceScale
 						className={styles['click-target']}
 						level={level as PriceRatingType}
+						variant='textMd'
 					/>
 				</Checkbox>
 			))}
