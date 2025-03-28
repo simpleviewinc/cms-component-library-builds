@@ -44,6 +44,16 @@ export const Events: StoryFn<typeof LEOList> = (args: LEOListProps) => {
 
 	const [filters, setFilters] = useState<LEOFilter[]>([
 		{
+			uiControl: 'search',
+			title: 'Search',
+			placeholder: 'Search...',
+			label: 'Search',
+			hideTitle: true,
+			labelHidden: true,
+			name: 'search',
+			value: '',
+		},
+		{
 			uiControl: 'radio',
 			title: 'Date Presets',
 			hideTitle: true,

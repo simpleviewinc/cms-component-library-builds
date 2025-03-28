@@ -120,6 +120,19 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						<div
 							className={`filters-cont ${styles['filters-cont']}`}
 						>
+							<span
+								className={`search-result-string ${styles['search-result-string']}`}
+							>
+								Showing{' '}
+								<span
+									className={`count ${styles.count}`}
+								>
+									{filterBarArgs.resultCount}
+								</span>{' '}
+								{filterBarArgs.resultCount === 1
+									? 'result'
+									: 'results'}
+							</span>
 							<LEOFilters filters={filters} />
 							<Button
 								size='xlarge'
@@ -146,7 +159,17 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<LEOFilters filters={filters} />
+								<LEOFilters
+									filters={
+										filterBarArgs.useBookDirect
+											? filters
+											: filters.filter(
+													({ uiControl }) =>
+														uiControl !==
+														'search',
+											  )
+									}
+								/>
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}
 								>
