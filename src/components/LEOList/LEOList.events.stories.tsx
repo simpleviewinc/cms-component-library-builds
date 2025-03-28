@@ -100,7 +100,7 @@ export const Events: StoryFn<typeof LEOList> = (args: LEOListProps) => {
 		{
 			uiControl: 'checkbox',
 			title: 'Category',
-			variant: 'sm',
+			variant: 'lg',
 			value: [
 				{
 					label: 'Music',
