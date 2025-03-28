@@ -229,24 +229,19 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									isMapVisible ? ' map-visible' : ''
 								}`}
 							>
-								{!!sponsoredResults &&
-									paginatedSlidesArgs?.currentPage ===
-										1 && (
+								{!!sponsoredResults && (
+									<span
+										className={`result-heading ${styles['result-heading']}`}
+									>
 										<span
-											className={`result-heading ${styles['result-heading']}`}
+											className={`count ${styles.count}`}
 										>
-											<span
-												className={`count ${styles.count}`}
-											>
-												(
-												{
-													filterBarArgs.resultCount
-												}
-												)
-											</span>{' '}
-											All Results
-										</span>
-									)}
+											({filterBarArgs.resultCount}
+											)
+										</span>{' '}
+										All Results
+									</span>
+								)}
 								<PaginatedSlides
 									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
 								>
