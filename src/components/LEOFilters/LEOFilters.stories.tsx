@@ -223,7 +223,7 @@ const exampleFilters: LEOFilter[] = [
 	},
 	{
 		uiControl: 'pricescale',
-		sizeVariant: 'lg',
+		variant: 'lg',
 		title: 'Price Scale',
 		value: [],
 	},
