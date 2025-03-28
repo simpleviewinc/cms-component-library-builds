@@ -1,3 +1,4 @@
+import { PriceScaleProps } from '../PriceScale/PriceScale';
 import { CheckboxProps } from '../Checkbox';
 import { DatePickerProps } from '../DatePicker';
 import { DropdownInputProps } from '../DropdownInput';
@@ -110,6 +111,14 @@ export type LEOFilterCheckbox = LEOFilterBase<
 	}[]
 >;
 
+export type LEOFilterPriceScale = LEOFilterBase<
+	'pricescale',
+	{
+		variant?: CheckboxProps['variant'];
+	},
+	PriceScaleProps['level'][]
+>;
+
 export type LEOFilterRadio = LEOFilterBase<
 	'radio',
 	{
@@ -157,6 +166,7 @@ export type LEOFilter = NonNullable<
 	| LEOFilterToggle
 	| LEOFilterSlider
 	| LEOFilterCheckbox
+	| LEOFilterPriceScale
 	| LEOFilterRadio
 	| LEOFilterDateRange
 	| LEOFilterLocation
