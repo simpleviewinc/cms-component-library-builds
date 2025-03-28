@@ -121,7 +121,11 @@
 	height: var(--map-height-override);
 }
 
-:where(.leo-list.without-bookdirect .filter-bar-cont :global(.leo-filter-control.search)) {
+:where(
+		.leo-list.without-bookdirect
+			.filter-bar-cont
+			:global(.leo-filter-control.search)
+	) {
 	display: none;
 }
 
