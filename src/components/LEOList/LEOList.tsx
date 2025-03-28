@@ -8,8 +8,8 @@ import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
 import Button from '../Button';
-import styles from './LEOList.module.css';
 import ButtonGroup from '../ButtonGroup';
+import styles from './LEOList.module.css';
 
 export type LEOListProps = {
 	/**
@@ -46,7 +46,7 @@ export type LEOListProps = {
 	/**
 	 * Function to handle clearing all filters
 	 */
-	onFiltersClear?: () => null;
+	onFiltersClear?: () => void;
 	/**
 	 * React state for handling map open state on mobile/tablet
 	 */
@@ -120,6 +120,19 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						<div
 							className={`filters-cont ${styles['filters-cont']}`}
 						>
+							<span
+								className={
+									styles['search-result-string']
+								}
+							>
+								Showing{' '}
+								<span className={styles.count}>
+									{filterBarArgs.resultCount}
+								</span>{' '}
+								{filterBarArgs.resultCount === 1
+									? 'result'
+									: 'results'}
+							</span>
 							<LEOFilters filters={filters} />
 							<Button
 								size='xlarge'
@@ -146,7 +159,13 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<LEOFilters filters={filters} />
+								<LEOFilters // TODO: should this be handled with CSS instead for more flexibility
+									filters={filters.filter(
+										(filter) =>
+											filter.uiControl !==
+											'search',
+									)}
+								/>
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}
 								>
