@@ -186,6 +186,16 @@ Offers.args = {
 			hideTitle: true,
 		},
 		{
+			uiControl: 'search',
+			title: 'Search',
+			placeholder: 'Search...',
+			label: 'Search',
+			hideTitle: true,
+			labelHidden: true,
+			name: 'search',
+			value: '',
+		},
+		{
 			uiControl: 'checkbox',
 			title: 'Category',
 			variant: 'lg',

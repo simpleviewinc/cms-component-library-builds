@@ -450,6 +450,11 @@ Restaurants.args = {
 				},
 			],
 		},
-		// TODO: pricescale (CMSUI-921)
+		{
+			uiControl: 'pricescale',
+			title: 'Price',
+			variant: 'lg',
+			value: [],
+		},
 	],
 };

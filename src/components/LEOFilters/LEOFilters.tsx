@@ -18,6 +18,7 @@ const filterControlsMap = {
 	radio: lazy(() => import('./controls/RadioControl')),
 	daterange: lazy(() => import('./controls/DateRangeControl')),
 	location: lazy(() => import('./controls/LocationControl')),
+	pricescale: lazy(() => import('./controls/PriceScaleControl')),
 } as const;
 
 export type LEOFiltersProps = {
