@@ -43,7 +43,9 @@ const getSelectedFilters = (filterState: LEOFilter[]) => {
           });
         }
       } else if (filter.uiControl === 'slider') {
-        if (filter.value.startingValue !== filter.min || filter.value.endingValue !== filter.max) {
+        const MIN = filter.min || 0;
+        const MAX = filter.max || 9999999;
+        if (filter.value.startingValue !== MIN || filter.value.endingValue !== MAX) {
           allSelectedFilters.push({
             id: filter.title,
             label: `${filter.prefix}${filter.value.startingValue}-${filter.value.endingValue}`,

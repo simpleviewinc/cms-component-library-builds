@@ -25,7 +25,7 @@ const removeFilter = (prevFilters: LEOFilter[], id: string, subId?: string):LEOF
         },
       };
     }
-    if (filter.title === 'Slider') {
+    if (id === 'Slider' && filter.title === 'Slider') {
       inputIdArr.push({ id: 'start', value: filter.min || 0, type: filter.uiControl });
       inputIdArr.push({ id: 'end', value: filter.max || 9999999, type: filter.uiControl });
       return {

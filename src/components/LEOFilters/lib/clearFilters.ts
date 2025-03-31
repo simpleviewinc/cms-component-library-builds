@@ -9,33 +9,51 @@ const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
     }
     if (filter.uiControl === 'location') {
       clearedFilters.push({ ...filter, value: { distance: 'any', address: '' } });
-      clearedInputs.push({ id: 'distance', value: 'any', type: filter.uiControl });
-      clearedInputs.push({ id: 'address', value: '', type: filter.uiControl });
+      if (filter.value.distance !== 'any' || filter.value.address !== '') {
+        clearedInputs.push({ id: 'distance', value: 'any', type: filter.uiControl });
+        clearedInputs.push({ id: 'address', value: '', type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'search') {
       clearedFilters.push({ ...filter, value: '' });
-      clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      if (filter.value !== '') {
+        clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'text') {
       clearedFilters.push({ ...filter, value: '' });
-      clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      if (filter.value !== '') {
+        clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'textarea') {
       clearedFilters.push({ ...filter, value: '' });
-      clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      if (filter.value !== '') {
+        clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'select') {
       clearedFilters.push({ ...filter, value: '' });
-      clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      if (filter.value !== '') {
+        clearedInputs.push({ id: filter.name, value: '', type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'toggle') {
       clearedFilters.push({ ...filter, value: false });
-      clearedInputs.push({ id: filter.name, value: false, type: filter.uiControl });
+      if (filter.value !== false) {
+        clearedInputs.push({ id: filter.name, value: false, type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'slider') {
-      clearedFilters.push({ ...filter, value: { startingValue: filter.min || 0, endingValue: filter.max || 9999999 } });
-      clearedInputs.push({ id: 'start', value: 0, type: filter.uiControl });
-      clearedInputs.push({ id: 'end', value: 9999999999, type: filter.uiControl });
+      const MIN = filter.min || 0;
+      const MAX = filter.max || 9999999;
+      clearedFilters.push({ ...filter, value: { startingValue: MIN, endingValue: MAX } });
+      if ((filter.value.startingValue !== MIN)) {
+        clearedInputs.push({ id: 'start', value: MIN, type: filter.uiControl });
+      }
+      if ((filter.value.endingValue !== MAX)) {
+        clearedInputs.push({ id: 'end', value: MAX, type: filter.uiControl });
+      }
     }
     if (filter.uiControl === 'checkbox') {
       const newValues = filter.value.map((item:LEOFilter) => ({
@@ -44,9 +62,11 @@ const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
       }));
       clearedFilters.push({ ...filter, value: newValues });
       if (Array.isArray(filter.value)) {
-        filter.value.forEach((item: LEOFilter) => (
-          clearedInputs.push({ id: item.name, value: false, type: filter.uiControl })
-        ));
+        filter.value.forEach((item: LEOFilter) => {
+          if (item.value !== false) {
+            clearedInputs.push({ id: item.name, value: false, type: filter.uiControl });
+          }
+        });
       }
     }
     if (filter.uiControl === 'radio') {
@@ -66,8 +86,12 @@ const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
             endDate: today
           }
       });
-      clearedInputs.push({ id: 'end_date', value: today, type: filter.uiControl });
-      clearedInputs.push({ id: 'start_date', value: today, type: filter.uiControl });
+      if (filter.value.endDate !== today) {
+        clearedInputs.push({ id: 'end_date', value: today, type: filter.uiControl });
+      };
+      if (filter.value.startDate !== today) {
+        clearedInputs.push({ id: 'start_date', value: today, type: filter.uiControl });
+      };
     }
     return [...filters];
   });

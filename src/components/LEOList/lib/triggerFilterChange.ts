@@ -1,5 +1,4 @@
 const triggerChangeEvent = (triggeredInput: { id: string; value: any; type?: string }) => {
-  // console.log({ triggeredInput });
   let input = document.querySelector(
     `[name='${triggeredInput.id}']`,
   );

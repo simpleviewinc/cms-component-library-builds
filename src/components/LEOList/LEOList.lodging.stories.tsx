@@ -116,14 +116,15 @@ export const Lodging: StoryFn<typeof LEOList> = (
 		);
 		const finalFilters = afterRemovedFilters[0];
 		const affectedId = afterRemovedFilters[1];
+
+		setFilterState(finalFilters);
 		if (Array.isArray(affectedId)) {
 			affectedId.forEach((affectedIds) => {
 				triggerChangeEvent(affectedIds);
 			});
+		} else {
+			triggerChangeEvent(affectedId);
 		}
-
-		setFilterState(finalFilters);
-		triggerChangeEvent(affectedId);
 	};
 
 	return (
