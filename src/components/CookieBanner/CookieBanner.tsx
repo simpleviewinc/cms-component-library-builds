@@ -1,0 +1,167 @@
+import React, { forwardRef, useRef, useState } from 'react';
+import ErrorBoundary from '../ErrorBoundary';
+import { SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import Link, { LinkAsset } from '../Link';
+import Button from '../Button';
+import Icon, { type IconProps } from '../Icon';
+import { Text } from '../Text';
+import { useCookies } from '../../hooks';
+import styles from './CookieBanner.module.css';
+
+export type CookieBannerProps = {
+	/**
+	 * Description on banner
+	 */
+	description?: string;
+	/**
+	 * Link to render on banner
+	 */
+	link?: LinkAsset;
+	/**
+	 * Text for the link on banner
+	 */
+	linkText?: string;
+	/**
+	 * Button text that closes the banner
+	 */
+	buttonText?: string;
+	/**
+	 * Icon override for the button that closes the banner
+	 */
+	closeIcon?: IconProps;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLDialogElement>;
+
+/**
+ * A Banner displaying specific info regarding cookies and accepting their use.
+ *
+ * The following classes and CSS variables can be utilized for conditional rendering / to override default styles:
+ * - `--cookie-banner-width-override`: Overrides the width of the banner.
+ * - `--cookie-banner-max-width-override`: Overrides the max-width of the banner.
+ * - `--cookie-banner-margin-override`: Overrides the margin of the banner.
+ * - `--cookie-banner-bottom-override`: Overrides the fixed bottom position of the banner.
+ * - `--cookie-banner-left-override`: Overrides the fixed left position of the banner.
+ * - `--cookie-banner-box-shadow-override`: Adjusts box-shadow of the banner.
+ * - `--cookie-banner-border-override`: Adjusts the border of the banner.
+ * - `--cookie-banner-border-radius-override`: Adjusts the border radius of the banner.
+ * - `--cookie-banner-padding-override`: Adjusts the padding of the banner.
+ * - `--cookie-banner-inner-flex-direction-override`: Adjusts flex-direction of the banner content.
+ * - `--cookie-banner-inner-gap-override`: Adjusts gap of the banner content.
+ * - `--cookie-banner-link-display-override`: Adjusts the position of the link in the banner content.
+ */
+
+const CookieBanner = forwardRef<HTMLDialogElement, CookieBannerProps>(
+	function CookieBanner(
+		{
+			description,
+			link,
+			linkText,
+			buttonText = 'Accept',
+			closeIcon = {
+				iconSize: 'lg',
+				name: 'xmark',
+				appearance: 'solid',
+			},
+			className = '',
+			...otherProps
+		},
+		ref,
+	) {
+		const { getCookie, setCookie } = useCookies();
+		const cookieName = 'cookie-banner-seen';
+		const hasSeenCookieBanner = getCookie(cookieName);
+		const dialogRef = useRef<HTMLDialogElement>(null);
+		const instanceRef = (ref ||
+			dialogRef) as React.RefObject<HTMLDialogElement>;
+
+		const [isOpen, setIsOpen] = useState(!hasSeenCookieBanner);
+
+		// if the banner is seen, no need to load anything else.
+		if (hasSeenCookieBanner) {
+			return <div />;
+		}
+
+		const classes = getClasses({
+			classes: [
+				'cookie-banner',
+				isOpen ? 'open' : '',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
+
+		const closeAndAcceptCookieBanner = () => {
+			setCookie({
+				name: cookieName,
+				value: 'true',
+				path: '/',
+				'max-age': 1438560 * 60, // 999 days
+			});
+			setIsOpen(false);
+		};
+
+		return (
+			<ErrorBoundary name='Cookie Banner'>
+				{isOpen && (
+					<dialog
+						ref={instanceRef}
+						className={classes}
+						{...otherProps}
+					>
+						<div className={styles.inner}>
+							<form method='dialog'>
+								<button
+									className={
+										styles[
+											'cookie-banner-exit-button'
+										]
+									}
+									aria-label='Accept cookies use'
+									onClick={closeAndAcceptCookieBanner}
+									aria-hidden={!isOpen}
+									disabled={!isOpen}
+								>
+									<Icon {...closeIcon} />
+								</button>
+							</form>
+							<div className={styles['inner-content']}>
+								<div className={styles.content}>
+									<Text
+										className={styles.description}
+										variant='bodySm'
+										weight='regular'
+									>
+										{description} {link && ' '}
+										{link && (
+											<Link
+												className={styles.link}
+												to={link}
+											>
+												{linkText || link.url}
+											</Link>
+										)}
+									</Text>
+								</div>
+								<Button
+									className={
+										styles[
+											'cookie-banner-accept-button'
+										]
+									}
+									aria-label='Accept cookies use'
+									variant='secondaryGray'
+									onClick={closeAndAcceptCookieBanner}
+								>
+									{buttonText || 'Accept'}
+								</Button>
+							</div>
+						</div>
+					</dialog>
+				)}
+			</ErrorBoundary>
+		);
+	},
+);
+
+export default CookieBanner;
