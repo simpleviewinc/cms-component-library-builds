@@ -126,7 +126,7 @@ const FilterBarDefault = forwardRef<
 		}
 	}
 
-	const hasSearch = filters.some(
+	const hasSearch = filters && filters.some(
 		(filter) => filter.uiControl === 'search',
 	);
 
