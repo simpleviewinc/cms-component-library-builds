@@ -119,20 +119,26 @@
 	height: var(--map-height-override);
 }
 
-:where(.leo-list .filters.pane) {
-	display: none;
-}
-
-:where(.leo-list .filters.overlay) {
-	display: block;
-}
-
 :where(
-		.leo-list.without-bookdirect.without-map
+		.leo-list.with-bookdirect
 			.filter-bar-cont
+			:global(.leo-filter-control.search)
+	),
+:where(
+		.leo-list.without-bookdirect
+			.filter-bar-cont
+			dialog
 			:global(.leo-filter-control.search)
 	) {
 	display: none;
+}
+:where(
+		.leo-list.with-bookdirect
+			.filter-bar-cont
+			dialog
+			:global(.leo-filter-control.search)
+	) {
+	display: block;
 }
 
 @media (min-width: 37.5em) {
@@ -220,13 +226,5 @@
 
 	:where(.leo-list .filters-cont :global(.leo-filters)) {
 		margin-block-end: 1.75rem;
-	}
-
-	:where(.leo-list .filters.pane) {
-		display: block;
-	}
-
-	:where(.leo-list .filters.overlay) {
-		display: none;
 	}
 }
