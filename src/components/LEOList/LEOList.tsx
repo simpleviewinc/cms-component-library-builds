@@ -133,7 +133,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									? 'result'
 									: 'results'}
 							</span>
-							<LEOFilters filters={filters} />
+							<LEOFilters className={`${styles.pane} ${styles.filters}`} filters={filters} />
 							<Button
 								size='xlarge'
 								variant='secondaryGray'
@@ -159,12 +159,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<LEOFilters // TODO: should this be handled with CSS instead for more flexibility
-									filters={filters.filter(
-										(filter) =>
-											filter.uiControl !==
-											'search',
-									)}
+								<LEOFilters
+									className={`${styles.overlay} ${styles.filters}`}
+									filters={filters}
 								/>
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}

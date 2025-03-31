@@ -106,6 +106,14 @@
 	height: var(--map-height-override);
 }
 
+:where(.leo-list .filters.pane) {
+	display: none;
+}
+
+:where(.leo-list .filters.overlay) {
+	display: block;
+}
+
 @media (min-width: 37.5em) {
 	:where(.leo-list .results-cont .sponsored-results),
 	:where(.leo-list .results-cont .results) {
@@ -191,5 +199,13 @@
 
 	:where(.leo-list .filters-cont :global(.leo-filters)) {
 		margin-block-end: 1.75rem;
+	}
+
+	:where(.leo-list .filters.pane) {
+		display: block;
+	}
+
+	:where(.leo-list .filters.overlay) {
+		display: none;
 	}
 }

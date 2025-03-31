@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import type { SelectedFiltersTypes } from '../FilterBar/FilterBarDefault';
 import LEOList, { type LEOListProps } from './LEOList';
 import Map from '../Map';
 import listingData, {
@@ -7,10 +8,14 @@ import listingData, {
 } from '../../utils/test-data/LEO/ListingTestData';
 import LEOSlide from '../LEOSlide';
 import { GenerateSourcesProps } from '../../hooks/useCloudinaryAsset';
-import { FilterBarProps, FiltersTypes } from '../FilterBar';
+import { FilterBarProps } from '../FilterBar';
 import { PaginatedSlidesProps } from '../PaginatedSlides';
 import { POI } from '../Map/types';
 import { LEOFilter } from '../LEOFilters';
+import clearFilters from '../LEOFilters/lib/clearFilters';
+import removeFilter from '../LEOFilters/lib/removeFilter';
+import triggerChangeEvent from './lib/triggerFilterChange';
+import getSelectedFilters from './lib/getSelectedFilters';
 
 export default {
 	title: 'Modules/LEO List',
@@ -40,7 +45,7 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 };
 
 export const BookDirect: StoryFn<typeof LEOList> = (
-	args: LEOListProps,
+	{ filters, ...args }: LEOListProps,
 ) => {
 	const [startDate, setStartDate] = useState('2025-01-01T00:00:00');
 	const [endDate, setEndDate] = useState('2025-01-01T00:00:00');
@@ -49,10 +54,215 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 	const [selectedPOI, setSelectedPOI] = useState<
 		POI['recid'] | undefined
 	>();
-	const [selectedFilters, setSelectedFilters] = useState<
-		FiltersTypes[] | []
-	>([]);
-	const [filters, setFilters] = useState<LEOFilter[]>([
+
+	const [filterState, setFilterState] = useState<LEOFilter[]>([]);
+	const [selectedFilters, setSelectedFilters] =
+		useState <SelectedFiltersTypes[]>([]);
+
+	useEffect(() => {
+		const updatedSelectedFilters = getSelectedFilters(filterState);
+		setSelectedFilters(updatedSelectedFilters);
+	}, [filterState]);
+
+	useEffect(() => {
+		if (filters) {
+			filters.forEach((filter, idx) => {
+				// eslint-disable-next-line @typescript-eslint/no-explicit-any
+				const onChange = (value: any[]) => {
+					setFilterState((prev) => {
+						const newFilters = [...prev];
+						if (Array.isArray(newFilters[idx].value)) {
+							const newValueArray = newFilters[
+								idx
+								// eslint-disable-next-line @typescript-eslint/no-explicit-any
+							].value.map((item: any, index: any) => {
+								return {
+									...item,
+									value: value[index].value,
+								};
+							});
+							newFilters[idx].value = [...newValueArray];
+						} else {
+							newFilters[idx].value = value;
+						}
+						return newFilters;
+					});
+				};
+
+				if (filter.uiControl !== 'custom') {
+					// eslint-disable-next-line no-param-reassign
+					filter.onChange = onChange;
+				}
+			});
+
+			setFilterState([...filters]);
+		}
+	}, [filters]);
+
+	const handleFiltersClear = () => {
+		const afterClearedFilters = clearFilters(filterState);
+		const finalFilters = afterClearedFilters[0];
+		const affectedIds:[] = afterClearedFilters[1];
+
+		setFilterState(finalFilters);
+		affectedIds.forEach((affectedId) => {
+			triggerChangeEvent(affectedId);
+		});
+	};
+
+	const handleFilterRemove = (id:string, subid?:string) => {
+		const afterRemovedFilters = removeFilter(
+			filterState,
+			id,
+			subid,
+		);
+		const finalFilters = afterRemovedFilters[0];
+		const affectedId = afterRemovedFilters[1];
+		if (Array.isArray(affectedId)) {
+			affectedId.forEach((affectedIds) => {
+				triggerChangeEvent(affectedIds);
+			});
+		}
+
+		setFilterState(finalFilters);
+		triggerChangeEvent(affectedId);
+	};
+
+	return (
+		<div style={{ marginBlockEnd: 48 }}>
+			<LEOList
+				{...args}
+				filters={filterState}
+				isMapVisible={isMapVisible}
+				setIsMapVisible={setIsMapVisible}
+				filterBarArgs={
+					{
+						resultCount: 182,
+						pageType: 'listings',
+						selectedFilters,
+						filters: filterState,
+						onFiltersClear: handleFiltersClear,
+						onFilterRemove: (id, subid) =>
+							handleFilterRemove(id, subid),
+						useBookDirect: true,
+						startDate,
+						setStartDate,
+						endDate,
+						setEndDate,
+					} as FilterBarProps
+				}
+				onFiltersClear={handleFiltersClear}
+				paginatedSlidesArgs={
+					{
+						currentPage,
+						totalPages: 21,
+						onPageChange: (page) => setCurrentPage(page),
+					} as PaginatedSlidesProps
+				}
+				map={
+					<Map
+						selectedPOI={selectedPOI}
+						setSelectedPOI={setSelectedPOI}
+						pois={listingData.map((datum) => ({
+							poi: datum,
+						}))}
+						listingsCategoryMap={listingsCategoryMapping}
+					/>
+				}
+				sponsoredResults={
+					<>
+						{[...Array(3)].map((_, i) => (
+							<LEOSlide
+								// eslint-disable-next-line react/no-array-index-key
+								key={i}
+								data={listingData[4]}
+								assetFormat={assetFormat}
+								hasTripBuilder
+								onMapButtonClickHandler={setSelectedPOI}
+								onMapButtonClickCallback={() =>
+									setIsMapVisible(true)
+								}
+								pageLayoutType='map'
+								listingsCategoryMap={
+									listingsCategoryMapping
+								}
+							/>
+						))}
+					</>
+				}
+				results={
+					<>
+						{[...Array(9)].map((_, i) => (
+							<LEOSlide
+								// eslint-disable-next-line react/no-array-index-key
+								key={i}
+								data={listingData[4]}
+								assetFormat={assetFormat}
+								hasTripBuilder
+								onMapButtonClickHandler={setSelectedPOI}
+								onMapButtonClickCallback={() =>
+									setIsMapVisible(true)
+								}
+								pageLayoutType='map'
+								listingsCategoryMap={
+									listingsCategoryMapping
+								}
+							/>
+						))}
+					</>
+				}
+			/>
+		</div>
+	);
+};
+BookDirect.parameters = {
+	layout: 'fullscreen',
+};
+BookDirect.argTypes = {
+	sponsoredResults: {
+		control: {
+			disable: true,
+		},
+	},
+	results: {
+		control: {
+			disable: true,
+		},
+	},
+	map: {
+		control: {
+			disable: true,
+		},
+	},
+	filterBarArgs: {
+		control: {
+			disable: true,
+		},
+	},
+	paginatedSlidesArgs: {
+		control: {
+			disable: true,
+		},
+	},
+	onFiltersClear: {
+		control: {
+			disable: true,
+		},
+	},
+	isMapVisible: {
+		control: {
+			disable: true,
+		},
+	},
+	setIsMapVisible: {
+		control: {
+			disable: true,
+		},
+	},
+};
+BookDirect.args = {
+	showMap: true,
+	filters: [
 		{
 			uiControl: 'search',
 			title: 'Search',
@@ -111,6 +321,8 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 				startingValue: 0,
 				endingValue: 100,
 			},
+			min: 0,
+			max: 100,
 		},
 		{
 			uiControl: 'checkbox',
@@ -228,174 +440,5 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 				},
 			],
 		},
-	]);
-
-	React.useEffect(() => {
-		filters.forEach((filter, idx) => {
-			// eslint-disable-next-line @typescript-eslint/no-explicit-any
-			const onChange = (value: any) => {
-				setSelectedFilters((prev) => {
-					const newSelectedFilters = [...prev].filter(
-						({ id }) => id !== String(idx),
-					);
-					if (value) {
-						newSelectedFilters.push({
-							id: String(idx),
-							label: filter.title,
-						});
-					}
-					return newSelectedFilters;
-				});
-				setFilters((prev) => {
-					const newFilters = [...prev];
-					newFilters[idx].value = value;
-					return newFilters;
-				});
-			};
-
-			if (filter.uiControl !== 'custom') {
-				// eslint-disable-next-line no-param-reassign
-				filter.onChange = onChange;
-			}
-		});
-
-		setFilters(filters);
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, []);
-
-	return (
-		<div style={{ marginBlockEnd: 48 }}>
-			<LEOList
-				{...args}
-				filters={filters}
-				isMapVisible={isMapVisible}
-				setIsMapVisible={setIsMapVisible}
-				filterBarArgs={
-					{
-						resultCount: 182,
-						pageType: 'listings',
-						selectedFilters,
-						setSelectedFilters,
-						useBookDirect: true,
-						startDate,
-						setStartDate,
-						endDate,
-						setEndDate,
-					} as FilterBarProps
-				}
-				paginatedSlidesArgs={
-					{
-						currentPage,
-						totalPages: 21,
-						onPageChange: (page) => setCurrentPage(page),
-					} as PaginatedSlidesProps
-				}
-				map={
-					<Map
-						selectedPOI={selectedPOI}
-						setSelectedPOI={setSelectedPOI}
-						pois={listingData.map((datum) => ({
-							poi: datum,
-						}))}
-						listingsCategoryMap={listingsCategoryMapping}
-					/>
-				}
-				sponsoredResults={
-					<>
-						{[...Array(3)].map((_, i) => (
-							<LEOSlide
-								// eslint-disable-next-line react/no-array-index-key
-								key={i}
-								data={listingData[4]}
-								assetFormat={assetFormat}
-								hasTripBuilder
-								onMapButtonClickHandler={setSelectedPOI}
-								onMapButtonClickCallback={() =>
-									setIsMapVisible(true)
-								}
-								pageLayoutType='map'
-								listingsCategoryMap={
-									listingsCategoryMapping
-								}
-							/>
-						))}
-					</>
-				}
-				results={
-					<>
-						{[...Array(9)].map((_, i) => (
-							<LEOSlide
-								// eslint-disable-next-line react/no-array-index-key
-								key={i}
-								data={listingData[4]}
-								assetFormat={assetFormat}
-								hasTripBuilder
-								onMapButtonClickHandler={setSelectedPOI}
-								onMapButtonClickCallback={() =>
-									setIsMapVisible(true)
-								}
-								pageLayoutType='map'
-								listingsCategoryMap={
-									listingsCategoryMapping
-								}
-							/>
-						))}
-					</>
-				}
-			/>
-		</div>
-	);
-};
-BookDirect.parameters = {
-	layout: 'fullscreen',
-};
-BookDirect.argTypes = {
-	filters: {
-		control: {
-			disable: true,
-		},
-	},
-	sponsoredResults: {
-		control: {
-			disable: true,
-		},
-	},
-	results: {
-		control: {
-			disable: true,
-		},
-	},
-	map: {
-		control: {
-			disable: true,
-		},
-	},
-	filterBarArgs: {
-		control: {
-			disable: true,
-		},
-	},
-	paginatedSlidesArgs: {
-		control: {
-			disable: true,
-		},
-	},
-	onFiltersClear: {
-		control: {
-			disable: true,
-		},
-	},
-	isMapVisible: {
-		control: {
-			disable: true,
-		},
-	},
-	setIsMapVisible: {
-		control: {
-			disable: true,
-		},
-	},
-};
-BookDirect.args = {
-	showMap: true,
+	],
 };

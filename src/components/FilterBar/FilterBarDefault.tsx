@@ -4,7 +4,7 @@ import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
 import Button from '../Button';
 import FilterTag from '../FilterTag';
-import FilterBarBookDirect from './FilterBarBookDirect';
+import FilterBarBookDirect, { type FilterBarBookDirectProps } from './FilterBarBookDirect';
 import LEOFilters from '../LEOFilters';
 import styles from './FilterBar.module.css';
 
@@ -33,21 +33,14 @@ export type FilterBarDefaultProps = {
 	 * An array of the selected filters to display as tags.
 	 */
 	selectedFilters: SelectedFiltersTypes[] | [];
-	// /**
-	//  * React state setter for the selected filters.
-	//  */
-	// setSelectedFilters: React.Dispatch<
-	// 	React.SetStateAction<SelectedFiltersTypes[] | []>
-	// >;
-	// setFilters: React.Dispatch<React.SetStateAction<LEOFilter[]>>;
 	/**
 	 * Function to handle clearing all filters
 	 */
-	onFiltersClear?: () => null;
+	onFiltersClear?: () => void;
 	/**
 	 * Function to handle clearing all filters
 	 */
-	onFilterRemove?: (id: string, subid?: string) => null;
+	onFilterRemove?: (id: string, subid?: string) => void;
 	/**
 	 * React state setter for the filter overlay visibility.
 	 */
@@ -56,35 +49,8 @@ export type FilterBarDefaultProps = {
 	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
 	 */
 	useBookDirect: boolean;
-	/**
-	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	startDate?: string;
-	/**
-	 * React state setter for the start date if using the Book Direct variant.
-	 */
-	setStartDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	endDate?: string;
-	/**
-	 * React state setter for the end date if using the Book Direct variant.
-	 */
-	setEndDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current guest count if using the Book Direct variant.
-	 */
-	guestCount?: number;
-	/**
-	 * React state setter for the gues count if using the Book Direct variant.
-	 */
-	onGuestCountChange?: (target: number) => void;
 } & SVComponent &
+	FilterBarBookDirectProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const FilterBarDefault = forwardRef<

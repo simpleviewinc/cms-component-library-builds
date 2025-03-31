@@ -2,6 +2,8 @@ import type { LEOFilter } from "../types";
 
 const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
   const clearedFilters:LEOFilter[] = [];
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const clearedInputs: {id: string, value: any, type?: string}[] = [];
   filters.forEach((filter) => {
     if (filter.uiControl === 'custom') {
@@ -55,7 +57,7 @@ const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
         clearedInputs.push({ id: 'end', value: MAX, type: filter.uiControl });
       }
     }
-    if (filter.uiControl === 'checkbox') {
+    if (filter.uiControl === 'checkbox' || filter.uiControl === 'radio') {
       const newValues = filter.value.map((item:LEOFilter) => ({
         ...item,
         value: false,
@@ -68,13 +70,6 @@ const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
           }
         });
       }
-    }
-    if (filter.uiControl === 'radio') {
-      const newValues = filter.value.map((item:LEOFilter) => ({
-        ...item,
-        value: false,
-      }));
-      clearedFilters.push({ ...filter, value: newValues });
     }
     if (filter.uiControl === 'daterange') {
       const today = new Date().toISOString();

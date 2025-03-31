@@ -1,7 +1,9 @@
 import type { LEOFilter } from "../types";
 
 const removeFilter = (prevFilters: LEOFilter[], id: string, subId?: string):LEOFilter[] => {
-  const inputId: {id: string, value: any, type?: string} = { id: '', value: undefined, type: 'input' };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+const inputId: {id: string, value: any, type?: string} = { id: '', value: undefined, type: 'input' };
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
   const inputIdArr: {id: string, value: any, type?: string}[] = [];
   const filters:LEOFilter[] = prevFilters.map((filter) => {
     if ((id === 'address' && filter.title === 'Location') || (id.toLowerCase() === 'search' && filter.title === 'Search')) {

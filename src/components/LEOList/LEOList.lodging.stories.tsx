@@ -102,9 +102,11 @@ export const Lodging: StoryFn<typeof LEOList> = (
 		const finalFilters = afterClearedFilters[0];
 		const affectedIds:[] = afterClearedFilters[1];
 
-		setFilterState(finalFilters);
-		affectedIds.forEach((affectedId) => {
-			triggerChangeEvent(affectedId);
+		requestAnimationFrame(()=> {
+			setFilterState(finalFilters);
+			affectedIds.forEach((affectedId) => {
+				triggerChangeEvent(affectedId);
+			});
 		});
 	};
 
@@ -214,11 +216,6 @@ Lodging.parameters = {
 	layout: 'fullscreen',
 };
 Lodging.argTypes = {
-	// filters: {
-	// 	control: {
-	// 		disable: true,
-	// 	},
-	// },
 	sponsoredResults: {
 		control: {
 			disable: true,

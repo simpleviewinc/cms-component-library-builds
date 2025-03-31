@@ -1,3 +1,4 @@
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const triggerChangeEvent = (triggeredInput: { id: string; value: any; type?: string }) => {
   let input = document.querySelector(
     `[name='${triggeredInput.id}']`,
@@ -6,9 +7,12 @@ const triggerChangeEvent = (triggeredInput: { id: string; value: any; type?: str
     input = document.getElementById(triggeredInput.id);
   }
   if (!input) {
-    console.error(
-      `Input element with name ${triggeredInput.id} not found.`,
-    );
+    if (process.env.NODE_ENV !== 'production') {
+        // eslint-disable-next-line no-console
+        console.error(
+        `Input element with name ${triggeredInput.id} not found.`,
+      );
+    };
     return;
   }
   if (triggeredInput.type === 'toggle') {
@@ -36,7 +40,8 @@ const triggerChangeEvent = (triggeredInput: { id: string; value: any; type?: str
     );
     if (descChecked) {
       descChecked?.set?.call(input, triggeredInput.value);
-    } else {
+    } else if (process.env.NODE_ENV !== 'production') {
+      // eslint-disable-next-line no-console
       console.error(
         'Descriptor for "checked" not found.',
       );
@@ -48,7 +53,8 @@ const triggerChangeEvent = (triggeredInput: { id: string; value: any; type?: str
     );
     if (desc) {
       desc?.set?.call(input, triggeredInput.value);
-    } else {
+    } else if (process.env.NODE_ENV !== 'production') {
+      // eslint-disable-next-line no-console
       console.error('Descriptor for "value" not found.');
     }
   }
