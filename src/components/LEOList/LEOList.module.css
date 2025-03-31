@@ -53,8 +53,6 @@
 :where(.leo-list .results-cont .results) {
 	width: 100%;
 	padding-inline: 1.5rem;
-	/* TODO: Remove max width when finished with CMSUI-910 */
-	max-width: 21.75rem;
 }
 
 :where(.leo-list .results-cont .sponsored-results .results-list) {
@@ -130,7 +128,7 @@
 }
 
 :where(
-		.leo-list.without-bookdirect
+		.leo-list.without-bookdirect.without-map
 			.filter-bar-cont
 			:global(.leo-filter-control.search)
 	) {
