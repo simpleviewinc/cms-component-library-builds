@@ -104,6 +104,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			classes: [
 				'leo-list',
 				hasMap ? 'with-map' : 'without-map',
+				filterBarArgs.useBookDirect
+					? 'with-bookdirect'
+					: 'without-bookdirect',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -120,6 +123,19 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						<div
 							className={`filters-cont ${styles['filters-cont']}`}
 						>
+							<span
+								className={`search-result-string ${styles['search-result-string']}`}
+							>
+								Showing{' '}
+								<span
+									className={`count ${styles.count}`}
+								>
+									{filterBarArgs.resultCount}
+								</span>{' '}
+								{filterBarArgs.resultCount === 1
+									? 'result'
+									: 'results'}
+							</span>
 							<LEOFilters filters={filters} />
 							<Button
 								size='xlarge'
@@ -213,24 +229,19 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									isMapVisible ? ' map-visible' : ''
 								}`}
 							>
-								{!!sponsoredResults &&
-									paginatedSlidesArgs?.currentPage ===
-										1 && (
+								{!!sponsoredResults && (
+									<span
+										className={`result-heading ${styles['result-heading']}`}
+									>
 										<span
-											className={`result-heading ${styles['result-heading']}`}
+											className={`count ${styles.count}`}
 										>
-											<span
-												className={`count ${styles.count}`}
-											>
-												(
-												{
-													filterBarArgs.resultCount
-												}
-												)
-											</span>{' '}
-											All Results
-										</span>
-									)}
+											({filterBarArgs.resultCount}
+											)
+										</span>{' '}
+										All Results
+									</span>
+								)}
 								<PaginatedSlides
 									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
 								>
