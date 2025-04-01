@@ -107,7 +107,11 @@ export const Tours: StoryFn<typeof LEOList> = ({
 	};
 
 	const handleFilterRemove = (id: string, subid?: string) => {
-		const afterRemovedFilters = removeFilter(filterState, id, subid);
+		const afterRemovedFilters = removeFilter(
+			filterState,
+			id,
+			subid,
+		);
 		const finalFilters = afterRemovedFilters[0];
 		const affectedId = afterRemovedFilters[1];
 

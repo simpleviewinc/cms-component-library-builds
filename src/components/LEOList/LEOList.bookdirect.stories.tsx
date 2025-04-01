@@ -44,9 +44,10 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 	gravity: { x: 1100, y: 600 },
 };
 
-export const BookDirect: StoryFn<typeof LEOList> = (
-	{ filters, ...args }: LEOListProps,
-) => {
+export const BookDirect: StoryFn<typeof LEOList> = ({
+	filters,
+	...args
+}: LEOListProps) => {
 	const [startDate, setStartDate] = useState('2025-01-01T00:00:00');
 	const [endDate, setEndDate] = useState('2025-01-01T00:00:00');
 	const [currentPage, setCurrentPage] = useState(1);
@@ -56,8 +57,9 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 	>();
 
 	const [filterState, setFilterState] = useState<LEOFilter[]>([]);
-	const [selectedFilters, setSelectedFilters] =
-		useState <SelectedFiltersTypes[]>([]);
+	const [selectedFilters, setSelectedFilters] = useState<
+		SelectedFiltersTypes[]
+	>([]);
 
 	useEffect(() => {
 		const updatedSelectedFilters = getSelectedFilters(filterState);
@@ -102,7 +104,7 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 	const handleFiltersClear = () => {
 		const afterClearedFilters = clearFilters(filterState);
 		const finalFilters = afterClearedFilters[0];
-		const affectedIds:[] = afterClearedFilters[1];
+		const affectedIds: [] = afterClearedFilters[1];
 
 		setFilterState(finalFilters);
 		affectedIds.forEach((affectedId) => {
@@ -110,7 +112,7 @@ export const BookDirect: StoryFn<typeof LEOList> = (
 		});
 	};
 
-	const handleFilterRemove = (id:string, subid?:string) => {
+	const handleFilterRemove = (id: string, subid?: string) => {
 		const afterRemovedFilters = removeFilter(
 			filterState,
 			id,

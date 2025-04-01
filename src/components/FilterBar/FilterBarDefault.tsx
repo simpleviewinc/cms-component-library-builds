@@ -4,7 +4,9 @@ import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
 import Button from '../Button';
 import FilterTag from '../FilterTag';
-import FilterBarBookDirect, { type FilterBarBookDirectProps } from './FilterBarBookDirect';
+import FilterBarBookDirect, {
+	type FilterBarBookDirectProps,
+} from './FilterBarBookDirect';
 import LEOFilters from '../LEOFilters';
 import styles from './FilterBar.module.css';
 
@@ -77,7 +79,6 @@ const FilterBarDefault = forwardRef<
 	},
 	ref,
 ) {
-
 	let resultCount = Math.floor(count);
 	if (count < 0) {
 		resultCount = 0;
@@ -92,11 +93,11 @@ const FilterBarDefault = forwardRef<
 		}
 	}
 
-	const hasSearch = filters && filters.some(
-		(filter) => filter.uiControl === 'search',
-	);
+	const hasSearch =
+		filters &&
+		filters.some((filter) => filter.uiControl === 'search');
 
-	const handleRemoveFilter = (id:string, subid?:string) => {
+	const handleRemoveFilter = (id: string, subid?: string) => {
 		onFilterRemove?.(id, subid);
 	};
 
@@ -181,10 +182,13 @@ const FilterBarDefault = forwardRef<
 						{hasSearch && (
 							<LEOFilters
 								className={styles['search-filter']}
-								filters={[filters.find(
-									(filter) =>
-										filter.uiControl === 'search',
-								)]}
+								filters={[
+									filters.find(
+										(filter) =>
+											filter.uiControl ===
+											'search',
+									),
+								]}
 							/>
 						)}
 					</div>

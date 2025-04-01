@@ -44,9 +44,10 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 	gravity: { x: 1100, y: 600 },
 };
 
-export const Lodging: StoryFn<typeof LEOList> = (
-	{ filters, ...args }: LEOListProps,
-) => {
+export const Lodging: StoryFn<typeof LEOList> = ({
+	filters,
+	...args
+}: LEOListProps) => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [isMapVisible, setIsMapVisible] = useState(false);
 	const [selectedPOI, setSelectedPOI] = useState<
@@ -54,8 +55,9 @@ export const Lodging: StoryFn<typeof LEOList> = (
 	>();
 
 	const [filterState, setFilterState] = useState<LEOFilter[]>([]);
-	const [selectedFilters, setSelectedFilters] =
-		useState <SelectedFiltersTypes[]>([]);
+	const [selectedFilters, setSelectedFilters] = useState<
+		SelectedFiltersTypes[]
+	>([]);
 
 	useEffect(() => {
 		const updatedSelectedFilters = getSelectedFilters(filterState);
@@ -100,9 +102,9 @@ export const Lodging: StoryFn<typeof LEOList> = (
 	const handleFiltersClear = () => {
 		const afterClearedFilters = clearFilters(filterState);
 		const finalFilters = afterClearedFilters[0];
-		const affectedIds:[] = afterClearedFilters[1];
+		const affectedIds: [] = afterClearedFilters[1];
 
-		requestAnimationFrame(()=> {
+		requestAnimationFrame(() => {
 			setFilterState(finalFilters);
 			affectedIds.forEach((affectedId) => {
 				triggerChangeEvent(affectedId);
@@ -110,7 +112,7 @@ export const Lodging: StoryFn<typeof LEOList> = (
 		});
 	};
 
-	const handleFilterRemove = (id:string, subid?:string) => {
+	const handleFilterRemove = (id: string, subid?: string) => {
 		const afterRemovedFilters = removeFilter(
 			filterState,
 			id,

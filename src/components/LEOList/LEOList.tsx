@@ -166,7 +166,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<div className={`${styles.overlay} ${styles.filters}`}>
+								<div
+									className={`${styles.overlay} ${styles.filters}`}
+								>
 									<LEOFilters filters={filters} />
 								</div>
 								<div

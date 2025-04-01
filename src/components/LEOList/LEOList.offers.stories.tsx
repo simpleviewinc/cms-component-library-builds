@@ -230,9 +230,9 @@ Offers.args = {
 					name: 'cultural',
 					value: false,
 				},
-			]
-		}
-	]
+			],
+		},
+	],
 };
 Offers.argTypes = {
 	filters: {

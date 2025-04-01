@@ -117,7 +117,7 @@ const eventData: EventType[] = [
 				mediaurl:
 					'https://assets.simpleviewinc.com/simpleview/image/upload/v1/clients/base/Concert_b87bdad9-b2e1-4efb-a699-cfdbfcfee9cf.jpg',
 				sortorder: 1,
-				mediadesc: 'alt text'
+				mediadesc: 'alt text',
 			},
 		],
 		loc: {

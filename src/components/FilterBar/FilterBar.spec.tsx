@@ -3,9 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import type { SelectedFiltersTypes } from './FilterBarDefault';
-import FilterBar, { type
-	FilterBarPageTypes,
-} from './FilterBar';
+import FilterBar, { type FilterBarPageTypes } from './FilterBar';
 import { LEOFilter } from '../LEOFilters';
 
 expect.extend(toHaveNoViolations);
@@ -49,8 +47,8 @@ const filters: LEOFilter[] = [
 				name: 'bus',
 				value: false,
 			},
-		]
-	}
+		],
+	},
 ];
 
 describe('FilterBar', () => {
@@ -207,7 +205,9 @@ describe('FilterBar', () => {
 			/>,
 		);
 
-		expect(screen.getByText(testSelectedFilters[0].label)).toBeInTheDocument();
+		expect(
+			screen.getByText(testSelectedFilters[0].label),
+		).toBeInTheDocument();
 		expect(
 			screen.getByText(testSelectedFilters[1].label),
 		).toBeInTheDocument();

@@ -31,7 +31,10 @@ export default {
 	},
 } as Meta<typeof FilterBar>;
 
-type FilterBarStoryArgs = Omit<FilterBarProps, 'selectedFilters' | 'onFiltersClear' | 'onFilterRemove'> & {
+type FilterBarStoryArgs = Omit<
+	FilterBarProps,
+	'selectedFilters' | 'onFiltersClear' | 'onFilterRemove'
+> & {
 	width?: number;
 };
 
