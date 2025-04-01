@@ -311,7 +311,7 @@ Lodging.args = {
 				{
 					label: 'Pet Friendly',
 					name: 'pet-friendly',
-					value: true,
+					value: false,
 				},
 				{
 					label: 'Free Parking',

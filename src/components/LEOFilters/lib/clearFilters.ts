@@ -1,6 +1,6 @@
 import type { LEOFilter } from "../types";
 
-const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
+export const clearFilters = (filters: LEOFilter[]):LEOFilter[] => {
   const clearedFilters:LEOFilter[] = [];
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

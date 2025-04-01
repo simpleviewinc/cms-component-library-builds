@@ -53,6 +53,8 @@
 :where(.leo-list .results-cont .results) {
 	width: 100%;
 	padding-inline: 1.5rem;
+	/* TODO: Remove max width when finished with CMSUI-910 */
+	max-width: 21.75rem;
 }
 
 :where(.leo-list .results-cont .sponsored-results .results-list) {
@@ -120,25 +122,12 @@
 }
 
 :where(
-		.leo-list.with-bookdirect
-			.filter-bar-cont
-			:global(.leo-filter-control.search)
-	),
-:where(
 		.leo-list.without-bookdirect
 			.filter-bar-cont
 			dialog
 			:global(.leo-filter-control.search)
 	) {
 	display: none;
-}
-:where(
-		.leo-list.with-bookdirect
-			.filter-bar-cont
-			dialog
-			:global(.leo-filter-control.search)
-	) {
-	display: block;
 }
 
 @media (min-width: 37.5em) {

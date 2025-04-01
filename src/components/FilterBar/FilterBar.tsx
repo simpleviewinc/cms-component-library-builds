@@ -20,7 +20,7 @@ export type FilterBarProps = {
 	setIsFilterOverlayOpen?: React.Dispatch<
 		React.SetStateAction<boolean>
 	>;
-} & FilterBarDefaultProps &
+} & Omit<FilterBarDefaultProps, 'setFilterOverlayOpen'> &
 	SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
