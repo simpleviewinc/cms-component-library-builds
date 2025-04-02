@@ -183,7 +183,9 @@ export const Lodging: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType={showMap ? 'map' : 'default'}
+								pageLayoutType={
+									showMap ? 'map' : 'default'
+								}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}
@@ -204,7 +206,9 @@ export const Lodging: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType={showMap ? 'map' : 'default'}
+								pageLayoutType={
+									showMap ? 'map' : 'default'
+								}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}
