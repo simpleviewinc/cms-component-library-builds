@@ -8,8 +8,8 @@ import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
 import Button from '../Button';
-import styles from './LEOList.module.css';
 import ButtonGroup from '../ButtonGroup';
+import styles from './LEOList.module.css';
 
 export type LEOListProps = {
 	/**
@@ -46,7 +46,7 @@ export type LEOListProps = {
 	/**
 	 * Function to handle clearing all filters
 	 */
-	onFiltersClear?: () => null;
+	onFiltersClear?: () => void;
 	/**
 	 * React state for handling map open state on mobile/tablet
 	 */
@@ -136,7 +136,11 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									? 'result'
 									: 'results'}
 							</span>
-							<LEOFilters filters={filters} />
+							<div
+								className={`${styles.pane} ${styles.filters}`}
+							>
+								<LEOFilters filters={filters} />
+							</div>
 							<Button
 								size='xlarge'
 								variant='secondaryGray'
@@ -162,7 +166,11 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									setIsFilterMenuOpen
 								}
 							>
-								<LEOFilters filters={filters} />
+								<div
+									className={`${styles.overlay} ${styles.filters}`}
+								>
+									<LEOFilters filters={filters} />
+								</div>
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}
 								>

@@ -124,6 +124,7 @@
 :where(
 		.leo-list.without-bookdirect
 			.filter-bar-cont
+			dialog
 			:global(.leo-filter-control.search)
 	) {
 	display: none;

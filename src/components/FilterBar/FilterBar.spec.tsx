@@ -2,27 +2,52 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import FilterBar, {
-	FilterBarPageTypes,
-	FiltersTypes,
-} from './FilterBar';
+import type { SelectedFiltersTypes } from './FilterBarDefault';
+import FilterBar, { type FilterBarPageTypes } from './FilterBar';
+import { LEOFilter } from '../LEOFilters';
 
 expect.extend(toHaveNoViolations);
 
-jest.mock('react', () => ({
-	...jest.requireActual('react'),
-	useEffect: jest.fn(),
-}));
+jest.mock('../FilterOverlay', () => {
+	return {
+		__esModule: true,
+		default: jest.fn(() => <div>Mocked FilterOverlay</div>),
+	};
+});
 
-const mockSetSelectedFilters = jest.fn();
-const testSelectedFilters: FiltersTypes[] = [
+const testSelectedFilters: SelectedFiltersTypes[] = [
 	{
-		id: 'filter-test-id-1',
-		label: 'Test Label 1',
+		id: 'dining',
+		label: 'Dining',
 	},
 	{
-		id: 'filter-test-id-2',
-		label: 'Test Label 2',
+		id: 'Outdoors',
+		label: 'outdoors',
+	},
+];
+
+const filters: LEOFilter[] = [
+	{
+		uiControl: 'checkbox',
+		title: 'Category',
+		variant: 'lg',
+		value: [
+			{
+				label: 'Dining',
+				name: 'dining',
+				value: false,
+			},
+			{
+				label: 'Outdoors',
+				name: 'outdoors',
+				value: false,
+			},
+			{
+				label: 'Bus',
+				name: 'bus',
+				value: false,
+			},
+		],
 	},
 ];
 
@@ -33,8 +58,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				pageType='listings'
 				resultCount={1}
+				filters={filters}
+				useBookDirect={false}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
@@ -56,8 +82,9 @@ describe('FilterBar', () => {
 						data-testid={pType}
 						resultCount={5}
 						pageType={pType}
+						filters={filters}
+						useBookDirect={false}
 						selectedFilters={testSelectedFilters}
-						setSelectedFilters={mockSetSelectedFilters}
 					/>
 				))}
 			</>,
@@ -75,8 +102,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				resultCount={123456789}
 				pageType='listings'
+				filters={[]}
+				useBookDirect={false}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
@@ -93,8 +121,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				resultCount={1}
 				pageType='listings'
+				filters={[]}
+				useBookDirect={false}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 
@@ -112,8 +141,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				resultCount={123456789}
 				pageType='listings'
-				selectedFilters={testSelectedFilters}
-				setSelectedFilters={mockSetSelectedFilters}
+				filters={[]}
+				useBookDirect={false}
+				selectedFilters={[]}
 			/>,
 		);
 
@@ -131,8 +161,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				resultCount={1}
 				pageType='listings'
-				selectedFilters={testSelectedFilters}
-				setSelectedFilters={mockSetSelectedFilters}
+				filters={[]}
+				useBookDirect={false}
+				selectedFilters={[]}
 			/>,
 		);
 
@@ -150,8 +181,9 @@ describe('FilterBar', () => {
 				data-testid='test-filter-bar'
 				resultCount={2}
 				pageType='listings'
+				filters={[]}
+				useBookDirect={false}
 				selectedFilters={testSelectedFilters}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 		const filterBar = screen.getByTestId('test-filter-bar');
@@ -167,13 +199,18 @@ describe('FilterBar', () => {
 			<FilterBar
 				resultCount={2}
 				pageType='listings'
+				filters={filters}
+				useBookDirect={false}
 				selectedFilters={testSelectedFilters}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 
-		expect(screen.getByText('Test Label 1')).toBeInTheDocument();
-		expect(screen.getByText('Test Label 2')).toBeInTheDocument();
+		expect(
+			screen.getByText(testSelectedFilters[0].label),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(testSelectedFilters[1].label),
+		).toBeInTheDocument();
 	});
 
 	it('renders no FilterTags when nothing selected', () => {
@@ -181,16 +218,17 @@ describe('FilterBar', () => {
 			<FilterBar
 				resultCount={2}
 				pageType='listings'
+				filters={filters}
+				useBookDirect={false}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 
 		expect(
-			screen.queryByText('Test Label 1'),
+			screen.queryByText(testSelectedFilters[0].label),
 		).not.toBeInTheDocument();
 		expect(
-			screen.queryByText('Test Label 2'),
+			screen.queryByText(testSelectedFilters[1].label),
 		).not.toBeInTheDocument();
 	});
 
@@ -201,8 +239,8 @@ describe('FilterBar', () => {
 				resultCount={123456789}
 				pageType='listings'
 				useBookDirect
+				filters={[]}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 
@@ -218,8 +256,8 @@ describe('FilterBar', () => {
 				resultCount={123456789}
 				pageType='listings'
 				useBookDirect
+				filters={[]}
 				selectedFilters={[]}
-				setSelectedFilters={mockSetSelectedFilters}
 			/>,
 		);
 
@@ -238,8 +276,9 @@ describe('FilterBar', () => {
 			<FilterBar
 				pageType='listings'
 				resultCount={1}
+				filters={[]}
+				useBookDirect={false}
 				selectedFilters={[]}
-				setSelectedFilters={jest.fn()}
 			/>,
 		);
 		const results = await axe(container);
