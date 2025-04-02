@@ -1,0 +1,119 @@
+:where(.popup-callout) {
+  margin: 0;
+  padding: 0;
+  /* display: block;
+  position: fixed; */
+  height: 0;
+  /* opacity: 0;
+  pointer-events: none; */
+  /* width: var(--popup-callout-width-override, 100%);
+  max-width: var(--popup-callout-max-width-override, 575px);
+  margin: var(--popup-callout-margin-override, 0); */
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  
+  border: none;
+  border-radius: 0;
+  background-color: var(--popup-callout-background-color-override,
+      transparent);
+  backdrop-filter: var(--popup-callout-backdrop-filter-override, none);
+}
+
+:where(dialog.popup-callout) {
+  display: block !important;
+  position: fixed;
+  top: 0;
+  height: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+:where(dialog.popup-callout.open) {
+  height: var(--popup-callout-height-open-override, 100%);
+  opacity: 1;
+  pointer-events: all;
+}
+
+:where(.popup-callout.open .inner) {
+  position: relative;
+  height: var(--popup-callout-inner-height-open-override, fit-content);
+  width: var(--popup-callout-inner-width-override, 100%);
+  max-width: var(--popup-callout-inner-max-width-override, 342px);
+  margin: var(--popup-callout-inner-margin-override, 0);
+  padding: var(--popup-callout-inner-padding-override, 36px);
+  border: var(--popup-callout-inner-border-override,
+      1px solid var(--gray-300));
+  border-radius: var(--popup-callout-inner-border-radius-override,
+      var(--radius-md));
+  top: var(--popup-callout-inner-top-override, 50%);
+  left: var(--popup-callout-inner-left-override, 50%);
+  transform: translate(-50%, -50%);
+  box-shadow: var(--popup-callout-inner-box-shadow-override,
+      var(--shadow-lg));
+  background-color: var(--popup-callout-inner-background-color-override, var(--base-white));
+}
+
+:where(.popup-callout.open .content),
+:where(.popup-callout.open .content .header),
+:where(.popup-callout.open .content .inner-content .form-group),
+:where(.popup-callout.open .content .inner-content) {
+  display: var(--popup-callout-inner-display-override, flex);
+  flex-direction: var(--popup-callout-inner-flex-direction-override,
+      column);
+  gap: var(--popup-callout-inner-gap-override, 20px);
+}
+
+:where(.popup-callout.open .popup-callout-exit-button) {
+  position: var(--popup-callout-exit-button-position-override,
+      absolute);
+  top: var(--popup-callout-exit-button-top-override, 10px);
+  right: var(--popup-callout-exit-button-right-override, 10px);
+  padding: var(--popup-callout-exit-button-padding-override, 0);
+  background-color: var(--popup-callout-exit-button-background-color-override,
+      transparent);
+  color: var(--popup-callout-exit-button-color-override,
+      var(--gray-500));
+}
+
+:where(.popup-callout.open .popup-callout-submit-button) {
+  width: var(--popup-callout-submit-button-width-override,
+      fit-content);
+  height: var(--popup-callout-submit-button-height-override,
+      fit-content);
+  flex-shrink: var(--popup-callout-submit-button-shrink-override, 0);
+}
+
+:where(.popup-callout.open .popup-callout-link),
+:where(.popup-callout.open .popup-callout-link-button) {
+  width: var(--popup-callout-link--button-width-override,
+      fit-content);
+  height: var(--popup-callout-link--button-height-override,
+      fit-content);
+  flex-shrink: var(--popup-callout-link--button-shrink-override, 0);
+}
+
+:where(.popup-callout .title) {
+  font-size: var(--popup-callout-title-font-size-override, var(--font-size-display-xs));
+  letter-spacing: var(--popup-callout-title-letter-spacing-override, var(--font-letterspacing-display-xs));
+  line-height: var(--popup-callout-title-line-height-override, var(--font-lineheight-display-xs));
+  font-weight: var(--popup-callout-title-font-weight-override, var(--font-weight-semibold));
+}
+
+:where(.popup-callout .description) {
+  font-size: var(--popup-callout-title-font-size-override, var(--font-size-body-sm));
+  letter-spacing: var(--popup-callout-title-letter-spacing-override, var(--font-letterspacing-body-sm));
+  line-height: var(--popup-callout-title-line-height-override, var(--font-lineheight-body-sm));
+  font-weight: var(--popup-callout-title-font-weight-override, var(--font-weight-regular));
+}
+
+:where(.popup-callout .popup-callout-link:global(.link)) {
+  --text-decoration-link-override: var(--popup-callout-link-text-decoration-override, none);
+}
+
+@container (min-width: 37.5em) {
+  :where(.popup-callout.open .inner) {
+    max-width: var(--popup-callout-inner-max-width-override, 575px);
+  }
+};

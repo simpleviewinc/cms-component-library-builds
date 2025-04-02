@@ -56,13 +56,13 @@
 }
 
 :where(.btn > span, .link > span) {
-	text-decoration: var(--text-decoration-link, inherit);
+	text-decoration: var(--text-decoration-link-override, var(--text-decoration-link, inherit));
 	line-height: inherit;
 	font-size: inherit;
 }
 
 :where(a.btn, a.link) {
-	text-decoration: var(--text-decoration-link, inherit);
+	text-decoration: var(--text-decoration-link-override, var(--text-decoration-link, inherit));
 }
 
 :where(.btn.btn-primary, .link.btn-primary) {
