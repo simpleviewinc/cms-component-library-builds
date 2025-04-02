@@ -46,6 +46,7 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 
 export const BookDirect: StoryFn<typeof LEOList> = ({
 	filters,
+	showMap,
 	...args
 }: LEOListProps) => {
 	const [startDate, setStartDate] = useState('2025-01-01T00:00:00');
@@ -135,6 +136,7 @@ export const BookDirect: StoryFn<typeof LEOList> = ({
 			<LEOList
 				{...args}
 				filters={filterState}
+				showMap={showMap}
 				isMapVisible={isMapVisible}
 				setIsMapVisible={setIsMapVisible}
 				filterBarArgs={
@@ -184,7 +186,7 @@ export const BookDirect: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType='map'
+								pageLayoutType={showMap ? 'map' : 'default'}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}
@@ -205,7 +207,7 @@ export const BookDirect: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType='map'
+								pageLayoutType={showMap ? 'map' : 'default'}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}

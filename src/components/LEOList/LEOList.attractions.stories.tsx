@@ -46,6 +46,7 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 
 export const Attractions: StoryFn<typeof LEOList> = ({
 	filters,
+	showMap,
 	...args
 }: LEOListProps) => {
 	const [currentPage, setCurrentPage] = useState(1);
@@ -135,6 +136,7 @@ export const Attractions: StoryFn<typeof LEOList> = ({
 			<LEOList
 				{...args}
 				filters={filterState}
+				showMap={showMap}
 				isMapVisible={isMapVisible}
 				setIsMapVisible={setIsMapVisible}
 				filterBarArgs={
@@ -179,7 +181,7 @@ export const Attractions: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType='map'
+								pageLayoutType={showMap ? 'map' : 'default'}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}
@@ -200,7 +202,7 @@ export const Attractions: StoryFn<typeof LEOList> = ({
 								onMapButtonClickCallback={() =>
 									setIsMapVisible(true)
 								}
-								pageLayoutType='map'
+								pageLayoutType={showMap ? 'map' : 'default'}
 								listingsCategoryMap={
 									listingsCategoryMapping
 								}
