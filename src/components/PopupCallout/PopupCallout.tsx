@@ -166,10 +166,10 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 				process.env.NODE_ENV !== 'production' &&
 				forcePopupToShow === true
 			) {
-        setForcePopup(true);
+				setForcePopup(true);
 			} else {
-        setForcePopup(false);
-      }
+				setForcePopup(false);
+			}
 		}, [forcePopupToShow]);
 
 		useEffect(() => {
@@ -237,15 +237,15 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			return () => clearTimeout(timer);
 		}, [showOnExit, isMouseMovingToClose, finalDelayTime]);
 
-    // if the popuot callout has been seen, no need to load anything else.
-    if (hasSeenPopupCallout && forcePopup !== true) {
-      return <div />;
-    }
+		// if the popuot callout has been seen, no need to load anything else.
+		if (hasSeenPopupCallout && forcePopup !== true) {
+			return <div />;
+		}
 
 		const classes = getClasses({
 			classes: [
 				'popup-callout',
-				(isOpen || forcePopup) ? 'open' : '',
+				isOpen || forcePopup ? 'open' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
