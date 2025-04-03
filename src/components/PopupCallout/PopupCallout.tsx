@@ -77,6 +77,23 @@ export type PopupCalloutProps = {
 
 /**
  * A callout that pops up over the top of a website. Often used to capture subscribe information.
+ *
+ *
+ * Some relevant CSS variables to use for styling:
+ * - `--popup-callout-background-color-override` to override the screen background color when the popup is open
+ * - `--popup-callout-backdrop-filter-override` to override the screen backdrop-filter, like blur, when the popup is open
+ *
+ *
+ * - `--popup-callout-inner-height-open-override` to override the popup window's height.
+ * - `--popup-callout-inner-max-width-override` to override the popup window's max-width.
+ * - `--popup-callout-inner-margin-override` to override the popup window's margin.
+ * - `--popup-callout-inner-padding-override` to override the popup window's padding.
+ * - `--popup-callout-inner-border-override` to override the popup window's border.
+ * - `--popup-callout-inner-border-radius-override` to override the popup window's border-radius.
+ * - `--popup-callout-inner-top-override` to override the popup window's top.
+ * - `--popup-callout-inner-left-override` to override the popup window's left.
+ * - `--popup-callout-inner-box-shadow-override` to override the popup window's box-shadow.
+ * - `--popup-callout-inner-background-color-override` to override the popup window's background color.
  */
 const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 	function PopupCallout(

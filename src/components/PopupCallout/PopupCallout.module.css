@@ -1,29 +1,16 @@
 :where(.popup-callout) {
-	margin: 0;
-	padding: 0;
-	/* display: block;
-  position: fixed; */
-	height: 0;
-	/* opacity: 0;
-  pointer-events: none; */
-	/* width: var(--popup-callout-width-override, 100%);
-  max-width: var(--popup-callout-max-width-override, 575px);
-  margin: var(--popup-callout-margin-override, 0); */
-	inline-size: 100%;
-	max-inline-size: 100%;
-	block-size: 100%;
-	max-block-size: 100%;
-
-	border: none;
-	border-radius: 0;
-	background-color: var(
-		--popup-callout-background-color-override,
-		transparent
-	);
-	backdrop-filter: var(
-		--popup-callout-backdrop-filter-override,
-		none
-	);
+  margin: 0;
+  padding: 0;
+  height: 0;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 100%;
+  border: none;
+  border-radius: 0;
+  background-color: var(--popup-callout-background-color-override,
+      transparent);
+  backdrop-filter: var(--popup-callout-backdrop-filter-override, none);
 }
 
 :where(dialog.popup-callout) {
