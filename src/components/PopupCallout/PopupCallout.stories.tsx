@@ -45,18 +45,20 @@ const Template: StoryFn<typeof PopupCallout> = (
 					display: 'flex',
 					flexDirection: 'column',
 					gap: '0.5rem',
-					margin: '1rem'
+					margin: '1rem',
 				}}
 			>
 				<Text
 					variant='bodyLg'
 					style={{ marginBottom: '1rem' }}
 				>
-					If the popup callout is not displaying, open devTools in your
-					browser and go to the &quot;Applications&quot; tab and
-					then to &quot;Cookies&quot;. Find the cookie named
-					&quot;popup-callout-test-[form or redirect]&quot; and delete it. Refresh
-					the page. You should now see the banner.
+					If the popup callout is not displaying, open
+					devTools in your browser and go to the
+					&quot;Applications&quot; tab and then to
+					&quot;Cookies&quot;. Find the cookie named
+					&quot;popup-callout-test-[form or redirect]&quot;
+					and delete it. Refresh the page. You should now see
+					the banner.
 				</Text>
 				{loremText}
 				{loremText}

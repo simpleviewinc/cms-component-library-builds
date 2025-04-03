@@ -56,22 +56,22 @@ export type PopupCalloutProps = {
 	 * The props for the cookie handling.
 	 */
 	cookieProps: CookieType;
-  /**
+	/**
 	 * Set is the popup will show when user is exiting window.
 	 */
-  showOnExit?: boolean;
-  /**
+	showOnExit?: boolean;
+	/**
 	 * The time delay (in ms) for the popup to display.
 	 */
-  delayTime?: number;
-  /**
+	delayTime?: number;
+	/**
 	 * Sets the Y threshold for the user to be able to scroll to trigger the popup to display.
 	 */
-  scrollThreshold?: number;
-  /**
+	scrollThreshold?: number;
+	/**
 	 * An override to forceable view the popup and not set cookies. This works in 'dev' environment only for testing / styling purposes.
 	 */
-  forcePopupToShow?: boolean;
+	forcePopupToShow?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDialogElement>;
 
@@ -89,7 +89,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			},
 			title,
 			description,
-      image,
+			image,
 			buttonVariant = 'primary',
 			buttonSize = 'medium',
 			buttonText = 'Subscribe',
@@ -101,10 +101,10 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 				name: 'xmark',
 				appearance: 'solid',
 			},
-      showOnExit,
-      delayTime = 15000,
-      scrollThreshold = 300,
-      forcePopupToShow = false,
+			showOnExit,
+			delayTime = 15000,
+			scrollThreshold = 300,
+			forcePopupToShow = false,
 			className = '',
 			...otherProps
 		},
@@ -112,38 +112,46 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 	) {
 		const { getCookie, setCookie } = useCookies();
 		const hasSeenPopupCallout = getCookie(cookieProps.name);
-    const pointer = useRef({ x: 0, y: 0 });
-    const finalDelayTime =
-		(process.env.NODE_ENV !== 'production' &&
-		forcePopupToShow === true) ? 0 : delayTime;
+		const pointer = useRef({ x: 0, y: 0 });
+		const finalDelayTime =
+			process.env.NODE_ENV !== 'production' &&
+			forcePopupToShow === true
+				? 0
+				: delayTime;
 		const [forcePopup, setForcePopup] = useState(false);
 		const [isOpen, setIsOpen] = useState(forcePopup);
-    const [isMouseMovingToClose, setIsMouseMovingToClose] =
-		useState(false);
+		const [isMouseMovingToClose, setIsMouseMovingToClose] =
+			useState(false);
 		const dialogRef = useRef<HTMLDialogElement>(null);
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
-    useEffect(()=> {
-      if (process.env.NODE_ENV !== 'production' && forcePopupToShow === true) {
-        setForcePopup(true);
-      };
-    }, [forcePopupToShow]);
+		useEffect(() => {
+			if (
+				process.env.NODE_ENV !== 'production' &&
+				forcePopupToShow === true
+			) {
+				setForcePopup(true);
+			}
+		}, [forcePopupToShow]);
 
-    useEffect(() => {
-      const handleScroll = () => {
-        if (!hasSeenPopupCallout && (window.scrollY >= scrollThreshold)) {
-          setIsOpen(true);
-        };
-      };
-      window.addEventListener('scroll', handleScroll);
+		useEffect(() => {
+			const handleScroll = () => {
+				if (
+					!hasSeenPopupCallout &&
+					window.scrollY >= scrollThreshold
+				) {
+					setIsOpen(true);
+				}
+			};
+			window.addEventListener('scroll', handleScroll);
 
-      return () => {
-        window.removeEventListener('scroll', handleScroll);
-      };
-    }, [hasSeenPopupCallout, scrollThreshold]);
+			return () => {
+				window.removeEventListener('scroll', handleScroll);
+			};
+		}, [hasSeenPopupCallout, scrollThreshold]);
 
-    useEffect(() => {
+		useEffect(() => {
 			const handleMouseLeave = (e: MouseEvent) => {
 				if (e.clientY <= 0) {
 					setIsMouseMovingToClose(true);
@@ -157,33 +165,33 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 					handleMouseLeave,
 				);
 			};
-    }, []);
+		}, []);
 
-    useEffect(() => {
-      if (showOnExit === true && isMouseMovingToClose === true) {
-        setIsOpen(true);
-        return () => {};
-      }
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-      }, finalDelayTime);
+		useEffect(() => {
+			if (showOnExit === true && isMouseMovingToClose === true) {
+				setIsOpen(true);
+				return () => {};
+			}
+			const timer = setTimeout(() => {
+				setIsOpen(true);
+			}, finalDelayTime);
 
-      return () => clearTimeout(timer);
-    }, [showOnExit, isMouseMovingToClose, finalDelayTime]);
+			return () => clearTimeout(timer);
+		}, [showOnExit, isMouseMovingToClose, finalDelayTime]);
 
 		// if the popuot callout has been seen, no need to load anything else.
 		if (hasSeenPopupCallout) {
 			return <div />;
 		}
 
-    const classes = getClasses({
-      classes: [
-        'popup-callout',
-        isOpen ? 'open' : '',
-        ...className.trim().split(' '),
-      ],
-      cssModules: [styles],
-    });
+		const classes = getClasses({
+			classes: [
+				'popup-callout',
+				isOpen ? 'open' : '',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
 		const closeAndDismissCallout = () => {
 			setCookie({
@@ -192,16 +200,16 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 				path: cookieProps.path,
 				'max-age': cookieProps['max-age'],
 			});
-      if (forcePopup !== true) {
-        setIsOpen(false);
-      }
+			if (forcePopup !== true) {
+				setIsOpen(false);
+			}
 		};
 
-    const handleFormSubmit = (e:React.FormEvent) => {
-      e.preventDefault();
-      onSubmit?.(e);
-      closeAndDismissCallout();
-    };
+		const handleFormSubmit = (e: React.FormEvent) => {
+			e.preventDefault();
+			onSubmit?.(e);
+			closeAndDismissCallout();
+		};
 
 		return (
 			<ErrorBoundary name='Popup Callout'>
