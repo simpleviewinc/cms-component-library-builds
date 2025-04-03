@@ -9,10 +9,6 @@ import { Text, TextProps } from '../Text';
 import styles from './JumplistItem.module.css';
 import { slugify } from '../../lib/urlLib';
 
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
-
 export type JumplistItemProps = {
 	/**
 	 * Title for this item
@@ -33,9 +29,8 @@ export type JumplistItemProps = {
 } & SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-// TODO: Describe the component below. This description acts as Storybook documentation.
 /**
- *
+ * Items for use with Jumplist
  */
 const JumplistItem = forwardRef<HTMLDivElement, JumplistItemProps>(
 	function JumplistItem(

@@ -13,10 +13,6 @@ import { slugify } from '../../lib/urlLib';
 import { Text } from '../Text';
 import styles from './Jumplist.module.css';
 
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
-
 export type JumplistProps = {
 	/**
 	 * Title displayed above jumplist navigation
