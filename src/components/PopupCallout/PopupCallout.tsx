@@ -1,4 +1,10 @@
-import React, { forwardRef, useState, useRef, useEffect, useCallback } from 'react';
+import React, {
+	forwardRef,
+	useState,
+	useRef,
+	useEffect,
+	useCallback,
+} from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -209,14 +215,11 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 				}
 			};
 			if (!hasSeenPopupCallout && isOpen) {
-        document.addEventListener(
-          'keydown',
-          handleKeyDown,
-        );
+				document.addEventListener('keydown', handleKeyDown);
 			}
 
 			return () => {
-        document.removeEventListener('keydown', handleKeyDown);
+				document.removeEventListener('keydown', handleKeyDown);
 			};
 		}, [hasSeenPopupCallout, isOpen, closeAndDismissCallout]);
 
