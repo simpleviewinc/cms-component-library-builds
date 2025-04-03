@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useRef, useEffect } from 'react';
+import React, { forwardRef, useState, useRef, useEffect, useCallback } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -143,6 +143,18 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
+		const closeAndDismissCallout = useCallback(() => {
+			setCookie({
+				name: cookieProps.name,
+				value: cookieProps.value,
+				path: cookieProps.path,
+				'max-age': cookieProps['max-age'],
+			});
+			if (forcePopup !== true) {
+				setIsOpen(false);
+			}
+		}, [cookieProps, forcePopup, setCookie]);
+
 		useEffect(() => {
 			if (
 				process.env.NODE_ENV !== 'production' &&
@@ -174,7 +186,12 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 					setIsMouseMovingToClose(true);
 				}
 			};
-			document.addEventListener('mouseleave', handleMouseLeave);
+			if (!hasSeenPopupCallout) {
+				document.addEventListener(
+					'mouseleave',
+					handleMouseLeave,
+				);
+			}
 
 			return () => {
 				document.removeEventListener(
@@ -182,7 +199,26 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 					handleMouseLeave,
 				);
 			};
-		}, []);
+		}, [hasSeenPopupCallout]);
+
+		useEffect(() => {
+			const handleKeyDown = (e: KeyboardEvent) => {
+				if (isOpen && e.key === 'Escape') {
+					e.preventDefault();
+					closeAndDismissCallout();
+				}
+			};
+			if (!hasSeenPopupCallout && isOpen) {
+        document.addEventListener(
+          'keydown',
+          handleKeyDown,
+        );
+			}
+
+			return () => {
+        document.removeEventListener('keydown', handleKeyDown);
+			};
+		}, [hasSeenPopupCallout, isOpen, closeAndDismissCallout]);
 
 		useEffect(() => {
 			if (showOnExit === true && isMouseMovingToClose === true) {
@@ -209,18 +245,6 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			],
 			cssModules: [styles],
 		});
-
-		const closeAndDismissCallout = () => {
-			setCookie({
-				name: cookieProps.name,
-				value: cookieProps.value,
-				path: cookieProps.path,
-				'max-age': cookieProps['max-age'],
-			});
-			if (forcePopup !== true) {
-				setIsOpen(false);
-			}
-		};
 
 		const handleFormSubmit = (e: React.FormEvent) => {
 			e.preventDefault();
