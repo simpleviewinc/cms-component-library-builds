@@ -122,7 +122,7 @@ Default.args = {
 	cookieProps: {
 		name: 'popup-callout-test-redirect',
 		'max-age': 60 * 60 * 24 * 30,
-		value: 'false',
+		value: 'true',
 	},
 	showOnExit: true,
 };
@@ -149,12 +149,13 @@ Form.args = {
 		e.preventDefault();
 		const formData = new FormData(e.target as HTMLFormElement);
 		const formValues = Object.fromEntries(formData.entries());
+		// eslint-disable-next-line no-console
 		console.log(formValues);
 	},
 	cookieProps: {
 		name: 'popup-callout-test-form',
 		'max-age': 60 * 60 * 24 * 30,
-		value: 'false',
+		value: 'true',
 	},
 	delayTime: 1000,
 };

@@ -37,11 +37,11 @@ export type PopupCalloutProps = {
 	 */
 	buttonText?: string;
 	/**
-	 * The link for the button on the popup if the button should redirect.
+	 * The link for the button on the popup if the button should redirect.This will not be used if `formFields` are used. `onSubmit` will control the button function.
 	 */
 	buttonLink?: LinkAsset;
 	/**
-	 * The onSubmit handler for the button on the popup if the button should submit.
+	 * The handler for the form submission button on the popup. Will only be implemented if `formField` is provided.
 	 */
 	onSubmit?: (event: React.FormEvent) => void;
 	/**
@@ -83,7 +83,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 		{
 			cookieProps = {
 				name: 'special-alert',
-				value: 'false',
+				value: 'true',
 				path: '/',
 				'max-age': 60 * 60 * 24 * 30, // 30 days
 			},
@@ -129,13 +129,13 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
         setForcePopup(true);
       };
     }, [forcePopupToShow]);
+
     useEffect(() => {
       const handleScroll = () => {
         if (!hasSeenPopupCallout && (window.scrollY >= scrollThreshold)) {
           setIsOpen(true);
         };
       };
-
       window.addEventListener('scroll', handleScroll);
 
       return () => {
@@ -144,23 +144,32 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
     }, [hasSeenPopupCallout, scrollThreshold]);
 
     useEffect(() => {
-      if (showOnExit) {
-        const handleMouseLeave = (e: MouseEvent) => {
-          if (
-            e.clientY <= 0
-          ) {
-            setIsMouseMovingToClose(true);
-          }
-        };
+			const handleMouseLeave = (e: MouseEvent) => {
+				if (e.clientY <= 0) {
+					setIsMouseMovingToClose(true);
+				}
+			};
+			document.addEventListener('mouseleave', handleMouseLeave);
 
-        document.addEventListener('mouseleave', handleMouseLeave);
+			return () => {
+				document.removeEventListener(
+					'mouseleave',
+					handleMouseLeave,
+				);
+			};
+    }, []);
 
-        return () => {
-          document.removeEventListener('mouseleave', handleMouseLeave);
-        };
+    useEffect(() => {
+      if (showOnExit === true && isMouseMovingToClose === true) {
+        setIsOpen(true);
+        return () => {};
       }
-      return () => {};
-		}, [showOnExit]);
+      const timer = setTimeout(() => {
+        setIsOpen(true);
+      }, finalDelayTime);
+
+      return () => clearTimeout(timer);
+    }, [showOnExit, isMouseMovingToClose, finalDelayTime]);
 
 		// if the popuot callout has been seen, no need to load anything else.
 		if (hasSeenPopupCallout) {
@@ -175,14 +184,6 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
       ],
       cssModules: [styles],
     });
-
-    if (showOnExit && isMouseMovingToClose) {
-      setIsOpen(true);
-    } else {
-      setTimeout(() => {
-        setIsOpen(true);
-      }, finalDelayTime);
-    }
 
 		const closeAndDismissCallout = () => {
 			setCookie({
@@ -278,22 +279,13 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 														'newsletter-signup'
 													]
 												}
-												data-sv-newsletter
 											>
 												<form
-													className={
-														styles[
-															'form-basic'
-														]
-													}
 													onSubmit={(e) =>
 														handleFormSubmit(
 															e,
 														)
 													}
-													id='Mail_ActionPage_FormResponse'
-													name='Mail_ActionPage_FormResponse'
-													data-sv-news-form
 												>
 													<div
 														className={

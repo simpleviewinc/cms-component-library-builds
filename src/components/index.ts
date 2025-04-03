@@ -218,6 +218,9 @@ export * from './PaginatedSlides';
 export { default as PhotoCredit } from './PhotoCredit';
 export * from './PhotoCredit';
 
+export { default as PopupCallout } from './PopupCallout';
+export * from './PopupCallout';
+
 export { default as Postcard } from './Postcard';
 export * from './Postcard';
 
