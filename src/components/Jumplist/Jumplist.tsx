@@ -19,10 +19,6 @@ import styles from './Jumplist.module.css';
 
 export type JumplistProps = {
 	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
-	/**
 	 * Title displayed above jumplist navigation
 	 */
 	title?: string;
@@ -34,6 +30,14 @@ export type JumplistProps = {
 	 * An array of Jumplist Items to be displayed in the Jumplist
 	 */
 	items?: ReactElement<JumplistItemProps>[];
+	/**
+	 * How many columns to show the nav links in
+	 */
+	navColumns?: 1 | 2;
+	/**
+	 * Remove the default max width and inline padding
+	 */
+	fullwidth?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -41,7 +45,7 @@ type JumplistItemEl = {
 	title: string;
 	slug: string;
 	heading: HeadingType;
-	el: ReactElement<JumplistItemProps>;
+	key: string | number;
 };
 
 /**
@@ -49,17 +53,26 @@ type JumplistItemEl = {
  */
 const Jumplist = forwardRef<HTMLDivElement, JumplistProps>(
 	function Jumplist(
-		{ title, heading = 2, items, className = '', ...otherProps },
+		{
+			title,
+			heading = 2,
+			navColumns = 1,
+			items,
+			fullwidth,
+			className = '',
+			...otherProps
+		},
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['jumplist', ...className.trim().split(' ')],
+			classes: [
+				'jumplist',
+				fullwidth ? 'full-width' : 'contained-width',
+				`${navColumns === 1 ? 'one' : 'two'}-column`,
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
-
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
 
 		const [els, setEls] = useState<JumplistItemEl[]>([]);
 
@@ -69,12 +82,33 @@ const Jumplist = forwardRef<HTMLDivElement, JumplistProps>(
 			Children.forEach(items, (item) => {
 				if (!React.isValidElement(item)) return;
 
-				newEls.push({
-					title: item.props.title,
-					slug: slugify(item.props.title),
-					heading: item.props.heading || 3,
-					el: item,
-				});
+				if (
+					typeof process !== 'undefined' &&
+					process?.env?.NODE_ENV !== 'production'
+				) {
+					if (!item.props.title) {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`Jumplist: omitted item due to missing title prop`,
+						);
+					}
+
+					if (!item.key) {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`Jumplist: omitted item due to missing key prop`,
+						);
+					}
+				}
+
+				if (item.props.title && item.key) {
+					newEls.push({
+						title: item.props.title,
+						slug: slugify(item.props.title),
+						heading: item.props.heading || 3,
+						key: item.key,
+					});
+				}
 			});
 
 			setEls(newEls);
@@ -85,21 +119,24 @@ const Jumplist = forwardRef<HTMLDivElement, JumplistProps>(
 				<div
 					ref={ref}
 					className={classes}
-					{...sanitizedArgs}
+					{...otherProps}
 				>
-					<Text
-						as={`h${heading}`}
-						variant='displayXs'
-						weight='semibold'
-					>
-						{title}
-					</Text>
+					{!!title && (
+						<Text
+							as={`h${heading}`}
+							variant='displayXs'
+							weight='semibold'
+							className={`jumplist-heading ${styles['jumplist-heading']}`}
+						>
+							{title}
+						</Text>
+					)}
 					<nav
 						className={`jumplist-links ${styles['jumplist-links']}`}
 					>
 						<ul>
 							{els.map((item) => (
-								<li key={`link-${item.el.key}`}>
+								<li key={`link-${item.key}`}>
 									<a href={`#${item.slug}`}>
 										{item.title}
 									</a>

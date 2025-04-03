@@ -1,0 +1,66 @@
+:where(.jumplist.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.jumplist.contained-width) {
+	margin-inline: auto;
+	padding-inline: var(
+		--rows-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--rows-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+:where(.jumplist .jumplist-links) {
+	margin-block-start: 0.5rem;
+	margin-block-end: 1.25rem;
+	padding-inline-start: 0;
+	color: var(--brand-700);
+	font-size: var(--font-size-text-md);
+	line-height: var(--font-lineheight-text-md);
+	letter-spacing: var(--font-letterspacing-text-md);
+	font-weight: var(--font-weight-semibold);
+}
+
+:where(.jumplist .jumplist-links ul) {
+	padding-inline-start: 1.625rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+:where(.jumplist .jumplist-links a):visited {
+	color: var(--brand-700);
+}
+
+:where(.jumplist .jumplist-list) {
+	display: flex;
+	flex-direction: column;
+	gap: 1.25rem;
+}
+
+@container (min-width: 37.5em) {
+	:where(.jumplist .jumplist-heading) {
+		font-size: var(--font-size-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+	}
+
+	:where(.jumplist.two-column .jumplist-links ul) {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(auto, max-content));
+		grid-template-rows: 1fr;
+		grid-auto-rows: 1fr;
+		grid-auto-flow: row;
+		grid-column-gap: 4.875rem;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.jumplist.two-column .jumplist-links ul) {
+		grid-column-gap: 9.375rem;
+	}
+}

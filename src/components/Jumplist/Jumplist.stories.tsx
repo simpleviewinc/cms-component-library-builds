@@ -10,7 +10,11 @@ export default {
 } as Meta<typeof Jumplist>;
 
 const Template: StoryFn<typeof Jumplist> = (args: JumplistProps) => {
-	return <Jumplist {...args} />;
+	return (
+		<div style={{ paddingBlock: '1rem' }}>
+			<Jumplist {...args} />
+		</div>
+	);
 };
 
 const DummyContent = () => (
@@ -38,31 +42,40 @@ const DummyContent = () => (
 export const Default = Template.bind({});
 Default.args = {
 	title: 'Jump List Title',
-	heading: 1,
+	heading: 2,
+	navColumns: 1,
+	fullwidth: false,
 	items: [
 		<JumplistItem
-			title='Heading Style 2'
 			key='2'
+			title='Heading Style 2'
 			titleVariant='displayMd'
-			heading={2}
 		>
 			<DummyContent />
 		</JumplistItem>,
 		<JumplistItem
-			title='Heading Style 3'
 			key='3'
+			title='Heading Style 3'
 			titleVariant='displaySm'
-			heading={3}
 		>
 			<DummyContent />
 		</JumplistItem>,
 		<JumplistItem
-			title='Heading Style 4'
 			key='4'
+			title='Heading Style 4'
 			titleVariant='displayXs'
-			heading={4}
 		>
 			<DummyContent />
 		</JumplistItem>,
 	],
+};
+Default.argTypes = {
+	items: {
+		control: {
+			disable: true,
+		},
+	},
+};
+Default.parameters = {
+	layout: 'fullscreen',
 };

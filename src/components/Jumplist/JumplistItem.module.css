@@ -1,0 +1,3 @@
+:where(.jumplist-item .heading) {
+  margin-block-end: 0.25rem;
+}

@@ -15,10 +15,6 @@ import { slugify } from '../../lib/urlLib';
 
 export type JumplistItemProps = {
 	/**
-	 * Aria label attribute for screen readers
-	 */
-	'aria-label'?: string;
-	/**
 	 * Title for this item
 	 */
 	title: string;
@@ -59,22 +55,19 @@ const JumplistItem = forwardRef<HTMLDivElement, JumplistItemProps>(
 			cssModules: [styles],
 		});
 
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
-
 		return (
 			<ErrorBoundary name='JumplistItem'>
 				<div
 					id={slugify(title)}
 					ref={ref}
 					className={classes}
-					{...sanitizedArgs}
+					{...otherProps}
 				>
 					<Text
 						as={`h${heading}`}
 						variant={titleVariant}
 						weight={titleWeight}
+						className={`heading ${styles.heading}`}
 					>
 						{title}
 					</Text>
