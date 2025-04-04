@@ -4,7 +4,7 @@ import React, {
 	useRef,
 	useEffect,
 	useCallback,
-	useId
+	useId,
 } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -151,7 +151,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
-			const ID = useId();
+		const ID = useId();
 
 		const closeAndDismissCallout = useCallback(() => {
 			setCookie({
