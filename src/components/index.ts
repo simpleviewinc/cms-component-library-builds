@@ -139,6 +139,8 @@ export * from './InputToggle';
 export { default as Intro } from './Intro';
 export * from './Intro';
 
+export * from './Jumplist';
+
 export { default as LEOFilters } from './LEOFilters';
 export * from './LEOFilters';
 
