@@ -39,7 +39,7 @@ const Template: StoryFn<typeof PopupCallout> = (
 	args: PopupCalloutProps,
 ) => {
 	return (
-		<div>
+		<div style={{ position: 'relative' }}>
 			<div
 				style={{
 					display: 'flex',

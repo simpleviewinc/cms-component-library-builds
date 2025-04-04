@@ -143,6 +143,8 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 				: delayTime;
 		const [forcePopup, setForcePopup] = useState(false);
 		const [isOpen, setIsOpen] = useState(forcePopup);
+		const [isShortViewport, setIsShortViewport] =
+			useState(false);
 		const [isMouseMovingToClose, setIsMouseMovingToClose] =
 			useState(false);
 		const dialogRef = useRef<HTMLDialogElement>(null);
@@ -237,6 +239,18 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			return () => clearTimeout(timer);
 		}, [showOnExit, isMouseMovingToClose, finalDelayTime]);
 
+		useEffect(() => {
+			const checkViewportHeight = () => {
+				setIsShortViewport(window.innerHeight < 400);
+			};
+			checkViewportHeight();
+
+			window.addEventListener('resize', checkViewportHeight);
+
+			return () =>
+				window.removeEventListener('resize', checkViewportHeight);
+		}, []);
+
 		// if the popuot callout has been seen, no need to load anything else.
 		if (hasSeenPopupCallout && forcePopup !== true) {
 			return <div />;
@@ -246,6 +260,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			classes: [
 				'popup-callout',
 				isOpen || forcePopup ? 'open' : '',
+				isShortViewport ? 'short' : '',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
