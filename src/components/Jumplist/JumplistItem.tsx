@@ -15,6 +15,10 @@ export type JumplistItemProps = {
 	 */
 	title: string;
 	/**
+	 * Hides the title heading for this item
+	 */
+	hideTitle?: boolean;
+	/**
 	 * The heading tag level for the heading title
 	 */
 	heading?: HeadingType;
@@ -38,6 +42,7 @@ const JumplistItem = forwardRef<HTMLDivElement, JumplistItemProps>(
 			title,
 			titleVariant = 'displayXs',
 			titleWeight = 'semibold',
+			hideTitle,
 			heading = 3,
 			children,
 			className = '',
@@ -58,14 +63,16 @@ const JumplistItem = forwardRef<HTMLDivElement, JumplistItemProps>(
 					className={classes}
 					{...otherProps}
 				>
-					<Text
-						as={`h${heading}`}
-						variant={titleVariant}
-						weight={titleWeight}
-						className={`heading ${styles.heading}`}
-					>
-						{title}
-					</Text>
+					{!hideTitle && (
+						<Text
+							as={`h${heading}`}
+							variant={titleVariant}
+							weight={titleWeight}
+							className={`heading ${styles.heading}`}
+						>
+							{title}
+						</Text>
+					)}
 					{children}
 				</div>
 			</ErrorBoundary>

@@ -67,6 +67,15 @@ Default.args = {
 		>
 			<DummyContent />
 		</JumplistItem>,
+		<JumplistItem
+			key='1'
+			title='Hidden Title Item'
+			hideTitle
+		>
+			<p style={{ fontWeight: 'bold' }}>
+				The title for this Jumplist Item is hidden.
+			</p>
+		</JumplistItem>,
 	],
 };
 Default.argTypes = {
