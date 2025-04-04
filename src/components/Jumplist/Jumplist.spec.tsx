@@ -1,4 +1,7 @@
-/* eslint-disable testing-library/no-node-access */
+/**
+ * @jest-environment-options {"url": "https://granicus.com"}
+ */
+
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
@@ -71,7 +74,7 @@ describe('Jumplist', () => {
 		expect(screen.getByText('test-title')).toBeVisible();
 		expect(link).toBeVisible();
 		expect((link as HTMLAnchorElement).href).toBe(
-			`http://localhost/#${slugify('Heading Style 2')}`,
+			`https://granicus.com/#${slugify('Heading Style 2')}`,
 		);
 		expect(
 			screen.getByRole('heading', { name: 'Heading Style 2' }),
