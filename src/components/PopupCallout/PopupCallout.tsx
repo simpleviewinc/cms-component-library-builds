@@ -4,6 +4,7 @@ import React, {
 	useRef,
 	useEffect,
 	useCallback,
+	useId
 } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -150,6 +151,8 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 		const instanceRef = (ref ||
 			dialogRef) as React.RefObject<HTMLDialogElement>;
 
+			const ID = useId();
+
 		const closeAndDismissCallout = useCallback(() => {
 			setCookie({
 				name: cookieProps.name,
@@ -282,6 +285,8 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 						ref={instanceRef}
 						className={classes}
 						role='presentation'
+						aria-labelledby={`${ID}-title`}
+						aria-describedby={`${ID}-description`}
 						{...otherProps}
 						onMouseDown={(e) => {
 							pointer.current = {
@@ -319,7 +324,10 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 							<div className={styles.content}>
 								<div className={styles.header}>
 									{image && <Image {...image} />}
-									<h3 className={styles.title}>
+									<h3
+										className={styles.title}
+										id={`${ID}-title`}
+									>
 										{title}
 									</h3>
 								</div>
@@ -336,6 +344,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 												className={
 													styles.description
 												}
+												id={`${ID}-description`}
 												variant='bodySm'
 												weight='regular'
 											>
