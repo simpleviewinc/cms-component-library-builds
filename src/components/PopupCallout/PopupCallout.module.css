@@ -45,7 +45,7 @@
 	width: var(--popup-callout-inner-width-override, 100%);
 	max-width: var(--popup-callout-inner-max-width-override, 342px);
 	margin: var(--popup-callout-inner-margin-override, 0);
-	padding: var(--popup-callout-inner-padding-override, 36px);
+	padding: var(--popup-callout-inner-padding-override, 36px 28px);
 	border: var(
 		--popup-callout-inner-border-override,
 		1px solid var(--gray-300)
@@ -65,7 +65,10 @@
 		--popup-callout-inner-background-color-override,
 		var(--base-white)
 	);
-	overflow-y: scroll;
+}
+
+:where(.popup-callout.open.form .inner) {
+	padding: var(--popup-callout-inner-padding-override, 32px 28px);
 }
 
 :where(.popup-callout.open.short) {
@@ -181,5 +184,10 @@
 @container (min-width: 37.5em) {
 	:where(.popup-callout.open .inner) {
 		max-width: var(--popup-callout-inner-max-width-override, 575px);
+		padding: var(--popup-callout-inner-padding-override, 36px);
+	}
+
+	:where(.popup-callout.open.form .inner) {
+		padding: var(--popup-callout-inner-padding-override, 28px 44px);
 	}
 }

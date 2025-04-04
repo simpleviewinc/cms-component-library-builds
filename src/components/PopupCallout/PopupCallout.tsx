@@ -262,6 +262,7 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			classes: [
 				'popup-callout',
 				isOpen || forcePopup ? 'open' : '',
+				formFields ? 'form' : '',
 				isShortViewport ? 'short' : '',
 				...className.trim().split(' '),
 			],
