@@ -71,7 +71,7 @@
 	padding: var(--popup-callout-inner-padding-override, 32px 28px);
 }
 
-:where(.popup-callout.open.short) {
+:where(.popup-callout.open.short .inner) {
 	top: var(--popup-callout-inner-short-top-override, var(--space-4));
 	left: var(--popup-callout-inner-short-left-override, 50%);
 	transform: translateX(-50%);
