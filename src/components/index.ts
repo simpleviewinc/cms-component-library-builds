@@ -61,6 +61,9 @@ export * from './ComboNavbar';
 export { default as ComboNavigation } from './ComboNavigation';
 export * from './ComboNavigation';
 
+export { default as CookieBanner } from './CookieBanner';
+export * from './CookieBanner';
+
 export { default as Cover } from './Cover';
 export * from './Cover';
 
@@ -135,6 +138,8 @@ export * from './InputToggle';
 
 export { default as Intro } from './Intro';
 export * from './Intro';
+
+export * from './Jumplist';
 
 export { default as LEOFilters } from './LEOFilters';
 export * from './LEOFilters';

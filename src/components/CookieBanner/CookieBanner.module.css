@@ -1,0 +1,119 @@
+:where(.cookie-banner) {
+	display: block;
+	position: fixed;
+	height: 0;
+	opacity: 0;
+	pointer-events: none;
+	width: var(--cookie-banner-width-override, 100%);
+	max-width: var(--cookie-banner-max-width-override, 342px);
+	margin: var(--cookie-banner-margin-override, 0);
+	bottom: var(--cookie-banner-bottom-override, 0);
+	left: var(--cookie-banner-left-override, 0);
+	box-shadow: var(
+		--cookie-banner-box-shadow-override,
+		var(--shadow-lg)
+	);
+	border: var(
+		--cookie-banner-border-override,
+		1px solid var(--gray-300)
+	);
+	border-radius: var(
+		--cookie-banner-border-radius-override,
+		var(--radius-md)
+	);
+	padding: var(--cookie-banner-padding-override, 28px 32px);
+	z-index: var(
+		--cookie-banner-z-index-override,
+		var(--layer-important)
+	);
+}
+
+:where(dialog.cookie-banner.open) {
+	height: var(--cookie-banner-height-open-override, fit-content);
+	opacity: 1;
+	pointer-events: all;
+}
+
+:where(.cookie-banner.open .inner-content) {
+	display: var(--cookie-banner-inner-display-override, flex);
+	flex-direction: var(
+		--cookie-banner-inner-flex-direction-override,
+		column
+	);
+	gap: var(--cookie-banner-inner-gap-override, 20px);
+}
+
+:where(.cookie-banner.open .cookie-banner-exit-button) {
+	position: var(
+		--cookie-banner-exit-button-position-override,
+		absolute
+	);
+	top: var(--cookie-banner-exit-button-top-override, 10px);
+	right: var(--cookie-banner-exit-button-right-override, 10px);
+	padding: var(--cookie-banner-exit-button-padding-override, 0);
+	background-color: var(
+		--cookie-banner-exit-button-background-color-override,
+		transparent
+	);
+	color: var(
+		--cookie-banner-exit-button-color-override,
+		var(--gray-500)
+	);
+}
+
+:where(.cookie-banner.open .cookie-banner-accept-button) {
+	width: var(
+		--cookie-banner-accept-button-width-override,
+		fit-content
+	);
+	height: var(
+		--cookie-banner-accept-button-height-override,
+		fit-content
+	);
+	flex-shrink: var(--cookie-banner-accept-button-shrink-override, 0);
+}
+
+:where(.cookie-banner .link) {
+	--font-size: var(
+		--cookie-banner-link-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--line-height: var(
+		--cookie-banner-link-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--font-weight: var(
+		--cookie-banner-link-font-weight-override,
+		var(--font-weight-regular)
+	);
+
+	display: var(--cookie-banner-link-display-override, inline);
+	text-decoration: var(
+		--cookie-banner-link-text-decoration-override,
+		underline
+	);
+	letter-spacing: var(
+		--cookie-banner-link-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+}
+
+@container (min-width: 37.5em) {
+	:where(.cookie-banner) {
+		padding: var(--cookie-banner-padding-override, 28px 44px);
+		max-width: var(--cookie-banner-max-width-override, 720px);
+	}
+
+	:where(.cookie-banner.open .inner-content) {
+		flex-direction: var(
+			--cookie-banner-inner-flex-direction-override,
+			row
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.cookie-banner) {
+		max-width: var(--cookie-banner-max-width-override, 754px);
+	}
+}
