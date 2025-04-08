@@ -1,0 +1,135 @@
+:where(.footer) {
+  background-color: var(--footer-background-color-override, var(--brand-600));
+  color: var(--footer-color-override, var(--base-white));
+}
+
+:where(.footer .content-wrapper) {
+  padding: var(--footer-content-wrapper-padding, 40px 24px);
+}
+
+:where(.footer .content-wrapper),
+:where(.footer .company-info),
+:where(.footer .content) {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+:where(.footer .company-info) {
+  flex-shrink: 0;
+}
+
+:where(.footer .company-info svg) {
+  width: unset;
+}
+
+:where(.footer .contact-info) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:where(.footer .links) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+:where(.footer .content-wrapper .company-info :global(a.link)){
+  width: fit-content;
+  --logo-margin-inline-override: 0;
+  --logo-margin-block-override: 0;
+}
+
+:where(.footer .links :global(a.link)) {
+  --text-color-override: var(--footer-color-link-override, var(--base-white));
+  --text-color-active-override: var(--footer-color-link-active-override, var(--base-white));
+  --text-color-focus-override: var(--footer-color-link-focus-override, var(--base-white));
+  --text-color-hover-override: var(--footer-color-link-hover-override, var(--base-white));
+  --button-font-weight-override: var(--footer-font-weight-override, var(--font-weight-medium));
+  width: fit-content;
+}
+
+:where(.footer .contact-info address),
+:where(.footer .contact-info address p) {
+  font-style: normal;
+  font-size: var(--footer-contact-font-size-override, var(--font-size-body-sm));
+  line-height: var(--footer-contact-lineheight-override, var(--font-lineheight-body-sm));
+  letter-spacing: var(--footer-contact-letterspacing-override, var(--font-letterspacing-body-sm));
+  font-weight: var(--footer-contact-font-weight-override, var(--font-weight-medium));
+}
+
+:where(.footer :global(.social-icons)) {
+  --social-icon-padding-block-override: var(--footer-social-icon-padding-block-override, 0);
+  --social-icon-padding-inline-override: var(--footer-social-icon-padding-inline-override, 0);
+  --social-icon-gap-override: var(--footer-social-icon-gap-override, var(--space-3));
+  --social-icon-list-justification-override: var(--footer-social-icon-list-justification-override, start);
+}
+
+:where(.footer :global(.social-icons) li) {
+  padding: var(--footer-social-icon-li-padding-override, 0);
+}
+
+:where(.footer .madeby-copyright) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--footer-content-wrapper-padding, 16px 24px);
+  background-color: var(--footer-madeby-copyright-background-color-override, var(--brand-800));
+}
+
+:where(.footer .madeby-copyright .madeby) {
+  width: fit-content;
+}
+
+:where(.footer .madeby-copyright .copyright) {
+  font-size: var(--footer-copyright-font-size-override, var(--font-size-body-sm));
+  line-height: var(--footer-copyright-lineheight-override, var(--font-lineheight-body-sm));
+  letter-spacing: var(--footer-copyright-letterspacing-override, var(--font-letterspacing-body-sm));
+  font-weight: var(--footer-copyright-font-weight-override, var(--font-weight-medium));
+}
+
+@media (min-width: 37.5em) {
+  :where(.footer .content-wrapper) {
+    padding: var(--footer-content-wrapper-padding, 40px);
+  }
+  
+  :where(.footer .content-wrapper) {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  :where(.footer .content) {
+    align-items: end;
+  }
+
+  :where(.footer .madeby-copyright) {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    padding: var(--footer-content-wrapper-padding, 16px 40px);
+  }
+}
+
+@media (min-width: 62.5em) {
+  :where(.footer .content-wrapper) {
+    padding: var(--footer-content-wrapper-padding, 40px 60px);
+  }
+
+  :where(.footer .company-info) {
+    flex-grow: 1;
+  }
+
+  :where(.footer .content) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: start;
+    flex-grow: 1;
+  }
+  
+  :where(.footer .madeby-copyright) {
+    padding: var(--footer-content-wrapper-padding, 16px 60px);
+  }
+}

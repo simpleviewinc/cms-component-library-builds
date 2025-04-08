@@ -1,7 +1,7 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Footer, { type FooterProps } from './Footer';
-import DemoSvgWhite from '../NavLogo/DemoSvgWhite';
+import SVSvgWhite from './SVSvgWhite';
 import { socialMedia } from '../../utils/test-data';
 import MadeBySVWhiteSVG from './MadeBySVWhiteSVG';
 
@@ -17,16 +17,14 @@ const Template: StoryFn<typeof Footer> = (
   args: FooterProps,
 ) => {
   return (
-		<div style={{ height: '100svh', display: 'flex', flexDirection: 'column', justifyContent: 'end' }}>
-			<Footer {...args} />
-		</div>
-	);
+		<Footer {...args} />
+  );
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	logo: {
-		asset: <DemoSvgWhite />,
+		asset: <SVSvgWhite />,
 	},
 	address: {
 		line1: '8950 N Oracle Road.,',
@@ -36,31 +34,31 @@ Default.args = {
 	links: [
 		{
 			link: {
-				url: '/',
+				url: '/1',
 			},
 			title: 'Shortcut 1',
 		},
 		{
 			link: {
-				url: '/',
+				url: '/2',
 			},
 			title: 'Shortcut 2',
 		},
 		{
 			link: {
-				url: '/',
+				url: '/3',
 			},
 			title: 'Shortcut 3',
 		},
 		{
 			link: {
-				url: '/',
+				url: '/4',
 			},
 			title: 'Shortcut 4',
 		},
 		{
 			link: {
-				url: '/',
+				url: '/5',
 			},
 			title: 'Shortcut 5',
 		},
@@ -70,7 +68,7 @@ Default.args = {
 		logo: {
 			asset: <MadeBySVWhiteSVG />,
 			link: {
-				url: '/',
+				url: 'http://simpleviewinc.com',
 				target: '_blank',
 			},
 		},

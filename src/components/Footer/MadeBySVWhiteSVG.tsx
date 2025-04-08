@@ -3,6 +3,7 @@ import React from "react";
 const MadeBySVWhiteSVG = ():React.ReactNode => {
   return (
 		<svg
+		 	data-testid='madeby-logo-testid'
 			xmlns='http://www.w3.org/2000/svg'
 			x='0'
 			y='0'
