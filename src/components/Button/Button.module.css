@@ -440,7 +440,10 @@
 	) {
 	cursor: not-allowed;
 	--bg-color: var(--bg-color-disabled);
-	--text-color: var(--text-color-disabled-override, var(--text-color-disabled));
+	--text-color: var(
+		--text-color-disabled-override,
+		var(--text-color-disabled)
+	);
 	--border-color: var(--border-disabled);
 }
 
@@ -459,7 +462,10 @@
 			)[aria-pressed='true']
 	) {
 	--bg-color: var(--bg-color-active);
-	--text-color: var(--text-color-active-override, var(--text-color-active));
+	--text-color: var(
+		--text-color-active-override,
+		var(--text-color-active)
+	);
 	--border-color: var(--border-active);
 }
 
@@ -492,7 +498,10 @@
 
 	outline: var(--focus);
 	background-color: var(--bg-color-focus, var(--bg-color, inherit));
-	color: var(--text-color-focus-override, var(--text-color-focus, var(--text-color, inherit)));
+	color: var(
+		--text-color-focus-override,
+		var(--text-color-focus, var(--text-color, inherit))
+	);
 }
 
 :where(.btn.custom, .link.custom) {
@@ -545,14 +554,20 @@
 :where(.link.custom .start-icon) {
 	--icon-color-override: var(
 		--custom-btn-start-icon-color,
-		var(--custom-btn-icon-color, var(--text-color-override, var(--text-color)))
+		var(
+			--custom-btn-icon-color,
+			var(--text-color-override, var(--text-color))
+		)
 	);
 }
 :where(.btn.custom .end-icon),
 :where(.link.custom .start-icon) {
 	--icon-color-override: var(
 		--custom-btn-end-icon-color,
-		var(--custom-btn-icon-color, var(--text-color-override, var(--text-color)))
+		var(
+			--custom-btn-icon-color,
+			var(--text-color-override, var(--text-color))
+		)
 	);
 }
 
@@ -564,7 +579,10 @@
 			.link:not([disabled], [aria-disabled='true']).btn-hover
 		) {
 		--bg-color: var(--bg-color-hover);
-		--text-color: var(--text-color-hover-override, var(--text-color-hover));
+		--text-color: var(
+			--text-color-hover-override,
+			var(--text-color-hover)
+		);
 		--border-color: var(--border-hover);
 	}
 

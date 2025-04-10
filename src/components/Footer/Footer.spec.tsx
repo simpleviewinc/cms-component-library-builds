@@ -65,97 +65,100 @@ const props: FooterProps = {
 };
 
 describe('Footer', () => {
-  it('should render the footer component', () => {
-    render(
-      <Footer data-testid='footer-testid' />,
-    );
-    const footer = screen.getByTestId('footer-testid');
-    expect(footer).toBeInTheDocument();
-  });
+	it('should render the footer component', () => {
+		render(<Footer data-testid='footer-testid' />);
+		const footer = screen.getByTestId('footer-testid');
+		expect(footer).toBeInTheDocument();
+	});
 
-  it('should render a logo', () => {
-    render(
-      <Footer {...props} data-testid='footer-testid' />,
-    );
-    const logoSVG = screen.getByTestId('logo-testid');
-    expect(logoSVG).toBeInTheDocument();
-  });
-
-  it('should render the address and phone number', () => {
-    render(
-      <Footer contactInfo={props.contactInfo} address={props.address} data-testid='footer-testid' />,
-    );
-    const fullAddress = props.address;
-    if (fullAddress?.line1) {
-      const address1 = screen.getByText(fullAddress?.line1);
-      expect(address1).toBeInTheDocument();
-    }
-    if (fullAddress?.line2) {
-      const address2 = screen.getByText(fullAddress?.line2);
-      expect(address2).toBeInTheDocument();
-    }
-    if (fullAddress?.line3) {
-      const address3 = screen.getByText(fullAddress?.line3);
-      expect(address3).toBeInTheDocument();
-    }
-    if (props.contactInfo?.[0]) {
-      const fullContactInfo = props.contactInfo?.[0];
-      const phone = screen.getByText(fullContactInfo.title);
-      expect(phone).toHaveAttribute('href', fullContactInfo.link);
-      expect(phone).toBeInTheDocument();
-    }
-  });
-
-  it('should render shortcut links', () => {
+	it('should render a logo', () => {
 		render(
 			<Footer
 				{...props}
 				data-testid='footer-testid'
 			/>,
 		);
-    const shortcutLinks = props.links || [];
-    shortcutLinks.forEach((link)=> {
-      const linkText = link.title || '';
-      const linkUrl = link.link;
-      const linkEl = screen.getByText(linkText);
-      expect(linkEl).toBeInTheDocument();
-      expect(linkEl).toHaveAttribute('href', linkUrl.url);
-    });
-  });
+		const logoSVG = screen.getByTestId('logo-testid');
+		expect(logoSVG).toBeInTheDocument();
+	});
 
-  it('should render social media icons', () => {
+	it('should render the address and phone number', () => {
+		render(
+			<Footer
+				contactInfo={props.contactInfo}
+				address={props.address}
+				data-testid='footer-testid'
+			/>,
+		);
+		const fullAddress = props.address;
+		if (fullAddress?.line1) {
+			const address1 = screen.getByText(fullAddress?.line1);
+			expect(address1).toBeInTheDocument();
+		}
+		if (fullAddress?.line2) {
+			const address2 = screen.getByText(fullAddress?.line2);
+			expect(address2).toBeInTheDocument();
+		}
+		if (fullAddress?.line3) {
+			const address3 = screen.getByText(fullAddress?.line3);
+			expect(address3).toBeInTheDocument();
+		}
+		if (props.contactInfo?.[0]) {
+			const fullContactInfo = props.contactInfo?.[0];
+			const phone = screen.getByText(fullContactInfo.title);
+			expect(phone).toHaveAttribute('href', fullContactInfo.link);
+			expect(phone).toBeInTheDocument();
+		}
+	});
+
+	it('should render shortcut links', () => {
 		render(
 			<Footer
 				{...props}
 				data-testid='footer-testid'
 			/>,
 		);
-    const socials = props.socialMedia || [];
-    const socialEls = document.querySelectorAll('.social-icon');
+		const shortcutLinks = props.links || [];
+		shortcutLinks.forEach((link) => {
+			const linkText = link.title || '';
+			const linkUrl = link.link;
+			const linkEl = screen.getByText(linkText);
+			expect(linkEl).toBeInTheDocument();
+			expect(linkEl).toHaveAttribute('href', linkUrl.url);
+		});
+	});
+
+	it('should render social media icons', () => {
+		render(
+			<Footer
+				{...props}
+				data-testid='footer-testid'
+			/>,
+		);
+		const socials = props.socialMedia || [];
+		const socialEls = document.querySelectorAll('.social-icon');
 		expect(socialEls.length === socials.length).toBeTruthy();
-  });
+	});
 
-  it('should render copyright and made by information', () => {
+	it('should render copyright and made by information', () => {
 		render(
 			<Footer
 				{...props}
 				data-testid='footer-testid'
 			/>,
 		);
-    if (props.copyrightText) {
-      const copyrightText = screen.getByText(props.copyrightText);
-      expect(copyrightText).toBeInTheDocument();
-    }
+		if (props.copyrightText) {
+			const copyrightText = screen.getByText(props.copyrightText);
+			expect(copyrightText).toBeInTheDocument();
+		}
 		const madeByLogoSVG = screen.getByTestId('madeby-logo-testid');
 		expect(madeByLogoSVG).toBeInTheDocument();
-  });
+	});
 
-  it('should not have any testable a11y violations', async () => {
-    const { container } = render(
-      <Footer {...props} />,
-    );
-    const results = await axe(container);
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(<Footer {...props} />);
+		const results = await axe(container);
 
-    expect(results).toHaveNoViolations();
-  });
+		expect(results).toHaveNoViolations();
+	});
 });

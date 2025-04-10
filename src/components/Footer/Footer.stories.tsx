@@ -13,12 +13,8 @@ export default {
 	},
 } as Meta<typeof Footer>;
 
-const Template: StoryFn<typeof Footer> = (
-  args: FooterProps,
-) => {
-  return (
-		<Footer {...args} />
-  );
+const Template: StoryFn<typeof Footer> = (args: FooterProps) => {
+	return <Footer {...args} />;
 };
 
 export const Default = Template.bind({});
