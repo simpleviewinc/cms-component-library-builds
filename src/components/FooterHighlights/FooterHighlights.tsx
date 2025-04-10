@@ -7,10 +7,6 @@ import { Text } from '../Text';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './FooterHighlights.module.css';
 
-// TODO: Delete `aria-label` and `sanitizedArgs` if not needed
-// TODO: Swap `SVComponent` with `SVComponentWithChildren` if needed
-// TODO: Delete all `TODO` comments in file.
-
 export type FooterHighlightSlide = {
 	/**
 	 * Optional heading level
@@ -48,6 +44,14 @@ export type FooterHighlightsProps = {
 
 /**
  * Footer Highlights displays up to 3 slides above the footer.
+ *
+ * CSS Variables:
+ * - `--footer-highlights-slide-media-bg`: The background gradient over the image
+ * - `--footer-highlights-padding-inline`: Inline padding of the slide content
+ * - `--footer-highlights-padding-block`: Block padding of the slide content
+ * - `--footer-highlights-icon-gap`: Gap between the icon and text content
+ * - `--footer-highlights-slide-gap`: Gap between slides
+ * - `--footer-highlights-description-max-width`: Maximum width of the description text
  */
 const FooterHighlights = forwardRef<
 	HTMLDivElement,
