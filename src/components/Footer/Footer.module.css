@@ -103,6 +103,10 @@
     align-items: var(--footer-content-align-items-override, end);
   }
 
+  :where(.footer :global(.social-icons)) {
+    --social-icon-list-justification-override: var(--footer-social-icon-list-justification-override, end);
+  }
+
   :where(.footer .madeby-copyright) {
     flex-direction: var(--footer-madeby-copyright-flex-direction-override, row-reverse);
     justify-content: var(--footer-madeby-copyright-justify-content-override, space-between);

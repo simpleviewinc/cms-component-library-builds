@@ -1,6 +1,6 @@
 import React from "react";
 
-const MadeBySVWhiteSVG = ():React.ReactNode => {
+const MadeBySVWhiteSVG = () => {
   return (
 		<svg
 		 	data-testid='madeby-logo-testid'
