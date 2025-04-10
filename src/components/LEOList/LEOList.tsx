@@ -107,6 +107,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 				filterBarArgs.useBookDirect
 					? 'with-bookdirect'
 					: 'without-bookdirect',
+				sponsoredResults
+					? 'with-sponsored-results'
+					: 'without-sponsored-results',
+				`page-${paginatedSlidesArgs?.currentPage || 1}`,
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],
@@ -237,19 +241,16 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									isMapVisible ? ' map-visible' : ''
 								}`}
 							>
-								{!!sponsoredResults && (
+								<span
+									className={`result-heading all-results ${styles['result-heading']} ${styles['all-results']}`}
+								>
 									<span
-										className={`result-heading ${styles['result-heading']}`}
+										className={`count ${styles.count}`}
 									>
-										<span
-											className={`count ${styles.count}`}
-										>
-											({filterBarArgs.resultCount}
-											)
-										</span>{' '}
-										All Results
-									</span>
-								)}
+										({filterBarArgs.resultCount})
+									</span>{' '}
+									All Results
+								</span>
 								<PaginatedSlides
 									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
 								>
