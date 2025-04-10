@@ -4,15 +4,15 @@
 }
 
 :where(.footer .content-wrapper) {
-  padding: var(--footer-content-wrapper-padding, 40px 24px);
+  padding: var(--footer-content-wrapper-padding-override, 40px 24px);
 }
 
 :where(.footer .content-wrapper),
 :where(.footer .company-info),
 :where(.footer .content) {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  display: var(--footer-content-display-override, flex);
+  flex-direction: var(--footer-content-flex-direction-override, column);
+  gap: var(--footer-content-gap-override, 20px);
 }
 
 :where(.footer .company-info) {
@@ -24,15 +24,15 @@
 }
 
 :where(.footer .contact-info) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: var(--footer-contact-info-display-override, flex);
+  flex-direction: var(--footer-contact-info-flex-direction-override, column);
+  gap: var(--footer-contact-info-gap-override, var(--space-2));
 }
 
 :where(.footer .links) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
+  display: var(--footer-links-display-override, flex);
+  flex-direction: var(--footer-links-flex-direction-override, column);
+  gap: var(--footer-links-gap-override, var(--space-2));
 }
 
 :where(.footer .content-wrapper .company-info :global(a.link)){
@@ -42,11 +42,11 @@
 }
 
 :where(.footer .links :global(a.link)) {
-  --text-color-override: var(--footer-color-link-override, var(--base-white));
-  --text-color-active-override: var(--footer-color-link-active-override, var(--base-white));
-  --text-color-focus-override: var(--footer-color-link-focus-override, var(--base-white));
-  --text-color-hover-override: var(--footer-color-link-hover-override, var(--base-white));
-  --button-font-weight-override: var(--footer-font-weight-override, var(--font-weight-medium));
+  --text-color-override: var(--footer-link-color-override, var(--base-white));
+  --text-color-active-override: var(--footer-link-color-active-override, var(--base-white));
+  --text-color-focus-override: var(--footer-link-color-focus-override, var(--base-white));
+  --text-color-hover-override: var(--footer-link-color-hover-override, var(--base-white));
+  --button-font-weight-override: var(--footer-link-font-weight-override, var(--font-weight-medium));
   width: fit-content;
 }
 
@@ -71,10 +71,10 @@
 }
 
 :where(.footer .madeby-copyright) {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--footer-content-wrapper-padding, 16px 24px);
+  display: var(--footer-madeby-copyright-display-override, flex);
+  flex-direction: var(--footer-madeby-copyright-flex-direction-override, column);
+  gap: var(--footer-madeby-copyright-gap-override, var(--space-1));
+  padding: var(--footer-madeby-copyright-padding-override, 16px 24px);
   background-color: var(--footer-madeby-copyright-background-color-override, var(--brand-800));
 }
 
@@ -91,45 +91,42 @@
 
 @media (min-width: 37.5em) {
   :where(.footer .content-wrapper) {
-    padding: var(--footer-content-wrapper-padding, 40px);
+    padding: var(--footer-content-wrapper-padding-override, 40px);
   }
   
   :where(.footer .content-wrapper) {
-    display: flex;
-    flex-direction: row;
-    justify-content: space-between;
-    gap: 20px;
+    flex-direction: var(--footer-content-wrapper-flex-direction-override, row);
+    justify-content: var(--footer-content-wrapper-justify-content-override, space-between);
   }
 
   :where(.footer .content) {
-    align-items: end;
+    align-items: var(--footer-content-align-items-override, end);
   }
 
   :where(.footer .madeby-copyright) {
-    display: flex;
-    flex-direction: row-reverse;
-    justify-content: space-between;
-    padding: var(--footer-content-wrapper-padding, 16px 40px);
+    flex-direction: var(--footer-madeby-copyright-flex-direction-override, row-reverse);
+    justify-content: var(--footer-madeby-copyright-justify-content-override, space-between);
+    padding: var(--footer-madeby-copyright-padding-override, 16px 40px);
   }
 }
 
 @media (min-width: 62.5em) {
   :where(.footer .content-wrapper) {
-    padding: var(--footer-content-wrapper-padding, 40px 60px);
+    padding: var(--footer-content-wrapper-padding-overrride, 40px 60px);
   }
 
   :where(.footer .company-info) {
-    flex-grow: 1;
+    flex-grow: var(--footer-company-info-flex-grow-override, 1);
   }
 
   :where(.footer .content) {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: start;
-    flex-grow: 1;
+    flex-direction: var(--footer-content-flex-direction-override, row);
+    justify-content: var(--footer-content-justify-content-override, space-between);
+    align-items: var(--footer-content-align-items-override, start);
+    flex-grow: var(--footer-content-flex-grow-override, 1);
   }
   
   :where(.footer .madeby-copyright) {
-    padding: var(--footer-content-wrapper-padding, 16px 60px);
+    padding: var(--footer-madeby-copyright-padding-override, 16px 60px);
   }
 }
