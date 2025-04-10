@@ -142,6 +142,8 @@ export * from './InputToggle';
 export { default as Intro } from './Intro';
 export * from './Intro';
 
+export * from './Jumplist';
+
 export { default as LEOFilters } from './LEOFilters';
 export * from './LEOFilters';
 
@@ -220,6 +222,9 @@ export * from './PaginatedSlides';
 
 export { default as PhotoCredit } from './PhotoCredit';
 export * from './PhotoCredit';
+
+export { default as PopupCallout } from './PopupCallout';
+export * from './PopupCallout';
 
 export { default as Postcard } from './Postcard';
 export * from './Postcard';
