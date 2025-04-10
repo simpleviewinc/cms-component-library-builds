@@ -109,24 +109,25 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	const avatarSvgAsset =
 		isSvgType() === true ? (asset as React.ReactNode) : undefined;
 
+  const avatarWidth =
+    avatarSize === 'custom'
+      ? Number(customSize)
+      : Number(AvatarSizes[avatarSize]);
+  const avatarSvgIconWidth =
+    avatarSize === 'custom'
+      ? Number(customSize)
+      : Number(AvatarSvgIconSizes[avatarSize]);
+
+  const avatarStyles = {
+    '--avatar-width': `${avatarWidth}rem`,
+    ...style,
+  } as React.CSSProperties;
+
 	// Image handling
 	let avatarDefaultSource;
 	let avatarSources;
 	let generateSourcesArgs: GenerateSourcesProps | undefined =
 		imageSourceArgs;
-	const avatarWidth =
-		avatarSize === 'custom'
-			? Number(customSize)
-			: Number(AvatarSizes[avatarSize]);
-	const avatarSvgIconWidth =
-		avatarSize === 'custom'
-			? Number(customSize)
-			: Number(AvatarSvgIconSizes[avatarSize]);
-
-	const avatarStyles = {
-		'--avatar-width': `${avatarWidth}rem`,
-		...style,
-	} as React.CSSProperties;
 
 	generateSourcesArgs = avatarImageAsset && {
 		asset:
