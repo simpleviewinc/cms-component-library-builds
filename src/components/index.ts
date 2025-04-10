@@ -13,6 +13,9 @@ export * from './AmenityLabel';
 export { default as ActiveSlideIndicator } from './Pagination/ActiveSlideIndicator';
 export * from './Pagination/ActiveSlideIndicator';
 
+export { default as Avatar } from './Avatar';
+export * from './Avatar';
+
 export { default as PlayButton } from './PlayButton';
 export * from './PlayButton';
 
