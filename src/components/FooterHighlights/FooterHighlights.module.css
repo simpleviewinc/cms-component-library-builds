@@ -29,7 +29,7 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-  border-radius: var(--radius-xxs);
+	border-radius: var(--radius-xxs);
 }
 
 :where(.footer-highlights .slide .img-cont)::after {
