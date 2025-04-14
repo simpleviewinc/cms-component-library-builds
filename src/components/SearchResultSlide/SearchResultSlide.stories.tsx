@@ -68,8 +68,8 @@ Default.args = {
 	link: {
 		url: 'https://simpleviewinc.com/listing/search-result-image-tidbit-title/579115/',
 	},
-  heading: 2,
-  fullwidth: false,
+	heading: 2,
+	fullwidth: false,
 };
 Default.parameters = {
 	layout: 'fullscreen',
