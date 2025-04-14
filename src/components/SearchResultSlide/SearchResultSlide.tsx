@@ -138,7 +138,10 @@ const SearchResultSlide = forwardRef<
 					</div>
 				)}
 				<div className={`content ${styles.content}`}>
-					<WrapLink link={link}>
+					<WrapLink
+						className={`title-link ${styles['title-link']}`}
+						link={link}
+					>
 						<Text
 							as={`h${heading}`}
 							variant='displayXs'

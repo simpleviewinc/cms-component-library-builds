@@ -1,6 +1,7 @@
 :where(.search-result-slide) {
 	position: relative;
 	margin-inline: auto;
+	border-radius: var(--radius-xs);
 	--padding-inline: var(
 		--search-result-slide-padding-inline,
 		var(--page-margin)
@@ -34,11 +35,24 @@
 	color: var(--gray-950);
 }
 
-:where(.search-result-slide .title)::before {
+:where(.search-result-slide .title-link)::before {
 	position: absolute;
 	inset: 0;
 	z-index: var(--layer-3);
 	content: '';
+}
+
+:where(.search-result-slide .title) {
+	z-index: var(--layer-4);
+}
+
+:where(.search-result-slide .title-link):focus-visible {
+	outline: none;
+}
+
+:where(.search-result-slide:has(.title-link:focus-visible) .title) {
+	outline: var(--ring-brand);
+	border-radius: var(--radius-md);
 }
 
 :where(.search-result-slide .content .meta .path) {
