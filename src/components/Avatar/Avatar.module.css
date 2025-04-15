@@ -16,8 +16,20 @@
   height: 100%;
 }
 
+:where(.avatar .avatar-wrapper a:global(.link)) {
+  display: inline-flex;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
 :where(.avatar.svg svg) {
   width: 100%;
+}
+
+:where(.avatar:has(a:focus-visible)) {
+  outline: var(--ring-brand);
+  outline-offset: 0;
 }
 
 :where(.avatar:not(.image).xs .avatar-wrapper) {

@@ -5,31 +5,38 @@ import { getClasses } from '../../lib/componentLib';
 import Image from '../Image';
 import type WidgetImageType from '../../types/Widgets/ImageType';
 import Icon, { type IconProps } from '../Icon';
-import { useCloudinaryAsset, type GenerateSourcesProps } from '../../hooks';
-import styles from './Avatar.module.css';
+import {
+	useCloudinaryAsset,
+	type GenerateSourcesProps,
+} from '../../hooks';
 import { WrapLink, type LinkAsset } from '../Link';
+import styles from './Avatar.module.css';
 
 export enum AvatarSizes {
-  'xs' = '1.5',
-  'sm' = '2',
-  'md' = '2.5',
-  'lg' = '3',
-  'xl' = '3.5',
-  '2xl'= '4'
-};
+	'xs' = '1.5',
+	'sm' = '2',
+	'md' = '2.5',
+	'lg' = '3',
+	'xl' = '3.5',
+	'2xl' = '4',
+}
 
 export enum AvatarSvgIconSizes {
-  'xs' = '1',
-  'sm' = '1.25',
-  'md' = '1.5',
-  'lg' = '1.75',
-  'xl' = '2',
-  '2xl'= '2'
-};
+	'xs' = '1',
+	'sm' = '1.25',
+	'md' = '1.5',
+	'lg' = '1.75',
+	'xl' = '2',
+	'2xl' = '2',
+}
 
 export type AvatarSizeOption = keyof typeof AvatarSizes | 'custom';
 
 export type AvatarProps = {
+	/**
+	 * Aria label attribute for screen readers
+	 */
+	'aria-label'?: string;
 	/**
 	 * An image or icon to be displayed.
 	 */
@@ -79,6 +86,10 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	},
 	ref,
 ) {
+	const ariaLabel = otherProps?.['aria-label'];
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
+
 	const asset = avatarAsset || avatarDefaultAsset;
 
 	const isImageType = (): boolean | undefined => {
@@ -109,19 +120,19 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	const avatarSvgAsset =
 		isSvgType() === true ? (asset as React.ReactNode) : undefined;
 
-  const avatarWidth =
-    avatarSize === 'custom'
-      ? Number(customSize)
-      : Number(AvatarSizes[avatarSize]);
-  const avatarSvgIconWidth =
-    avatarSize === 'custom'
-      ? Number(customSize)
-      : Number(AvatarSvgIconSizes[avatarSize]);
+	const avatarWidth =
+		avatarSize === 'custom'
+			? Number(customSize)
+			: Number(AvatarSizes[avatarSize]);
+	const avatarSvgIconWidth =
+		avatarSize === 'custom'
+			? Number(customSize)
+			: Number(AvatarSvgIconSizes[avatarSize]);
 
-  const avatarStyles = {
-    '--avatar-width': `${avatarWidth}rem`,
-    ...style,
-  } as React.CSSProperties;
+	const avatarStyles = {
+		'--avatar-width': `${avatarWidth}rem`,
+		...style,
+	} as React.CSSProperties;
 
 	// Image handling
 	let avatarDefaultSource;
@@ -156,27 +167,35 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 				ref={ref}
 				className={classes}
 				style={avatarStyles}
-				{...otherProps}
+				{...sanitizedArgs}
 			>
-        <WrapLink link={avatarLink} className={styles['avatar-wrapper']}>
-          {avatarImageAsset && avatarDefaultSource && (
-            <Image
-              sources={avatarSources}
-              defaultSource={avatarDefaultSource}
-              altText={avatarImageAsset.alt_text}
-              id={avatarImageAsset._id}
-            />
-          )}
-          {avatarIconAsset && (
-            <Icon
-              iconSize={avatarIconAsset.iconSize || 'custom'}
-              fixedWidth={avatarIconAsset.fixedWidth || true}
-              customSize={avatarSvgIconWidth - 0.125}
-              {...avatarIconAsset}
-            />
-          )}
-          {avatarSvgAsset && avatarSvgAsset}
-        </WrapLink>
+				<WrapLink
+					link={avatarLink}
+					className={styles['avatar-wrapper']}
+					aria-label={ariaLabel}
+				>
+					{avatarImageAsset && avatarDefaultSource && (
+						<Image
+							sources={avatarSources}
+							defaultSource={avatarDefaultSource}
+							altText={avatarImageAsset.alt_text}
+							id={avatarImageAsset._id}
+						/>
+					)}
+					{avatarIconAsset && (
+						<Icon
+							iconSize={
+								avatarIconAsset.iconSize || 'custom'
+							}
+							fixedWidth={
+								avatarIconAsset.fixedWidth || true
+							}
+							customSize={avatarSvgIconWidth - 0.125}
+							{...avatarIconAsset}
+						/>
+					)}
+					{avatarSvgAsset && avatarSvgAsset}
+				</WrapLink>
 			</div>
 		</ErrorBoundary>
 	);
