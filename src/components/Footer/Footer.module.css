@@ -155,6 +155,11 @@
 	);
 }
 
+:where(.footer .links a):focus-visible,
+:where(.footer .company-info a):focus-visible {
+	background-color: transparent;
+}
+
 @media (min-width: 37.5em) {
 	:where(.footer .content-wrapper) {
 		padding: var(--footer-content-wrapper-padding-override, 40px);
