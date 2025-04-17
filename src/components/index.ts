@@ -106,6 +106,9 @@ export * from './FilterBar';
 export { default as FilterTag } from './FilterTag';
 export * from './FilterTag';
 
+export { default as Footer } from './Footer';
+export * from './Footer';
+
 export { default as Grid } from './Grid';
 export * from './Grid';
 
