@@ -3,55 +3,7 @@ import { Meta, StoryFn } from '@storybook/react';
 import FooterHighlights, {
 	type FooterHighlightsProps,
 } from './FooterHighlights';
-import { ImageType } from '../Image';
 import Icon from '../Icon';
-
-const asset: ImageType = {
-	id: 'image-id',
-	altText: 'dummy text',
-	sources: [
-		{
-			imageUrl:
-				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-			minScreenWidth: '400px',
-		},
-		{
-			imageUrl:
-				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-			minScreenWidth: '600px',
-		},
-		{
-			imageUrl:
-				'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-			minScreenWidth: '900px',
-		},
-	],
-	defaultSource: {
-		imageUrl:
-			'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-	},
-};
-
-const icon: React.FunctionComponentElement<typeof Icon> = (
-	<Icon
-		name='cactus'
-		appearance='solid'
-		widthType='inherit'
-		iconSize='custom'
-		style={{ fontSize: '63px', color: 'white' }}
-	/>
-);
-
-const slide = {
-	title: 'Call to Action Title',
-	description:
-		'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
-	image: asset,
-	link: {
-		url: 'https://simpleviewinc.com',
-	},
-	icon,
-};
 
 export default {
 	title: 'Widgets/Footer Highlights',
@@ -66,17 +18,156 @@ const Template: StoryFn<typeof FooterHighlights> = (
 
 export const OneSlide = Template.bind({});
 OneSlide.args = {
-	slides: [slide],
+	slides: [
+		{
+			title: 'Call to Action Title',
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/1200/350',
+						minScreenWidth: '900px',
+						width: 1200,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/900/350',
+						minScreenWidth: '600px',
+						width: 900,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-1/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
+		},
+	],
 };
 
 export const TwoSlides = Template.bind({});
 TwoSlides.args = {
 	slides: [
-		slide,
 		{
-			...slide,
+			title: 'Call to Action Title',
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/600/350',
+						minScreenWidth: '1000px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-1/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
+		},
+		{
 			title: 'Second Call to Action',
-			image: { ...slide.image, id: 'second-image' },
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-2',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/600/350',
+						minScreenWidth: '1000px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-2/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 	],
 };
@@ -84,16 +175,149 @@ TwoSlides.args = {
 export const ThreeSlides = Template.bind({});
 ThreeSlides.args = {
 	slides: [
-		slide,
 		{
-			...slide,
-			title: 'Second Call to Action',
-			image: { ...slide.image, id: 'second-image' },
+			title: 'Call to Action Title',
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-1/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 		{
-			...slide,
+			title: 'Second Call to Action',
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-2',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-2/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
+		},
+		{
 			title: 'Third Call to Action',
-			image: { ...slide.image, id: 'third-image' },
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-3',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-33/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 	],
 };
@@ -102,24 +326,195 @@ export const FourSlides = Template.bind({});
 FourSlides.args = {
 	slides: [
 		{
-			...slide,
 			title: 'Max of 3 Slides',
 			description: 'Only the first 3 slides will be displayed',
+			image: {
+				id: 'image-id',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-1/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-1/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 		{
-			...slide,
 			title: 'Second Call to Action',
-			image: { ...slide.image, id: 'second-image' },
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-2',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-2/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-2/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 		{
-			...slide,
 			title: 'Third Call to Action',
-			image: { ...slide.image, id: 'third-image' },
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-3',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-33/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-33/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 		{
-			...slide,
 			title: 'Fourth Call to Action',
-			image: { ...slide.image, id: 'fourth-image' },
+			description:
+				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
+			image: {
+				id: 'image-id-4',
+				altText: 'dummy text',
+				sources: [
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-4/400/350',
+						minScreenWidth: '1000px',
+						width: 400,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-4/1000/350',
+						minScreenWidth: '600px',
+						width: 1000,
+						imageFormat: 'jpg',
+					},
+					{
+						imageUrl:
+							'https://picsum.photos/seed/footer-highlights-4/600/350',
+						minScreenWidth: '400px',
+						width: 600,
+						imageFormat: 'jpg',
+					},
+				],
+				defaultSource: {
+					imageUrl:
+						'https://picsum.photos/seed/footer-highlights-4/400/450',
+				},
+			},
+			link: {
+				url: 'https://simpleviewinc.com',
+			},
+			icon: (
+				<Icon
+					name='cactus'
+					appearance='solid'
+					widthType='inherit'
+					iconSize='custom'
+					style={{ fontSize: '63px', color: 'white' }}
+				/>
+			),
 		},
 	],
 };
