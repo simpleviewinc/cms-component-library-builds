@@ -1,0 +1,191 @@
+import React, { forwardRef } from 'react';
+import ErrorBoundary from '../ErrorBoundary';
+import { HeadingType, SVComponent } from '../../types/shared';
+import { getClasses } from '../../lib/componentLib';
+import { LinkAsset, WrapLink } from '../Link';
+import { Text } from '../Text';
+import LineClamp from '../LineClamp';
+import SlideMedia from '../SlideMedia';
+import { ImageType } from '../Image';
+import styles from './SearchResultSlide.module.css';
+
+export type SearchResultSlideProps = {
+	/**
+	 * Image to be displayed
+	 */
+	image?: ImageType;
+	/**
+	 * Page title
+	 */
+	title: string;
+	/**
+	 * Page description
+	 */
+	description?: string;
+	/**
+	 * Page type (Listings/Events/Blog/etc.)
+	 */
+	pageType?: string;
+	/**
+	 * Link to page
+	 */
+	link: LinkAsset;
+	/**
+	 * Heading tag level for title
+	 */
+	heading?: HeadingType;
+	/**
+	 * Toggle default gutters
+	 */
+	fullwidth?: boolean;
+} & SVComponent &
+	React.HtmlHTMLAttributes<HTMLDivElement>;
+
+/**
+ * Search Result Slide displays a clickable search result
+ *
+ * CSS Variables:
+ * - `--search-result-slide-padding-inline`: Override inline padding (disabled when `fullwidth` is `true`)
+ * - `--search-result-slide-max-width`: Override max width (disabled when `fullwidth` is `true`)
+ * - `--search-result-slide-img-border-radius`: Override the image border radius
+ */
+const SearchResultSlide = forwardRef<
+	HTMLDivElement,
+	SearchResultSlideProps
+>(function SearchResultSlide(
+	{
+		image,
+		heading = 2,
+		title,
+		description,
+		pageType,
+		link,
+		fullwidth = false,
+		className = '',
+		...otherProps
+	},
+	ref,
+) {
+	const classes = getClasses({
+		classes: [
+			'search-result-slide',
+			fullwidth ? 'fullwidth' : 'contained-width',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	const consoleEnabled =
+		typeof process !== 'undefined' &&
+		process?.env?.NODE_ENV !== 'production';
+
+	if (!title || !link) {
+		if (consoleEnabled) {
+			/* eslint-disable no-console */
+			if (!title) {
+				console.warn(
+					'SearchResultSlide: Missing title, will not render',
+				);
+			}
+			if (!link) {
+				console.warn(
+					'SearchResultSlide: Missing link, will not render',
+				);
+			}
+			/* eslint-enable no-console */
+		}
+		return null;
+	}
+
+	let pathname: string;
+
+	try {
+		let baseUrl = 'https://simpleviewinc.com';
+		if (typeof window !== 'undefined') {
+			baseUrl = `${window.location.protocol}//${
+				window.location.hostname
+			}${window.location.port ? `:${window.location.port}` : ''}`;
+		}
+		const url = new URL(link.url, baseUrl);
+		pathname = url.pathname;
+	} catch (e) {
+		if (consoleEnabled) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'SearchResultSlide: Invalid URL provided, will not render',
+				e,
+			);
+		}
+		return null;
+	}
+
+	return (
+		<ErrorBoundary name='SearchResultSlide'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{!!image && (
+					<div
+						className={`img-wrapper ${styles['img-wrapper']}`}
+					>
+						<SlideMedia
+							id={image.id}
+							asset={image}
+							type='image'
+						/>
+					</div>
+				)}
+				<div className={`content ${styles.content}`}>
+					<WrapLink
+						className={`title-link ${styles['title-link']}`}
+						link={link}
+					>
+						<Text
+							as={`h${heading}`}
+							variant='displayXs'
+							weight='semibold'
+							className={`title ${styles.title}`}
+						>
+							{title}
+						</Text>
+					</WrapLink>
+					<div className={`meta ${styles.meta}`}>
+						{!!pageType && (
+							<Text
+								as='span'
+								variant='bodyXs'
+								weight='bold'
+								className={`page-type ${styles['page-type']}`}
+							>
+								{pageType}
+							</Text>
+						)}{' '}
+						<Text
+							as='span'
+							variant='bodyXs'
+							weight='medium'
+							className={`path ${styles.path}`}
+						>
+							{' '}
+							- {pathname}
+						</Text>
+					</div>
+					<LineClamp maxLine={3}>
+						<Text
+							as='p'
+							className={`description ${styles.description}`}
+							variant='bodyMd'
+							weight='regular'
+						>
+							{description}
+						</Text>
+					</LineClamp>
+				</div>
+			</div>
+		</ErrorBoundary>
+	);
+});
+
+export default SearchResultSlide;

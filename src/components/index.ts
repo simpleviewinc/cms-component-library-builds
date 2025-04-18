@@ -250,6 +250,9 @@ export * from './Rating';
 export { default as SearchInput } from './SearchInput';
 export * from './SearchInput';
 
+export { default as SearchResultSlide } from './SearchResultSlide';
+export * from './SearchResultSlide';
+
 export { default as ShareButton } from './ShareButton';
 export * from './ShareButton';
 
