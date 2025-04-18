@@ -1,0 +1,111 @@
+:where(.footer-highlights) {
+	--slide-media-bg: var(
+		--footer-highlights-slide-media-bg,
+		linear-gradient(
+			180deg,
+			rgba(0, 0, 0, 0) 50%,
+			rgba(0, 0, 0, 0.55) 100%
+		)
+	);
+	--padding-inline: var(--footer-highlights-padding-inline, 3.75rem);
+	--padding-block: var(--footer-highlights-padding-block, 2.5rem);
+	--icon-gap: var(--footer-highlights-icon-gap, 1.25rem);
+	--slide-gap: var(--footer-highlights-slide-gap, 2px);
+	--description-max-width: var(
+		--footer-highlights-description-max-width,
+		18rem
+	);
+
+	display: flex;
+	flex-direction: column;
+	gap: var(--slide-gap);
+	margin-block-end: var(--slide-gap);
+}
+
+:where(.footer-highlights .slide) {
+	position: relative;
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: var(--radius-xxs);
+}
+
+:where(.footer-highlights .slide .img-cont)::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: var(--slide-media-bg, transparent);
+}
+
+:where(.footer-highlights .slide img) {
+	inset: 0;
+	height: 100%;
+	width: 100%;
+	position: absolute;
+	object-fit: cover;
+}
+
+:where(.footer-highlights .slide .content) {
+	width: 100%;
+	height: 100%;
+	position: relative;
+	text-align: center;
+	display: flex;
+	flex-direction: column;
+	gap: var(--icon-gap);
+	justify-content: center;
+	align-items: center;
+	padding-inline: var(--padding-inline);
+	padding-block: var(--padding-block);
+	z-index: var(--layer-1);
+}
+
+:where(.footer-highlights .slide .icon-cont) {
+	flex-shrink: 0;
+}
+
+:where(.footer-highlights .content .text-content .description) {
+	max-width: var(--description-max-width);
+}
+
+:where(.footer-highlights .slide .content .text-content .title),
+:where(.footer-highlights .slide .content .text-content .description) {
+	color: var(--base-white);
+	text-shadow: var(--text-shadow-sm);
+}
+
+:where(.footer-highlights .slide a.title-wrapper):focus-visible {
+	outline: none;
+}
+
+:where(.footer-highlights .slide:has(a.title-wrapper:focus-visible)) {
+	outline: var(--ring-brand);
+}
+
+:where(.footer-highlights .slide .title-wrapper)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
+}
+
+@container (min-width: 62.5em) {
+	:where(.footer-highlights) {
+		gap: var(--slide-gap);
+		display: grid;
+		grid-template-columns: 1fr;
+		grid-template-rows: 1fr;
+		grid-auto-columns: 1fr;
+		grid-auto-flow: column;
+	}
+
+	:where(.footer-highlights .slide .content) {
+		flex-direction: row;
+	}
+
+	:where(.footer-highlights .slide .content) {
+		text-align: unset;
+	}
+}
