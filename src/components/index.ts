@@ -106,6 +106,9 @@ export * from './FilterBar';
 export { default as FilterTag } from './FilterTag';
 export * from './FilterTag';
 
+export { default as Footer } from './Footer';
+export * from './Footer';
+
 export { default as FooterHighlights } from './FooterHighlights';
 export * from './FooterHighlights';
 
@@ -223,6 +226,9 @@ export * from './PaginatedSlides';
 export { default as PhotoCredit } from './PhotoCredit';
 export * from './PhotoCredit';
 
+export { default as PopupCallout } from './PopupCallout';
+export * from './PopupCallout';
+
 export { default as Postcard } from './Postcard';
 export * from './Postcard';
 
@@ -246,6 +252,9 @@ export * from './Rating';
 
 export { default as SearchInput } from './SearchInput';
 export * from './SearchInput';
+
+export { default as SearchResultSlide } from './SearchResultSlide';
+export * from './SearchResultSlide';
 
 export { default as ShareButton } from './ShareButton';
 export * from './ShareButton';
