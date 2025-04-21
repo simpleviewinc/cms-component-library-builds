@@ -1,0 +1,237 @@
+:where(.footer) {
+	background-color: var(
+		--footer-background-color-override,
+		var(--brand-600)
+	);
+	color: var(--footer-color-override, var(--base-white));
+}
+
+:where(.footer .content-wrapper) {
+	padding: var(--footer-content-wrapper-padding-override, 40px 24px);
+}
+
+:where(.footer .content-wrapper),
+:where(.footer .company-info),
+:where(.footer .content) {
+	display: var(--footer-content-display-override, flex);
+	flex-direction: var(
+		--footer-content-flex-direction-override,
+		column
+	);
+	gap: var(--footer-content-gap-override, 20px);
+}
+
+:where(.footer .company-info) {
+	flex-shrink: 0;
+}
+
+:where(.footer .company-info svg) {
+	width: unset;
+}
+
+:where(.footer .contact-info) {
+	display: var(--footer-contact-info-display-override, flex);
+	flex-direction: var(
+		--footer-contact-info-flex-direction-override,
+		column
+	);
+	gap: var(--footer-contact-info-gap-override, var(--space-2));
+}
+
+:where(.footer .links) {
+	display: var(--footer-links-display-override, flex);
+	flex-direction: var(--footer-links-flex-direction-override, column);
+	gap: var(--footer-links-gap-override, var(--space-2));
+}
+
+:where(.footer .content-wrapper .company-info :global(a.link)) {
+	width: fit-content;
+	--logo-margin-inline-override: 0;
+	--logo-margin-block-override: 0;
+}
+
+:where(.footer .links :global(a.link)) {
+	--text-color-override: var(
+		--footer-link-color-override,
+		var(--base-white)
+	);
+	--text-color-active-override: var(
+		--footer-link-color-active-override,
+		var(--base-white)
+	);
+	--text-color-focus-override: var(
+		--footer-link-color-focus-override,
+		var(--base-white)
+	);
+	--text-color-hover-override: var(
+		--footer-link-color-hover-override,
+		var(--base-white)
+	);
+	--button-font-weight-override: var(
+		--footer-link-font-weight-override,
+		var(--font-weight-medium)
+	);
+	width: fit-content;
+}
+
+:where(.footer .contact-info address),
+:where(.footer .contact-info address p) {
+	font-style: normal;
+	font-size: var(
+		--footer-contact-font-size-override,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--footer-contact-lineheight-override,
+		var(--font-lineheight-body-sm)
+	);
+	letter-spacing: var(
+		--footer-contact-letterspacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	font-weight: var(
+		--footer-contact-font-weight-override,
+		var(--font-weight-medium)
+	);
+}
+
+:where(.footer :global(.social-icons)) {
+	--social-icon-padding-block-override: var(
+		--footer-social-icon-padding-block-override,
+		0
+	);
+	--social-icon-padding-inline-override: var(
+		--footer-social-icon-padding-inline-override,
+		0
+	);
+	--social-icon-gap-override: var(
+		--footer-social-icon-gap-override,
+		var(--space-3)
+	);
+	--social-icon-list-justification-override: var(
+		--footer-social-icon-list-justification-override,
+		start
+	);
+}
+
+:where(.footer :global(.social-icons) li) {
+	padding: var(--footer-social-icon-li-padding-override, 0);
+}
+
+:where(.footer .madeby-copyright) {
+	display: var(--footer-madeby-copyright-display-override, flex);
+	flex-direction: var(
+		--footer-madeby-copyright-flex-direction-override,
+		column
+	);
+	gap: var(--footer-madeby-copyright-gap-override, var(--space-1));
+	padding: var(--footer-madeby-copyright-padding-override, 16px 24px);
+	background-color: var(
+		--footer-madeby-copyright-background-color-override,
+		var(--brand-800)
+	);
+}
+
+:where(.footer .madeby-copyright .madeby) {
+	width: fit-content;
+}
+
+:where(.footer .madeby-copyright .copyright) {
+	font-size: var(
+		--footer-copyright-font-size-override,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--footer-copyright-lineheight-override,
+		var(--font-lineheight-body-sm)
+	);
+	letter-spacing: var(
+		--footer-copyright-letterspacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	font-weight: var(
+		--footer-copyright-font-weight-override,
+		var(--font-weight-medium)
+	);
+}
+
+:where(.footer .links a):focus-visible,
+:where(.footer .company-info a):focus-visible {
+	background-color: transparent;
+}
+
+@media (min-width: 37.5em) {
+	:where(.footer .content-wrapper) {
+		padding: var(--footer-content-wrapper-padding-override, 40px);
+	}
+
+	:where(.footer .content-wrapper) {
+		flex-direction: var(
+			--footer-content-wrapper-flex-direction-override,
+			row
+		);
+		justify-content: var(
+			--footer-content-wrapper-justify-content-override,
+			space-between
+		);
+	}
+
+	:where(.footer .content) {
+		align-items: var(--footer-content-align-items-override, end);
+	}
+
+	:where(.footer :global(.social-icons)) {
+		--social-icon-list-justification-override: var(
+			--footer-social-icon-list-justification-override,
+			end
+		);
+	}
+
+	:where(.footer .madeby-copyright) {
+		flex-direction: var(
+			--footer-madeby-copyright-flex-direction-override,
+			row-reverse
+		);
+		justify-content: var(
+			--footer-madeby-copyright-justify-content-override,
+			space-between
+		);
+		padding: var(
+			--footer-madeby-copyright-padding-override,
+			16px 40px
+		);
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(.footer .content-wrapper) {
+		padding: var(
+			--footer-content-wrapper-padding-overrride,
+			40px 60px
+		);
+	}
+
+	:where(.footer .company-info) {
+		flex-grow: var(--footer-company-info-flex-grow-override, 1);
+	}
+
+	:where(.footer .content) {
+		flex-direction: var(
+			--footer-content-flex-direction-override,
+			row
+		);
+		justify-content: var(
+			--footer-content-justify-content-override,
+			space-between
+		);
+		align-items: var(--footer-content-align-items-override, start);
+		flex-grow: var(--footer-content-flex-grow-override, 1);
+	}
+
+	:where(.footer .madeby-copyright) {
+		padding: var(
+			--footer-madeby-copyright-padding-override,
+			16px 60px
+		);
+	}
+}
