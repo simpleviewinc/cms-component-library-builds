@@ -1,0 +1,42 @@
+:where(.you-may-also-like) {
+  display: var(--ymal-display-override, flex);
+  flex-direction: var(--ymal-flex-direction-override, column);
+  gap: var(--ymal-gap-override, var(--space-3));
+}
+
+:where(.you-may-also-like .content-wrapper) {
+  display: var(--ymal-content-display-override, flex);
+  flex-direction: var(--ymal-content-flex-direction-override, column);
+  gap: var(--ymal-content-gap-override, var(--space-5));
+}
+
+:where(.you-may-also-like .title) {
+  font-size: var(--ymal-title-font-size-override, var(--font-size-display-xs));
+  line-height: var(--ymal-title-line-height-override, var(--font-lineheight-display-xs));
+  letter-spacing: var(--ymal-title-letter-spacing-override, var(--font-letterspacing-display-xs));
+  font-weight: var(--ymal-title-font-weight-override, var(--font-weight-semibold));
+}
+
+:where(.you-may-also-like .ymal-tidbit) {
+  container-type: inline-size;
+}
+
+@container (min-width: 37.5em) {
+  :where(.you-may-also-like .title) {
+    font-size: var(--ymal-title-font-size-override, var(--font-size-display-sm));
+    line-height: var(--ymal-title-line-height-override, var(--font-lineheight-display-sm));
+    letter-spacing: var(--ymal-title-letter-spacing-override, var(--font-letterspacing-display-sm));
+  }
+
+  :where(.you-may-also-like .content-wrapper) {
+    display: var(--ymal-content-display-override, grid);
+    grid-template-columns: var(--ymal-content-display-override, 1fr 1fr);
+    gap: var(--ymal-content-gap-override, var(--space-5));
+  }
+}
+
+@container (min-width: 62.5em) {
+  :where(.you-may-also-like) {
+    gap: var(--ymal-gap-override, var(--space-4));
+  }
+}

@@ -341,3 +341,6 @@ export * from './Pagination/Pagination';
 
 export { default as ButtonGroup } from './ButtonGroup';
 export * from './ButtonGroup';
+
+export { default as YouMayAlsoLike } from './YouMayAlsoLike';
+export * from './YouMayAlsoLike';
