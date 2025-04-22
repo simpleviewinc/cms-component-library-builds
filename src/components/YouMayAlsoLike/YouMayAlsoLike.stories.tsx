@@ -1,7 +1,9 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import { listingsCategoryMap } from '../../utils/test-data';
-import YouMayAlsoLike, { type YouMayAlsoLikeProps } from './YouMayAlsoLike';
+import YouMayAlsoLike, {
+	type YouMayAlsoLikeProps,
+} from './YouMayAlsoLike';
 
 const testYmalData = [
 	{
@@ -21,7 +23,8 @@ const testYmalData = [
 			title: 'Summit 2024',
 		},
 		url: '/blog/post/editorial-blog-widgets/',
-		description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, deserunt ipsa totam quam quo nulla hic eos libero voluptatibus architecto vitae quibusdam porro iste nam saepe cum ratione! Alias, nesciunt!'
+		description:
+			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, deserunt ipsa totam quam quo nulla hic eos libero voluptatibus architecto vitae quibusdam porro iste nam saepe cum ratione! Alias, nesciunt!',
 	},
 	{
 		id: '668582b533ff9772dd2b93fg',
@@ -40,7 +43,8 @@ const testYmalData = [
 			title: 'Summit 2025',
 		},
 		url: '/blog/post/editorial-blog-widgets-2/',
-		description: 'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Libero fugiat natus eius quibusdam tempora, molestias mollitia vero amet possimus quis aliquam consectetur eligendi hic esse sequi corrupti autem commodi dolores.'
+		description:
+			'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Libero fugiat natus eius quibusdam tempora, molestias mollitia vero amet possimus quis aliquam consectetur eligendi hic esse sequi corrupti autem commodi dolores.',
 	},
 	{
 		id: '668582b533ff9772dd2b93fh',
@@ -59,7 +63,8 @@ const testYmalData = [
 			title: 'Summit 2025',
 		},
 		url: '/blog/post/editorial-blog-widgets-3/',
-		description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore in doloremque exercitationem fugiat labore, quisquam ad quasi. Nesciunt pariatur optio, commodi nobis earum voluptate molestias quidem nihil fugit consectetur! Obcaecati?'
+		description:
+			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore in doloremque exercitationem fugiat labore, quisquam ad quasi. Nesciunt pariatur optio, commodi nobis earum voluptate molestias quidem nihil fugit consectetur! Obcaecati?',
 	},
 	{
 		id: '668582b533ff9772dd2b93fi',
@@ -78,7 +83,8 @@ const testYmalData = [
 			title: 'Summit 2025',
 		},
 		url: '/blog/post/editorial-blog-widgets-4/',
-		description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.'
+		description:
+			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.',
 	},
 	{
 		id: '668582b533ff9772dd2b93fj',
@@ -97,7 +103,8 @@ const testYmalData = [
 			title: 'Summit 2025',
 		},
 		url: '/blog/post/editorial-blog-widgets-5/',
-		description: 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.'
+		description:
+			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.',
 	},
 ];
 
@@ -110,13 +117,18 @@ export default {
 } as Meta<typeof YouMayAlsoLike>;
 
 const Template: StoryFn<typeof YouMayAlsoLike> = (
-  args: YouMayAlsoLikeProps,
+	args: YouMayAlsoLikeProps,
 ) => {
-  return (
-		<div style={{ paddingInline: 'var(--page-margin)', paddingBlock: '2rem' }}>
+	return (
+		<div
+			style={{
+				paddingInline: 'var(--page-margin)',
+				paddingBlock: '2rem',
+			}}
+		>
 			<YouMayAlsoLike {...args} />
 		</div>
-  );
+	);
 };
 
 export const Default = Template.bind({});

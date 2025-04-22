@@ -15,14 +15,14 @@ export type YouMayAlsoLikeDataType = {
 		alt_text?: string;
 		resource?: {
 			raw?: {
-				resource_type?: string,
+				resource_type?: string;
 				format?: string;
 				pages?: number;
 				public_id?: string;
-			}
-		},
+			};
+		};
 		title?: string;
-	},
+	};
 	url?: string;
 	description?: string;
 };
@@ -64,13 +64,27 @@ export type YouMayAlsoLikeProps = {
  * A component that shows up to the `maxResults` number of related content. The `YouMayAlsoLikeDataType` matched the base implementation data structure.
  */
 const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
-  function YouMayAlsoLike({ data, title, heading = 3, listingsCategoryMap, maxResults, className = '', ...otherProps }, ref) {
-    const classes = getClasses({
-      classes: ['you-may-also-like', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
+	function YouMayAlsoLike(
+		{
+			data,
+			title,
+			heading = 3,
+			listingsCategoryMap,
+			maxResults,
+			className = '',
+			...otherProps
+		},
+		ref,
+	) {
+		const classes = getClasses({
+			classes: [
+				'you-may-also-like',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 		const { generateSources } = useCloudinaryAsset();
-		
+
 		if (data.length < 1) {
 			if (
 				typeof process !== 'undefined' &&
@@ -85,7 +99,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		const slicedData = data.slice(0, maxResults);
-		const formattededData = slicedData.map(item => {
+		const formattededData = slicedData.map((item) => {
 			const { defaultSource } = generateSources({
 				asset: item.data.image?.resource?.raw?.public_id || '',
 				defaultSize: item.defaultSize
@@ -120,35 +134,42 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 			return newObj;
 		});
 
-    return (
-		<ErrorBoundary name='You May Also Like'>
-			<div
-				ref={ref}
-				className={classes}
-				{...otherProps}
-			>
-				<Text
-					className={styles.title}
-					as={`h${heading}`}
+		return (
+			<ErrorBoundary name='You May Also Like'>
+				<div
+					ref={ref}
+					className={classes}
+					{...otherProps}
 				>
-					{title}
-				</Text>
-				<div className={styles['content-wrapper']}>
-					{formattededData?.map((tidbit) => (
-						<div key={tidbit.data._id} className={styles['ymal-tidbit']}>
-							<ImageTidbit
-								data={tidbit.data}
-								heading={tidbit.heading}
-								hidePhotoCredit={tidbit.hidePhotoCredit}
-								listingsCategoryMap={listingsCategoryMap}
-							/>
-						</div>
-					))}
+					<Text
+						className={styles.title}
+						as={`h${heading}`}
+					>
+						{title}
+					</Text>
+					<div className={styles['content-wrapper']}>
+						{formattededData?.map((tidbit) => (
+							<div
+								key={tidbit.data._id}
+								className={styles['ymal-tidbit']}
+							>
+								<ImageTidbit
+									data={tidbit.data}
+									heading={tidbit.heading}
+									hidePhotoCredit={
+										tidbit.hidePhotoCredit
+									}
+									listingsCategoryMap={
+										listingsCategoryMap
+									}
+								/>
+							</div>
+						))}
+					</div>
 				</div>
-			</div>
-		</ErrorBoundary>
-	);
-  },
+			</ErrorBoundary>
+		);
+	},
 );
 
 export default YouMayAlsoLike;
