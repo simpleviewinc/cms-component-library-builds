@@ -7,7 +7,10 @@
 :where(.you-may-also-like .content-wrapper) {
 	display: var(--ymal-content-display-override, flex);
 	flex-direction: var(--ymal-content-flex-direction-override, column);
-  grid-template-columns: var(--ymal-content-grid-template-override, 1fr 1fr);
+	grid-template-columns: var(
+		--ymal-content-grid-template-override,
+		1fr 1fr
+	);
 	gap: var(--ymal-content-gap-override, var(--space-5));
 }
 
