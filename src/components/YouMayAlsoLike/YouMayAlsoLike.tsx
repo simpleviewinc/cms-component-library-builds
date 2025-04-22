@@ -61,7 +61,23 @@ export type YouMayAlsoLikeProps = {
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
- * A component that shows up to the `maxResults` number of related content. The `YouMayAlsoLikeDataType` matched the base implementation data structure.
+ * A component that shows up to the `maxResults` number of related content. The `YouMayAlsoLikeDataType` matches the base implementation data structure.
+ *
+ * - `--ymal-display-override`: Adjusts the diplay of the whole component.
+ * - `--ymal-flex-direction-override`: Adjusts the flex-direction of the whole component.
+ * - `--ymal-gap-override`: Adjusts the gap of the whole component.
+ * 
+ * 
+ * - `--ymal-content-display-override`: Adjusts the diplay of the content / tidbit portion of the component.
+ * - `--ymal-content-flex-direction-override`: Adjusts the flex direction of the content / tidbit portion of the component.
+ * - `--ymal-content-grid-template-override`: Adjusts the grid template of the content / tidbit portion of the component.
+ * - `--ymal-content-gap-override`: Adjusts the diplay of the content / tidbit portion of the component.
+ * 
+ * 
+ * - `--ymal-title-font-size-override`: Adjusts the font size of the heading title.
+ * - `--ymal-title-line-height-override`: Adjusts the line height of the heading title.
+ * - `--ymal-title-letter-spacing-override`: Adjusts the letter spacing of the heading title.
+ * - `--ymal-title-font-weight-override`: Adjusts the font weight of the heading title.
  */
 const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 	function YouMayAlsoLike(
@@ -85,7 +101,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		});
 		const { generateSources } = useCloudinaryAsset();
 		let max = maxResults;
-
+		
 		if (data.length < 1) {
 			if (
 				typeof process !== 'undefined' &&
@@ -98,7 +114,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 			}
 			return <div />;
 		}
-
+		
 		if (max !== undefined && max < 1) {
 			if (
 				typeof process !== 'undefined' &&
@@ -113,7 +129,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		const slicedData = data.slice(0, max);
-		const formattededData = slicedData.map((item) => {
+		const formattededData = slicedData.map(item => {
 			const { defaultSource } = generateSources({
 				asset: item.data.image?.resource?.raw?.public_id || '',
 				defaultSize: item.defaultSize
