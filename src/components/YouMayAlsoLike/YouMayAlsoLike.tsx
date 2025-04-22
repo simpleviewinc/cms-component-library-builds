@@ -85,7 +85,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		});
 		const { generateSources } = useCloudinaryAsset();
 		let max = maxResults;
-		
+
 		if (data.length < 1) {
 			if (
 				typeof process !== 'undefined' &&
@@ -98,7 +98,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 			}
 			return <div />;
 		}
-		
+
 		if (max !== undefined && max < 1) {
 			if (
 				typeof process !== 'undefined' &&
@@ -113,7 +113,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		const slicedData = data.slice(0, max);
-		const formattededData = slicedData.map(item => {
+		const formattededData = slicedData.map((item) => {
 			const { defaultSource } = generateSources({
 				asset: item.data.image?.resource?.raw?.public_id || '',
 				defaultSize: item.defaultSize
