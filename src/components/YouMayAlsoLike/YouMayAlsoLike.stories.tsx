@@ -123,11 +123,11 @@ export const Default = Template.bind({});
 Default.args = {
 	title: 'You May Also Like',
 	data: [
-		{ data: testYmalData[0], heading: 4 },
-		{ data: testYmalData[1], heading: 4 },
-		{ data: testYmalData[2], heading: 4 },
-		{ data: testYmalData[3], heading: 4 },
-		{ data: testYmalData[4], heading: 4 },
+		{ data: testYmalData[0], heading: 4, dataType: 'blog' },
+		{ data: testYmalData[1], heading: 4, dataType: 'blog' },
+		{ data: testYmalData[2], heading: 4, dataType: 'blog' },
+		{ data: testYmalData[3], heading: 4, dataType: 'blog' },
+		{ data: testYmalData[4], heading: 4, dataType: 'blog' },
 	],
 	listingsCategoryMap,
 };

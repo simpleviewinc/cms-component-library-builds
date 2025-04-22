@@ -37,7 +37,7 @@ export type YouMayAlsoLikeProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * The array of objects representing the data to display.
+	 * The array of objects representing the data to display as image tidbits.
 	 */
 	data: {
 		data: YouMayAlsoLikeDataType;
@@ -47,6 +47,7 @@ export type YouMayAlsoLikeProps = {
 			width: number;
 			aspect: number;
 		};
+		dataType?: DataTypes.DataType['type'];
 	}[];
 	/**
 	 * An object with category IDs grouped into macro-categories.
@@ -84,7 +85,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		const slicedData = data.slice(0, maxResults);
-		const sanitizedData = slicedData.map(item => {
+		const formattededData = slicedData.map(item => {
 			const { defaultSource } = generateSources({
 				asset: item.data.image?.resource?.raw?.public_id || '',
 				defaultSize: item.defaultSize
@@ -105,7 +106,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 							item.data.image?.alt_text ||
 							item.data.image?.title,
 					},
-					type: 'blog' as DataTypes.DataType['type'],
+					type: item.dataType || 'slide',
 					title: item.data.title || '',
 					description: item.data.description,
 					teaser: item.data.description,
@@ -133,7 +134,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 					{title}
 				</Text>
 				<div className={styles['content-wrapper']}>
-					{sanitizedData?.map((tidbit) => (
+					{formattededData?.map((tidbit) => (
 						<div key={tidbit.data._id} className={styles['ymal-tidbit']}>
 							<ImageTidbit
 								data={tidbit.data}
