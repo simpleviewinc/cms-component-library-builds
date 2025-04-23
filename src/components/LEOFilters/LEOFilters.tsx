@@ -80,11 +80,11 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 						if (filterProps.uiControl === 'custom') {
 							const rest = {
 								...filterProps,
-								title: undefined,
-								hideTitle: undefined,
-								uiControl: undefined,
-								component: undefined,
 							};
+							delete rest.title;
+							delete rest.hideTitle;
+							delete rest.uiControl;
+							delete rest.component;
 
 							const CustomControl = filterProps.component;
 
@@ -125,11 +125,11 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 
 						const rest = {
 							...filterProps,
-							title: undefined,
-							hideTitle: undefined,
-							uiControl: undefined,
-							component: undefined,
 						};
+						delete rest.title;
+						delete rest.hideTitle;
+						delete rest.uiControl;
+						delete rest.component;
 
 						return (
 							<Suspense

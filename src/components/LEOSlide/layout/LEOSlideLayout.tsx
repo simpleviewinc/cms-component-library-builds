@@ -73,6 +73,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			heading,
 			className = '',
 			children,
+			imageAspectRatio: _imageAspectRatio,
 			...otherProps
 		},
 		ref,
