@@ -121,6 +121,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 		useEffect(() => {
 			if (typeof window === 'undefined') return () => {};
 			function handleResize() {
+				if (isFilterMenuOpen) setIsFilterMenuOpen(false);
 				setResizeKey(Math.random());
 			}
 
@@ -135,7 +136,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 					window.removeEventListener(event, debounceResize);
 				});
 			};
-		}, []);
+		}, [isFilterMenuOpen]);
 
 		return (
 			<ErrorBoundary name='LEOList'>
