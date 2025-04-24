@@ -15,9 +15,17 @@ const removeFilter = (
 	const inputIdArr: { id: string; value: any; type?: string }[] = [];
 	const filters: LEOFilter[] = prevFilters.map((filter) => {
 		if (
-			(id === 'address' && filter.title === 'Location') ||
-			(id.toLowerCase() === 'search' && filter.title === 'Search')
+			id.toLowerCase() === 'search' &&
+			filter.title === 'Search'
 		) {
+			inputId.id = id.toLowerCase();
+			inputId.value = '';
+			return {
+				...filter,
+				value: '',
+			};
+		}
+		if (id === 'address' && filter.title === 'Location') {
 			inputId.id = id.toLowerCase();
 			inputId.value = '';
 			return {

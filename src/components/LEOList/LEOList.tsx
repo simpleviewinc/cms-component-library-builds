@@ -1,4 +1,5 @@
-import React, { forwardRef, useState } from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
+import { debounce } from 'lodash';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -88,6 +89,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 	) {
 		const hasMap = !!showMap && !!map;
 
+		const [resizeKey, setResizeKey] = useState(Math.random());
 		const [isMapVisibleFallback, setIsMapVisibleFallback] =
 			useState(false);
 
@@ -116,6 +118,25 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 			cssModules: [styles],
 		});
 
+		useEffect(() => {
+			if (typeof window === 'undefined') return () => {};
+			function handleResize() {
+				setResizeKey(Math.random());
+			}
+
+			const debounceResize = debounce(() => handleResize(), 100);
+
+			['resize', 'orentationchange'].forEach((event) => {
+				window.addEventListener(event, debounceResize);
+			});
+
+			return () => {
+				['resize', 'orentationchange'].forEach((event) => {
+					window.removeEventListener(event, debounceResize);
+				});
+			};
+		}, []);
+
 		return (
 			<ErrorBoundary name='LEOList'>
 				<div
@@ -143,7 +164,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 							<div
 								className={`${styles.pane} ${styles.filters}`}
 							>
-								<LEOFilters filters={filters} />
+								<LEOFilters
+									key={resizeKey}
+									filters={filters}
+								/>
 							</div>
 							<Button
 								size='xlarge'
@@ -165,6 +189,7 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 						>
 							<FilterBar
 								{...(filterBarArgs as FilterBarProps)}
+								key={resizeKey}
 								isFilterOverlayOpen={isFilterMenuOpen}
 								setIsFilterOverlayOpen={
 									setIsFilterMenuOpen
@@ -173,7 +198,10 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 								<div
 									className={`${styles.overlay} ${styles.filters}`}
 								>
-									<LEOFilters filters={filters} />
+									<LEOFilters
+										key={resizeKey}
+										filters={filters}
+									/>
 								</div>
 								<div
 									className={`sticky-button ${styles['sticky-button']}`}

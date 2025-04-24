@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React, { forwardRef, useState } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
@@ -79,6 +79,8 @@ const FilterBarDefault = forwardRef<
 	},
 	ref,
 ) {
+	const [searchKey, setSearchKey] = useState(Math.random);
+
 	let resultCount = Math.floor(count);
 	if (count < 0) {
 		resultCount = 0;
@@ -99,10 +101,16 @@ const FilterBarDefault = forwardRef<
 
 	const handleRemoveFilter = (id: string, subid?: string) => {
 		onFilterRemove?.(id, subid);
+		requestAnimationFrame(() => {
+			setSearchKey(Math.random());
+		});
 	};
 
 	const handleClearFilters = () => {
 		onFiltersClear?.();
+		requestAnimationFrame(() => {
+			setSearchKey(Math.random());
+		});
 	};
 
 	const classes = getClasses({
@@ -182,6 +190,7 @@ const FilterBarDefault = forwardRef<
 						{hasSearch && (
 							<LEOFilters
 								className={styles['search-filter']}
+								key={searchKey}
 								filters={[
 									filters.find(
 										(filter) =>
