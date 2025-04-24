@@ -39,7 +39,7 @@ const avatarGroupProps: AvatarGroupProps = {
 };
 
 describe('AvatarGroup', () => {
-  it('renders an avatar group with header and sub-header text',  () => {
+	it('renders an avatar group with header and sub-header text', () => {
 		render(<AvatarGroup {...avatarGroupProps} />);
 		const avatarGroupHeader = screen.getByText(
 			// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
@@ -51,14 +51,14 @@ describe('AvatarGroup', () => {
 		);
 		expect(avatarGroupHeader).toBeVisible();
 		expect(avatarGroupSubHeader).toBeVisible();
-  });
+	});
 
-  it('should not have any testable a11y violations', async () => {
-    const { container } = render(
-      <AvatarGroup {...avatarGroupProps}/>,
-    );
-    const results = await axe(container);
+	it('should not have any testable a11y violations', async () => {
+		const { container } = render(
+			<AvatarGroup {...avatarGroupProps} />,
+		);
+		const results = await axe(container);
 
-    expect(results).toHaveNoViolations();
-  });
+		expect(results).toHaveNoViolations();
+	});
 });

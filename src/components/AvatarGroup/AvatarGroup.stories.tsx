@@ -27,27 +27,31 @@ const defaultSVG = (
 );
 
 const Template: StoryFn<typeof AvatarGroup> = (
-  args: AvatarGroupProps,
+	args: AvatarGroupProps,
 ) => {
-  return <AvatarGroup {...args} />;
+	return <AvatarGroup {...args} />;
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	headerText: 'Default User',
-	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
+	subHeaderText: `${new Date().toLocaleDateString('en-US', {
+		dateStyle: 'medium',
+	})}`,
 	avatarData: {
 		avatarDefaultAsset: defaultSVG,
 	},
-  link: { url: '/profile', target: '_blank' },
-  sizeVariant: 'xl',
-	'aria-label': 'Default User Avatar'
+	link: { url: '/profile', target: '_blank' },
+	sizeVariant: 'xl',
+	'aria-label': 'Default User Avatar',
 };
 
 export const Image = Template.bind({});
 Image.args = {
 	headerText: 'Jeff Goldblum',
-	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
+	subHeaderText: `${new Date().toLocaleDateString('en-US', {
+		dateStyle: 'medium',
+	})}`,
 	avatarData: {
 		avatarAsset: image,
 		avatarDefaultAsset: defaultSVG,
@@ -60,7 +64,9 @@ Image.args = {
 export const Icon = Template.bind({});
 Icon.args = {
 	headerText: 'Black Cat',
-	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
+	subHeaderText: `${new Date().toLocaleDateString('en-US', {
+		dateStyle: 'medium',
+	})}`,
 	avatarData: {
 		avatarAsset: { name: 'cat' },
 		avatarDefaultAsset: defaultSVG,

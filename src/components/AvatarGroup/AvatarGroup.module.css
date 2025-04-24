@@ -1,108 +1,177 @@
 :where(.avatar-group) {
-  display: var(--avatar-group-display-override, inline-block);
+	display: var(--avatar-group-display-override, inline-block);
 }
 
 :where(.avatar-group :global(.link)) {
-  display: var(--avatar-group-link-display-override, inline-flex);
+	display: var(--avatar-group-link-display-override, inline-flex);
 }
 
 :where(.avatar-group.sm :global(.link)) {
-  --icon-gap: var(--avatar-group-link-gap-override, 10px);
+	--icon-gap: var(--avatar-group-link-gap-override, 10px);
 }
 
 :where(.avatar-group.md :global(.link)) {
-  --icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
+	--icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
 }
 
 :where(.avatar-group.lg :global(.link)) {
-  --icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
+	--icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
 }
 
 :where(.avatar-group.xl :global(.link)) {
-  --icon-gap: var(--avatar-group-link-gap-override, var(--space-4));
+	--icon-gap: var(--avatar-group-link-gap-override, var(--space-4));
 }
 
 :where(.avatar-group .header) {
-  color: var(--avatar-group-header-color-override, var(--gray-900));
-  font-weight: var(--avatar-group-header-font-weight-override,
-      var(--font-weight-semibold));
+	color: var(--avatar-group-header-color-override, var(--gray-900));
+	font-weight: var(
+		--avatar-group-header-font-weight-override,
+		var(--font-weight-semibold)
+	);
 }
 
 :where(.avatar-group.sm .header) {
-  font-size: var(--avatar-group-header-font-size-override, var(--font-size-text-sm));
-  line-height: var(--avatar-group-header-line-height-override,
-      var(--font-lineheight-text-sm));
-  letter-spacing: var(--avatar-group-header-letter-spacing-override,
-      var(--font-letterspacing-text-sm));
+	font-size: var(
+		--avatar-group-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--avatar-group-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--avatar-group-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
 }
 
 :where(.avatar-group.md .header) {
-  font-size: var(--avatar-group-header-font-size-override, var(--font-size-text-md));
-  line-height: var(--avatar-group-header-line-height-override,
-      var(--font-lineheight-text-md));
-  letter-spacing: var(--avatar-group-header-letter-spacing-override,
-      var(--font-letterspacing-text-md));
+	font-size: var(
+		--avatar-group-header-font-size-override,
+		var(--font-size-text-md)
+	);
+	line-height: var(
+		--avatar-group-header-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	letter-spacing: var(
+		--avatar-group-header-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
 }
 
 :where(.avatar-group.lg .header) {
-  font-size: var(--avatar-group-header-font-size-override, var(--font-size-text-md));
-  line-height: var(--avatar-group-header-line-height-override,
-      var(--font-lineheight-text-md));
-  letter-spacing: var(--avatar-group-header-letter-spacing-override,
-      var(--font-letterspacing-text-md));
+	font-size: var(
+		--avatar-group-header-font-size-override,
+		var(--font-size-text-md)
+	);
+	line-height: var(
+		--avatar-group-header-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	letter-spacing: var(
+		--avatar-group-header-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
 }
 
 :where(.avatar-group.xl .header) {
-  font-size: var(--avatar-group-header-font-size-override, var(--font-size-text-lg));
-  line-height: var(--avatar-group-header-line-height-override,
-      var(--font-lineheight-text-lg));
-  letter-spacing: var(--avatar-group-header-letter-spacing-override,
-      var(--font-letterspacing-text-lg));
+	font-size: var(
+		--avatar-group-header-font-size-override,
+		var(--font-size-text-lg)
+	);
+	line-height: var(
+		--avatar-group-header-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	letter-spacing: var(
+		--avatar-group-header-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
 }
 
 :where(.avatar-group .sub-header) {
-  color: var(--avatar-group-sub-header-color-override, var(--gray-600));
-  font-weight: var(--avatar-group-sub-header-font-weight-override,
-      var(--font-weight-regular));
+	color: var(
+		--avatar-group-sub-header-color-override,
+		var(--gray-600)
+	);
+	font-weight: var(
+		--avatar-group-sub-header-font-weight-override,
+		var(--font-weight-regular)
+	);
 }
 
 :where(.avatar-group.sm .sub-header) {
-  font-size: var(--avatar-group-sub-header-font-size-override, var(--font-size-text-xs));
-  line-height: var(--avatar-group-sub-header-line-height-override,
-      var(--font-lineheight-text-xs));
-  letter-spacing: var(--avatar-group-sub-header-letter-spacing-override,
-      var(--font-letterspacing-text-xs));
+	font-size: var(
+		--avatar-group-sub-header-font-size-override,
+		var(--font-size-text-xs)
+	);
+	line-height: var(
+		--avatar-group-sub-header-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	letter-spacing: var(
+		--avatar-group-sub-header-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
 }
 
 :where(.avatar-group.md .sub-header) {
-  font-size: var(--avatar-group-sub-header-font-size-override, var(--font-size-text-sm));
-  line-height: var(--avatar-group-sub-header-line-height-override,
-      var(--font-lineheight-text-sm));
-  letter-spacing: var(--avatar-group-sub-header-letter-spacing-override,
-      var(--font-letterspacing-text-sm));
+	font-size: var(
+		--avatar-group-sub-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--avatar-group-sub-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--avatar-group-sub-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
 }
 
 :where(.avatar-group.lg .sub-header) {
-  font-size: var(--avatar-group-sub-header-font-size-override, var(--font-size-text-sm));
-  line-height: var(--avatar-group-sub-header-line-height-override,
-      var(--font-lineheight-text-sm));
-  letter-spacing: var(--avatar-group-sub-header-letter-spacing-override,
-      var(--font-letterspacing-text-sm));
+	font-size: var(
+		--avatar-group-sub-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--avatar-group-sub-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--avatar-group-sub-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
 }
 
 :where(.avatar-group.xl .sub-header) {
-  font-size: var(--avatar-group-sub-header-font-size-override, var(--font-size-text-sm));
-  line-height: var(--avatar-group-sub-header-line-height-override,
-      var(--font-lineheight-text-sm));
-  letter-spacing: var(--avatar-group-sub-header-letter-spacing-override,
-      var(--font-letterspacing-text-sm));
+	font-size: var(
+		--avatar-group-sub-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	line-height: var(
+		--avatar-group-sub-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	letter-spacing: var(
+		--avatar-group-sub-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
 }
 
 :where(.avatar-group a):focus-visible {
-  outline: var(--avatar-group-focus-ring-override, none);
+	outline: var(--avatar-group-focus-ring-override, none);
 }
 
 :where(.avatar-group:has(a:focus-visible) :global(.avatar)) {
-  outline: var(--avatar-group-avatar-focus-ring-override, var(--ring-brand));
-  outline-offset: var(--avatar-group-avatar-focus-ring-offset-override, 0);
+	outline: var(
+		--avatar-group-avatar-focus-ring-override,
+		var(--ring-brand)
+	);
+	outline-offset: var(
+		--avatar-group-avatar-focus-ring-offset-override,
+		0
+	);
 }
