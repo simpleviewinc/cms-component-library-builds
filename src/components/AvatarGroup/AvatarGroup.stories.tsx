@@ -34,38 +34,38 @@ const Template: StoryFn<typeof AvatarGroup> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	headerText: 'Jeff Goldblum',
-	subHeaderText: 'Feb. 13, 2025',
+	headerText: 'Default User',
+	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
 	avatarData: {
 		avatarDefaultAsset: defaultSVG,
-		'aria-label': 'Avatar',
 	},
   link: { url: '/profile', target: '_blank' },
-  sizeVariant: 'xl'
+  sizeVariant: 'xl',
+	'aria-label': 'Default User Avatar'
 };
 
 export const Image = Template.bind({});
 Image.args = {
 	headerText: 'Jeff Goldblum',
-	subHeaderText: 'Feb. 13, 2025',
+	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
 	avatarData: {
 		avatarAsset: image,
 		avatarDefaultAsset: defaultSVG,
-		'aria-label': 'Avatar',
 	},
-  link: { url: '/profile', target: '_blank' },
-  sizeVariant: 'xl'
+	link: { url: '/profile', target: '_blank' },
+	sizeVariant: 'xl',
+	'aria-label': 'Jeff Goldblum Avatar',
 };
 
 export const Icon = Template.bind({});
 Icon.args = {
-	headerText: 'Jeff Goldblum',
-	subHeaderText: 'Feb. 13, 2025',
+	headerText: 'Black Cat',
+	subHeaderText: `${new Date().toLocaleDateString('en-US', { dateStyle: 'medium' })}`,
 	avatarData: {
 		avatarAsset: { name: 'cat' },
 		avatarDefaultAsset: defaultSVG,
-		'aria-label': 'Avatar',
 	},
 	link: { url: '/profile', target: '_blank' },
-  sizeVariant: 'xl'
+	sizeVariant: 'xl',
+	'aria-label': 'Black Cat Avatar',
 };
