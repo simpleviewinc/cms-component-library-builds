@@ -81,14 +81,15 @@ describe('You May Also Like', () => {
 					{ data: testYmalData[1] },
 					{ data: testYmalData[2] },
 				]}
+				heading={6}
 				listingsCategoryMap={listingsCategoryMap}
 			/>,
 		);
 		const ymal = screen.getByTestId('ymal-id');
-		const hasTitle = ymal.textContent?.includes(title);
+		const heading = screen.getByRole('heading', { level: 6 });
 
-		expect(ymal).toBeInTheDocument();
-		expect(hasTitle).toBeTruthy();
+		expect(ymal).toBeVisible();
+		expect(heading).toHaveTextContent(title);
 	});
 
 	it('should render all slides with no max set', () => {
@@ -112,7 +113,7 @@ describe('You May Also Like', () => {
 		});
 	});
 
-	it('should render all slides with no max set', () => {
+	it('should render all slides with a max set', () => {
 		const MAX = 1;
 		render(
 			<YouMayAlsoLike
@@ -137,24 +138,6 @@ describe('You May Also Like', () => {
 				expect(slideTitle).toBeFalsy();
 			}
 		});
-	});
-
-	it('should render', () => {
-		render(
-			<YouMayAlsoLike
-				data-testid='ymal-id'
-				title={title}
-				data={[
-					{ data: testYmalData[0] },
-					{ data: testYmalData[1] },
-					{ data: testYmalData[2] },
-				]}
-				listingsCategoryMap={listingsCategoryMap}
-			/>,
-		);
-		const ymal = screen.getByTestId('ymal-id');
-
-		expect(ymal).toBeInTheDocument();
 	});
 
 	it('should not have any testable a11y violations', async () => {
