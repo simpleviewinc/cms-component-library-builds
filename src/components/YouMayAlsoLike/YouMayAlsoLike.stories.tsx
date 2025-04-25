@@ -122,7 +122,6 @@ const Template: StoryFn<typeof YouMayAlsoLike> = (
 	return (
 		<div
 			style={{
-				paddingInline: 'var(--page-margin)',
 				paddingBlock: '2rem',
 			}}
 		>

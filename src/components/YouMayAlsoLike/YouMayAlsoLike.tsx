@@ -57,6 +57,10 @@ export type YouMayAlsoLikeProps = {
 	 * The max number of results to display.
 	 */
 	maxResults?: number;
+	/**
+	 * Remove the default max width and inline padding
+	 */
+	fullwidth?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -87,6 +91,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 			heading = 3,
 			listingsCategoryMap,
 			maxResults,
+			fullwidth,
 			className = '',
 			...otherProps
 		},
@@ -95,6 +100,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		const classes = getClasses({
 			classes: [
 				'you-may-also-like',
+				fullwidth ? 'full-width' : 'contained-width',
 				...className.trim().split(' '),
 			],
 			cssModules: [styles],

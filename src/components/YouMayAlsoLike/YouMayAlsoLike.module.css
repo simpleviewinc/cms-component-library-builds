@@ -4,6 +4,17 @@
 	gap: var(--ymal-gap-override, var(--space-3));
 }
 
+:where(.you-may-also-like.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.you-may-also-like.contained-width) {
+	padding-inline: var(--rows-padding-inline-override,
+			var(--page-margin));
+	max-width: var(--rows-max-width-override,
+			var(--width-text-with-margin));
+}
+
 :where(.you-may-also-like .content-wrapper) {
 	display: var(--ymal-content-display-override, flex);
 	flex-direction: var(--ymal-content-flex-direction-override, column);
