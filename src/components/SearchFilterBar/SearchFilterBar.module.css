@@ -92,7 +92,7 @@
 	}
 
 	:where(.search-filter-bar .mobile-filters),
-  :where(.search-filter-bar .filter-overlay) {
+	:where(.search-filter-bar .filter-overlay) {
 		display: none;
 	}
 
