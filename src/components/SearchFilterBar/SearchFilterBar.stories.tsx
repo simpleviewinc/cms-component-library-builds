@@ -15,8 +15,8 @@ const Template: StoryFn<typeof SearchFilterBar> = (
 	return (
 		<div
 			style={{
-				marginBlockStart: '1rem',
-				marginBlockEnd: '2rem',
+				paddingBlockStart: '2rem',
+				paddingBlockEnd: '3rem',
 			}}
 		>
 			<SearchFilterBar {...args} />
