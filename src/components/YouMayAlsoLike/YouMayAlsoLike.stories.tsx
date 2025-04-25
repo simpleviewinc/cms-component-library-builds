@@ -125,7 +125,7 @@ const Template: StoryFn<typeof YouMayAlsoLike> = (
 				paddingBlock: '2rem',
 			}}
 		>
-			<YouMayAlsoLike {...args} />
+			<YouMayAlsoLike {...args} style={{ margin: '0 auto' }}/>
 		</div>
 	);
 };
