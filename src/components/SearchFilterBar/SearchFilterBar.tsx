@@ -276,7 +276,7 @@ const SearchFilterBar = forwardRef<
 					<RadioGroup
 						sizeVariant='md'
 						variant='button'
-						groupName='search-filters-mobile'
+						groupName='search-filters-desktop'
 						onChange={(e) =>
 							handleFilterButtonChange(
 								(e.target as HTMLInputElement)?.value,
@@ -291,7 +291,7 @@ const SearchFilterBar = forwardRef<
 								label={`${item.label}${
 									!!item.count && ` (${item.count})`
 								}`}
-								id={item.name}
+								id={`${item.name}-desktop`}
 								value={item.name}
 								key={item.name}
 								checked={
@@ -305,39 +305,50 @@ const SearchFilterBar = forwardRef<
 					isOpen={isFilterOverlayOpen}
 					setIsOpen={setIsFilterOverlayOpen}
 				>
-					<RadioGroup
-						sizeVariant='md'
-						groupName='search-filters-mobile'
-						onChange={(e) =>
-							handleFilterButtonChange(
-								(e.target as HTMLInputElement)?.value,
-							)
-						}
+					<div
+						className={`filter-overlay ${styles['filter-overlay']}`}
 					>
-						{filterButtons?.map((item) => (
-							<RadioButton
-								sizeVariant='md'
-								label={`${item.label}${
-									!!item.count && ` (${item.count})`
-								}`}
-								id={item.name}
-								value={item.name}
-								key={item.name}
-								checked={
-									selectedFilter?.name === item.name
-								}
-							/>
-						))}
-					</RadioGroup>
-					<Button
-						size='large'
-						startIcon={{
-							name: 'check',
-						}}
-						onClick={() => setIsFilterOverlayOpen(false)}
-					>
-						Apply
-					</Button>
+						<RadioGroup
+							sizeVariant='md'
+							groupName='search-filters-mobile'
+							onChange={(e) =>
+								handleFilterButtonChange(
+									(e.target as HTMLInputElement)
+										?.value,
+								)
+							}
+						>
+							{filterButtons?.map((item) => (
+								<RadioButton
+									className={`filter-item ${styles['filter-item']}`}
+									sizeVariant='lg'
+									label={`${item.label}${
+										!!item.count &&
+										` (${item.count})`
+									}`}
+									id={`${item.name}-mobile`}
+									value={item.name}
+									key={item.name}
+									checked={
+										selectedFilter?.name ===
+										item.name
+									}
+								/>
+							))}
+						</RadioGroup>
+						<Button
+							className={`apply-btn ${styles['apply-btn']}`}
+							size='large'
+							startIcon={{
+								name: 'check',
+							}}
+							onClick={() =>
+								setIsFilterOverlayOpen(false)
+							}
+						>
+							Apply
+						</Button>
+					</div>
 				</FilterOverlay>
 			</div>
 		</ErrorBoundary>
