@@ -9,10 +9,14 @@
 }
 
 :where(.you-may-also-like.contained-width) {
-	padding-inline: var(--rows-padding-inline-override,
-			var(--page-margin));
-	max-width: var(--rows-max-width-override,
-			var(--width-text-with-margin));
+	padding-inline: var(
+		--rows-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--rows-max-width-override,
+		var(--width-text-with-margin)
+	);
 }
 
 :where(.you-may-also-like .content-wrapper) {
