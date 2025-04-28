@@ -122,7 +122,8 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		if (
-			typeof maxResults !== 'number' || Number.isNaN(maxResults)
+			typeof maxResults !== 'number' ||
+			Number.isNaN(maxResults)
 		) {
 			if (
 				typeof process !== 'undefined' &&
