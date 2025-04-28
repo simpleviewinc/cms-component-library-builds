@@ -20,15 +20,19 @@ const Template: StoryFn<typeof OverflowNavbar> = (
 export const Default = Template.bind({});
 Default.args = {
   navLinks: navCollectionTestData,
-  buttonText: 'All Categories',
-  buttonProps: {
+  triggerButtonText: 'All Categories',
+  triggerButtonProps: {
     size: 'large',
     variant: 'primary',
     endIcon: {
-      name: 'list'
-    }
+      name: 'list',
+      iconSize: 'sm'
+    },
+    'aria-label': 'All Categories',
   },
   linkIcon: {
     name: 'chevron-right',
-  }
+    iconSize: 'sm'
+  },
+  navLinkDescriptorText: 'Blog Categories:'
 };

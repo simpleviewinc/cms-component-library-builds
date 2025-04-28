@@ -18,23 +18,31 @@ export type OverflowNavbarProps = {
 	/**
 	 * Props for the popover trigger button.
 	 */
-	buttonProps?: ButtonProps;
+	triggerButtonProps?: ButtonProps;
 	/**
 	 * The text to display in the popover trigger button.
 	 */
-	buttonText?: string;
+	triggerButtonText?: string;
+	/**
+	 * Props for the popover close button.
+	 */
+	closeButtonProps?: ButtonProps;
 	/**
 	 * The position args for the popover.
 	 */
 	popoverPositionArgs?: PopoverArgs;
 	/**
-	 * The icon to display after the nav links.
+	 * The icon to display after the nav links in the popover.
 	 */
 	linkIcon?: IconProps;
 	/**
-	 * The gap to account for in the navigation calculation for handling overflow.
+	 * The gap between the links and the overflow button.
 	 */
 	navLinkGap?: number;
+	/**
+	 * The text to show before the visible links.
+	 */
+	navLinkDescriptorText?: string;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -42,56 +50,92 @@ export type OverflowNavbarProps = {
  * Non-primary navigation that will show links and a popup with any overflow links.
  */
 const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
-  function OverflowNavbar({
-    navLinks,
-    popoverPositionArgs,
-    buttonProps = { size: 'large', variant: 'primary' },
-    buttonText,
-    linkIcon,
-		navLinkGap,
-    className = '',
-    ...otherProps
-  }, ref) {
-    const classes = getClasses({
-      classes: ['overflow-navbar', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
-    const [visibleLinks, setVisibleLinks] = useState<NavCollectionType[]>(navLinks);
-    const [overflowLinks, setOverflowLinks] =	useState<NavCollectionType[]>(navLinks);
+	function OverflowNavbar(
+		{
+			navLinks = [],
+			popoverPositionArgs,
+			triggerButtonProps = {
+				size: 'large',
+				variant: 'primary',
+				'aria-label': 'All Categories',
+			},
+			closeButtonProps,
+			triggerButtonText = 'All Categories',
+			linkIcon,
+			navLinkGap,
+			navLinkDescriptorText,
+			className = '',
+			...otherProps
+		},
+		ref,
+	) {
+		const classes = getClasses({
+			classes: [
+				'overflow-navbar',
+				...className.trim().split(' '),
+			],
+			cssModules: [styles],
+		});
 
-    const clientRef = useRef<HTMLDivElement>(null);
-    const instanceRef = (ref || clientRef) as React.RefObject<HTMLDivElement>;
-    const listRef = useRef<HTMLDivElement>(null);
-    const titleRef = useRef<HTMLSpanElement>(null);
-		const liRefs = useRef(navLinks.map(() => createRef<HTMLLIElement>()));
-    const clientBounds = useBoundingClientRect(instanceRef);
+		const [visibleLinks, setVisibleLinks] =
+			useState<NavCollectionType[]>(navLinks);
+		const [overflowLinks, setOverflowLinks] =
+			useState<NavCollectionType[]>(navLinks);
+
+		const clientRef = useRef<HTMLDivElement>(null);
+		const instanceRef = (ref ||
+			clientRef) as React.RefObject<HTMLDivElement>;
+		const listRef = useRef<HTMLDivElement>(null);
+		const navLinkDescriptorTextRef = useRef<HTMLSpanElement>(null);
+		const liRefs = useRef(
+			navLinks?.map(() => createRef<HTMLLIElement>()),
+		);
+		const clientBounds = useBoundingClientRect(instanceRef);
 		const NAV_GAP = navLinkGap || 20;
+		const closeButtonArgs: ButtonProps = closeButtonProps || {
+			size: 'medium',
+			variant: 'secondaryGray',
+			'aria-label': 'Close ',
+			endIcon: {
+				name: 'close',
+				appearance: 'regular',
+				iconSize: 'md',
+				widthType: 'fixed',
+			},
+		};
 
-		console.log({ titleRef });
 		const updateLinks = useCallback(() => {
 			const visible: NavCollectionType[] = [];
 			const overflow: NavCollectionType[] = [];
+			let descriptorText = 0;
+			if (navLinkDescriptorTextRef.current) {
+				descriptorText =
+					navLinkDescriptorTextRef.current.offsetWidth;
+			} else {
+				descriptorText = 0;
+			}
 			if (
 				listRef.current &&
-				titleRef.current &&
 				clientBounds &&
 				clientBounds?.width > 600
 			) {
-				const containerWidth = listRef.current.offsetWidth - NAV_GAP;
+				const containerWidth =
+					listRef.current.offsetWidth -
+					NAV_GAP -
+					descriptorText;
 				let totalWidth = 0;
 
 				navLinks.forEach((_, index) => {
-					const linkEl = liRefs.current[index].current as HTMLLIElement;
+					const linkEl = liRefs.current[index]
+						.current as HTMLLIElement;
 					if (linkEl) {
 						const linkWidth = linkEl?.offsetWidth || 0;
-						const linkWidthGap = linkWidth + NAV_GAP;
 						if (
-							totalWidth + linkWidthGap <=
-								containerWidth &&
+							totalWidth + linkWidth <= containerWidth &&
 							overflow.length === 0
 						) {
 							visible.push(navLinks[index]);
-							totalWidth += linkWidthGap;
+							totalWidth += linkWidth;
 						} else {
 							overflow.push(navLinks[index]);
 						}
@@ -121,131 +165,164 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			HTMLElement
 		>(
 			popoverPositionArgs !== undefined
-			? { ...popoverPositionArgs }
-			: {
-				placement: [
-					{
-						anchor: 'viewport',
-						block: 'start',
-						inline: 'center',
-						gap: 32
-					},
-					{
-						anchor: 'relative',
-						position: 'bottom',
-						alignment: 'end',
-						gap: 17,
-						breakpoint: 37.5,
-					},
-				],
-			},
+				? { ...popoverPositionArgs }
+				: {
+						placement: [
+							{
+								anchor: 'viewport',
+								block: 'start',
+								inline: 'center',
+								gap: 32,
+							},
+							{
+								anchor: 'relative',
+								position: 'bottom',
+								alignment: 'end',
+								gap: 17,
+								breakpoint: 37.5,
+							},
+						],
+				  },
 		);
 
-  return (
-		<ErrorBoundary name='Overflow Navbar'>
-			<div
-				ref={instanceRef}
-				className={classes}
-				{...otherProps}
-			>
-				<div className={styles['visible-wrapper']}>
-					<span ref={titleRef} className={styles.title}>Blog Categories: </span>
-					<div
-						ref={listRef}
-						className={styles['visible-list']}
-					>
-						{navLinks && (
-							<ul className={styles.visible}>
-								{navLinks.map((navLink, index) => (
-									<li
-										key={navLink.title}
-										className={
-											index >= visibleLinks.length
-												? styles.hidden
-												: styles.visible
-										}
-										aria-hidden={
-											index >= visibleLinks.length
-										}
-										ref={liRefs.current[index]}
-									>
-										<WrapLink
-											tabIndex={
-												index >= visibleLinks.length
-													? -1
-													: 0
-											}
-											link={navLink.link as LinkAsset}
-										>
-											{navLink.title}
-											{linkIcon && (
-												<Icon {...linkIcon} />
-											)}
-										</WrapLink>
-									</li>
-								))}
-							</ul>
-						)}
-					</div>
-				</div>
-				{overflowLinks && (
-					<div className={styles['overflow-wrapper']}>
-						<Button
-							className={`${styles['trigger-button']} ${
-								overflowLinks.length > 0
-									? styles.visible
-									: styles.hidden
-							}`}
-							{...trigger}
-							{...buttonProps}
-						>
-							{buttonText}
-						</Button>
+		if (!navLinks || navLinks.length === 0) {
+				if (process.env.NODE_ENV !== 'production') {
+						// eslint-disable-next-line no-console
+						console.warn(
+							`navLinks must be provided as an array and must not be empty.`,
+						);
+				}
+				return <div/>;
+		}
+		return (
+			<ErrorBoundary name='Overflow Navbar'>
+				<div
+					ref={instanceRef}
+					className={classes}
+					{...otherProps}
+				>
+					<div className={styles['visible-wrapper']}>
 						<div
-							className={styles['overflow-content']}
-							{...popover}
+							ref={listRef}
+							className={styles['visible-list']}
 						>
-							<PopoverStyles />
-							<Button
-								className={styles['close-button']}
-								size='medium'
-								variant='secondaryGray'
-								aria-label='Close '
-								endIcon={{
-									name: 'close',
-									appearance: 'regular',
-									iconSize: 'md',
-									widthType: 'fixed',
-								}}
-								popovertarget={id}
-							/>
-							<div className={styles['overflow-list']}>
-								<ul className={styles.overflow}>
-									{overflowLinks.map((navLink) => (
-										<li key={navLink.title}>
+							{navLinkDescriptorText && (
+								<span
+									ref={navLinkDescriptorTextRef}
+									className={styles.descriptor}
+								>
+									{navLinkDescriptorText}
+								</span>
+							)}
+							{navLinks && (
+								<ul className={styles.visible}>
+									{navLinks.map((navLink, index) => (
+										<li
+											key={navLink.title}
+											className={
+												index >=
+												visibleLinks.length
+													? styles.hidden
+													: styles.visible
+											}
+											aria-hidden={
+												index >=
+												visibleLinks.length
+											}
+											ref={liRefs.current[index]}
+										>
 											<WrapLink
+												tabIndex={
+													index >=
+													visibleLinks.length
+														? -1
+														: 0
+												}
 												link={
 													navLink.link as LinkAsset
 												}
 											>
 												{navLink.title}
-												{linkIcon && (
-													<Icon
-														{...linkIcon}
-													/>
-												)}
 											</WrapLink>
 										</li>
 									))}
 								</ul>
-							</div>
+							)}
 						</div>
+
+						{overflowLinks && (
+							<div className={styles['overflow-wrapper']}>
+								<Button
+									className={`${
+										styles['trigger-button']
+									} ${
+										overflowLinks.length > 0
+											? styles.visible
+											: styles.hidden
+									}`}
+									{...trigger}
+									{...triggerButtonProps}
+								>
+									{triggerButtonText}
+								</Button>
+								<div
+									className={
+										styles['overflow-content']
+									}
+									aria-label={
+										`${triggerButtonText}` ||
+										'View All'
+									}
+									{...popover}
+								>
+									<PopoverStyles />
+									<Button
+										className={
+											styles['close-button']
+										}
+										{...closeButtonArgs}
+										popovertarget={id}
+									/>
+									<div
+										className={
+											styles['overflow-list']
+										}
+									>
+										<ul className={styles.overflow}>
+											{overflowLinks.map(
+												(navLink) => (
+													<li
+														key={
+															navLink.title
+														}
+													>
+														<WrapLink
+															link={
+																navLink.link as LinkAsset
+															}
+														>
+															{
+																navLink.title
+															}
+															{linkIcon && (
+																<Icon
+																	{...linkIcon}
+																/>
+															)}
+														</WrapLink>
+													</li>
+												),
+											)}
+										</ul>
+									</div>
+								</div>
+							</div>
+						)}
 					</div>
-				)}
-			</div>
-		</ErrorBoundary>
-  );
-  },
+				</div>
+			</ErrorBoundary>
+		);
+	},
 );
 
 export default OverflowNavbar;
