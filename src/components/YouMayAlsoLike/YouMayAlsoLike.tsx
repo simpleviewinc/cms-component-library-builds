@@ -108,14 +108,14 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		const { generateSources } = useCloudinaryAsset();
 		let max = maxResults;
 
-		if (data.length < 1) {
+		if (!data || !Array.isArray(data) || data.length < 1) {
 			if (
 				typeof process !== 'undefined' &&
 				process?.env?.NODE_ENV !== 'production'
 			) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`There should be at least one data object in order to render.`,
+					`There should be at least one data object in an array in order to render.`,
 				);
 			}
 			return <div />;
