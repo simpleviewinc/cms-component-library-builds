@@ -121,7 +121,23 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 			return <div />;
 		}
 
-		if (max !== undefined && max < 1) {
+		if (
+			typeof maxResults !== 'number' ||
+			maxResults === undefined
+		) {
+			if (
+				typeof process !== 'undefined' &&
+				process?.env?.NODE_ENV !== 'production'
+			) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`maxResults must be a number, if provided. maxResults has been cleared.`,
+				);
+			}
+			max = undefined;
+		}
+
+		if (maxResults !== undefined && maxResults < 1) {
 			if (
 				typeof process !== 'undefined' &&
 				process?.env?.NODE_ENV !== 'production'
