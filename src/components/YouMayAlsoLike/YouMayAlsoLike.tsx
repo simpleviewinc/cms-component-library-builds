@@ -56,7 +56,7 @@ export type YouMayAlsoLikeProps = {
 	/**
 	 * The max number of results to display.
 	 */
-	maxResults?: number;
+	maxResults?: number | undefined;
 	/**
 	 * Remove the default max width and inline padding
 	 */
@@ -122,8 +122,7 @@ const YouMayAlsoLike = forwardRef<HTMLDivElement, YouMayAlsoLikeProps>(
 		}
 
 		if (
-			typeof maxResults !== 'number' ||
-			maxResults === undefined
+			typeof maxResults !== 'number' || Number.isNaN(maxResults)
 		) {
 			if (
 				typeof process !== 'undefined' &&
