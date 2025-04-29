@@ -19,6 +19,9 @@ const filterControlsMap = {
 	daterange: lazy(() => import('./controls/DateRangeControl')),
 	location: lazy(() => import('./controls/LocationControl')),
 	pricescale: lazy(() => import('./controls/PriceScaleControl')),
+	guestdropdown: lazy(
+		() => import('./controls/GuestDropdownControl'),
+	),
 } as const;
 
 export type LEOFiltersProps = {
