@@ -36,7 +36,7 @@ export type OverflowNavbarProps = {
 	 */
 	linkIcon?: IconProps;
 	/**
-	 * The gap between the links and the overflow button.
+	 * The gap between the links and the overflow button. Units are in px.
 	 */
 	navLinkGap?: number;
 	/**
