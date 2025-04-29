@@ -1,4 +1,11 @@
-import React, { useState, useRef, useLayoutEffect, createRef, useCallback, forwardRef } from 'react';
+import React, {
+	useState,
+	useRef,
+	useLayoutEffect,
+	createRef,
+	useCallback,
+	forwardRef,
+} from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -160,7 +167,8 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 						const linkWidth = linkEl?.offsetWidth || 0;
 						if (
 							totalWidth + linkWidth > containerWidth ||
-							(maxVisibleCount && index >= maxVisibleCount)
+							(maxVisibleCount &&
+								index >= maxVisibleCount)
 						) {
 							overflow.push(navLinks[index]);
 						} else {
@@ -214,13 +222,13 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		);
 
 		if (!navLinks || navLinks.length === 0) {
-				if (process.env.NODE_ENV !== 'production') {
-						// eslint-disable-next-line no-console
-						console.warn(
-							`navLinks must be provided as an array and must not be empty.`,
-						);
-				}
-				return <div/>;
+			if (process.env.NODE_ENV !== 'production') {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`navLinks must be provided as an array and must not be empty.`,
+				);
+			}
+			return <div />;
 		}
 		return (
 			<ErrorBoundary name='Overflow Navbar'>
