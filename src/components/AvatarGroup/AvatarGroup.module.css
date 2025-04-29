@@ -2,20 +2,41 @@
 	display: var(--avatar-group-display-override, inline-block);
 }
 
+:where(.avatar-group .wrapper) {
+	display: var(--avatar-group-link-display-override, inline-flex);
+	align-items: center;
+}
+
 :where(.avatar-group :global(.link)) {
 	display: var(--avatar-group-link-display-override, inline-flex);
+}
+
+:where(.avatar-group.sm .wrapper) {
+	gap: var(--avatar-group-link-gap-override, 10px);
 }
 
 :where(.avatar-group.sm :global(.link)) {
 	--icon-gap: var(--avatar-group-link-gap-override, 10px);
 }
 
+:where(.avatar-group.md .wrapper) {
+	gap: var(--avatar-group-link-gap-override, 10px);
+}
+
 :where(.avatar-group.md :global(.link)) {
 	--icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
 }
 
+:where(.avatar-group.lg .wrapper) {
+	gap: var(--avatar-group-link-gap-override, 10px);
+}
+
 :where(.avatar-group.lg :global(.link)) {
 	--icon-gap: var(--avatar-group-link-gap-override, var(--space-3));
+}
+
+:where(.avatar-group.xl .wrapper) {
+	gap: var(--avatar-group-link-gap-override, 10px);
 }
 
 :where(.avatar-group.xl :global(.link)) {
