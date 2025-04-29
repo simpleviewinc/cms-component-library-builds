@@ -43,6 +43,10 @@ export type OverflowNavbarProps = {
 	 * The text to show before the visible links.
 	 */
 	navLinkDescriptorText?: string;
+	/**
+	 * The max to show before they move to the overflow popover.
+	 */
+	maxVisible?: number;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -64,6 +68,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			linkIcon,
 			navLinkGap,
 			navLinkDescriptorText,
+			maxVisible,
 			className = '',
 			...otherProps
 		},
@@ -77,8 +82,31 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			cssModules: [styles],
 		});
 
-		const [visibleLinks, setVisibleLinks] =
-			useState<NavCollectionType[]>(navLinks);
+		let maxVisibleCount = maxVisible;
+		if (
+			typeof maxVisible !== 'number' ||
+			Number.isNaN(maxVisible)
+		) {
+			if (process.env.NODE_ENV !== 'production') {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`maxVisible must be a number. It's value will be cleared.`,
+				);
+			}
+			maxVisibleCount = undefined;
+		} else if (maxVisible < 1) {
+			if (process.env.NODE_ENV !== 'production') {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`maxVisible must be a positive number. It will be updated to 1.`,
+				);
+			}
+			maxVisibleCount = 1;
+		}
+
+		const [visibleLinks, setVisibleLinks] = useState<
+			NavCollectionType[]
+		>(navLinks.slice(0, maxVisibleCount));
 		const [overflowLinks, setOverflowLinks] =
 			useState<NavCollectionType[]>(navLinks);
 
@@ -131,13 +159,13 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 					if (linkEl) {
 						const linkWidth = linkEl?.offsetWidth || 0;
 						if (
-							totalWidth + linkWidth <= containerWidth &&
-							overflow.length === 0
+							totalWidth + linkWidth > containerWidth ||
+							(maxVisibleCount && index >= maxVisibleCount)
 						) {
+							overflow.push(navLinks[index]);
+						} else {
 							visible.push(navLinks[index]);
 							totalWidth += linkWidth;
-						} else {
-							overflow.push(navLinks[index]);
 						}
 					}
 				});
@@ -147,7 +175,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 				setVisibleLinks([]);
 				setOverflowLinks(navLinks);
 			}
-		}, [navLinks, clientBounds, NAV_GAP, listRef]);
+		}, [navLinks, clientBounds, NAV_GAP, listRef, maxVisibleCount]);
 
 		useLayoutEffect(() => {
 			updateLinks();
