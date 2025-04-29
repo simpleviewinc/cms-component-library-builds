@@ -1,159 +1,324 @@
 :where(.overflow-navbar) {
-  --overflow-nav-popover-gap: var(--overflow-nav-popover-gap-override, 32px);
-  padding: var(--overflow-navbar-padding-override, 20px 24px);
+	--overflow-nav-popover-gap: var(
+		--overflow-nav-popover-gap-override,
+		32px
+	);
+	padding: var(--overflow-navbar-padding-override, 20px 24px);
 }
 
 :where(.overflow-navbar .visible-list) {
-  width: var(--overflow-navbar-visbile-list-width-override, 100%);
-  display: var(--overflow-navbar-visbile-list-display-override, flex);
-  align-items: var(--overflow-navbar-visbile-list-align-items-override, center);
+	width: var(--overflow-navbar-visbile-list-width-override, 100%);
+	display: var(--overflow-navbar-visbile-list-display-override, flex);
+	align-items: var(
+		--overflow-navbar-visbile-list-align-items-override,
+		center
+	);
 }
 
 :where(.overflow-navbar .descriptor) {
-  flex-shrink: var(--overflow-navbar-descriptor-flex-shrink-override, 0);
-  padding-right: var(--overflow-navbar-descriptor-padding-right-override, 20px);
-  display: var(--overflow-navbar-descriptor-display-override, none);
+	flex-shrink: var(
+		--overflow-navbar-descriptor-flex-shrink-override,
+		0
+	);
+	padding-right: var(
+		--overflow-navbar-descriptor-padding-right-override,
+		20px
+	);
+	display: var(--overflow-navbar-descriptor-display-override, none);
 }
 
 :where(.overflow-navbar ul) {
-  padding: var(--overflow-navbar-list-padding-override, 0);
+	padding: var(--overflow-navbar-list-padding-override, 0);
 }
 
 :where(.overflow-navbar ul.visible),
 :where(.overflow-navbar ul.visible *) {
-  height: var(--overflow-navbar-visible-list-height-override, 0);
+	height: var(--overflow-navbar-visible-list-height-override, 0);
 }
 
 /* LIST ITEMS */
 :where(.overflow-navbar li) {
-  list-style: var(--overflow-navbar-list-item-list-style-override, none);
-  flex-shrink: var(--overflow-navbar-list-item-flex-shrink-override, 0);
-  display: var(--overflow-navbar-list-item-display-override, inline);
-  padding: var(--overflow-navbar-list-item-padding-override, 0);
+	list-style: var(
+		--overflow-navbar-list-item-list-style-override,
+		none
+	);
+	flex-shrink: var(
+		--overflow-navbar-list-item-flex-shrink-override,
+		0
+	);
+	display: var(--overflow-navbar-list-item-display-override, inline);
+	padding: var(--overflow-navbar-list-item-padding-override, 0);
 }
 
 :where(.overflow-navbar li.visible) {
-  opacity: 1;
-  height: var(--overflow-navbar-visible-list-height-override, 44px);
-  pointer-events: all;
+	opacity: 1;
+	height: var(--overflow-navbar-visible-list-height-override, 44px);
+	pointer-events: all;
 }
 
 :where(.overflow-navbar li.hidden) {
-  opacity: 0;
-  height: 0;
-  pointer-events: none;
+	opacity: 0;
+	height: 0;
+	pointer-events: none;
 }
 
 /* OVERFLOW */
 :where(.overflow-navbar .overflow-wrapper) {
-  flex-shrink: var(--overflow-navbar-overflow-wrapper-flex-shrink-override, 0);
+	flex-shrink: var(
+		--overflow-navbar-overflow-wrapper-flex-shrink-override,
+		0
+	);
 }
 
 /* POPOVER */
 :where(.overflow-navbar .trigger-button.hidden) {
-  display: none;
+	display: none;
 }
 
 :where(.overflow-navbar .trigger-button) {
-  font-size: var(--overflow-navbar-trigger-button-font-size-override, var(--font-size-text-sm));
-  letter-spacing: var(--overflow-navbar-trigger-button-letterspacing-override, var(--font-letterspacing-text-sm));
-  line-height: var(--overflow-navbar-trigger-button-lineheight-override, var(--font-lineheight-text-sm));
-  width: var(--overflow-navbar-popover-trigger-button-width-override, 100%);
-  justify-content: var(--overflow-navbar-popover-trigger-button-justify-content-override, center);
+	font-size: var(
+		--overflow-navbar-trigger-button-font-size-override,
+		var(--font-size-text-sm)
+	);
+	letter-spacing: var(
+		--overflow-navbar-trigger-button-letterspacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	line-height: var(
+		--overflow-navbar-trigger-button-lineheight-override,
+		var(--font-lineheight-text-sm)
+	);
+	width: var(
+		--overflow-navbar-popover-trigger-button-width-override,
+		100%
+	);
+	justify-content: var(
+		--overflow-navbar-popover-trigger-button-justify-content-override,
+		center
+	);
 }
 
 :where(.overflow-navbar ul.overflow) {
-  display: var(--overflow-navbar-overflow-list-display-override, grid);
-  grid-template-columns: var(--overflow-navbar-overflow-list-grid-template-columns-override, 1fr 1fr);
-  column-gap: var(--overflow-navbar-overflow-list-column-gap-override, 40px);
-  row-gap: var(--overflow-navbar-overflow-list-row-gap-override, 12px);
+	display: var(
+		--overflow-navbar-overflow-list-display-override,
+		grid
+	);
+	grid-template-columns: var(
+		--overflow-navbar-overflow-list-grid-template-columns-override,
+		1fr 1fr
+	);
+	column-gap: var(
+		--overflow-navbar-overflow-list-column-gap-override,
+		40px
+	);
+	row-gap: var(
+		--overflow-navbar-overflow-list-row-gap-override,
+		12px
+	);
 }
 
 :where(.overflow-navbar ul.overflow li) {
-  color: var(--overflow-navbar-overflow-link-color-override, var(--gray-600));
-  font-size: var(--overflow-navbar-overflow-link-font-size-override, var(--font-size-text-sm));
-  letter-spacing: var(--overflow-navbar-overflow-link-letterspacing-override, var(--font-letterspacing-text-sm));
-  line-height: var(--overflow-navbar-overflow-link-lineheight-override, var(--font-lineheight-text-sm));
-  font-weight: var(--overflow-navbar-overflow-link-font-weight-override, var(--font-weight-medium));
+	color: var(
+		--overflow-navbar-overflow-link-color-override,
+		var(--gray-600)
+	);
+	font-size: var(
+		--overflow-navbar-overflow-link-font-size-override,
+		var(--font-size-text-sm)
+	);
+	letter-spacing: var(
+		--overflow-navbar-overflow-link-letterspacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	line-height: var(
+		--overflow-navbar-overflow-link-lineheight-override,
+		var(--font-lineheight-text-sm)
+	);
+	font-weight: var(
+		--overflow-navbar-overflow-link-font-weight-override,
+		var(--font-weight-medium)
+	);
 }
 
 :where(.overflow-navbar :global(.popover)[popover]) {
-  position: var(--overflow-navbar-popover-position-override, relative);
-  background-color: var(--overflow-navbar-popover-background-color-override, var(--base-white));
-  width: var(--overflow-navbar-popover-width-override, 100%);
-  border-radius: var(--overflow-navbar-popover-border-radius-override, 1rem 1rem 0 0);
-  border: var(--overflow-navbar-popover-border-override, 1px solid var(--gray-300));
-  height: var(--overflow-navbar-popover-height-override, calc(100% - var(--overflow-nav-popover-gap)));
-  padding: var(--overflow-navbar-popover-padding-override, 60px 36px 36px);
-  box-shadow:  var(--overflow-navbar-popover-box-shadow-override, var(--shadow-2xl));
+	position: var(
+		--overflow-navbar-popover-position-override,
+		relative
+	);
+	background-color: var(
+		--overflow-navbar-popover-background-color-override,
+		var(--base-white)
+	);
+	width: var(--overflow-navbar-popover-width-override, 100%);
+	border-radius: var(
+		--overflow-navbar-popover-border-radius-override,
+		1rem 1rem 0 0
+	);
+	border: var(
+		--overflow-navbar-popover-border-override,
+		1px solid var(--gray-300)
+	);
+	height: var(
+		--overflow-navbar-popover-height-override,
+		calc(100% - var(--overflow-nav-popover-gap))
+	);
+	padding: var(
+		--overflow-navbar-popover-padding-override,
+		60px 36px 36px
+	);
+	box-shadow: var(
+		--overflow-navbar-popover-box-shadow-override,
+		var(--shadow-2xl)
+	);
 }
 
 :where(.overflow-navbar .close-button) {
-  position: var(--overflow-navbar-close-button-position-override, absolute);
-  top: var(--overflow-navbar-close-button-top-override, 20px);
-  right: var(--overflow-navbar-close-button-right-override, 20px);
-  border-radius: var(--overflow-navbar-close-button-border-radius-override, var(--radius-full));
-  padding: var(--overflow-navbar-close-button-padding-override, 5px);
-  border: var(--overflow-navbar-close-button-border-override, 1px solid var(--gray-300));
-  width: var(--overflow-navbar-close-button-width-override, 30px);
-  height: var(--overflow-navbar-close-button-height-override, 30px);
+	position: var(
+		--overflow-navbar-close-button-position-override,
+		absolute
+	);
+	top: var(--overflow-navbar-close-button-top-override, 20px);
+	right: var(--overflow-navbar-close-button-right-override, 20px);
+	border-radius: var(
+		--overflow-navbar-close-button-border-radius-override,
+		var(--radius-full)
+	);
+	padding: var(--overflow-navbar-close-button-padding-override, 5px);
+	border: var(
+		--overflow-navbar-close-button-border-override,
+		1px solid var(--gray-300)
+	);
+	width: var(--overflow-navbar-close-button-width-override, 30px);
+	height: var(--overflow-navbar-close-button-height-override, 30px);
 }
 
 @container (min-width: 37.5em) {
-  :where(.overflow-navbar) {
-    padding: var(--overflow-navbar-padding-override, 20px 40px);
-  }
+	:where(.overflow-navbar) {
+		padding: var(--overflow-navbar-padding-override, 20px 40px);
+	}
 
-  :where(.overflow-navbar .visible-wrapper) {
-    display: var(--overflow-navbar-visible-link-wrapper-override, flex);
-  }
+	:where(.overflow-navbar .visible-wrapper) {
+		display: var(
+			--overflow-navbar-visible-link-wrapper-override,
+			flex
+		);
+	}
 
-  :where(.overflow-navbar .descriptor) {
-    display: var(--overflow-navbar-descriptor-display-override, inline-block);
-    color: var(--overflow-navbar-descriptor-color-override, var(--base-black));
-    font-size: var(--overflow-navbar-descriptor-font-size-override, var(--font-size-body-md));
-    letter-spacing: var(--overflow-navbar-descriptor-letterspacing-override, var(--font-letterspacing-body-md));
-    line-height: var(--overflow-navbar-descriptor-lineheight-override, var(--font-lineheight-body-md));
-    font-weight: var(--overflow-navbar-descriptor-font-weight-override, var(--font-weight-bold));
-  }
+	:where(.overflow-navbar .descriptor) {
+		display: var(
+			--overflow-navbar-descriptor-display-override,
+			inline-block
+		);
+		color: var(
+			--overflow-navbar-descriptor-color-override,
+			var(--base-black)
+		);
+		font-size: var(
+			--overflow-navbar-descriptor-font-size-override,
+			var(--font-size-body-md)
+		);
+		letter-spacing: var(
+			--overflow-navbar-descriptor-letterspacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		line-height: var(
+			--overflow-navbar-descriptor-lineheight-override,
+			var(--font-lineheight-body-md)
+		);
+		font-weight: var(
+			--overflow-navbar-descriptor-font-weight-override,
+			var(--font-weight-bold)
+		);
+	}
 
-  :where(.overflow-navbar ul.visible),
-  :where(.overflow-navbar ul.visible *) {
-    height: var(--overflow-navbar-visible-list-height-override, 44px);
-  }
+	:where(.overflow-navbar ul.visible),
+	:where(.overflow-navbar ul.visible *) {
+		height: var(
+			--overflow-navbar-visible-list-height-override,
+			44px
+		);
+	}
 
-  :where(.overflow-navbar ul.visible li) {
-    padding-right: var(--overflow-navbar-visible-link-padding-right-override, 20px);
-    color: var(--overflow-navbar-visible-link-color-override, var(--base-black));
-    font-size: var(--overflow-navbar-visible-link-font-size-override, var(--font-size-body-md));
-    letter-spacing: var(--overflow-navbar-visible-link-letterspacing-override, var(--font-letterspacing-body-md));
-    line-height: var(--overflow-navbar-visible-link-lineheight-override, var(--font-lineheight-body-md));
-    font-weight: var(--overflow-navbar-visible-link-font-weight-override, var(--font-weight-medium));
-    }
+	:where(.overflow-navbar ul.visible li) {
+		padding-right: var(
+			--overflow-navbar-visible-link-padding-right-override,
+			20px
+		);
+		color: var(
+			--overflow-navbar-visible-link-color-override,
+			var(--base-black)
+		);
+		font-size: var(
+			--overflow-navbar-visible-link-font-size-override,
+			var(--font-size-body-md)
+		);
+		letter-spacing: var(
+			--overflow-navbar-visible-link-letterspacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		line-height: var(
+			--overflow-navbar-visible-link-lineheight-override,
+			var(--font-lineheight-body-md)
+		);
+		font-weight: var(
+			--overflow-navbar-visible-link-font-weight-override,
+			var(--font-weight-medium)
+		);
+	}
 
-  :where(.overflow-navbar :global(.popover)[popover]) {
-    width: var(--overflow-navbar-popover-width-override, 447px);
-    border-radius: var(--overflow-navbar-popover-border-radius-override, 1rem);
-    height: var(--overflow-navbar-popover-height-override, fit-content);
-    padding: var(--overflow-navbar-popover-padding-override, 60px);
-  }
+	:where(.overflow-navbar :global(.popover)[popover]) {
+		width: var(--overflow-navbar-popover-width-override, 447px);
+		border-radius: var(
+			--overflow-navbar-popover-border-radius-override,
+			1rem
+		);
+		height: var(
+			--overflow-navbar-popover-height-override,
+			fit-content
+		);
+		padding: var(--overflow-navbar-popover-padding-override, 60px);
+	}
 
-  :where(.overflow-navbar .trigger-button) {
-    width: var(--overflow-navbar-popover-trigger-button-width-override, fit-content);
-  }
+	:where(.overflow-navbar .trigger-button) {
+		width: var(
+			--overflow-navbar-popover-trigger-button-width-override,
+			fit-content
+		);
+	}
 }
 
 @container (min-width: 62.5em) {
-  :where(.overflow-navbar ul.visible li) {
-    padding-right: var(--overflow-navbar-visible-link-padding-right-override, 28px);
-    font-size: var(--overflow-navbar-visible-link-font-size-override, var(--font-size-body-lg));
-    letter-spacing: var(--overflow-navbar-visible-link-letterspacing-override, var(--font-letterspacing-body-lg));
-    line-height: var(--overflow-navbar-visible-link-lineheight-override, var(--font-lineheight-body-lg));
-  }
+	:where(.overflow-navbar ul.visible li) {
+		padding-right: var(
+			--overflow-navbar-visible-link-padding-right-override,
+			28px
+		);
+		font-size: var(
+			--overflow-navbar-visible-link-font-size-override,
+			var(--font-size-body-lg)
+		);
+		letter-spacing: var(
+			--overflow-navbar-visible-link-letterspacing-override,
+			var(--font-letterspacing-body-lg)
+		);
+		line-height: var(
+			--overflow-navbar-visible-link-lineheight-override,
+			var(--font-lineheight-body-lg)
+		);
+	}
 
-  :where(.overflow-navbar .descriptor) {
-    font-size: var(--overflow-navbar-descriptor-font-size-override, var(--font-size-body-lg));
-    letter-spacing: var(--overflow-navbar-descriptor-letterspacing-override, var(--font-letterspacing-body-lg));
-    line-height: var(--overflow-navbar-descriptor-lineheight-override, var(--font-lineheight-body-lg));
-  }
+	:where(.overflow-navbar .descriptor) {
+		font-size: var(
+			--overflow-navbar-descriptor-font-size-override,
+			var(--font-size-body-lg)
+		);
+		letter-spacing: var(
+			--overflow-navbar-descriptor-letterspacing-override,
+			var(--font-letterspacing-body-lg)
+		);
+		line-height: var(
+			--overflow-navbar-descriptor-lineheight-override,
+			var(--font-lineheight-body-lg)
+		);
+	}
 }
