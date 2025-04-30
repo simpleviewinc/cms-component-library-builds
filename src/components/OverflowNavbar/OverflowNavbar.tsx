@@ -21,7 +21,7 @@ export type OverflowNavbarProps = {
 	/**
 	 * An array of navaigation links from a collection.
 	 */
-	navLinks: NavCollectionType[];
+	navLinks: Omit<NavCollectionType, 'show'>[];
 	/**
 	 * Props for the popover trigger button.
 	 */
@@ -43,7 +43,7 @@ export type OverflowNavbarProps = {
 	 */
 	linkIcon?: IconProps;
 	/**
-	 * The gap between the links and the overflow button. Units are in px.
+	 * The gap between the link container and the overflow button. Units are in px.
 	 */
 	navLinkGap?: number;
 	/**
@@ -73,7 +73,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			closeButtonProps,
 			triggerButtonText = 'All Categories',
 			linkIcon,
-			navLinkGap,
+			navLinkGap = 20,
 			navLinkDescriptorText,
 			maxVisible,
 			className = '',
@@ -90,9 +90,9 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		});
 
 		let maxVisibleCount = maxVisible;
-		if (
+		if (maxVisible !== undefined && (
 			typeof maxVisible !== 'number' ||
-			Number.isNaN(maxVisible)
+			Number.isNaN(maxVisible))
 		) {
 			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
@@ -101,7 +101,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 				);
 			}
 			maxVisibleCount = undefined;
-		} else if (maxVisible < 1) {
+		} else if (maxVisible !== undefined && maxVisible < 1) {
 			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
 				console.warn(
@@ -112,10 +112,10 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		}
 
 		const [visibleLinks, setVisibleLinks] = useState<
-			NavCollectionType[]
+			OverflowNavbarProps['navLinks']
 		>(navLinks.slice(0, maxVisibleCount));
 		const [overflowLinks, setOverflowLinks] =
-			useState<NavCollectionType[]>(navLinks);
+			useState<OverflowNavbarProps['navLinks']>(navLinks);
 
 		const clientRef = useRef<HTMLDivElement>(null);
 		const instanceRef = (ref ||
@@ -140,8 +140,8 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		};
 
 		const updateLinks = useCallback(() => {
-			const visible: NavCollectionType[] = [];
-			const overflow: NavCollectionType[] = [];
+			const visible: OverflowNavbarProps['navLinks'] = [];
+			const overflow: OverflowNavbarProps['navLinks'] = [];
 			let descriptorText = 0;
 			if (navLinkDescriptorTextRef.current) {
 				descriptorText =

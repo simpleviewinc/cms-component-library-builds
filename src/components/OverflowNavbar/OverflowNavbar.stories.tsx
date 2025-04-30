@@ -19,9 +19,14 @@ const Template: StoryFn<typeof OverflowNavbar> = (
 	return <OverflowNavbar {...args} />;
 };
 
+const navLinksWithoutShow = navCollectionTestData.map(
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		({ show, ...rest }) => rest,
+	);
+
 export const Default = Template.bind({});
 Default.args = {
-	navLinks: navCollectionTestData,
+	navLinks: navLinksWithoutShow,
 	triggerButtonText: 'All Categories',
 	triggerButtonProps: {
 		size: 'large',
