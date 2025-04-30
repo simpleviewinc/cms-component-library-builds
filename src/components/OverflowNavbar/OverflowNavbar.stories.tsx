@@ -20,9 +20,9 @@ const Template: StoryFn<typeof OverflowNavbar> = (
 };
 
 const navLinksWithoutShow = navCollectionTestData.map(
-		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		({ show, ...rest }) => rest,
-	);
+	// eslint-disable-next-line @typescript-eslint/no-unused-vars
+	({ show, ...rest }) => rest,
+);
 
 export const Default = Template.bind({});
 Default.args = {

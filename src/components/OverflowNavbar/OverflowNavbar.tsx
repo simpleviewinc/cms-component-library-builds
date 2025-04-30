@@ -90,9 +90,9 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		});
 
 		let maxVisibleCount = maxVisible;
-		if (maxVisible !== undefined && (
-			typeof maxVisible !== 'number' ||
-			Number.isNaN(maxVisible))
+		if (
+			maxVisible !== undefined &&
+			(typeof maxVisible !== 'number' || Number.isNaN(maxVisible))
 		) {
 			if (process.env.NODE_ENV !== 'production') {
 				// eslint-disable-next-line no-console
