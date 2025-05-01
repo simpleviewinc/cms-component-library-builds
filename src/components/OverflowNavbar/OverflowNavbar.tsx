@@ -116,6 +116,8 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 		>(navLinks?.slice(0, maxVisibleCount));
 		const [overflowLinks, setOverflowLinks] =
 			useState<OverflowNavbarProps['navLinks']>(navLinks);
+		const [initialized, setInitialized] = useState(false);
+		const [isMobile, setIsMobile] = useState(false);
 
 		const clientRef = useRef<HTMLDivElement>(null);
 		const instanceRef = (ref ||
@@ -183,6 +185,11 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 				setVisibleLinks([]);
 				setOverflowLinks(navLinks);
 			}
+			if (clientBounds && clientBounds?.width > 600) {
+				setIsMobile(false);
+			} else {
+				setIsMobile(true);
+			}
 		}, [navLinks, clientBounds, NAV_GAP, listRef, maxVisibleCount]);
 
 		useLayoutEffect(() => {
@@ -190,11 +197,14 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			const resizeHandler = () => {
 				updateLinks();
 			};
+			if (initialized === false) {
+				setInitialized(true);
+			}
 
 			window.addEventListener('resize', resizeHandler);
 			return () =>
 				window.removeEventListener('resize', resizeHandler);
-		}, [updateLinks]);
+		}, [updateLinks, initialized]);
 
 		const [popover, trigger, PopoverStyles, id] = usePopover<
 			HTMLElement,
@@ -230,6 +240,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 			}
 			return <div />;
 		}
+
 		return (
 			<ErrorBoundary name='Overflow Navbar'>
 				<div
@@ -237,7 +248,39 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 					className={classes}
 					{...otherProps}
 				>
-					<div className={styles['visible-wrapper']}>
+					{overflowLinks && (
+						<Button
+							className={`${
+								styles['trigger-button-none-visible']
+							} ${
+								visibleLinks.length === 0 && !isMobile
+									? styles.show
+									: styles.hide
+							} ${initialized ? 'init' : ''}`}
+							{...(visibleLinks.length === 0 &&
+								!isMobile && {
+									...trigger,
+								})}
+							tabIndex={
+								visibleLinks.length === 0 && !isMobile
+									? 0
+									: -1
+							}
+							aria-hidden={
+								!(visibleLinks.length === 0 && !isMobile)
+							}
+							{...triggerButtonProps}
+						>
+							{triggerButtonText}
+						</Button>
+					)}
+					<div
+						className={`${styles['visible-wrapper']} ${
+							!visibleLinks.length
+								? styles['no-links']
+								: ''
+						}`}
+					>
 						<div
 							ref={listRef}
 							className={styles['visible-list']}
@@ -285,7 +328,6 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 								</ul>
 							)}
 						</div>
-
 						{overflowLinks && (
 							<div className={styles['overflow-wrapper']}>
 								<Button
@@ -296,8 +338,21 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 											? styles.visible
 											: styles.hidden
 									}`}
-									{...trigger}
+									{...((visibleLinks.length > 0 ||
+										isMobile) && {
+										...trigger,
+									})}
 									{...triggerButtonProps}
+									tabIndex={
+										visibleLinks.length > 0 ||
+										isMobile
+											? 0
+											: -1
+									}
+									aria-hidden={
+										!(visibleLinks.length > 0 ||
+										isMobile)
+									}
 								>
 									{triggerButtonText}
 								</Button>
