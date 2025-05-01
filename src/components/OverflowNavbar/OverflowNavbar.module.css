@@ -107,7 +107,6 @@
 	);
 }
 
-
 :where(.overflow-navbar ul.overflow) {
 	display: var(
 		--overflow-navbar-overflow-list-display-override,
@@ -216,7 +215,9 @@
 
 	:where(.overflow-navbar .visible-wrapper.no-links),
 	:where(.overflow-navbar .visible-wrapper.no-links .visible-list),
-	:where(.overflow-navbar .visible-wrapper.no-links .visible-list > *) {
+	:where(
+			.overflow-navbar .visible-wrapper.no-links .visible-list > *
+		) {
 		opacity: 0;
 		height: 0;
 		pointer-events: none;
@@ -231,7 +232,9 @@
 		left: 0;
 	}
 
-	:where(.overflow-navbar .trigger-button-none-visible:not(.show) > *) {
+	:where(
+			.overflow-navbar .trigger-button-none-visible:not(.show) > *
+		) {
 		opacity: 0;
 		height: 0;
 		pointer-events: none;
@@ -239,18 +242,28 @@
 	}
 
 	:where(.overflow-navbar .trigger-button-none-visible) {
-		font-size: var(--overflow-navbar-trigger-button-font-size-override,
-				var(--font-size-text-sm));
-		letter-spacing: var(--overflow-navbar-trigger-button-letterspacing-override,
-				var(--font-letterspacing-text-sm));
-		line-height: var(--overflow-navbar-trigger-button-lineheight-override,
-				var(--font-lineheight-text-sm));
-		width: var(--overflow-navbar-popover-trigger-button-width-override,
-				100%);
-		justify-content: var(--overflow-navbar-popover-trigger-button-justify-content-override,
-				center);
+		font-size: var(
+			--overflow-navbar-trigger-button-font-size-override,
+			var(--font-size-text-sm)
+		);
+		letter-spacing: var(
+			--overflow-navbar-trigger-button-letterspacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+		line-height: var(
+			--overflow-navbar-trigger-button-lineheight-override,
+			var(--font-lineheight-text-sm)
+		);
+		width: var(
+			--overflow-navbar-popover-trigger-button-width-override,
+			100%
+		);
+		justify-content: var(
+			--overflow-navbar-popover-trigger-button-justify-content-override,
+			center
+		);
 	}
-	
+
 	:where(.overflow-navbar .descriptor) {
 		display: var(
 			--overflow-navbar-descriptor-display-override,

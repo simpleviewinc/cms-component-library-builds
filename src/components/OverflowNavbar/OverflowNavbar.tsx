@@ -267,7 +267,10 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 									: -1
 							}
 							aria-hidden={
-								!(visibleLinks.length === 0 && !isMobile)
+								!(
+									visibleLinks.length === 0 &&
+									!isMobile
+								)
 							}
 							{...triggerButtonProps}
 						>
@@ -350,8 +353,10 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 											: -1
 									}
 									aria-hidden={
-										!(visibleLinks.length > 0 ||
-										isMobile)
+										!(
+											visibleLinks.length > 0 ||
+											isMobile
+										)
 									}
 								>
 									{triggerButtonText}
