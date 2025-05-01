@@ -113,7 +113,7 @@ const OverflowNavbar = forwardRef<HTMLDivElement, OverflowNavbarProps>(
 
 		const [visibleLinks, setVisibleLinks] = useState<
 			OverflowNavbarProps['navLinks']
-		>(navLinks.slice(0, maxVisibleCount));
+		>(navLinks?.slice(0, maxVisibleCount));
 		const [overflowLinks, setOverflowLinks] =
 			useState<OverflowNavbarProps['navLinks']>(navLinks);
 
