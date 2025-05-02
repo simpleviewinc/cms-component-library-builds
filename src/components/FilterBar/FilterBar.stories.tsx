@@ -107,36 +107,13 @@ const clearedFilters = [
 
 const Template: StoryFn<FilterBarStoryArgs> = ({
 	filters,
-	startDate: startDateArg,
-	endDate: endDateArg,
 	width,
 	...args
 }: FilterBarStoryArgs) => {
-	const [startDate, setStartDate] = useState<string | undefined>(
-		startDateArg ? new Date(startDateArg).toISOString() : undefined,
-	);
-	const [endDate, setEndDate] = useState<string | undefined>(
-		endDateArg ? new Date(endDateArg).toISOString() : undefined,
-	);
-
 	const [filterState, setFilterState] = useState<LEOFilter[]>([]);
 	const [selectedFilters, setSelectedFilters] = useState<
 		SelectedFiltersTypes[]
 	>([]);
-
-	useEffect(() => {
-		setStartDate(
-			startDateArg
-				? new Date(startDateArg).toISOString()
-				: undefined,
-		);
-	}, [startDateArg]);
-
-	useEffect(() => {
-		setEndDate(
-			endDateArg ? new Date(endDateArg).toISOString() : undefined,
-		);
-	}, [endDateArg]);
 
 	useEffect(() => {
 		const updatedSelectedFilters = getSelectedFilters(filterState);
@@ -203,10 +180,6 @@ const Template: StoryFn<FilterBarStoryArgs> = ({
 				}
 				onFiltersClear={handleFiltersClear}
 				filters={filterState}
-				startDate={startDate}
-				endDate={endDate}
-				setStartDate={setStartDate}
-				setEndDate={setEndDate}
 			/>
 		</div>
 	);
@@ -300,6 +273,16 @@ BookDirect.args = {
 			hideTitle: true,
 		},
 		{
+			uiControl: 'guestdropdown',
+			title: 'Stay Details',
+			hideTitle: true,
+			value: {
+				startDate: '2024-01-04T00:00:00-07:00',
+				endDate: '2024-01-10T00:00:00-07:00',
+				guestCount: 2,
+			},
+		},
+		{
 			uiControl: 'toggle',
 			title: 'Toggle',
 			label: 'Onsite Parking',
@@ -354,7 +337,5 @@ BookDirect.args = {
 			],
 		},
 	],
-	startDate: new Date().toISOString(),
-	endDate: new Date().toISOString(),
 	width: 886,
 };

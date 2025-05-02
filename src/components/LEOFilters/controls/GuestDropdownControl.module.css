@@ -12,7 +12,7 @@
 
 :where(.guest-dropdown .bd) {
 	flex-grow: 1;
-  height: 2.5rem;
+	height: 2.5rem;
 }
 
 :where(.guest-dropdown .bd .trigger-button-date),
@@ -73,12 +73,12 @@
 		--guest-dropdown-book-direct-guest-counter-min-width-override,
 		60px
 	);
-  height: 2.5rem;
+	height: 2.5rem;
 }
 
 :where(.guest-dropdown :global(.guest-counter) > button) {
-  height: 2.5rem;
-  min-height: unset;
+	height: 2.5rem;
+	min-height: unset;
 }
 
 :where(.guest-dropdown :global(.calendar)) {
