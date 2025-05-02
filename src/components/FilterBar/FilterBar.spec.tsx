@@ -256,19 +256,27 @@ describe('FilterBar', () => {
 				resultCount={123456789}
 				pageType='listings'
 				useBookDirect
-				filters={[]}
+				filters={[
+					{
+						uiControl: 'guestdropdown',
+						title: 'Stay Details',
+						hideTitle: true,
+						value: {
+							startDate: '2024-01-04T00:00:00-07:00',
+							endDate: '2024-01-10T00:00:00-07:00',
+							guestCount: 2,
+						},
+					},
+				]}
 				selectedFilters={[]}
 			/>,
 		);
 
 		const filterBar = screen.getByTestId('test-filter-bar');
 		const bookDirectButtons = filterBar.querySelector(
-			'.book-direct-buttons',
+			'.guest-dropdown-filter',
 		);
 		expect(bookDirectButtons).toBeInTheDocument();
-
-		const bdDialogs = screen.getAllByRole('dialog');
-		expect(bdDialogs.length).toEqual(2);
 	});
 
 	it('should not have any testable a11y violations', async () => {

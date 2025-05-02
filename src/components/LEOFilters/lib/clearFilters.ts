@@ -148,6 +148,11 @@ const clearFilters = (filters: LEOFilter[]): LEOFilter[] => {
 				});
 			}
 		}
+		if (filter.uiControl === 'guestdropdown') {
+			clearedFilters.push({
+				...filter,
+			});
+		}
 		return [...filters];
 	});
 	return [clearedFilters, clearedInputs];

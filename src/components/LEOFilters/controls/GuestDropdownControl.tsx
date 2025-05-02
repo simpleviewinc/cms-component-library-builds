@@ -1,70 +1,32 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { format as formatDate } from 'date-fns';
-import { SVComponent } from '../../types/shared';
-import { getClasses } from '../../lib/componentLib';
-import Button from '../Button';
-import Icon from '../Icon';
-import DatePicker from '../DatePicker';
-import GuestCounter from '../GuestCounter';
-import ButtonGroup from '../ButtonGroup';
-import { usePopover } from '../../hooks';
-import styles from './FilterBar.module.css';
+import type { LEOFilter, LEOFilterGuestDropdown } from '../types';
+import DatePicker from '../../DatePicker';
+import Button from '../../Button';
+import Icon from '../../Icon';
+import ButtonGroup from '../../ButtonGroup';
+import GuestCounter from '../../GuestCounter';
+import usePopover from '../../../hooks/usePopover';
+import styles from './GuestDropdownControl.module.css';
 
-export type FilterBarBookDirectProps = {
-	/**
-	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	startDate?: string;
-	/**
-	 * React state setter for the start date if using the Book Direct variant.
-	 */
-	setStartDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
+const GuestDropdownControl = ({
+	uiControl: _uiControl,
+	title: _title,
+	value,
+	onChange,
+	...otherProps
+}: LEOFilter) => {
+	const props = { ...otherProps } as Omit<
+		LEOFilterGuestDropdown,
+		'uiControl' | 'title' | 'value' | 'onChange'
 	>;
-	/**
-	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	endDate?: string;
-	/**
-	 * React state setter for the end date if using the Book Direct variant.
-	 */
-	setEndDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current guest count if using the Book Direct variant.
-	 */
-	guestCount?: number;
-	/**
-	 * React state setter for the gues count if using the Book Direct variant.
-	 */
-	onGuestCountChange?: (target: number) => void;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
 
-const FilterBarBookDirect = forwardRef<
-	HTMLDivElement,
-	FilterBarBookDirectProps
->(function FilterBar(
-	{
-		startDate: startDateArg,
-		endDate: endDateArg,
-		setStartDate,
-		setEndDate,
-		guestCount,
-		onGuestCountChange,
-		className = '',
-		...args
-	},
-	ref,
-) {
-	const classes = getClasses({
-		classes: [
-			'book-direct-buttons',
-			...className.trim().split(' '),
-		],
-		cssModules: [styles],
-	});
+	const val = value as LEOFilterGuestDropdown['value'];
+	const handler = onChange as LEOFilterGuestDropdown['onChange'];
+
+	const [start, setStart] = React.useState(val?.startDate);
+	const [end, setEnd] = React.useState(val?.endDate);
+	const [count, setCount] = React.useState(val?.guestCount || 0);
 
 	const [popover, trigger, PopoverStyles, id] = usePopover<
 		HTMLElement,
@@ -88,24 +50,39 @@ const FilterBarBookDirect = forwardRef<
 		dismiss: 'auto',
 	});
 
-	const startDate = startDateArg ? new Date(startDateArg) : undefined;
-	const endDate = endDateArg ? new Date(endDateArg) : undefined;
 	const handleClear = () => {
-		if (setStartDate && setEndDate) {
-			setStartDate(new Date().toISOString());
-			setEndDate(new Date().toISOString());
-		}
+		const now = `${
+			new Date().toISOString().split('T')[0]
+		}T00:00:00`;
+		setStart(now);
+		setEnd(now);
 	};
 
+	const prevStart = React.useRef(start);
+	const prevEnd = React.useRef(end);
+	const prevCount = React.useRef(count);
+	React.useEffect(() => {
+		if (
+			prevStart.current !== start ||
+			prevEnd.current !== end ||
+			prevCount.current !== count
+		) {
+			handler?.({
+				startDate: start,
+				endDate: end,
+				guestCount: count,
+			});
+			prevStart.current = start;
+			prevEnd.current = end;
+			prevCount.current = count;
+		}
+	}, [start, end, count, handler]);
+
 	return (
-		<div
-			ref={ref}
-			className={classes}
-			{...args}
-		>
+		<div className={styles['guest-dropdown']}>
 			<span className={styles.bd}>
 				<Button
-					label={`Date range: ${startDate} through ${endDate}`}
+					label={`Date range: ${start} through ${end}`}
 					variant='secondaryGray'
 					className={styles['trigger-button-date']}
 					{...trigger}
@@ -119,7 +96,13 @@ const FilterBarBookDirect = forwardRef<
 							iconSize='sm'
 							widthType='fixed'
 						/>
-						{startDate && formatDate(startDate, 'MMM d')}
+						{!!start &&
+							formatDate(
+								new Date(
+									`${start.split('T')[0]}T00:00:00`,
+								),
+								'MMM d',
+							)}
 					</span>
 					<Icon
 						className={styles['date-arrow']}
@@ -137,7 +120,13 @@ const FilterBarBookDirect = forwardRef<
 							iconSize='sm'
 							widthType='fixed'
 						/>
-						{endDate && formatDate(endDate, 'MMM d')}
+						{!!end &&
+							formatDate(
+								new Date(
+									`${end.split('T')[0]}T00:00:00`,
+								),
+								'MMM d',
+							)}
 					</span>
 				</Button>
 				<PopoverStyles />
@@ -165,11 +154,12 @@ const FilterBarBookDirect = forwardRef<
 					<div className={styles['date-picker-wrapper']}>
 						<DatePicker
 							size='sm'
-							startDate={startDateArg}
-							endDate={endDateArg}
-							setStartDate={setStartDate}
-							setEndDate={setEndDate}
+							startDate={start}
+							endDate={end}
+							setStartDate={setStart}
+							setEndDate={setEnd}
 							hideDateInputBoxes
+							{...props?.datePicker}
 						/>
 						<ButtonGroup>
 							<Button
@@ -191,8 +181,8 @@ const FilterBarBookDirect = forwardRef<
 			</span>
 			<GuestCounter
 				className={styles['guest-counter']}
-				value={guestCount}
-				onValueChange={onGuestCountChange}
+				value={count}
+				onValueChange={setCount}
 				popoverPositionArgs={{
 					placement: [
 						{
@@ -211,9 +201,10 @@ const FilterBarBookDirect = forwardRef<
 					],
 					dismiss: 'auto',
 				}}
+				{...props?.guestCounter}
 			/>
 		</div>
 	);
-});
+};
 
-export default FilterBarBookDirect;
+export default GuestDropdownControl;

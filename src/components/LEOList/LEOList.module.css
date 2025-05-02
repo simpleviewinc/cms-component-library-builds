@@ -130,6 +130,15 @@
 	display: none;
 }
 
+:where(
+		.leo-list.with-bookdirect
+			.filter-bar-cont
+			dialog
+			:global(.leo-filter-control.guestdropdown)
+	) {
+	display: none;
+}
+
 @media (min-width: 37.5em) {
 	:where(.leo-list .results-cont .sponsored-results),
 	:where(.leo-list .results-cont .results) {

@@ -49,8 +49,6 @@ export const BookDirect: StoryFn<typeof LEOList> = ({
 	showMap,
 	...args
 }: LEOListProps) => {
-	const [startDate, setStartDate] = useState('2025-01-01T00:00:00');
-	const [endDate, setEndDate] = useState('2025-01-01T00:00:00');
 	const [currentPage, setCurrentPage] = useState(1);
 	const [isMapVisible, setIsMapVisible] = useState(false);
 	const [selectedPOI, setSelectedPOI] = useState<
@@ -149,10 +147,6 @@ export const BookDirect: StoryFn<typeof LEOList> = ({
 						onFilterRemove: (id, subid) =>
 							handleFilterRemove(id, subid),
 						useBookDirect: true,
-						startDate,
-						setStartDate,
-						endDate,
-						setEndDate,
 					} as FilterBarProps
 				}
 				onFiltersClear={handleFiltersClear}
@@ -279,6 +273,16 @@ BookDirect.args = {
 			labelHidden: true,
 			name: 'search',
 			value: '',
+		},
+		{
+			uiControl: 'guestdropdown',
+			title: 'Stay Details',
+			hideTitle: true,
+			value: {
+				startDate: '2024-01-04T00:00:00-07:00',
+				endDate: '2024-01-10T00:00:00-07:00',
+				guestCount: 2,
+			},
 		},
 		{
 			uiControl: 'location',

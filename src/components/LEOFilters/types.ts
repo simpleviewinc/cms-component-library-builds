@@ -9,6 +9,7 @@ import type { SearchInputProps } from '../SearchInput';
 import { SliderInputProps } from '../SliderInput';
 import type { TextareaInputProps } from '../TextareaInput';
 import type { TextInputProps } from '../TextInput';
+import { GuestCounterProps } from '../GuestCounter';
 
 export type LEOFilterBase<
 	UIControl = unknown,
@@ -156,6 +157,31 @@ export type LEOFilterDateRange = LEOFilterBase<
 	}
 >;
 
+export type LEOFilterGuestDropdown = LEOFilterBase<
+	'guestdropdown',
+	{
+		datePicker: Omit<
+			DatePickerProps,
+			| 'value'
+			| 'defaultValue'
+			| 'onChange'
+			| 'startDate'
+			| 'setStartDate'
+			| 'endDate'
+			| 'setEndDate'
+		>;
+		guestCounter: Omit<
+			GuestCounterProps,
+			'value' | 'onValueChange' | 'popoverPositionArgs'
+		>;
+	},
+	{
+		startDate?: string;
+		endDate?: string;
+		guestCount?: number;
+	}
+>;
+
 export type LEOFilter = NonNullable<
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	| LEOFilterCustomControl<any>
@@ -170,4 +196,5 @@ export type LEOFilter = NonNullable<
 	| LEOFilterRadio
 	| LEOFilterDateRange
 	| LEOFilterLocation
+	| LEOFilterGuestDropdown
 >;
