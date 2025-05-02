@@ -149,29 +149,9 @@ const clearFilters = (filters: LEOFilter[]): LEOFilter[] => {
 			}
 		}
 		if (filter.uiControl === 'guestdropdown') {
-			const today = new Date().toISOString();
 			clearedFilters.push({
 				...filter,
-				value: {
-					guestCount: filter?.guestCount || 2,
-					startDate: today,
-					endDate: today,
-				},
 			});
-			if (filter.value.endDate !== today) {
-				clearedInputs.push({
-					id: 'end_date',
-					value: today,
-					type: filter.uiControl,
-				});
-			}
-			if (filter.value.startDate !== today) {
-				clearedInputs.push({
-					id: 'start_date',
-					value: today,
-					type: filter.uiControl,
-				});
-			}
 		}
 		return [...filters];
 	});
