@@ -70,6 +70,7 @@ const FilterBarDefault = forwardRef<
 	ref,
 ) {
 	const [searchKey, setSearchKey] = useState(Math.random);
+	const [guestCountKey, setGuestCountKey] = useState(Math.random);
 
 	let resultCount = Math.floor(count);
 	if (count < 0) {
@@ -104,6 +105,7 @@ const FilterBarDefault = forwardRef<
 		onFiltersClear?.();
 		requestAnimationFrame(() => {
 			setSearchKey(Math.random());
+			setGuestCountKey(Math.random());
 		});
 	};
 
@@ -198,6 +200,7 @@ const FilterBarDefault = forwardRef<
 							useBookDirect === true &&
 							hasGuestdropdown && (
 								<LEOFilters
+									key={guestCountKey}
 									filters={[
 										filters.find(
 											(filter) =>
