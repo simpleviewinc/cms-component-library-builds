@@ -4,9 +4,6 @@ import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
 import Button from '../Button';
 import FilterTag from '../FilterTag';
-import FilterBarBookDirect, {
-	type FilterBarBookDirectProps,
-} from './FilterBarBookDirect';
 import LEOFilters from '../LEOFilters';
 import styles from './FilterBar.module.css';
 
@@ -52,7 +49,6 @@ export type FilterBarDefaultProps = {
 	 */
 	useBookDirect: boolean;
 } & SVComponent &
-	FilterBarBookDirectProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 const FilterBarDefault = forwardRef<
@@ -68,12 +64,6 @@ const FilterBarDefault = forwardRef<
 		onFilterRemove,
 		setFilterOverlayOpen,
 		useBookDirect,
-		startDate,
-		endDate,
-		setStartDate,
-		setEndDate,
-		guestCount,
-		onGuestCountChange,
 		className = '',
 		...args
 	},
@@ -98,6 +88,10 @@ const FilterBarDefault = forwardRef<
 	const hasSearch =
 		filters &&
 		filters.some((filter) => filter.uiControl === 'search');
+
+	const hasGuestdropdown =
+		filters &&
+		filters.some((filter) => filter.uiControl === 'guestdropdown');
 
 	const handleRemoveFilter = (id: string, subid?: string) => {
 		onFilterRemove?.(id, subid);
@@ -200,19 +194,23 @@ const FilterBarDefault = forwardRef<
 								]}
 							/>
 						)}
+						{pageType === 'listings' &&
+							useBookDirect === true &&
+							hasGuestdropdown && (
+								<LEOFilters
+									filters={[
+										filters.find(
+											(filter) =>
+												filter?.uiControl ===
+												'guestdropdown',
+										),
+									]}
+									className={
+										styles['guest-dropdown-filter']
+									}
+								/>
+							)}
 					</div>
-					{pageType === 'listings' &&
-						useBookDirect === true && (
-							<FilterBarBookDirect
-								className={styles['book-direct-filter']}
-								startDate={startDate}
-								endDate={endDate}
-								setStartDate={setStartDate}
-								setEndDate={setEndDate}
-								guestCount={guestCount}
-								onGuestCountChange={onGuestCountChange}
-							/>
-						)}
 				</div>
 				<span className={styles['search-result-string']}>
 					Showing{' '}

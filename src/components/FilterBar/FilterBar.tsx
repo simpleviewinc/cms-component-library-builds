@@ -35,12 +35,6 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 			selectedFilters,
 			filters,
 			useBookDirect = false,
-			startDate,
-			endDate,
-			setStartDate,
-			setEndDate,
-			guestCount,
-			onGuestCountChange,
 			isFilterOverlayOpen = false,
 			setIsFilterOverlayOpen,
 			onFilterRemove,
@@ -85,14 +79,8 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 						selectedFilters={selectedFilters}
 						filters={filters}
 						setFilterOverlayOpen={setFilterOverlayOpen}
-						startDate={startDate}
-						endDate={endDate}
-						setStartDate={setStartDate}
-						setEndDate={setEndDate}
 						onFilterRemove={onFilterRemove}
 						onFiltersClear={onFiltersClear}
-						guestCount={guestCount}
-						onGuestCountChange={onGuestCountChange}
 					/>
 				</div>
 				<FilterOverlay
