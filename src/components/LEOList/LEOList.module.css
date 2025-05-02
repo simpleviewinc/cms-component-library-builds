@@ -131,7 +131,7 @@
 }
 
 :where(
-		.leo-list.with-map.with-bookdirect
+		.leo-list.with-bookdirect
 			.filter-bar-cont
 			dialog
 			:global(.leo-filter-control.guestdropdown)
