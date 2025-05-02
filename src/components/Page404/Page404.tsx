@@ -8,11 +8,11 @@ import styles from './Page404.module.css';
 
 export type Page404Props = {
 	/**
-	 * Title of the page
+	 * Title of the page.
 	 */
 	title?: string;
 	/**
-	 * Text below the title
+	 * Text below the title.
 	 */
 	subtitle?: string;
 	/**
@@ -20,7 +20,7 @@ export type Page404Props = {
 	 */
 	rowProps?: RowsProps;
 	/**
-	 * Search query string
+	 * Search query string for default search value.
 	 */
 	searchQuery?: string;
 	/**
@@ -35,7 +35,7 @@ export type Page404Props = {
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
- * A page to display when the user navigates to a non-existing url.
+ * Page content to display when the user navigates to a non-existing url.
  */
 const Page404 = forwardRef<HTMLDivElement, Page404Props>(
 	function Page404(
@@ -74,7 +74,6 @@ const Page404 = forwardRef<HTMLDivElement, Page404Props>(
 						)}
 						{(onSearchQueryChange || searchProps) && (
 							<SearchInput
-								// {...searchProps}
 								name= {searchProps?.name ?? 'search'}
 								label= {searchProps?.label ?? 'Search'}
 								placeholder= {searchProps?.placeholder ?? 'Search'}
