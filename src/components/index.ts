@@ -224,6 +224,9 @@ export * from './NavMenuButton';
 export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 
+export { default as OverflowNavbar } from './OverflowNavbar';
+export * from './OverflowNavbar';
+
 export * from './Panel';
 
 export { default as PaginatedSlides } from './PaginatedSlides';
