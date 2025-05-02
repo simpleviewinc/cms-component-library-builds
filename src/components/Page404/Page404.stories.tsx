@@ -36,27 +36,20 @@ const Template: StoryFn<typeof Page404> = (
 ) => {
   const onSearchChange = (query:string) => {
 		// eslint-disable-next-line no-console
-		console.log(query);
+		console.log(`The search query is: '${query}'.`);
   };
   return <Page404 {...args} onSearchQueryChange={onSearchChange} />;
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	title: '404',
+	title: '404 - Page Not Found',
   subtitle: "Oops, you've entered the unknown. There's nothing to see here.",
 	rowProps: {
 		dataArray: data,
 		listingsCategoryMap,
 		componentType: 'iconTile',
     fullwidth: true
-	},
-	searchProps: {
-		label: 'This is a label',
-		name: 'text-input-example',
-		id: 'text-input-example',
-		placeholder: 'Search for something',
-		labelHidden: false,
 	},
 };
 
