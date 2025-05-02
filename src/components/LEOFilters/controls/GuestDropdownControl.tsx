@@ -97,7 +97,12 @@ const GuestDropdownControl = ({
 							widthType='fixed'
 						/>
 						{!!start &&
-							formatDate(new Date(start), 'MMM d')}
+							formatDate(
+								new Date(
+									`${start.split('T')[0]}T00:00:00`,
+								),
+								'MMM d',
+							)}
 					</span>
 					<Icon
 						className={styles['date-arrow']}
@@ -115,7 +120,13 @@ const GuestDropdownControl = ({
 							iconSize='sm'
 							widthType='fixed'
 						/>
-						{!!end && formatDate(new Date(end), 'MMM d')}
+						{!!end &&
+							formatDate(
+								new Date(
+									`${end.split('T')[0]}T00:00:00`,
+								),
+								'MMM d',
+							)}
 					</span>
 				</Button>
 				<PopoverStyles />
