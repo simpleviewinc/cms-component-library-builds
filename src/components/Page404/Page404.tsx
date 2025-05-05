@@ -45,7 +45,7 @@ const Page404 = forwardRef<HTMLDivElement, Page404Props>(
 			rowProps,
 			searchQuery,
 			onSearchQueryChange,
-      searchProps,
+			searchProps,
 			className = '',
 			...otherProps
 		},
@@ -74,10 +74,14 @@ const Page404 = forwardRef<HTMLDivElement, Page404Props>(
 						)}
 						{(onSearchQueryChange || searchProps) && (
 							<SearchInput
-								name= {searchProps?.name ?? 'search'}
-								label= {searchProps?.label ?? 'Search'}
-								placeholder= {searchProps?.placeholder ?? 'Search'}
-								labelHidden= {searchProps?.labelHidden ?? true}
+								name={searchProps?.name ?? 'search'}
+								label={searchProps?.label ?? 'Search'}
+								placeholder={
+									searchProps?.placeholder ?? 'Search'
+								}
+								labelHidden={
+									searchProps?.labelHidden ?? true
+								}
 								onChange={(e) =>
 									searchProps?.onChange?.(e) ??
 									onSearchQueryChange?.(

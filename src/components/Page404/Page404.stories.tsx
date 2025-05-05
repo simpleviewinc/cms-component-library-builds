@@ -2,7 +2,13 @@ import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
 import Page404, { type Page404Props } from './Page404';
 import { DataType } from '../../types/data-types';
-import { accommodation, restaurant, attraction, event, listingsCategoryMap } from '../../utils/test-data';
+import {
+	accommodation,
+	restaurant,
+	attraction,
+	event,
+	listingsCategoryMap,
+} from '../../utils/test-data';
 
 const data: DataType[] = [
 	{
@@ -32,24 +38,30 @@ export default {
 } as Meta<typeof Page404>;
 
 const Template: StoryFn<typeof Page404> = (
-  args: Omit<Page404Props, 'onSearchChange'>,
+	args: Omit<Page404Props, 'onSearchChange'>,
 ) => {
-  const onSearchChange = (query:string) => {
+	const onSearchChange = (query: string) => {
 		// eslint-disable-next-line no-console
 		console.log(`The search query is: '${query}'.`);
-  };
-  return <Page404 {...args} onSearchQueryChange={onSearchChange} />;
+	};
+	return (
+		<Page404
+			{...args}
+			onSearchQueryChange={onSearchChange}
+		/>
+	);
 };
 
 export const Default = Template.bind({});
 Default.args = {
 	title: '404 - Page Not Found',
-  subtitle: "Oops, you've entered the unknown. There's nothing to see here.",
+	subtitle:
+		"Oops, you've entered the unknown. There's nothing to see here.",
 	rowProps: {
 		dataArray: data,
 		listingsCategoryMap,
 		componentType: 'iconTile',
-    fullwidth: true
+		fullwidth: true,
 	},
 };
 
