@@ -16,6 +16,9 @@ export * from './Pagination/ActiveSlideIndicator';
 export { default as Avatar } from './Avatar';
 export * from './Avatar';
 
+export { default as AvatarGroup } from './AvatarGroup';
+export * from './AvatarGroup';
+
 export { default as PlayButton } from './PlayButton';
 export * from './PlayButton';
 
@@ -221,6 +224,9 @@ export * from './NavMenuButton';
 export { default as OfferDateValid } from './OfferDateValid';
 export * from './OfferDateValid';
 
+export { default as OverflowNavbar } from './OverflowNavbar';
+export * from './OverflowNavbar';
+
 export * from './Panel';
 
 export { default as PaginatedSlides } from './PaginatedSlides';
@@ -333,6 +339,9 @@ export * from './HighlightCard';
 export { default as Rows } from './Rows';
 export * from './Rows';
 
+export { default as SearchFilterBar } from './SearchFilterBar';
+export * from './SearchFilterBar';
+
 export { default as NavigationCallout } from './NavigationCallout';
 export * from './NavigationCallout';
 
@@ -341,3 +350,6 @@ export * from './Pagination/Pagination';
 
 export { default as ButtonGroup } from './ButtonGroup';
 export * from './ButtonGroup';
+
+export { default as YouMayAlsoLike } from './YouMayAlsoLike';
+export * from './YouMayAlsoLike';
