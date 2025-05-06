@@ -7,7 +7,9 @@ import { type BlogDetailType } from '../../types/blog/BlogDetailType';
 import ImageBox, { type ImageBoxProps } from '../ImageBox';
 import AvatarGroup, { type AvatarGroupProps } from '../AvatarGroup';
 import ShareButton, { type ShareButtonProps } from '../ShareButton';
-import YouMayAlsoLike, { type YouMayAlsoLikeProps } from '../YouMayAlsoLike';
+import YouMayAlsoLike, {
+	type YouMayAlsoLikeProps,
+} from '../YouMayAlsoLike';
 import styles from './BlogPost.module.css';
 
 export type BlogPostProps = {
@@ -16,25 +18,25 @@ export type BlogPostProps = {
 	 */
 	data: BlogDetailType;
 	/**
-   * ImageBox props override.
-  */
-  imageBoxProps?: Partial<ImageBoxProps>;
-  /**
-  * Overrides for the share button.
-  */
-  shareButtonProps?: ShareButtonProps;
-  /**
-   * An array of related posts.
-  */
-  relatedBlogProps?: YouMayAlsoLikeProps;
-  /**
-   * Default asset for avatar images.
-   */
-  avatarDefaultAsset?: AvatarGroupProps['avatarData']['avatarDefaultAsset'];
-  /**
-   * Avatar size override. Will default to `md` at mobile and `lg` at larger screen sizes.
-   */
-  avatarSizeVariant?: AvatarGroupProps['sizeVariant'];
+	 * ImageBox props override.
+	 */
+	imageBoxProps?: Partial<ImageBoxProps>;
+	/**
+	 * Overrides for the share button.
+	 */
+	shareButtonProps?: ShareButtonProps;
+	/**
+	 * An array of related posts.
+	 */
+	relatedBlogProps?: YouMayAlsoLikeProps;
+	/**
+	 * Default asset for avatar images.
+	 */
+	avatarDefaultAsset?: AvatarGroupProps['avatarData']['avatarDefaultAsset'];
+	/**
+	 * Avatar size override. Will default to `md` at mobile and `lg` at larger screen sizes.
+	 */
+	avatarSizeVariant?: AvatarGroupProps['sizeVariant'];
 	/**
 	 * Overrides for the date format in the avatar subtitle.
 	 */
@@ -49,68 +51,73 @@ export type BlogPostProps = {
  * The blog post content.
  */
 const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
-  function BlogPost({ data,
-    imageBoxProps,
-    shareButtonProps,
-    avatarDefaultAsset,
-    avatarSizeVariant,
-    relatedBlogProps,
-    avatarDateLocale,
-    children,
-    className = '',
-    ...otherProps
-  }, ref) {
-    const classes = getClasses({
-      classes: ['blog-post', ...className.trim().split(' ')],
-      cssModules: [styles],
-    });
+	function BlogPost(
+		{
+			data,
+			imageBoxProps,
+			shareButtonProps,
+			avatarDefaultAsset,
+			avatarSizeVariant,
+			relatedBlogProps,
+			avatarDateLocale,
+			children,
+			className = '',
+			...otherProps
+		},
+		ref,
+	) {
+		const classes = getClasses({
+			classes: ['blog-post', ...className.trim().split(' ')],
+			cssModules: [styles],
+		});
 
-    const clientRef = useRef<HTMLDivElement>(null);
-    const instanceRef = (ref ||
-      clientRef) as React.RefObject<HTMLDivElement>;
-    const clientBounds = useBoundingClientRect(instanceRef);
-    const [shareText, setShareText] = useState<string | undefined>(shareButtonProps?.buttonText);
-    const [avatarSize, setAvatarSize] = useState<BlogPostProps['avatarSizeVariant']>('md');
+		const clientRef = useRef<HTMLDivElement>(null);
+		const instanceRef = (ref ||
+			clientRef) as React.RefObject<HTMLDivElement>;
+		const clientBounds = useBoundingClientRect(instanceRef);
+		const [shareText, setShareText] = useState<string | undefined>(
+			shareButtonProps?.buttonText,
+		);
+		const [avatarSize, setAvatarSize] =
+			useState<BlogPostProps['avatarSizeVariant']>('md');
 
-    useEffect(() => {
-      if (clientBounds && clientBounds?.width > 600) {
-        setAvatarSize('lg');
-        setShareText('Share');
-      } else {
-        setAvatarSize('md');
-        setShareText(undefined);
-      }
-    }, [clientBounds]);
+		useEffect(() => {
+			if (clientBounds && clientBounds?.width > 600) {
+				setAvatarSize('lg');
+				setShareText('Share');
+			} else {
+				setAvatarSize('md');
+				setShareText(undefined);
+			}
+		}, [clientBounds]);
 
-    let imageBoxImage;
-    if (imageBoxProps?.image) {
-      imageBoxImage = imageBoxProps?.image;
-    } else if (data.image) {
-      imageBoxImage = data.image;
-    }
+		let imageBoxImage;
+		if (imageBoxProps?.image) {
+			imageBoxImage = imageBoxProps?.image;
+		} else if (data.image) {
+			imageBoxImage = data.image;
+		}
 
-    let avatarSubtitle;
-    if (data.updated) {
-      let localeString;
-      if (avatarDateLocale?.locales !== undefined) {
-        localeString = avatarDateLocale?.locales;
-      } else {
-        localeString = window.navigator?.language || 'en-US';
-      };
-      let localeOptions;
-      if (avatarDateLocale?.options !== undefined) {
-        localeOptions = avatarDateLocale?.options;
-      } else {
-        localeOptions = {
-          dateStyle: 'medium',
-        } as Intl.DateTimeFormatOptions;
-      }
+		let avatarSubtitle;
+		if (data.updated) {
+			let localeString;
+			if (avatarDateLocale?.locales !== undefined) {
+				localeString = avatarDateLocale?.locales;
+			} else {
+				localeString = window.navigator?.language || 'en-US';
+			}
+			let localeOptions;
+			if (avatarDateLocale?.options !== undefined) {
+				localeOptions = avatarDateLocale?.options;
+			} else {
+				localeOptions = {
+					dateStyle: 'medium',
+				} as Intl.DateTimeFormatOptions;
+			}
 			avatarSubtitle = `${new Date(
 				data.updated,
-			).toLocaleDateString(
-				localeString, localeOptions
-			)}`;
-    };
+			).toLocaleDateString(localeString, localeOptions)}`;
+		}
 
 		return (
 			<ErrorBoundary name='BlogPost'>
@@ -127,7 +134,9 @@ const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
 
 						<div className={styles['header-info']}>
 							<AvatarGroup
-								sizeVariant={avatarSizeVariant ?? avatarSize}
+								sizeVariant={
+									avatarSizeVariant ?? avatarSize
+								}
 								link={
 									data.author?.url
 										? {
@@ -233,6 +242,7 @@ const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
 				</div>
 			</ErrorBoundary>
 		);
-});
+	},
+);
 
 export default BlogPost;

@@ -52,8 +52,9 @@
 
 @container (min-width: 62.5em) {
 	:where(.image-box.contained-width .image-box-inner) {
-		max-inline-size: var(--max-inline-size-override,
-				var(--width-media)
+		max-inline-size: var(
+			--max-inline-size-override,
+			var(--width-media)
 		);
 		padding-inline: var(--padding-inline-override, 0);
 	}

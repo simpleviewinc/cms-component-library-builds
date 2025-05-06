@@ -8,11 +8,11 @@ import { Text } from '../Text';
 import ImageBoxGrid from '../ImageBoxGrid';
 
 export default {
-  title: 'Modules / Blog Post',
-  component: BlogPost,
-  parameters: {
-    layout: 'fullwidth'
-  }
+	title: 'Modules / Blog Post',
+	component: BlogPost,
+	parameters: {
+		layout: 'fullwidth',
+	},
 } as Meta<typeof BlogPost>;
 
 const defaultAvatarSVG = (
@@ -136,10 +136,8 @@ const testYmalData = [
 	},
 ];
 
-const Template: StoryFn<typeof BlogPost> = (
-  args: BlogPostProps,
-) => {
-  return <BlogPost {...args} />;
+const Template: StoryFn<typeof BlogPost> = (args: BlogPostProps) => {
+	return <BlogPost {...args} />;
 };
 
 export const Default = Template.bind({});
@@ -154,7 +152,7 @@ Default.args = {
 			{ data: testYmalData[2], heading: 4, dataType: 'blog' },
 			{ data: testYmalData[3], heading: 4, dataType: 'blog' },
 		],
-    maxResults: 4,
+		maxResults: 4,
 		listingsCategoryMap,
 	},
 };
