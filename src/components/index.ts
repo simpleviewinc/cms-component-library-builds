@@ -227,6 +227,9 @@ export * from './OfferDateValid';
 export { default as OverflowNavbar } from './OverflowNavbar';
 export * from './OverflowNavbar';
 
+export { default as PageBlogIndex } from './PageBlogIndex';
+export * from './PageBlogIndex';
+
 export * from './Panel';
 
 export { default as PaginatedSlides } from './PaginatedSlides';

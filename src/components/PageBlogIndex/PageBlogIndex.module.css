@@ -1,0 +1,39 @@
+:where(.page-blog-index) {
+	margin-block-end: 2.5rem;
+}
+
+:where(.page-blog-index .posts) {
+	--paginated-slides-slides-gap: 1rem;
+	--paginated-slides-pagination-gap: 1.75rem;
+	margin-inline: auto;
+	container-type: var(
+		--blog-index-container-type-override,
+		inline-size
+	);
+	container-name: var(
+		--blog-index-container-name-override,
+		blog-index
+	);
+	padding-inline: var(
+		--blog-index-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--blog-index-max-width-override,
+		var(--width-text-with-margin)
+	);
+}
+
+@media (min-width: 37.5em) {
+	:where(.page-blog-index .nav) {
+		background-color: var(--gray-25);
+		margin-block-end: 2.5rem;
+		border-bottom: 1px solid var(--gray-200);
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(.page-blog-index .posts) {
+		--paginated-slides-slides-gap: 1.75rem;
+	}
+}
