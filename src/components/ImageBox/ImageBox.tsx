@@ -30,6 +30,10 @@ export type ImageBoxProps = {
 	 * Tuple to set the aspect ratio, `[width, height]`
 	 */
 	aspectRatio?: [number, number];
+	/**
+	 * Remove the default max width and inline padding
+	 */
+	fullwidth?: boolean;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLElement>;
 
@@ -44,13 +48,18 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 			hidePhotoCredit = false,
 			hidePhotoCreditIcon = false,
 			aspectRatio = [3, 2],
+			fullwidth,
 			className = '',
 			...otherProps
 		},
 		ref,
 	) {
 		const classes = getClasses({
-			classes: ['image-box', ...className.trim().split(' ')],
+			classes: [
+				'image-box',
+				fullwidth ? 'full-width' : 'contained-width',
+				...className.trim().split(' '),
+			],
 			cssModules: [styles],
 		});
 		const aspect = aspectRatio[0] / aspectRatio[1];
