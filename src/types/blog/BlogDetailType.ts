@@ -10,7 +10,12 @@ export type BlogAuthorType = {
   _name_sort?: string;
   updated?: string;
   image?: WidgetImageType;
-  _totalPosts?: 1
+  url?: string;
+  title?: string;
+  slug?: string;
+  commentsUrl?: string;
+  totalPosts?: number;
+  _totalPosts?: number;
 };
 
 export type BlogCategoryTagType = {

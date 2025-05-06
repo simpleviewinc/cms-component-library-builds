@@ -71,8 +71,8 @@ type WidgetImageType = {
 	private?: boolean;
 	deleted?: boolean;
 	created?: string;
-	id: string;
-	type: 'image' | 'video';
+	id?: string;
+	type?: 'image' | 'video' | 'upload';
 	resource?: {
 		raw: {
 			resource_type?: 'image' | 'video';

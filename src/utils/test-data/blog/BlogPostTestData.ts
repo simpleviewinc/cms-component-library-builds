@@ -1,6 +1,6 @@
 import { BlogDetailType } from "../../../types/blog/BlogDetailType";
 
-const blogDetailTestData: BlogDetailType = {
+const blogDetailTestData: BlogDetailType[] = [{
   _id: "61008a6439620237f529392a",
   author_id: "6100894339620237f5293925",
   title: '10 Great Day Hikes Near Tucson',
@@ -64,14 +64,15 @@ const blogDetailTestData: BlogDetailType = {
   active: true,
   author: {
     _id: "6100894339620237f5293925",
-    name: 'Jeff Goldblum PFA',
+    name: 'Jeff Goldblum',
     image_id: "6100890139620237f5293923",
-    description: '<p>Andrea is a citizen of the world. She has lived in multiple cities, states, and countries, and currently calls Tucson, Arizona home. She loves adventures and explorations and keeps her hiking boots in the back of the car, just in case an opportunity to get outdoors should present itself.</p>',
+    description: '<p>Jeff is a citizen of the world. He has lived in multiple cities, states, and countries, and currently calls Tucson, Arizona home.</p>',
     created: "2021-07-27T22:31:31.596Z",
     blog: 'leisure_blog',
-    _name_sort: 'Jeff Goldblum pfa',
+    _name_sort: 'jeff goldblum',
     updated: "2022-11-09T15:02:26.929Z",
-    image: {
+    image:
+    {
     	_id: '66c7bc928cb511085342b5ba',
       original_public_id:
         'clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e',
@@ -80,7 +81,7 @@ const blogDetailTestData: BlogDetailType = {
       notes: 'Some internal notes',
       resource_raw: {
         asset_id: '8b02bb300226706af30432d1e02f7a10',
-        public_id: 'clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e',
+        public_id: 'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
         version: 1724365963,
         version_id: 'e00439940c8d866a359d273ef33c38d7',
         signature: '4be0eb28bd134f2c953614b17f774b684997d48d',
@@ -94,9 +95,9 @@ const blogDetailTestData: BlogDetailType = {
         type: 'upload',
         etag: '7f1483ebad855d216c5a04162f5c07fe',
         placeholder: false,
-        url: 'http://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e.jpg',
+        url: 'http://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
         secure_url:
-          'https://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e.jpg',
+          'https://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
         folder: 'clients/starter',
         access_mode: 'public',
         exif: {
@@ -130,7 +131,7 @@ const blogDetailTestData: BlogDetailType = {
       },
       categories_ids: ['66c7bf4f8cb511085342b5c6'],
       tags_ids: ['66c7bf548cb511085342b5c8'],
-      alt_text_raw: 'Gold Jeffblum',
+      alt_text_raw: 'Jeff Goldblum',
       credits: 'Test Credits',
       administrator_notes: 'Some notes from an administrator',
       use_information: 'Use information for use information porpoises',
@@ -162,7 +163,11 @@ const blogDetailTestData: BlogDetailType = {
       inAssetRequest: false,
       alt_text: 'Gold Jeffblum',
       expired: false,
-      },
+    },
+    url: "/blog/author/jeff-goldblum/6100894339620237f5293925/",
+    title: 'Jeff Goldblum',
+    slug: 'jeff-goldblum',
+    totalPosts: 1,
     _totalPosts: 1
   },
   categories: [
@@ -187,12 +192,12 @@ const blogDetailTestData: BlogDetailType = {
   ],
   image: {
     _id: "61008a1139620237f5293928",
-    original_public_id: 'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2          a2f861da99',
+    original_public_id: 'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99',
     title: 'Mt. Lemmon',
     created: "2021-07-27T22:34:57.519Z",
     resource_raw: {
       asset_id: '2fd7b8f6355b0d1b4c0818dc80b779df',
-      public_id: 'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861d          a99',
+      public_id: 'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99',
       version: 1627425204,
       version_id: '7412a4b6934d2d6bb612a02fbafefaa6',
       signature: 'cf3959c5ec7a532c7e467c6dc38e8da850467b6e',
@@ -206,17 +211,17 @@ const blogDetailTestData: BlogDetailType = {
       type: 'upload',
       etag: '5f9781bab4ad489855f0a4bd2fc149e1',
       placeholder: false,
-      url: 'http://res.cloudinary.com/simpleview/image/upload/v1627425204/client          s/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
-      secure_url: 'https://res.cloudinary.com/simpleview/image/upload/v162742520          4/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+      url: 'http://res.cloudinary.com/simpleview/image/upload/v1627425204/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+      secure_url: 'https://res.cloudinary.com/simpleview/image/upload/v1627425204/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
       access_mode: 'public',
       original_filename: 'file',
       api_key: '756897581616859'
     },
     categories_ids: ["5f513f2f65fe57291662b2c6", "5ea88faa5c34192cb9e779b3"],
     tags_ids: ["5ea0a6e75c34192cb9e776d7"],
-    alt_text_raw: 'A hillside covered with green ferns and the burnt trunks of s          everal trees. In the distance is a ridge of mountains. In the foreground is a la          rge boulder.',
+    alt_text_raw: 'A hillside covered with green ferns and the burnt trunks of several trees. In the distance is a ridge of mountains. In the foreground is a large boulder.',
     focal_point: { x: 489, y: 646 },
-    credits: 'Jeff Goldblum',
+    credits: 'Andrea Carmichael',
     loc: { type: 'Point', coordinates: [-122.462908, 48.788701] },
     content_owner: 'default',
     custom_show_credits: false,
@@ -291,7 +296,6 @@ const blogDetailTestData: BlogDetailType = {
     '\t<div class="inner" data-gtm-vars="{ &quot;tClient_ga4&quot; : { &quot;interactionSource&quot; : &quot;widget&quot;, &quot;itemName&quot; : &quot;Saguaro%20Vista%20Trail%20at%20Sweetwater%20Preserve&quot; } }">\r\n' +
     '\t\t<div class="slide-top">\r\n' +
     '\t\t\t<div class="img-cont">\r\n' +
-    '\t\t\t\t<a data-asset href="/trail/saguaro-vista-trail-at-sweetwater-preserve/6282824323182d7fc5b9241f/" target="_self" data-gtm-click data-gtm-vars="{ &quot;tClient_ga4&quot; : { &quot;linkObject&quot; : &quot;Image&quot;, &quot;interactionUrl&quot; : &quot;%2Ftrail%2Fsaguaro-vista-trail-at-sweetwater-preserve%2F6282824323182d7fc5b9241f%2F&quot; } }">\r\n' +
     '\t\t\t\t\t\r\n' +
     '\r\n' +
     '\r\n' +
@@ -325,7 +329,6 @@ const blogDetailTestData: BlogDetailType = {
     '    \r\n' +
     '</picture>\r\n' +
     '\r\n' +
-    '\t\t\t\t</a>\r\n' +
     '\t\t\t\t\r\n' +
     '\t\t\t</div>\r\n' +
     '\t\t</div>\r\n' +
@@ -394,6 +397,6 @@ const blogDetailTestData: BlogDetailType = {
       valid: 'Valid'
     }
   }
-};
+}];
 
 export default blogDetailTestData;
