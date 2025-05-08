@@ -45,7 +45,7 @@
 /*----- image -----*/
 
 :where(.card .card-img-cont, .card .card-img-cont :global(.image)) {
-	aspect-ratio: var(--image-aspect-ratio);
+	aspect-ratio: var(--image-aspect-ratio-override, var(--image-aspect-ratio));
 }
 
 :where(.card .card-img-cont) {
@@ -277,7 +277,7 @@
 
 @container (min-width: 18.4375em) {
 	:where(.card) {
-		--image-aspect-ratio: 295 / 196;
+		--image-aspect-ratio: var(--card-image-aspect-ratio, 295 / 196);
 	}
 
 	:where(.card:not(.card-nav) .card-title) {
