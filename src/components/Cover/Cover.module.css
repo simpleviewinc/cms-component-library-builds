@@ -179,15 +179,15 @@
 	z-index: var(--layer-4);
 	font-size: var(
 		--cover-title-font-size-override,
-		var(--font-size-textMd)
+		var(--font-size-text-md)
 	);
 	line-height: var(
 		--cover-title-line-height-override,
-		var(--font-lineheight-textMd)
+		var(--font-lineheight-text-md)
 	);
 	letter-spacing: var(
 		--cover-title-letter-spacing-override,
-		var(--font-letterspacing-textMd)
+		var(--font-letterspacing-text-md)
 	);
 	text-shadow: var(--text-shadow-md);
 }
