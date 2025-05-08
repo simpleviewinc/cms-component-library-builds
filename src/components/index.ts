@@ -229,6 +229,9 @@ export * from './OverflowNavbar';
 
 export * from './Panel';
 
+export { default as Page404 } from './Page404';
+export * from './Page404';
+
 export { default as PaginatedSlides } from './PaginatedSlides';
 export * from './PaginatedSlides';
 
