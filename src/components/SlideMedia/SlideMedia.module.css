@@ -1,5 +1,8 @@
 :where(.img-cont) {
-	--slide-media-image-height: var(--slide-media-image-height-override, 100%);
+	--slide-media-image-height: var(
+		--slide-media-image-height-override,
+		100%
+	);
 	display: grid;
 	grid-template-columns: 1fr;
 	grid-template-rows: 1fr;

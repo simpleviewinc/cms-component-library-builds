@@ -1,14 +1,14 @@
 :where(.column-list.card .column-list-wrapper :global(.card)) {
-  max-width: var(--column-list-card-width-override, 345px);
+	max-width: var(--column-list-card-width-override, 345px);
 }
 
-@container( max-width: 37.4999em) {
-  :where(.column-list.card :global(.card .img-cont)) {
-    --slide-media-image-height-override: 170px;
-    aspect-ratio: unset;
-  }
-  
-  :where(.column-list.card :global(.card)) {
-    --image-aspect-ratio-override: unset;
-  }
+@container ( max-width: 37.4999em) {
+	:where(.column-list.card :global(.card .img-cont)) {
+		--slide-media-image-height-override: 170px;
+		aspect-ratio: unset;
+	}
+
+	:where(.column-list.card :global(.card)) {
+		--image-aspect-ratio-override: unset;
+	}
 }

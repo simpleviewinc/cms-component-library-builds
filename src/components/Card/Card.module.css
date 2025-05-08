@@ -45,7 +45,10 @@
 /*----- image -----*/
 
 :where(.card .card-img-cont, .card .card-img-cont :global(.image)) {
-	aspect-ratio: var(--image-aspect-ratio-override, var(--image-aspect-ratio));
+	aspect-ratio: var(
+		--image-aspect-ratio-override,
+		var(--image-aspect-ratio)
+	);
 }
 
 :where(.card .card-img-cont) {
