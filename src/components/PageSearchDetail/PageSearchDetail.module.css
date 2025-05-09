@@ -2,6 +2,20 @@
 	margin-block: 2.5rem;
 }
 
+:where(.page-search-detail .title) {
+	color: var(--gray-900);
+	margin-inline: auto;
+	margin-block-end: 1rem;
+	padding-inline: var(
+		--search-detail-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--search-detail-max-width-override,
+		var(--width-text-with-margin)
+	);
+}
+
 :where(.page-search-detail .filter-bar) {
 	margin-block-end: 2.5rem;
 }
@@ -29,6 +43,13 @@
 }
 
 @media (min-width: 37.5em) {
+	:where(.page-search-detail .title) {
+		margin-block-end: 1.25rem;
+		font-size: var(--font-size-display-md);
+		line-height: var(--font-lineheight-display-md);
+		letter-spacing: var(--font-letterspace-display-md);
+	}
+
 	:where(.page-search-detail) {
 		margin-block: 3.75rem;
 	}

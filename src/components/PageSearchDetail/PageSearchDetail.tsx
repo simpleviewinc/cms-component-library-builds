@@ -12,8 +12,13 @@ import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
 import styles from './PageSearchDetail.module.css';
+import { Text } from '../Text';
 
 export type PageSearchDetailProps = {
+	/**
+	 * Sets the title of the page
+	 */
+	title?: string;
 	/**
 	 * Settings for the Search Filter Bar
 	 */
@@ -43,6 +48,7 @@ const PageSearchDetail = forwardRef<
 	PageSearchDetailProps
 >(function PageSearchDetail(
 	{
+		title = 'Search Results',
 		filterBarProps,
 		paginationProps,
 		slides,
@@ -63,6 +69,14 @@ const PageSearchDetail = forwardRef<
 				className={classes}
 				{...otherProps}
 			>
+				<Text
+					className={`title ${styles.title}`}
+					as='h1'
+					variant='displaySm'
+					weight='semibold'
+				>
+					{title}
+				</Text>
 				{!!filterBarProps && (
 					<div
 						className={`filter-bar ${styles['filter-bar']}`}
