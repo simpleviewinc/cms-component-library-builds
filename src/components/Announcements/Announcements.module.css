@@ -1,0 +1,134 @@
+:where(.announcements) {
+  position: relative;
+  padding: var(--announcements-padding-override, 44px 24px 24px);
+  background-color: var(--announcements-bg-color-override, var(--announcements-bg-color, var(--brand-600)));
+  max-height: var(--announcements-max-height-override, 800px);
+  transition: var(--announcements-close-transition-override, max-height 0.5s ease, padding-block 0.5s ease);
+  overflow: hidden;
+  color: var(--announcements-color-override, var(--base-white));
+}
+
+:where(.announcements.transition) {
+  max-height: 0;
+  padding-block: 0;
+}
+
+:where(.announcements.hidden) {
+  display: none;
+}
+
+:where(.announcements .close-button) {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  background-color: transparent;
+  display: flex;
+  padding: 0;
+}
+
+:where(.announcements .body) {
+  max-width: var(--announcements-content-max-width-override, 880px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+:where(.announcements .title) {
+  color: var(--announcements-color-override, var(--base-white));
+  grid-row: 1;
+  font-size: var(--announcemnents-title-font-size-override, var(--font-size-display-xs));
+  line-height: var(--announcemnents-title-line-height-override, var(--font-lineheight-display-xs));
+  letter-spacing: var(--announcemnents-title-letter-spacing-override, var(--font-letterspacing-display-xs));
+  font-weight: var(--announcemnents-title-font-weight-override, var(--font-weight-semibold));
+}
+
+:where(.announcements .announcement-img-cont) {
+  grid-row: 2;
+  max-height: var(--announcements-image-max-height-override, 169px);
+  border-radius: var(--announcements-image-border-radius-override, 8px);
+  overflow: hidden;
+}
+
+:where(.announcements .announcement-img-cont img) {
+  max-height: var(--announcements-image-max-height-override, 169px);
+}
+
+:where(.announcements .content) {
+  grid-row: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+:where(.announcements .content .description) {
+  color: var(--announcements-color-override, var(--base-white));
+  font-size: var(--announcemnents-description-font-size-override, var(--font-size-body-sm));
+  line-height: var(--announcemnents-description-line-height-override, var(--font-lineheight-body-sm));
+  letter-spacing: var(--announcemnents-description-letter-spacing-override, var(--font-letterspacing-body-sm));
+  font-weight: var(--announcemnents-description-font-weight-override, var(--font-weight-regular));
+}
+
+:where(.announcements .content .read-more) {
+  width: fit-content;
+}
+
+@media (min-width: 37.5em) {
+  :where(.announcements) {
+    padding: var(--announcements-padding-override, 20px 40px);
+  }
+
+  :where(.announcements .close-button) {
+    right: 14px;
+    top: 14px;
+  }
+  
+  :where(.announcements .body) {
+    column-gap: 20px;
+    row-gap: 0;
+    grid-template-columns: auto;
+    grid-template-rows: auto 1fr;
+  }
+
+  :where(.announcements .title) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  :where(.announcements .announcement-img-cont) {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  :where(.announcements .content) {
+    grid-column: 2;
+    grid-row: 2;
+    gap: 12px;
+  }
+
+  :where(.announcements .announcement-img-cont) {
+    max-height: var(--announcements-image-max-height-override, 130px);
+    max-width: 200px;
+  }
+
+  :where(.announcements .announcement-img-cont img) {
+    max-height: var(--announcements-image-max-height-override, 130px);
+  }
+}
+
+@media (min-width: 62.5em) {
+  :where(.announcements) {
+    padding: var(--announcements-padding-override, 20px 60px);
+  }
+
+  :where(.announcements .close-button) {
+    right: 22px;
+    top: 22px;
+  }
+  
+  :where(.announcements .content .description) {
+    font-size: var(--announcemnents-description-font-size-override, var(--font-size-body-md));
+    line-height: var(--announcemnents-description-line-height-override, var(--font-lineheight-body-md));
+    letter-spacing: var(--announcemnents-description-letter-spacing-override, var(--font-letterspacing-body-md));
+  }
+}
