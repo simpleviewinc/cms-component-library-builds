@@ -1,131 +1,216 @@
 :where(.announcements) {
-  position: relative;
-  padding: var(--announcements-padding-override, 44px 24px 24px);
-  background-color: var(--announcements-bg-color-override, var(--announcements-bg-color, var(--brand-600)));
-  max-height: var(--announcements-max-height-override, 800px);
-  transition: var(--announcements-close-transition-override, max-height 0.5s ease, padding-block 0.5s ease);
-  overflow: hidden;
-  color: var(--announcements-color-override, var(--base-white));
+	position: relative;
+	padding: var(--announcements-padding-override, 44px 24px 24px);
+	background-color: var(
+		--announcements-bg-color-override,
+		var(--announcements-bg-color, var(--brand-600))
+	);
+	max-height: var(--announcements-max-height-override, 800px);
+	transition: var(
+		--announcements-close-transition-override,
+		max-height 0.5s ease,
+		padding-block 0.5s ease
+	);
+	overflow: hidden;
+	color: var(--announcements-color-override, var(--base-white));
 }
 
 :where(.announcements.transition) {
-  max-height: 0;
-  padding-block: 0;
+	max-height: 0;
+	padding-block: 0;
 }
 
 :where(.announcements.hidden) {
-  display: none;
+	display: none;
 }
 
 :where(.announcements .close-button) {
-  position: var(--announcements-close-button-position-override, absolute);
-  right: var(--announcements-close-button-right-override, 12px);
-  top: var(--announcements-close-button-top-override, 12px);
-  background-color: var(--announcements-close-button-bg-color-override, transparent);
-  display: var(--announcements-close-button-display-override, flex);
-  padding: var(--announcements-close-button-padding-override, 0);
+	position: var(
+		--announcements-close-button-position-override,
+		absolute
+	);
+	right: var(--announcements-close-button-right-override, 12px);
+	top: var(--announcements-close-button-top-override, 12px);
+	background-color: var(
+		--announcements-close-button-bg-color-override,
+		transparent
+	);
+	display: var(--announcements-close-button-display-override, flex);
+	padding: var(--announcements-close-button-padding-override, 0);
 }
 
 :where(.announcements .body) {
-  max-width: var(--announcements-body-content-max-width-override, 880px);
-  margin: var(--announcements-body-content-margin-override, 0 auto);
-  display: var(--announcements-body-content-display-override, grid);
-  grid-template-columns: var(--announcements-body-content-grid-template-columns-override, 1fr);
-  gap: var(--announcements-body-content-gap-override, 10px);
+	max-width: var(
+		--announcements-body-content-max-width-override,
+		880px
+	);
+	margin: var(--announcements-body-content-margin-override, 0 auto);
+	display: var(--announcements-body-content-display-override, grid);
+	grid-template-columns: var(
+		--announcements-body-content-grid-template-columns-override,
+		1fr
+	);
+	gap: var(--announcements-body-content-gap-override, 10px);
 }
 
 :where(.announcements .title) {
-  color: var(--announcements-title-color-override, var(--announcements-color-override, var(--base-white)));
-  grid-row: var(--announcements-title-grid-row-override, 1);
-  font-size: var(--announcements-title-font-size-override, var(--font-size-display-xs));
-  line-height: var(--announcements-title-line-height-override, var(--font-lineheight-display-xs));
-  letter-spacing: var(--announcements-title-letter-spacing-override, var(--font-letterspacing-display-xs));
-  font-weight: var(--announcements-title-font-weight-override, var(--font-weight-semibold));
+	color: var(
+		--announcements-title-color-override,
+		var(--announcements-color-override, var(--base-white))
+	);
+	grid-row: var(--announcements-title-grid-row-override, 1);
+	font-size: var(
+		--announcements-title-font-size-override,
+		var(--font-size-display-xs)
+	);
+	line-height: var(
+		--announcements-title-line-height-override,
+		var(--font-lineheight-display-xs)
+	);
+	letter-spacing: var(
+		--announcements-title-letter-spacing-override,
+		var(--font-letterspacing-display-xs)
+	);
+	font-weight: var(
+		--announcements-title-font-weight-override,
+		var(--font-weight-semibold)
+	);
 }
 
 :where(.announcements .announcement-img-cont) {
-  grid-row: var(--announcements-image-grid-row-override, 2);
-  max-height: var(--announcements-image-max-height-override, 169px);
-  border-radius: var(--announcements-image-border-radius-override, 8px);
-  overflow: hidden;
+	grid-row: var(--announcements-image-grid-row-override, 2);
+	max-height: var(--announcements-image-max-height-override, 169px);
+	border-radius: var(
+		--announcements-image-border-radius-override,
+		8px
+	);
+	overflow: hidden;
 }
 
 :where(.announcements .announcement-img-cont img) {
-  max-height: var(--announcements-image-max-height-override, 169px);
+	max-height: var(--announcements-image-max-height-override, 169px);
 }
 
 :where(.announcements .content) {
-  grid-row: var(--announcements-content-grid-row-override, 3);
-  display: var(--announcements-content-display-override, flex);
-  flex-direction: var(--announcements-content-flex-direction-override, column);
-  gap: var(--announcements-content-gap-override, 10px);
+	grid-row: var(--announcements-content-grid-row-override, 3);
+	display: var(--announcements-content-display-override, flex);
+	flex-direction: var(
+		--announcements-content-flex-direction-override,
+		column
+	);
+	gap: var(--announcements-content-gap-override, 10px);
 }
 
 :where(.announcements .content .description) {
-  color: var(--announcements-color-override, var(--base-white));
-  font-size: var(--announcements-description-font-size-override, var(--font-size-body-sm));
-  line-height: var(--announcements-description-line-height-override, var(--font-lineheight-body-sm));
-  letter-spacing: var(--announcements-description-letter-spacing-override, var(--font-letterspacing-body-sm));
-  font-weight: var(--announcements-description-font-weight-override, var(--font-weight-regular));
+	color: var(--announcements-color-override, var(--base-white));
+	font-size: var(
+		--announcements-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	line-height: var(
+		--announcements-description-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	letter-spacing: var(
+		--announcements-description-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	font-weight: var(
+		--announcements-description-font-weight-override,
+		var(--font-weight-regular)
+	);
 }
 
 :where(.announcements .content .read-more) {
-  width: var(--announcements-read-more-button-width-override, fit-content);
+	width: var(
+		--announcements-read-more-button-width-override,
+		fit-content
+	);
 }
 
 @media (min-width: 37.5em) {
-  :where(.announcements) {
-    padding: var(--announcements-padding-override, 20px 40px);
-  }
+	:where(.announcements) {
+		padding: var(--announcements-padding-override, 20px 40px);
+	}
 
-  :where(.announcements .close-button) {
-    right: var(--announcements-close-button-right-override, 14px);
-    top: var(--announcements-close-button-top-override, 14px);
-  }
-  
-  :where(.announcements .body) {
-    column-gap: var(--announcements-body-content-column-gap-override, 20px);
-    row-gap: var(--announcements-body-content-row-gap-override, 0);
-    grid-template-columns: var(--announcements-body-content-grid-template-columns-override, auto);
-    grid-template-rows: var(--announcements-body-content-grid-template-rows-override, auto 1fr);
-  }
+	:where(.announcements .close-button) {
+		right: var(--announcements-close-button-right-override, 14px);
+		top: var(--announcements-close-button-top-override, 14px);
+	}
 
-  :where(.announcements .title) {
-    grid-column: var(--announcements-title-grid-column-override, 2);
-    grid-row: var(--announcements-title-grid-row-override, 1);
-  }
+	:where(.announcements .body) {
+		column-gap: var(
+			--announcements-body-content-column-gap-override,
+			20px
+		);
+		row-gap: var(--announcements-body-content-row-gap-override, 0);
+		grid-template-columns: var(
+			--announcements-body-content-grid-template-columns-override,
+			auto
+		);
+		grid-template-rows: var(
+			--announcements-body-content-grid-template-rows-override,
+			auto 1fr
+		);
+	}
 
-  :where(.announcements .content) {
-    grid-column: var(--announcements-content-grid-column-override, 2);
-    grid-row: var(--announcements-content-grid-row-override, 2);
-    gap: var(--announcements-content-gap-override, 12px);
-  }
+	:where(.announcements .title) {
+		grid-column: var(--announcements-title-grid-column-override, 2);
+		grid-row: var(--announcements-title-grid-row-override, 1);
+	}
 
-  :where(.announcements .announcement-img-cont) {
-    grid-column: var(--announcements-image-grid-column-override, 1);
-    grid-row: var(--announcements-image-grid-row-override, 1 / span 2);
-    max-height: var(--announcements-image-max-height-override, 130px);
-    max-width: var(--announcements-image-max-width-override, 200px);
-  }
+	:where(.announcements .content) {
+		grid-column: var(
+			--announcements-content-grid-column-override,
+			2
+		);
+		grid-row: var(--announcements-content-grid-row-override, 2);
+		gap: var(--announcements-content-gap-override, 12px);
+	}
 
-  :where(.announcements .announcement-img-cont img) {
-    max-height: var(--announcements-image-max-height-override, 130px);
-  }
+	:where(.announcements .announcement-img-cont) {
+		grid-column: var(--announcements-image-grid-column-override, 1);
+		grid-row: var(
+			--announcements-image-grid-row-override,
+			1 / span 2
+		);
+		max-height: var(
+			--announcements-image-max-height-override,
+			130px
+		);
+		max-width: var(--announcements-image-max-width-override, 200px);
+	}
+
+	:where(.announcements .announcement-img-cont img) {
+		max-height: var(
+			--announcements-image-max-height-override,
+			130px
+		);
+	}
 }
 
 @media (min-width: 62.5em) {
-  :where(.announcements) {
-    padding: var(--announcements-padding-override, 20px 60px);
-  }
+	:where(.announcements) {
+		padding: var(--announcements-padding-override, 20px 60px);
+	}
 
-  :where(.announcements .close-button) {
-    right: var(--announcements-close-button-right-override, 22px);
-    top: var(--announcements-close-button-top-override, 22px);
-  }
-  
-  :where(.announcements .content .description) {
-    font-size: var(--announcements-description-font-size-override, var(--font-size-body-md));
-    line-height: var(--announcements-description-line-height-override, var(--font-lineheight-body-md));
-    letter-spacing: var(--announcements-description-letter-spacing-override, var(--font-letterspacing-body-md));
-  }
+	:where(.announcements .close-button) {
+		right: var(--announcements-close-button-right-override, 22px);
+		top: var(--announcements-close-button-top-override, 22px);
+	}
+
+	:where(.announcements .content .description) {
+		font-size: var(
+			--announcements-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--announcements-description-line-height-override,
+			var(--font-lineheight-body-md)
+		);
+		letter-spacing: var(
+			--announcements-description-letter-spacing-override,
+			var(--font-letterspacing-body-md)
+		);
+	}
 }

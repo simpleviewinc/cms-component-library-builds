@@ -57,15 +57,27 @@ export type AnnouncementsProps = {
  * - `--announcements-image-border-radius-override`: Overrides for the Announcements image border radius.
  */
 const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
-  function Announcements({ slide, heading = 3, readMoreButtonProps, hideImage = false, hideLink = false, closeButtonContent, className = '', style, ...otherProps }, ref) {
-
+	function Announcements(
+		{
+			slide,
+			heading = 3,
+			readMoreButtonProps,
+			hideImage = false,
+			hideLink = false,
+			closeButtonContent,
+			className = '',
+			style,
+			...otherProps
+		},
+		ref,
+	) {
 		const { getCookie, setCookie } = useCookies();
 		const cookieName = `announcements_${slide?._id}`;
 		const hasSeenAnnouncement = getCookie(cookieName);
 
-    const [isOpen, setIsOpen] = useState(true);
-    const [useTransition, setUseTransition] = useState<boolean>();
-    const classes = getClasses({
+		const [isOpen, setIsOpen] = useState(true);
+		const [useTransition, setUseTransition] = useState<boolean>();
+		const classes = getClasses({
 			classes: [
 				'announcements',
 				isOpen ? 'visible' : 'hidden',
@@ -100,7 +112,9 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 				process.env?.NODE_ENV !== 'production'
 			) {
 				// eslint-disable-next-line no-console
-				console.error('A slide must be provided to render the announcement.');
+				console.error(
+					'A slide must be provided to render the announcement.',
+				);
 			}
 			return <div />;
 		}
@@ -191,16 +205,17 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 						}}
 						onClick={handleCloseAnnouncement}
 					>
-						{closeButtonContent ??
-						<Icon
-							iconSize='lg'
-							name='xmark'
-						/>}
+						{closeButtonContent ?? (
+							<Icon
+								iconSize='lg'
+								name='xmark'
+							/>
+						)}
 					</button>
 				</div>
 			</ErrorBoundary>
 		);
-  },
+	},
 );
 
 export default Announcements;
