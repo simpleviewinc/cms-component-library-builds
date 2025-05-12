@@ -27,17 +27,40 @@ export type AnnouncementsProps = {
 	readMoreButtonProps?: Omit<LinkProps, 'to'> & {
 		label?: string | React.ReactElement;
 	};
+	/**
+	 * Toggles the visibility of the image.
+	 */
+	hideImage?: boolean;
+	/**
+	 * Toggles the visibility of the `Read More` button.
+	 */
+	hideLink?: boolean;
+	/**
+	 * Changes the content of the close button.
+	 */
+	closeButtonContent?: string | React.ReactElement;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
  * An announcement banner at the top of a page.
+ *
+ * The following CSS variables can be utilized to override default styles:
+ * - `--announcements-bg-color-override`: An override for the background color that can be set at slide level.
+ * - `--announcements-close-transition-override`: Overrides the transitions when Announcements closes.
+ * - `--announcements-padding-override`: Overrides the padding of the Announcements.
+ * - `--announcements-body-content-max-width-override`: Overrides the max-width of the Announcements content.
+ * - `--announcements-color-override`: Overrides the text color for the Announcements component.
+ * - `--announcements-title-font-size-override`, `--announcements-title-line-height-override`, `--announcements-title-letter-spacing-override`, `--announcements-title-font-weight-override`: Overrides for the Announcements title text.
+ * - `--announcements-description-font-size-override`, `--announcements-description-line-height-override`, `--announcements-description-letter-spacing-override`, `--announcements-description-font-weight-override`: Overrides for the Announcements description text.
+ * - `--announcements-image-max-width-override`, `--announcements-image-max-height-override`: Overrides for the Announcements image size.
+ * - `--announcements-image-border-radius-override`: Overrides for the Announcements image border radius.
  */
 const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
-  function Announcements({ slide, heading = 3, readMoreButtonProps, className = '', style, ...otherProps }, ref) {
+  function Announcements({ slide, heading = 3, readMoreButtonProps, hideImage = false, hideLink = false, closeButtonContent, className = '', style, ...otherProps }, ref) {
 
 		const { getCookie, setCookie } = useCookies();
-		const cookieName = `announcements_${slide._id}`;
+		const cookieName = `announcements_${slide?._id}`;
 		const hasSeenAnnouncement = getCookie(cookieName);
 
     const [isOpen, setIsOpen] = useState(true);
@@ -77,7 +100,7 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 				process.env?.NODE_ENV !== 'production'
 			) {
 				// eslint-disable-next-line no-console
-				console.error('A slide must be provided to render.');
+				console.error('A slide must be provided to render the announcement.');
 			}
 			return <div />;
 		}
@@ -97,37 +120,19 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 								? {
 										'--announcements-bg-color':
 											slide?.color,
-									}
+								  }
 								: {}),
 							...style,
 						} as React.CSSProperties
 					}
 					{...otherProps}
 				>
-					<button
-						className={styles['close-button']}
-						aria-label='Close announcement'
-						onKeyDown={(e) => {
-							if (
-								e.key === 'Enter' ||
-								e.key === 'Space' ||
-								e.code === 'Enter' ||
-								e.code === 'Space'
-							) {
-								handleCloseAnnouncement();
-							}
-						}}
-						onClick={handleCloseAnnouncement}
-					>
-						<Icon
-							iconSize='lg'
-							name='times'
-						/>
-					</button>
 					<div className={styles.body}>
-						{!!slide?.asset && (
+						{!hideImage && !!slide?.asset && (
 							<SlideMedia
-								className={styles['announcement-img-cont']}
+								className={
+									styles['announcement-img-cont']
+								}
 								asset={{
 									id: slide.asset._id,
 									defaultSource: {
@@ -150,20 +155,48 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 							<Text className={styles.description}>
 								{slide.description}
 							</Text>
-							{slide.link && (
+							{!hideLink && slide.link && (
 								<Link
 									{...readMoreButtonProps}
 									className={styles['read-more']}
 									to={slide.link}
-									variant={readMoreButtonProps?.variant || 'secondaryGray'}
-									size={readMoreButtonProps?.size || 'small'}
+									variant={
+										readMoreButtonProps?.variant ||
+										'secondaryGray'
+									}
+									size={
+										readMoreButtonProps?.size ||
+										'small'
+									}
 								>
 									{readMoreButtonProps?.label ||
+										slide?.ctaLabel ||
 										'Read More'}
 								</Link>
 							)}
 						</div>
 					</div>
+					<button
+						className={styles['close-button']}
+						aria-label='Close announcement'
+						onKeyDown={(e) => {
+							if (
+								e.key === 'Enter' ||
+								e.key === 'Space' ||
+								e.code === 'Enter' ||
+								e.code === 'Space'
+							) {
+								handleCloseAnnouncement();
+							}
+						}}
+						onClick={handleCloseAnnouncement}
+					>
+						{closeButtonContent ??
+						<Icon
+							iconSize='lg'
+							name='xmark'
+						/>}
+					</button>
 				</div>
 			</ErrorBoundary>
 		);

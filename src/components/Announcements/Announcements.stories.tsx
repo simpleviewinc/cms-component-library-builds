@@ -35,11 +35,11 @@ const Template: StoryFn<typeof Announcements> = (
         variant='bodyLg'
         style={{ marginBlock: '1rem', marginInline: 'var(--page-margin)' }}
       >
-        If the banner is not displaying, open devTools in your
+        If the announcement is not displaying, open devTools in your
         browser and go to the &quot;Applications&quot; tab and
         then to &quot;Cookies&quot;. Find the cookie named
-        &quot;cookie-banner-seen&quot; and delete it. Refresh
-        the page. You should now see the banner.
+        &quot;announcements_[id]&quot; and delete it. Refresh
+        the page. You should now see the announcement.
       </Text>
     </div>;
 };
@@ -299,13 +299,16 @@ const ComboNavTemplate: StoryFn<typeof Announcements> = (
 			/>
 			<Text
 				variant='bodyLg'
-				style={{ marginBottom: '1rem' }}
+				style={{
+					marginBlock: '1rem',
+					marginInline: 'var(--page-margin)',
+				}}
 			>
-				If the banner is not displaying, open devTools in your
-				browser and go to the &quot;Applications&quot; tab and
-				then to &quot;Cookies&quot;. Find the cookie named
-				&quot;cookie-banner-seen&quot; and delete it. Refresh
-				the page. You should now see the banner.
+				If the announcement is not displaying, open devTools in
+				your browser and go to the &quot;Applications&quot; tab
+				and then to &quot;Cookies&quot;. Find the cookie named
+				&quot;announcements_[id]&quot; and delete it. Refresh
+				the page. You should now see the announcement.
 			</Text>
 		</div>
 	);
@@ -319,7 +322,22 @@ ComboNav.args = {
 		description:
 			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum quis quod voluptatibus totam, iure amet quo adipisci dolorum veritatis vel deleniti officia ullam.',
 	},
-  readMoreButtonProps: {
-    label: <span>Read More{' '}<Icon name='arrow-right'/></span>
-  }
+	readMoreButtonProps: {
+		variant: 'secondaryWhite',
+		label: (
+			<span>
+				Read More <Icon name='arrow-right' />
+			</span>
+		),
+	},
+	heading: 2,
+	closeButtonContent: (
+		<>
+			<span style={{ paddingRight: '4px' }}>Close</span>
+			<Icon
+				name='square-xmark'
+				iconSize='xl'
+			/>
+		</>
+	),
 };

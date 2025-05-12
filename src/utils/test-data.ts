@@ -616,6 +616,7 @@ export const slide: DataType = {
 	asset: {
 		_id: '54893HV849',
 		type: 'image',
+		altText: 'slide alt text',
 		thumbnail:
 			'https://images.unsplash.com/photo-1611601184963-9d1de9b79ff3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2970&q=80',
 	},
