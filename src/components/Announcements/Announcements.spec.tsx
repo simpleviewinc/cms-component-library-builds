@@ -15,7 +15,7 @@ describe('Announcements', () => {
     );
     const titleEl = screen.getByRole('heading', { level: 3 });
     const imageEl = screen.getByRole('img', { name: slide.asset.altText }) as HTMLImageElement;
-    const buttonEl = screen.getByRole('link', { name: 'Read More' });
+    const buttonEl = screen.getByRole('link', { name: slide.ctaLabel });
 
     expect(titleEl).toHaveTextContent(slide.title);
     expect(titleEl).toBeVisible();
