@@ -65,11 +65,11 @@
 }
 
 :where(.guest-dropdown :global(.guest-counter)) {
-	--padding-override: var(
+	--guest-counter-padding-override: var(
 		--guest-dropdown-book-direct-guest-counter-padding-override,
 		10px 20px
 	);
-	--min-width-override: var(
+	--guest-counter-min-width-override: var(
 		--guest-dropdown-book-direct-guest-counter-min-width-override,
 		60px
 	);
@@ -152,11 +152,11 @@
 	}
 
 	:where(.guest-dropdown :global(.guest-counter)) {
-		--padding-override: var(
+		--guest-counter-padding-override: var(
 			--guest-dropdown-book-direct-guest-counter-padding-override,
 			unset
 		);
-		--min-width-override: var(
+		--guest-counter-min-width-override: var(
 			--guest-dropdown-book-direct-guest-counter-min-width-override,
 			unset
 		);
