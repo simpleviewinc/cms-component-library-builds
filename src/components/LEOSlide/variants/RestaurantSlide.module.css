@@ -14,7 +14,7 @@
 	letter-spacing: var(--font-letterspacing-text-lg);
 }
 
-@media (min-width: 37.5em) {
+@container (min-width: 37.5em) {
 	:where(.leo-slide-restaurant .amenities) {
 		display: flex;
 		gap: var(--space-3);
@@ -32,7 +32,7 @@
 	}
 }
 
-@media (min-width: 62.5em) {
+@container (min-width: 62.5em) {
 	:where(.leo-slide-restaurant .amenities) {
 		gap: var(--space-6);
 	}

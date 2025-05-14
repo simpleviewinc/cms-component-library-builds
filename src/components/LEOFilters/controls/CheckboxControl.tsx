@@ -23,7 +23,7 @@ const CheckboxControl = ({
 				<Checkbox
 					label={item.label}
 					name={item.name}
-					key={item.name}
+					key={item.name + String(item.value || false)}
 					hint={item?.hint}
 					checked={!!item.value}
 					onChange={(e) => {

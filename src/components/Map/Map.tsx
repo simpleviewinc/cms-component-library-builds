@@ -50,6 +50,16 @@ export type MapProps = {
 	 */
 	defaultSelectedPOI?: POI['recid'];
 	/**
+	 * React state for selected POI
+	 */
+	selectedPOI?: POI['recid'];
+	/**
+	 * React state setter for selected POI
+	 */
+	setSelectedPOI?: React.Dispatch<
+		React.SetStateAction<POI['recid'] | undefined>
+	>;
+	/**
 	 *  Either an object with required `name` key and optional `appearance` key for FontAwesome icons (see `Icon` component), or a React element for SVG or custom icons.
 	 */
 	markerIcon?: React.ReactNode | MapIconOpts | string;
@@ -93,6 +103,8 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 		onPanHandler = () => {},
 		onPOISelectHandler = (_id: POI['recid']) => {},
 		defaultSelectedPOI = '',
+		selectedPOI,
+		setSelectedPOI,
 		apiKey = '',
 		listingsCategoryMap,
 		markerIcon,
@@ -174,6 +186,8 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 							? defaultSelectedPOI
 							: undefined
 					}
+					selectedPOI={selectedPOI}
+					setSelectedPOI={setSelectedPOI}
 					markerIcon={marker}
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 					width={width}

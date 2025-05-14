@@ -18,6 +18,10 @@ const filterControlsMap = {
 	radio: lazy(() => import('./controls/RadioControl')),
 	daterange: lazy(() => import('./controls/DateRangeControl')),
 	location: lazy(() => import('./controls/LocationControl')),
+	pricescale: lazy(() => import('./controls/PriceScaleControl')),
+	guestdropdown: lazy(
+		() => import('./controls/GuestDropdownControl'),
+	),
 } as const;
 
 export type LEOFiltersProps = {
@@ -79,11 +83,11 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 						if (filterProps.uiControl === 'custom') {
 							const rest = {
 								...filterProps,
-								title: undefined,
-								hideTitle: undefined,
-								uiControl: undefined,
-								component: undefined,
 							};
+							delete rest.title;
+							delete rest.hideTitle;
+							delete rest.uiControl;
+							delete rest.component;
 
 							const CustomControl = filterProps.component;
 
@@ -124,11 +128,11 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 
 						const rest = {
 							...filterProps,
-							title: undefined,
-							hideTitle: undefined,
-							uiControl: undefined,
-							component: undefined,
 						};
+						delete rest.title;
+						delete rest.hideTitle;
+						delete rest.uiControl;
+						delete rest.component;
 
 						return (
 							<Suspense

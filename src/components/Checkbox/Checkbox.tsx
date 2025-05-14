@@ -1,5 +1,5 @@
 import React, { forwardRef } from 'react';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
 import styles from './Checkbox.module.css';
@@ -26,9 +26,14 @@ export type CheckboxProps = {
 	 * Sets the checkbox as indeterminate.
 	 */
 	indeterminate?: boolean;
-} & SVComponent &
+} & SVComponentWithChildren &
 	React.InputHTMLAttributes<HTMLInputElement>;
 
+/**
+ * The Checkbox component renders a styled checkbox.
+ *
+ * _Note_: The `hint` prop is ignored if passing in `children`.
+ */
 const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 	function Checkbox(
 		{
@@ -43,6 +48,7 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			indeterminate = false,
 			className = '',
 			onChange,
+			children,
 			...props
 		},
 		ref,
@@ -84,7 +90,14 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 			if (!label) {
 				// eslint-disable-next-line no-console
 				console.warn(
-					`You must provide a 'label' prop to the Checkbox component.`,
+					`Checkbox: You must provide a 'label' prop to the Checkbox component.`,
+				);
+			}
+
+			if (!!hint && !!children) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`Checkbox: 'hint' will not be shown if 'children' provided.`,
 				);
 			}
 		}
@@ -132,7 +145,11 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 							onChange={handleToggle}
 							name={name}
 							data-state={toggleState ? 'on' : 'off'}
-							aria-labelledby={`${name}-label`}
+							aria-labelledby={
+								children
+									? `${name}-label ${name}-sr-label`
+									: `${name}-label`
+							}
 							aria-describedby={
 								hint ? `${name}-hinttext` : undefined
 							}
@@ -152,13 +169,34 @@ const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
 						</span>
 					</span>
 					<span className={styles.label}>
-						<label
-							htmlFor={checkboxId}
-							id={`${name}-label`}
-						>
-							{label}
-						</label>
-						{hint && (
+						{children ? (
+							<>
+								<label
+									className={styles.children}
+									htmlFor={checkboxId}
+									id={`${name}-label`}
+								>
+									{children}
+								</label>
+								<span
+									id={`${name}-sr-label`}
+									className={
+										children ? 'sr-only' : ''
+									}
+								>
+									{label}
+								</span>
+							</>
+						) : (
+							<label
+								htmlFor={checkboxId}
+								id={`${name}-label`}
+								className={children ? 'sr-only' : ''}
+							>
+								{label}
+							</label>
+						)}
+						{!!hint && !children && (
 							<span
 								className={styles['hint-text']}
 								id={`${name}-hinttext`}

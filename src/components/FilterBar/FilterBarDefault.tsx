@@ -1,17 +1,18 @@
-import React, { forwardRef, useEffect, useState } from 'react';
+import React, { forwardRef, useState } from 'react';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
+import type { LEOFilter } from '../LEOFilters';
 import Button from '../Button';
-import SearchInput from '../SearchInput';
 import FilterTag from '../FilterTag';
-import FilterBarBookDirect from './FilterBarBookDirect';
+import LEOFilters from '../LEOFilters';
 import styles from './FilterBar.module.css';
 
 export type FilterBarPageTypes = 'listings' | 'events' | 'offers';
 
-export type FiltersTypes = {
+export type SelectedFiltersTypes = {
 	id: string;
 	label: string;
+	subId?: string;
 };
 
 export type FilterBarDefaultProps = {
@@ -24,15 +25,21 @@ export type FilterBarDefaultProps = {
 	 */
 	resultCount: number;
 	/**
+	 * The full filter set to display.
+	 */
+	filters: LEOFilter[];
+	/**
 	 * An array of the selected filters to display as tags.
 	 */
-	selectedFilters: FiltersTypes[] | [];
+	selectedFilters: SelectedFiltersTypes[] | [];
 	/**
-	 * React state setter for the selected filters.
+	 * Function to handle clearing all filters
 	 */
-	setSelectedFilters: React.Dispatch<
-		React.SetStateAction<FiltersTypes[] | []>
-	>;
+	onFiltersClear?: () => void;
+	/**
+	 * Function to handle clearing all filters
+	 */
+	onFilterRemove?: (id: string, subid?: string) => void;
 	/**
 	 * React state setter for the filter overlay visibility.
 	 */
@@ -41,34 +48,6 @@ export type FilterBarDefaultProps = {
 	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
 	 */
 	useBookDirect: boolean;
-	/**
-	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	startDate?: string;
-	/**
-	 * React state setter for the start date if using the Book Direct variant.
-	 */
-	setStartDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	endDate?: string;
-	/**
-	 * React state setter for the end date if using the Book Direct variant.
-	 */
-	setEndDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current guest count if using the Book Direct variant.
-	 */
-	guestCount?: number;
-	/**
-	 * React state setter for the gues count if using the Book Direct variant.
-	 */
-	onGuestCountChange?: (target: number) => void;
 } & SVComponent &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
@@ -80,31 +59,18 @@ const FilterBarDefault = forwardRef<
 		pageType,
 		resultCount: count,
 		selectedFilters,
-		setSelectedFilters,
+		filters,
+		onFiltersClear,
+		onFilterRemove,
 		setFilterOverlayOpen,
 		useBookDirect,
-		startDate,
-		endDate,
-		setStartDate,
-		setEndDate,
-		guestCount,
-		onGuestCountChange,
 		className = '',
 		...args
 	},
 	ref,
 ) {
-	const classes = getClasses({
-		classes: [
-			'default',
-			selectedFilters.length > 0 ? 'active-filters' : '',
-			pageType === 'listings' && useBookDirect === true
-				? 'book-direct'
-				: '',
-			...className.trim().split(' '),
-		],
-		cssModules: [styles],
-	});
+	const [searchKey, setSearchKey] = useState(Math.random);
+
 	let resultCount = Math.floor(count);
 	if (count < 0) {
 		resultCount = 0;
@@ -119,80 +85,39 @@ const FilterBarDefault = forwardRef<
 		}
 	}
 
-	const [searchFilterValue, setSearchFilterValue] =
-		useState<string>('');
-	const [badgeCountValue, setBadgeCountValue] = useState<
-		number | undefined
-	>(selectedFilters.length);
+	const hasSearch =
+		filters &&
+		filters.some((filter) => filter.uiControl === 'search');
 
-	const handleSearchInputChange = (
-		event: React.ChangeEvent<HTMLInputElement>,
-	) => {
-		setSearchFilterValue(event.target.value);
+	const hasGuestdropdown =
+		filters &&
+		filters.some((filter) => filter.uiControl === 'guestdropdown');
 
-		const existingFilterIndex = selectedFilters.findIndex(
-			(filter) => filter.id === 'search-filter-input',
-		);
-		// Handle existing search filters
-		if (existingFilterIndex !== -1) {
-			setSelectedFilters((prevFilters) => {
-				const updatedFilters = [...prevFilters];
-
-				// Remove the search filter if the value is ''
-				if (event.target.value === '') {
-					return updatedFilters.filter(
-						(filter) => filter.id !== 'search-filter-input',
-					);
-				}
-				// Update existing search filter label
-				updatedFilters[existingFilterIndex] = {
-					...updatedFilters[existingFilterIndex],
-					label: event.target.value,
-				};
-				return updatedFilters;
-			});
-		} else {
-			// If the search filter doesn't exist, add new filter object
-			setSelectedFilters((prevFilters) => [
-				...prevFilters,
-				{
-					id: 'search-filter-input',
-					label: event.target.value,
-				},
-			]);
-		}
-	};
-
-	const handleRemoveFilter = (id: string) => {
-		setSelectedFilters((prevFilters) => {
-			// Check if the removed filter is 'search-filter-input'
-			const isSearchFilter = id === 'search-filter-input';
-
-			// Remove the filter from the array
-			const updatedFilters = prevFilters.filter(
-				(filter) => filter.id !== id,
-			);
-
-			// If the removed filter is 'search-filter-input', clear the search input value
-			if (isSearchFilter) {
-				setSearchFilterValue('');
-			}
-			return updatedFilters;
+	const handleRemoveFilter = (id: string, subid?: string) => {
+		onFilterRemove?.(id, subid);
+		requestAnimationFrame(() => {
+			setSearchKey(Math.random());
 		});
 	};
 
 	const handleClearFilters = () => {
-		setSelectedFilters([]);
-		setSearchFilterValue('');
+		onFiltersClear?.();
+		requestAnimationFrame(() => {
+			setSearchKey(Math.random());
+		});
 	};
 
-	useEffect(() => {
-		if (selectedFilters.length > 0) {
-			setBadgeCountValue(selectedFilters.length);
-		} else {
-			setBadgeCountValue(undefined);
-		}
-	}, [selectedFilters]);
+	const classes = getClasses({
+		classes: [
+			'default',
+			selectedFilters.length > 0 ? 'active-filters' : '',
+			pageType === 'listings' && useBookDirect === true
+				? 'book-direct'
+				: '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
 	return (
 		<div
@@ -249,37 +174,43 @@ const FilterBarDefault = forwardRef<
 										]
 									}
 								>
-									{badgeCountValue}
+									{selectedFilters.length}
 									<span className='sr-only'>
 										filters selected
 									</span>
 								</span>
 							)}
 						</div>
-						<SearchInput
-							className={styles['search-filter']}
-							label='filter listings by search'
-							name='leo-search-filter'
-							placeholder='Search...'
-							value={searchFilterValue}
-							onChange={(e) => {
-								handleSearchInputChange(e);
-							}}
-							labelHidden
-						/>
-					</div>
-					{pageType === 'listings' &&
-						useBookDirect === true && (
-							<FilterBarBookDirect
-								className={styles['book-direct-filter']}
-								startDate={startDate}
-								endDate={endDate}
-								setStartDate={setStartDate}
-								setEndDate={setEndDate}
-								guestCount={guestCount}
-								onGuestCountChange={onGuestCountChange}
+						{hasSearch && (
+							<LEOFilters
+								className={styles['search-filter']}
+								key={searchKey}
+								filters={[
+									filters.find(
+										(filter) =>
+											filter.uiControl ===
+											'search',
+									),
+								]}
 							/>
 						)}
+						{pageType === 'listings' &&
+							useBookDirect === true &&
+							hasGuestdropdown && (
+								<LEOFilters
+									filters={[
+										filters.find(
+											(filter) =>
+												filter?.uiControl ===
+												'guestdropdown',
+										),
+									]}
+									className={
+										styles['guest-dropdown-filter']
+									}
+								/>
+							)}
+					</div>
 				</div>
 				<span className={styles['search-result-string']}>
 					Showing{' '}
@@ -292,14 +223,25 @@ const FilterBarDefault = forwardRef<
 					<>
 						{selectedFilters.map((filter) => (
 							<FilterTag
-								key={filter.id}
-								id={`filter-tag-${filter.id}`}
+								key={
+									filter.subId
+										? `${filter.id}-${filter.subId}`
+										: filter.id
+								}
+								id={`filter-tag-${
+									filter.subId
+										? `${filter.id}-${filter.subId}`
+										: filter.id
+								}`}
 								title={filter.label}
 								size='lg'
 								variant='brand'
-								onClick={() => {
-									handleRemoveFilter(filter.id);
-								}}
+								onClick={() =>
+									handleRemoveFilter(
+										filter.id,
+										filter.subId,
+									)
+								}
 							/>
 						))}
 						<Button
