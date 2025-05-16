@@ -186,7 +186,9 @@ const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
 								imageBoxProps?.caption ??
 								data.image?.title
 							}
-							aspectRatio={imageBoxProps?.aspectRatio ?? [342, 198]}
+							aspectRatio={
+								imageBoxProps?.aspectRatio ?? [342, 198]
+							}
 							sizes={
 								imageBoxProps?.sizes ?? [
 									{

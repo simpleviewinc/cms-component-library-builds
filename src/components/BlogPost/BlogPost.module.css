@@ -232,22 +232,34 @@
 	}
 
 	:where(.blog-post .header .subtitle) {
-		font-size: var(--blog-post-subtitle-font-size-override,
-				var(--font-size-body-md));
-		line-height: var(--blog-post-subtitle-line-height-override,
-				var(--font-lineheight-body-md));
-		letter-spacing: var(--blog-post-subtitle-letter-spacing-override,
-				var(--font-letterspacing-body-md));
+		font-size: var(
+			--blog-post-subtitle-font-size-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--blog-post-subtitle-line-height-override,
+			var(--font-lineheight-body-md)
+		);
+		letter-spacing: var(
+			--blog-post-subtitle-letter-spacing-override,
+			var(--font-letterspacing-body-md)
+		);
 	}
 
 	:where(.blog-post .content .dangerous-content h2),
 	:where(.blog-post .content .children-content h2) {
-		font-size: var(--blog-post-content-h2-font-size-override,
-				var(--font-size-display-md));
-		line-height: var(--blog-post-content-h2-line-height-override,
-				var(--font-lineheight-display-md));
-		letter-spacing: var(--blog-post-content-h2-letter-spacing-override,
-				var(--font-letterspacing-display-md));
+		font-size: var(
+			--blog-post-content-h2-font-size-override,
+			var(--font-size-display-md)
+		);
+		line-height: var(
+			--blog-post-content-h2-line-height-override,
+			var(--font-lineheight-display-md)
+		);
+		letter-spacing: var(
+			--blog-post-content-h2-letter-spacing-override,
+			var(--font-letterspacing-display-md)
+		);
 	}
 
 	:where(.blog-post .footer) {
@@ -287,14 +299,22 @@
 	}
 
 	:where(.blog-post .header .title) {
-		font-size: var(--blog-post-title-font-size-override,
-				var(--font-size-display-lg));
-		line-height: var(--blog-post-title-line-height-override,
-				var(--font-lineheight-display-lg));
-		letter-spacing: var(--blog-post-title-letter-spacing-override,
-				var(--font-letterspacing-display-lg));
-		margin-bottom: var(--blog-post-title-margin-bottom-override,
-				var(--space-3));
+		font-size: var(
+			--blog-post-title-font-size-override,
+			var(--font-size-display-lg)
+		);
+		line-height: var(
+			--blog-post-title-line-height-override,
+			var(--font-lineheight-display-lg)
+		);
+		letter-spacing: var(
+			--blog-post-title-letter-spacing-override,
+			var(--font-letterspacing-display-lg)
+		);
+		margin-bottom: var(
+			--blog-post-title-margin-bottom-override,
+			var(--space-3)
+		);
 	}
 
 	:where(.blog-post .content:has(.dangerous-content)) {
@@ -317,33 +337,51 @@
 
 	:where(.blog-post .content .dangerous-content h2),
 	:where(.blog-post .content .children-content h2) {
-		font-size: var(--blog-post-content-h2-font-size-override,
-				var(--font-size-display-md));
-		line-height: var(--blog-post-content-h2-line-height-override,
-				var(--font-lineheight-display-md));
-		letter-spacing: var(--blog-post-content-h2-letter-spacing-override,
-				var(--font-letterspacing-display-md));
+		font-size: var(
+			--blog-post-content-h2-font-size-override,
+			var(--font-size-display-md)
+		);
+		line-height: var(
+			--blog-post-content-h2-line-height-override,
+			var(--font-lineheight-display-md)
+		);
+		letter-spacing: var(
+			--blog-post-content-h2-letter-spacing-override,
+			var(--font-letterspacing-display-md)
+		);
 	}
-	
-		:where(.blog-post .content .dangerous-content h3),
-		:where(.blog-post .content .children-content h3) {
-			font-size: var(--blog-post-content-h3-font-size-override,
-					var(--font-size-display-sm));
-			line-height: var(--blog-post-content-h3-line-height-override,
-					var(--font-lineheight-display-sm));
-			letter-spacing: var(--blog-post-content-h3-letter-spacing-override,
-					var(--font-letterspacing-display-sm));
-		}
-	
-		:where(.blog-post .content .dangerous-content h4),
-		:where(.blog-post .content .children-content h4) {
-			font-size: var(--blog-post-content-h4-font-size-override,
-					var(--font-size-display-xs));
-			line-height: var(--blog-post-content-h4-line-height-override,
-					var(--font-lineheight-display-xs));
-			letter-spacing: var(--blog-post-content-h4-letter-spacing-override,
-					var(--font-letterspacing-display-xs));
-		}
+
+	:where(.blog-post .content .dangerous-content h3),
+	:where(.blog-post .content .children-content h3) {
+		font-size: var(
+			--blog-post-content-h3-font-size-override,
+			var(--font-size-display-sm)
+		);
+		line-height: var(
+			--blog-post-content-h3-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
+		letter-spacing: var(
+			--blog-post-content-h3-letter-spacing-override,
+			var(--font-letterspacing-display-sm)
+		);
+	}
+
+	:where(.blog-post .content .dangerous-content h4),
+	:where(.blog-post .content .children-content h4) {
+		font-size: var(
+			--blog-post-content-h4-font-size-override,
+			var(--font-size-display-xs)
+		);
+		line-height: var(
+			--blog-post-content-h4-line-height-override,
+			var(--font-lineheight-display-xs)
+		);
+		letter-spacing: var(
+			--blog-post-content-h4-letter-spacing-override,
+			var(--font-letterspacing-display-xs)
+		);
+	}
 
 	:where(.blog-post .footer) {
 		margin: 0 auto;
