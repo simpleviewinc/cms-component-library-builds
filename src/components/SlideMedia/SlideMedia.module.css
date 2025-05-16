@@ -1,4 +1,8 @@
 :where(.img-cont) {
+	--slide-media-image-height: var(
+		--slide-media-image-height-override,
+		100%
+	);
 	display: grid;
 	grid-template-columns: 1fr;
 	grid-template-rows: 1fr;
@@ -41,7 +45,7 @@
 }
 
 :where(.img-cont .slide-image) {
-	height: 100%;
+	height: var(--slide-media-image-height, 100%);
 	object-fit: cover;
 	border-radius: var(--slide-media-border-radius-override, 0);
 	overflow: var(--slide-media-overflow-override, inherit);
