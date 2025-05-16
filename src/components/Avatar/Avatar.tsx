@@ -143,7 +143,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	generateSourcesArgs = avatarImageAsset && {
 		asset:
 			avatarImageAsset.resource_raw.public_id ||
-			avatarImageAsset.resource_raw.secure_url,
+			avatarImageAsset.resource_raw.secure_url || '',
 		defaultSize: {
 			width: avatarWidth * 16,
 			aspect: avatarAspect[0] / avatarAspect[1],
