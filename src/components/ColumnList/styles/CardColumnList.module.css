@@ -2,13 +2,22 @@
 	max-width: var(--column-list-card-width-override, 345px);
 }
 
-@container ( max-width: 37.4999em) {
+:where(.column-list.card :global(.card .img-cont)) {
+	--slide-media-image-height-override: 170px;
+	aspect-ratio: unset;
+}
+
+:where(.column-list.card :global(.card)) {
+	--card-image-aspect-ratio: unset;
+}
+
+@container (min-width: 37.5em) {
 	:where(.column-list.card :global(.card .img-cont)) {
-		--slide-media-image-height-override: 170px;
-		aspect-ratio: unset;
+		--slide-media-image-height-override: unset;
+		aspect-ratio: inherit;
 	}
 
 	:where(.column-list.card :global(.card)) {
-		--image-aspect-ratio-override: unset;
+		--card-image-aspect-ratio: inherit;
 	}
 }
