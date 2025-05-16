@@ -186,6 +186,21 @@ const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
 								imageBoxProps?.caption ??
 								data.image?.title
 							}
+							aspectRatio={imageBoxProps?.aspectRatio ?? [342, 198]}
+							sizes={
+								imageBoxProps?.sizes ?? [
+									{
+										minScreenWidth: '1000px',
+										width: 1400,
+										aspect: 1080 / 603,
+									},
+									{
+										minScreenWidth: '600px',
+										width: 1000,
+										aspect: 754 / 419,
+									},
+								]
+							}
 						/>
 					)}
 					<div className={styles.content}>

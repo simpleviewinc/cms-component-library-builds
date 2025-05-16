@@ -27,9 +27,13 @@ export type ImageBoxProps = {
 	 */
 	hidePhotoCreditIcon?: boolean;
 	/**
-	 * Tuple to set the aspect ratio, `[width, height]`
+	 * Tuple to set the aspect ratio, `[width, height] for the default aspect.`
 	 */
 	aspectRatio?: [number, number];
+	/**
+	 * An array of sizes for the image at it's breakpoints.`
+	 */
+	sizes?: GenerateSourcesProps['sizes'];
 	/**
 	 * Remove the default max width and inline padding
 	 */
@@ -48,6 +52,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 			hidePhotoCredit = false,
 			hidePhotoCreditIcon = false,
 			aspectRatio = [3, 2],
+			sizes,
 			fullwidth,
 			className = '',
 			...otherProps
@@ -71,7 +76,7 @@ const ImageBox = forwardRef<HTMLElement, ImageBoxProps>(
 				width: 600,
 				aspect,
 			},
-			sizes: [
+			sizes: sizes ?? [
 				{
 					minScreenWidth: '1000px',
 					width: 1400,
