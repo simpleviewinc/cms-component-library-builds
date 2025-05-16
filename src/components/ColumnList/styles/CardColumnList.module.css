@@ -3,7 +3,8 @@
 }
 
 :where(.column-list.card :global(.card .img-cont)) {
-	--slide-media-image-height-override: 170px;
+	--slide-media-image-height-override: var(--column-list-card-max-height-override, 170px);
+	max-height: var(--column-list-card-max-height-override, 170px);
 	aspect-ratio: unset;
 }
 
@@ -13,7 +14,8 @@
 
 @container (min-width: 37.5em) {
 	:where(.column-list.card :global(.card .img-cont)) {
-		--slide-media-image-height-override: unset;
+		--slide-media-image-height-override: var(--column-list-card-max-height-override, unset);
+		max-height: var(--column-list-card-max-height-override, unset);
 		aspect-ratio: inherit;
 	}
 
