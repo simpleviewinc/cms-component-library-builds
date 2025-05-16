@@ -149,7 +149,10 @@ const BlogPost = forwardRef<HTMLDivElement, BlogPostProps>(
 								headerText={data.author?.name}
 								subHeaderText={avatarSubtitle}
 								avatarData={{
-									avatarAsset: data.author?.image?.resource_raw && data.author?.image,
+									avatarAsset:
+										data.author?.image
+											?.resource_raw &&
+										data.author?.image,
 									avatarDefaultAsset,
 								}}
 							/>
