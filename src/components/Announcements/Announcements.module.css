@@ -42,7 +42,7 @@
 :where(.announcements .body) {
 	max-width: var(
 		--announcements-body-content-max-width-override,
-		880px
+		1100px
 	);
 	margin: var(--announcements-body-content-margin-override, 0 auto);
 	display: var(--announcements-body-content-display-override, grid);
