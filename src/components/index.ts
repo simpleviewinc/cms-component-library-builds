@@ -28,6 +28,9 @@ export * from './Banner';
 export { default as Billboard } from './Billboard';
 export * from './Billboard';
 
+export { default as BlogPost } from './BlogPost';
+export * from './BlogPost';
+
 export { default as Bullet } from './Bullet';
 export * from './Bullet';
 
