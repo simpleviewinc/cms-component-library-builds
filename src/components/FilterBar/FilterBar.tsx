@@ -4,67 +4,24 @@ import { getClasses } from '../../lib/componentLib';
 import FilterBarDefault from './FilterBarDefault';
 import FilterOverlay from '../FilterOverlay';
 import ErrorBoundary from '../ErrorBoundary';
+import type { FilterBarDefaultProps } from './FilterBarDefault';
 import styles from './FilterBar.module.css';
 
 export type FilterBarPageTypes = 'listings' | 'events' | 'offers';
 
-export type FiltersTypes = {
-	id: string;
-	label: string;
-};
-
 export type FilterBarProps = {
 	/**
-	 * Determines which filters to display.
+	 * Whether or not the filter overlay is open
 	 */
-	pageType?: FilterBarPageTypes;
+	isFilterOverlayOpen?: boolean;
 	/**
-	 * The number of LEO Slides displayed.
+	 * React state setter for filter overlay open/close
 	 */
-	resultCount: number;
-	/**
-	 * An array of the selected filters to display as tags.
-	 */
-	selectedFilters: FiltersTypes[] | [];
-	/**
-	 * React state setter for the selected filters.
-	 */
-	setSelectedFilters: React.Dispatch<
-		React.SetStateAction<FiltersTypes[] | []>
+	setIsFilterOverlayOpen?: React.Dispatch<
+		React.SetStateAction<boolean>
 	>;
-	/**
-	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
-	 */
-	useBookDirect?: boolean;
-	/**
-	 * The current start date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	startDate?: string;
-	/**
-	 * React state setter for the start date if using the Book Direct variant.
-	 */
-	setStartDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current end date if using the Book Direct variant. Should be an ISO 8601 string.
-	 */
-	endDate?: string;
-	/**
-	 * React state setter for the end date if using the Book Direct variant.
-	 */
-	setEndDate?: React.Dispatch<
-		React.SetStateAction<string | undefined>
-	>;
-	/**
-	 * The current guest count if using the Book Direct variant.
-	 */
-	guestCount?: number;
-	/**
-	 * React state setter for the gues count if using the Book Direct variant.
-	 */
-	onGuestCountChange?: (target: number) => void;
-} & SVComponentWithChildren &
+} & Omit<FilterBarDefaultProps, 'setFilterOverlayOpen'> &
+	SVComponentWithChildren &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -75,15 +32,13 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 		{
 			pageType = 'listings',
 			resultCount,
-			selectedFilters = [],
-			setSelectedFilters,
+			selectedFilters,
+			filters,
 			useBookDirect = false,
-			startDate,
-			endDate,
-			setStartDate,
-			setEndDate,
-			guestCount,
-			onGuestCountChange,
+			isFilterOverlayOpen = false,
+			setIsFilterOverlayOpen,
+			onFilterRemove,
+			onFiltersClear,
 			className = '',
 			children,
 			...args
@@ -98,8 +53,17 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 			],
 			cssModules: [styles],
 		});
-		const [filterOverlayOpen, setFilterOverlayOpen] =
-			useState<boolean>(false);
+		const [
+			filterOverlayOpenFallback,
+			setFilterOverlayOpenFallback,
+		] = useState<boolean>(isFilterOverlayOpen);
+
+		// use the provided state setter or fallback to internal state
+		const filterOverlayOpen = setIsFilterOverlayOpen
+			? isFilterOverlayOpen
+			: filterOverlayOpenFallback;
+		const setFilterOverlayOpen =
+			setIsFilterOverlayOpen || setFilterOverlayOpenFallback;
 
 		return (
 			<ErrorBoundary name='FilterBar'>
@@ -113,14 +77,10 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 						pageType={pageType}
 						useBookDirect={useBookDirect}
 						selectedFilters={selectedFilters}
-						setSelectedFilters={setSelectedFilters}
+						filters={filters}
 						setFilterOverlayOpen={setFilterOverlayOpen}
-						startDate={startDate}
-						endDate={endDate}
-						setStartDate={setStartDate}
-						setEndDate={setEndDate}
-						guestCount={guestCount}
-						onGuestCountChange={onGuestCountChange}
+						onFilterRemove={onFilterRemove}
+						onFiltersClear={onFiltersClear}
 					/>
 				</div>
 				<FilterOverlay

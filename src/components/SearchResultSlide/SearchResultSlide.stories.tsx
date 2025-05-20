@@ -14,21 +14,13 @@ const image: ImageType = {
 			width: 225,
 			height: 150,
 			imageFormat: 'jpg',
-			minScreenWidth: '1000px',
-		},
-		{
-			imageUrl:
-				'https://picsum.photos/seed/search-result-slide/920/400',
-			width: 920,
-			height: 400,
-			imageFormat: 'jpg',
 			minScreenWidth: '600px',
 		},
 		{
 			imageUrl:
-				'https://picsum.photos/seed/search-result-slide/520/356',
-			width: 520,
-			height: 356,
+				'https://picsum.photos/seed/search-result-slide/552/378',
+			width: 552,
+			height: 378,
 			imageFormat: 'jpg',
 			minScreenWidth: '375px',
 		},

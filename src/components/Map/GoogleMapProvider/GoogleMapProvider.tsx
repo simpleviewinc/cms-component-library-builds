@@ -30,9 +30,19 @@ export type GoogleMapProps = {
 	 */
 	onPOISelectHandler?: (_id: POI['recid']) => void;
 	/**
-	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
+	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected. (ignored when passing `selectedPOI` and `setSelectedPOI` as React state).
 	 */
 	defaultSelectedPOI?: POI['recid'];
+	/**
+	 * React state for selected POI
+	 */
+	selectedPOI?: POI['recid'];
+	/**
+	 * React state setter for selected POI
+	 */
+	setSelectedPOI?: React.Dispatch<
+		React.SetStateAction<POI['recid'] | undefined>
+	>;
 	/**
 	 * Defaults to FontAwesome`map-marker-alt`. This is the icon that should be used to render the POI marker on the map.
 	 */
@@ -67,15 +77,26 @@ const GoogleMapProvider = forwardRef<HTMLDivElement, GoogleMapProps>(
 			onPOISelectHandler = () => {},
 			listingsCategoryMap,
 			defaultSelectedPOI,
+			selectedPOI: selectedPOIArg,
+			setSelectedPOI: setSelectedPOIArg,
 			width = '100%',
 			height = '100svh',
 			...otherProps
 		},
 		ref,
 	) {
-		const [selectedPOI, setSelectedPOI] = React.useState<
-			POI['recid'] | undefined
-		>(defaultSelectedPOI);
+		const [selectedPOIFallback, setSelectedPOIFallback] =
+			React.useState<POI['recid'] | undefined>(
+				defaultSelectedPOI || selectedPOIArg,
+			);
+
+		// use the provided state setter or fallback to internal state
+		const selectedPOI = setSelectedPOIArg
+			? selectedPOIArg
+			: selectedPOIFallback;
+		const setSelectedPOI =
+			setSelectedPOIArg || setSelectedPOIFallback;
+
 		const [validPOIs, setValidPOIs] = React.useState(pois);
 
 		React.useEffect(() => {

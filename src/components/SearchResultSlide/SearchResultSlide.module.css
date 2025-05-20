@@ -63,7 +63,7 @@
 	color: var(--gray-600);
 }
 
-@container (min-width: 62.5em) {
+@container (min-width: 37.5em) {
 	:where(.search-result-slide) {
 		display: flex;
 		flex-direction: row;

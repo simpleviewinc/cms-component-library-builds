@@ -11,6 +11,7 @@ import { WrapLink } from '../../Link';
 import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
 import { Text } from '../../Text';
 import ErrorBoundary from '../../ErrorBoundary';
+import { POI } from '../../Map/types';
 import styles from '../LEOSlide.module.css';
 
 export type LEOSlideLayoutProps = {
@@ -49,8 +50,9 @@ export type LEOSlideLayoutProps = {
 export type LEOSlideMapLayoutProps = {
 	pageLayoutType?: 'map' | 'default';
 	onMapButtonClickHandler?: React.Dispatch<
-		React.SetStateAction<string>
+		React.SetStateAction<POI['recid']>
 	>;
+	onMapButtonClickCallback?: () => void;
 	rateLabel?: string;
 	numberOfDeals?: number;
 } & LEOSlideLayoutProps;
@@ -71,6 +73,7 @@ const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
 			heading,
 			className = '',
 			children,
+			imageAspectRatio: _imageAspectRatio,
 			...otherProps
 		},
 		ref,

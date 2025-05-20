@@ -36,12 +36,12 @@ const LocationControl = ({
 	return (
 		<div className={styles['location-control']}>
 			<DropdownInput
-				defaultValue={val?.distance}
+				defaultValue={distance}
 				onChange={(e) => setDistance(e.target.value)}
 				{...props.distance}
 			/>
 			<SearchInput
-				defaultValue={val?.address}
+				value={address}
 				onChange={(e) => setAddress(e.target.value)}
 				{...props.address}
 			/>

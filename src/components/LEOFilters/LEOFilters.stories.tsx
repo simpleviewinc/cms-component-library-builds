@@ -221,6 +221,21 @@ const exampleFilters: LEOFilter[] = [
 			endDate: '2024-01-10T00:00:00-07:00',
 		},
 	},
+	{
+		uiControl: 'pricescale',
+		variant: 'lg',
+		title: 'Price Scale',
+		value: [],
+	},
+	{
+		uiControl: 'guestdropdown',
+		title: 'Guest Dropdown',
+		value: {
+			startDate: '2024-01-04T00:00:00-07:00',
+			endDate: '2024-01-10T00:00:00-07:00',
+			guestCount: 2,
+		},
+	},
 ];
 
 const Template: StoryFn<typeof LEOFilters> = (args) => (

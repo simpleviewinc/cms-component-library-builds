@@ -19,6 +19,7 @@ const AttractionSlide = forwardRef<
 		imageAspectRatio,
 		pageLayoutType,
 		onMapButtonClickHandler,
+		onMapButtonClickCallback,
 		className = '',
 		...otherProps
 	},
@@ -92,6 +93,9 @@ const AttractionSlide = forwardRef<
 						slideId={`${listingData.recid}`}
 						onMapButtonClickHandler={
 							onMapButtonClickHandler
+						}
+						onMapButtonClickCallback={
+							onMapButtonClickCallback
 						}
 					/>
 				)}

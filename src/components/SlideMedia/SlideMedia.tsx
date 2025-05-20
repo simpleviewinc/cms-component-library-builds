@@ -21,7 +21,7 @@ export type SlideMediaProps = {
 	/**
 	 * Sets the asset type (image or video)
 	 */
-	type: 'image' | 'video';
+	type: 'image' | 'video' | 'upload';
 	/**
 	 * Tuple to set the aspect ratio, `[width, height]`
 	 */

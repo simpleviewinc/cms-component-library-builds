@@ -3,13 +3,15 @@ import { getClasses } from '../../../lib/componentLib';
 import Button from '../../Button';
 import { SVComponent } from '../../../types/shared';
 import ErrorBoundary from '../../ErrorBoundary';
+import { POI } from '../../Map/types';
 import styles from '../LEOSlide.module.css';
 
 export type LEOMapButtonProps = {
 	onMapButtonClickHandler: React.Dispatch<
-		React.SetStateAction<string>
+		React.SetStateAction<POI['recid']>
 	>;
-	slideId: string;
+	onMapButtonClickCallback?: () => void;
+	slideId: POI['recid'];
 	title?: string;
 } & SVComponent;
 
@@ -19,6 +21,7 @@ const LEOSlideMapButton = forwardRef<
 >(function LEOSlideMapButton(
 	{
 		onMapButtonClickHandler,
+		onMapButtonClickCallback,
 		className = '',
 		title = 'View On Map',
 		slideId,
@@ -33,7 +36,17 @@ const LEOSlideMapButton = forwardRef<
 
 	const handleButtonClick = (e: React.MouseEvent) => {
 		e.preventDefault();
-		onMapButtonClickHandler(slideId);
+		onMapButtonClickCallback?.();
+		if (!slideId) return;
+		try {
+			const value = parseInt(String(slideId), 10);
+			if (Number.isNaN(value)) {
+				throw new Error('slideId is NaN');
+			}
+			onMapButtonClickHandler(value);
+		} catch (_e) {
+			onMapButtonClickHandler(slideId);
+		}
 	};
 
 	return (

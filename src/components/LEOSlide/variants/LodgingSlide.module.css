@@ -82,7 +82,7 @@
 	}
 }
 
-@media (min-width: 37.5em) {
+@container (min-width: 37.5em) {
 	:where(.leo-slide-lodging:not(:global(.sm))) {
 		--content-padding-block-override: unset;
 	}
@@ -163,7 +163,7 @@
 	}
 }
 
-@media (min-width: 62.5em) {
+@container (min-width: 62.5em) {
 	:where(.leo-slide-lodging .amenities) {
 		gap: var(--space-6);
 	}

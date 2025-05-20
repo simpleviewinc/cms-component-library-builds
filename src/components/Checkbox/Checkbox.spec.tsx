@@ -124,6 +124,28 @@ describe('Checkbox', () => {
 		});
 	});
 
+	it('should render children if passed in', () => {
+		render(
+			<Checkbox
+				label={label}
+				hint={hint}
+				id={id}
+				value={id}
+				data-testid='checkbox'
+			>
+				<div data-testid='child'>
+					<p>hi</p>
+				</div>
+			</Checkbox>,
+		);
+
+		const checkbox = screen.getByLabelText(label);
+		const child = screen.getByTestId('child');
+
+		expect(checkbox).toBeVisible();
+		expect(child).toBeVisible();
+	});
+
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Checkbox

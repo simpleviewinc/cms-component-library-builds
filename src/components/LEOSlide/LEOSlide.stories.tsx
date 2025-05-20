@@ -7,6 +7,7 @@ import listingData, {
 import eventData from '../../utils/test-data/LEO/EventTestData';
 import offerData from '../../utils/test-data/LEO/OfferTestData';
 import { GenerateSourcesProps } from '../../hooks';
+import { POI } from '../Map/types';
 
 export default {
 	title: 'Widgets/LEO Slide',
@@ -150,7 +151,7 @@ const MapTemplate: StoryFn<LEOSlideStoryArgs> = (
 	} = {
 		...args,
 	};
-	const [slideId, setSlideId] = useState<string>('');
+	const [slideId, setSlideId] = useState<POI['recid']>('');
 	return (
 		<div style={{ maxWidth: `${width}px` }}>
 			<LEOSlide

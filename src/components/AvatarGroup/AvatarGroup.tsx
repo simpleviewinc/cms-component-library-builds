@@ -25,7 +25,7 @@ export type AvatarGroupProps = {
 	/**
 	 * The text for the second line of text next to the image.
 	 */
-	subHeaderText: string;
+	subHeaderText?: string;
 	/**
 	 * The link object for the avatar group.
 	 */

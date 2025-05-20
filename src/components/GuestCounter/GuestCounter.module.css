@@ -1,7 +1,7 @@
 :where(.guest-counter .trigger-button) {
 	position: relative;
-	padding: var(--padding-override, 10px 24px 10px 20px);
-	min-width: var(--min-width-override, 78px);
+	padding: var(--guest-counter-padding-override, 10px 24px 10px 20px);
+	min-width: var(--guest-counter-min-width-override, 78px);
 	border-top-left-radius: 0;
 	border-bottom-left-radius: 0;
 	justify-content: center;
