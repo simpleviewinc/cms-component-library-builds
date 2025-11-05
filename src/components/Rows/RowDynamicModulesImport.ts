@@ -4,33 +4,33 @@ const loadStyles = async (type: RowComponentType) => {
 	let module;
 	switch (type) {
 		case 'card':
-			module = await import('./styles/CardRow.modules.css');
+			module = await import('./styles/CardRow.module.css');
 			break;
 		case 'cover':
-			module = await import('./styles/CoverRow.modules.css');
+			module = await import('./styles/CoverRow.module.css');
 			break;
 		case 'tidbit':
-			module = await import('./styles/TidbitRows.modules.css');
+			module = await import('./styles/TidbitRows.module.css');
 			break;
 		case 'tile':
-			module = await import('./styles/TileRow.modules.css');
+			module = await import('./styles/TileRow.module.css');
 			break;
 		case 'iconTile':
-			module = await import('./styles/IconTileRow.modules.css');
+			module = await import('./styles/IconTileRow.module.css');
 			break;
 		case 'postcard':
-			module = await import('./styles/PostcardRow.modules.css');
+			module = await import('./styles/PostcardRow.module.css');
 			break;
 		case 'imageTidbit':
 			module = await import(
-				'./styles/ImageTidbitRow.modules.css'
+				'./styles/ImageTidbitRow.module.css'
 			);
 			break;
 		case 'iconTidbit':
-			module = await import('./styles/IconTidbitRow.modules.css');
+			module = await import('./styles/IconTidbitRow.module.css');
 			break;
 		case 'dateTidbit':
-			module = await import('./styles/DateTidbitRow.modules.css');
+			module = await import('./styles/DateTidbitRow.module.css');
 			break;
 		default:
 			module = null;
