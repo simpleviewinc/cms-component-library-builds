@@ -10,9 +10,7 @@ const loadStyles = async (type: CarouselComponentType) => {
 			module = await import('./styles/CoverCarousel.module.css');
 			break;
 		case 'tidbit':
-			module = await import(
-				'./styles/TidbitCarousel.module.css'
-			);
+			module = await import('./styles/TidbitCarousel.module.css');
 			break;
 		case 'tile':
 			module = await import('./styles/TileCarousel.module.css');

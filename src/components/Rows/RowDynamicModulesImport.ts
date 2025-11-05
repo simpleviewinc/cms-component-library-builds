@@ -22,9 +22,7 @@ const loadStyles = async (type: RowComponentType) => {
 			module = await import('./styles/PostcardRow.module.css');
 			break;
 		case 'imageTidbit':
-			module = await import(
-				'./styles/ImageTidbitRow.module.css'
-			);
+			module = await import('./styles/ImageTidbitRow.module.css');
 			break;
 		case 'iconTidbit':
 			module = await import('./styles/IconTidbitRow.module.css');
