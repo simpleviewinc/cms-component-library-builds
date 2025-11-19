@@ -118,7 +118,7 @@
 		"@fortawesome/sharp-regular-svg-icons": "^6.5.1",
 		"@fortawesome/sharp-solid-svg-icons": "^6.2.1",
 		"@fortawesome/sharp-thin-svg-icons": "^6.5.1",
-		"cheerio": "^1.0.0-rc.12",
+		"cheerio": "^1.1.2",
 		"date-fns": "^4.1.0",
 		"google-map-react": "^2.2.1",
 		"he": "^1.2.0",
