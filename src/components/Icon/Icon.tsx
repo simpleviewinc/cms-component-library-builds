@@ -46,8 +46,12 @@ export type IconProps = {
 	React.HTMLAttributes<SVGSVGElement> &
 	Omit<FontAwesomeIconProps, 'icon'>;
 
-/**
- * The Icon component is a wrapper for `<FontAwesomeIcon>`. It automatically looks up the requested icon by name and appearance and returns an SVG icon.
+ /**
+ * The Icon component displays Font Awesome icons (v6 https://fontawesome.com/v6/search).
+ *
+ * To use, import an icon from a Font Awesome package (e.g., `@fortawesome/pro-solid-svg-icons`) and pass it to the `def` prop.
+ *
+ * Example: `import { faCaretRight } from '@fortawesome/pro-solid-svg-icons';` `<Icon def={faCaretRight} />`
  */
 const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	{
