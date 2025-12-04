@@ -46,7 +46,7 @@ export type IconProps = {
 	React.HTMLAttributes<SVGSVGElement> &
 	Omit<FontAwesomeIconProps, 'icon'>;
 
- /**
+/**
  * The Icon component displays Font Awesome icons (v6 https://fontawesome.com/v6/search).
  *
  * To use, import an icon from a Font Awesome package (e.g., `@fortawesome/pro-solid-svg-icons`) and pass it to the `def` prop.
