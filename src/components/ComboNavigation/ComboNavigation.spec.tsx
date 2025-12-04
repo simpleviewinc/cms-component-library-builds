@@ -84,10 +84,10 @@ describe('ComboNavigation', () => {
 					},
 				]}
 				openIcon={{
-					def: faDinosaur
+					def: faDinosaur,
 				}}
 				closeIcon={{
-					def: faAbacus
+					def: faAbacus,
 				}}
 				data-testid='test-combo-nav'
 			/>,

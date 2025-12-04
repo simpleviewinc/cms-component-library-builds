@@ -1,5 +1,8 @@
 import React, { forwardRef } from 'react';
-import { faAngleLeft, faAngleRight } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faAngleLeft,
+	faAngleRight,
+} from '@fortawesome/pro-solid-svg-icons';
 
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';

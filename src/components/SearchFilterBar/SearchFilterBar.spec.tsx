@@ -3,7 +3,14 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
-import { faCalendarDays, faFileLines, faList, faNewspaper, faTicket, faWindow } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faCalendarDays,
+	faFileLines,
+	faList,
+	faNewspaper,
+	faTicket,
+	faWindow,
+} from '@fortawesome/pro-regular-svg-icons';
 import SearchFilterBar, {
 	SearchFilterBarFilterButton,
 } from './SearchFilterBar';
@@ -34,7 +41,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Blog',
 		count: 14,
 		icon: {
-			def: faFileLines
+			def: faFileLines,
 		},
 	},
 	{
@@ -58,7 +65,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Offers',
 		count: 5,
 		icon: {
-			def: faTicket
+			def: faTicket,
 		},
 	},
 	{
@@ -66,7 +73,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Events',
 		count: 1,
 		icon: {
-			def: faCalendarDays
+			def: faCalendarDays,
 		},
 	},
 ];

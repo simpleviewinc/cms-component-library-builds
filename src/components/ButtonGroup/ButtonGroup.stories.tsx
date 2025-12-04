@@ -40,7 +40,7 @@ Default.args = {
 				label='This is a label'
 				size='large'
 				startIcon={{
-					def: faDinosaur
+					def: faDinosaur,
 				}}
 				variant='secondary'
 				// eslint-disable-next-line no-console
@@ -53,7 +53,7 @@ Default.args = {
 				label='This is a label'
 				size='large'
 				startIcon={{
-					def: faDinosaur
+					def: faDinosaur,
 				}}
 				variant='primary'
 				// eslint-disable-next-line no-console

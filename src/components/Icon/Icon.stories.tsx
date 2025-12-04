@@ -1,6 +1,12 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faCaretRight, faDinosaur, faArrowRight, faChevronRight, faRight } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faCaretRight,
+	faDinosaur,
+	faArrowRight,
+	faChevronRight,
+	faRight,
+} from '@fortawesome/pro-solid-svg-icons';
 import IconComponent, { IconSizes } from './Icon';
 import Button from '../Button';
 

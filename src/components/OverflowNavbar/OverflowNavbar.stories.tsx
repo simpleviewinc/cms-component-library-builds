@@ -1,6 +1,9 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faChevronRight, faList } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faChevronRight,
+	faList,
+} from '@fortawesome/pro-solid-svg-icons';
 import OverflowNavbar, {
 	type OverflowNavbarProps,
 } from './OverflowNavbar';
@@ -33,7 +36,7 @@ Default.args = {
 		size: 'large',
 		variant: 'primary',
 		endIcon: {
-			def: faList
+			def: faList,
 		},
 		'aria-label': 'All Categories',
 	},

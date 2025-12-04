@@ -1,6 +1,10 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faCloud, faHeart, faSearch } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faCloud,
+	faHeart,
+	faSearch,
+} from '@fortawesome/pro-regular-svg-icons';
 import NavCallsToAction, {
 	type NavCallsToActionProps,
 } from './NavCallsToAction';

@@ -1,5 +1,20 @@
-import { faFacebookF, faInstagram, faSnapchat, faTiktok, faTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
-import { faBagShopping, faCarSide, faCircleParking, faPaw, faTablePicnic, faUtensils, faWaterLadder } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faFacebookF,
+	faInstagram,
+	faSnapchat,
+	faTiktok,
+	faTwitter,
+	faYoutube,
+} from '@fortawesome/free-brands-svg-icons';
+import {
+	faBagShopping,
+	faCarSide,
+	faCircleParking,
+	faPaw,
+	faTablePicnic,
+	faUtensils,
+	faWaterLadder,
+} from '@fortawesome/pro-regular-svg-icons';
 import { faMagicWandSparkles } from '@fortawesome/pro-solid-svg-icons';
 import {
 	DataType,

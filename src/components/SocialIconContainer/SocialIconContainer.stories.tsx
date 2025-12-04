@@ -59,9 +59,7 @@ const defaultStorySocials = socialMedia.map((item) => {
 			className={styles.item}
 		>
 			<SocialIcon
-				socialName={
-					item.social_network as keyof SocialTypes
-				}
+				socialName={item.social_network as keyof SocialTypes}
 				sizeVariant='md'
 				link={item.link}
 			/>

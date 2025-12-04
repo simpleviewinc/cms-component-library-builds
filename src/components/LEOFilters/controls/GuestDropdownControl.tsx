@@ -1,6 +1,10 @@
 import React from 'react';
 import { format as formatDate } from 'date-fns';
-import { faArrowRight, faCalendar, faClose } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faArrowRight,
+	faCalendar,
+	faClose,
+} from '@fortawesome/pro-regular-svg-icons';
 import { faCheck, faTrashCan } from '@fortawesome/pro-solid-svg-icons';
 import type { LEOFilter, LEOFilterGuestDropdown } from '../types';
 import DatePicker from '../../DatePicker';

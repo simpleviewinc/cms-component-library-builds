@@ -40,7 +40,7 @@ const MapPlaceholder = forwardRef<
 		variant = 'primary',
 		size = 'xlarge',
 		startIcon = {
-			def: faLocationDot
+			def: faLocationDot,
 		},
 		placeholderImage,
 		aspectRatio = [626, 980],

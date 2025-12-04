@@ -44,7 +44,7 @@ MapPlaceholder.args = {
 	size: 'xlarge',
 	variant: 'primary',
 	startIcon: {
-		def: faLocationDot
+		def: faLocationDot,
 	},
 };
 MapPlaceholder.argTypes = {

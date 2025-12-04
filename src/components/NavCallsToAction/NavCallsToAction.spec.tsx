@@ -2,7 +2,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { faCloudRain, faHeart, faSearch } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faCloudRain,
+	faHeart,
+	faSearch,
+} from '@fortawesome/pro-regular-svg-icons';
 import NavCallsToAction from './NavCallsToAction';
 import { Text } from '../Text';
 import Link from '../Link';

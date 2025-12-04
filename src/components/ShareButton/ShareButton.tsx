@@ -132,7 +132,7 @@ const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 			className = '',
 			popoverArgs,
 			buttonIcon = {
-				def: faArrowUpFromBracket
+				def: faArrowUpFromBracket,
 			},
 			buttonText,
 			colorVariant = 'light',

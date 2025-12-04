@@ -47,7 +47,7 @@ const MediaGalleryPostcard = forwardRef<
 				aria-labelledby='postcard-media-count'
 				className={styles['postcard-media-tag']}
 				startIcon={{
-					def: faCamera
+					def: faCamera,
 				}}
 				colorVariant='dark'
 				size='large'

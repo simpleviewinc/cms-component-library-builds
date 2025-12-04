@@ -39,7 +39,7 @@ describe('FavoriteCounter', () => {
 			<FavoriteCounter
 				numberOfFavorites={4}
 				icon={{
-					def: faDinosaur
+					def: faDinosaur,
 				}}
 				data-testid='test-tb'
 			/>,

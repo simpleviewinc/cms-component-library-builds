@@ -5,7 +5,10 @@ import React, {
 	useState,
 } from 'react';
 import { debounce } from 'lodash';
-import { faCheck, faSlidersSimple } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faCheck,
+	faSlidersSimple,
+} from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -341,7 +344,7 @@ const SearchFilterBar = forwardRef<
 							className={`apply-btn ${styles['apply-btn']}`}
 							size='large'
 							startIcon={{
-								def: faCheck
+								def: faCheck,
 							}}
 							onClick={() =>
 								setIsFilterOverlayOpen(false)

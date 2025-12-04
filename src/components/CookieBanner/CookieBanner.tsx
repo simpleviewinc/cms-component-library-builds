@@ -61,7 +61,7 @@ const CookieBanner = forwardRef<HTMLDialogElement, CookieBannerProps>(
 			buttonText = 'Accept',
 			closeIcon = {
 				iconSize: 'lg',
-				def: faXmark
+				def: faXmark,
 			},
 			className = '',
 			...otherProps

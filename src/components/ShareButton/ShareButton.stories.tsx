@@ -29,7 +29,7 @@ const defaultArgs: ShareButtonProps = {
 		dismiss: 'auto',
 	},
 	buttonIcon: {
-		def: faArrowUpFromBracket
+		def: faArrowUpFromBracket,
 	},
 	pageUrl: '',
 	pageTitle: '',

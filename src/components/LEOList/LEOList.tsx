@@ -1,6 +1,12 @@
 import React, { forwardRef, useEffect, useState } from 'react';
 import { debounce } from 'lodash';
-import { faCheck, faLocationDot, faSlidersSimple, faTrashCan, faXmark } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faCheck,
+	faLocationDot,
+	faSlidersSimple,
+	faTrashCan,
+	faXmark,
+} from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -211,7 +217,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 									<ButtonGroup>
 										<Button
 											size='small'
-											startIcon={{ def: faTrashCan }}
+											startIcon={{
+												def: faTrashCan,
+											}}
 											onClick={() => {
 												onFiltersClear?.();
 												setIsFilterMenuOpen(
@@ -303,7 +311,9 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 											setIsFilterMenuOpen(true)
 										}
 										size='xlarge'
-										startIcon={{ def: faSlidersSimple }}
+										startIcon={{
+											def: faSlidersSimple,
+										}}
 									>
 										Filters
 										{!!filterBarArgs.selectedFilters
@@ -319,7 +329,11 @@ const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
 											)
 										}
 										size='xlarge'
-										startIcon={{ def: isMapVisible ? faXmark : faLocationDot }}
+										startIcon={{
+											def: isMapVisible
+												? faXmark
+												: faLocationDot,
+										}}
 										aria-label={`${
 											isMapVisible
 												? 'Close'

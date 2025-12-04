@@ -11,7 +11,7 @@ export type ExitButtonProps = Omit<
 	/**
 	 * The Font Awesome icon definition
 	 */
-	icon?: IconProps["def"];
+	icon?: IconProps['def'];
 };
 
 /**
@@ -42,11 +42,13 @@ const ExitButton = forwardRef<HTMLButtonElement, ExitButtonProps>(
 				size='large'
 				className={classes}
 				label={label}
-				startIcon={icon && {
-					def: icon,
-					iconSize: 'md',
-					widthType: 'fixed',
-				}}
+				startIcon={
+					icon && {
+						def: icon,
+						iconSize: 'md',
+						widthType: 'fixed',
+					}
+				}
 				{...otherProps}
 			/>
 		);

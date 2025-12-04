@@ -11,7 +11,7 @@ describe('Bullet', () => {
 		// Arrange
 		const options: BulletProps = {
 			marker: {
-				def: faUmbrellaBeach
+				def: faUmbrellaBeach,
 			},
 		};
 		const queryOptions = {

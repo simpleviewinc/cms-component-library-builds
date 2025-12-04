@@ -95,9 +95,7 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 					setIsOpen={setIsOpen}
 					customButton={
 						<ExpandButton
-							icon={
-								mapExpandButtonIcon || faExpand
-							}
+							icon={mapExpandButtonIcon || faExpand}
 						/>
 					}
 				>

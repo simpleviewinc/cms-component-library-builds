@@ -1,6 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faArrowRight, faCactus, faPlateWheat, faSquareXmark } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faArrowRight,
+	faCactus,
+	faPlateWheat,
+	faSquareXmark,
+} from '@fortawesome/pro-solid-svg-icons';
 import Announcements, {
 	type AnnouncementsProps,
 } from './Announcements';

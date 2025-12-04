@@ -2,7 +2,10 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { faArrowLeft, faArrowRight } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faArrowLeft,
+	faArrowRight,
+} from '@fortawesome/pro-solid-svg-icons';
 import Button from './Button';
 import {
 	LinkButtonSizes,
@@ -108,13 +111,7 @@ describe('Button', () => {
 	// test that checks that the startIcon prop is applied
 	it('should apply the startIcon prop', () => {
 		// Act
-		render(
-			<Button
-				startIcon={{ def: faArrowLeft }}
-			>
-				test
-			</Button>,
-		);
+		render(<Button startIcon={{ def: faArrowLeft }}>test</Button>);
 		// Assert
 		expect(screen.getByRole('button')).toContainHTML('svg');
 	});
@@ -122,13 +119,7 @@ describe('Button', () => {
 	// test that checks that the endIcon prop is applied and an svg is displaying
 	it('should apply the endIcon prop', () => {
 		// Act
-		render(
-			<Button
-				endIcon={{ def: faArrowRight }}
-			>
-				test
-			</Button>,
-		);
+		render(<Button endIcon={{ def: faArrowRight }}>test</Button>);
 		// Assert
 		expect(screen.getByRole('button')).toContainHTML('svg');
 	});

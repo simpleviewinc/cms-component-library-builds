@@ -1,5 +1,9 @@
 import React, { forwardRef } from 'react';
-import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faEnvelope,
+	faLocationDot,
+	faPhone,
+} from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';

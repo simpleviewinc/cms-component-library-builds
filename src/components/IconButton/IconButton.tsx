@@ -13,7 +13,7 @@ export type IconButtonProps = {
 	/**
 	 * The Font Awesome icon definition
 	 */
-	def: IconProps["def"];
+	def: IconProps['def'];
 	/**
 	 * Sets the aria-label attribute for the button
 	 */

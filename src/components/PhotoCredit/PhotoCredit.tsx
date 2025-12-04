@@ -17,7 +17,7 @@ export type PhotoCreditProps = {
 	/**
 	 * Sets the name of the icon as it appears in the Font Awesome library (https://fontawesome.com/icons/)
 	 */
-	icon?: IconProps["def"];
+	icon?: IconProps['def'];
 	/**
 	 * Hides the icon from view.
 	 */

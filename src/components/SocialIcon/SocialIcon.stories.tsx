@@ -23,8 +23,7 @@ const Template: StoryFn<typeof SocialIcon> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	socialName: socialMedia[0]
-		.social_network as keyof SocialTypes,
+	socialName: socialMedia[0].social_network as keyof SocialTypes,
 	sizeVariant: 'sm',
 	link: socialMedia[0].link,
 };
@@ -38,6 +37,6 @@ CustomSocial.args = {
 		target: '_blank',
 	},
 	customIcon: {
-		def: faPinterestP
+		def: faPinterestP,
 	},
 };

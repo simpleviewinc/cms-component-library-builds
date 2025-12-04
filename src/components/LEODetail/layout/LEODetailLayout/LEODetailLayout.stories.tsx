@@ -1,6 +1,12 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faChevronRight, faEnvelope, faGlobe, faLocationDot, faPhone } from '@fortawesome/pro-light-svg-icons';
+import {
+	faChevronRight,
+	faEnvelope,
+	faGlobe,
+	faLocationDot,
+	faPhone,
+} from '@fortawesome/pro-light-svg-icons';
 import LEODetailLayout, {
 	type LEODetailLayoutProps,
 } from './LEODetailLayout';

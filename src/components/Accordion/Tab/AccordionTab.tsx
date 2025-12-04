@@ -1,5 +1,8 @@
 import React, { forwardRef, useContext } from 'react';
-import { faMinusCircle, faPlusCircle } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faMinusCircle,
+	faPlusCircle,
+} from '@fortawesome/pro-regular-svg-icons';
 import {
 	SVComponentWithChildren,
 	HeadingType,
@@ -28,11 +31,11 @@ export type AccordionTabProps = {
 	/**
 	 * The Font Awesome icon definition to use when the tab is closed.
 	 */
-	closedIcon?: IconProps["def"];
+	closedIcon?: IconProps['def'];
 	/**
 	 * The Font Awesome icon definition to use when the tab is open.
 	 */
-	openIcon?: IconProps["def"];
+	openIcon?: IconProps['def'];
 	/**
 	 * Disable the interactivity of the tab.
 	 */

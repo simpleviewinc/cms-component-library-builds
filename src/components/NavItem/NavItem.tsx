@@ -10,7 +10,7 @@ import Icon, { IconProps } from '../Icon';
 import styles from './NavItem.module.css';
 
 export type NavItemIconType = {
-	def: IconProps["def"];
+	def: IconProps['def'];
 	iconSize?: IconProps['iconSize'];
 	customSize?: IconProps['customSize'];
 };

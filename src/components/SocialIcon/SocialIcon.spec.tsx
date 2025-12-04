@@ -13,8 +13,7 @@ describe('SocialIcons', () => {
 			<SocialIcon
 				data-testid='social-icon'
 				socialName={
-					socialMedia[0]
-						.social_network as keyof SocialTypes
+					socialMedia[0].social_network as keyof SocialTypes
 				}
 			/>,
 		);
@@ -26,14 +25,13 @@ describe('SocialIcons', () => {
 		render(
 			<SocialIcon
 				data-testid='social-icon'
-				socialName="facebook"
+				socialName='facebook'
 			/>,
 		);
 		const socialIcon = screen.getByTestId('social-icon');
 		const iconDefinition =
 			socialTypes[
-				socialMedia[0]
-					.social_network as keyof SocialTypes
+				socialMedia[0].social_network as keyof SocialTypes
 			];
 		const icon = socialIcon.querySelector(
 			`[data-icon=${iconDefinition.iconName}]`,
@@ -47,8 +45,7 @@ describe('SocialIcons', () => {
 			<SocialIcon
 				data-testid='social-icon'
 				socialName={
-					socialMedia[0]
-						.social_network as keyof SocialTypes
+					socialMedia[0].social_network as keyof SocialTypes
 				}
 			/>,
 		);
@@ -62,8 +59,7 @@ describe('SocialIcons', () => {
 			<SocialIcon
 				data-testid='social-icon'
 				socialName={
-					socialMedia[0]
-						.social_network as keyof SocialTypes
+					socialMedia[0].social_network as keyof SocialTypes
 				}
 				link={socialMedia[0].link}
 			/>,
@@ -82,8 +78,7 @@ describe('SocialIcons', () => {
 			<SocialIcon
 				data-testid='social-icon'
 				socialName={
-					socialMedia[0]
-						.social_network as keyof SocialTypes
+					socialMedia[0].social_network as keyof SocialTypes
 				}
 			/>,
 		);

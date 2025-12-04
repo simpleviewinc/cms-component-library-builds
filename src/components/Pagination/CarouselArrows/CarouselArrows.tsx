@@ -1,6 +1,12 @@
 import React, { forwardRef } from 'react';
-import { faAngleLeft as faAngleLeftSolid, faAngleRight as faAngleRightSolid } from '@fortawesome/pro-solid-svg-icons';
-import { faAngleLeft as faAngleLeftRegular, faAngleRight as faAngleRightRegular } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faAngleLeft as faAngleLeftSolid,
+	faAngleRight as faAngleRightSolid,
+} from '@fortawesome/pro-solid-svg-icons';
+import {
+	faAngleLeft as faAngleLeftRegular,
+	faAngleRight as faAngleRightRegular,
+} from '@fortawesome/pro-regular-svg-icons';
 import Icon, { IconProps } from '../../Icon';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -49,10 +55,16 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			size = 'small',
 			variant = 'primary',
 			prevIcon = {
-				def: size === "small" ? faAngleLeftRegular : faAngleLeftSolid,
+				def:
+					size === 'small'
+						? faAngleLeftRegular
+						: faAngleLeftSolid,
 			},
 			nextIcon = {
-				def: size === "small" ? faAngleRightRegular : faAngleRightSolid,
+				def:
+					size === 'small'
+						? faAngleRightRegular
+						: faAngleRightSolid,
 			},
 			isPrevDisabled,
 			isNextDisabled,

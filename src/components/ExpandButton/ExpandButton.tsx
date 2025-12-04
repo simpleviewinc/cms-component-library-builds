@@ -10,7 +10,7 @@ export type ExpandButtonProps = {
 	/**
 	 * Font Awesome icon to be placed to the left of the button text. If nothing is passed in, no icon will show.
 	 */
-	icon?: IconProps["def"];
+	icon?: IconProps['def'];
 	/**
 	 * Aria label attribute for screen readers
 	 */

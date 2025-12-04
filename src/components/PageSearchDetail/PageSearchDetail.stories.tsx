@@ -1,6 +1,13 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faCalendarDays, faFileLines, faList, faNewspaper, faTicket, faWindow } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faCalendarDays,
+	faFileLines,
+	faList,
+	faNewspaper,
+	faTicket,
+	faWindow,
+} from '@fortawesome/pro-regular-svg-icons';
 import PageSearchDetail, {
 	type PageSearchDetailProps,
 } from './PageSearchDetail';
@@ -31,7 +38,7 @@ Default.args = {
 				label: 'Listings',
 				count: 20,
 				icon: {
-					def: faList
+					def: faList,
 				},
 			},
 			{
@@ -39,7 +46,7 @@ Default.args = {
 				label: 'Blog',
 				count: 14,
 				icon: {
-					def: faFileLines
+					def: faFileLines,
 				},
 			},
 			{
@@ -47,7 +54,7 @@ Default.args = {
 				label: 'Articles',
 				count: 10,
 				icon: {
-					def: faNewspaper
+					def: faNewspaper,
 				},
 			},
 			{
@@ -55,7 +62,7 @@ Default.args = {
 				label: 'Pages',
 				count: 6,
 				icon: {
-					def: faWindow
+					def: faWindow,
 				},
 			},
 			{
@@ -71,7 +78,7 @@ Default.args = {
 				label: 'Events',
 				count: 1,
 				icon: {
-					def: faCalendarDays
+					def: faCalendarDays,
 				},
 			},
 		],

@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faCactus, faPlateWheat } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faCactus,
+	faPlateWheat,
+} from '@fortawesome/pro-solid-svg-icons';
 import ComboNavbar, { type ComboNavbarProps } from './ComboNavbar';
 import {
 	navTree,

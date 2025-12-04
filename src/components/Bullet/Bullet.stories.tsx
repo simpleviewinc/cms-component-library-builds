@@ -19,6 +19,6 @@ TextMarker.args = {
 export const IconMarker = Template.bind({});
 IconMarker.args = {
 	marker: {
-		def: faUmbrellaBeach
+		def: faUmbrellaBeach,
 	} as IconProps,
 };

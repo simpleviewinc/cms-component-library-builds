@@ -29,7 +29,7 @@ export type IconProps = {
 	/**
 	 * The Font Awesome icon definition
 	 */
-	def: IconDefinition
+	def: IconDefinition;
 	/**
 	 * Sets the size of the icon
 	 */

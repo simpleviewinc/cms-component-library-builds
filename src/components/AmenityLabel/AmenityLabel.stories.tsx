@@ -21,7 +21,7 @@ export const WithIcon = Template.bind({});
 WithIcon.args = {
 	title: 'Amenity Label',
 	icon: {
-		def: faPaw
+		def: faPaw,
 	},
 	size: 'sm',
 	'aria-label': 'Amenity',

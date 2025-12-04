@@ -119,7 +119,7 @@ const CardLayoutTemplate = forwardRef<
 								aria-hidden='true'
 								className={styles['card-media-tag']}
 								startIcon={{
-									def: faCamera
+									def: faCamera,
 								}}
 								colorVariant='dark'
 								size='large'

@@ -117,7 +117,7 @@ const CoverLayoutTemplate = forwardRef<
 							aria-hidden='true'
 							className={styles['cover-media-tag']}
 							startIcon={{
-								def: faCamera
+								def: faCamera,
 							}}
 							colorVariant='dark'
 							size='large'

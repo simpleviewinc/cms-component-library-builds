@@ -1,7 +1,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { faArrowLeft, faArrowRight } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faArrowLeft,
+	faArrowRight,
+} from '@fortawesome/pro-solid-svg-icons';
 import Sticker from './Sticker';
 
 expect.extend(toHaveNoViolations);

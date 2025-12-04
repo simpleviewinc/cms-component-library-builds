@@ -1,6 +1,11 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
-import { faCat, faLeaf, faSparkles, faStar } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faCat,
+	faLeaf,
+	faSparkles,
+	faStar,
+} from '@fortawesome/pro-solid-svg-icons';
 import TrailDetail, { TrailDetailProps } from './TrailDetail';
 import { Text } from '../Text';
 import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
@@ -116,7 +121,7 @@ TrailCustom.args = {
 			dismiss: 'manual',
 		},
 		buttonIcon: {
-			def: faSparkles
+			def: faSparkles,
 		},
 	},
 	mapPlaceholderProps: {

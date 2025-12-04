@@ -1,5 +1,8 @@
 import React, { forwardRef } from 'react';
-import { faChevronRight, faGlobe } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faChevronRight,
+	faGlobe,
+} from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';

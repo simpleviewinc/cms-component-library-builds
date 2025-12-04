@@ -1,5 +1,9 @@
 import React, { forwardRef } from 'react';
-import { faChevronRight, faGlobe, faLocationDot } from '@fortawesome/pro-regular-svg-icons';
+import {
+	faChevronRight,
+	faGlobe,
+	faLocationDot,
+} from '@fortawesome/pro-regular-svg-icons';
 import type { TrailData } from '../TrailDetail';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';

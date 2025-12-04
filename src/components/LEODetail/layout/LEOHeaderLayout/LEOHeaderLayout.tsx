@@ -218,7 +218,7 @@ const LEOHeaderLayout = forwardRef<
 									isOpen={isOpen}
 									setIsOpen={setIsOpen}
 									customButton={
-										<ExpandButton icon={faImages}/>
+										<ExpandButton icon={faImages} />
 									}
 								>
 									{`(${slideCount})`}

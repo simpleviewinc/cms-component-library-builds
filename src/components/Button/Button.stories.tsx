@@ -1,6 +1,12 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
-import { faAngleRight, faChevronRight, faDinosaur, faHome, faSunglasses } from '@fortawesome/pro-solid-svg-icons';
+import {
+	faAngleRight,
+	faChevronRight,
+	faDinosaur,
+	faHome,
+	faSunglasses,
+} from '@fortawesome/pro-solid-svg-icons';
 import ButtonComponent, { type ButtonProps } from './Button';
 
 export default {
@@ -19,10 +25,10 @@ Button.args = {
 	size: 'medium',
 	variant: 'primary',
 	startIcon: {
-		def: faDinosaur
+		def: faDinosaur,
 	},
 	endIcon: {
-		def: faAngleRight
+		def: faAngleRight,
 	},
 	label: 'This is a label',
 	children: 'Click Me',
@@ -33,7 +39,7 @@ IconButton.args = {
 	size: 'medium',
 	variant: 'primary',
 	startIcon: {
-		def: faSunglasses
+		def: faSunglasses,
 	},
 	label: 'This is a label',
 };
@@ -105,10 +111,10 @@ CustomButton.args = {
 	size: 'small',
 	variant: 'custom',
 	startIcon: {
-		def: faHome
+		def: faHome,
 	},
 	endIcon: {
-		def: faChevronRight
+		def: faChevronRight,
 	},
 	label: 'This is a label',
 	children: 'Custom Button',

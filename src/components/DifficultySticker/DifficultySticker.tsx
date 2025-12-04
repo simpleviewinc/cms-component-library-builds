@@ -25,7 +25,7 @@ export type DifficultyStickerProps = {
 	/**
 	 * The Font Awesome icon definition
 	 */
-	startIcon?: IconProps["def"]
+	startIcon?: IconProps['def'];
 } & SVComponent &
 	React.HTMLAttributes<HTMLSpanElement>;
 
@@ -33,13 +33,7 @@ const DifficultySticker = forwardRef<
 	HTMLSpanElement,
 	DifficultyStickerProps
 >(function Difficulty(
-	{
-		className = '',
-		level,
-		label,
-		startIcon = faCircle,
-		...props
-	},
+	{ className = '', level, label, startIcon = faCircle, ...props },
 	ref,
 ) {
 	const classes = getClasses({
@@ -68,7 +62,7 @@ const DifficultySticker = forwardRef<
 				<Sticker
 					title={label || defaultLabel[level]}
 					startIcon={{
-						def: startIcon
+						def: startIcon,
 					}}
 				/>
 			</span>

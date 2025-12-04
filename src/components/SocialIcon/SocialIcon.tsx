@@ -1,5 +1,14 @@
 import React, { forwardRef } from 'react';
-import { faFacebookF, faInstagram, faLinkedin, faReddit, faSnapchat, faTiktok, faTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import {
+	faFacebookF,
+	faInstagram,
+	faLinkedin,
+	faReddit,
+	faSnapchat,
+	faTiktok,
+	faTwitter,
+	faYoutube,
+} from '@fortawesome/free-brands-svg-icons';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
@@ -18,14 +27,14 @@ export enum LEOSocialMap {
 }
 
 export const socialTypes = {
-	'facebook': faFacebookF,
-	'instagram': faInstagram,
-	'snapchat': faSnapchat,
-	'tiktok': faTiktok,
+	facebook: faFacebookF,
+	instagram: faInstagram,
+	snapchat: faSnapchat,
+	tiktok: faTiktok,
 	'twitter-x': faTwitter,
-	'youtube': faYoutube,
-	'linkedin': faLinkedin,
-	'reddit': faReddit,
+	youtube: faYoutube,
+	linkedin: faLinkedin,
+	reddit: faReddit,
 } as const;
 
 export type SocialTypes = typeof socialTypes;

@@ -45,7 +45,7 @@ describe('AmenityLabel', () => {
 			<AmenityLabel
 				title='title'
 				icon={{
-					def: faPaw
+					def: faPaw,
 				}}
 			/>,
 		);

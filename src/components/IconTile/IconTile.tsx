@@ -25,12 +25,7 @@ export type IconTileProps = {
  */
 const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 	function IconTile(
-		{
-			data,
-			heading = 2,
-			className = '',
-			...props
-		},
+		{ data, heading = 2, className = '', ...props },
 		ref,
 	) {
 		const classes = getClasses({

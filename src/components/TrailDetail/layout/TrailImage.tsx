@@ -167,7 +167,12 @@ const TrailImage = forwardRef<HTMLDivElement, TrailImageProps>(
 								isOpen={isOpen}
 								setIsOpen={setIsOpen}
 								customButton={
-									<ExpandButton icon={imageExpandButtonIcon || faImages} />
+									<ExpandButton
+										icon={
+											imageExpandButtonIcon ||
+											faImages
+										}
+									/>
 								}
 							>
 								{imageExpandButtonText ||
