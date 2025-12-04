@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faArrowLeft, faArrowRight } from '@fortawesome/pro-solid-svg-icons';
 import Sticker from './Sticker';
 
 expect.extend(toHaveNoViolations);
@@ -57,7 +58,7 @@ describe('Sticker', () => {
 			<Sticker
 				title={title}
 				data-testid='start-icon'
-				startIcon={{ appearance: 'solid', name: startIconName }}
+				startIcon={{ def: faArrowLeft }}
 			/>,
 		);
 		// Assert that there is an icon
@@ -79,7 +80,7 @@ describe('Sticker', () => {
 			<Sticker
 				title={title}
 				data-testid='end-icon'
-				endIcon={{ appearance: 'solid', name: endIconName }}
+				endIcon={{ def: faArrowLeft }}
 			/>,
 		);
 		// Assert that there is an icon
@@ -102,8 +103,8 @@ describe('Sticker', () => {
 			<Sticker
 				title={title}
 				data-testid='both-icons'
-				startIcon={{ appearance: 'solid', name: startIconName }}
-				endIcon={{ appearance: 'solid', name: endIconName }}
+				startIcon={{ def: faArrowLeft }}
+				endIcon={{ def: faArrowLeft }}
 			/>,
 		);
 		// Assert that there is an icon
@@ -131,7 +132,7 @@ describe('Sticker', () => {
 			<Sticker
 				title={title}
 				data-testid='start-icon-no-title'
-				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
+				startIcon={{ def: faArrowLeft }}
 			/>,
 		);
 		// Assert
@@ -145,8 +146,8 @@ describe('Sticker', () => {
 		const { container } = render(
 			<Sticker
 				title={title}
-				endIcon={{ appearance: 'solid', name: 'arrow-right' }}
-				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
+				endIcon={{ def: faArrowRight }}
+				startIcon={{ def: faArrowLeft }}
 			/>,
 		);
 		const results = await axe(container);

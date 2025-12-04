@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faChevronRight, faEnvelope, faGlobe, faLocationDot, faPhone } from '@fortawesome/pro-light-svg-icons';
 import LEODetailLayout, {
 	type LEODetailLayoutProps,
 } from './LEODetailLayout';
@@ -69,26 +70,17 @@ const sidebarChildrenEls = (
 		}}
 	>
 		<div style={{ display: 'flex', gap: '0.5rem' }}>
-			<Icon
-				name='location-dot'
-				appearance='light'
-			/>
+			<Icon def={faLocationDot} />
 			<Text variant='textMd'>
 				{lodgingDetailTestData.address}
 			</Text>
 		</div>
 		<div style={{ display: 'flex', gap: '0.5rem' }}>
-			<Icon
-				name='phone'
-				appearance='light'
-			/>
+			<Icon def={faPhone} />
 			<Text>{lodgingDetailTestData.phone}</Text>
 		</div>
 		<div style={{ display: 'flex', gap: '0.5rem' }}>
-			<Icon
-				name='envelope'
-				appearance='light'
-			/>
+			<Icon def={faEnvelope} />
 			<Text variant='textMd'>{lodgingDetailTestData.email}</Text>
 		</div>
 		<div
@@ -124,10 +116,7 @@ const sidebarChildrenEls = (
 					>
 						{lodgingDetailTestData.tripAdvisor.reviewCount}{' '}
 						Reviews
-						<Icon
-							name='chevron-right'
-							appearance='light'
-						/>
+						<Icon def={faChevronRight} />
 					</Text>
 				</WrapLink>
 			)}
@@ -137,7 +126,7 @@ const sidebarChildrenEls = (
 				<SocialIcon
 					key={item.id}
 					socialName={
-						item.social_network as keyof typeof SocialTypes
+						item.social_network as keyof SocialTypes
 					}
 					sizeVariant='md'
 					link={item.link}
@@ -152,20 +141,14 @@ const sidebarChildrenEls = (
 					: null
 			}
 		>
-			<Icon
-				name='globe'
-				appearance='light'
-			/>
+			<Icon def={faGlobe} />
 			<Text
 				as='div'
 				variant='textMd'
 			>
 				Website
 			</Text>
-			<Icon
-				name='chevron-right'
-				appearance='light'
-			/>
+			<Icon def={faChevronRight} />
 		</WrapLink>
 	</div>
 );

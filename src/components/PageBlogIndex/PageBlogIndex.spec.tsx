@@ -2,6 +2,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faChevronRight, faList } from '@fortawesome/pro-solid-svg-icons';
 import PageBlogIndex, { PageBlogIndexProps } from './PageBlogIndex';
 import * as testData from '../../utils/test-data';
 import navCollectionTestData from '../../utils/test-data/collections/NavigationCollectionTestData';
@@ -24,13 +25,13 @@ const props: PageBlogIndexProps = {
 			size: 'large',
 			variant: 'primary',
 			endIcon: {
-				name: 'list',
+				def: faList,
 				iconSize: 'sm',
 			},
 			'aria-label': 'All Categories',
 		},
 		linkIcon: {
-			name: 'chevron-right',
+			def: faChevronRight,
 			iconSize: 'sm',
 		},
 		navLinkDescriptorText: 'Blog Categories:',

@@ -1,3 +1,6 @@
+import { faFacebookF, faInstagram, faSnapchat, faTiktok, faTwitter, faYoutube } from '@fortawesome/free-brands-svg-icons';
+import { faBagShopping, faCarSide, faCircleParking, faPaw, faTablePicnic, faUtensils, faWaterLadder } from '@fortawesome/pro-regular-svg-icons';
+import { faMagicWandSparkles } from '@fortawesome/pro-solid-svg-icons';
 import {
 	DataType,
 	CategoryMap,
@@ -62,8 +65,7 @@ export const accommodation: DataType = {
 			fieldid: 22,
 			typeid: 11,
 			icon: {
-				name: 'paw',
-				appearance: 'regular',
+				def: faPaw,
 			},
 		},
 		{
@@ -77,8 +79,7 @@ export const accommodation: DataType = {
 			fieldid: 23,
 			typeid: 11,
 			icon: {
-				name: 'water-ladder',
-				appearance: 'regular',
+				def: faWaterLadder,
 			},
 		},
 		{
@@ -92,8 +93,7 @@ export const accommodation: DataType = {
 			fieldid: 24,
 			typeid: 11,
 			icon: {
-				name: 'utensils',
-				appearance: 'regular',
+				def: faUtensils,
 			},
 		},
 	],
@@ -178,8 +178,7 @@ export const bookDirect: DataType = {
 			fieldid: 22,
 			typeid: 11,
 			icon: {
-				name: 'paw',
-				appearance: 'regular',
+				def: faPaw,
 			},
 		},
 		{
@@ -193,8 +192,7 @@ export const bookDirect: DataType = {
 			fieldid: 23,
 			typeid: 11,
 			icon: {
-				name: 'water-ladder',
-				appearance: 'regular',
+				def: faWaterLadder,
 			},
 		},
 		{
@@ -208,8 +206,7 @@ export const bookDirect: DataType = {
 			fieldid: 24,
 			typeid: 11,
 			icon: {
-				name: 'utensils',
-				appearance: 'regular',
+				def: faUtensils,
 			},
 		},
 	],
@@ -268,8 +265,7 @@ export const restaurant: DataType = {
 			fieldid: 22,
 			typeid: 11,
 			icon: {
-				name: 'table-picnic',
-				appearance: 'regular',
+				def: faTablePicnic,
 			},
 		},
 		{
@@ -283,8 +279,7 @@ export const restaurant: DataType = {
 			fieldid: 23,
 			typeid: 11,
 			icon: {
-				name: 'bag-shopping',
-				appearance: 'regular',
+				def: faBagShopping,
 			},
 		},
 		{
@@ -298,8 +293,7 @@ export const restaurant: DataType = {
 			fieldid: 24,
 			typeid: 11,
 			icon: {
-				name: 'car-side',
-				appearance: 'regular',
+				def: faCarSide,
 			},
 		},
 		{
@@ -313,8 +307,7 @@ export const restaurant: DataType = {
 			fieldid: 25,
 			typeid: 11,
 			icon: {
-				name: 'circle-parking',
-				appearance: 'regular',
+				def: faCircleParking,
 			},
 		},
 	],
@@ -576,7 +569,7 @@ export const navItem: DataType = {
 		thumbnail:
 			'https://images.unsplash.com/photo-1470565931308-9bdbacb80c60?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2976&q=80',
 	},
-	icon: 'wand-magic-sparkles',
+	icon: faMagicWandSparkles,
 	ctaLabel: 'See more now!',
 };
 
@@ -829,8 +822,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'facebook-f',
-			appearance: 'brands',
+			def: faFacebookF,
 		},
 	},
 	{
@@ -841,8 +833,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'x-twitter',
-			appearance: 'brands',
+			def: faTwitter,
 		},
 	},
 	{
@@ -853,8 +844,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'youtube',
-			appearance: 'brands',
+			def: faYoutube,
 		},
 	},
 	{
@@ -865,8 +855,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'instagram',
-			appearance: 'brands',
+			def: faInstagram,
 		},
 	},
 	{
@@ -877,8 +866,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'tiktok',
-			appearance: 'brands',
+			def: faTiktok,
 		},
 	},
 	{
@@ -889,8 +877,7 @@ export const socialMedia: SocialMediaLinkType[] = [
 			target: '_blank',
 		},
 		icon: {
-			name: 'snapchat',
-			appearance: 'brands',
+			def: faSnapchat,
 		},
 	},
 ];

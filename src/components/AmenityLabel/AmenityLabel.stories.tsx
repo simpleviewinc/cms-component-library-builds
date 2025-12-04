@@ -1,6 +1,10 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faPaw } from '@fortawesome/pro-solid-svg-icons';
+import { library } from '@fortawesome/fontawesome-svg-core';
 import AmenityLabel, { type AmenityLabelProps } from './AmenityLabel';
+
+library.add(faPaw);
 
 export default {
 	title: 'System Assets/LEO/Amenity Label',
@@ -17,8 +21,7 @@ export const WithIcon = Template.bind({});
 WithIcon.args = {
 	title: 'Amenity Label',
 	icon: {
-		name: 'paw',
-		appearance: 'solid',
+		def: faPaw
 	},
 	size: 'sm',
 	'aria-label': 'Amenity',

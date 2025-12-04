@@ -2,6 +2,7 @@
 import React from 'react';
 import { render } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faCalendarDays, faFileLines, faList, faNewspaper, faTicket, faWindow } from '@fortawesome/pro-regular-svg-icons';
 import PageSearchDetail, {
 	PageSearchDetailProps,
 } from './PageSearchDetail';
@@ -22,8 +23,7 @@ const props: PageSearchDetailProps = {
 				label: 'Listings',
 				count: 20,
 				icon: {
-					name: 'list',
-					appearance: 'regular',
+					def: faList
 				},
 			},
 			{
@@ -31,8 +31,7 @@ const props: PageSearchDetailProps = {
 				label: 'Blog',
 				count: 14,
 				icon: {
-					name: 'file-lines',
-					appearance: 'regular',
+					def: faFileLines
 				},
 			},
 			{
@@ -40,8 +39,7 @@ const props: PageSearchDetailProps = {
 				label: 'Articles',
 				count: 10,
 				icon: {
-					name: 'newspaper',
-					appearance: 'regular',
+					def: faNewspaper
 				},
 			},
 			{
@@ -49,8 +47,7 @@ const props: PageSearchDetailProps = {
 				label: 'Pages',
 				count: 6,
 				icon: {
-					name: 'window',
-					appearance: 'regular',
+					def: faWindow
 				},
 			},
 			{
@@ -58,8 +55,7 @@ const props: PageSearchDetailProps = {
 				label: 'Offers',
 				count: 5,
 				icon: {
-					name: 'ticket',
-					appearance: 'regular',
+					def: faTicket
 				},
 			},
 			{
@@ -67,8 +63,7 @@ const props: PageSearchDetailProps = {
 				label: 'Events',
 				count: 1,
 				icon: {
-					name: 'calendar-days',
-					appearance: 'regular',
+					def: faCalendarDays
 				},
 			},
 		],

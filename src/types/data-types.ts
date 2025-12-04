@@ -1,8 +1,7 @@
-import { IconName } from '@fortawesome/fontawesome-svg-core';
 import { LinkAsset } from '../components/Link';
 import { DifficultyLevel } from '../components/DifficultySticker';
 import { PriceRatingType } from '../components/PriceScale';
-import { IconPrefixes } from '../components/Icon';
+import { IconProps } from '../components/Icon';
 import { ImageType } from '../components/Image';
 
 export type CategoryMap = {
@@ -49,11 +48,6 @@ export type AssetType = {
 	altText?: string;
 };
 
-export type IconType = {
-	name: IconName;
-	appearance?: keyof typeof IconPrefixes;
-};
-
 export type BookingType = {
 	booking_price_avg?: number;
 	booking_price_total?: number;
@@ -88,7 +82,7 @@ export type AmenitiesType = {
 	digits?: number;
 	fieldid?: number;
 	typeid?: number;
-	icon?: IconType;
+	icon?: IconProps;
 };
 
 export type DataType = {
@@ -149,5 +143,5 @@ export type SocialMediaLinkType = {
 	/**
 	 * Social media brand logo or icon
 	 */
-	icon: IconType;
+	icon: IconProps;
 };

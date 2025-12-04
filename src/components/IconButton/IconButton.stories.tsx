@@ -1,4 +1,5 @@
 import { Meta, StoryFn } from '@storybook/react';
+import { faGamepadModern } from '@fortawesome/pro-solid-svg-icons';
 import React from 'react';
 import IconButton, { IconButtonProps } from './IconButton';
 import { LinkButtonSizes } from '../Button';
@@ -18,27 +19,27 @@ function markup(
 		>
 			<IconButton
 				{...args}
-				iconName='gamepad-modern'
+				def={faGamepadModern}
 				label='Gamer guuuuuuuuuuurl'
 				size={size}
 			/>
 			<IconButton
 				{...args}
-				iconName='gamepad-modern'
+				def={faGamepadModern}
 				label='Gamer guuuuuuuuuuurl'
 				variant='secondary'
 				size={size}
 			/>
 			<IconButton
 				{...args}
-				iconName='gamepad-modern'
+				def={faGamepadModern}
 				label='Gamer guuuuuuuuuuurl'
 				variant='link'
 				size={size}
 			/>
 			<IconButton
 				{...args}
-				iconName='gamepad-modern'
+				def={faGamepadModern}
 				label='Gamer guuuuuuuuuuurl'
 				variant='inherit'
 				size={size}
@@ -58,7 +59,7 @@ const Template: StoryFn<typeof IconButton> = (args) => (
 
 export const Standard = Template.bind({});
 Standard.args = {
-	iconName: 'gamepad-modern',
+	def: faGamepadModern,
 	label: 'Gamer guuuuuuuuuuurl',
 };
 

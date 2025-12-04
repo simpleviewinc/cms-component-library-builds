@@ -2,6 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faPaw } from '@fortawesome/pro-solid-svg-icons';
 import IconTidbit from './IconTidbit';
 import * as testData from '../../utils/test-data';
 
@@ -63,7 +64,7 @@ describe('IconTidbit', () => {
 			<IconTidbit
 				data={{
 					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
+					icon: { def: faPaw },
 				}}
 				listingsCategoryMap={testData.listingsCategoryMap}
 				heading={6}

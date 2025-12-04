@@ -1,4 +1,5 @@
 import React, { forwardRef, useId, useRef, useEffect } from 'react';
+import { faSearch, faXmarkLarge } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -99,16 +100,14 @@ const NavigationSearch = forwardRef<
 					type='button'
 				>
 					<Icon
+						def={faSearch}
 						className={styles['open-icon']}
-						name='search'
-						appearance='solid'
 						iconSize='md'
 						aria-hidden='true'
 					/>
 					<Icon
+						def={faXmarkLarge}
 						className={styles['close-icon']}
-						name='xmark-large'
-						appearance='solid'
 						iconSize='md'
 						aria-hidden='true'
 					/>

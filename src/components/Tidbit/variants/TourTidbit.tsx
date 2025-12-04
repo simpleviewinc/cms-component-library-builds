@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
@@ -19,9 +20,8 @@ const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 		const metaTextBody = data.time_range && (
 			<span className={styles['tidbit-time-range']}>
 				<Icon
-					appearance='regular'
+					def={faClock}
 					iconSize='sm'
-					name='clock'
 				/>
 				<span>{data.time_range}</span>
 			</span>

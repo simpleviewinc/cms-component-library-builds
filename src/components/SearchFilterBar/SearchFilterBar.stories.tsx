@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCalendarDays, faFileLines, faList, faNewspaper, faTicket, faWindow } from '@fortawesome/pro-regular-svg-icons';
 import SearchFilterBar, {
 	type SearchFilterBarProps,
 } from './SearchFilterBar';
@@ -38,8 +39,7 @@ Default.args = {
 			label: 'Listings',
 			count: 20,
 			icon: {
-				name: 'list',
-				appearance: 'regular',
+				def: faList,
 			},
 		},
 		{
@@ -47,8 +47,7 @@ Default.args = {
 			label: 'Blog',
 			count: 14,
 			icon: {
-				name: 'file-lines',
-				appearance: 'regular',
+				def: faFileLines
 			},
 		},
 		{
@@ -56,8 +55,7 @@ Default.args = {
 			label: 'Articles',
 			count: 10,
 			icon: {
-				name: 'newspaper',
-				appearance: 'regular',
+				def: faNewspaper
 			},
 		},
 		{
@@ -65,8 +63,7 @@ Default.args = {
 			label: 'Pages',
 			count: 6,
 			icon: {
-				name: 'window',
-				appearance: 'regular',
+				def: faWindow
 			},
 		},
 		{
@@ -74,8 +71,7 @@ Default.args = {
 			label: 'Offers',
 			count: 5,
 			icon: {
-				name: 'ticket',
-				appearance: 'regular',
+				def: faTicket
 			},
 		},
 		{
@@ -83,8 +79,7 @@ Default.args = {
 			label: 'Events',
 			count: 1,
 			icon: {
-				name: 'calendar-days',
-				appearance: 'regular',
+				def: faCalendarDays
 			},
 		},
 	],

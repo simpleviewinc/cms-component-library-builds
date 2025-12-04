@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faDinosaur } from '@fortawesome/pro-solid-svg-icons';
 import ButtonGroup, { type ButtonGroupProps } from './ButtonGroup';
 import Button from '../Button';
 
@@ -39,8 +40,7 @@ Default.args = {
 				label='This is a label'
 				size='large'
 				startIcon={{
-					appearance: 'solid',
-					name: 'dinosaur',
+					def: faDinosaur
 				}}
 				variant='secondary'
 				// eslint-disable-next-line no-console
@@ -53,8 +53,7 @@ Default.args = {
 				label='This is a label'
 				size='large'
 				startIcon={{
-					appearance: 'solid',
-					name: 'dinosaur',
+					def: faDinosaur
 				}}
 				variant='primary'
 				// eslint-disable-next-line no-console

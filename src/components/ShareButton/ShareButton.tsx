@@ -1,4 +1,6 @@
 import React, { CSSProperties, forwardRef } from 'react';
+import { faArrowUpFromBracket } from '@fortawesome/pro-solid-svg-icons';
+import { faEnvelope } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -74,8 +76,7 @@ const shareMenuItems: ShareButtonMenuItem[] = [
 		iconColor: 'var(--gray-600)',
 		icon: 'custom',
 		customIcon: {
-			name: 'envelope',
-			appearance: 'regular',
+			def: faEnvelope,
 		},
 		getUrl: ({ pageUrl, pageTitle }) =>
 			`mailto:?subject=${pageTitle}&body=${pageUrl}`,
@@ -131,8 +132,7 @@ const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
 			className = '',
 			popoverArgs,
 			buttonIcon = {
-				name: 'arrow-up-from-bracket',
-				appearance: 'solid',
+				def: faArrowUpFromBracket
 			},
 			buttonText,
 			colorVariant = 'light',

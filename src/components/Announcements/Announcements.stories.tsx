@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faArrowRight, faCactus, faPlateWheat, faSquareXmark } from '@fortawesome/pro-solid-svg-icons';
 import Announcements, {
 	type AnnouncementsProps,
 } from './Announcements';
@@ -188,8 +189,7 @@ const MenuCallouts = () => {
 				buttonUrl='https://simpleviewinc.com'
 				icon={
 					<Icon
-						name='cactus'
-						appearance='solid'
+						def={faCactus}
 						widthType='inherit'
 						iconSize='custom'
 						style={{ fontSize: '5rem', color: 'white' }}
@@ -227,8 +227,7 @@ const MenuCallouts = () => {
 				buttonUrl='https://simpleviewinc.com'
 				icon={
 					<Icon
-						name='plate-wheat'
-						appearance='solid'
+						def={faPlateWheat}
 						widthType='inherit'
 						iconSize='custom'
 						style={{ fontSize: '5rem', color: 'white' }}
@@ -334,7 +333,7 @@ ComboNav.args = {
 		variant: 'secondaryWhite',
 		label: (
 			<span>
-				Read More <Icon name='arrow-right' />
+				Read More <Icon def={faArrowRight} />
 			</span>
 		),
 	},
@@ -343,7 +342,7 @@ ComboNav.args = {
 		<>
 			<span style={{ paddingRight: '4px' }}>Close</span>
 			<Icon
-				name='square-xmark'
+				def={faSquareXmark}
 				iconSize='xl'
 			/>
 		</>

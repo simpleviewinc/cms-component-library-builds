@@ -1,22 +1,8 @@
 import React, { forwardRef } from 'react';
 import {
 	config,
-	IconName,
-	library,
-	IconLookup,
 	IconDefinition,
-	findIconDefinition,
 } from '@fortawesome/fontawesome-svg-core';
-import { fad } from '@fortawesome/pro-duotone-svg-icons';
-import { fal } from '@fortawesome/pro-light-svg-icons';
-import { far } from '@fortawesome/pro-regular-svg-icons';
-import { fas } from '@fortawesome/pro-solid-svg-icons';
-import { fat } from '@fortawesome/pro-thin-svg-icons';
-import { fass } from '@fortawesome/sharp-solid-svg-icons';
-import { fasr } from '@fortawesome/sharp-regular-svg-icons';
-import { fasl } from '@fortawesome/sharp-light-svg-icons';
-import { fast } from '@fortawesome/sharp-thin-svg-icons';
-import { fab } from '@fortawesome/free-brands-svg-icons';
 import {
 	FontAwesomeIcon,
 	FontAwesomeIconProps,
@@ -28,20 +14,6 @@ import styles from './Icon.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 
 config.autoAddCss = false;
-library.add(fas, far, fab, fad, fal, fat, fass, fasr, fasl, fast);
-
-export enum IconPrefixes {
-	'solid' = 'fas',
-	'regular' = 'far',
-	'light' = 'fal',
-	'thin' = 'fat',
-	'duotone' = 'fad',
-	'brands' = 'fab',
-	'sharp-solid' = 'fass',
-	'sharp-regular' = 'fasr',
-	'sharp-light' = 'fasl',
-	'sharp-thin' = 'fast',
-}
 
 export enum IconSizes {
 	'xs' = '0.625rem',
@@ -55,13 +27,9 @@ export type IconSizeOption = keyof typeof IconSizes | 'custom';
 
 export type IconProps = {
 	/**
-	 * Sets the name of the icon as it appears in the Font Awesome library (https://fontawesome.com/icons/)
+	 * The Font Awesome icon definition
 	 */
-	name: IconName;
-	/**
-	 * Sets the weight or appearance of the icon
-	 */
-	appearance?: keyof typeof IconPrefixes;
+	def: IconDefinition
 	/**
 	 * Sets the size of the icon
 	 */
@@ -83,8 +51,7 @@ export type IconProps = {
  */
 const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 	{
-		name,
-		appearance = 'solid',
+		def: iconDef,
 		widthType = 'fixed',
 		iconSize = 'md',
 		customSize,
@@ -97,12 +64,6 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 		classes: ['icon', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const prefix = IconPrefixes[appearance];
-	const iconLook: IconLookup = {
-		prefix,
-		iconName: name,
-	};
-	const iconDef: IconDefinition = findIconDefinition(iconLook);
 
 	const size =
 		iconSize === 'custom'

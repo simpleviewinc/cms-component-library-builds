@@ -76,9 +76,8 @@ const AmenityLabel = forwardRef<HTMLDivElement, AmenityLabelProps>(
 				>
 					{!!icon && (
 						<Icon
+							{...icon}
 							className={styles.icon}
-							name={icon.name}
-							appearance={icon.appearance}
 							iconSize='custom'
 							widthType='fixed'
 						/>

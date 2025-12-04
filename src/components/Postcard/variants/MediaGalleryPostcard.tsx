@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faCamera } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
@@ -46,8 +47,7 @@ const MediaGalleryPostcard = forwardRef<
 				aria-labelledby='postcard-media-count'
 				className={styles['postcard-media-tag']}
 				startIcon={{
-					name: 'camera',
-					appearance: 'regular',
+					def: faCamera
 				}}
 				colorVariant='dark'
 				size='large'

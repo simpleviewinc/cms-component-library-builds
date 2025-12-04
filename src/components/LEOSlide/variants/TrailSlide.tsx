@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faPersonHiking } from '@fortawesome/sharp-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
@@ -67,10 +68,9 @@ const TrailSlide = forwardRef<
 			{!!listingData.custom?.distance && (
 				<div className={styles['meta-wrapper']}>
 					<Icon
-						appearance='regular'
+						def={faPersonHiking}
 						iconSize='sm'
 						widthType='fixed'
-						name='person-hiking'
 					/>
 					<Text
 						className={styles['meta-text']}

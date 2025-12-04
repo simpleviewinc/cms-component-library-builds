@@ -203,7 +203,7 @@ const CascadingNavbar = forwardRef<
 				>
 					<SocialIcon
 						socialName={
-							icon.social_network as keyof typeof SocialTypes
+							icon.social_network as keyof SocialTypes
 						}
 						sizeVariant='sm'
 						link={icon.link}

@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
+import { faChevronRight, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
 import Accordion, { AccordionProps } from './Accordion';
 import AccordionTab from './Tab/AccordionTab';
 import { Text } from '../Text';
@@ -98,8 +99,7 @@ Default.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faDinosaur,
 		iconSize: 'sm',
 	},
 	heading: 3,
@@ -154,8 +154,7 @@ AllTabsOpen.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	heading: 3,
@@ -205,8 +204,7 @@ OneTabOpen.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	heading: 3,
@@ -261,8 +259,7 @@ MultipleTabsOpen.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	heading: 3,

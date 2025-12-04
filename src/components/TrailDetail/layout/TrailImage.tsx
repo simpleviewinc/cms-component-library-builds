@@ -1,4 +1,5 @@
 import React, { useState, useEffect, forwardRef } from 'react';
+import { faImages } from '@fortawesome/sharp-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -166,15 +167,7 @@ const TrailImage = forwardRef<HTMLDivElement, TrailImageProps>(
 								isOpen={isOpen}
 								setIsOpen={setIsOpen}
 								customButton={
-									<ExpandButton
-										icon={
-											imageExpandButtonIcon || {
-												name: 'images',
-												appearance:
-													'sharp-regular',
-											}
-										}
-									/>
+									<ExpandButton icon={imageExpandButtonIcon || faImages} />
 								}
 							>
 								{imageExpandButtonText ||

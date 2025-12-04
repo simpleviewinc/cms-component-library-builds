@@ -2,6 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faHelicopterSymbol } from '@fortawesome/pro-solid-svg-icons';
 import Icon from '../Icon';
 import NavigationCallout from './NavigationCallout';
 import '@testing-library/jest-dom';
@@ -28,8 +29,7 @@ const asset = {
 
 const iconComponent: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
-		name='helicopter-symbol'
-		appearance='solid'
+		def={faHelicopterSymbol}
 		widthType='inherit'
 		iconSize='custom'
 		style={{ fontSize: '5rem', color: 'white' }}
@@ -79,8 +79,7 @@ describe('NavigationCallout', () => {
 	it('should render the icon', () => {
 		const icon: React.FunctionComponentElement<typeof Icon> = (
 			<Icon
-				name='helicopter-symbol'
-				appearance='solid'
+				def={faHelicopterSymbol}
 				widthType='inherit'
 				iconSize='custom'
 				style={{ fontSize: '5rem', color: 'white' }}

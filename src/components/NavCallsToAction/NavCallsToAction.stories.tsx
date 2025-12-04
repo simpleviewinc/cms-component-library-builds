@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCloud, faHeart, faSearch } from '@fortawesome/pro-regular-svg-icons';
 import NavCallsToAction, {
 	type NavCallsToActionProps,
 } from './NavCallsToAction';
@@ -52,10 +53,7 @@ Default.args = {
 					gap: '6px',
 				}}
 			>
-				<Icon
-					name='cloud'
-					appearance='regular'
-				/>
+				<Icon def={faCloud} />
 				<Text
 					as='span'
 					variant='textMd'
@@ -74,10 +72,7 @@ Default.args = {
 					gap: '6px',
 				}}
 			>
-				<Icon
-					name='heart'
-					appearance='regular'
-				/>
+				<Icon def={faHeart} />
 				<Text
 					as='span'
 					variant='textMd'
@@ -89,10 +84,7 @@ Default.args = {
 					13
 				</Text>
 			</div>
-			<Icon
-				name='search'
-				appearance='regular'
-			/>
+			<Icon def={faSearch} />
 		</>
 	),
 	width: 400,

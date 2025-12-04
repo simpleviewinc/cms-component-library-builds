@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faChevronRight, faGlobe } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -41,14 +42,12 @@ const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
 			variant = 'primary',
 			text = 'Visit Website',
 			startIcon = {
-				name: 'globe',
-				appearance: 'regular',
+				def: faGlobe,
 				iconSize: 'md',
 			},
 			useEndIcon,
 			endIcon = {
-				name: 'chevron-right',
-				appearance: 'regular',
+				def: faChevronRight,
 				iconSize: 'md',
 			},
 			className = '',

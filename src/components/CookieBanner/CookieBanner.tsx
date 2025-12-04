@@ -1,4 +1,5 @@
 import React, { forwardRef, useRef, useState } from 'react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -60,8 +61,7 @@ const CookieBanner = forwardRef<HTMLDialogElement, CookieBannerProps>(
 			buttonText = 'Accept',
 			closeIcon = {
 				iconSize: 'lg',
-				name: 'xmark',
-				appearance: 'solid',
+				def: faXmark
 			},
 			className = '',
 			...otherProps

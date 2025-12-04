@@ -2,17 +2,13 @@ import React, { forwardRef } from 'react';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import * as DataTypes from '../../types/data-types';
-import Icon, { IconPrefixes } from '../Icon/Icon';
+import Icon from '../Icon/Icon';
 import { WrapLink } from '../Link';
 import { Text } from '../Text';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './IconTile.module.css';
 
 export type IconTileProps = {
-	/**
-	 * Sets the weight or appearance of the icon
-	 */
-	iconAppearance?: keyof typeof IconPrefixes;
 	/**
 	 * Determines the heading tag associated with the title.
 	 */
@@ -30,7 +26,6 @@ export type IconTileProps = {
 const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 	function IconTile(
 		{
-			iconAppearance = 'regular',
 			data,
 			heading = 2,
 			className = '',
@@ -53,8 +48,7 @@ const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
 					{...props}
 				>
 					<Icon
-						name={data.icon}
-						appearance={iconAppearance}
+						def={data.icon}
 						widthType='inherit'
 					/>
 					<Text

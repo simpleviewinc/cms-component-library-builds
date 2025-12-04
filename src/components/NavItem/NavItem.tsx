@@ -1,5 +1,6 @@
 import React, { useRef, useEffect } from 'react';
-import { IconName } from '@fortawesome/fontawesome-svg-core';
+import { faCirclePlus } from '@fortawesome/pro-solid-svg-icons';
+import { faCircleMinus } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -9,8 +10,7 @@ import Icon, { IconProps } from '../Icon';
 import styles from './NavItem.module.css';
 
 export type NavItemIconType = {
-	name: IconName;
-	appearance?: IconProps['appearance'];
+	def: IconProps["def"];
 	iconSize?: IconProps['iconSize'];
 	customSize?: IconProps['customSize'];
 };
@@ -89,13 +89,11 @@ const NavItem = ({
 	setOpenDropdowns = () => {},
 	useDropdownHeightTransitions = true,
 	openIcon = {
-		name: 'circle-plus',
-		appearance: 'solid',
+		def: faCirclePlus,
 		iconSize: 'md',
 	},
 	closeIcon = {
-		name: 'circle-minus',
-		appearance: 'regular',
+		def: faCircleMinus,
 		iconSize: 'md',
 	},
 	openIconInsideDropdownMenus = undefined,

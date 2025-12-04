@@ -1,4 +1,5 @@
 import React, { useState, forwardRef } from 'react';
+import { faExpand } from '@fortawesome/sharp-regular-svg-icons';
 import type { TrailData } from '../TrailDetail';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
@@ -68,7 +69,7 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 					id: 'placeholder',
 				},
 				variant: 'primary',
-				startIcon: { name: 'expand' },
+				startIcon: { def: faExpand },
 			},
 			className = '',
 			...otherProps
@@ -95,10 +96,7 @@ const TrailMap = forwardRef<HTMLDivElement, TrailMapProps>(
 					customButton={
 						<ExpandButton
 							icon={
-								mapExpandButtonIcon || {
-									name: 'expand',
-									appearance: 'sharp-regular',
-								}
+								mapExpandButtonIcon || faExpand
 							}
 						/>
 					}

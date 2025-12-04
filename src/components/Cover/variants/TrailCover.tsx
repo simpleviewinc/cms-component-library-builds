@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -44,7 +45,7 @@ const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						weight='medium'
 					>
 						<Icon
-							name='person-hiking'
+							def={faPersonHiking}
 							iconSize='sm'
 							widthType='fixed'
 						/>

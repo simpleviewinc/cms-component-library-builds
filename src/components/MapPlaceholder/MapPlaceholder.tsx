@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faLocationDot } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponentWithChildren } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -39,8 +40,7 @@ const MapPlaceholder = forwardRef<
 		variant = 'primary',
 		size = 'xlarge',
 		startIcon = {
-			name: 'location-dot',
-			appearance: 'solid',
+			def: faLocationDot
 		},
 		placeholderImage,
 		aspectRatio = [626, 980],

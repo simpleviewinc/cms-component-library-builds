@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faAngleLeft, faAngleRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -137,8 +138,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					variant='secondaryGray'
 					disabled={currentPage <= 1 || totalPages <= 1}
 					startIcon={{
-						name: 'angle-left',
-						appearance: 'solid',
+						def: faAngleLeft,
 					}}
 					onClick={() => handleClick?.(currentPage - 1)}
 				/>
@@ -156,8 +156,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 						totalPages === currentPage || totalPages <= 1
 					}
 					endIcon={{
-						name: 'angle-right',
-						appearance: 'solid',
+						def: faAngleRight,
 					}}
 					onClick={() => handleClick?.(currentPage + 1)}
 				/>
@@ -175,8 +174,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 					variant='linkGray'
 					disabled={currentPage <= 1 || totalPages <= 1}
 					startIcon={{
-						name: 'angle-left',
-						appearance: 'solid',
+						def: faAngleLeft,
 					}}
 					onClick={() => handleClick?.(currentPage - 1)}
 				>
@@ -260,8 +258,7 @@ const Pagination = forwardRef<HTMLDivElement, PaginationProps>(
 						totalPages === currentPage || totalPages <= 1
 					}
 					endIcon={{
-						name: 'angle-right',
-						appearance: 'solid',
+						def: faAngleRight,
 					}}
 					onClick={() => handleClick?.(currentPage + 1)}
 				>

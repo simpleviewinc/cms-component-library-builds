@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faEnvelope, faLocationDot, faPhone } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -45,9 +46,8 @@ const SidebarListingContactDetails = forwardRef<
 							weight: 'medium',
 						}}
 						icon={{
+							def: faLocationDot,
 							className: `${styles['contact-icon']}`,
-							name: 'location-dot',
-							appearance: 'regular',
 							iconSize: 'md',
 						}}
 					>
@@ -67,9 +67,8 @@ const SidebarListingContactDetails = forwardRef<
 							weight: 'medium',
 						}}
 						icon={{
+							def: faPhone,
 							className: `${styles['contact-icon']}`,
-							name: 'phone',
-							appearance: 'regular',
 							iconSize: 'md',
 						}}
 					>
@@ -115,9 +114,8 @@ const SidebarListingContactDetails = forwardRef<
 							weight: 'medium',
 						}}
 						icon={{
+							def: faEnvelope,
 							className: `${styles['contact-icon']}`,
-							name: 'envelope',
-							appearance: 'regular',
 							iconSize: 'md',
 						}}
 					>

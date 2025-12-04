@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import DynamicDateMarquee, {
 	DynamicDateMarqueeProps,
 } from './DynamicDateMarquee';
@@ -36,8 +37,7 @@ Default.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	data: [

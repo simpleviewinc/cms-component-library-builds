@@ -2,6 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faPaw } from '@fortawesome/pro-solid-svg-icons';
 import AmenityLabel from './AmenityLabel';
 
 expect.extend(toHaveNoViolations);
@@ -19,10 +20,7 @@ describe('AmenityLabel', () => {
 			<AmenityLabel
 				data-testid='amenity-label-with-icon'
 				title='with-icon'
-				icon={{
-					name: 'paw',
-					appearance: 'solid',
-				}}
+				icon={{ def: faPaw }}
 			/>,
 		);
 
@@ -47,8 +45,7 @@ describe('AmenityLabel', () => {
 			<AmenityLabel
 				title='title'
 				icon={{
-					name: 'paw',
-					appearance: 'solid',
+					def: faPaw
 				}}
 			/>,
 		);

@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faGamepadModern } from '@fortawesome/pro-solid-svg-icons';
 import { IconName } from '@fortawesome/fontawesome-svg-core';
 import IconButton from './IconButton';
 
@@ -17,7 +18,7 @@ describe('Icon Button', () => {
 		// Act
 		render(
 			<IconButton
-				iconName={icon}
+				def={faGamepadModern}
 				label={label}
 				data-testid='test-icon-button'
 			/>,
@@ -35,7 +36,7 @@ describe('Icon Button', () => {
 		// Act
 		render(
 			<IconButton
-				iconName={icon}
+				def={faGamepadModern}
 				label={label}
 				size='large'
 				data-testid='test-icon-button'
@@ -53,7 +54,7 @@ describe('Icon Button', () => {
 		// Act
 		render(
 			<IconButton
-				iconName={icon}
+				def={faGamepadModern}
 				label={label}
 				size='small'
 				data-testid='test-icon-button'
@@ -75,7 +76,7 @@ describe('Icon Button', () => {
 		// Act
 		render(
 			<IconButton
-				iconName={icon}
+				def={faGamepadModern}
 				label={label}
 				data-testid='test-icon-button'
 				onClick={onClick}
@@ -93,7 +94,7 @@ describe('Icon Button', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<IconButton
-				iconName={icon}
+				def={faGamepadModern}
 				label={label}
 				data-testid='test-icon-button'
 			/>,

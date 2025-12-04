@@ -1,13 +1,13 @@
 import React, { forwardRef, useContext } from 'react';
+import { faMinusCircle, faPlusCircle } from '@fortawesome/pro-regular-svg-icons';
 import {
 	SVComponentWithChildren,
 	HeadingType,
 } from '../../../types/shared';
-import { IconType } from '../../../types/data-types';
 import { getClasses } from '../../../lib/componentLib';
 import { useExpander } from '../../../hooks/useExpander';
 import { Text } from '../../Text';
-import Icon from '../../Icon';
+import Icon, { IconProps } from '../../Icon';
 import AccordionContext from '../AccordionContext';
 import ErrorBoundary from '../../ErrorBoundary';
 import styles from './AccordionTab.module.css';
@@ -26,13 +26,13 @@ export type AccordionTabProps = {
 	 */
 	heading?: HeadingType;
 	/**
-	 * Defaults to the `'minus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the closed tab state.
+	 * The Font Awesome icon definition to use when the tab is closed.
 	 */
-	closedIcon?: IconType;
+	closedIcon?: IconProps["def"];
 	/**
-	 * Defaults to the `'plus-circle'` FontAwesome icon at the `'regular'` weight. Defines the icon component used in the open tab state.
+	 * The Font Awesome icon definition to use when the tab is open.
 	 */
-	openIcon?: IconType;
+	openIcon?: IconProps["def"];
 	/**
 	 * Disable the interactivity of the tab.
 	 */
@@ -50,14 +50,8 @@ const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
 			label,
 			children,
 			heading = 3,
-			openIcon = {
-				name: 'plus-circle',
-				appearance: 'regular',
-			},
-			closedIcon = {
-				name: 'minus-circle',
-				appearance: 'regular',
-			},
+			openIcon = faPlusCircle,
+			closedIcon = faMinusCircle,
 			className = '',
 			disabled = false,
 			style = {},
@@ -122,20 +116,16 @@ const AccordionTab = forwardRef<HTMLDivElement, AccordionTabProps>(
 									aria-hidden='true'
 								>
 									<Icon
+										def={openIcon}
 										className={styles['open-icon']}
 										iconSize='lg'
-										name={openIcon.name}
-										appearance={openIcon.appearance}
 									/>
 									<Icon
+										def={closedIcon}
 										className={
 											styles['closed-icon']
 										}
 										iconSize='lg'
-										name={closedIcon.name}
-										appearance={
-											closedIcon.appearance
-										}
 									/>
 								</span>
 							</Text>

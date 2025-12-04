@@ -39,7 +39,8 @@
 		"prebuild": "npm run clean",
 		"build": "tsc --build tsconfig.dist.json",
 		"postbuild": "npm run copyCssModules",
-		"publish": "scripts/publish"
+		"publish": "scripts/publish",
+		"typecheck": "tsc --noEmit"
 	},
 	"repository": {
 		"type": "git",

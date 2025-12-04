@@ -9,13 +9,9 @@ export type ExitButtonProps = Omit<
 	'size' | 'variant' | 'startIcon' | 'endIcon' | 'children'
 > & {
 	/**
-	 * The icon to be displayed on the button, should be an object with required `name`
-	 * and optional `appearance` properties.
+	 * The Font Awesome icon definition
 	 */
-	icon?: {
-		name: IconProps['name'];
-		appearance?: IconProps['appearance'];
-	};
+	icon?: IconProps["def"];
 };
 
 /**
@@ -46,9 +42,8 @@ const ExitButton = forwardRef<HTMLButtonElement, ExitButtonProps>(
 				size='large'
 				className={classes}
 				label={label}
-				startIcon={{
-					name: icon?.name ?? 'xmark',
-					appearance: icon?.appearance ?? 'solid',
+				startIcon={icon && {
+					def: icon,
 					iconSize: 'md',
 					widthType: 'fixed',
 				}}

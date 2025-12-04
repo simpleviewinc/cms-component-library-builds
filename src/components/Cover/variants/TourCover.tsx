@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faClock } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -44,8 +45,7 @@ const TourCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
 						weight='medium'
 					>
 						<Icon
-							name='clock'
-							appearance='regular'
+							def={faClock}
 							iconSize='sm'
 							widthType='fixed'
 						/>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { faLocationDot } from '@fortawesome/pro-solid-svg-icons';
 import { Meta, StoryFn } from '@storybook/react';
 import MapPlaceholderComponent, {
 	type MapPlaceholderProps,
@@ -43,8 +44,7 @@ MapPlaceholder.args = {
 	size: 'xlarge',
 	variant: 'primary',
 	startIcon: {
-		name: 'location-dot',
-		appearance: 'solid',
+		def: faLocationDot
 	},
 };
 MapPlaceholder.argTypes = {

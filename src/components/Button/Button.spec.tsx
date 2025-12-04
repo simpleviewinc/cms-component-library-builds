@@ -2,6 +2,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faArrowLeft, faArrowRight } from '@fortawesome/pro-solid-svg-icons';
 import Button from './Button';
 import {
 	LinkButtonSizes,
@@ -109,7 +110,7 @@ describe('Button', () => {
 		// Act
 		render(
 			<Button
-				startIcon={{ appearance: 'solid', name: 'arrow-left' }}
+				startIcon={{ def: faArrowLeft }}
 			>
 				test
 			</Button>,
@@ -123,7 +124,7 @@ describe('Button', () => {
 		// Act
 		render(
 			<Button
-				endIcon={{ appearance: 'solid', name: 'arrow-right' }}
+				endIcon={{ def: faArrowRight }}
 			>
 				test
 			</Button>,

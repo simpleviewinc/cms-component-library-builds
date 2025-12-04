@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
 import type { LEODetailVariantType } from './types';
@@ -104,9 +105,8 @@ const EventDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
 						{eventData.time && (
 							<SidebarDetail
 								icon={{
+									def: faClock,
 									className: `${styles.icon}`,
-									name: 'clock',
-									appearance: 'regular',
 									iconSize: 'md',
 								}}
 								textProps={{

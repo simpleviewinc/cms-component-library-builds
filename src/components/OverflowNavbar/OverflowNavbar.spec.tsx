@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
+import { faList } from '@fortawesome/pro-solid-svg-icons';
 import OverflowNavbar, {
 	type OverflowNavbarProps,
 } from './OverflowNavbar';
@@ -20,7 +21,7 @@ const triggerButtonProps: OverflowNavbarProps['triggerButtonProps'] = {
 	size: 'large',
 	variant: 'primary',
 	endIcon: {
-		name: 'list',
+		def: faList,
 		iconSize: 'sm',
 	},
 	'aria-label': 'All Categories',

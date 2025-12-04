@@ -1,4 +1,8 @@
 import React, { forwardRef, useId } from 'react';
+import { faStar as faStarSharpSolid } from '@fortawesome/sharp-solid-svg-icons';
+import { faCircle as faCircleSolid } from '@fortawesome/pro-solid-svg-icons';
+import { faStar as faStarRegular, faStarHalfStroke } from '@fortawesome/sharp-regular-svg-icons';
+import { faCircle as faCircleRegular, faCircleHalfStroke } from '@fortawesome/pro-regular-svg-icons';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Icon, { IconProps } from '../Icon';
@@ -120,10 +124,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		for (let i = 0; i < fullRatings; i++) {
 			ratings.push(
 				<Icon
-					name={iconShape}
-					appearance={
-						iconShape === 'star' ? 'sharp-solid' : 'solid'
-					}
+					def={iconShape === "star" ? faStarSharpSolid : faCircleSolid}
 					key={`${iconID}-${i}`}
 					{...sharedIconProps}
 				/>,
@@ -132,12 +133,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		if (hasHalfRating) {
 			ratings.push(
 				<Icon
-					name={`${iconShape}-half-stroke`}
-					appearance={
-						iconShape === 'star'
-							? 'sharp-regular'
-							: 'regular'
-					}
+					def={iconShape === "star" ? faStarHalfStroke : faCircleHalfStroke}
 					key={`${iconID}-half`}
 					{...sharedIconProps}
 				/>,
@@ -146,12 +142,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 		for (let i = 0; i < remainingEmptyRatings; i++) {
 			ratings.push(
 				<Icon
-					name={iconShape}
-					appearance={
-						iconShape === 'star'
-							? 'sharp-regular'
-							: 'regular'
-					}
+					def={iconShape === "star" ? faStarRegular : faCircleRegular}
 					key={`${iconID}-${i}-empty`}
 					{...sharedIconProps}
 				/>,

@@ -3,6 +3,7 @@ import React, { Fragment } from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faGameConsoleHandheld } from '@fortawesome/pro-solid-svg-icons';
 import { Text } from '../Text';
 import Accordion from './Accordion';
 import AccordionTab from './Tab/AccordionTab';
@@ -170,10 +171,7 @@ describe('Accordion', () => {
 		render(
 			<Accordion data-testid='test-accordion'>
 				<AccordionTab
-					openIcon={{
-						name: iconName,
-						appearance: 'solid',
-					}}
+					openIcon={faGameConsoleHandheld}
 					id={`${idPrefix}-1`}
 					label='So you two dig up, dig up dinosaurs?'
 					data-testid='test-accordion-tab-1'

@@ -6,6 +6,7 @@ import React, {
 	useCallback,
 	useId,
 } from 'react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -121,9 +122,8 @@ const PopupCallout = forwardRef<HTMLDialogElement, PopupCalloutProps>(
 			onSubmit,
 			formFields,
 			closeIcon = {
+				def: faXmark,
 				iconSize: 'lg',
-				name: 'xmark',
-				appearance: 'solid',
 			},
 			showOnExit,
 			delayTime = 15000,

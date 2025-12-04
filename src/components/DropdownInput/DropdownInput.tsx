@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faAngleDown, faAngleUp, faCheck, faTimes } from '@fortawesome/pro-solid-svg-icons';
 
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -531,7 +532,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 											}}
 										>
 											<Icon
-												name='times'
+												def={faTimes}
 												widthType='inherit'
 												iconSize='sm'
 											/>
@@ -558,11 +559,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 								}
 							>
 								<Icon
-									name={
-										isOpen
-											? 'angle-up'
-											: 'angle-down'
-									}
+									def={isOpen ? faAngleUp : faAngleDown}
 									widthType='inherit'
 									iconSize='sm'
 								/>
@@ -617,7 +614,7 @@ const DropdownInput = forwardRef<HTMLInputElement, DropdownInputProps>(
 									option.value ? (
 										<span className={styles.check}>
 											<Icon
-												name='check'
+												def={faCheck}
 												widthType='fixed'
 												iconSize='sm'
 											/>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import HighlightCard, {
 	type HighlightCardProps,
 } from './HighlightCard';
@@ -47,8 +48,7 @@ Default.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	defaultButtonText: 'Read More',
@@ -87,8 +87,7 @@ ThreeSlides.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	defaultButtonText: 'Read More',
@@ -122,8 +121,7 @@ TwoSlides.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	defaultButtonText: 'Read More',

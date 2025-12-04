@@ -5,6 +5,7 @@ import React, {
 	useState,
 	useId,
 } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -85,8 +86,7 @@ const ColumnList = forwardRef<HTMLDivElement, ColumnListProps>(
 			columnListHeading = 2,
 			columnListLink,
 			columnListLinkEndIcon = {
-				name: 'chevron-right',
-				appearance: 'solid',
+				def: faChevronRight,
 				iconSize: 'sm',
 			},
 			columnListButtonName: buttonLabel = 'View All',

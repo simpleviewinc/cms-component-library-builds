@@ -1,4 +1,5 @@
 import React, { forwardRef, useState } from 'react';
+import { faTimes } from '@fortawesome/pro-solid-svg-icons';
 
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -105,9 +106,8 @@ const FilterTag = forwardRef<HTMLDivElement, FilterTagProps>(
 							{...sanitizedArgs}
 						/>
 						<Icon
+							def={faTimes}
 							aria-hidden='true'
-							name='xmark'
-							appearance='solid'
 							iconSize='custom'
 							widthType='inherit'
 						/>

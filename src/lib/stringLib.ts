@@ -114,7 +114,7 @@ export function htmlSubstring(
 	const newDataString: string = (newData + bufferData).trim();
 
 	// process the string into dom elements, closing open tags
-	htmlDecoded = cheerio.load(`<div>${newDataString}</div>`).html();
+	htmlDecoded = cheerio.load(newDataString, null, false).html();
 	// htmlDecoded = newDataString;
 
 	// should return html with non-ASCII characters entity encoded

@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faCamera } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { DataType } from '../../../types/data-types';
 import {
@@ -118,8 +119,7 @@ const CardLayoutTemplate = forwardRef<
 								aria-hidden='true'
 								className={styles['card-media-tag']}
 								startIcon={{
-									name: 'camera',
-									appearance: 'regular',
+									def: faCamera
 								}}
 								colorVariant='dark'
 								size='large'

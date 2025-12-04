@@ -1,5 +1,7 @@
 import React from 'react';
 import { format as formatDate } from 'date-fns';
+import { faArrowRight, faCalendar, faClose } from '@fortawesome/pro-regular-svg-icons';
+import { faCheck, faTrashCan } from '@fortawesome/pro-solid-svg-icons';
 import type { LEOFilter, LEOFilterGuestDropdown } from '../types';
 import DatePicker from '../../DatePicker';
 import Button from '../../Button';
@@ -91,8 +93,7 @@ const GuestDropdownControl = ({
 						className={`${styles['start-date']} ${styles['date-range']}`}
 					>
 						<Icon
-							name='calendar'
-							appearance='regular'
+							def={faCalendar}
 							iconSize='sm'
 							widthType='fixed'
 						/>
@@ -105,9 +106,8 @@ const GuestDropdownControl = ({
 							)}
 					</span>
 					<Icon
+						def={faArrowRight}
 						className={styles['date-arrow']}
-						name='arrow-right'
-						appearance='regular'
 						iconSize='sm'
 						widthType='fixed'
 					/>
@@ -115,8 +115,7 @@ const GuestDropdownControl = ({
 						className={`${styles['end-date']} ${styles['date-range']}`}
 					>
 						<Icon
-							name='calendar'
-							appearance='regular'
+							def={faCalendar}
 							iconSize='sm'
 							widthType='fixed'
 						/>
@@ -144,8 +143,7 @@ const GuestDropdownControl = ({
 							popovertarget={id}
 						>
 							<Icon
-								name='close'
-								appearance='regular'
+								def={faClose}
 								iconSize='md'
 								widthType='fixed'
 							/>
@@ -163,13 +161,13 @@ const GuestDropdownControl = ({
 						/>
 						<ButtonGroup>
 							<Button
-								startIcon={{ name: 'trash-can' }}
+								startIcon={{ def: faTrashCan }}
 								onClick={handleClear}
 							>
 								Clear All
 							</Button>
 							<Button
-								startIcon={{ name: 'check' }}
+								startIcon={{ def: faCheck }}
 								popovertarget={id}
 								data-popover-last-button
 							>

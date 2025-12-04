@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
+import { faCat, faLeaf, faSparkles, faStar } from '@fortawesome/pro-solid-svg-icons';
 import TrailDetail, { TrailDetailProps } from './TrailDetail';
 import { Text } from '../Text';
 import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
@@ -100,9 +101,9 @@ TrailCustom.args = {
 	],
 	defaultOpenAccordionTab: '1',
 	imageExpandButtonText: 'Expand Gallery',
-	imageExpandButtonIcon: { name: 'cat' },
+	imageExpandButtonIcon: faCat,
 	mapExpandButtonText: 'Expand Map',
-	mapExpandButtonIcon: { name: 'star' },
+	mapExpandButtonIcon: faStar,
 	shareButtonProps: {
 		colorVariant: 'light',
 		popoverArgs: {
@@ -115,7 +116,7 @@ TrailCustom.args = {
 			dismiss: 'manual',
 		},
 		buttonIcon: {
-			name: 'sparkles',
+			def: faSparkles
 		},
 	},
 	mapPlaceholderProps: {
@@ -129,6 +130,6 @@ TrailCustom.args = {
 			id: 'placeholder',
 		},
 		variant: 'secondaryGray',
-		startIcon: { name: 'leaf' },
+		startIcon: { def: faLeaf },
 	},
 };

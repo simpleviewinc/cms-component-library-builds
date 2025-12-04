@@ -2,7 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import SocialIcon, { SocialTypes } from './SocialIcon';
+import SocialIcon, { socialTypes, SocialTypes } from './SocialIcon';
 import { socialMedia } from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
@@ -14,7 +14,7 @@ describe('SocialIcons', () => {
 				data-testid='social-icon'
 				socialName={
 					socialMedia[0]
-						.social_network as keyof typeof SocialTypes
+						.social_network as keyof SocialTypes
 				}
 			/>,
 		);
@@ -26,20 +26,17 @@ describe('SocialIcons', () => {
 		render(
 			<SocialIcon
 				data-testid='social-icon'
-				socialName={
-					socialMedia[0]
-						.social_network as keyof typeof SocialTypes
-				}
+				socialName="facebook"
 			/>,
 		);
 		const socialIcon = screen.getByTestId('social-icon');
-		const iconClassName =
-			SocialTypes[
+		const iconDefinition =
+			socialTypes[
 				socialMedia[0]
-					.social_network as keyof typeof SocialTypes
+					.social_network as keyof SocialTypes
 			];
 		const icon = socialIcon.querySelector(
-			`[data-icon=${iconClassName}]`,
+			`[data-icon=${iconDefinition.iconName}]`,
 		);
 
 		expect(icon).toBeInTheDocument();
@@ -51,7 +48,7 @@ describe('SocialIcons', () => {
 				data-testid='social-icon'
 				socialName={
 					socialMedia[0]
-						.social_network as keyof typeof SocialTypes
+						.social_network as keyof SocialTypes
 				}
 			/>,
 		);
@@ -66,7 +63,7 @@ describe('SocialIcons', () => {
 				data-testid='social-icon'
 				socialName={
 					socialMedia[0]
-						.social_network as keyof typeof SocialTypes
+						.social_network as keyof SocialTypes
 				}
 				link={socialMedia[0].link}
 			/>,
@@ -86,7 +83,7 @@ describe('SocialIcons', () => {
 				data-testid='social-icon'
 				socialName={
 					socialMedia[0]
-						.social_network as keyof typeof SocialTypes
+						.social_network as keyof SocialTypes
 				}
 			/>,
 		);

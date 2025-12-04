@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import Avatar, { type AvatarProps } from './Avatar';
 import { image } from '../../utils/test-data/Widgets/image';
 
@@ -49,7 +50,7 @@ Image.args = {
 
 export const Icon = Template.bind({});
 Icon.args = {
-	avatarAsset: { name: 'cat' },
+	avatarAsset: { def: faCat },
 	avatarSize: 'lg',
 	avatarDefaultAsset: defaultSVG,
 	'aria-label': 'Avatar',
