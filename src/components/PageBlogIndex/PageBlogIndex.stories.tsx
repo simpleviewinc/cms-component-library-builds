@@ -1,5 +1,9 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import {
+	faChevronRight,
+	faList,
+} from '@fortawesome/pro-solid-svg-icons';
 import PageBlogIndex, {
 	type PageBlogIndexProps,
 } from './PageBlogIndex';
@@ -33,13 +37,13 @@ Default.args = {
 			size: 'large',
 			variant: 'primary',
 			endIcon: {
-				name: 'list',
+				def: faList,
 				iconSize: 'sm',
 			},
 			'aria-label': 'All Categories',
 		},
 		linkIcon: {
-			name: 'chevron-right',
+			def: faChevronRight,
 			iconSize: 'sm',
 		},
 		navLinkDescriptorText: 'Blog Categories:',

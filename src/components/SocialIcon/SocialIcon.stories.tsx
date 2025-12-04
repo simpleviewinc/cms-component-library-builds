@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faPinterestP } from '@fortawesome/free-brands-svg-icons';
 import SocialIcon, {
 	type SocialIconProps,
 	SocialTypes,
@@ -22,8 +23,7 @@ const Template: StoryFn<typeof SocialIcon> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	socialName: socialMedia[0]
-		.social_network as keyof typeof SocialTypes,
+	socialName: socialMedia[0].social_network as keyof SocialTypes,
 	sizeVariant: 'sm',
 	link: socialMedia[0].link,
 };
@@ -37,6 +37,6 @@ CustomSocial.args = {
 		target: '_blank',
 	},
 	customIcon: {
-		name: 'pinterest-p',
+		def: faPinterestP,
 	},
 };

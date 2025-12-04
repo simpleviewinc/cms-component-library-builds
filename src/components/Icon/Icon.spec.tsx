@@ -1,7 +1,17 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import Icon, { IconPrefixes, IconProps } from './Icon';
+import { faGameConsoleHandheld as faGameConsoleHandheldSolid } from '@fortawesome/pro-solid-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldSharpLight } from '@fortawesome/sharp-light-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldSharpSolid } from '@fortawesome/sharp-solid-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldSharpRegular } from '@fortawesome/sharp-regular-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldSharpThin } from '@fortawesome/sharp-thin-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldRegular } from '@fortawesome/pro-regular-svg-icons';
+import { faPlaystation } from '@fortawesome/free-brands-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldDuotone } from '@fortawesome/pro-duotone-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldLight } from '@fortawesome/pro-light-svg-icons';
+import { faGameConsoleHandheld as faGameConsoleHandheldThin } from '@fortawesome/pro-thin-svg-icons';
+import Icon, { IconProps } from './Icon';
 
 expect.extend(toHaveNoViolations);
 
@@ -9,7 +19,7 @@ describe('Icon', () => {
 	it('renders a solid icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
+			def: faGameConsoleHandheldSolid,
 		};
 		// Act
 		render(
@@ -19,18 +29,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-solid')
-				.getAttribute('data-prefix') === IconPrefixes.solid,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-solid')).toHaveAttribute(
+			'data-prefix',
+			'fas',
+		);
 	});
 
 	it('renders a sharp light icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'sharp-light',
+			def: faGameConsoleHandheldSharpLight,
 		};
 		// Act
 		render(
@@ -40,18 +48,15 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') ===
-				IconPrefixes['sharp-light'],
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-sharp')).toHaveAttribute(
+			'data-prefix',
+			'fasl',
+		);
 	});
 	it('renders a sharp solid icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'sharp-solid',
+			def: faGameConsoleHandheldSharpSolid,
 		};
 		// Act
 		render(
@@ -61,18 +66,15 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') ===
-				IconPrefixes['sharp-solid'],
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-sharp')).toHaveAttribute(
+			'data-prefix',
+			'fass',
+		);
 	});
 	it('renders a sharp regular icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'sharp-regular',
+			def: faGameConsoleHandheldSharpRegular,
 		};
 		// Act
 		render(
@@ -82,18 +84,15 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') ===
-				IconPrefixes['sharp-regular'],
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-sharp')).toHaveAttribute(
+			'data-prefix',
+			'fasr',
+		);
 	});
 	it('renders a sharp thin icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'sharp-thin',
+			def: faGameConsoleHandheldSharpThin,
 		};
 		// Act
 		render(
@@ -103,19 +102,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-sharp')
-				.getAttribute('data-prefix') ===
-				IconPrefixes['sharp-thin'],
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-sharp')).toHaveAttribute(
+			'data-prefix',
+			'fast',
+		);
 	});
 
 	it('renders a regular icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'regular',
+			def: faGameConsoleHandheldRegular,
 		};
 		// Act
 		render(
@@ -125,18 +121,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-regular')
-				.getAttribute('data-prefix') === IconPrefixes.regular,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-regular')).toHaveAttribute(
+			'data-prefix',
+			'far',
+		);
 	});
 
 	it('renders a brand icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'playstation',
-			appearance: 'brands',
+			def: faPlaystation,
 		};
 		// Act
 		render(
@@ -146,18 +140,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-brand')
-				.getAttribute('data-prefix') === IconPrefixes.brands,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-brand')).toHaveAttribute(
+			'data-prefix',
+			'fab',
+		);
 	});
 
 	it('renders a duotone icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'duotone',
+			def: faGameConsoleHandheldDuotone,
 		};
 		// Act
 		render(
@@ -167,18 +159,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-duotone')
-				.getAttribute('data-prefix') === IconPrefixes.duotone,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-duotone')).toHaveAttribute(
+			'data-prefix',
+			'fad',
+		);
 	});
 
 	it('renders a light icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'light',
+			def: faGameConsoleHandheldLight,
 		};
 		// Act
 		render(
@@ -188,18 +178,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-light')
-				.getAttribute('data-prefix') === IconPrefixes.light,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-light')).toHaveAttribute(
+			'data-prefix',
+			'fal',
+		);
 	});
 
 	it('renders a thin icon', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'thin',
+			def: faGameConsoleHandheldThin,
 		};
 		// Act
 		render(
@@ -209,18 +197,16 @@ describe('Icon', () => {
 			/>,
 		);
 		// Assert
-		expect(
-			screen
-				.getByTestId('icon-thin')
-				.getAttribute('data-prefix') === IconPrefixes.thin,
-		).toBeTruthy();
+		expect(screen.getByTestId('icon-thin')).toHaveAttribute(
+			'data-prefix',
+			'fat',
+		);
 	});
 
 	it('should render fixed width icons at fixed widths', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'thin',
+			def: faGameConsoleHandheldThin,
 			widthType: 'fixed',
 		};
 		// Act
@@ -242,8 +228,7 @@ describe('Icon', () => {
 	it('should render inherit width icons at inherit widths', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'thin',
+			def: faGameConsoleHandheldThin,
 			widthType: 'inherit',
 		};
 		// Act
@@ -265,8 +250,7 @@ describe('Icon', () => {
 	it('should not contain the fa-fw className when width is inherit', () => {
 		// Arrange
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'thin',
+			def: faGameConsoleHandheldThin,
 			widthType: 'inherit',
 		};
 		// Act
@@ -283,8 +267,7 @@ describe('Icon', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const options: IconProps = {
-			name: 'game-console-handheld',
-			appearance: 'light',
+			def: faGameConsoleHandheldThin,
 		};
 
 		const { container } = render(<Icon {...options} />);

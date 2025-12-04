@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { IconProps } from '../Icon';
@@ -59,8 +60,7 @@ const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 			headingTitle,
 			headingLink,
 			headingLinkEndIcon = {
-				name: 'chevron-right',
-				appearance: 'solid',
+				def: faChevronRight,
 				iconSize: 'sm',
 			},
 			headingButtonText = 'View All',

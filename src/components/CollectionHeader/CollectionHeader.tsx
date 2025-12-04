@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -49,8 +50,7 @@ const CollectionHeader = forwardRef<
 			variant: 'linkGray',
 		},
 		linkEndIcon: rowLinkEndIcon = {
-			name: 'chevron-right',
-			appearance: 'solid',
+			def: faChevronRight,
 			iconSize: 'sm',
 		},
 		buttonName: buttonLabel = 'View All',

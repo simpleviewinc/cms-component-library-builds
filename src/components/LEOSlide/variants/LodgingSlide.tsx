@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faAngleRight, faTag } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideMapLayoutProps,
@@ -61,8 +62,8 @@ const LodgingSlide = forwardRef<
 					>
 						<Sticker
 							className={styles['booking-sticker']}
-							endIcon={{ name: 'angle-right' }}
-							startIcon={{ name: 'tag' }}
+							endIcon={{ def: faAngleRight }}
+							startIcon={{ def: faTag }}
 							size='medium'
 							title={`${numberOfDealsText} Deal${
 								numberOfDeals > 1 ? 's' : ''

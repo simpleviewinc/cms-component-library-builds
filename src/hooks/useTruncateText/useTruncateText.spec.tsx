@@ -47,6 +47,15 @@ describe('useTruncateText', () => {
 		expect(result.current.truncatedText).toBe('Hello ...');
 	});
 
+	it('should return the truncated text with multiple root HTML fragments stripped out', () => {
+		const text = '<p>Hello</p><p>World</p>';
+		const { result } = renderHook(() =>
+			useTruncateText(text, { limit: 5 }),
+		);
+
+		expect(result.current.truncatedText).toBe('Hello ...');
+	});
+
 	// test with preserverHTML = true
 	it('should return the truncated HTML', () => {
 		const text = '<p>Hello World</p>';

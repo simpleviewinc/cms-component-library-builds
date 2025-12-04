@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faLocationDot } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import Button from '../../Button';
 import { SVComponent } from '../../../types/shared';
@@ -56,7 +57,7 @@ const LEOSlideMapButton = forwardRef<
 				className={classes}
 				size='small'
 				variant='link'
-				startIcon={{ name: 'location-dot' }}
+				startIcon={{ def: faLocationDot }}
 				onClick={(e) => handleButtonClick(e)}
 				{...args}
 			>

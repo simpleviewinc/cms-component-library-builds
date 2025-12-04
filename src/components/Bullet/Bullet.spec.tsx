@@ -1,6 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faUmbrellaBeach } from '@fortawesome/pro-solid-svg-icons';
 import Bullet, { BulletProps } from './Bullet';
 
 expect.extend(toHaveNoViolations);
@@ -10,8 +11,7 @@ describe('Bullet', () => {
 		// Arrange
 		const options: BulletProps = {
 			marker: {
-				name: 'umbrella-beach',
-				appearance: 'solid',
+				def: faUmbrellaBeach,
 			},
 		};
 		const queryOptions = {

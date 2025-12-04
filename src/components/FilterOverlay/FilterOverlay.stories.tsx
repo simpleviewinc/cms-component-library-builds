@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
+import { faCheck } from '@fortawesome/pro-solid-svg-icons';
 import FilterOverlay from './FilterOverlay';
 import InputToggle from '../InputToggle';
 import { Text } from '../Text';
@@ -76,7 +77,7 @@ const Template: StoryFn<typeof FilterOverlay> = (args) => {
 					{children}
 					<Button
 						style={{ position: 'sticky', bottom: '0px' }}
-						startIcon={{ name: 'check' }}
+						startIcon={{ def: faCheck }}
 						onClick={() => {
 							setFilterOverlayOpen(false);
 						}}

@@ -96,7 +96,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 		return (asset as WidgetImageType).resource_raw !== undefined;
 	};
 	const isIconProps = (): boolean | undefined => {
-		return (asset as IconProps).name !== undefined;
+		return (asset as IconProps).def !== undefined;
 	};
 	const isSvgType = (): boolean | undefined => {
 		return React.isValidElement(asset);

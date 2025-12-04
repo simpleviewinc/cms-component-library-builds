@@ -1,4 +1,6 @@
 import React, { forwardRef, useEffect } from 'react';
+import { faCirclePlus } from '@fortawesome/pro-solid-svg-icons';
+import { faCircleMinus } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -35,13 +37,11 @@ const ComboNavigation = forwardRef<HTMLElement, ComboNavigationProps>(
 		{
 			navLists,
 			openIcon = {
-				name: 'circle-plus',
-				appearance: 'solid',
+				def: faCirclePlus,
 				iconSize: 'lg',
 			},
 			closeIcon = {
-				name: 'circle-minus',
-				appearance: 'regular',
+				def: faCircleMinus,
 				iconSize: 'lg',
 			},
 			navOpen = true,

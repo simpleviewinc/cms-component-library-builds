@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faCircleSmall } from '@fortawesome/pro-solid-svg-icons';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
 } from './TidbitLayoutTemplate';
@@ -20,7 +21,7 @@ const TrailTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
 			<DifficultySticker
 				className={styles['tidbit-difficulty']}
 				level={data.difficulty}
-				startIconName='circle-small'
+				startIcon={faCircleSmall}
 			/>
 		);
 

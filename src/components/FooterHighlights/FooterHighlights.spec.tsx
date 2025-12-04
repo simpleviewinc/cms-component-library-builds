@@ -2,6 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faCactus } from '@fortawesome/pro-solid-svg-icons';
 import FooterHighlights from './FooterHighlights';
 import { ImageType } from '../Image';
 import Icon from '../Icon';
@@ -37,8 +38,7 @@ const asset: ImageType = {
 const icon: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
 		data-testid='icon'
-		name='cactus'
-		appearance='solid'
+		def={faCactus}
 		widthType='inherit'
 		iconSize='custom'
 		style={{ fontSize: '63px', color: 'white' }}

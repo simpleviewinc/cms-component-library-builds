@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
@@ -58,10 +59,9 @@ const TourSlide = forwardRef<
 			{!!listingData.custom?.time_range && (
 				<div className={styles['meta-wrapper']}>
 					<Icon
-						appearance='regular'
+						def={faClock}
 						iconSize='sm'
 						widthType='fixed'
-						name='clock'
 					/>
 					<Text
 						className={styles['meta-text']}

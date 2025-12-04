@@ -1,7 +1,6 @@
 import React, { forwardRef } from 'react';
-import { IconName } from '@fortawesome/fontawesome-svg-core';
 import { getClasses } from '../../lib/componentLib';
-import Icon, { IconPrefixes, IconSizeOption } from '../Icon/Icon';
+import Icon, { IconProps, IconSizeOption } from '../Icon/Icon';
 import Button, {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
@@ -12,17 +11,13 @@ import ErrorBoundary from '../ErrorBoundary';
 
 export type IconButtonProps = {
 	/**
-	 * Sets the name of the icon as it appears in the Font Awesome library (https://fontawesome.com/icons/)
+	 * The Font Awesome icon definition
 	 */
-	iconName: IconName;
+	def: IconProps['def'];
 	/**
 	 * Sets the aria-label attribute for the button
 	 */
 	label: string;
-	/**
-	 * Sets the weight or appearance of the icon
-	 */
-	iconAppearance?: keyof typeof IconPrefixes;
 	/**
 	 * Sets the size of the icon
 	 */
@@ -50,9 +45,8 @@ export type IconButtonProps = {
 const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 	function IconButton(
 		{
-			iconName,
+			def,
 			label,
-			iconAppearance = 'regular',
 			iconSize = 'md',
 			variant = 'primary',
 			size = 'medium',
@@ -77,8 +71,7 @@ const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
 					{...props}
 				>
 					<Icon
-						name={iconName}
-						appearance={iconAppearance}
+						def={def}
 						iconSize={iconSize}
 					/>
 				</Button>

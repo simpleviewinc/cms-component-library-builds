@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faPaw } from '@fortawesome/pro-solid-svg-icons';
 import IconTidbit, { type IconTidbitProps } from './IconTidbit';
 import * as testData from '../../utils/test-data';
 
@@ -33,7 +34,7 @@ export const Icon = Template.bind({});
 Icon.args = {
 	data: {
 		...testData.slide,
-		icon: { name: 'paw', appearance: 'solid' },
+		icon: { def: faPaw },
 	},
 	listingsCategoryMap: testData.listingsCategoryMap,
 	heading: 3,

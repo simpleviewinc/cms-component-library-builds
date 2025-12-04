@@ -1,5 +1,5 @@
 /* eslint-disable no-useless-escape */
-import cheerio from 'cheerio';
+import * as cheerio from 'cheerio';
 import he from 'he';
 
 // create a regex to handle greedy matching for the tags outlined below, otherwise comments, tags, tags left open and then trailing < > left behind
@@ -114,7 +114,7 @@ export function htmlSubstring(
 	const newDataString: string = (newData + bufferData).trim();
 
 	// process the string into dom elements, closing open tags
-	htmlDecoded = cheerio(`<div>${newDataString}</div>`).html();
+	htmlDecoded = cheerio.load(newDataString, null, false).html();
 	// htmlDecoded = newDataString;
 
 	// should return html with non-ASCII characters entity encoded

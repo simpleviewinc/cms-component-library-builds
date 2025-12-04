@@ -8,6 +8,7 @@ import {
 } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
+import { faAbacus, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
 import NavItem, { NavItemProps } from './NavItem';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
 import { NavTreeType } from '../../types/navigation/NavigationType';
@@ -85,12 +86,10 @@ describe('NavItem', () => {
 		render(
 			<Demo
 				openIcon={{
-					name: 'dinosaur',
-					appearance: 'solid',
+					def: faDinosaur,
 				}}
 				closeIcon={{
-					name: 'abacus',
-					appearance: 'solid',
+					def: faAbacus,
 				}}
 			/>,
 		);
@@ -112,12 +111,10 @@ describe('NavItem', () => {
 		render(
 			<Demo
 				openIconInsideDropdownMenus={{
-					name: 'dinosaur',
-					appearance: 'solid',
+					def: faDinosaur,
 				}}
 				closeIconInsideDropdownMenus={{
-					name: 'abacus',
-					appearance: 'solid',
+					def: faAbacus,
 				}}
 			/>,
 		);

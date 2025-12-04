@@ -1,4 +1,14 @@
 import React, { forwardRef } from 'react';
+import {
+	faFacebookF,
+	faInstagram,
+	faLinkedin,
+	faReddit,
+	faSnapchat,
+	faTiktok,
+	faTwitter,
+	faYoutube,
+} from '@fortawesome/free-brands-svg-icons';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
@@ -16,17 +26,20 @@ export enum LEOSocialMap {
 	serviceid_17 = 'snapchat',
 }
 
-export enum SocialTypes {
-	'facebook' = 'facebook-f',
-	'instagram' = 'instagram',
-	'snapchat' = 'snapchat',
-	'tiktok' = 'tiktok',
-	'twitter-x' = 'x-twitter',
-	'youtube' = 'youtube',
-	'linkedin' = 'linkedin',
-	'reddit' = 'reddit',
-}
-export type SocialTypeOption = keyof typeof SocialTypes | 'custom';
+export const socialTypes = {
+	facebook: faFacebookF,
+	instagram: faInstagram,
+	snapchat: faSnapchat,
+	tiktok: faTiktok,
+	'twitter-x': faTwitter,
+	youtube: faYoutube,
+	linkedin: faLinkedin,
+	reddit: faReddit,
+} as const;
+
+export type SocialTypes = typeof socialTypes;
+
+export type SocialTypeOption = keyof SocialTypes | 'custom';
 
 export type SocialIconProps = {
 	/**
@@ -93,9 +106,6 @@ const SocialIcon = forwardRef<
 		if (customIcon.widthType === undefined) {
 			dispayedIcon.widthType = 'fixed';
 		}
-		if (customIcon.appearance === undefined) {
-			dispayedIcon.appearance = 'brands';
-		}
 		if (customIcon.iconSize === undefined) {
 			dispayedIcon.iconSize =
 				sizeVariant === 'lg' ? 'xl' : sizeVariant;
@@ -111,8 +121,7 @@ const SocialIcon = forwardRef<
 		}
 	} else if (socialName !== 'custom') {
 		dispayedIcon = {
-			name: SocialTypes[socialName],
-			appearance: 'brands',
+			def: socialTypes[socialName],
 			iconSize: sizeVariant === 'lg' ? 'xl' : sizeVariant,
 			widthType: 'fixed',
 		};
@@ -130,9 +139,8 @@ const SocialIcon = forwardRef<
 				{...otherProps}
 			>
 				<Icon
-					name={dispayedIcon.name}
+					def={dispayedIcon.def}
 					iconSize={dispayedIcon.iconSize}
-					appearance={dispayedIcon.appearance}
 					widthType={dispayedIcon.widthType}
 				/>
 			</WrapLink>

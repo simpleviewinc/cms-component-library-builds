@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCircle } from '@fortawesome/pro-regular-svg-icons';
 
 import Sticker from './Sticker';
 
@@ -37,11 +38,9 @@ export const Stickers = Template.bind({});
 Stickers.args = {
 	title: 'Sticker',
 	startIcon: {
-		appearance: 'regular',
-		name: 'circle',
+		def: faCircle,
 	},
 	endIcon: {
-		appearance: 'regular',
-		name: 'circle',
+		def: faCircle,
 	},
 };

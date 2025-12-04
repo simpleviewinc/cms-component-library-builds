@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import { faAbacus, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
 import userEvent from '@testing-library/user-event';
 import MobileNavigation from './MobileNavigation';
 import {
@@ -81,12 +82,10 @@ describe('MobileNavigation', () => {
 					},
 				]}
 				openIcon={{
-					name: 'dinosaur',
-					appearance: 'solid',
+					def: faDinosaur,
 				}}
 				closeIcon={{
-					name: 'abacus',
-					appearance: 'solid',
+					def: faAbacus,
 				}}
 				data-testid='test-combo-nav'
 			/>,

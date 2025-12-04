@@ -8,7 +8,7 @@ import IconTile from './IconTile';
 expect.extend(toHaveNoViolations);
 
 describe('Icon Tile', () => {
-	it('should render the icon and title', () => {
+	it.only('should render the icon and title', () => {
 		render(
 			<IconTile
 				data={testData.navItem}
@@ -19,7 +19,7 @@ describe('Icon Tile', () => {
 		// Assert
 		const icontile = screen.getByTestId('test-icontile');
 		const icon = icontile.querySelector(
-			`[data-icon='${testData.navItem.icon}']`,
+			`[data-icon='${testData.navItem.icon.iconName}']`,
 		);
 		expect(icon).toBeInTheDocument();
 

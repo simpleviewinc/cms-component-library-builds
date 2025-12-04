@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ExitButton, { type ExitButtonProps } from './ExitButton';
 
 export default {
@@ -17,10 +18,7 @@ export const Default = Template.bind({});
 Default.args = {
 	label: 'Exit',
 	disabled: false,
-	icon: {
-		name: 'xmark',
-		appearance: 'solid',
-	},
+	icon: faXmark,
 };
 Default.argTypes = {
 	icon: {
@@ -61,10 +59,7 @@ export const OnClick: StoryFn<typeof ExitButton> = ({
 OnClick.args = {
 	label: 'Exit',
 	disabled: false,
-	icon: {
-		name: 'xmark',
-		appearance: 'solid',
-	},
+	icon: faXmark,
 };
 OnClick.argTypes = {
 	icon: {

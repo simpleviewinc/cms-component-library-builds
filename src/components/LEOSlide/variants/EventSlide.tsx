@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faAngleRight } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
@@ -180,9 +181,8 @@ const EventSlide = forwardRef<HTMLDivElement, EventSlideProps>(
 							>
 								{ticketUpgradesButtonText}
 								<Icon
-									name='angle-right'
+									def={faAngleRight}
 									iconSize='sm'
-									appearance='regular'
 								/>
 							</Link>
 						)}

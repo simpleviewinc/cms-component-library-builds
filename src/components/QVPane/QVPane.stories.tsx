@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
+import { faLocationDot } from '@fortawesome/pro-regular-svg-icons';
 import QVPane from './QVPane';
 import Image from '../Image';
 import Icon from '../Icon';
@@ -78,8 +79,7 @@ AccommodationShort.args = {
 			{!!accommodation.region && (
 				<Text style={{ marginBottom: '10px' }}>
 					<Icon
-						name='location-dot'
-						appearance='regular'
+						def={faLocationDot}
 						style={{ marginRight: '5px' }}
 					/>
 					{accommodation.region.title}
@@ -122,8 +122,7 @@ AccommodationLong.args = {
 			{!!accommodation.region && (
 				<Text style={{ marginBottom: '10px' }}>
 					<Icon
-						name='location-dot'
-						appearance='regular'
+						def={faLocationDot}
 						style={{ marginRight: '5px' }}
 					/>
 					{accommodation.region.title}

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faImages } from '@fortawesome/sharp-regular-svg-icons';
 import ExpandButton, { type ExpandButtonProps } from './ExpandButton';
 
 export default {
@@ -8,10 +9,7 @@ export default {
 } as Meta<typeof ExpandButton>;
 
 const buttonArgs: ExpandButtonProps = {
-	icon: {
-		name: 'images',
-		appearance: 'sharp-regular',
-	},
+	icon: faImages,
 	children: '(52)',
 	disabled: false,
 };

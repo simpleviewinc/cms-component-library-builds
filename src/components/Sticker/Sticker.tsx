@@ -67,9 +67,8 @@ const Sticker = forwardRef<HTMLDivElement, StickerProps>(
 				>
 					{title && startIcon && (
 						<Icon
+							{...startIcon}
 							className={styles.icon}
-							name={startIcon.name}
-							appearance={startIcon.appearance}
 							widthType={
 								title === undefined || title === ''
 									? 'fixed'
@@ -85,9 +84,8 @@ const Sticker = forwardRef<HTMLDivElement, StickerProps>(
 					{title && <span>{title}</span>}
 					{endIcon && (
 						<Icon
+							{...endIcon}
 							className={styles.icon}
-							name={endIcon.name}
-							appearance={endIcon.appearance}
 							widthType={
 								title === undefined || title === ''
 									? 'fixed'

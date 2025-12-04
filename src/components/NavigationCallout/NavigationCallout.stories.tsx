@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faHelicopterSymbol } from '@fortawesome/pro-solid-svg-icons';
 import type { ImageType } from '../Image';
 import NavigationCallout, {
 	type NavigationCalloutProps,
@@ -33,8 +34,7 @@ const asset: ImageType = {
 
 const icon: React.FunctionComponentElement<typeof Icon> = (
 	<Icon
-		name='helicopter-symbol'
-		appearance='solid'
+		def={faHelicopterSymbol}
 		widthType='inherit'
 		iconSize='custom'
 		style={{ fontSize: '5rem', color: 'white' }}

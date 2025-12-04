@@ -31,8 +31,7 @@ const SidebarDetail = forwardRef<HTMLDivElement, SidebarDetailProps>(
 				>
 					{icon !== undefined && (
 						<Icon
-							name={icon.name}
-							appearance={icon.appearance}
+							{...icon}
 							iconSize={icon.iconSize}
 							className={icon.className}
 						/>

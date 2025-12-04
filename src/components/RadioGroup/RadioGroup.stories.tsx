@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import RadioButton from '../RadioButton';
 import RadioGroup, { RadioGroupProps } from './RadioGroup';
 import LEOFilters from '../LEOFilters';
@@ -47,7 +48,7 @@ Standard.args = {
 				value='test1-value'
 				label='Remember me'
 				hint='The value is "test1-value"'
-				buttonStartIcon={{ name: 'cat' }}
+				buttonStartIcon={{ def: faCat }}
 			/>
 			<RadioButton
 				id='test2'

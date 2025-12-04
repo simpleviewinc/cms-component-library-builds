@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import CardLayoutTemplate, {
@@ -50,7 +51,7 @@ const TrailCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								as='div'
 							>
 								<Icon
-									name='person-hiking'
+									def={faPersonHiking}
 									iconSize='sm'
 								/>
 								<span className={styles['icon-item']}>

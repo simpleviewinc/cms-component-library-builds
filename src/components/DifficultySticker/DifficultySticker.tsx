@@ -1,6 +1,6 @@
 import React, { forwardRef } from 'react';
-import { IconName } from '@fortawesome/fontawesome-svg-core';
-import { IconPrefixes } from '../Icon';
+import { faCircle } from '@fortawesome/pro-solid-svg-icons';
+import { IconProps } from '../Icon';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Sticker from '../Sticker';
@@ -23,13 +23,9 @@ export type DifficultyStickerProps = {
 	 */
 	label?: string;
 	/**
-	 * Sets the name of the icon as it appears in the Font Awesome library (https://fontawesome.com/icons/)
+	 * The Font Awesome icon definition
 	 */
-	startIconName?: IconName;
-	/**
-	 * Sets the weight or appearance of the icon
-	 */
-	appearance?: keyof typeof IconPrefixes;
+	startIcon?: IconProps['def'];
 } & SVComponent &
 	React.HTMLAttributes<HTMLSpanElement>;
 
@@ -37,14 +33,7 @@ const DifficultySticker = forwardRef<
 	HTMLSpanElement,
 	DifficultyStickerProps
 >(function Difficulty(
-	{
-		className = '',
-		level,
-		label,
-		startIconName = 'circle',
-		appearance = 'solid',
-		...props
-	},
+	{ className = '', level, label, startIcon = faCircle, ...props },
 	ref,
 ) {
 	const classes = getClasses({
@@ -73,8 +62,7 @@ const DifficultySticker = forwardRef<
 				<Sticker
 					title={label || defaultLabel[level]}
 					startIcon={{
-						appearance,
-						name: startIconName,
+						def: startIcon,
 					}}
 				/>
 			</span>

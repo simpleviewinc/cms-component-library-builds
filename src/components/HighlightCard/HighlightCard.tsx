@@ -1,4 +1,5 @@
 import React, { forwardRef, useId } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -156,8 +157,7 @@ const HighlightCard = forwardRef<HTMLDivElement, HighlightCardProps>(
 			slideHeading = 3,
 			headingLink,
 			headingLinkEndIcon = {
-				name: 'chevron-right',
-				appearance: 'solid',
+				def: faChevronRight,
 				iconSize: 'sm',
 			},
 			headingButtonText = 'View All',

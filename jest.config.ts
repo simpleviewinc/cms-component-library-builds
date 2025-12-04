@@ -8,7 +8,7 @@ const config: Config = {
 
 	/* Don't ignore Swiper or it's dependencies, they need to be transformed */
 	transformIgnorePatterns: [
-		'/node_modules/(?!swiper|ssr-window|dom7)',
+		'/node_modules/(?!swiper|ssr-window|dom7|cheerio)',
 	],
 
 	/* Transform all files that aren't ignored by the above rule */

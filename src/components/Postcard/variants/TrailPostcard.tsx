@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
@@ -59,7 +60,7 @@ const TourPostcard = forwardRef<HTMLDivElement, TourPostcardProps>(
 							as='div'
 						>
 							<Icon
-								name='person-hiking'
+								def={faPersonHiking}
 								iconSize='sm'
 							/>
 							<span className={styles['icon-item']}>

@@ -110,7 +110,7 @@ const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
 						className={styles['content-wrapper']}
 						link={data.link}
 					>
-						{(!!iconProps?.name ||
+						{(!!iconProps?.def ||
 							typeof num === 'number') && (
 							<div className={styles['icon-wrapper']}>
 								{!!num || num === 0 ? (

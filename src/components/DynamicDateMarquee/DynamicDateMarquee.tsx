@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { CategoryMap, DataType } from '../../types/data-types';
@@ -67,8 +68,7 @@ const DynamicDateMarquee = forwardRef<
 		headingTitle,
 		headingLink,
 		headingLinkEndIcon = {
-			name: 'chevron-right',
-			appearance: 'solid',
+			def: faChevronRight,
 			iconSize: 'sm',
 		},
 		headingButtonText = 'View All',

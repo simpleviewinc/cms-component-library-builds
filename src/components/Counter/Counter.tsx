@@ -1,4 +1,5 @@
 import React, { forwardRef, useEffect, useState } from 'react';
+import { faMinus, faPlus } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -270,8 +271,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 					<Button
 						label='Minus button'
 						startIcon={{
-							appearance: 'solid',
-							name: 'minus',
+							def: faMinus,
 							widthType: 'fixed',
 						}}
 						variant='primary'
@@ -300,8 +300,7 @@ const Counter = forwardRef<HTMLDivElement, CounterProps>(
 					<Button
 						label='Plus button'
 						startIcon={{
-							appearance: 'solid',
-							name: 'plus',
+							def: faPlus,
 							widthType: 'fixed',
 						}}
 						variant='primary'

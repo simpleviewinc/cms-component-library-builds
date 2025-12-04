@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faArrowUpFromBracket } from '@fortawesome/pro-solid-svg-icons';
 import ShareButton, { type ShareButtonProps } from './ShareButton';
 
 export default {
@@ -28,8 +29,7 @@ const defaultArgs: ShareButtonProps = {
 		dismiss: 'auto',
 	},
 	buttonIcon: {
-		name: 'arrow-up-from-bracket',
-		appearance: 'solid',
+		def: faArrowUpFromBracket,
 	},
 	pageUrl: '',
 	pageTitle: '',

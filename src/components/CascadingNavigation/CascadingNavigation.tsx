@@ -1,4 +1,9 @@
 import React, { forwardRef, useEffect } from 'react';
+import {
+	faAngleDown,
+	faAngleRight,
+	faAngleUp,
+} from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -100,23 +105,19 @@ const CascadingNavigation = forwardRef<
 								setOpenDropdowns={setOpenDropdowns}
 								useDropdownHeightTransitions={false}
 								openIcon={{
-									name: 'angle-down',
-									appearance: 'solid',
+									def: faAngleDown,
 									iconSize: 'md',
 								}}
 								closeIcon={{
-									name: 'angle-up',
-									appearance: 'solid',
+									def: faAngleUp,
 									iconSize: 'md',
 								}}
 								openIconInsideDropdownMenus={{
-									name: 'angle-right',
-									appearance: 'solid',
+									def: faAngleRight,
 									iconSize: 'sm',
 								}}
 								closeIconInsideDropdownMenus={{
-									name: 'angle-right',
-									appearance: 'solid',
+									def: faAngleRight,
 									iconSize: 'sm',
 								}}
 								revealDropdownsOnHover

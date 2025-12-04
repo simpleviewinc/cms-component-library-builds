@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faAngleRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { HeadingType, SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -107,8 +108,7 @@ const NavigationCallout = forwardRef<
 							{buttonLabel}
 							<Icon
 								className={styles['arrow-icon']}
-								name='angle-right'
-								appearance='solid'
+								def={faAngleRight}
 								widthType='fixed'
 								iconSize='md'
 							/>

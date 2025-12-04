@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -41,8 +42,8 @@ const TrailImageTidbit = forwardRef<
 					className={`${styles['meta-text']} ${styles['icon-text']} ${styles.distance}`}
 				>
 					<Icon
+						def={faPersonHiking}
 						className={styles['trail-icon']}
-						name='person-hiking'
 						widthType='inherit'
 					/>
 					<Text
