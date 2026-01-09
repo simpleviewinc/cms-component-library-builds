@@ -1,4 +1,5 @@
 import React, { useState, forwardRef, useEffect } from 'react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -207,8 +208,8 @@ const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
 					>
 						{closeButtonContent ?? (
 							<Icon
+								def={faXmark}
 								iconSize='lg'
-								name='xmark'
 							/>
 						)}
 					</button>

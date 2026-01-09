@@ -1,4 +1,5 @@
 import React, { forwardRef, useState } from 'react';
+import { faClose, faUser } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -91,8 +92,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 						{...trigger}
 					>
 						<Icon
-							name='user'
-							appearance='regular'
+							def={faUser}
 							iconSize='sm'
 							widthType='fixed'
 						/>
@@ -118,8 +118,7 @@ const GuestCounter = forwardRef<HTMLDivElement, GuestCounterProps>(
 								popovertarget={id}
 							>
 								<Icon
-									name='close'
-									appearance='regular'
+									def={faClose}
 									iconSize='md'
 									widthType='fixed'
 								/>

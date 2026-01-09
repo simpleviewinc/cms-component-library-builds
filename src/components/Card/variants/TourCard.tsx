@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import CardLayoutTemplate, {
@@ -51,9 +52,8 @@ const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
 								as='div'
 							>
 								<Icon
-									appearance='regular'
+									def={faClock}
 									iconSize='sm'
-									name='clock'
 								/>
 								<span>{data.time_range}</span>
 							</Text>

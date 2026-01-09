@@ -1,4 +1,5 @@
 import React, { useState, useEffect, forwardRef } from 'react';
+import { faImages } from '@fortawesome/sharp-regular-svg-icons';
 import ErrorBoundary from '../../../ErrorBoundary';
 import { SVComponentWithChildren } from '../../../../types/shared';
 import { getClasses } from '../../../../lib/componentLib';
@@ -217,13 +218,7 @@ const LEOHeaderLayout = forwardRef<
 									isOpen={isOpen}
 									setIsOpen={setIsOpen}
 									customButton={
-										<ExpandButton
-											icon={{
-												name: 'images',
-												appearance:
-													'sharp-regular',
-											}}
-										/>
+										<ExpandButton icon={faImages} />
 									}
 								>
 									{`(${slideCount})`}

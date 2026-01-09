@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faHeart } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -39,8 +40,7 @@ const FavoriteCounter = forwardRef<
 		numberOfFavorites = 0,
 		favoritesPageUrl = '/tripbuilder/',
 		icon = {
-			name: 'heart',
-			appearance: 'regular',
+			def: faHeart,
 			iconSize: 'md',
 			widthType: 'fixed',
 		},

@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faChevronRight } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -72,8 +73,7 @@ const TripAdvisorReviews = forwardRef<
 								>
 									{tripAdvisor.reviewCount} Reviews
 									<Icon
-										name='chevron-right'
-										appearance='regular'
+										def={faChevronRight}
 										iconSize='sm'
 									/>
 								</Text>

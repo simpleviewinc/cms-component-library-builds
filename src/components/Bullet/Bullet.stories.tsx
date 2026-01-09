@@ -1,4 +1,5 @@
 import React from 'react';
+import { faUmbrellaBeach } from '@fortawesome/pro-solid-svg-icons';
 import { Meta, StoryFn } from '@storybook/react';
 import Bullet from './Bullet';
 import { IconProps } from '../Icon';
@@ -18,7 +19,6 @@ TextMarker.args = {
 export const IconMarker = Template.bind({});
 IconMarker.args = {
 	marker: {
-		name: 'umbrella-beach',
-		appearance: 'solid',
+		def: faUmbrellaBeach,
 	} as IconProps,
 };

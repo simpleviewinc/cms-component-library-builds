@@ -39,7 +39,7 @@ const Socials = forwardRef<HTMLDivElement, SocialsProps>(
 									socialName={
 										LEOSocialMap[
 											`serviceid_${item.smserviceid}` as keyof typeof LEOSocialMap
-										] as keyof typeof SocialTypes
+										] as keyof SocialTypes
 									}
 									sizeVariant='md'
 									link={

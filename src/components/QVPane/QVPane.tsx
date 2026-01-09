@@ -5,6 +5,7 @@ import React, {
 	useEffect,
 	useState,
 } from 'react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -175,10 +176,7 @@ const QVPane = forwardRef<HTMLDialogElement, QVPaneProps>(
 								autoFocus
 								onClick={(e) => handleCloseQV(e)}
 							>
-								<Icon
-									name='xmark-large'
-									appearance='solid'
-								/>
+								<Icon def={faXmark} />
 							</Button>
 						</form>
 						<div

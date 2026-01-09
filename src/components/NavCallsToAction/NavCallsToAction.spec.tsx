@@ -2,6 +2,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
+import {
+	faCloudRain,
+	faHeart,
+	faSearch,
+} from '@fortawesome/pro-regular-svg-icons';
 import NavCallsToAction from './NavCallsToAction';
 import { Text } from '../Text';
 import Link from '../Link';
@@ -29,10 +34,7 @@ const children = (
 				gap: '6px',
 			}}
 		>
-			<Icon
-				name='cloud'
-				appearance='regular'
-			/>
+			<Icon def={faCloudRain} />
 			<Text
 				as='span'
 				variant='textMd'
@@ -51,10 +53,7 @@ const children = (
 				gap: '6px',
 			}}
 		>
-			<Icon
-				name='heart'
-				appearance='regular'
-			/>
+			<Icon def={faHeart} />
 			<Text
 				as='span'
 				variant='textMd'
@@ -66,10 +65,7 @@ const children = (
 				13
 			</Text>
 		</div>
-		<Icon
-			name='search'
-			appearance='regular'
-		/>
+		<Icon def={faSearch} />
 	</>
 );
 

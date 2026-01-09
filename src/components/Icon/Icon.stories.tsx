@@ -1,5 +1,12 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import {
+	faCaretRight,
+	faDinosaur,
+	faArrowRight,
+	faChevronRight,
+	faRight,
+} from '@fortawesome/pro-solid-svg-icons';
 import IconComponent, { IconSizes } from './Icon';
 import Button from '../Button';
 
@@ -14,8 +21,7 @@ export const Icon: StoryFn<typeof IconComponent> = (args) => (
 	<IconComponent {...args} />
 );
 Icon.args = {
-	name: 'playstation',
-	appearance: 'brands',
+	def: faDinosaur,
 	iconSize: 'custom',
 	customSize: 3.75,
 	widthType: 'fixed',
@@ -53,8 +59,7 @@ export const Sizes: StoryFn<typeof IconComponent> = () => (
 								<IconComponent
 									widthType={widthType}
 									iconSize={size}
-									name='caret-right'
-									appearance='regular'
+									def={faCaretRight}
 								/>
 							</td>
 						))}
@@ -81,7 +86,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					xsmall
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='inherit'
 						iconSize='xs'
 					/>
@@ -91,7 +96,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					small
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='inherit'
 						iconSize='sm'
 					/>
@@ -101,7 +106,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					medium
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='inherit'
 						iconSize='md'
 					/>
@@ -114,7 +119,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					xsmall
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='fixed'
 						iconSize='xs'
 					/>
@@ -124,7 +129,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					small
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='fixed'
 						iconSize='sm'
 					/>
@@ -134,7 +139,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 				<span>
 					medium
 					<IconComponent
-						name='caret-right'
+						def={faCaretRight}
 						widthType='fixed'
 						iconSize='md'
 					/>
@@ -145,7 +150,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 		<ul className={styles.list}>
 			<li>
 				<IconComponent
-					name='caret-right'
+					def={faCaretRight}
 					widthType='inherit'
 					iconSize='md'
 				/>
@@ -153,7 +158,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='arrow-right'
+					def={faArrowRight}
 					widthType='inherit'
 					iconSize='md'
 				/>
@@ -161,7 +166,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='chevron-right'
+					def={faChevronRight}
 					widthType='inherit'
 					iconSize='md'
 				/>
@@ -169,7 +174,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='right'
+					def={faRight}
 					widthType='inherit'
 					iconSize='md'
 				/>
@@ -180,7 +185,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 		<ul className={styles.list}>
 			<li>
 				<IconComponent
-					name='caret-right'
+					def={faCaretRight}
 					widthType='fixed'
 					iconSize='md'
 				/>
@@ -188,7 +193,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='arrow-right'
+					def={faArrowRight}
 					widthType='fixed'
 					iconSize='md'
 				/>
@@ -196,7 +201,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='chevron-right'
+					def={faChevronRight}
 					widthType='fixed'
 					iconSize='md'
 				/>
@@ -204,7 +209,7 @@ export const FixedAndInheritVariantUseCases: StoryFn<
 			</li>
 			<li>
 				<IconComponent
-					name='right'
+					def={faRight}
 					widthType='fixed'
 					iconSize='md'
 				/>

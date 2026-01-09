@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faEllipsis } from '@fortawesome/pro-regular-svg-icons';
 // import { createPortal } from 'react-dom';
 import IconButton from '../IconButton';
 import Tag, { TagProps } from '../Tag';
@@ -74,8 +75,8 @@ const TagList = forwardRef<HTMLUListElement, TagListProps>(
 					{overflowTags.length > 0 && (
 						<li className={styles.dropdown}>
 							<IconButton
+								def={faEllipsis}
 								className={dropdownToggleClasses}
-								iconName='ellipsis'
 								variant='inherit'
 								label='more tags'
 								{...trigger}

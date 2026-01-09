@@ -131,9 +131,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 				>
 					{startIcon && (
 						<Icon
+							{...startIcon}
 							className={`${styles.icon} ${styles['start-icon']}`}
-							name={startIcon.name}
-							appearance={startIcon.appearance}
 							widthType={
 								children !== undefined
 									? 'inherit'
@@ -145,9 +144,8 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 					{children && <span>{children}</span>}
 					{endIcon && (
 						<Icon
+							{...endIcon}
 							className={`${styles.icon} ${styles['end-icon']}`}
-							name={endIcon.name}
-							appearance={endIcon.appearance}
 							widthType={
 								children !== undefined
 									? 'inherit'

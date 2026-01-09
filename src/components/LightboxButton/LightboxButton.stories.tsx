@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react';
+import { faImage } from '@fortawesome/pro-solid-svg-icons';
 import LightboxButton, { LightboxButtonProps } from './LightboxButton';
 import Lightbox from '../Lightbox';
 import Image from '../Image';
@@ -80,6 +81,6 @@ TextAsButton.args = {
 
 export const ButtonWithinButton = Template.bind({});
 ButtonWithinButton.args = {
-	customButton: <ExpandButton icon={{ name: 'image' }} />,
+	customButton: <ExpandButton icon={faImage} />,
 	children: '(5)',
 };

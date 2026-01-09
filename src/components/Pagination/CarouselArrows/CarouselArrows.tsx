@@ -1,4 +1,12 @@
 import React, { forwardRef } from 'react';
+import {
+	faAngleLeft as faAngleLeftSolid,
+	faAngleRight as faAngleRightSolid,
+} from '@fortawesome/pro-solid-svg-icons';
+import {
+	faAngleLeft as faAngleLeftRegular,
+	faAngleRight as faAngleRightRegular,
+} from '@fortawesome/pro-regular-svg-icons';
 import Icon, { IconProps } from '../../Icon';
 import { SVComponent } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
@@ -47,10 +55,16 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 			size = 'small',
 			variant = 'primary',
 			prevIcon = {
-				name: 'angle-left',
+				def:
+					size === 'small'
+						? faAngleLeftRegular
+						: faAngleLeftSolid,
 			},
 			nextIcon = {
-				name: 'angle-right',
+				def:
+					size === 'small'
+						? faAngleRightRegular
+						: faAngleRightSolid,
 			},
 			isPrevDisabled,
 			isNextDisabled,
@@ -96,11 +110,8 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						onClick={(e) => handleButtonClick(e)}
 					>
 						<Icon
+							{...prevIcon}
 							className={styles['previous-icon']}
-							name={prevIcon.name}
-							appearance={
-								size === 'small' ? 'regular' : 'solid'
-							}
 							widthType='fixed'
 							iconSize='md'
 						/>
@@ -113,11 +124,8 @@ const CarouselArrows = forwardRef<HTMLDivElement, CarouselArrowsProps>(
 						onClick={(e) => handleButtonClick(e)}
 					>
 						<Icon
+							{...nextIcon}
 							className={styles['next-icon']}
-							name={nextIcon.name}
-							appearance={
-								size === 'small' ? 'regular' : 'solid'
-							}
 							widthType='fixed'
 							iconSize='md'
 						/>

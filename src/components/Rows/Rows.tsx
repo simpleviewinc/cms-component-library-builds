@@ -5,6 +5,7 @@ import React, {
 	useState,
 	useId,
 } from 'react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -98,8 +99,7 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 		rowHeading = 2,
 		rowLink,
 		rowLinkEndIcon = {
-			name: 'chevron-right',
-			appearance: 'solid',
+			def: faChevronRight,
 			iconSize: 'sm',
 		},
 		rowButtonName: buttonLabel = 'View All',

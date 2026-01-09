@@ -1,4 +1,9 @@
 import React, { forwardRef } from 'react';
+import {
+	faChevronRight,
+	faGlobe,
+	faLocationDot,
+} from '@fortawesome/pro-regular-svg-icons';
 import type { TrailData } from '../TrailDetail';
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
@@ -186,8 +191,7 @@ const TrailTextDetails = forwardRef<
 								weight='medium'
 							>
 								<Icon
-									name='location-dot'
-									appearance='regular'
+									def={faLocationDot}
 									iconSize='md'
 								/>
 								<a
@@ -207,14 +211,12 @@ const TrailTextDetails = forwardRef<
 								variant='link'
 							>
 								<Icon
-									name='globe'
-									appearance='regular'
+									def={faGlobe}
 									iconSize='md'
 								/>
 								Visit Website
 								<Icon
-									name='chevron-right'
-									appearance='regular'
+									def={faChevronRight}
 									iconSize='md'
 								/>
 							</Link>

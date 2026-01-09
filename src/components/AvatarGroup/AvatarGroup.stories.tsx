@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import AvatarGroup, { type AvatarGroupProps } from './AvatarGroup';
 import { image } from '../../utils/test-data/Widgets/image';
 
@@ -68,7 +69,7 @@ Icon.args = {
 		dateStyle: 'medium',
 	})}`,
 	avatarData: {
-		avatarAsset: { name: 'cat' },
+		avatarAsset: { def: faCat },
 		avatarDefaultAsset: defaultSVG,
 	},
 	link: { url: '/profile', target: '_blank' },

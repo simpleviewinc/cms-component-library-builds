@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faCamera } from '@fortawesome/pro-regular-svg-icons';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -41,9 +42,8 @@ const MediaGalleryImageTidbit = forwardRef<
 						className={`${styles['meta-text']} ${styles['icon-text']} ${styles['media-tag']}`}
 					>
 						<Icon
+							def={faCamera}
 							className={styles['mg-camera-icon']}
-							name='camera'
-							appearance='regular'
 							iconSize='sm'
 							widthType='inherit'
 						/>

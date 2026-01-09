@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
+import { faImages } from '@fortawesome/pro-solid-svg-icons';
 import ExpandButton from './ExpandButton';
 
 expect.extend(toHaveNoViolations);
@@ -11,7 +12,7 @@ describe('ExpandButton', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				data-testid='test-button'
 			>
 				(52)
@@ -25,7 +26,7 @@ describe('ExpandButton', () => {
 	it('should render a custom icon', () => {
 		render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				data-testid='test-button'
 			>
 				(52)
@@ -50,7 +51,7 @@ describe('ExpandButton', () => {
 	it('should apply the "disabled" prop', () => {
 		render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				data-testid='test-button'
 				disabled
 			>
@@ -67,7 +68,7 @@ describe('ExpandButton', () => {
 		const user = userEvent.setup();
 		render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				onClick={onClick}
 				data-testid='test-button'
 			>
@@ -84,7 +85,7 @@ describe('ExpandButton', () => {
 	it('should use the default aria-label', () => {
 		render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				data-testid='test-button'
 			>
 				(52)
@@ -99,7 +100,7 @@ describe('ExpandButton', () => {
 	it('should use a custom aria-label', () => {
 		render(
 			<ExpandButton
-				icon={{ name: 'images' }}
+				icon={faImages}
 				aria-label='custom aria label'
 				data-testid='test-button'
 			>

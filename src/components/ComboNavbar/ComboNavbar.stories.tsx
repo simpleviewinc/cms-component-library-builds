@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import {
+	faCactus,
+	faPlateWheat,
+} from '@fortawesome/pro-solid-svg-icons';
 import ComboNavbar, { type ComboNavbarProps } from './ComboNavbar';
 import {
 	navTree,
@@ -159,8 +163,7 @@ const MenuCallouts = () => {
 				buttonUrl='https://simpleviewinc.com'
 				icon={
 					<Icon
-						name='cactus'
-						appearance='solid'
+						def={faCactus}
 						widthType='inherit'
 						iconSize='custom'
 						style={{ fontSize: '5rem', color: 'white' }}
@@ -198,8 +201,7 @@ const MenuCallouts = () => {
 				buttonUrl='https://simpleviewinc.com'
 				icon={
 					<Icon
-						name='plate-wheat'
-						appearance='solid'
+						def={faPlateWheat}
 						widthType='inherit'
 						iconSize='custom'
 						style={{ fontSize: '5rem', color: 'white' }}

@@ -1,4 +1,5 @@
 import React, { forwardRef, useState } from 'react';
+import { faSearch, faXmark } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -134,8 +135,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 					</label>
 					<div className={styles['icon-wrapper']}>
 						<Icon
-							name='search'
-							appearance='regular'
+							def={faSearch}
 							iconSize='md'
 							widthType='fixed'
 							className={styles.icon}
@@ -169,8 +169,7 @@ const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(
 							onClick={handleClearInput}
 						>
 							<Icon
-								name='xmark'
-								appearance='regular'
+								def={faXmark}
 								iconSize='lg'
 								aria-hidden='true'
 							/>

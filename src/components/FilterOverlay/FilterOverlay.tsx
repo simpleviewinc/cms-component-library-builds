@@ -5,6 +5,7 @@ import React, {
 	useEffect,
 	useState,
 } from 'react';
+import { faTimes } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../lib/componentLib';
 import { SVComponentWithChildren } from '../../types/shared';
 import Icon from '../Icon';
@@ -194,10 +195,9 @@ const FilterOverlay = forwardRef<HTMLDialogElement, FilterOverlayProps>(
 									}
 								>
 									<Icon
-										name='times'
+										def={faTimes}
 										iconSize='md'
 										widthType='fixed'
-										appearance='solid'
 									/>
 								</Button>
 							</form>

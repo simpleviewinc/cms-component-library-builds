@@ -1,4 +1,6 @@
 import React, { forwardRef, useCallback } from 'react';
+import { faHeart as faHeartSolid } from '@fortawesome/pro-solid-svg-icons';
+import { faHeart as faHeartRegular } from '@fortawesome/pro-regular-svg-icons';
 import { useLocalStorage } from '../../hooks';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
@@ -117,10 +119,9 @@ const FavoriteButton = forwardRef<
 				{...sanitizedArgs}
 			>
 				<Icon
+					def={isFavorite() ? faHeartSolid : faHeartRegular}
 					className={styles.icon}
 					iconSize='md'
-					appearance={isFavorite() ? 'solid' : 'regular'}
-					name='heart'
 					widthType='fixed'
 				/>
 			</button>

@@ -3,6 +3,14 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
+import {
+	faCalendarDays,
+	faFileLines,
+	faList,
+	faNewspaper,
+	faTicket,
+	faWindow,
+} from '@fortawesome/pro-regular-svg-icons';
 import SearchFilterBar, {
 	SearchFilterBarFilterButton,
 } from './SearchFilterBar';
@@ -25,8 +33,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Listings',
 		count: 20,
 		icon: {
-			name: 'list',
-			appearance: 'regular',
+			def: faList,
 		},
 	},
 	{
@@ -34,8 +41,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Blog',
 		count: 14,
 		icon: {
-			name: 'file-lines',
-			appearance: 'regular',
+			def: faFileLines,
 		},
 	},
 	{
@@ -43,8 +49,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Articles',
 		count: 10,
 		icon: {
-			name: 'newspaper',
-			appearance: 'regular',
+			def: faNewspaper,
 		},
 	},
 	{
@@ -52,8 +57,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Pages',
 		count: 6,
 		icon: {
-			name: 'window',
-			appearance: 'regular',
+			def: faWindow,
 		},
 	},
 	{
@@ -61,8 +65,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Offers',
 		count: 5,
 		icon: {
-			name: 'ticket',
-			appearance: 'regular',
+			def: faTicket,
 		},
 	},
 	{
@@ -70,8 +73,7 @@ const btns: SearchFilterBarFilterButton[] = [
 		label: 'Events',
 		count: 1,
 		icon: {
-			name: 'calendar-days',
-			appearance: 'regular',
+			def: faCalendarDays,
 		},
 	},
 ];

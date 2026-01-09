@@ -1,4 +1,5 @@
 import { Meta, StoryFn } from '@storybook/react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import React from 'react';
 import DynamicMarquee, { DynamicMarqueeProps } from './DynamicMarquee';
 import * as testData from '../../utils/test-data';
@@ -34,8 +35,7 @@ Default.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	data: [
@@ -65,8 +65,7 @@ Lodging.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	data: [
@@ -93,8 +92,7 @@ Events.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	data: [
@@ -121,8 +119,7 @@ Blog.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		name: 'chevron-right',
-		appearance: 'solid',
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	data: [

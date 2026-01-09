@@ -1,4 +1,6 @@
 import React, { forwardRef, useState } from 'react';
+import { faSlidersSimple } from '@fortawesome/pro-solid-svg-icons';
+import { faTrashCan } from '@fortawesome/pro-light-svg-icons';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
@@ -149,7 +151,7 @@ const FilterBarDefault = forwardRef<
 								}
 								size='medium'
 								variant='secondaryGray'
-								endIcon={{ name: 'sliders-simple' }}
+								endIcon={{ def: faSlidersSimple }}
 							>
 								Filters
 							</Button>
@@ -248,9 +250,8 @@ const FilterBarDefault = forwardRef<
 							size='medium'
 							variant='linkGray'
 							endIcon={{
-								name: 'trash-can',
+								def: faTrashCan,
 								widthType: 'inherit',
-								appearance: 'light',
 							}}
 							onClick={handleClearFilters}
 						>

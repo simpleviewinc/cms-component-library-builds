@@ -1,4 +1,8 @@
 import React, { forwardRef } from 'react';
+import {
+	faAngleLeft,
+	faAngleRight,
+} from '@fortawesome/pro-solid-svg-icons';
 
 import ErrorBoundary from '../../ErrorBoundary';
 import { SVComponent } from '../../../types/shared';
@@ -256,6 +260,7 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							aria-label='Previous month'
 						>
 							<Icon
+								def={faAngleLeft}
 								iconSize='md'
 								name='angle-left'
 								widthType='fixed'
@@ -272,8 +277,8 @@ const Calendar = forwardRef<HTMLDivElement, CalendarProps>(
 							aria-label='Next month'
 						>
 							<Icon
+								def={faAngleRight}
 								iconSize='md'
-								name='angle-right'
 								widthType='fixed'
 							/>
 						</button>

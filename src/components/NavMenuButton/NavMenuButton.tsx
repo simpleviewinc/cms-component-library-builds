@@ -1,4 +1,5 @@
 import React, { forwardRef } from 'react';
+import { faXmarkLarge } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
 import { SVComponent } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
@@ -65,7 +66,7 @@ const NavMenuButton = forwardRef<HTMLButtonElement, NavMenuButtonProps>(
 			],
 			cssModules: [styles],
 		});
-		const defaultCloseIcon = <Icon name='xmark-large' />;
+		const defaultCloseIcon = <Icon def={faXmarkLarge} />;
 		const defaultOpenIcon = (
 			<svg
 				width='36'

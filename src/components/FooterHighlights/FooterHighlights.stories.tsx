@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCactus } from '@fortawesome/pro-solid-svg-icons';
 import FooterHighlights, {
 	type FooterHighlightsProps,
 } from './FooterHighlights';
@@ -59,8 +60,7 @@ OneSlide.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -113,8 +113,7 @@ TwoSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -161,8 +160,7 @@ TwoSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -215,8 +213,7 @@ ThreeSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -263,8 +260,7 @@ ThreeSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -311,8 +307,7 @@ ThreeSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -364,8 +359,7 @@ FourSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -412,8 +406,7 @@ FourSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -460,8 +453,7 @@ FourSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}
@@ -508,8 +500,7 @@ FourSlides.args = {
 			},
 			icon: (
 				<Icon
-					name='cactus'
-					appearance='solid'
+					def={faCactus}
 					widthType='inherit'
 					iconSize='custom'
 					style={{ fontSize: '63px', color: 'white' }}

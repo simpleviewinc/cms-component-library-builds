@@ -1,4 +1,5 @@
 import React, { useState, lazy, forwardRef, Suspense } from 'react';
+import { faCamera } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import {
 	SVComponentWithChildren,
@@ -116,8 +117,7 @@ const CoverLayoutTemplate = forwardRef<
 							aria-hidden='true'
 							className={styles['cover-media-tag']}
 							startIcon={{
-								name: 'camera',
-								appearance: 'regular',
+								def: faCamera,
 							}}
 							colorVariant='dark'
 							size='large'

@@ -1,4 +1,5 @@
 import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import { faPlay } from '@fortawesome/pro-solid-svg-icons';
 import ReactPlayer from 'react-player/lazy';
 import IconButton from '../IconButton';
 import { SVComponent } from '../../types/shared';
@@ -91,9 +92,8 @@ const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
 		});
 		const playIcon = (
 			<IconButton
-				iconName='play'
+				def={faPlay}
 				label='play video'
-				iconAppearance='solid'
 			/>
 		);
 		const defaultVideoSource = source;

@@ -1,5 +1,7 @@
 import React from 'react';
 import { Meta } from '@storybook/react';
+import { faMinusCircle } from '@fortawesome/pro-regular-svg-icons';
+import { faPlusCircle } from '@fortawesome/pro-solid-svg-icons';
 import useDropdownToggle from './useDropdownToggle';
 import { Icon, Text } from '../../components';
 
@@ -53,14 +55,12 @@ const Item = ({
 					>
 						{dropdownOpen ? (
 							<Icon
-								name='minus-circle'
-								appearance='regular'
+								def={faMinusCircle}
 								iconSize='lg'
 							/>
 						) : (
 							<Icon
-								name='plus-circle'
-								appearance='solid'
+								def={faPlusCircle}
 								iconSize='lg'
 							/>
 						)}

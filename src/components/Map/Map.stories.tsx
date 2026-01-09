@@ -1,5 +1,6 @@
 import { Meta, StoryFn } from '@storybook/react';
 import React from 'react';
+import { faLocationSmile } from '@fortawesome/pro-solid-svg-icons';
 import listingData, {
 	listingsCategoryMapping,
 } from '../../utils/test-data/LEO/ListingTestData';
@@ -107,8 +108,7 @@ GoogleMapsWithUniquePOIMarkers.args = {
 			poi: listingData[2],
 			markerIcon: (
 				<Icon
-					name='location-smile'
-					appearance='solid'
+					def={faLocationSmile}
 					iconSize='2xl'
 					style={{ color: 'orange' }}
 				/>

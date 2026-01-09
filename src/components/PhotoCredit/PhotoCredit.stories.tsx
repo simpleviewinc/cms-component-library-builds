@@ -1,5 +1,6 @@
 import React from 'react';
 import { Meta, StoryFn } from '@storybook/react';
+import { faCamera } from '@fortawesome/pro-regular-svg-icons';
 import PhotoCredit, { type PhotoCreditProps } from './PhotoCredit';
 
 export default {
@@ -17,7 +18,6 @@ export const Default = Template.bind({});
 Default.args = {
 	title: 'Atiba Jefferson',
 	variant: 'contained',
-	icon: 'camera',
+	icon: faCamera,
 	hideIcon: false,
-	appearance: 'regular',
 };

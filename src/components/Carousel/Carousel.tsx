@@ -8,6 +8,7 @@ import React, {
 	useMemo,
 } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
 import 'swiper/swiper.min.css';
@@ -126,8 +127,7 @@ const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			carouselHeading = 2,
 			carouselLink,
 			carouselLinkEndIcon = {
-				name: 'chevron-right',
-				appearance: 'solid',
+				def: faChevronRight,
 				iconSize: 'sm',
 			},
 			carouselButtonName: buttonLabel = 'View All',

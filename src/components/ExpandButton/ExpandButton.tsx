@@ -10,7 +10,7 @@ export type ExpandButtonProps = {
 	/**
 	 * Font Awesome icon to be placed to the left of the button text. If nothing is passed in, no icon will show.
 	 */
-	icon?: Omit<IconProps, 'iconSize' | 'customSize' | 'widthType'>;
+	icon?: IconProps['def'];
 	/**
 	 * Aria label attribute for screen readers
 	 */
@@ -44,7 +44,7 @@ const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(
 					size='small'
 					startIcon={
 						icon && {
-							...icon,
+							def: icon,
 							iconSize: 'md',
 						}
 					}
