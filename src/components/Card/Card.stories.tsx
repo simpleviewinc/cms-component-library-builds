@@ -25,6 +25,7 @@ const Template: StoryFn<CardPropsWithWidth> = (
 			}}
 		>
 			<Card {...rest} />
+			Change..
 		</div>
 	);
 };

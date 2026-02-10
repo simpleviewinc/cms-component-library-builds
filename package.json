@@ -27,7 +27,7 @@
 	],
 	"scripts": {
 		"storybook": "storybook dev -p 6006",
-		"build-storybook": "storybook build -o docs-build -s ./src/stories/assets ./src/styles",
+		"build-storybook": "storybook build -s ./src/stories/assets ./src/styles",
 		"code-quality": "npm run type-check && npm run lint && npm run prettier",
 		"type-check": "tsc --noEmit",
 		"test": "jest --watch",
@@ -35,12 +35,10 @@
 		"lint": "eslint --ignore-path .gitignore --fix . --ext ts --ext tsx",
 		"prettier": "prettier --write src",
 		"copyCssModules": "copyfiles -u 1 src/**/*.module.css dist/ && copyfiles -u 1 src/styles/*.css dist/",
-		"clean": "rimraf --glob dist/* tsconfig.dist.tsbuildinfo",
-		"prebuild": "npm run clean",
-		"build": "tsc --build tsconfig.dist.json",
-		"postbuild": "npm run copyCssModules",
+		"clean": "rimraf --glob ./dist/* tsconfig.dist.tsbuildinfo",
+		"build": "npm run clean && tsc --build tsconfig.dist.json && npm run copyCssModules",
 		"publish": "scripts/publish",
-		"typecheck": "tsc --noEmit"
+		"start": "concurrently \"tsc --build tsconfig.dist.json --watch\" \"nodemon --watch src --ext css --exec \\\"npm run copyCssModules\\\"\""
 	},
 	"repository": {
 		"type": "git",
@@ -77,11 +75,13 @@
 		"@types/google-map-react": "^2.1.8",
 		"@types/he": "^1.1.2",
 		"@types/jest-axe": "^3.5.6",
+		"@types/lodash-es": "^4.17.12",
 		"@types/react": "^18.0.25",
 		"@types/react-dom": "^18.0.9",
 		"@typescript-eslint/eslint-plugin": "^5.43.0",
 		"@typescript-eslint/parser": "^5.43.0",
 		"babel-loader": "^8.3.0",
+		"concurrently": "9.2.1",
 		"copyfiles": "^2.4.1",
 		"eslint": "^8.27.0",
 		"eslint-config-airbnb": "^19.0.4",
@@ -98,11 +98,12 @@
 		"jest-axe": "^8.0.0",
 		"jest-css-modules": "^2.1.0",
 		"jest-environment-jsdom": "^29.3.1",
+		"nodemon": "3.1.11",
 		"prettier": "^2.7.1",
 		"rimraf": "^5.0.1",
 		"storybook": "^7.5.3",
-		"ts-node": "^10.9.1",
-		"typescript": ">=3.3.1 <4.9.0"
+		"ts-node": "^10.9.2",
+		"typescript": "^5.9.3"
 	},
 	"dependencies": {
 		"@cloudinary/url-gen": "^1.19.0",
@@ -123,7 +124,7 @@
 		"date-fns": "^4.1.0",
 		"google-map-react": "^2.2.1",
 		"he": "^1.2.0",
-		"lodash": "^4.17.21",
+		"lodash-es": "^4.17.21",
 		"react": "^18.2.0",
 		"react-dom": "^18.2.0",
 		"react-player": "^2.12.0",
