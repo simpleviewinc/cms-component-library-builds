@@ -1,6 +1,6 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
-import { faPaw } from '@fortawesome/pro-solid-svg-icons';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import { faPaw, faHome } from '@fortawesome/pro-solid-svg-icons';
 import IconTidbit, { type IconTidbitProps } from './IconTidbit';
 import * as testData from '../../utils/test-data';
 
@@ -32,11 +32,8 @@ const Template: StoryFn<IconTidbitStoryArgs> = (
 
 export const Icon = Template.bind({});
 Icon.args = {
-	data: {
-		...testData.slide,
-		icon: { def: faPaw },
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...testData.slide,
+	icon: faPaw,
 	heading: 3,
 	width: 600,
 };
@@ -56,17 +53,15 @@ Icon.argTypes = {
 
 export const Numeral = Template.bind({});
 Numeral.args = {
-	data: { ...testData.slide, icon: 13 },
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...testData.slide,
+	icon: 13,
 	heading: 3,
 };
 
 export const Nav = Template.bind({});
 Nav.args = {
-	data: {
-		...testData.navItem,
-		icon: { name: 'home', appearance: 'solid' },
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...testData.navItem,
+	description: undefined,
+	icon: faHome,
 	heading: 3,
 };

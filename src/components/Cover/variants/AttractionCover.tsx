@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -6,14 +6,26 @@ import CoverLayoutTemplate, {
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import styles from '../Cover.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
+import Sticker from '../../Sticker';
 
-const AttractionCard = forwardRef<
-	HTMLElement,
-	CoverLayoutTemplateProps
->(function AttractionCard(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface AttractionCoverProps
+	extends CoverLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'rating' | 'category'
+		> {}
+
+const AttractionCover = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	rating,
+	category,
 	ref,
-) {
+	...otherProps
+}: AttractionCoverProps) => {
 	const classes = getClasses({
 		classes: ['cover-attraction', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -21,33 +33,40 @@ const AttractionCard = forwardRef<
 	return (
 		<CoverLayoutTemplate
 			ref={ref}
-			data={data}
 			heading={heading}
-			stickerType='sticker'
-			stickerTitle={data.subcats && data.subcats[0].title}
-			{...otherProps}
+			sticker={
+				category && (
+					<Sticker
+						className={styles['cover-tag']}
+						colorVariant='brand'
+						size='small'
+						title={category.title}
+					/>
+				)
+			}
+			favoritesKey={favoritesKey}
 			className={classes}
+			{...otherProps}
 		>
-			{!!data.region && (
+			{region && (
 				<Text
 					variant='textXs'
 					weight='medium'
 				>
-					{data.region.title}
+					{region.title}
 				</Text>
 			)}
 
-			{!!data.rating && (
+			{rating && (
 				<Rating
 					className={styles['cover-rating']}
-					rating={data.rating.rating}
+					rating={rating.rating}
 					colorVariant='white'
-					ratingLink={data.rating.link}
-					tripAdvisorRatingImageUrl={data.rating.image}
+					ratingLink={rating.link}
+					tripAdvisorRatingImageUrl={rating.image}
 				/>
 			)}
 		</CoverLayoutTemplate>
 	);
-});
-
-export default AttractionCard;
+};
+export default AttractionCover;

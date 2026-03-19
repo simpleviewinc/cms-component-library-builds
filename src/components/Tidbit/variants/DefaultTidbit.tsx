@@ -1,34 +1,35 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
 } from './TidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import styles from '../Tidbit.module.css';
 
-const DefaultTidbit = forwardRef<
-	HTMLElement,
-	TidbitLayoutTemplateProps
->(function DefaultTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface DefaultTibitProps extends TidbitLayoutTemplateProps {
+	subtitle?: string;
+}
+
+const DefaultTidbit = ({
+	heading = 2,
+	className = '',
+	subtitle,
 	ref,
-) {
+	...otherProps
+}: DefaultTibitProps) => {
 	const classes = getClasses({
 		classes: ['slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
-	const metaTextTitle = data.subtitle && data.subtitle;
-
 	return (
 		<TidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
-			metaTextTitle={metaTextTitle}
+			metaTextTitle={subtitle}
 			ref={ref}
 			{...otherProps}
 		/>
 	);
-});
+};
 
 export default DefaultTidbit;

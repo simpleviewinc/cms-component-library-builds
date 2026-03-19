@@ -1,11 +1,11 @@
-import React, { forwardRef } from 'react';
+import React, { useMemo } from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailVariantType } from './types';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
-import buildAccordionTabs from '../layout/buildAccordionTabs';
+import LEODetailLayout, {
+	LEODetailLayoutProps,
+} from '../layout/LEODetailLayout/LEODetailLayout';
+import { accordionTabFactory } from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
 import TripAdvisorReviews from '../layout/TripAdvisorReviews';
 import HoursOpen from '../layout/HoursOpen';
@@ -14,117 +14,127 @@ import UrlButton from '../layout/UrlButton';
 import HeaderText from '../layout/HeaderText';
 import SidebarDetail from '../layout/SidebarDetail';
 import styles from './TourDetail.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const TourDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
-	function TourDetail(
-		{
-			data,
-			sidebarChildren,
-			headerChildren,
-			accordionTabs,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-detail-tour',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+type TourDetailProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'description'
+	| 'address'
+	| 'phone'
+	| 'phoneTollFree'
+	| 'email'
+	| 'region'
+	| 'category'
+	| 'websiteUrl'
+	| 'duration'
+	| 'hoursOfOperation'
+	| 'tripAdvisor'
+	| 'social'
+	| 'longitude'
+	| 'latitude'
+> &
+	LEODetailLayoutProps;
 
-		const listingData = data as ListingDetailType;
-		const headerChildrenEls = (
-			<div className={styles['header-content-wrapper']}>
-				{listingData.region && listingData.primaryCategory && (
-					<HeaderText
-						text={[
-							listingData.primaryCategory.subcatname,
-							listingData.region,
-						]}
-					/>
+const TourDetail = ({
+	description,
+	address,
+	phone,
+	phoneTollFree,
+	email,
+	region,
+	category,
+	websiteUrl,
+	duration,
+	hoursOfOperation,
+	tripAdvisor,
+	social,
+	longitude,
+	latitude,
+	sidebarChildren,
+	headerChildren,
+	accordionTabs,
+	className = '',
+	...otherProps
+}: TourDetailProps) => {
+	const classes = getClasses({
+		classes: ['leo-detail-tour', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	const hasContactInfo = address || phone || phoneTollFree || email;
+
+	const headerChildrenEls = (
+		<div className={styles['header-content-wrapper']}>
+			<HeaderText text={[category?.title, region?.title]} />
+			{websiteUrl && <UrlButton url={websiteUrl} />}
+		</div>
+	);
+
+	const sidebarChildrenEls = (
+		<div className={styles['sidebar-wrapper']}>
+			<div className={styles['contact-wrapper']}>
+				{duration && (
+					<SidebarDetail
+						className={styles.duration}
+						icon={{
+							def: faClock,
+							className: `${styles.icon}`,
+							iconSize: 'md',
+						}}
+						textProps={{
+							variant: 'textSm',
+							weight: 'medium',
+						}}
+					>
+						{duration}
+					</SidebarDetail>
 				)}
-				{listingData.weburl && (
-					<UrlButton url={listingData.weburl} />
-				)}
-			</div>
-		);
-
-		const sidebarChildrenEls = (
-			<div className={styles['sidebar-wrapper']}>
-				<div className={styles['contact-wrapper']}>
-					{listingData.duration && (
-						<SidebarDetail
-							className={styles.duration}
-							icon={{
-								def: faClock,
-								className: `${styles.icon}`,
-								iconSize: 'md',
-							}}
-							textProps={{
-								variant: 'textSm',
-								weight: 'medium',
-							}}
-						>
-							{listingData.duration}
-						</SidebarDetail>
-					)}
+				{hasContactInfo && (
 					<SidebarListingContactDetails
-						listingData={listingData}
-					/>
-				</div>
-				{listingData.hoursOfOperation && (
-					<HoursOpen
-						hoursOfOperation={listingData.hoursOfOperation}
-					/>
-				)}
-				{listingData.tripAdvisor?.rating && (
-					<TripAdvisorReviews
-						tripAdvisor={listingData.tripAdvisor}
-					/>
-				)}
-				{listingData.social && (
-					<Socials socials={listingData.social} />
-				)}
-				{listingData.weburl && (
-					<UrlButton
-						className='hide-on-mobile'
-						url={listingData.weburl}
-						variant='link'
-						useEndIcon
+						address={address}
+						phone={phone}
+						phoneTollFree={phoneTollFree}
+						email={email}
 					/>
 				)}
 			</div>
-		);
-
-		const accordionTabEls = buildAccordionTabs(
-			listingData,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-		);
-
-		return (
-			<ErrorBoundary name='Tour Detail'>
-				<LEODetailLayout
-					ref={ref}
-					className={classes}
-					leoType='tour'
-					data={data}
-					headerChildren={headerChildren || headerChildrenEls}
-					sidebarChildren={
-						sidebarChildren || sidebarChildrenEls
-					}
-					accordionTabs={accordionTabs || accordionTabEls}
-					defaultOpenAccordionTab='overview'
-					{...otherProps}
+			{hoursOfOperation && (
+				<HoursOpen hoursOfOperation={hoursOfOperation} />
+			)}
+			{tripAdvisor && <TripAdvisorReviews {...tripAdvisor} />}
+			{social && <Socials socials={social} />}
+			{websiteUrl && (
+				<UrlButton
+					className='hide-on-mobile'
+					url={websiteUrl}
+					variant='link'
+					useEndIcon
 				/>
-			</ErrorBoundary>
-		);
-	},
-);
+			)}
+		</div>
+	);
+
+	const accordionTabEls = useMemo(
+		() => [
+			...accordionTabFactory.overview({ description }),
+			...accordionTabFactory.map({ longitude, latitude }),
+		],
+		[description, longitude, latitude],
+	);
+
+	return (
+		<ErrorBoundary name='Tour Detail'>
+			<LEODetailLayout
+				className={classes}
+				headerChildren={headerChildren || headerChildrenEls}
+				sidebarChildren={sidebarChildren || sidebarChildrenEls}
+				accordionTabs={accordionTabs || accordionTabEls}
+				defaultOpenAccordionTab='overview'
+				favoritesKey='tour'
+				{...otherProps}
+			/>
+		</ErrorBoundary>
+	);
+};
 
 export default TourDetail;

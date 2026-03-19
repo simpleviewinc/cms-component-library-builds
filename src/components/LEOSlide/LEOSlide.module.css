@@ -2,13 +2,58 @@
 	position: relative;
 	max-width: var(--leo-slide-max-width-override, 332px);
 	width: 100%;
-	border-radius: var(--radius-2xl);
+	border-radius: var(
+		--leo-slide-border-radius-override,
+		var(--radius-2xl)
+	);
 	border: 1px solid var(--gray-300);
 	overflow: clip;
 	display: flex;
 	flex-direction: column-reverse;
-	--content-padding-block: var(--space-5);
-	--content-padding-inline: var(--space-6);
+	--content-padding-block: var(
+		--content-padding-block-override,
+		var(--space-5)
+	);
+	--content-padding-inline: var(
+		--content-padding-inline-override,
+		var(--space-6)
+	);
+	--title-font-size: var(
+		--title-font-size-override,
+		var(
+			--title-font-size-variant-override,
+			var(--font-size-text-lg)
+		)
+	);
+	--title-font-weight: var(
+		--title-font-weight-override,
+		var(
+			--title-font-weight-variant-override,
+			var(--font-weight-semibold)
+		)
+	);
+	--title-line-height: var(
+		--title-line-height-override,
+		var(
+			--title-line-height-variant-override,
+			var(--font-lineheight-text-lg)
+		)
+	);
+	--title-letter-spacing: var(
+		--title-letter-spacing-override,
+		var(
+			--title-letter-spacing-variant-override,
+			var(--font-letterspacing-text-lg)
+		)
+	);
+	--leo-bullets-display: var(--leo-bullets-display-override, none);
+	--leo-slide-img-border-radius: var(
+		--leo-slide-img-border-radius-override,
+		var(--radius-2xl) var(--radius-2xl) 0 0
+	);
+	--listing-img-cont-media-border-radius-override: var(
+		--leo-slide-img-border-radius
+	);
 }
 
 :where(.leo-slide :has(.content-right)) {
@@ -41,10 +86,10 @@
 :where(.leo-slide .content-wrapper .title) {
 	position: relative;
 	z-index: var(--layer-2);
-	font-size: var(--font-size-text-lg);
-	font-weight: var(--font-weight-semibold);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
+	font-size: var(--title-font-size);
+	font-weight: var(--title-font-weight);
+	line-height: var(--title-line-height);
+	letter-spacing: var(--title-letter-spacing);
 }
 
 :where(.leo-slide .flex-wrapper a:not(.slide-wraplink)) {
@@ -60,8 +105,10 @@
 }
 
 :where(.leo-slide :global(.listing-img-cont)) {
-	--listing-media-border-radius: 0;
-	--listing-media-width: var(--leo-slide-img-width-override, 332px);
+	--listing-img-cont-media-width: var(
+		--leo-slide-img-width-override,
+		332px
+	);
 	justify-content: center;
 }
 
@@ -161,7 +208,49 @@
 
 @container (min-width: 37.5em) {
 	:where(.leo-slide:not(.sm)) {
-		--content-padding-block: var(--space-6) var(--space-5);
+		--content-padding-block: var(
+			--content-padding-block-override,
+			var(--space-6) var(--space-5)
+		);
+		--title-font-size: var(
+			--title-font-size-override,
+			var(
+				--title-font-size-variant-override,
+				var(--font-size-text-xl)
+			)
+		);
+		--title-font-weight: var(
+			--title-font-weight-override,
+			var(
+				--title-font-weight-variant-override,
+				var(--font-weight-semibold)
+			)
+		);
+		--title-line-height: var(
+			--title-line-height-override,
+			var(
+				--title-line-height-variant-override,
+				var(--font-lineheight-text-xl)
+			)
+		);
+		--title-letter-spacing: var(
+			--title-letter-spacing-override,
+			var(
+				--title-letter-spacing-variant-override,
+				var(--font-letterspacing-text-xl)
+			)
+		);
+		--leo-bullets-display: var(
+			--leo-bullets-display-override,
+			flex
+		);
+		--leo-slide-img-border-radius: var(
+			--leo-slide-img-border-radius-override,
+			var(--radius-2xl) 0 0 var(--radius-2xl)
+		);
+		--listing-img-cont-media-border-radius-override: var(
+			--leo-slide-img-border-radius
+		);
 
 		flex-direction: row-reverse;
 		justify-content: flex-end;
@@ -221,10 +310,10 @@
 	}
 
 	:where(.leo-slide:not(.sm) .content-wrapper .title) {
-		font-size: var(--font-size-text-xl);
-		font-weight: var(--font-weight-semibold);
-		line-height: var(--font-lineheight-text-xl);
-		letter-spacing: var(--font-letterspacing-text-xl);
+		font-size: var(--title-font-size);
+		font-weight: var(--title-font-weight);
+		line-height: var(--title-line-height);
+		letter-spacing: var(--title-letter-spacing);
 	}
 
 	:where(.leo-slide:not(.sm) .image-wrapper) {
@@ -235,7 +324,7 @@
 	}
 
 	:where(.leo-slide:not(.sm) :global(.listing-img-cont)) {
-		--listing-media-width: var(
+		--listing-img-cont-media-width: var(
 			--leo-slide-img-width-override,
 			230px
 		);
@@ -243,32 +332,30 @@
 	}
 
 	:where(.leo-slide:not(.sm).restaurant :global(.listing-img-cont)) {
-		--listing-media-width: var(
+		--listing-img-cont-media-width: var(
 			--leo-slide-img-width-override,
 			234px
 		);
 	}
 
 	:where(.leo-slide:not(.sm).viator :global(.listing-img-cont)) {
-		--listing-media-width: var(
+		--listing-img-cont-media-width: var(
 			--leo-slide-img-width-override,
 			225px
 		);
 	}
 
 	:where(.leo-slide:not(.sm).book-direct :global(.listing-img-cont)) {
-		--listing-media-width: var(
+		--listing-img-cont-media-width: var(
 			--leo-slide-img-width-override,
 			242px
 		);
 	}
 
-	:where(
-			.leo-slide:not(.sm)
-				:has(.left-content)
-				:global(.listing-img-cont)
-		) {
-		--listing-media-border-radius: 0;
+	:where(.leo-slide:not(.sm)
+			:has(.left-content)
+			:global(.listing-img-cont)) {
+		--listing-img-cont-media-border-radius: 0;
 	}
 
 	:where(.leo-slide:not(.sm).event .image-wrapper .left-content) {
@@ -286,7 +373,7 @@
 
 @container (min-width: 62.5em) {
 	:where(.leo-slide:not(.sm):not(.md) :global(.listing-img-cont)) {
-		--listing-media-width: var(
+		--listing-img-cont-media-width: var(
 			--leo-slide-img-width-override,
 			332px
 		);
@@ -299,21 +386,15 @@
 
 @media (hover: hover) {
 	:where(.leo-slide:hover a.slide-wraplink .title),
-	:where(
-			.leo-slide
-				.flex-wrapper
-				a:not(:global(.btn-primary), :global(.btn-link)):hover
-		) {
+	:where(.leo-slide
+			.flex-wrapper
+			a:not(:global(.btn-primary), :global(.btn-link)):hover) {
 		text-decoration: underline;
 	}
 
-	:where(
-			.leo-slide:hover:has(
-					.flex-wrapper a:not(.a.slide-wraplink):hover,
-					button:hover
-				)
-				.title
-		) {
+	:where(.leo-slide:hover:has(.flex-wrapper
+				a:not(.a.slide-wraplink):hover, button:hover)
+			.title) {
 		text-decoration: none;
 	}
 }

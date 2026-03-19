@@ -4,7 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Rows from './Rows';
 import * as testData from '../../utils/test-data';
-import type { RowComponentType } from './types';
+import type { RowComponentKey } from './types';
 
 expect.extend(toHaveNoViolations);
 
@@ -41,10 +41,9 @@ describe('Rows', () => {
 						testData.slide,
 						{
 							hasTripBuilder: true,
-							...testData.accommodation,
+							...testData.lodging,
 						},
 					]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					rowTitle='Row Title'
 					rowButtonName='Row Title'
@@ -72,7 +71,7 @@ describe('Rows', () => {
 
 	// test that each componentType renders, using a loop
 	it('should render each componentType', async () => {
-		const componentTypes: RowComponentType[] = [
+		const componentTypes: RowComponentKey[] = [
 			'card',
 			'cover',
 			'tidbit',
@@ -91,15 +90,10 @@ describe('Rows', () => {
 							testData.slide,
 							{
 								hasTripBuilder: true,
-								...testData.accommodation,
+								...testData.lodging,
 							},
 						]}
-						listingsCategoryMap={
-							testData.listingsCategoryMap
-						}
-						componentType={
-							componentType as RowComponentType
-						}
+						componentType={componentType as RowComponentKey}
 						rowTitle='Row Title'
 						rowLink={{
 							to: {
@@ -128,10 +122,9 @@ describe('Rows', () => {
 					testData.slide,
 					{
 						hasTripBuilder: true,
-						...testData.accommodation,
+						...testData.lodging,
 					},
 				]}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				rowTitle={title}
 				rowLink={{
@@ -162,10 +155,9 @@ describe('Rows', () => {
 						testData.slide,
 						{
 							hasTripBuilder: true,
-							...testData.accommodation,
+							...testData.lodging,
 						},
 					]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					rowTitle='Row Title'
 					rowLink={{
@@ -194,7 +186,6 @@ describe('Rows', () => {
 			const { container } = render(
 				<Rows
 					dataArray={[testData.slide]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					title='Row Title'
 					rowTitle='Row Title'

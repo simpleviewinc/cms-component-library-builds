@@ -36,12 +36,12 @@ const trailCollectionTestData: TrailCollectionType[] = [
 		asset: {
 			_id: '65a5b4cc966b1717c6c9894d',
 			original_public_id:
-				'clients/base/20220818_102706_17b3781f-9078-4ff2-b2d2-042e5f63760f',
+				'clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 			title: 'Sleeping Cat',
 			resource_raw: {
-				url: 'http://res.cloudinary.com/simpleview/image/upload/v1705358523/clients/base/20220818_102706_17b3781f-9078-4ff2-b2d2-042e5f63760f.jpg',
+				url: 'http://res.cloudinary.com/simpleview/image/upload/v1705358523/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 				secure_url:
-					'https://res.cloudinary.com/simpleview/image/upload/v1705358523/clients/base/20220818_102706_17b3781f-9078-4ff2-b2d2-042e5f63760f.jpg',
+					'https://res.cloudinary.com/simpleview/image/upload/v1705358523/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 				width: 3024,
 				height: 4032,
 			},
@@ -195,9 +195,9 @@ const trailCollectionTestData: TrailCollectionType[] = [
 				'clients/base/20201127_140247_7f451907-1ed3-4842-ac03-e8852a1f1366',
 			title: 'Wasson Peak Summit',
 			resource_raw: {
-				url: 'http://res.cloudinary.com/simpleview/image/upload/v1680198304/clients/base/20201127_140247_7f451907-1ed3-4842-ac03-e8852a1f1366.jpg',
+				url: 'http://res.cloudinary.com/simpleview/image/upload/v1680198304/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 				secure_url:
-					'https://res.cloudinary.com/simpleview/image/upload/v1680198304/clients/base/20201127_140247_7f451907-1ed3-4842-ac03-e8852a1f1366.jpg',
+					'https://res.cloudinary.com/simpleview/image/upload/v1680198304/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 				width: 12448,
 				height: 3456,
 			},

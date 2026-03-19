@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faPersonHiking } from '@fortawesome/sharp-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
@@ -7,17 +7,24 @@ import LEOSlideLayout, {
 import { Text } from '../../Text';
 import DifficultySticker from '../../DifficultySticker';
 import Icon from '../../Icon';
-import { ListingType } from '../../../types/LEO/ListingType';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import trailStyles from './TrailSlide.module.css';
 import styles from '../LEOSlide.module.css';
 
-const TrailSlide = forwardRef<
-	HTMLDivElement,
-	Omit<LEOSlideLayoutProps, 'leoType'>
->(function TrailSlide(
-	{ data, heading, imageAspectRatio, className = '', ...otherProps },
-	ref,
-) {
+type TrailSlideProps = LEOSlideLayoutProps &
+	Pick<
+		SVSharedCollectionTypeBase,
+		'difficulty' | 'region' | 'category' | 'distance'
+	>;
+
+const TrailSlide = ({
+	difficulty,
+	region,
+	category,
+	distance,
+	className = '',
+	...otherProps
+}: TrailSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-slide-trail',
@@ -26,46 +33,37 @@ const TrailSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const listingData = data as ListingType;
 
 	return (
 		<LEOSlideLayout
-			ref={ref}
-			data={listingData}
-			leoType='trail'
-			imageAspectRatio={imageAspectRatio}
-			heading={heading}
+			favoritesKey='trail'
 			{...otherProps}
 			className={classes}
 			stickerContent={
-				listingData.custom?.difficulty ? (
-					<DifficultySticker
-						level={listingData.custom?.difficulty}
-					/>
-				) : undefined
+				difficulty && <DifficultySticker level={difficulty} />
 			}
 		>
-			{!!listingData.region && (
+			{region && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.region}
+					{region.title}
 				</Text>
 			)}
-			{!!listingData.primary_category && (
+			{category && (
 				<Text
 					className={`${styles['meta-text']} ${trailStyles['hide-on-mobile']}`}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.primary_category.subcatname}
+					{category.title}
 				</Text>
 			)}
-			{!!listingData.custom?.distance && (
+			{distance && (
 				<div className={styles['meta-wrapper']}>
 					<Icon
 						def={faPersonHiking}
@@ -78,12 +76,12 @@ const TrailSlide = forwardRef<
 						variant='textSm'
 						weight='medium'
 					>
-						{listingData.custom?.distance}
+						{distance}
 					</Text>
 				</div>
 			)}
 		</LEOSlideLayout>
 	);
-});
+};
 
 export default TrailSlide;

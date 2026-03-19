@@ -1,47 +1,172 @@
-:where(.textarea-input),
-:where(.textarea-input label) {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
+:where(.textarea-input) {
+	/* Define all overridable variables at root for easy access */
+	--textarea-input-display: var(
+		--textarea-input-display-override,
+		flex
+	);
+	--textarea-input-flex-direction: var(
+		--textarea-input-flex-direction-override,
+		column
+	);
+	--textarea-input-gap: var(--textarea-input-gap-override, 6px);
+	--textarea-input-label-display: var(
+		--textarea-input-label-display-override,
+		flex
+	);
+	--textarea-input-label-flex-direction: var(
+		--textarea-input-label-flex-direction-override,
+		column
+	);
+	--textarea-input-label-gap: var(
+		--textarea-input-label-gap-override,
+		6px
+	);
+	--textarea-input-label-color: var(
+		--textarea-input-label-color-override,
+		var(--gray-700)
+	);
+	--textarea-input-label-font-size: var(
+		--textarea-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--textarea-input-label-font-weight: var(
+		--textarea-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--textarea-input-label-line-height: var(
+		--textarea-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--textarea-input-bg-color: var(
+		--textarea-input-bg-color-override,
+		var(--base-white)
+	);
+	--textarea-input-border: var(
+		--textarea-input-border-override,
+		1px solid var(--gray-300)
+	);
+	--textarea-input-border-radius: var(
+		--textarea-input-border-radius-override,
+		var(--radius-md)
+	);
+	--textarea-input-padding: var(
+		--textarea-input-padding-override,
+		11.334px 13.334px
+	);
+	--textarea-input-color: var(
+		--textarea-input-color-override,
+		var(--gray-900)
+	);
+	--textarea-input-font-size: var(
+		--textarea-input-font-size-override,
+		var(--font-size-text-md)
+	);
+	--textarea-input-font-weight: var(
+		--textarea-input-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--textarea-input-line-height: var(
+		--textarea-input-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--textarea-input-placeholder-color: var(
+		--textarea-input-placeholder-color-override,
+		var(--gray-500)
+	);
+	--textarea-input-placeholder-opacity: var(
+		--textarea-input-placeholder-opacity-override,
+		1
+	);
+	--textarea-input-placeholder-font-size: var(
+		--textarea-input-placeholder-font-size-override,
+		var(--font-size-text-md)
+	);
+	--textarea-input-placeholder-font-weight: var(
+		--textarea-input-placeholder-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--textarea-input-placeholder-line-height: var(
+		--textarea-input-placeholder-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--textarea-input-disabled-bg-color: var(
+		--textarea-input-disabled-bg-color-override,
+		var(--gray-50)
+	);
+	--textarea-input-disabled-color: var(
+		--textarea-input-disabled-color-override,
+		var(--gray-500)
+	);
+	--textarea-input-disabled-cursor: var(
+		--textarea-input-disabled-cursor-override,
+		not-allowed
+	);
+	--textarea-input-hint-align-self: var(
+		--textarea-input-hint-align-self-override,
+		stretch
+	);
+	--textarea-input-hint-color: var(
+		--textarea-input-hint-color-override,
+		var(--gray-600)
+	);
+	--textarea-input-hint-font-size: var(
+		--textarea-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--textarea-input-hint-font-weight: var(
+		--textarea-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--textarea-input-hint-line-height: var(
+		--textarea-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+
+	display: var(--textarea-input-display);
+	flex-direction: var(--textarea-input-flex-direction);
+	gap: var(--textarea-input-gap);
 }
 
 :where(.textarea-input label) {
-	color: var(--gray-700);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-sm);
+	display: var(--textarea-input-label-display);
+	flex-direction: var(--textarea-input-label-flex-direction);
+	gap: var(--textarea-input-label-gap);
+	color: var(--textarea-input-label-color);
+	font-size: var(--textarea-input-label-font-size);
+	font-weight: var(--textarea-input-label-font-weight);
+	line-height: var(--textarea-input-label-line-height);
 }
 
 :where(.textarea-input textarea) {
-	background-color: var(--base-white);
-	border: 1px solid var(--gray-300);
-	border-radius: var(--radius-md);
-	padding: 11.334px 13.334px;
-	color: var(--gray-900);
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-md);
+	background-color: var(--textarea-input-bg-color);
+	border: var(--textarea-input-border);
+	border-radius: var(--textarea-input-border-radius);
+	padding: var(--textarea-input-padding);
+	color: var(--textarea-input-color);
+	font-size: var(--textarea-input-font-size);
+	font-weight: var(--textarea-input-font-weight);
+	line-height: var(--textarea-input-line-height);
 }
 
 /* ::placeholder does not work inside of :where */
 .textarea-input textarea::placeholder {
-	color: var(--gray-500);
-	opacity: 1;
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-md);
+	color: var(--textarea-input-placeholder-color);
+	opacity: var(--textarea-input-placeholder-opacity);
+	font-size: var(--textarea-input-placeholder-font-size);
+	font-weight: var(--textarea-input-placeholder-font-weight);
+	line-height: var(--textarea-input-placeholder-line-height);
 }
 
 :where(.textarea-input textarea:disabled) {
-	background-color: var(--gray-50);
-	color: var(--gray-500);
-	cursor: not-allowed;
+	background-color: var(--textarea-input-disabled-bg-color);
+	color: var(--textarea-input-disabled-color);
+	cursor: var(--textarea-input-disabled-cursor);
 }
 
 :where(.hint) {
-	align-self: stretch;
-	color: var(--gray-600);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-sm);
+	align-self: var(--textarea-input-hint-align-self);
+	color: var(--textarea-input-hint-color);
+	font-size: var(--textarea-input-hint-font-size);
+	font-weight: var(--textarea-input-hint-font-weight);
+	line-height: var(--textarea-input-hint-line-height);
 }

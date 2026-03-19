@@ -1,11 +1,17 @@
 :where(.postcard-restaurant .text-content) {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-05);
+	--postcard-restaurant-text-content-display-override: flex;
+	--postcard-restaurant-text-content-flex-direction-override: column;
+	--postcard-restaurant-text-content-gap-override: var(--space-05);
+	display: var(--postcard-restaurant-text-content-display-override);
+	flex-direction: var(
+		--postcard-restaurant-text-content-flex-direction-override
+	);
+	gap: var(--postcard-restaurant-text-content-gap-override);
 }
 
 :where(.postcard-restaurant .text-content .region) {
-	display: none;
+	--postcard-restaurant-region-display-override: none;
+	display: var(--postcard-restaurant-region-display-override);
 }
 
 :where(.postcard-restaurant .text-content :global(.rating)) {
@@ -16,26 +22,45 @@
 :where(.postcard-restaurant .region),
 :where(.postcard-restaurant .subcat),
 :where(.postcard-restaurant .price-scale :global(.price-scale)) {
-	color: var(--gray-600);
-	font-weight: var(--font-weight-medium);
+	--postcard-restaurant-text-color-override: var(--gray-600);
+	--postcard-restaurant-text-font-weight-override: var(
+		--font-weight-medium
+	);
+	color: var(--postcard-restaurant-text-color-override);
+	font-weight: var(--postcard-restaurant-text-font-weight-override);
 }
 
 @container (min-width: 35em) {
 	:where(.postcard-restaurant .text-content .region) {
-		display: block;
+		--postcard-restaurant-region-display-override: block;
+		display: var(--postcard-restaurant-region-display-override);
 	}
 }
 
 @container (min-width: 56.25em) {
 	:where(.postcard-restaurant .text-content) {
-		gap: var(--space-1);
+		--postcard-restaurant-text-content-gap-override: var(--space-1);
+		gap: var(--postcard-restaurant-text-content-gap-override);
 	}
 
 	:where(.postcard-restaurant .region),
 	:where(.postcard-restaurant .subcat),
 	:where(.postcard-restaurant .price-scale) {
-		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-text-md);
-		line-height: var(--font-lineheight-text-md);
+		--postcard-restaurant-text-font-size-override: var(
+			--font-size-text-md
+		);
+		--postcard-restaurant-text-letter-spacing-override: var(
+			--font-letterspacing-text-md
+		);
+		--postcard-restaurant-text-line-height-override: var(
+			--font-lineheight-text-md
+		);
+		font-size: var(--postcard-restaurant-text-font-size-override);
+		letter-spacing: var(
+			--postcard-restaurant-text-letter-spacing-override
+		);
+		line-height: var(
+			--postcard-restaurant-text-line-height-override
+		);
 	}
 }

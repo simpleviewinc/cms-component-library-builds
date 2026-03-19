@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import useBuildNavTree, { BuildNavTreeArgs } from './useBuildNavTree';
 import { rawNavData } from '../../utils/test-data/navigation/NavTestData';
 import { Text } from '../../components/Text';
@@ -134,5 +134,4 @@ Demo.argTypes = {
 
 export default {
 	title: 'Hooks/Use Build Nav Tree',
-	component: Demo,
 } as Meta<typeof Demo>;

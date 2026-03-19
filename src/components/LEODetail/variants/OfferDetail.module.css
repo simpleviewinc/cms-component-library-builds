@@ -1,5 +1,9 @@
 :where(.leo-detail-offer) {
-	--leo-detail-content-padding-block-override: 24px;
+	--content-padding-block-override: 24px;
+	--sidebar-gap: var(
+		--leo-detail-sidebar-gap-override,
+		var(--sidebar-gap-override, var(--space-8))
+	);
 }
 
 :where(.leo-detail-offer .show-on-mobile) {
@@ -17,12 +21,12 @@
 :where(.leo-detail-offer .sidebar-wrapper) {
 	display: flex;
 	flex-direction: column;
-	gap: var(--leo-offer-detail-sidebar-gap-override, var(--space-8));
+	gap: var(--sidebar-gap);
 }
 
 @media (min-width: 37.5em) {
 	:where(.leo-detail-offer) {
-		--leo-detail-content-padding-block-override: 40px;
+		--content-padding-block-override: 40px;
 	}
 
 	:where(.leo-detail-offer .show-on-mobile) {

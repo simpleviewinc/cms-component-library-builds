@@ -5,6 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Postcard from './Postcard';
 import * as testData from '../../utils/test-data';
+import { createArgs } from './Postcard.stories';
 import styles from './Postcard.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
@@ -15,22 +16,12 @@ jest.mock('use-resize-observer', () => ({
 	default: jest.fn(() => jest.fn()),
 }));
 
-const listingsCategoryMap = {
-	accommodation: [1],
-	restaurant: [2],
-	attraction: [3],
-	tour: [4],
-};
-
 describe('Postcard', () => {
 	it('renders lodging data', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.lodging)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -39,20 +30,20 @@ describe('Postcard', () => {
 			postcard
 				.querySelector('.img-cont .image')
 				?.getAttribute('src') ===
-			testData.accommodation.asset.thumbnail;
+			testData.lodging.asset.thumbnail;
 		const hasTbButton = !!postcard.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
 		const hasTitle = postcard.textContent?.includes(
-			testData.accommodation.title,
+			testData.lodging.title,
 		);
 		const hasRegionTag = postcard.textContent?.includes(
 			/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
-			testData.accommodation.region!.title,
+			testData.lodging.region!.title,
 		);
 		const hasCategory = postcard.textContent?.includes(
 			/* eslint-disable-next-line @typescript-eslint/no-non-null-assertion */
-			testData.accommodation.subcats![0].title,
+			testData.lodging.subcats![0].title,
 		);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 
@@ -67,11 +58,8 @@ describe('Postcard', () => {
 	it('renders restaurant data', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -88,7 +76,7 @@ describe('Postcard', () => {
 			testData.restaurant.title,
 		);
 		const hasRegion = postcard.textContent?.includes(
-			testData?.restaurant.region!.title,
+			testData?.restaurant.region?.title || '',
 		);
 		const hasRating = !!postcard.querySelector(`.${styles.rating}`);
 		const hasPriceScale = !!postcard.querySelector('.price-scale');
@@ -104,11 +92,8 @@ describe('Postcard', () => {
 	it('renders event data', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.event,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.event)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -143,11 +128,8 @@ describe('Postcard', () => {
 	it('renders tour data', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.tour,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.tour)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -185,8 +167,8 @@ describe('Postcard', () => {
 	it('renders trail data', () => {
 		render(
 			<Postcard
-				data={testData.trail}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.trail)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -221,8 +203,8 @@ describe('Postcard', () => {
 	it('renders attraction data', () => {
 		render(
 			<Postcard
-				data={testData.attraction}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.attraction)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -257,8 +239,7 @@ describe('Postcard', () => {
 	it('renders blog data', () => {
 		render(
 			<Postcard
-				data={testData.blog}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.blog)}
 				data-testid='test-postcard'
 			/>,
 		);
@@ -286,11 +267,8 @@ describe('Postcard', () => {
 	it('renders offer data', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.offer,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.offer)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -325,8 +303,7 @@ describe('Postcard', () => {
 	it('renders media gallery data', () => {
 		render(
 			<Postcard
-				data={testData.mediaGallery}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.mediaGallery)}
 				data-testid='test-postcard'
 			/>,
 		);
@@ -359,8 +336,7 @@ describe('Postcard', () => {
 	it('renders navItem data', () => {
 		render(
 			<Postcard
-				data={testData.navItem}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.navItem)}
 				data-testid='test-postcard'
 			/>,
 		);
@@ -381,8 +357,7 @@ describe('Postcard', () => {
 	it('renders default data', () => {
 		render(
 			<Postcard
-				data={testData.slide}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.slide)}
 				data-testid='test-postcard'
 			/>,
 		);
@@ -413,11 +388,8 @@ describe('Postcard', () => {
 	it('renders a sponsored postcard', () => {
 		render(
 			<Postcard
-				data={{
-					...testData.slide,
-					isDTN: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.slide)}
+				sponsored
 				data-testid='test-postcard'
 			/>,
 		);
@@ -432,8 +404,8 @@ describe('Postcard', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<Postcard
-				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-postcard'
 				heading={3}
 			/>,
@@ -449,8 +421,8 @@ describe('Postcard', () => {
 	it('renders links', () => {
 		render(
 			<Postcard
-				data={testData.restaurant}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -471,8 +443,7 @@ describe('Postcard', () => {
 	it('renders a video button', () => {
 		render(
 			<Postcard
-				data={testData.video}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.video)}
 				data-testid='test-postcard'
 			/>,
 		);
@@ -489,11 +460,8 @@ describe('Postcard', () => {
 
 		render(
 			<Postcard
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);
@@ -513,8 +481,8 @@ describe('Postcard', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Postcard
-				data={testData.accommodation}
-				listingsCategoryMap={listingsCategoryMap}
+				{...createArgs(testData.lodging)}
+				hasTripBuilder
 				data-testid='test-postcard'
 			/>,
 		);

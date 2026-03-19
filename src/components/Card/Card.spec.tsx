@@ -6,6 +6,7 @@ import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Card from './Card';
 import * as testData from '../../utils/test-data';
+import { createArgs } from './Card.stories';
 import styles from './Card.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
@@ -15,11 +16,8 @@ describe('Card', () => {
 	it('renders hotel data', () => {
 		render(
 			<Card
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.lodging)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -28,18 +26,18 @@ describe('Card', () => {
 			card
 				.querySelector('.img-cont .image')
 				?.getAttribute('src') ===
-			testData.accommodation.asset.thumbnail;
+			testData.lodging.asset.thumbnail;
 		const hasTbButton = !!card.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
 		const hasTitle = card.textContent?.includes(
-			testData.accommodation.title,
+			testData.lodging.title,
 		);
 		const hasRegionTag = card.textContent?.includes(
-			testData.accommodation.region!.title,
+			testData.lodging.region!.title,
 		);
 		const hasCategory = card.textContent?.includes(
-			testData.accommodation.subcats![0].title,
+			testData.lodging.subcats![0].title,
 		);
 		const hasRating = !!card.querySelector(`.${styles.rating}`);
 
@@ -54,11 +52,8 @@ describe('Card', () => {
 	it('renders restaurant data', () => {
 		render(
 			<Card
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -95,11 +90,8 @@ describe('Card', () => {
 	it('renders event data', () => {
 		render(
 			<Card
-				data={{
-					...testData.event,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.event)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -134,11 +126,8 @@ describe('Card', () => {
 	it('renders tour data', () => {
 		render(
 			<Card
-				data={{
-					...testData.tour,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.tour)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -168,8 +157,8 @@ describe('Card', () => {
 	it('renders trail data', () => {
 		render(
 			<Card
-				data={testData.trail}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.trail)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -200,8 +189,8 @@ describe('Card', () => {
 	it('renders attraction data', () => {
 		render(
 			<Card
-				data={testData.attraction}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.attraction)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -230,8 +219,7 @@ describe('Card', () => {
 	it('renders blog data', () => {
 		render(
 			<Card
-				data={testData.blog}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.blog)}
 				data-testid='test-card'
 			/>,
 		);
@@ -262,11 +250,8 @@ describe('Card', () => {
 	it('renders offer data', () => {
 		render(
 			<Card
-				data={{
-					...testData.offer,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.offer)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -282,8 +267,8 @@ describe('Card', () => {
 		const hasTitle = card.textContent?.includes(
 			testData.offer.title,
 		);
-		const hasLocation = testData.offer.listings!.every((listing) =>
-			card.textContent?.includes(listing.title),
+		const hasLocation = card.textContent?.includes(
+			testData.offer.listings![0].title,
 		);
 		const hasValidDate =
 			card.textContent?.includes('Feb 13, 2023') &&
@@ -299,8 +284,7 @@ describe('Card', () => {
 	it('renders media gallery data', () => {
 		render(
 			<Card
-				data={testData.mediaGallery}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.mediaGallery)}
 				data-testid='test-card'
 			/>,
 		);
@@ -325,11 +309,9 @@ describe('Card', () => {
 	it('renders a sponsored card', () => {
 		render(
 			<Card
-				data={{
-					...testData.restaurant,
-					isDTN: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
+				sponsored
 				data-testid='test-card'
 			/>,
 		);
@@ -344,8 +326,8 @@ describe('Card', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<Card
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-card'
 				heading={3}
 			/>,
@@ -361,8 +343,8 @@ describe('Card', () => {
 	it('renders links', () => {
 		render(
 			<Card
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -383,8 +365,7 @@ describe('Card', () => {
 	it('renders a video button', () => {
 		render(
 			<Card
-				data={testData.video}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.video)}
 				data-testid='test-card'
 			/>,
 		);
@@ -399,11 +380,8 @@ describe('Card', () => {
 
 		render(
 			<Card
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);
@@ -423,11 +401,8 @@ describe('Card', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Card
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-card'
 			/>,
 		);

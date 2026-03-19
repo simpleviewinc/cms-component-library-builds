@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import {
 	faCat,
@@ -11,7 +11,7 @@ import { Text } from '../Text';
 import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
 import {
 	mediaGallery,
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	video,
@@ -20,6 +20,11 @@ import {
 	mediaGalleryTall,
 } from '../../utils/test-data';
 import styles from './TrailDetail.module.css';
+import { getAssetUrl } from '../../utils/utils';
+import { DifficultyStickerProps } from '../DifficultySticker';
+import transformWidgetImageToMediaType from '../../stories/utils/transformWidgetImageToMediaType';
+import WidgetImageType from '../../types/Widgets/ImageType';
+import { getBestLeoAsset } from '../../stories/utils/getBestLeoAsset';
 
 export default {
 	title: 'Widgets/Trail Detail',
@@ -31,7 +36,7 @@ export default {
 
 const sliderItems = [
 	slide,
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	video,
@@ -42,9 +47,9 @@ const sliderItems = [
 
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
-	source: item.asset.videourl || item.asset.thumbnail,
+	source: getAssetUrl({ asset: item.asset }),
 	type: item.asset.type,
-	defaultImage: item.asset.thumbnail,
+	defaultImage: getAssetUrl({ asset: item.asset }),
 	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 	credit: item.credit,
 }));
@@ -55,20 +60,61 @@ const Template: StoryFn<typeof TrailDetail> = (
 	return <TrailDetail {...args} />;
 };
 
+const coreTrailData = {
+	difficulty: trailCollectionTestData[1]
+		.difficulty as DifficultyStickerProps['level'],
+	title: trailCollectionTestData[1].title,
+	category: trailCollectionTestData[1].category?.tag
+		? {
+				id: Number(trailCollectionTestData[1].category?.id),
+				title: trailCollectionTestData[1].category?.tag,
+		  }
+		: undefined,
+	distance: trailCollectionTestData[1].distance,
+	duration: trailCollectionTestData[1].duration,
+	ascent: trailCollectionTestData[1].ascent,
+	startDate: trailCollectionTestData[1].start_date,
+	endDate: trailCollectionTestData[1].end_date,
+	address: trailCollectionTestData[1].address,
+	link: trailCollectionTestData[1].link?.url
+		? {
+				url: trailCollectionTestData[1].link?.url,
+		  }
+		: undefined,
+	latitude: trailCollectionTestData[1].geolocation.coordinates[1],
+	longitude: trailCollectionTestData[1].geolocation.coordinates[0],
+	asset: transformWidgetImageToMediaType(
+		trailCollectionTestData[1].asset as WidgetImageType,
+		[600, 260],
+		[
+			{
+				minScreenWidth: '600px',
+				width: 600,
+				aspect: 600 / 337,
+			},
+		],
+	),
+	id: trailCollectionTestData[1]._id,
+	description: trailCollectionTestData[1].description,
+};
+
+const sliderMedia = {
+	items: mappedSliderItems,
+	showDots: false,
+	isOpen: true,
+};
+
 export const Trail = Template.bind({});
 Trail.args = {
-	data: trailCollectionTestData[1],
-	sliderMedia: {
-		items: mappedSliderItems,
-		showDots: false,
-		isOpen: true,
-	},
+	...coreTrailData,
+	sliderMedia,
+	asset: getBestLeoAsset({ sliderMedia, asset: coreTrailData.asset }),
 	region: 'Oro Valley',
 };
 
 export const TrailCustom = Template.bind({});
 TrailCustom.args = {
-	data: trailCollectionTestData[1],
+	...coreTrailData,
 	sliderMedia: {
 		items: mappedSliderItems,
 		showDots: false,
@@ -129,8 +175,7 @@ TrailCustom.args = {
 		placeholderImage: {
 			altText: 'Map Placeholder Override',
 			defaultSource: {
-				imageUrl:
-					'https://images.unsplash.com/photo-1525498128493-380d1990a112?q=80&auto=format&fit=crop',
+				url: 'https://images.unsplash.com/photo-1525498128493-380d1990a112?q=80&auto=format&fit=crop',
 			},
 			id: 'placeholder',
 		},

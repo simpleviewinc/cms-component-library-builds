@@ -1,9 +1,9 @@
-import React, { CSSProperties, forwardRef } from 'react';
+import React, { CSSProperties } from 'react';
 
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Grid.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Grid.module.css';
 
 export type AvailableGridBreakpoints = {
 	xs?: number;
@@ -19,35 +19,31 @@ export type ColumnsType =
 	| number
 	| undefined;
 
-export type GridProps = {
+export type GridProps<C extends React.ElementType = 'div'> = {
 	/**
 	 * Sets the html tag to be used for the root. Default is 'div'.
 	 */
-	as?: React.ElementType;
+	as?: C;
 	/**
 	 * Sets the number of columns for the grid. Using a number will
 	 * only set lg and xl breakpoints, an object will individually override
 	 * each breakpoint provided. Default columnn values are in Grid.module.css.
 	 */
 	cols?: ColumnsType;
-	style?: CSSProperties;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLElement>;
+} & Omit<SVComponentWithChildrenAndRef<C>, 'as' | 'cols'>;
 /**
  * The grid component is used to render items
  * in a grid structure.
  */
-const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
-	{
-		as: Component = 'div',
-		cols,
-		style = {},
-		className = '',
-		children,
-		...props
-	},
-	ref,
-) {
+const Grid = <C extends React.ElementType = 'div'>({
+	as,
+	cols,
+	style = {},
+	className = '',
+	children,
+	...props
+}: GridProps<C>) => {
+	const Component = as || 'div';
 	const classes = getClasses({
 		classes: [
 			'grid',
@@ -75,7 +71,6 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 	return (
 		<ErrorBoundary name='Grid'>
 			<Component
-				ref={ref}
 				className={classes}
 				style={{ ...style, ...colStyles }}
 				{...props}
@@ -84,6 +79,6 @@ const Grid = forwardRef<HTMLElement, GridProps>(function Grid(
 			</Component>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Grid;

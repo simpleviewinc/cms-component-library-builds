@@ -1,35 +1,75 @@
 :where(.postcard-blog .teaser) {
-	color: var(--gray-600);
-	display: none;
+	--postcard-blog-teaser-color-override: var(--gray-600);
+	--postcard-blog-teaser-display-override: none;
+	color: var(--postcard-blog-teaser-color-override);
+	display: var(--postcard-blog-teaser-display-override);
 }
 
 :where(.postcard-blog .subtitle) {
-	color: var(--gray-600);
+	--postcard-blog-subtitle-color-override: var(--gray-600);
+	color: var(--postcard-blog-subtitle-color-override);
 }
 
 @container (min-width: 35em) {
 	:where(.postcard-blog .teaser) {
-		display: block;
+		--postcard-blog-teaser-display-override: block;
+		display: var(--postcard-blog-teaser-display-override);
 	}
 
 	:where(.postcard-blog .subtitle) {
-		font-size: var(--font-size-text-sm);
-		letter-spacing: var(--font-letterspacing-text-sm);
-		line-height: var(--font-lineheight-text-sm);
+		--postcard-blog-subtitle-font-size-override: var(
+			--font-size-text-sm
+		);
+		--postcard-blog-subtitle-letter-spacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--postcard-blog-subtitle-line-height-override: var(
+			--font-lineheight-text-sm
+		);
+		font-size: var(--postcard-blog-subtitle-font-size-override);
+		letter-spacing: var(
+			--postcard-blog-subtitle-letter-spacing-override
+		);
+		line-height: var(--postcard-blog-subtitle-line-height-override);
 	}
 }
 
 @container (min-width: 56.25em) {
 	:where(.postcard-blog .teaser) {
-		font-weight: var(--font-weight-regular);
-		font-size: var(--font-size-body-md);
-		letter-spacing: var(--font-letterspacing-body-md);
-		line-height: var(--font-lineheight-body-md);
+		--postcard-blog-teaser-font-weight-override: var(
+			--font-weight-regular
+		);
+		--postcard-blog-teaser-font-size-override: var(
+			--font-size-body-md
+		);
+		--postcard-blog-teaser-letter-spacing-override: var(
+			--font-letterspacing-body-md
+		);
+		--postcard-blog-teaser-line-height-override: var(
+			--font-lineheight-body-md
+		);
+		font-weight: var(--postcard-blog-teaser-font-weight-override);
+		font-size: var(--postcard-blog-teaser-font-size-override);
+		letter-spacing: var(
+			--postcard-blog-teaser-letter-spacing-override
+		);
+		line-height: var(--postcard-blog-teaser-line-height-override);
 	}
 
 	:where(.postcard-blog .subtitle) {
-		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-text-md);
-		line-height: var(--font-lineheight-text-md);
+		--postcard-blog-subtitle-font-size-override: var(
+			--font-size-text-md
+		);
+		--postcard-blog-subtitle-letter-spacing-override: var(
+			--font-letterspacing-text-md
+		);
+		--postcard-blog-subtitle-line-height-override: var(
+			--font-lineheight-text-md
+		);
+		font-size: var(--postcard-blog-subtitle-font-size-override);
+		letter-spacing: var(
+			--postcard-blog-subtitle-letter-spacing-override
+		);
+		line-height: var(--postcard-blog-subtitle-line-height-override);
 	}
 }

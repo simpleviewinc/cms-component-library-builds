@@ -1,9 +1,8 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
-import { SVComponent, HeadingType } from '../../types/shared';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { CategoryMap, DataType } from '../../types/data-types';
-import Cover from '../Cover';
+import Cover, { CoverProps } from '../Cover';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import { LinkProps } from '../Link';
 import { IconProps } from '../Icon';
@@ -13,13 +12,9 @@ import styles from './DynamicMosaic.module.css';
 
 export type DynamicMosaicProps = {
 	/**
-	 * The array of objects representing the data to display.
+	 * The array of objects representing the slides to display.
 	 */
-	data: DataType[];
-	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	listingsCategoryMap: CategoryMap;
+	slides: CoverProps[];
 	/**
 	 * Determines the heading tag for the slides.
 	 */
@@ -52,120 +47,110 @@ export type DynamicMosaicProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef;
 
 /**
  * Dynamic Mosaic displays data as a covers in set layouts of 3 or 4 slides.
  */
 
-const DynamicMosaic = forwardRef<HTMLDivElement, DynamicMosaicProps>(
-	function DynamicMosaic(
-		{
-			data,
-			listingsCategoryMap,
-			slideHeading = 3,
-			heading = 2,
-			headingTitle,
-			headingLink,
-			headingLinkEndIcon = {
-				def: faChevronRight,
-				iconSize: 'sm',
-			},
-			headingButtonText = 'View All',
-			hideDescription,
-			fullwidth,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const sanitizedArr = data.slice(0, 4);
-		const classes = getClasses({
-			classes: [
-				'dynamic-mosaic',
-				sanitizedArr.length === 3
-					? 'three-slides'
-					: 'four-slides',
-				fullwidth ? 'full-width' : 'contained-width',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const DynamicMosaic = ({
+	slides,
+	slideHeading = 3,
+	heading = 2,
+	headingTitle,
+	headingLink,
+	headingLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
+	},
+	headingButtonText = 'View All',
+	hideDescription,
+	fullwidth,
+	className = '',
+	ref,
+	...otherProps
+}: DynamicMosaicProps) => {
+	const sanitizedArr = slides.slice(0, 4);
+	const classes = getClasses({
+		classes: [
+			'dynamic-mosaic',
+			sanitizedArr.length === 3 ? 'three-slides' : 'four-slides',
+			fullwidth ? 'full-width' : 'contained-width',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		if (data.length > 4) {
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					`Dynamic Mosaic: Received too many slides in data. Only the first four will render.`,
-				);
-			}
+	if (slides.length > 4) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Mosaic: Received too many slides in data. Only the first four will render.`,
+			);
 		}
-		if (data.length < 3) {
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					`Dynamic Mosaic: Requires three slides to render but ${data.length} provided. Component will not render.`,
-				);
-			}
-			return <div />;
+	}
+	if (slides.length < 3) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Mosaic: Requires three slides to render but ${slides.length} provided. Component will not render.`,
+			);
 		}
-		return (
-			<ErrorBoundary name='Dynamic Mosaic'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
+		return <div />;
+	}
+	return (
+		<ErrorBoundary name='Dynamic Mosaic'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				<CollectionHeader
+					className={styles.header}
+					title={headingTitle}
+					heading={heading}
+					link={headingLink}
+					linkEndIcon={headingLinkEndIcon}
+					buttonName={headingButtonText}
+				/>
+				<Marquee
+					variant={
+						sanitizedArr.length === 3
+							? 'mosaic1'
+							: 'mosaic2'
+					}
 				>
-					<CollectionHeader
-						className={styles.header}
-						title={headingTitle}
-						heading={heading}
-						link={headingLink}
-						linkEndIcon={headingLinkEndIcon}
-						buttonName={headingButtonText}
-					/>
-					<Marquee
-						variant={
-							sanitizedArr.length === 3
-								? 'mosaic1'
-								: 'mosaic2'
-						}
-					>
-						{sanitizedArr.map((datum) => (
+					{sanitizedArr.map((slide) => {
+						const { description, ...slideProps } =
+							slide as typeof slide & {
+								description?: string;
+							};
+						return (
 							<div
-								key={datum.recid}
+								key={slide.id}
 								className={styles['cover-container']}
 							>
 								<Cover
 									className={styles['slide-primary']}
 									heading={slideHeading}
-									listingsCategoryMap={
-										listingsCategoryMap
-									}
-									data={
-										hideDescription
-											? {
-													...datum,
-													description:
-														undefined,
-											  }
-											: datum
-									}
+									{...slideProps}
+									{...(!hideDescription &&
+										description && {
+											description,
+										})}
 								/>
 							</div>
-						))}
-					</Marquee>
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+						);
+					})}
+				</Marquee>
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default DynamicMosaic;

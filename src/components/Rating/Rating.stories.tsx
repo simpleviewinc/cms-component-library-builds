@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import Rating from './Rating';
 import DemoSvg from './DemoSvg';
-import { accommodation } from '../../utils/test-data';
+import { lodging } from '../../utils/test-data';
 
 export default {
 	title: 'System Assets/Rating',
@@ -14,11 +14,11 @@ const Template: StoryFn<typeof Rating> = (args) => <Rating {...args} />;
 
 export const Standard = Template.bind({});
 Standard.args = {
-	rating: accommodation.rating!.rating,
+	rating: lodging.rating!.rating,
 	ratingType: 'tripAdvisor',
 	totalRatings: 2725,
-	ratingLink: accommodation.rating!.link,
-	tripAdvisorRatingImageUrl: accommodation.rating!.image,
+	ratingLink: lodging.rating!.link,
+	tripAdvisorRatingImageUrl: lodging.rating!.image,
 };
 Standard.argTypes = {
 	rating: {

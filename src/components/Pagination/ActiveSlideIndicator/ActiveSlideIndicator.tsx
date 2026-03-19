@@ -1,8 +1,8 @@
-import React, { forwardRef, useState, useEffect } from 'react';
-import { SVComponent } from '../../../types/shared';
+import React, { useState, useEffect } from 'react';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import styles from './ActiveSlideIndicator.module.css';
 import ErrorBoundary from '../../ErrorBoundary';
+import styles from './ActiveSlideIndicator.module.css';
 
 export type ActiveSlideIndicatorProps = {
 	/**
@@ -30,27 +30,22 @@ export type ActiveSlideIndicatorProps = {
 			| React.MouseEvent<HTMLElement>
 			| React.KeyboardEvent<HTMLElement>,
 	) => void;
-} & SVComponent;
+} & SVComponentWithRef;
 
 /**
  * The slide indicator component is intended to visually display a slide position and is not navigation.
  */
-const ActiveSlideIndicator = forwardRef<
-	HTMLDivElement,
-	ActiveSlideIndicatorProps
->(function ActiveSlideIndicator(
-	{
-		className = '',
-		size = 'small',
-		activeSlide,
-		totalSlides,
-		colorVariant = 'light',
-		setActiveSlide,
-		handleIndicatorClick,
-		...props
-	},
-	forwardedRef,
-) {
+const ActiveSlideIndicator = ({
+	className = '',
+	size = 'small',
+	activeSlide,
+	totalSlides,
+	colorVariant = 'light',
+	setActiveSlide,
+	handleIndicatorClick,
+	ref: forwardedRef,
+	...props
+}: ActiveSlideIndicatorProps) => {
 	let activeSlideNum = activeSlide;
 	const [dotTranslateValue, setDotTranslateValue] = useState(0);
 
@@ -211,6 +206,6 @@ const ActiveSlideIndicator = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default ActiveSlideIndicator;

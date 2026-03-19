@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import NavItem, { type NavItemProps } from './NavItem';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
 import useDropdownToggle from '../../hooks/useDropdownToggle';
@@ -38,7 +38,7 @@ const Demo = ({ items }: DemoProps) => {
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'System Assets/Nav Item',
 	component: Demo,
 	parameters: {
@@ -49,9 +49,7 @@ const meta: Meta = {
 			},
 		},
 	},
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn<DemoProps> = ({ items }: DemoProps) => (
 	<Demo items={items} />

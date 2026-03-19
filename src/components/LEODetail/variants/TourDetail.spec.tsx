@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import { tourDetailTestData } from '../../../utils/test-data/LEO/detail/ListingDetailTestData';
 import TourDetail from './TourDetail';
+import { createListingArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and subcat', async () => {
 		render(
 			<TourDetail
-				data={tourDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(tourDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -34,8 +33,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<TourDetail
-				data={tourDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(tourDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -52,8 +50,7 @@ describe('LEO Detail', () => {
 	it('should display trip advisor', async () => {
 		render(
 			<TourDetail
-				data={tourDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(tourDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -70,8 +67,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<TourDetail
-				data={tourDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(tourDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -85,10 +81,7 @@ describe('LEO Detail', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<TourDetail
-				data={tourDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
-			/>,
+			<TourDetail {...createListingArgs(tourDetailTestData)} />,
 		);
 		const results = await axe(container);
 

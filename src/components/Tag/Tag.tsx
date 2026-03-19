@@ -1,9 +1,9 @@
-import React, { forwardRef } from 'react';
-import { SVComponent } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
-import styles from './Tag.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tag.module.css';
 
 export enum TagStyleVariants {
 	sticker = 'tag-sticker',
@@ -20,16 +20,19 @@ export type TagProps = {
 	 */
 	link?: LinkAsset;
 	variant?: keyof typeof TagStyleVariants;
-} & SVComponent &
-	React.HTMLAttributes<HTMLSpanElement>;
+} & SVComponentWithRef<'div'>;
 
 /**
  * The tag component is used to display a small singular piece of information.
  */
-const Tag = forwardRef<HTMLDivElement, TagProps>(function Tag(
-	{ title, link = null, variant = 'tag', className = '', ...props },
+const Tag = ({
+	title,
+	link = undefined,
+	variant = 'tag',
+	className = '',
 	ref,
-) {
+	...props
+}: TagProps) => {
 	const variantClass = TagStyleVariants[variant];
 	const classes = getClasses({
 		classes: ['tag', variantClass, ...className.trim().split(' ')],
@@ -43,9 +46,11 @@ const Tag = forwardRef<HTMLDivElement, TagProps>(function Tag(
 				className={classes}
 				{...props}
 			>
-				<WrapLink link={link}>{title}</WrapLink>
+				<WrapLink {...(link !== undefined ? { link } : {})}>
+					{title}
+				</WrapLink>
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 export default Tag;

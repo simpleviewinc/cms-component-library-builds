@@ -1,123 +1,223 @@
-:where(.column-list.cover :global(.cover)) {
-	max-width: var(--column-list-cover-max-width-override, 342px);
-	--cover-min-height: var(
+:where(.column-list.cover) {
+	--column-list-cover-max-width: var(
+		--column-list-cover-max-width-override,
+		342px
+	);
+	--column-list-cover-min-height: var(
 		--column-list-cover-min-height-override,
 		208px
 	);
 }
 
+:where(.column-list.cover :global(.cover)) {
+	max-width: var(--column-list-cover-max-width);
+	--cover-min-height-override: var(--column-list-cover-min-height);
+}
+
 @container (min-width: 37.5em) {
-	:where(.column-list.cover :global(.cover)) {
-		max-width: var(--column-list-cover-max-width-override, 375px);
-		--cover-min-height: var(
+	:where(.column-list.cover) {
+		--column-list-cover-max-width: var(
+			--column-list-cover-max-width-override,
+			375px
+		);
+		--column-list-cover-min-height: var(
 			--column-list-cover-min-height-override,
 			250px
 		);
-		--cover-title-font-size-override: var(
+		--column-list-cover-title-font-size: var(
 			--column-list-cover-title-font-size-override,
 			var(--font-size-text-lg)
 		);
-		--cover-title-line-height-override: var(
+		--column-list-cover-title-line-height: var(
 			--column-list-cover-title-line-height-override,
 			var(--font-lineheight-text-lg)
 		);
-		--cover-title-letter-spacing-override: var(
+		--column-list-cover-title-letter-spacing: var(
 			--column-list-cover-title-letter-spacing-override,
 			var(--font-letterspacing-text-lg)
 		);
-		--cover-description-font-size-override: var(
+		--column-list-cover-description-font-size: var(
 			--column-list-cover-description-font-size-override,
 			var(--font-size-text-xs)
 		);
-		--cover-description-line-height-override: var(
+		--column-list-cover-description-line-height: var(
 			--column-list-cover-description-line-height-override,
 			var(--font-lineheight-text-xs)
 		);
-		--cover-description-letter-spacing-override: var(
+		--column-list-cover-description-letter-spacing: var(
 			--column-list-cover-description-letter-spacing-override,
 			var(--font-letterspacing-text-xs)
 		);
-		--cover-padding-block-top: var(
+		--column-list-cover-padding-block-top: var(
 			--column-list-cover-padding-block-top-override,
 			16px
 		);
-		--cover-padding-block-bottom: var(
+		--column-list-cover-padding-block-bottom: var(
 			--column-list-cover-padding-block-bottom-override,
 			16px
 		);
-		--cover-padding-inline: var(
+		--column-list-cover-padding-inline: var(
 			--column-list-cover-padding-inline-override,
 			20px
 		);
-		--cover-details-font-size-override: var(
+		--column-list-cover-details-font-size: var(
 			--column-list-cover-details-font-size-override,
 			var(--font-size-body-sm)
 		);
-		--cover-details-line-height-override: var(
+		--column-list-cover-details-line-height: var(
 			--column-list-cover-details-line-height-override,
 			var(--font-lineheight-body-sm)
 		);
-		--cover-details-letter-spacing-override: var(
+		--column-list-cover-details-letter-spacing: var(
 			--column-list-cover-details-letter-spacing-override,
 			var(--font-letterspacing-body-sm)
+		);
+	}
+
+	:where(.column-list.cover :global(.cover)) {
+		max-width: var(--column-list-cover-max-width);
+		--cover-min-height-override: var(
+			--column-list-cover-min-height
+		);
+		--cover-title-font-size-override: var(
+			--column-list-cover-title-font-size
+		);
+		--cover-title-line-height-override: var(
+			--column-list-cover-title-line-height
+		);
+		--cover-title-letter-spacing-override: var(
+			--column-list-cover-title-letter-spacing
+		);
+		--cover-description-font-size-override: var(
+			--column-list-cover-description-font-size
+		);
+		--cover-description-line-height-override: var(
+			--column-list-cover-description-line-height
+		);
+		--cover-description-letter-spacing-override: var(
+			--column-list-cover-description-letter-spacing
+		);
+		--cover-padding-block-top-override: var(
+			--column-list-cover-padding-block-top
+		);
+		--cover-padding-block-bottom-override: var(
+			--column-list-cover-padding-block-bottom
+		);
+		--cover-padding-inline-override: var(
+			--column-list-cover-padding-inline
+		);
+		--cover-details-font-size-override: var(
+			--column-list-cover-details-font-size
+		);
+		--cover-details-line-height-override: var(
+			--column-list-cover-details-line-height
+		);
+		--cover-details-letter-spacing-override: var(
+			--column-list-cover-details-letter-spacing
 		);
 	}
 }
 
 @container (min-width: 62.5em) {
-	:where(.column-list.cover :global(.cover)) {
-		max-width: var(--column-list-cover-max-width-override, 580px);
-		--cover-min-height: var(
+	:where(.column-list.cover) {
+		--column-list-cover-max-width: var(
+			--column-list-cover-max-width-override,
+			580px
+		);
+		--column-list-cover-min-height: var(
 			--column-list-cover-min-height-override,
 			386px
 		);
-		--cover-title-font-size-override: var(
+		--column-list-cover-title-font-size: var(
 			--column-list-cover-title-font-size-override,
 			var(--font-size-display-xs)
 		);
-		--cover-title-line-height-override: var(
+		--column-list-cover-title-line-height: var(
 			--column-list-cover-title-line-height-override,
 			var(--font-lineheight-display-xs)
 		);
-		--cover-title-letter-spacing-override: var(
+		--column-list-cover-title-letter-spacing: var(
 			--column-list-cover-title-letter-spacing-override,
 			var(--font-letterspacing-display-xs)
 		);
-		--cover-description-font-size-override: var(
+		--column-list-cover-description-font-size: var(
 			--column-list-cover-description-font-size-override,
 			var(--font-size-text-md)
 		);
-		--cover-description-line-height-override: var(
+		--column-list-cover-description-line-height: var(
 			--column-list-cover-description-line-height-override,
 			var(--font-lineheight-text-md)
 		);
-		--cover-description-letter-spacing-override: var(
+		--column-list-cover-description-letter-spacing: var(
 			--column-list-cover-description-letter-spacing-override,
 			var(--font-letterspacing-text-md)
 		);
-		--cover-padding-block-top: var(
+		--column-list-cover-padding-block-top: var(
 			--column-list-cover-padding-block-top-override,
 			32px
 		);
-		--cover-padding-block-bottom: var(
+		--column-list-cover-padding-block-bottom: var(
 			--column-list-cover-padding-block-bottom-override,
 			28px
 		);
-		--cover-padding-inline: var(
+		--column-list-cover-padding-inline: var(
 			--column-list-cover-padding-inline-override,
 			32px
 		);
-		--cover-details-font-size-override: var(
+		--column-list-cover-details-font-size: var(
 			--column-list-cover-details-font-size-override,
 			var(--font-size-body-md)
 		);
-		--cover-details-line-height-override: var(
+		--column-list-cover-details-line-height: var(
 			--column-list-cover-details-line-height-override,
 			var(--font-lineheight-body-md)
 		);
-		--cover-details-letter-spacing-override: var(
+		--column-list-cover-details-letter-spacing: var(
 			--column-list-cover-details-letter-spacing-override,
 			var(--font-letterspacing-body-md)
+		);
+	}
+
+	:where(.column-list.cover :global(.cover)) {
+		max-width: var(--column-list-cover-max-width);
+		--cover-min-height-override: var(
+			--column-list-cover-min-height
+		);
+		--cover-title-font-size-override: var(
+			--column-list-cover-title-font-size
+		);
+		--cover-title-line-height-override: var(
+			--column-list-cover-title-line-height
+		);
+		--cover-title-letter-spacing-override: var(
+			--column-list-cover-title-letter-spacing
+		);
+		--cover-description-font-size-override: var(
+			--column-list-cover-description-font-size
+		);
+		--cover-description-line-height-override: var(
+			--column-list-cover-description-line-height
+		);
+		--cover-description-letter-spacing-override: var(
+			--column-list-cover-description-letter-spacing
+		);
+		--cover-padding-block-top-override: var(
+			--column-list-cover-padding-block-top
+		);
+		--cover-padding-block-bottom-override: var(
+			--column-list-cover-padding-block-bottom
+		);
+		--cover-padding-inline-override: var(
+			--column-list-cover-padding-inline
+		);
+		--cover-details-font-size-override: var(
+			--column-list-cover-details-font-size
+		);
+		--cover-details-line-height-override: var(
+			--column-list-cover-details-line-height
+		);
+		--cover-details-letter-spacing-override: var(
+			--column-list-cover-details-letter-spacing
 		);
 	}
 }

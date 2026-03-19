@@ -1,5 +1,5 @@
-import React, { forwardRef, useEffect, useState } from 'react';
-import { debounce } from 'lodash';
+import React, { useEffect, useState } from 'react';
+import debounce from 'lodash-es/debounce';
 import {
 	faCheck,
 	faLocationDot,
@@ -8,7 +8,7 @@ import {
 	faXmark,
 } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import LEOFilters, { LEOFilter } from '../LEOFilters';
 import FilterBar, { FilterBarProps } from '../FilterBar';
@@ -63,295 +63,276 @@ export type LEOListProps = {
 	 * React state setter for handling map open state on mobile/tablet
 	 */
 	setIsMapVisible?: React.Dispatch<React.SetStateAction<boolean>>;
-} & SVComponent &
-	Omit<React.HtmlHTMLAttributes<HTMLDivElement>, 'results'>;
+} & Omit<SVComponentWithRef, 'results'>;
 
 /**
  * The LEO List component displays a searchable list of Listings, Events, or Offers.
  */
-const LEOList = forwardRef<HTMLDivElement, LEOListProps>(
-	function LEOList(
-		{
-			className = '',
-			showMap = false,
-			filters = [],
-			sponsoredResults,
-			results,
-			map,
-			filterBarArgs = {
-				pageType: 'listings',
-				resultCount: 0,
-				selectedFilters: [],
-			},
-			paginatedSlidesArgs = {
-				currentPage: 1,
-				totalPages: 1,
-			},
-			onFiltersClear,
-			isMapVisible: isMapVisibleArg,
-			setIsMapVisible: setIsMapVisibleArg,
-			...otherProps
-		},
-		ref,
-	) {
-		const hasMap = !!showMap && !!map;
+const LEOList = ({
+	className = '',
+	showMap = false,
+	filters = [],
+	sponsoredResults,
+	results,
+	map,
+	filterBarArgs,
+	paginatedSlidesArgs = {
+		currentPage: 1,
+		totalPages: 1,
+	},
+	onFiltersClear,
+	isMapVisible: isMapVisibleArg,
+	setIsMapVisible: setIsMapVisibleArg,
+	ref,
+	...otherProps
+}: LEOListProps) => {
+	const hasMap = !!showMap && !!map;
 
-		const [resizeKey, setResizeKey] = useState(Math.random());
-		const [isMapVisibleFallback, setIsMapVisibleFallback] =
-			useState(false);
+	const [resizeKey, setResizeKey] = useState(Math.random());
+	const [isMapVisibleFallback, setIsMapVisibleFallback] =
+		useState(false);
 
-		// use the provided state setter or fallback to internal state
-		const isMapVisible = setIsMapVisibleArg
-			? isMapVisibleArg
-			: isMapVisibleFallback;
-		const setIsMapVisible =
-			setIsMapVisibleArg || setIsMapVisibleFallback;
+	// use the provided state setter or fallback to internal state
+	const isMapVisible = setIsMapVisibleArg
+		? isMapVisibleArg
+		: isMapVisibleFallback;
+	const setIsMapVisible: React.Dispatch<
+		React.SetStateAction<boolean>
+	> = setIsMapVisibleArg || setIsMapVisibleFallback;
 
-		const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
+	const [isFilterMenuOpen, setIsFilterMenuOpen] = useState(false);
 
-		const classes = getClasses({
-			classes: [
-				'leo-list',
-				hasMap ? 'with-map' : 'without-map',
-				filterBarArgs.useBookDirect
-					? 'with-bookdirect'
-					: 'without-bookdirect',
-				sponsoredResults
-					? 'with-sponsored-results'
-					: 'without-sponsored-results',
-				`page-${paginatedSlidesArgs?.currentPage || 1}`,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
+	// Provide backup defaults for filterBarArgs if not provided
+	const filterBarArgsFinal = {
+		pageType: 'listings',
+		resultCount: 0,
+		selectedFilters: [],
+		...filterBarArgs,
+	};
+
+	const classes = getClasses({
+		classes: [
+			'leo-list',
+			hasMap ? 'with-map' : 'without-map',
+			filterBarArgsFinal.useBookDirect
+				? 'with-bookdirect'
+				: 'without-bookdirect',
+			sponsoredResults
+				? 'with-sponsored-results'
+				: 'without-sponsored-results',
+			`page-${paginatedSlidesArgs?.currentPage || 1}`,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	useEffect(() => {
+		if (typeof window === 'undefined') return () => {};
+		function handleResize() {
+			if (isFilterMenuOpen) setIsFilterMenuOpen(false);
+			setResizeKey(Math.random());
+		}
+
+		const debounceResize = debounce(() => handleResize(), 100);
+
+		['resize', 'orentationchange'].forEach((event) => {
+			window.addEventListener(event, debounceResize);
 		});
 
-		useEffect(() => {
-			if (typeof window === 'undefined') return () => {};
-			function handleResize() {
-				if (isFilterMenuOpen) setIsFilterMenuOpen(false);
-				setResizeKey(Math.random());
-			}
-
-			const debounceResize = debounce(() => handleResize(), 100);
-
+		return () => {
 			['resize', 'orentationchange'].forEach((event) => {
-				window.addEventListener(event, debounceResize);
+				window.removeEventListener(event, debounceResize);
 			});
+		};
+	}, [isFilterMenuOpen]);
 
-			return () => {
-				['resize', 'orentationchange'].forEach((event) => {
-					window.removeEventListener(event, debounceResize);
-				});
-			};
-		}, [isFilterMenuOpen]);
-
-		return (
-			<ErrorBoundary name='LEOList'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					{!hasMap && (
-						<div
-							className={`filters-cont ${styles['filters-cont']}`}
+	return (
+		<ErrorBoundary name='LEOList'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{!hasMap && (
+					<div
+						className={`filters-cont ${styles['filters-cont']}`}
+					>
+						<span
+							className={`search-result-string ${styles['search-result-string']}`}
 						>
-							<span
-								className={`search-result-string ${styles['search-result-string']}`}
-							>
-								Showing{' '}
-								<span
-									className={`count ${styles.count}`}
-								>
-									{filterBarArgs.resultCount}
-								</span>{' '}
-								{filterBarArgs.resultCount === 1
-									? 'result'
-									: 'results'}
-							</span>
+							Showing{' '}
+							<span className={`count ${styles.count}`}>
+								{filterBarArgsFinal.resultCount}
+							</span>{' '}
+							{filterBarArgsFinal.resultCount === 1
+								? 'result'
+								: 'results'}
+						</span>
+						<div
+							className={`${styles.pane} ${styles.filters}`}
+						>
+							<LEOFilters
+								key={resizeKey}
+								filters={filters}
+							/>
+						</div>
+						<Button
+							size='xlarge'
+							variant='secondaryGray'
+							onClick={() => {
+								onFiltersClear?.();
+								setIsFilterMenuOpen(false);
+							}}
+						>
+							Clear All
+						</Button>
+					</div>
+				)}
+				<div
+					className={`results-cont ${styles['results-cont']}`}
+				>
+					<div
+						className={`filter-bar-cont ${styles['filter-bar-cont']}`}
+					>
+						<FilterBar
+							{...(filterBarArgs as FilterBarProps)}
+							key={resizeKey}
+							isFilterOverlayOpen={isFilterMenuOpen}
+							setIsFilterOverlayOpen={setIsFilterMenuOpen}
+						>
 							<div
-								className={`${styles.pane} ${styles.filters}`}
+								className={`${styles.overlay} ${styles.filters}`}
 							>
 								<LEOFilters
 									key={resizeKey}
 									filters={filters}
 								/>
 							</div>
-							<Button
-								size='xlarge'
-								variant='secondaryGray'
-								onClick={() => {
-									onFiltersClear?.();
-									setIsFilterMenuOpen(false);
-								}}
-							>
-								Clear All
-							</Button>
-						</div>
-					)}
-					<div
-						className={`results-cont ${styles['results-cont']}`}
-					>
-						<div
-							className={`filter-bar-cont ${styles['filter-bar-cont']}`}
-						>
-							<FilterBar
-								{...(filterBarArgs as FilterBarProps)}
-								key={resizeKey}
-								isFilterOverlayOpen={isFilterMenuOpen}
-								setIsFilterOverlayOpen={
-									setIsFilterMenuOpen
-								}
-							>
-								<div
-									className={`${styles.overlay} ${styles.filters}`}
-								>
-									<LEOFilters
-										key={resizeKey}
-										filters={filters}
-									/>
-								</div>
-								<div
-									className={`sticky-button ${styles['sticky-button']}`}
-								>
-									<ButtonGroup>
-										<Button
-											size='small'
-											startIcon={{
-												def: faTrashCan,
-											}}
-											onClick={() => {
-												onFiltersClear?.();
-												setIsFilterMenuOpen(
-													false,
-												);
-											}}
-										>
-											Clear All
-										</Button>
-										<Button
-											size='small'
-											startIcon={{ def: faCheck }}
-											onClick={() =>
-												setIsFilterMenuOpen(
-													false,
-												)
-											}
-										>
-											Apply
-										</Button>
-									</ButtonGroup>
-								</div>
-							</FilterBar>
-						</div>
-						{!!sponsoredResults &&
-							paginatedSlidesArgs?.currentPage === 1 && (
-								<div
-									className={`sponsored-results ${
-										styles['sponsored-results']
-									}${
-										isMapVisible
-											? ' map-visible'
-											: ''
-									}`}
-								>
-									<span
-										className={`result-heading ${styles['result-heading']}`}
-									>
-										Sponsored Results
-									</span>
-									<div
-										className={`results-list ${styles['results-list']}`}
-									>
-										{sponsoredResults}
-									</div>
-								</div>
-							)}
-						{!!results && (
 							<div
-								className={`results ${styles.results}${
-									isMapVisible ? ' map-visible' : ''
-								}`}
+								className={`sticky-button ${styles['sticky-button']}`}
+							>
+								<ButtonGroup>
+									<Button
+										size='small'
+										startIcon={{
+											def: faTrashCan,
+										}}
+										onClick={() => {
+											onFiltersClear?.();
+											setIsFilterMenuOpen(false);
+										}}
+									>
+										Clear All
+									</Button>
+									<Button
+										size='small'
+										startIcon={{ def: faCheck }}
+										onClick={() =>
+											setIsFilterMenuOpen(false)
+										}
+									>
+										Apply
+									</Button>
+								</ButtonGroup>
+							</div>
+						</FilterBar>
+					</div>
+					{!!sponsoredResults &&
+						paginatedSlidesArgs?.currentPage === 1 && (
+							<div
+								className={`sponsored-results ${
+									styles['sponsored-results']
+								}${isMapVisible ? ' map-visible' : ''}`}
 							>
 								<span
-									className={`result-heading all-results ${styles['result-heading']} ${styles['all-results']}`}
+									className={`result-heading ${styles['result-heading']}`}
 								>
-									<span
-										className={`count ${styles.count}`}
-									>
-										({filterBarArgs.resultCount})
-									</span>{' '}
-									All Results
+									Sponsored Results
 								</span>
-								<PaginatedSlides
-									{...(paginatedSlidesArgs as PaginatedSlidesProps)}
+								<div
+									className={`results-list ${styles['results-list']}`}
 								>
-									{results}
-								</PaginatedSlides>
+									{sponsoredResults}
+								</div>
 							</div>
 						)}
-					</div>
-					{!!hasMap && (
+					{!!results && (
 						<div
-							className={`map-cont ${styles['map-cont']}${
+							className={`results ${styles.results}${
 								isMapVisible ? ' map-visible' : ''
 							}`}
 						>
-							{map}
-						</div>
-					)}
-					{(!!hasMap || !!filterBarArgs.useBookDirect) && (
-						<div
-							className={`sticky-button ${styles['sticky-button']}`}
-						>
-							<ButtonGroup>
-								{!!filterBarArgs.useBookDirect && (
-									<Button
-										onClick={() =>
-											setIsFilterMenuOpen(true)
-										}
-										size='xlarge'
-										startIcon={{
-											def: faSlidersSimple,
-										}}
-									>
-										Filters
-										{!!filterBarArgs.selectedFilters
-											.length &&
-											` (${filterBarArgs.selectedFilters.length})`}
-									</Button>
-								)}
-								{!!hasMap && (
-									<Button
-										onClick={() =>
-											setIsMapVisible(
-												(prev) => !prev,
-											)
-										}
-										size='xlarge'
-										startIcon={{
-											def: isMapVisible
-												? faXmark
-												: faLocationDot,
-										}}
-										aria-label={`${
-											isMapVisible
-												? 'Close'
-												: 'Open'
-										} Map`}
-									>
-										{isMapVisible
-											? 'Close Map'
-											: 'Map'}
-									</Button>
-								)}
-							</ButtonGroup>
+							<span
+								className={`result-heading all-results ${styles['result-heading']} ${styles['all-results']}`}
+							>
+								<span
+									className={`count ${styles.count}`}
+								>
+									({filterBarArgsFinal.resultCount})
+								</span>{' '}
+								All Results
+							</span>
+							<PaginatedSlides
+								{...(paginatedSlidesArgs as PaginatedSlidesProps)}
+							>
+								{results}
+							</PaginatedSlides>
 						</div>
 					)}
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+				{!!hasMap && (
+					<div
+						className={`map-cont ${styles['map-cont']}${
+							isMapVisible ? ' map-visible' : ''
+						}`}
+					>
+						{map}
+					</div>
+				)}
+				{(!!hasMap || !!filterBarArgsFinal.useBookDirect) && (
+					<div
+						className={`sticky-button ${styles['sticky-button']}`}
+					>
+						<ButtonGroup>
+							{!!filterBarArgsFinal.useBookDirect && (
+								<Button
+									onClick={() =>
+										setIsFilterMenuOpen(true)
+									}
+									size='xlarge'
+									startIcon={{
+										def: faSlidersSimple,
+									}}
+								>
+									Filters
+									{!!filterBarArgsFinal
+										.selectedFilters.length &&
+										` (${filterBarArgsFinal.selectedFilters.length})`}
+								</Button>
+							)}
+							{!!hasMap && (
+								<Button
+									onClick={() =>
+										setIsMapVisible((prev) => !prev)
+									}
+									size='xlarge'
+									startIcon={{
+										def: isMapVisible
+											? faXmark
+											: faLocationDot,
+									}}
+									aria-label={`${
+										isMapVisible ? 'Close' : 'Open'
+									} Map`}
+								>
+									{isMapVisible ? 'Close Map' : 'Map'}
+								</Button>
+							)}
+						</ButtonGroup>
+					</div>
+				)}
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default LEOList;

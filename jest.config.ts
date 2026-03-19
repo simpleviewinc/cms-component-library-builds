@@ -8,7 +8,7 @@ const config: Config = {
 
 	/* Don't ignore Swiper or it's dependencies, they need to be transformed */
 	transformIgnorePatterns: [
-		'/node_modules/(?!swiper|ssr-window|dom7|cheerio)',
+		'/node_modules/(?!swiper|ssr-window|dom7|cheerio|lodash-es)',
 	],
 
 	/* Transform all files that aren't ignored by the above rule */
@@ -18,6 +18,7 @@ const config: Config = {
 
 	/* Mock non-JS files */
 	moduleNameMapper: {
+		'^react-player$': '<rootDir>/__MOCKS__/react-player.tsx',
 		'.+\\.(css|styl|less|sass|scss)$':
 			'<rootDir>/node_modules/jest-css-modules',
 		'.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':

@@ -1,9 +1,8 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import MapPinSlide, { MapPinSlideProps } from './MapPinSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
+import createImageFromLeoMedia from '../../stories/utils/createImageFromLeoMedia';
 
 export default {
 	title: 'System Assets/Map Pin Slide',
@@ -16,37 +15,32 @@ const Template: StoryFn<typeof MapPinSlide> = (
 	return <MapPinSlide {...args} />;
 };
 
+const generateSourcesParams = {
+	sizes: [],
+	defaultSize: {
+		width: 75,
+		aspect: 1,
+	},
+};
+
 export const Default = Template.bind({});
 Default.args = {
-	data: listingData[1],
-	listingsCategoryMap: listingsCategoryMapping,
-	defaultContent: 'Meta Text',
-};
-
-export const Attraction = Template.bind({});
-Attraction.args = {
-	data: listingData[0],
-	listingsCategoryMap: listingsCategoryMapping,
-};
-
-export const Restaurant = Template.bind({});
-Restaurant.args = {
-	data: listingData[2],
-	listingsCategoryMap: listingsCategoryMapping,
-};
-
-export const Lodging = Template.bind({});
-Lodging.args = {
-	data: {
-		...listingData[3],
-		booking_full: undefined,
-		booking_price_avg: undefined,
-	},
-	listingsCategoryMap: listingsCategoryMapping,
-};
-
-export const BookDirect = Template.bind({});
-BookDirect.args = {
-	data: listingData[3],
-	listingsCategoryMap: listingsCategoryMapping,
+	asset:
+		listingData[0]?.media?.[0] &&
+		createImageFromLeoMedia(
+			listingData[0].media[0],
+			generateSourcesParams,
+		),
+	title: listingData[0].title,
+	subtitle: 'Meta Text',
+	rating:
+		listingData[0].tripadvisor?.taurl &&
+		listingData[0].tripadvisor?.rating &&
+		listingData[0].tripadvisor?.ratingimage
+			? {
+					rating: listingData[0].tripadvisor?.rating,
+					link: listingData[0].tripadvisor?.taurl,
+					image: listingData[0].tripadvisor?.ratingimage,
+			  }
+			: undefined,
 };

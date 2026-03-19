@@ -3,6 +3,7 @@ import {
 	LEODetailAmenityTreeType,
 	LEODetailBaseType,
 	LEODetailHoursType,
+	LEODetailMeetingFacilityType,
 	LEODetailPrimaryCategoryType,
 	LEODetailSimilarType,
 	LEODetailSocialType,
@@ -24,4 +25,5 @@ export type ListingDetailType = LEODetailBaseType & {
 	amenityTree?: LEODetailAmenityTreeType[];
 	meetingFacilities?: LEODetailAmenityTreeType[];
 	similar?: LEODetailSimilarType[];
+	meetingfacility?: LEODetailMeetingFacilityType;
 };

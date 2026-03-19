@@ -1,23 +1,86 @@
 :where(.card) {
-	--content-padding-block-top: var(
-		--card-content-padding-block-top,
+	--card-content-padding-block-top: var(
+		--card-content-padding-block-top-override,
 		16px
 	);
-	--content-padding-block-top-with-tag: var(
-		--card-content-padding-block-top-with-tag,
+	--card-content-padding-block-top-with-tag: var(
+		--card-content-padding-block-top-with-tag-override,
 		20px
 	);
-	--content-padding-block-bottom: var(
-		--card-content-padding-block-bottom,
+	--card-content-padding-block-bottom: var(
+		--card-content-padding-block-bottom-override,
 		20px
 	);
-	--content-padding-inline: var(--card-content-padding-inline, 20px);
-	--details-gap: var(--card-details-gap, 4px);
-	--image-aspect-ratio: var(--card-image-aspect-ratio, 255 / 170);
+	--card-content-padding-inline: var(
+		--card-content-padding-inline-override,
+		20px
+	);
+	--card-details-gap: var(--card-details-gap-override, 4px);
+	--card-image-aspect-ratio: var(
+		--card-image-aspect-ratio-override,
+		255 / 170
+	);
+	--card-height: var(--card-height-override, auto);
+	--card-detail-grow: var(--card-detail-grow-override, 0);
+	--card-favorite-button-inset: var(
+		--card-favorite-button-inset-override,
+		20px 20px auto auto
+	);
+	--card-title-font-size: var(
+		--card-title-font-size-override,
+		var(--font-size-text-md)
+	);
+	--card-title-line-height: var(
+		--card-title-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--card-title-letter-spacing: var(
+		--card-title-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--card-title-font-weight: var(
+		--card-title-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--card-meta-font-size: var(
+		--card-meta-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--card-meta-line-height: var(
+		--card-meta-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--card-meta-letter-spacing: var(
+		--card-meta-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--card-meta-font-weight: var(
+		--card-meta-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--card-image-padding: var(
+		--card-image-padding-override,
+		var(--space-5)
+	);
+	--card-sticker-padding-inline-override: var(--space-2);
 
 	position: relative;
 	z-index: var(--layer-2);
 	inline-size: 100%;
+}
+
+/* Legacy variable names for backward compatibility */
+:where(.card) {
+	--content-padding-block-top: var(--card-content-padding-block-top);
+	--content-padding-block-top-with-tag: var(
+		--card-content-padding-block-top-with-tag
+	);
+	--content-padding-block-bottom: var(
+		--card-content-padding-block-bottom
+	);
+	--content-padding-inline: var(--card-content-padding-inline);
+	--details-gap: var(--card-details-gap);
+	--image-aspect-ratio: var(--card-image-aspect-ratio);
 }
 
 :where(.card .card-inner) {
@@ -45,10 +108,7 @@
 /*----- image -----*/
 
 :where(.card .card-img-cont, .card .card-img-cont :global(.image)) {
-	aspect-ratio: var(
-		--image-aspect-ratio-override,
-		var(--image-aspect-ratio)
-	);
+	aspect-ratio: var(--card-image-aspect-ratio);
 }
 
 :where(.card .card-img-cont) {
@@ -59,32 +119,46 @@
 }
 
 :where(.card .card-photo-tag) {
-	--image-padding: var(--space-5);
 	position: relative;
 	z-index: var(--layer-5);
 	margin-block-start: calc(
-		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
-			30px
+		(
+				(
+						var(--card-content-padding-block-top) -
+							var(--card-details-gap)
+					) * -1
+			) - 30px
 	); /* subtract height of photo tag and image padding 18px + 12px = 30px */
 	pointer-events: none;
 }
 
+:where(.card .card-photo-tag :global(.image)) {
+	--image-padding-override: var(--card-image-padding);
+}
+
 :where(.card .card-media-tag) {
-	--image-padding: var(--space-5);
 	position: relative;
 	z-index: var(--layer-5);
 	margin-inline-start: calc(
-		var(--image-padding) - var(--content-padding-inline)
+		var(--card-image-padding) - var(--card-content-padding-inline)
 	);
 	margin-block-start: calc(
-		((var(--content-padding-block-top) - var(--details-gap)) * -1) -
-			(26px + (var(--image-padding)))
+		(
+				(
+						var(--card-content-padding-block-top) -
+							var(--card-details-gap)
+					) * -1
+			) - (26px + (var(--card-image-padding)))
 	);
 	pointer-events: none;
 }
 
+:where(.card .card-media-tag :global(.image)) {
+	--image-padding-override: var(--card-image-padding);
+}
+
 :where(.card :global(.favorite-button)) {
-	inset: var(--card-favorite-button-inset, 20px 20px auto auto);
+	inset: var(--card-favorite-button-inset);
 }
 
 /*----- content -----*/
@@ -95,36 +169,37 @@
 	align-items: start;
 	align-content: start;
 	justify-items: start;
-	gap: var(--details-gap);
-	padding-block: calc(var(--content-padding-block-top))
-		var(--content-padding-block-bottom);
-	padding-inline: var(--content-padding-inline);
+	gap: var(--card-details-gap);
+	padding-block: calc(var(--card-content-padding-block-top))
+		var(--card-content-padding-block-bottom);
+	padding-inline: var(--card-content-padding-inline);
 	flex-grow: var(--card-detail-grow);
 }
 
 :where(.card.photo-credit .details),
 :where(.card.card-media-gallery .details) {
 	padding-block: calc(
-			var(--content-padding-block-top) - var(--details-gap)
+			var(--card-content-padding-block-top) -
+				var(--card-details-gap)
 		)
-		var(--content-padding-block-bottom);
+		var(--card-content-padding-block-bottom);
 }
 
 :where(.card.sticker .details),
 :where(.card.difficulty .details),
 :where(.card.mini-date .details) {
 	padding-block: calc(
-			var(--content-padding-block-top-with-tag) -
-				var(--details-gap)
+			var(--card-content-padding-block-top-with-tag) -
+				var(--card-details-gap)
 		)
-		var(--content-padding-block-bottom);
+		var(--card-content-padding-block-bottom);
 }
 
 :where(.card.card-blog .details),
 :where(.card.default-video .details),
 :where(.card.card-nav .details) {
-	padding-block: calc(var(--content-padding-block-top))
-		var(--content-padding-block-bottom);
+	padding-block: calc(var(--card-content-padding-block-top))
+		var(--card-content-padding-block-bottom);
 }
 
 :where(.card .sponsored) {
@@ -146,7 +221,7 @@
 	position: relative;
 	z-index: var(--layer-5);
 	margin-block-start: calc(
-		((var(--content-padding-block-top-with-tag)) * -1) - 8px
+		((var(--card-content-padding-block-top-with-tag)) * -1) - 8px
 	);
 	pointer-events: none;
 }
@@ -155,12 +230,14 @@
 	position: relative;
 	z-index: var(--layer-5);
 	margin-block-start: calc(
-		((var(--content-padding-block-top)) * -1) - 42px
+		((var(--card-content-padding-block-top)) * -1) - 42px
 	); /* subtract height of date box from overhang 54px - 12px = 42px */
 }
 
 :where(.card.card-media-gallery :global(.sticker)) {
-	--sticker-padding-inline: var(--space-2);
+	--sticker-padding-inline-override: var(
+		--card-sticker-padding-inline-override
+	);
 }
 
 :where(.card.card-trail .distance),
@@ -190,62 +267,41 @@
 }
 
 :where(.card .card-title) {
-	font-size: var(--card-title-font-size, var(--font-size-text-md));
-	line-height: var(
-		--card-title-line-height,
-		var(--font-lineheight-text-md)
-	);
-	letter-spacing: var(
-		--card-title-letter-spacing,
-		var(--font-letterspacing-text-md)
-	);
-	font-weight: var(
-		--card-title-font-weight,
-		var(--font-weight-semibold)
-	);
+	font-size: var(--card-title-font-size);
+	line-height: var(--card-title-line-height);
+	letter-spacing: var(--card-title-letter-spacing);
+	font-weight: var(--card-title-font-weight);
 }
 
-:where(
-		.card
-			:is(
-				.subcat,
-				.cat,
-				.region,
-				.price-scale,
-				.venue,
-				.date-range,
-				.time-range,
-				.listing-title,
-				.offer-valid-dates
-			)
-	) {
-	font-size: var(--card-meta-font-size, var(--font-size-text-xs));
-	line-height: var(
-		--card-meta-line-height,
-		var(--font-lineheight-text-xs)
-	);
-	letter-spacing: var(
-		--card-meta-letter-spacing,
-		var(--font-letterspacing-text-xs)
-	);
-	font-weight: var(
-		--card-meta-font-weight,
-		var(--font-weight-medium)
-	);
+:where(.card
+		:is(.subcat, .cat, .region, .price-scale, .venue, .date-range, .time-range, .listing-title, .offer-valid-dates)) {
+	font-size: var(--card-meta-font-size);
+	line-height: var(--card-meta-line-height);
+	letter-spacing: var(--card-meta-letter-spacing);
+	font-weight: var(--card-meta-font-weight);
 }
 
 /*----- nav card -----*/
 
-:where(.card.card-nav .card-title) {
-	font-size: var(--card-title-font-size, var(--font-size-text-xl));
-	line-height: var(
-		--card-title-line-height,
+:where(.card.card-nav) {
+	--card-title-font-size: var(
+		--card-title-font-size-override,
+		var(--font-size-text-xl)
+	);
+	--card-title-line-height: var(
+		--card-title-line-height-override,
 		var(--font-lineheight-text-xl)
 	);
-	letter-spacing: var(
-		--card-title-letter-spacing,
+	--card-title-letter-spacing: var(
+		--card-title-letter-spacing-override,
 		var(--font-letterspacing-text-xl)
 	);
+}
+
+:where(.card.card-nav .card-title) {
+	font-size: var(--card-title-font-size);
+	line-height: var(--card-title-line-height);
+	letter-spacing: var(--card-title-letter-spacing);
 }
 
 /*----- media queries -----*/
@@ -255,107 +311,94 @@
 		text-decoration: underline;
 	}
 
-	:where(
-			.card.card-offer
-				a.listing-title-wrapper:hover
-				.listing-title
-		),
+	:where(.card.card-offer
+			a.listing-title-wrapper:hover
+			.listing-title),
 	:where(.card.card-event a.venue-wrapper:hover .venue) {
 		text-decoration: underline;
 	}
 
-	:where(
-			.card.card-offer:hover
-				:has(a.listing-title-wrapper:hover)
-				.card-title
-		),
-	:where(
-			.card.card-event:hover
-				:has(a.venue-wrapper:hover)
-				.card-title
-		) {
+	:where(.card.card-offer:hover
+			:has(a.listing-title-wrapper:hover)
+			.card-title),
+	:where(.card.card-event:hover
+			:has(a.venue-wrapper:hover)
+			.card-title) {
 		text-decoration: none;
 	}
 }
 
 @container (min-width: 18.4375em) {
 	:where(.card) {
-		--image-aspect-ratio: var(--card-image-aspect-ratio, 295 / 196);
-	}
-
-	:where(.card:not(.card-nav) .card-title) {
-		font-size: var(
-			--card-title-font-size,
+		--card-image-aspect-ratio: var(
+			--card-image-aspect-ratio-override,
+			295 / 196
+		);
+		--card-title-font-size: var(
+			--card-title-font-size-override,
 			var(--font-size-text-lg)
 		);
-		line-height: var(
-			--card-title-line-height,
+		--card-title-line-height: var(
+			--card-title-line-height-override,
 			var(--font-lineheight-text-lg)
 		);
-		letter-spacing: var(
-			--card-title-letter-spacing,
+		--card-title-letter-spacing: var(
+			--card-title-letter-spacing-override,
 			var(--font-letterspacing-text-lg)
 		);
+	}
+
+	:where(.card.card-nav) {
+		--card-title-font-size: var(--font-size-text-xl);
+		--card-title-line-height: var(--font-lineheight-text-xl);
+		--card-title-letter-spacing: var(--font-letterspacing-text-xl);
 	}
 }
 
 @container (min-width: 21.5625em) {
 	:where(.card) {
-		--content-padding-block-top: var(
-			--card-content-padding-block-top,
+		--card-content-padding-block-top: var(
+			--card-content-padding-block-top-override,
 			20px
 		);
-		--content-padding-block-top-with-tag: var(
-			--card-content-padding-block-top-with-tag,
+		--card-content-padding-block-top-with-tag: var(
+			--card-content-padding-block-top-with-tag-override,
 			24px
 		);
-		--content-padding-block-bottom: var(
-			--card-content-padding-block-bottom,
+		--card-content-padding-block-bottom: var(
+			--card-content-padding-block-bottom-override,
 			24px
 		);
-		--content-padding-inline: var(
-			--card-content-padding-inline,
+		--card-content-padding-inline: var(
+			--card-content-padding-inline-override,
 			28px
 		);
-		--image-aspect-ratio: var(--card-image-aspect-ratio, 345 / 230);
-	}
-
-	:where(.card :global(.favorite-button)) {
-		inset: var(--card-favorite-button-inset, 28px 28px auto auto);
-	}
-
-	:where(.card .card-title) {
-		font-size: var(
-			--card-title-font-size,
+		--card-image-aspect-ratio: var(
+			--card-image-aspect-ratio-override,
+			345 / 230
+		);
+		--card-favorite-button-inset: var(
+			--card-favorite-button-inset-override,
+			28px 28px auto auto
+		);
+		--card-title-font-size: var(
+			--card-title-font-size-override,
 			var(--font-size-text-xl)
 		);
-		line-height: var(
-			--card-title-line-height,
+		--card-title-line-height: var(
+			--card-title-line-height-override,
 			var(--font-lineheight-text-xl)
 		);
-		letter-spacing: var(
-			--card-title-letter-spacing,
+		--card-title-letter-spacing: var(
+			--card-title-letter-spacing-override,
 			var(--font-letterspacing-text-xl)
 		);
-	}
-
-	:where(
-			.card
-				:is(
-					.subcat,
-					.cat,
-					.region,
-					.price-scale,
-					.venue,
-					.date-range,
-					.time-range,
-					.listing-title,
-					.offer-valid-dates
-				)
-		) {
-		font-size: var(--card-meta-font-size, var(--font-size-text-sm));
-		line-height: var(
-			--card-meta-line-height,
+		--card-meta-font-size: var(
+			--card-meta-font-size-override,
+			var(--font-size-text-sm)
+		);
+		--card-meta-line-height: var(
+			--card-meta-line-height-override,
 			var(--font-lineheight-text-sm)
 		);
 	}

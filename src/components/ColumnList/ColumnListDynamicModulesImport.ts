@@ -1,6 +1,6 @@
-import type { ColumnListComponentType } from './types';
+import type { ColumnListComponentKey } from './types';
 
-const loadStyles = async (type: ColumnListComponentType) => {
+const loadStyles = async (type: ColumnListComponentKey) => {
 	let module;
 	switch (type) {
 		case 'card':

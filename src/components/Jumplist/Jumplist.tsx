@@ -1,12 +1,11 @@
 import React, {
 	Children,
-	forwardRef,
 	ReactElement,
 	useEffect,
 	useState,
 } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import { HeadingType, SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { JumplistItemProps } from './JumplistItem';
 import { slugify } from '../../lib/urlLib';
@@ -34,8 +33,7 @@ export type JumplistProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 type JumplistItemEl = {
 	title: string;
@@ -47,108 +45,103 @@ type JumplistItemEl = {
 /**
  * Jumplist displays a list of Jumplist Items and adds quick navigation links to the top.
  */
-const Jumplist = forwardRef<HTMLDivElement, JumplistProps>(
-	function Jumplist(
-		{
-			title,
-			heading = 2,
-			navColumns = 1,
-			items,
-			fullwidth,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'jumplist',
-				fullwidth ? 'full-width' : 'contained-width',
-				`${navColumns === 1 ? 'one' : 'two'}-column`,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
+const Jumplist = ({
+	title,
+	heading = 2,
+	navColumns = 1,
+	items,
+	fullwidth,
+	className = '',
+	ref,
+	...otherProps
+}: JumplistProps) => {
+	const classes = getClasses({
+		classes: [
+			'jumplist',
+			fullwidth ? 'full-width' : 'contained-width',
+			`${navColumns === 1 ? 'one' : 'two'}-column`,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	const [els, setEls] = useState<JumplistItemEl[]>([]);
+
+	useEffect(() => {
+		const newEls: JumplistItemEl[] = [];
+
+		Children.forEach(items, (item) => {
+			if (!React.isValidElement(item)) return;
+
+			if (
+				typeof process !== 'undefined' &&
+				process?.env?.NODE_ENV !== 'production'
+			) {
+				if (!item.props.title) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Jumplist: omitted item due to missing title prop`,
+					);
+				}
+
+				if (!item.key) {
+					// eslint-disable-next-line no-console
+					console.warn(
+						`Jumplist: omitted item due to missing key prop`,
+					);
+				}
+			}
+
+			if (item.props.title && item.key) {
+				newEls.push({
+					title: item.props.title,
+					slug: slugify(item.props.title),
+					heading: item.props.heading || 3,
+					key: item.key,
+				});
+			}
 		});
 
-		const [els, setEls] = useState<JumplistItemEl[]>([]);
+		setEls(newEls);
+	}, [items]);
 
-		useEffect(() => {
-			const newEls: JumplistItemEl[] = [];
-
-			Children.forEach(items, (item) => {
-				if (!React.isValidElement(item)) return;
-
-				if (
-					typeof process !== 'undefined' &&
-					process?.env?.NODE_ENV !== 'production'
-				) {
-					if (!item.props.title) {
-						// eslint-disable-next-line no-console
-						console.warn(
-							`Jumplist: omitted item due to missing title prop`,
-						);
-					}
-
-					if (!item.key) {
-						// eslint-disable-next-line no-console
-						console.warn(
-							`Jumplist: omitted item due to missing key prop`,
-						);
-					}
-				}
-
-				if (item.props.title && item.key) {
-					newEls.push({
-						title: item.props.title,
-						slug: slugify(item.props.title),
-						heading: item.props.heading || 3,
-						key: item.key,
-					});
-				}
-			});
-
-			setEls(newEls);
-		}, [items]);
-
-		return (
-			<ErrorBoundary name='Jumplist'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
+	return (
+		<ErrorBoundary name='Jumplist'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{!!title && (
+					<Text
+						as={`h${heading}`}
+						variant='displayXs'
+						weight='semibold'
+						className={`jumplist-heading ${styles['jumplist-heading']}`}
+					>
+						{title}
+					</Text>
+				)}
+				<nav
+					className={`jumplist-links ${styles['jumplist-links']}`}
 				>
-					{!!title && (
-						<Text
-							as={`h${heading}`}
-							variant='displayXs'
-							weight='semibold'
-							className={`jumplist-heading ${styles['jumplist-heading']}`}
-						>
-							{title}
-						</Text>
-					)}
-					<nav
-						className={`jumplist-links ${styles['jumplist-links']}`}
-					>
-						<ul>
-							{els.map((item) => (
-								<li key={`link-${item.key}`}>
-									<a href={`#${item.slug}`}>
-										{item.title}
-									</a>
-								</li>
-							))}
-						</ul>
-					</nav>
-					<div
-						className={`jumplist-list ${styles['jumplist-list']}`}
-					>
-						{items}
-					</div>
+					<ul>
+						{els.map((item) => (
+							<li key={`link-${item.key}`}>
+								<a href={`#${item.slug}`}>
+									{item.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+				<div
+					className={`jumplist-list ${styles['jumplist-list']}`}
+				>
+					{items}
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default Jumplist;

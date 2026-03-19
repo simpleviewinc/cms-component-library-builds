@@ -4,17 +4,19 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import DynamicMarquee from './DynamicMarquee';
 import * as testData from '../../utils/test-data';
+import { createArgs as createPostcardArgs } from '../Postcard/Postcard.stories';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
 
 expect.extend(toHaveNoViolations);
 
 const dataArr = [
-	testData.event,
-	testData.accommodation,
-	testData.restaurant,
-	testData.blog,
-	testData.attraction,
-	testData.offer,
-	testData.slide,
+	createPostcardArgs(testData.event),
+	createPostcardArgs(testData.lodging),
+	createPostcardArgs(testData.restaurant),
+	createPostcardArgs(testData.blog),
+	createPostcardArgs(testData.attraction),
+	createPostcardArgs(testData.offer),
+	createPostcardArgs(testData.slide),
 ];
 
 describe('Dynamic Marquee', () => {
@@ -29,8 +31,8 @@ describe('Dynamic Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.tour)}
+				slides={dataArr}
 			/>,
 		);
 
@@ -45,28 +47,28 @@ describe('Dynamic Marquee', () => {
 		).toHaveAttribute('href', 'https://www.simpleviewinc.com');
 	});
 
-	it('should render no more than 4 slides', () => {
+	it('should render no more than 3 slides', () => {
 		render(
 			<DynamicMarquee
 				headingTitle='TestTitle'
 				heading={4}
-				slideHeading={6}
+				slideHeading={5}
 				headingLink={{
 					to: {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.tour)}
+				slides={dataArr}
 			/>,
 		);
 
 		expect(
-			screen.queryAllByRole('heading', { level: 6 }),
+			screen.queryAllByRole('heading', { level: 5 }),
 		).toHaveLength(4);
 	});
 
-	it('should render no less than 4 slides', () => {
+	it('should render no less than 3 slides', () => {
 		render(
 			<DynamicMarquee
 				headingTitle='TestTitle'
@@ -77,13 +79,18 @@ describe('Dynamic Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[testData.event, testData.event, testData.event]}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-date-marquee'
+				featureSlide={createCoverArgs(testData.tour)}
+				slides={[
+					createPostcardArgs(testData.offer),
+					createPostcardArgs(testData.slide),
+				]}
+				data-testid='test-dynamic-marquee'
 			/>,
 		);
 
-		expect(screen.queryByTestId('test-date-marquee')).toBeFalsy();
+		expect(
+			screen.queryByTestId('test-dynamic-marquee'),
+		).toBeFalsy();
 	});
 
 	it('should not have any testable a11y violations', async () => {
@@ -97,8 +104,8 @@ describe('Dynamic Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.tour)}
+				slides={dataArr}
 			/>,
 		);
 		const results = await axe(container);

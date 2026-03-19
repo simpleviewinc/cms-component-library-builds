@@ -1,8 +1,8 @@
 /* eslint-disable testing-library/no-node-access */
 import React, { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { faAbacus, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
+import { faAbacus, faCat } from '@fortawesome/pro-solid-svg-icons';
 import userEvent from '@testing-library/user-event';
 import MobileNavigation from './MobileNavigation';
 import {
@@ -14,7 +14,7 @@ import styles from './MobileNavigation.module.css';
 expect.extend(toHaveNoViolations);
 
 const Demo = () => {
-	const [navOpen, setNavOpen] = useState(false);
+	const [navOpen, setNavOpen] = useState(true);
 
 	return (
 		<div data-testid='combo-nav-demo'>
@@ -82,7 +82,7 @@ describe('MobileNavigation', () => {
 					},
 				]}
 				openIcon={{
-					def: faDinosaur,
+					def: faCat,
 				}}
 				closeIcon={{
 					def: faAbacus,
@@ -91,16 +91,16 @@ describe('MobileNavigation', () => {
 			/>,
 		);
 		const nav = screen.getByTestId('test-combo-nav');
-		const openIconIsDinosaur =
+		const openIconIsCat =
 			nav
 				.querySelector('.dropdown-toggle .open-icon svg')
-				?.getAttribute('data-icon') === 'dinosaur';
+				?.getAttribute('data-icon') === 'cat';
 		const closeIconIsAbacus =
 			nav
 				.querySelector('.dropdown-toggle .close-icon svg')
 				?.getAttribute('data-icon') === 'abacus';
 
-		expect(openIconIsDinosaur).toBeTruthy();
+		expect(openIconIsCat).toBeTruthy();
 		expect(closeIconIsAbacus).toBeTruthy();
 	});
 
@@ -112,29 +112,22 @@ describe('MobileNavigation', () => {
 		const dropdownToggle = nav.querySelector(
 			'.dropdown-toggle',
 		) as HTMLButtonElement;
-		const dropdownMenu = nav.querySelector(
-			`.dropdown-menu#${dropdownToggle.getAttribute(
-				'aria-controls',
-			)}`,
-		);
 
 		await user.click(dropdownToggle);
 
-		// I tried waitFor here but it wasn't working 😕
-		await setTimeout(() => {
-			expect(
-				dropdownMenu?.classList.contains('open'),
-			).toBeTruthy();
-		}, 500);
+		await waitFor(() => {
+			expect(dropdownToggle.getAttribute('aria-expanded')).toBe(
+				'true',
+			);
+		});
 
 		await user.click(closeNavButton);
 
-		// I tried waitFor here but it wasn't working 😕
-		await setTimeout(() => {
-			expect(
-				dropdownMenu?.classList.contains('open'),
-			).toBeFalsy();
-		}, 500);
+		await waitFor(() => {
+			expect(dropdownToggle.getAttribute('aria-expanded')).toBe(
+				'false',
+			);
+		});
 	});
 
 	it('should not have any testable a11y violations', async () => {

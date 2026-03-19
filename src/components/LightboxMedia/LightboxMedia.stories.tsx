@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import LightboxMedia from './LightboxMedia';
 import LightboxButton from '../LightboxButton';
 import { LightboxSliderProps } from '../LightboxSlider';
@@ -8,7 +8,7 @@ import { LightboxImageProps } from './LightboxImage';
 import Image from '../Image';
 import {
 	mediaGallery,
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	video,
@@ -16,6 +16,7 @@ import {
 	tour,
 	mediaGalleryTall,
 } from '../../utils/test-data';
+import { getAssetUrl } from '../../utils/utils';
 
 export type DemoProps = {
 	type: 'slider' | 'video' | 'image';
@@ -27,7 +28,7 @@ export type DemoProps = {
 
 const Demo = ({
 	type = 'image',
-	media = { id: '1', defaultSource: { imageUrl: '' } },
+	media = { id: '1', defaultSource: { url: '' } },
 }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
@@ -51,7 +52,9 @@ const Demo = ({
 					<Image
 						id={mediaGallery.asset._id}
 						defaultSource={{
-							imageUrl: mediaGallery.asset.thumbnail,
+							url: getAssetUrl({
+								asset: mediaGallery.asset,
+							}),
 						}}
 					/>
 				</LightboxButton>
@@ -78,7 +81,9 @@ WithSingleImage.args = {
 	type: 'image',
 	media: {
 		id: '1',
-		defaultSource: { imageUrl: mediaGallery.asset.thumbnail },
+		defaultSource: {
+			url: getAssetUrl({ asset: mediaGallery.asset }),
+		},
 		credit: mediaGallery.credit,
 		caption: 'Test caption',
 	},
@@ -89,7 +94,9 @@ WithSingleTallImage.args = {
 	type: 'image',
 	media: {
 		id: '1',
-		defaultSource: { imageUrl: mediaGalleryTall.asset.thumbnail },
+		defaultSource: {
+			url: getAssetUrl({ asset: mediaGalleryTall.asset }),
+		},
 		credit: mediaGalleryTall.credit,
 		caption: 'Test caption',
 	},
@@ -108,7 +115,7 @@ WithSingleVideo.args = {
 export const WithSlider = Template.bind({});
 const sliderItems = [
 	slide,
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	video,
@@ -118,9 +125,9 @@ const sliderItems = [
 ];
 const mappedSliderItems = sliderItems.map((item) => ({
 	_id: item._id,
-	source: item.asset.videourl || item.asset.thumbnail,
+	source: getAssetUrl({ asset: item.asset, isVideo: true }),
 	type: item.asset.type,
-	defaultImage: item.asset.thumbnail,
+	defaultImage: getAssetUrl({ asset: item.asset }),
 	caption: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 	credit: item.credit,
 }));

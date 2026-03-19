@@ -11,11 +11,9 @@ describe('DateTidbit', () => {
 	it('should apply the heading prop correctly', () => {
 		render(
 			<DateTidbit
-				data={{
-					...testData.event,
-				}}
+				{...testData.event}
+				date={testData.event.nextDate}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		expect(
@@ -26,11 +24,9 @@ describe('DateTidbit', () => {
 	it('should render the title text', () => {
 		render(
 			<DateTidbit
-				data={{
-					...testData.event,
-				}}
+				{...testData.event}
+				date={testData.event.nextDate}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		expect(
@@ -41,11 +37,8 @@ describe('DateTidbit', () => {
 	it('should render the description text', () => {
 		render(
 			<DateTidbit
-				data={{
-					...testData.slide,
-				}}
+				{...testData.slide}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		if (testData.slide.description) {
@@ -58,11 +51,9 @@ describe('DateTidbit', () => {
 	it('should render the title text with a link', () => {
 		render(
 			<DateTidbit
-				data={{
-					...testData.event,
-				}}
+				{...testData.event}
+				date={testData.event.nextDate}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		const titleLink = screen.getByRole('link', {
@@ -75,11 +66,9 @@ describe('DateTidbit', () => {
 	it('should render the venue text with a link', () => {
 		render(
 			<DateTidbit
-				data={{
-					...testData.event,
-				}}
+				{...testData.event}
+				date={testData.event.nextDate}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		const venueLink = screen.getByRole('link', {
@@ -95,11 +84,9 @@ describe('DateTidbit', () => {
 	it('should not have any testable a11y violations events', async () => {
 		const { container } = render(
 			<DateTidbit
-				data={{
-					...testData.event,
-				}}
+				{...testData.event}
+				date={testData.event.nextDate}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		const results = await axe(container);
@@ -110,11 +97,8 @@ describe('DateTidbit', () => {
 	it('should not have any testable a11y violations default', async () => {
 		const { container } = render(
 			<DateTidbit
-				data={{
-					...testData.slide,
-				}}
+				{...testData.slide}
 				heading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
 			/>,
 		);
 		const results = await axe(container);

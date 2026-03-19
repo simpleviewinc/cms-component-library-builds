@@ -1,13 +1,19 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import { faHome } from '@fortawesome/pro-solid-svg-icons';
 import Carousel, { type CarouselProps } from './Carousel';
 import * as testData from '../../utils/test-data';
 import { LinkProps } from '../Link';
 import { DataType } from '../../types/data-types';
+import { createArgs as createCardArgs } from '../Card/Card.stories';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
+import { createArgs as createTidbitArgs } from '../Tidbit/Tidbit.stories';
+import { createArgs as createPostcardArgs } from '../Postcard/Postcard.stories';
+import { createArgs as createImageTidbitArgs } from '../ImageTidbit/ImageTidbit.stories';
 
 const data: DataType[] = [
 	testData.slide,
-	{ hasTripBuilder: true, ...testData.accommodation },
+	{ hasTripBuilder: true, ...testData.lodging },
 	{ hasTripBuilder: true, ...testData.restaurant },
 	{ hasTripBuilder: true, ...testData.offer },
 	{ hasTripBuilder: true, ...testData.attraction },
@@ -51,8 +57,7 @@ const Template: StoryFn<typeof Carousel> = ({
 
 export const CardCarousel = Template.bind({});
 CardCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createCardArgs),
 	componentType: 'card',
 	carouselTitle: 'Card',
 	carouselLink: link,
@@ -63,9 +68,8 @@ CardCarousel.parameters = {
 
 export const CoverCarousel = Template.bind({});
 CoverCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.map(createCoverArgs),
+	carouselHeading: 4,
 	componentType: 'cover',
 	carouselTitle: 'Cover',
 	carouselLink: link,
@@ -76,9 +80,8 @@ CoverCarousel.parameters = {
 
 export const TidbitCarousel = Template.bind({});
 TidbitCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.map(createTidbitArgs),
+	carouselHeading: 4,
 	componentType: 'tidbit',
 	carouselTitle: 'Tidbit',
 	carouselLink: link,
@@ -89,8 +92,11 @@ TidbitCarousel.parameters = {
 
 export const TileCarousel = Template.bind({});
 TileCarousel.args = {
-	dataArray: data,
-	heading: 6,
+	dataArray: data.map(({ asset, ...item }) => ({
+		...item,
+		background: asset?.thumbnail,
+	})),
+	carouselHeading: 6,
 	componentType: 'tile',
 	carouselTitle: 'Tile',
 	carouselLink: link,
@@ -101,8 +107,7 @@ TileCarousel.parameters = {
 
 export const IconTileCarousel = Template.bind({});
 IconTileCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map((item) => ({ ...item, icon: faHome })),
 	componentType: 'iconTile',
 	carouselTitle: 'Icon Tile',
 	carouselLink: link,
@@ -113,8 +118,7 @@ IconTileCarousel.parameters = {
 
 export const PostcardCarousel = Template.bind({});
 PostcardCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createPostcardArgs),
 	componentType: 'postcard',
 	carouselTitle: 'Postcard',
 	carouselLink: link,
@@ -125,8 +129,7 @@ PostcardCarousel.parameters = {
 
 export const ImageTidbitCarousel = Template.bind({});
 ImageTidbitCarousel.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createImageTidbitArgs),
 	componentType: 'imageTidbit',
 	carouselTitle: 'Image Tidbit',
 	carouselLink: link,
@@ -138,12 +141,11 @@ ImageTidbitCarousel.parameters = {
 export const IconTidbitCarousel = Template.bind({});
 IconTidbitCarousel.args = {
 	dataArray: [
-		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
-		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
+		{ ...data[5], icon: faHome },
+		{ ...data[4], icon: faHome },
 		{ ...data[3], icon: 18 },
-		{ ...data[2], icon: { name: 'cat', appearance: 'solid' } },
+		{ ...data[2], icon: faHome },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTidbit',
 	carouselTitle: 'Icon Tidbit',
 	carouselLink: link,
@@ -155,12 +157,11 @@ IconTidbitCarousel.parameters = {
 export const DateTidbitCarousel = Template.bind({});
 DateTidbitCarousel.args = {
 	dataArray: [
-		data[5],
+		{ date: data[5].nextDate, ...data[5] },
 		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
-		data[3],
+		{ date: data[3].startDate, ...data[3] },
 		{ date: '2025-01-23T00:00:00-17:00', ...data[2] },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'dateTidbit',
 	carouselTitle: 'Date Tidbit',
 	carouselLink: link,
@@ -171,8 +172,7 @@ DateTidbitCarousel.parameters = {
 
 export const SuspenseFallback = Template.bind({});
 SuspenseFallback.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createCardArgs),
 	componentType: 'card',
 	carouselTitle: 'Custom Suspense Fallback',
 	carouselLink: link,

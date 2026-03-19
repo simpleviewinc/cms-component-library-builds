@@ -1,163 +1,628 @@
+:where(.dropdown-input) {
+	/* Container */
+	--dropdown-input-display: var(
+		--dropdown-input-display-override,
+		flex
+	);
+	--dropdown-input-flex-direction: var(
+		--dropdown-input-flex-direction-override,
+		column
+	);
+	--dropdown-input-gap: var(--dropdown-input-gap-override, 3px);
+
+	/* Label */
+	--dropdown-input-label-gap: var(
+		--dropdown-input-label-gap-override,
+		6px
+	);
+	--dropdown-input-label-color: var(
+		--dropdown-input-label-color-override,
+		var(--gray-700)
+	);
+	--dropdown-input-label-font-size: var(
+		--dropdown-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--dropdown-input-label-font-weight: var(
+		--dropdown-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--dropdown-input-label-line-height: var(
+		--dropdown-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+
+	/* Options container */
+	--dropdown-input-options-cont-position: var(
+		--dropdown-input-options-cont-position-override,
+		relative
+	);
+
+	/* Options */
+	--dropdown-input-options-display: var(
+		--dropdown-input-options-display-override,
+		none
+	);
+	--dropdown-input-options-margin: var(
+		--dropdown-input-options-margin-override,
+		0
+	);
+	--dropdown-input-options-margin-top: var(
+		--dropdown-input-options-margin-top-override,
+		2px
+	);
+	--dropdown-input-options-padding: var(
+		--dropdown-input-options-padding-override,
+		0
+	);
+	--dropdown-input-options-list-style-type: var(
+		--dropdown-input-options-list-style-type-override,
+		none
+	);
+	--dropdown-input-options-position: var(
+		--dropdown-input-options-position-override,
+		absolute
+	);
+	--dropdown-input-options-top: var(
+		--dropdown-input-options-top-override,
+		100%
+	);
+	--dropdown-input-options-left: var(
+		--dropdown-input-options-left-override,
+		0
+	);
+	--dropdown-input-options-background-color: var(
+		--dropdown-input-options-background-color-override,
+		var(--base-white)
+	);
+	--dropdown-input-options-width: var(
+		--dropdown-input-options-width-override,
+		100%
+	);
+	--dropdown-input-options-max-height: var(
+		--dropdown-input-options-max-height-override,
+		320px
+	);
+	--dropdown-input-options-overflow-y: var(
+		--dropdown-input-options-overflow-y-override,
+		auto
+	);
+	--dropdown-input-options-border: var(
+		--dropdown-input-options-border-override,
+		1px solid var(--gray-200)
+	);
+	--dropdown-input-options-border-radius: var(
+		--dropdown-input-options-border-radius-override,
+		var(--radius-md)
+	);
+	--dropdown-input-options-box-shadow: var(
+		--dropdown-input-options-box-shadow-override,
+		var(--shadow-lg)
+	);
+	--dropdown-input-options-z-index: var(
+		--dropdown-input-options-z-index-override,
+		1
+	);
+
+	/* Options open */
+	--dropdown-input-options-open-display: var(
+		--dropdown-input-options-open-display-override,
+		block
+	);
+
+	/* Option */
+	--dropdown-input-option-margin: var(
+		--dropdown-input-option-margin-override,
+		0
+	);
+	--dropdown-input-option-padding: var(
+		--dropdown-input-option-padding-override,
+		11px 8px
+	);
+	--dropdown-input-option-cursor: var(
+		--dropdown-input-option-cursor-override,
+		pointer
+	);
+	--dropdown-input-option-color: var(
+		--dropdown-input-option-color-override,
+		var(--gray-900)
+	);
+	--dropdown-input-option-font-size: var(
+		--dropdown-input-option-font-size-override,
+		var(--font-size-text-md)
+	);
+	--dropdown-input-option-line-height: var(
+		--dropdown-input-option-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--dropdown-input-option-font-weight: var(
+		--dropdown-input-option-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--dropdown-input-option-display: var(
+		--dropdown-input-option-display-override,
+		flex
+	);
+	--dropdown-input-option-justify-content: var(
+		--dropdown-input-option-justify-content-override,
+		space-between
+	);
+
+	/* Check */
+	--dropdown-input-check-color: var(
+		--dropdown-input-check-color-override,
+		var(--brand-600)
+	);
+
+	/* Option active */
+	--dropdown-input-option-active-background-color: var(
+		--dropdown-input-option-active-background-color-override,
+		var(--gray-200)
+	);
+
+	/* Search wrapper */
+	--dropdown-input-search-wrapper-position: var(
+		--dropdown-input-search-wrapper-position-override,
+		relative
+	);
+	--dropdown-input-search-wrapper-width: var(
+		--dropdown-input-search-wrapper-width-override,
+		100%
+	);
+
+	/* Select buttons */
+	--dropdown-input-select-buttons-position: var(
+		--dropdown-input-select-buttons-position-override,
+		absolute
+	);
+	--dropdown-input-select-buttons-top: var(
+		--dropdown-input-select-buttons-top-override,
+		50%
+	);
+	--dropdown-input-select-buttons-right: var(
+		--dropdown-input-select-buttons-right-override,
+		0
+	);
+	--dropdown-input-select-buttons-transform: var(
+		--dropdown-input-select-buttons-transform-override,
+		translateY(-50%)
+	);
+	--dropdown-input-select-buttons-padding: var(
+		--dropdown-input-select-buttons-padding-override,
+		0
+	);
+	--dropdown-input-select-buttons-margin: var(
+		--dropdown-input-select-buttons-margin-override,
+		0
+	);
+	--dropdown-input-select-buttons-margin-right: var(
+		--dropdown-input-select-buttons-margin-right-override,
+		8px
+	);
+	--dropdown-input-select-buttons-display: var(
+		--dropdown-input-select-buttons-display-override,
+		flex
+	);
+	--dropdown-input-select-buttons-justify-content: var(
+		--dropdown-input-select-buttons-justify-content-override,
+		center
+	);
+	--dropdown-input-select-buttons-align-items: var(
+		--dropdown-input-select-buttons-align-items-override,
+		center
+	);
+
+	/* Search button */
+	--dropdown-input-search-button-color: var(
+		--dropdown-input-search-button-color-override,
+		var(--gray-500)
+	);
+	--dropdown-input-search-button-min-width: var(
+		--dropdown-input-search-button-min-width-override,
+		24px
+	);
+	--dropdown-input-search-button-min-height: var(
+		--dropdown-input-search-button-min-height-override,
+		24px
+	);
+	--dropdown-input-search-button-padding: var(
+		--dropdown-input-search-button-padding-override,
+		0
+	);
+	--dropdown-input-search-button-padding-top: var(
+		--dropdown-input-search-button-padding-top-override,
+		2px
+	);
+	--dropdown-input-search-button-margin: var(
+		--dropdown-input-search-button-margin-override,
+		0
+	);
+	--dropdown-input-search-button-background: var(
+		--dropdown-input-search-button-background-override,
+		none
+	);
+	--dropdown-input-search-button-border: var(
+		--dropdown-input-search-button-border-override,
+		0
+	);
+	--dropdown-input-search-button-display: var(
+		--dropdown-input-search-button-display-override,
+		flex
+	);
+	--dropdown-input-search-button-justify-content: var(
+		--dropdown-input-search-button-justify-content-override,
+		center
+	);
+	--dropdown-input-search-button-align-items: var(
+		--dropdown-input-search-button-align-items-override,
+		center
+	);
+	--dropdown-input-search-button-z-index: var(
+		--dropdown-input-search-button-z-index-override,
+		1
+	);
+	--dropdown-input-search-button-pointer-events: var(
+		--dropdown-input-search-button-pointer-events-override,
+		all
+	);
+
+	/* Clear button */
+	--dropdown-input-clear-button-color: var(
+		--dropdown-input-clear-button-color-override,
+		var(--gray-500)
+	);
+	--dropdown-input-clear-button-min-width: var(
+		--dropdown-input-clear-button-min-width-override,
+		24px
+	);
+	--dropdown-input-clear-button-min-height: var(
+		--dropdown-input-clear-button-min-height-override,
+		24px
+	);
+	--dropdown-input-clear-button-padding: var(
+		--dropdown-input-clear-button-padding-override,
+		0
+	);
+	--dropdown-input-clear-button-margin: var(
+		--dropdown-input-clear-button-margin-override,
+		2px 2px 0 0
+	);
+	--dropdown-input-clear-button-background: var(
+		--dropdown-input-clear-button-background-override,
+		none
+	);
+	--dropdown-input-clear-button-border: var(
+		--dropdown-input-clear-button-border-override,
+		0
+	);
+	--dropdown-input-clear-button-border-radius: var(
+		--dropdown-input-clear-button-border-radius-override,
+		8px
+	);
+	--dropdown-input-clear-button-display: var(
+		--dropdown-input-clear-button-display-override,
+		flex
+	);
+	--dropdown-input-clear-button-justify-content: var(
+		--dropdown-input-clear-button-justify-content-override,
+		center
+	);
+	--dropdown-input-clear-button-align-items: var(
+		--dropdown-input-clear-button-align-items-override,
+		center
+	);
+	--dropdown-input-clear-button-z-index: var(
+		--dropdown-input-clear-button-z-index-override,
+		1
+	);
+	--dropdown-input-clear-button-pointer-events: var(
+		--dropdown-input-clear-button-pointer-events-override,
+		all
+	);
+
+	/* Button line break */
+	--dropdown-input-button-line-break-display: var(
+		--dropdown-input-button-line-break-display-override,
+		inline-block
+	);
+	--dropdown-input-button-line-break-background-color: var(
+		--dropdown-input-button-line-break-background-color-override,
+		var(--gray-300)
+	);
+	--dropdown-input-button-line-break-width: var(
+		--dropdown-input-button-line-break-width-override,
+		1px
+	);
+	--dropdown-input-button-line-break-height: var(
+		--dropdown-input-button-line-break-height-override,
+		20px
+	);
+	--dropdown-input-button-line-break-margin-inline: var(
+		--dropdown-input-button-line-break-margin-inline-override,
+		4px
+	);
+
+	/* Disabled */
+	--dropdown-input-disabled-cursor: var(
+		--dropdown-input-disabled-cursor-override,
+		not-allowed
+	);
+
+	/* Input */
+	--dropdown-input-input-width: var(
+		--dropdown-input-input-width-override,
+		100%
+	);
+	--dropdown-input-input-background-color: var(
+		--dropdown-input-input-background-color-override,
+		var(--base-white)
+	);
+	--dropdown-input-input-border: var(
+		--dropdown-input-input-border-override,
+		1px solid var(--gray-300)
+	);
+	--dropdown-input-input-border-radius: var(
+		--dropdown-input-input-border-radius-override,
+		var(--radius-md)
+	);
+	--dropdown-input-input-padding: var(
+		--dropdown-input-input-padding-override,
+		9.334px 13.334px
+	);
+	--dropdown-input-input-color: var(
+		--dropdown-input-input-color-override,
+		var(--gray-900)
+	);
+	--dropdown-input-input-font-size: var(
+		--dropdown-input-input-font-size-override,
+		var(--font-size-text-md)
+	);
+	--dropdown-input-input-font-weight: var(
+		--dropdown-input-input-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--dropdown-input-input-line-height: var(
+		--dropdown-input-input-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--dropdown-input-input-box-shadow: var(
+		--dropdown-input-input-box-shadow-override,
+		var(--shadow-xs)
+	);
+
+	/* Input placeholder */
+	--dropdown-input-input-placeholder-color: var(
+		--dropdown-input-input-placeholder-color-override,
+		var(--gray-500)
+	);
+	--dropdown-input-input-placeholder-opacity: var(
+		--dropdown-input-input-placeholder-opacity-override,
+		1
+	);
+	--dropdown-input-input-placeholder-font-size: var(
+		--dropdown-input-input-placeholder-font-size-override,
+		var(--font-size-text-md)
+	);
+	--dropdown-input-input-placeholder-font-weight: var(
+		--dropdown-input-input-placeholder-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--dropdown-input-input-placeholder-line-height: var(
+		--dropdown-input-input-placeholder-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+
+	/* Input disabled */
+	--dropdown-input-input-disabled-background-color: var(
+		--dropdown-input-input-disabled-background-color-override,
+		var(--gray-50)
+	);
+	--dropdown-input-input-disabled-color: var(
+		--dropdown-input-input-disabled-color-override,
+		var(--gray-500)
+	);
+	--dropdown-input-input-disabled-cursor: var(
+		--dropdown-input-input-disabled-cursor-override,
+		not-allowed
+	);
+
+	/* Hint */
+	--dropdown-input-hint-align-self: var(
+		--dropdown-input-hint-align-self-override,
+		stretch
+	);
+	--dropdown-input-hint-color: var(
+		--dropdown-input-hint-color-override,
+		var(--gray-600)
+	);
+	--dropdown-input-hint-font-size: var(
+		--dropdown-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--dropdown-input-hint-font-weight: var(
+		--dropdown-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--dropdown-input-hint-line-height: var(
+		--dropdown-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+
+	display: var(--dropdown-input-display);
+	flex-direction: var(--dropdown-input-flex-direction);
+	gap: var(--dropdown-input-gap);
+}
+
 :where(.dropdown-input),
 :where(.dropdown-input label) {
-	display: flex;
-	flex-direction: column;
-	gap: 3px;
+	display: var(--dropdown-input-display);
+	flex-direction: var(--dropdown-input-flex-direction);
+	gap: var(--dropdown-input-gap);
 }
+
 :where(.dropdown-input label) {
-	gap: 6px;
+	gap: var(--dropdown-input-label-gap);
+	color: var(--dropdown-input-label-color);
+	font-size: var(--dropdown-input-label-font-size);
+	font-weight: var(--dropdown-input-label-font-weight);
+	line-height: var(--dropdown-input-label-line-height);
 }
 
 :where(.dropdown-input .options-cont) {
-	position: relative;
+	position: var(--dropdown-input-options-cont-position);
 }
 
 :where(.dropdown-input .options) {
-	display: none;
-	margin: 0;
-	margin-top: 2px;
-	padding: 0;
-	list-style-type: none;
-	position: absolute;
-	top: 100%;
-	left: 0;
-	background-color: var(--base-white);
-	width: 100%;
-	max-height: 320px;
-	overflow-y: auto;
-	border: 1px solid var(--gray-200);
-	border-radius: var(--radius-md);
-	box-shadow: var(--shadow-lg);
-	z-index: 1;
+	display: var(--dropdown-input-options-display);
+	margin: var(--dropdown-input-options-margin);
+	margin-top: var(--dropdown-input-options-margin-top);
+	padding: var(--dropdown-input-options-padding);
+	list-style-type: var(--dropdown-input-options-list-style-type);
+	position: var(--dropdown-input-options-position);
+	top: var(--dropdown-input-options-top);
+	left: var(--dropdown-input-options-left);
+	background-color: var(--dropdown-input-options-background-color);
+	width: var(--dropdown-input-options-width);
+	max-height: var(--dropdown-input-options-max-height);
+	overflow-y: var(--dropdown-input-options-overflow-y);
+	border: var(--dropdown-input-options-border);
+	border-radius: var(--dropdown-input-options-border-radius);
+	box-shadow: var(--dropdown-input-options-box-shadow);
+	z-index: var(--dropdown-input-options-z-index);
 }
 
 :where(.dropdown-input .options.open) {
-	display: block;
+	display: var(--dropdown-input-options-open-display);
 }
 
 :where(.dropdown-input .options .option) {
-	margin: 0;
-	padding: 11px 8px;
-	cursor: pointer;
-	color: var(--gray-900);
-	font-size: var(--font-size-text-md);
-	line-height: var(--font-lineheight-text-md);
-	font-weight: var(--font-weight-medium);
-	display: flex;
-	justify-content: space-between;
+	margin: var(--dropdown-input-option-margin);
+	padding: var(--dropdown-input-option-padding);
+	cursor: var(--dropdown-input-option-cursor);
+	color: var(--dropdown-input-option-color);
+	font-size: var(--dropdown-input-option-font-size);
+	line-height: var(--dropdown-input-option-line-height);
+	font-weight: var(--dropdown-input-option-font-weight);
+	display: var(--dropdown-input-option-display);
+	justify-content: var(--dropdown-input-option-justify-content);
 }
 
 :where(.dropdown-input .check) {
-	color: var(--brand-600);
+	color: var(--dropdown-input-check-color);
 }
 
 :where(.dropdown-input .options .option.active) {
-	background-color: var(--gray-200);
+	background-color: var(
+		--dropdown-input-option-active-background-color
+	);
 }
 
 :where(.dropdown-input .search-wrapper) {
-	position: relative;
-	width: 100%;
+	position: var(--dropdown-input-search-wrapper-position);
+	width: var(--dropdown-input-search-wrapper-width);
 }
 
 :where(.dropdown-input .select-buttons) {
-	position: absolute;
-	top: 50%;
-	right: 0;
-	transform: translateY(-50%);
-	padding: 0;
-	margin: 0;
-	margin-right: 8px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
+	position: var(--dropdown-input-select-buttons-position);
+	top: var(--dropdown-input-select-buttons-top);
+	right: var(--dropdown-input-select-buttons-right);
+	transform: var(--dropdown-input-select-buttons-transform);
+	padding: var(--dropdown-input-select-buttons-padding);
+	margin: var(--dropdown-input-select-buttons-margin);
+	margin-right: var(--dropdown-input-select-buttons-margin-right);
+	display: var(--dropdown-input-select-buttons-display);
+	justify-content: var(
+		--dropdown-input-select-buttons-justify-content
+	);
+	align-items: var(--dropdown-input-select-buttons-align-items);
 }
 
 :where(.dropdown-input .search-button) {
-	color: var(--gray-500);
-	min-width: 24px;
-	min-height: 24px;
-	padding: 0;
-	padding-top: 2px;
-	margin: 0;
-	background: none;
-	border: 0;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	z-index: 1;
-	pointer-events: all;
+	color: var(--dropdown-input-search-button-color);
+	min-width: var(--dropdown-input-search-button-min-width);
+	min-height: var(--dropdown-input-search-button-min-height);
+	padding: var(--dropdown-input-search-button-padding);
+	padding-top: var(--dropdown-input-search-button-padding-top);
+	margin: var(--dropdown-input-search-button-margin);
+	background: var(--dropdown-input-search-button-background);
+	border: var(--dropdown-input-search-button-border);
+	display: var(--dropdown-input-search-button-display);
+	justify-content: var(
+		--dropdown-input-search-button-justify-content
+	);
+	align-items: var(--dropdown-input-search-button-align-items);
+	z-index: var(--dropdown-input-search-button-z-index);
+	pointer-events: var(--dropdown-input-search-button-pointer-events);
 }
 
 :where(.dropdown-input .clear-button) {
-	color: var(--gray-500);
-	min-width: 24px;
-	min-height: 24px;
-	padding: 0;
-	margin: 2px 2px 0 0;
-	background: none;
-	border: 0;
-	border-radius: 8px;
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	z-index: 1;
-	pointer-events: all;
+	color: var(--dropdown-input-clear-button-color);
+	min-width: var(--dropdown-input-clear-button-min-width);
+	min-height: var(--dropdown-input-clear-button-min-height);
+	padding: var(--dropdown-input-clear-button-padding);
+	margin: var(--dropdown-input-clear-button-margin);
+	background: var(--dropdown-input-clear-button-background);
+	border: var(--dropdown-input-clear-button-border);
+	border-radius: var(--dropdown-input-clear-button-border-radius);
+	display: var(--dropdown-input-clear-button-display);
+	justify-content: var(--dropdown-input-clear-button-justify-content);
+	align-items: var(--dropdown-input-clear-button-align-items);
+	z-index: var(--dropdown-input-clear-button-z-index);
+	pointer-events: var(--dropdown-input-clear-button-pointer-events);
 }
 
 :where(.dropdown-input .button-line-break) {
-	display: inline-block;
-	background-color: var(--gray-300);
-	width: 1px;
-	height: 20px;
-	margin-inline: 4px;
+	display: var(--dropdown-input-button-line-break-display);
+	background-color: var(
+		--dropdown-input-button-line-break-background-color
+	);
+	width: var(--dropdown-input-button-line-break-width);
+	height: var(--dropdown-input-button-line-break-height);
+	margin-inline: var(
+		--dropdown-input-button-line-break-margin-inline
+	);
 }
 
 :where(.dropdown-input .select-buttons-disabled),
 :where(.dropdown-input .clear-button[disabled]),
 :where(.dropdown-input .search-button[disabled]) {
-	cursor: not-allowed;
-}
-
-:where(.dropdown-input label) {
-	color: var(--gray-700);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-sm);
+	cursor: var(--dropdown-input-disabled-cursor);
 }
 
 :where(.dropdown-input input) {
-	width: 100%;
-	background-color: var(--base-white);
-	border: 1px solid var(--gray-300);
-	border-radius: var(--radius-md);
-	padding: 9.334px 13.334px;
-	color: var(--gray-900);
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-md);
-	box-shadow: var(--shadow-xs);
+	width: var(--dropdown-input-input-width);
+	background-color: var(--dropdown-input-input-background-color);
+	border: var(--dropdown-input-input-border);
+	border-radius: var(--dropdown-input-input-border-radius);
+	padding: var(--dropdown-input-input-padding);
+	color: var(--dropdown-input-input-color);
+	font-size: var(--dropdown-input-input-font-size);
+	font-weight: var(--dropdown-input-input-font-weight);
+	line-height: var(--dropdown-input-input-line-height);
+	box-shadow: var(--dropdown-input-input-box-shadow);
 }
 
 /* ::placeholder does not work inside of :where */
 .dropdown-input input::placeholder {
-	color: var(--gray-500);
-	opacity: 1;
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-md);
+	color: var(--dropdown-input-input-placeholder-color);
+	opacity: var(--dropdown-input-input-placeholder-opacity);
+	font-size: var(--dropdown-input-input-placeholder-font-size);
+	font-weight: var(--dropdown-input-input-placeholder-font-weight);
+	line-height: var(--dropdown-input-input-placeholder-line-height);
 }
 
 :where(.dropdown-input input:disabled) {
-	background-color: var(--gray-50);
-	color: var(--gray-500);
-	cursor: not-allowed;
+	background-color: var(
+		--dropdown-input-input-disabled-background-color
+	);
+	color: var(--dropdown-input-input-disabled-color);
+	cursor: var(--dropdown-input-input-disabled-cursor);
 }
 
 :where(.hint) {
-	align-self: stretch;
-	color: var(--gray-600);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-sm);
+	align-self: var(--dropdown-input-hint-align-self);
+	color: var(--dropdown-input-hint-color);
+	font-size: var(--dropdown-input-hint-font-size);
+	font-weight: var(--dropdown-input-hint-font-weight);
+	line-height: var(--dropdown-input-hint-line-height);
 }

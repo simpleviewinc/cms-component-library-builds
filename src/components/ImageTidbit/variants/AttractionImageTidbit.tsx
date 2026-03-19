@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -6,14 +6,21 @@ import { getClasses } from '../../../lib/componentLib';
 import Rating from '../../Rating';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const AttractionImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function AttractionImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface AttractionImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'region' | 'rating'> {}
+
+const AttractionImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	rating,
 	ref,
-) {
+	...otherProps
+}: AttractionImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['attraction', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -22,30 +29,30 @@ const AttractionImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{data.region && data.region.title && (
+			{region && (
 				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
 					variant='textSm'
 					weight='medium'
 				>
-					{data.region.title}
+					{region.title}
 				</Text>
 			)}
-			{data.rating && (
+			{rating && (
 				<Rating
 					className={styles.rating}
-					rating={data.rating.rating}
-					ratingLink={data.rating.link}
-					tripAdvisorRatingImageUrl={data.rating.image}
+					rating={rating.rating}
+					ratingLink={rating.link}
+					tripAdvisorRatingImageUrl={rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default AttractionImageTidbit;

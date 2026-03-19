@@ -14,8 +14,7 @@ const linkProp: LinkAsset = { url: '/', target: '_self' };
 const assetProp: ImageProps = {
 	id: 'logo',
 	defaultSource: {
-		imageUrl:
-			'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
+		url: 'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
 	},
 	altText: 'Simpleview Logo',
 	loading: 'eager',

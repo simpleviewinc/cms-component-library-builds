@@ -1,13 +1,19 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { faHome, faCat, faPaw } from '@fortawesome/pro-solid-svg-icons';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import ColumnList, { type ColumnListProps } from './ColumnList';
 import * as testData from '../../utils/test-data';
 import { LinkProps } from '../Link';
 import { DataType } from '../../types/data-types';
+import { createArgs as createCardArgs } from '../Card/Card.stories';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
+import { createArgs as createTidbitArgs } from '../Tidbit/Tidbit.stories';
+import { createArgs as createPostcardArgs } from '../Postcard/Postcard.stories';
+import { createArgs as createImageTidbitArgs } from '../ImageTidbit/ImageTidbit.stories';
 
 const data: DataType[] = [
 	testData.slide,
-	{ hasTripBuilder: true, ...testData.accommodation },
+	{ hasTripBuilder: true, ...testData.lodging },
 	{ hasTripBuilder: true, ...testData.restaurant },
 	{ hasTripBuilder: true, ...testData.offer },
 	{ hasTripBuilder: true, ...testData.attraction },
@@ -55,8 +61,7 @@ const Template: StoryFn<typeof ColumnList> = ({
 
 export const CardColumnList = Template.bind({});
 CardColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.slice(0, 5).map(createCardArgs),
 	componentType: 'card',
 	columnListTitle: 'Card',
 	columnListLink: link,
@@ -64,9 +69,8 @@ CardColumnList.args = {
 
 export const CoverColumnList = Template.bind({});
 CoverColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.map(createCoverArgs),
+	columnListHeading: 4,
 	componentType: 'cover',
 	columnListTitle: 'Cover',
 	columnListLink: link,
@@ -74,18 +78,21 @@ CoverColumnList.args = {
 
 export const TidbitColumnList = Template.bind({});
 TidbitColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.map(createTidbitArgs),
 	componentType: 'tidbit',
+	columnListHeading: 4,
 	columnListTitle: 'Tidbit',
 	columnListLink: link,
 };
 
 export const TileColumnList = Template.bind({});
 TileColumnList.args = {
-	dataArray: data,
-	heading: 6,
+	dataArray: data.map(({ title, link: tileLink, asset }) => ({
+		title,
+		link: tileLink,
+		background: asset?.thumbnail,
+	})),
+	columnListHeading: 6,
 	componentType: 'tile',
 	columnListTitle: 'Tile',
 	columnListLink: link,
@@ -93,8 +100,7 @@ TileColumnList.args = {
 
 export const IconTileColumnList = Template.bind({});
 IconTileColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map((item) => ({ ...item, icon: faHome })),
 	componentType: 'iconTile',
 	columnListTitle: 'Icon Tile',
 	columnListLink: link,
@@ -102,8 +108,7 @@ IconTileColumnList.args = {
 
 export const PostcardColumnList = Template.bind({});
 PostcardColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createPostcardArgs),
 	componentType: 'postcard',
 	columnListTitle: 'Postcard',
 	columnListLink: link,
@@ -111,8 +116,7 @@ PostcardColumnList.args = {
 
 export const ImageTidbitColumnList = Template.bind({});
 ImageTidbitColumnList.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map(createImageTidbitArgs),
 	componentType: 'imageTidbit',
 	columnListTitle: 'Image Tidbit',
 	columnListLink: link,
@@ -121,12 +125,11 @@ ImageTidbitColumnList.args = {
 export const IconTidbitColumnList = Template.bind({});
 IconTidbitColumnList.args = {
 	dataArray: [
-		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
-		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
-		{ ...data[3], icon: 18 },
-		{ ...data[2], icon: { name: 'cat', appearance: 'solid' } },
+		{ ...data[5], icon: 'GB' },
+		{ ...data[4], icon: faPaw },
+		{ ...data[3], icon: 28 },
+		{ ...data[2], icon: faCat },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTidbit',
 	columnListTitle: 'Icon Tidbit',
 	columnListLink: link,
@@ -135,12 +138,11 @@ IconTidbitColumnList.args = {
 export const DateTidbitColumnList = Template.bind({});
 DateTidbitColumnList.args = {
 	dataArray: [
-		data[5],
+		{ ...data[5], date: data[5].nextDate, category: data[5].cat },
 		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
-		data[3],
-		data[2],
+		{ ...data[3], date: data[3].startDate },
+		{ ...data[2], date: data[2].nextDate },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'dateTidbit',
 	columnListTitle: 'Date Tidbit',
 	columnListLink: link,

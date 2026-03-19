@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
@@ -7,14 +7,21 @@ import Icon from '../../Icon';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const TrailImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function TrailImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface TrailImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'region' | 'distance'> {}
+
+const TrailImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'trail',
+	region,
+	distance,
 	ref,
-) {
+	...otherProps
+}: TrailImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['trail', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -23,21 +30,21 @@ const TrailImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{!!data.region && (
+			{region && (
 				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
 					variant='textMd'
 					weight='medium'
 				>
-					{data.region.title}
+					{region.title}
 				</Text>
 			)}
-			{!!data.distance && (
+			{distance && (
 				<div
 					className={`${styles['meta-text']} ${styles['icon-text']} ${styles.distance}`}
 				>
@@ -50,12 +57,12 @@ const TrailImageTidbit = forwardRef<
 						as='span'
 						variant='textMd'
 					>
-						{data.distance}
+						{distance}
 					</Text>
 				</div>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default TrailImageTidbit;

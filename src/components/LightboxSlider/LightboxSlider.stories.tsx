@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import Lightbox from '../Lightbox';
 import LightboxButton from '../LightboxButton';
 import LightboxSlider from './LightboxSlider';
 import Image from '../Image';
 import {
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	video,
@@ -14,6 +14,7 @@ import {
 	mediaGalleryTall,
 } from '../../utils/test-data';
 import { DataType } from '../../types/data-types';
+import { getAssetUrl } from '../../utils/utils';
 
 export type DemoProps = {
 	items?: DataType[];
@@ -47,7 +48,9 @@ const Demo = ({ items, showDots = false }: DemoProps) => {
 					<Image
 						id={items[0].asset._id}
 						defaultSource={{
-							imageUrl: items[0].asset.thumbnail,
+							url: getAssetUrl({
+								asset: items[0].asset,
+							}),
 						}}
 					/>
 				</LightboxButton>
@@ -61,10 +64,14 @@ const Demo = ({ items, showDots = false }: DemoProps) => {
 					showDots={showDots}
 					items={items.map((item) => ({
 						_id: item._id,
-						source:
-							item.asset.videourl || item.asset.thumbnail,
+						source: getAssetUrl({
+							asset: item.asset,
+							isVideo: true,
+						}),
 						type: item.asset.type,
-						defaultImage: item.asset.thumbnail,
+						defaultImage: getAssetUrl({
+							asset: item.asset,
+						}),
 						caption: item.description || item.teaser,
 						credit: item.credit,
 					}))}
@@ -82,7 +89,7 @@ export default {
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const StandardWithImages = Template.bind({});
 StandardWithImages.args = {
-	items: [accommodation, restaurant, attraction, mediaGalleryTall],
+	items: [lodging, restaurant, attraction, mediaGalleryTall],
 	showDots: false,
 };
 
@@ -95,13 +102,6 @@ StandardWithVideo.args = {
 export const StandardWithVideoDots = Template.bind({});
 
 StandardWithVideoDots.args = {
-	items: [
-		video,
-		accommodation,
-		restaurant,
-		event,
-		tour,
-		mediaGalleryTall,
-	],
+	items: [video, lodging, restaurant, event, tour, mediaGalleryTall],
 	showDots: true,
 };

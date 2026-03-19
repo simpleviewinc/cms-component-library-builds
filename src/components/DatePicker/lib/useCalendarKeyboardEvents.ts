@@ -1,7 +1,7 @@
 import React from 'react';
 
 export type KeyboardEventsProps = {
-	calendarRef: React.RefObject<HTMLDivElement>;
+	calendarRef: React.RefObject<HTMLDivElement | null>;
 	calendarDate: Date;
 	setCalendarDate: React.Dispatch<React.SetStateAction<Date>>;
 	startDate: string | undefined;

@@ -1,19 +1,25 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
 import LineClamp from '../../LineClamp';
 import { Text } from '../../Text';
 import { getClasses } from '../../../lib/componentLib';
+import { injectDangerousHtml } from '../../../utils/utils';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from '../ImageTidbit.module.css';
 
-const BlogImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function BlogImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface BlogImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'teaser'> {}
+
+const BlogImageTidbit = ({
+	heading = 2,
+	className = '',
+	teaser,
 	ref,
-) {
+	...otherProps
+}: BlogImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['blog', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -22,23 +28,21 @@ const BlogImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
 			{...otherProps}
 		>
-			{data.teaser && (
+			{teaser && (
 				<LineClamp maxLine={2}>
 					<Text
 						className={styles.description}
 						variant='bodySm'
-					>
-						{data.teaser}
-					</Text>
+						{...injectDangerousHtml(teaser)}
+					/>
 				</LineClamp>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default BlogImageTidbit;

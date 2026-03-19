@@ -1,5 +1,6 @@
-import { ImageType } from '../../../components';
+import { DangerousHtml, ImageType } from '../../shared';
 import { EventType } from '../EventType';
+import { LEOAmenityDataType } from '../LEOSharedTypes';
 import { ListingType } from '../ListingType';
 import { OfferType } from '../OfferType';
 
@@ -8,7 +9,7 @@ export type LEODetailBaseType = {
 	recid: string | number;
 	media?: ImageType[];
 	address?: string;
-	description?: string;
+	description?: DangerousHtml;
 	latitude?: number;
 	longitude?: number;
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -21,6 +22,14 @@ export type LEODetailTripAdvisorType = {
 	reviewCount?: number;
 	reviewLink?: string;
 	ratingImage?: string;
+};
+
+export type LEODetailMeetingFacilityType = {
+	[key: string]: any;
+	additional?: (Omit<
+		LEOAmenityDataType,
+		'valuearray' | 'uniquename' | 'listid'
+	> & { valuearray?: LEOAmenityDataType['valuearray'] })[];
 };
 
 export type LEODetailPrimaryCategoryType = {

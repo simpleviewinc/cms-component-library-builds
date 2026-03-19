@@ -4,21 +4,39 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageBoxGrid from './ImageBoxGrid';
 import { images } from '../../utils/test-data/Widgets/image';
+import transformWidgetImageToMediaType from '../../stories/utils/transformWidgetImageToMediaType';
 
 const caption = `Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Life finds a way. They're using our own satellites against us. And the clock is ticking.`;
 const testImages = [
-	{ image: images[1], caption },
-	{ image: images[2] },
-	{ image: images[0] },
+	{
+		image: transformWidgetImageToMediaType(images[1], [16, 9]),
+		caption,
+	},
+	{ image: transformWidgetImageToMediaType(images[2], [6, 4]) },
+	{ image: transformWidgetImageToMediaType(images[0], [6, 4]) },
 ];
 const images4 = [
-	{ image: images[1], caption },
-	{ image: images[2] },
-	{ image: images[3] },
-	{ image: images[0] },
+	{
+		image: transformWidgetImageToMediaType(images[1], [16, 9]),
+		caption,
+	},
+	{ image: transformWidgetImageToMediaType(images[2], [6, 4]) },
+	{ image: transformWidgetImageToMediaType(images[3], [6, 4]) },
+	{ image: transformWidgetImageToMediaType(images[0], [6, 4]) },
 ];
-const images2 = [{ image: images[1], caption }, { image: images[2] }];
-const images1 = [{ image: images[1], caption }];
+const images2 = [
+	{
+		image: transformWidgetImageToMediaType(images[1], [6, 4]),
+		caption,
+	},
+	{ image: transformWidgetImageToMediaType(images[2], [6, 4]) },
+];
+const images1 = [
+	{
+		image: transformWidgetImageToMediaType(images[1], [3, 2]),
+		caption,
+	},
+];
 
 expect.extend(toHaveNoViolations);
 
@@ -37,7 +55,7 @@ describe('ImageBoxGrid', () => {
 		imageEls.forEach((imageEl, i) => {
 			const altTextMatchesImage =
 				imageEl?.getAttribute('alt') ===
-				testImages[i].image.alt_text;
+				testImages[i].image.altText;
 			expect(imageEl).not.toBeNull();
 			expect(altTextMatchesImage).toBeTruthy();
 		});
@@ -48,7 +66,11 @@ describe('ImageBoxGrid', () => {
 			if (captionEl) {
 				expect(el).toHaveTextContent(caption);
 			}
-			const creditEl = testImages[i]?.image?.credits;
+			const imageData = testImages[i]?.image;
+			const creditEl =
+				imageData?.type === 'image'
+					? imageData.credit
+					: undefined;
 			if (creditEl) {
 				expect(el).toHaveTextContent(creditEl);
 			}
@@ -140,14 +162,18 @@ describe('ImageBoxGrid', () => {
 			imageBoxGrid.querySelectorAll('.image-box');
 
 		imageBoxGridEls.forEach((el, i) => {
-			const creditEl = testImages[i]?.image?.credits;
+			const imageData = testImages[i]?.image;
+			const creditEl =
+				imageData?.type === 'image'
+					? imageData.credit
+					: undefined;
 			if (creditEl) {
 				expect(el).not.toHaveTextContent(creditEl);
 			}
 		});
 	});
 
-	it('renders 2 images with aspect landscape ', () => {
+	it('renders 2 images', () => {
 		render(
 			<ImageBoxGrid
 				images={images2}
@@ -158,22 +184,6 @@ describe('ImageBoxGrid', () => {
 		const imageBoxGridEls =
 			imageBoxGrid.querySelectorAll('.image-box');
 		expect(imageBoxGridEls.length).toEqual(2);
-		expect(imageBoxGrid).toHaveClass('landscape');
-	});
-
-	it('renders 2 images with aspect portrait ', () => {
-		render(
-			<ImageBoxGrid
-				images={images2}
-				preferredAspect='portrait'
-				data-testid='test-image-box-grid'
-			/>,
-		);
-		const imageBoxGrid = screen.getByTestId('test-image-box-grid');
-		const imageBoxGridEls =
-			imageBoxGrid.querySelectorAll('.image-box');
-		expect(imageBoxGridEls.length).toEqual(2);
-		expect(imageBoxGrid).toHaveClass('portrait');
 	});
 
 	it('should not have any testable a11y violations', async () => {

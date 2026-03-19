@@ -1,30 +1,28 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
 } from './CoverLayoutTemplate';
 import styles from '../Cover.module.css';
 
-const NavItemCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
-	function NavItemCover(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['cover-nav', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const NavItemCover = ({
+	heading = 2,
+	className = '',
+	ref,
+	...otherProps
+}: CoverLayoutTemplateProps) => {
+	const classes = getClasses({
+		classes: ['cover-nav', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<CoverLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-			/>
-		);
-	},
-);
-
+	return (
+		<CoverLayoutTemplate
+			ref={ref}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+		/>
+	);
+};
 export default NavItemCover;

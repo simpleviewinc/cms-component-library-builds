@@ -1,6 +1,6 @@
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 const triggerChangeEvent = (triggeredInput: {
 	id: string;
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	value: any;
 	type?: string;
 }) => {

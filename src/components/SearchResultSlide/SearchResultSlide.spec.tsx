@@ -5,7 +5,8 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import SearchResultSlide, {
 	SearchResultSlideProps,
 } from './SearchResultSlide';
-import { ImageType } from '../Image';
+import { ImageType } from '../../types/shared';
+import { dangerousHtmlToText } from '../../utils/utils';
 
 expect.extend(toHaveNoViolations);
 
@@ -13,33 +14,29 @@ const image: ImageType = {
 	id: 'image-id',
 	sources: [
 		{
-			imageUrl:
-				'https://picsum.photos/seed/search-result-slide/225/150',
+			url: 'https://picsum.photos/seed/search-result-slide/225/150',
 			width: 225,
 			height: 150,
-			imageFormat: 'jpg',
+			type: 'jpg',
 			minScreenWidth: '1000px',
 		},
 		{
-			imageUrl:
-				'https://picsum.photos/seed/search-result-slide/920/400',
+			url: 'https://picsum.photos/seed/search-result-slide/920/400',
 			width: 920,
 			height: 400,
-			imageFormat: 'jpg',
+			type: 'jpg',
 			minScreenWidth: '600px',
 		},
 		{
-			imageUrl:
-				'https://picsum.photos/seed/search-result-slide/520/356',
+			url: 'https://picsum.photos/seed/search-result-slide/520/356',
 			width: 520,
 			height: 356,
-			imageFormat: 'jpg',
+			type: 'jpg',
 			minScreenWidth: '375px',
 		},
 	],
 	defaultSource: {
-		imageUrl:
-			'https://picsum.photos/seed/search-result-slide/328/224',
+		url: 'https://picsum.photos/seed/search-result-slide/328/224',
 		width: 328,
 		height: 224,
 	},
@@ -65,11 +62,15 @@ describe('SearchResultSlide', () => {
 		render(<SearchResultSlide {...args} />);
 
 		expect(
-			screen.getByRole('link', { name: args.title }),
+			screen.getByRole('link', {
+				name: dangerousHtmlToText(args.title),
+			}),
 		).toBeVisible();
 		expect(
 			screen
-				.getByRole('link', { name: args.title })
+				.getByRole('link', {
+					name: dangerousHtmlToText(args.title),
+				})
 				.getAttribute('href'),
 		).toBe(args.link.url);
 		expect(screen.getByText(String(args.pageType))).toBeVisible();

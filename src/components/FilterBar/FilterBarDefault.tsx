@@ -1,7 +1,7 @@
-import React, { forwardRef, useState } from 'react';
+import React, { useState } from 'react';
 import { faSlidersSimple } from '@fortawesome/pro-solid-svg-icons';
 import { faTrashCan } from '@fortawesome/pro-light-svg-icons';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import type { LEOFilter } from '../LEOFilters';
 import Button from '../Button';
@@ -50,27 +50,21 @@ export type FilterBarDefaultProps = {
 	 * Will display the Book Direct variant, only if the `pageType` is also set to `listing`.
 	 */
 	useBookDirect: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const FilterBarDefault = forwardRef<
-	HTMLDivElement,
-	FilterBarDefaultProps
->(function FilterBar(
-	{
-		pageType,
-		resultCount: count,
-		selectedFilters,
-		filters,
-		onFiltersClear,
-		onFilterRemove,
-		setFilterOverlayOpen,
-		useBookDirect,
-		className = '',
-		...args
-	},
+const FilterBarDefault = ({
+	pageType,
+	resultCount: count,
+	selectedFilters,
+	filters,
+	onFiltersClear,
+	onFilterRemove,
+	setFilterOverlayOpen,
+	useBookDirect,
+	className = '',
 	ref,
-) {
+	...args
+}: FilterBarDefaultProps) => {
 	const [searchKey, setSearchKey] = useState(Math.random);
 
 	let resultCount = Math.floor(count);
@@ -262,6 +256,6 @@ const FilterBarDefault = forwardRef<
 			</div>
 		</div>
 	);
-});
+};
 
 export default FilterBarDefault;

@@ -24,13 +24,13 @@ import {
 import { WeatherAPIResponse } from '../types/weather';
 
 export const listingsCategoryMap: CategoryMap = {
-	accommodation: [1],
+	lodging: [1],
 	restaurant: [2],
 	attraction: [3],
 	tour: [4],
 };
 
-export const accommodation: DataType = {
+export const lodging: DataType = {
 	_id: 'K239854BH5',
 	recid: 11,
 	type: 'listing',

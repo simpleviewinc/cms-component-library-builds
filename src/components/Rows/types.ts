@@ -1,10 +1,5 @@
-export type RowComponentType =
-	| 'card'
-	| 'cover'
-	| 'tidbit'
-	| 'tile'
-	| 'iconTile'
-	| 'postcard'
-	| 'imageTidbit'
-	| 'iconTidbit'
-	| 'dateTidbit';
+import rowComponentMap from './rowComponentMap';
+
+export type RowComponentMap = typeof rowComponentMap;
+
+export type RowComponentKey = keyof RowComponentMap;

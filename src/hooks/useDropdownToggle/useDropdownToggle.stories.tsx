@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta } from '@storybook/react';
+import { Meta } from '@storybook/react-webpack5';
 import { faMinusCircle } from '@fortawesome/pro-regular-svg-icons';
 import { faPlusCircle } from '@fortawesome/pro-solid-svg-icons';
 import useDropdownToggle from './useDropdownToggle';
@@ -169,7 +169,7 @@ A function to toggle dropdowns.
 The state setter function for \`openDropdowns\`. This is not always needed, but it's there just in case.
 `;
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Dropdown Toggle',
 	component: Demo,
 	parameters: {
@@ -179,6 +179,4 @@ const meta: Meta = {
 			},
 		},
 	},
-};
-
-export default meta;
+} as Meta<typeof Demo>;

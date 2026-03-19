@@ -1,8 +1,8 @@
-import React, { CSSProperties, forwardRef } from 'react';
+import React, { CSSProperties } from 'react';
 import { faArrowUpFromBracket } from '@fortawesome/pro-solid-svg-icons';
 import { faEnvelope } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import usePopover, {
 	PopoverArgs,
@@ -37,8 +37,7 @@ export type ShareButtonProps = {
 	 * The title of the page to share
 	 */
 	pageTitle?: string;
-} & SVComponent &
-	React.ButtonHTMLAttributes<HTMLButtonElement>;
+} & SVComponentWithRef<'button'>;
 
 export type ShareButtonMenuItem = {
 	/**
@@ -126,122 +125,120 @@ const shareMenuItems: ShareButtonMenuItem[] = [
  * - `--share-button-disabled-text-opacity-override`: The opacity to apply to the text of the share button when disabled
  * - `--share-button-menu-background-override`: The background color to apply to the share button menu
  */
-const ShareButton = forwardRef<HTMLButtonElement, ShareButtonProps>(
-	function ShareButton(
-		{
-			className = '',
-			popoverArgs,
-			buttonIcon = {
-				def: faArrowUpFromBracket,
-			},
-			buttonText,
-			colorVariant = 'light',
-			pageUrl,
-			pageTitle,
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'share-button',
-				colorVariant,
-				buttonText ? 'with-text' : 'icon-only',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const ShareButton = ({
+	className = '',
+	popoverArgs,
+	buttonIcon = {
+		def: faArrowUpFromBracket,
+	},
+	buttonText,
+	colorVariant = 'light',
+	pageUrl,
+	pageTitle,
+	ref,
+	...otherProps
+}: ShareButtonProps) => {
+	const classes = getClasses({
+		classes: [
+			'share-button',
+			colorVariant,
+			buttonText ? 'with-text' : 'icon-only',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const ariaLabel = otherProps?.['aria-label'] || 'Share';
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
+	const ariaLabel = otherProps?.['aria-label'] || 'Share';
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
 
-		const popoverArgsActual = { ...popoverArgs };
-		if (!popoverArgsActual.placement) {
-			popoverArgsActual.placement = {
-				anchor: 'relative',
-				position: 'bottom',
-				alignment: 'center',
-			};
-		}
-
-		const [popover, trigger, PopoverStyles] = usePopover<
-			HTMLElement,
-			HTMLButtonElement
-		>(popoverArgsActual);
-
-		const buttonProps: ButtonProps = {
-			...trigger,
-			label: ariaLabel,
-			variant: 'custom',
-			size: 'small',
-			startIcon: buttonIcon,
-			className: styles['share-button-trigger'],
-			...sanitizedArgs,
+	const popoverArgsActual = { ...popoverArgs };
+	if (!popoverArgsActual.placement) {
+		popoverArgsActual.placement = {
+			anchor: 'relative',
+			position: 'bottom',
+			alignment: 'center',
 		};
+	}
 
-		return (
-			<ErrorBoundary name='ShareButton'>
-				<div className={classes}>
-					{buttonText?.length ? (
-						<Button
-							ref={ref}
-							{...buttonProps}
-						>
-							{buttonText}
-						</Button>
-					) : (
-						<Button
-							ref={ref}
-							{...buttonProps}
-						/>
-					)}
-					<PopoverStyles />
-					<div
-						{...popover}
-						aria-label='Share Menu'
+	const [popover, trigger, PopoverStyles] = usePopover<
+		HTMLElement,
+		HTMLButtonElement
+	>(popoverArgsActual);
+
+	const buttonProps: ButtonProps = {
+		...trigger,
+		label: ariaLabel,
+		variant: 'custom',
+		size: 'small',
+		startIcon: buttonIcon,
+		className: styles['share-button-trigger'],
+		...sanitizedArgs,
+	};
+
+	return (
+		<ErrorBoundary name='ShareButton'>
+			<div className={classes}>
+				{buttonText?.length ? (
+					<Button
+						ref={ref}
+						{...buttonProps}
 					>
-						<div className={styles['share-menu']}>
-							{shareMenuItems.map((item) => (
-								<SocialIcon
-									className={
-										styles['share-menu-item']
-									}
-									style={
-										{
-											'--icon-color':
-												item.iconColor ||
-												'var(--gray-600)',
-										} as CSSProperties
-									}
-									key={item.id}
-									socialName={item.icon}
-									customIcon={item.customIcon}
-									aria-label={item.label}
-									sizeVariant='md'
-									link={{
-										url: item.getUrl({
-											pageUrl: encodeURIComponent(
-												pageUrl ||
-													window.location
-														.href,
-											),
-											pageTitle:
-												encodeURIComponent(
-													pageTitle ||
-														document.title,
-												),
-										}),
-										target: '_blank',
-									}}
-								/>
-							))}
-						</div>
+						{buttonText}
+					</Button>
+				) : (
+					<Button
+						ref={ref}
+						{...buttonProps}
+					/>
+				)}
+				<PopoverStyles />
+				<div
+					{...popover}
+					aria-label='Share Menu'
+				>
+					<div className={styles['share-menu']}>
+						{shareMenuItems.map((item) => (
+							<SocialIcon
+								className={styles['share-menu-item']}
+								style={
+									{
+										'--icon-color':
+											item.iconColor ||
+											'var(--gray-600)',
+									} as CSSProperties
+								}
+								key={item.id}
+								socialName={item.icon}
+								customIcon={item.customIcon}
+								aria-label={item.label}
+								sizeVariant='md'
+								link={{
+									url: item.getUrl({
+										pageUrl: encodeURIComponent(
+											pageUrl ||
+												typeof window !==
+													'undefined'
+												? window.location.href
+												: '',
+										),
+										pageTitle: encodeURIComponent(
+											pageTitle ||
+												typeof document !==
+													'undefined'
+												? document.title
+												: '',
+										),
+									}),
+									target: '_blank',
+								}}
+							/>
+						))}
 					</div>
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default ShareButton;

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -7,14 +7,25 @@ import PriceScale from '../../PriceScale';
 import Rating from '../../Rating';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const RestaurantImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function RestaurantImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface RestaurantImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'category' | 'rating' | 'price'
+		> {}
+
+const RestaurantImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	category,
+	rating,
+	price,
 	ref,
-) {
+	...otherProps
+}: RestaurantImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['restaurant', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -23,38 +34,38 @@ const RestaurantImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{data.subcats && (
+			{category && (
 				<Text
 					className={`${styles['meta-text']} ${styles.category}`}
 					variant='textSm'
 					weight='medium'
 				>
-					{data.subcats[0].title}
+					{category.title}
 				</Text>
 			)}
-			{data.price && (
+			{price && (
 				<PriceScale
 					className={styles['price-scale']}
 					variant='textSm'
 					weight='medium'
-					level={data.price.value}
+					level={price}
 				/>
 			)}
-			{data.rating && (
+			{rating && (
 				<Rating
 					className={styles.rating}
-					rating={data.rating.rating}
-					ratingLink={data.rating.link}
-					tripAdvisorRatingImageUrl={data.rating.image}
+					rating={rating.rating}
+					ratingLink={rating.link}
+					tripAdvisorRatingImageUrl={rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default RestaurantImageTidbit;

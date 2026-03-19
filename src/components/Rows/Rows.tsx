@@ -1,49 +1,39 @@
 import React, {
-	forwardRef,
 	Suspense,
 	useEffect,
 	useState,
 	useId,
+	ComponentProps,
 } from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent, HeadingType } from '../../types/shared';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { DataType } from '../../types/data-types';
-import loadRowComponent from './RowDynamicImports';
 import { LinkProps } from '../Link';
-import { CardProps } from '../Card';
-import { CoverProps } from '../Cover';
-import { TidbitProps } from '../Tidbit';
-import { IconTidbitProps } from '../IconTidbit';
-import { TileProps } from '../Tile';
-import { DateTidbitProps } from '../DateTidbit';
-import type { RowComponentType } from './types';
-import { IconTileProps } from '../IconTile';
-import { PostcardProps } from '../Postcard';
-import { ImageTidbitProps } from '../ImageTidbit';
-import loadStyles from './RowDynamicModulesImport';
 import { IconProps } from '../Icon';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
+import rowComponentMap from './rowComponentMap';
+import { RowComponentKey, RowComponentMap } from './types';
+import loadStyles from './RowDynamicModulesImport';
 import styles from './Rows.module.css';
 
-export enum MaxSlideCount {
-	'card' = 5,
-	'cover' = 4,
-	'tidbit' = 4,
-	'tile' = 7,
-	'iconTile' = 7,
-	'postcard' = 3,
-	'imageTidbit' = 3,
-	'iconTidbit' = 3,
-	'dateTidbit' = 3,
-}
-type Optional<T, K extends keyof T> = Pick<Partial<T>, K> & Omit<T, K>;
-export type RowsProps = {
+export const maxSlideCount: Record<RowComponentKey, number> = {
+	card: 5,
+	cover: 4,
+	tidbit: 4,
+	tile: 7,
+	iconTile: 7,
+	postcard: 3,
+	imageTidbit: 3,
+	iconTidbit: 3,
+	dateTidbit: 3,
+};
+
+export type RowsProps<T extends RowComponentKey = RowComponentKey> = {
 	/**
 	 * The data array to render
 	 */
-	dataArray: DataType[];
+	dataArray: ComponentProps<RowComponentMap[T]>[];
 	/**
 	 * The title for the heading area
 	 */
@@ -67,22 +57,12 @@ export type RowsProps = {
 	/**
 	 * The type of component to render
 	 */
-	componentType: RowComponentType;
+	componentType: T;
 	/**
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	Omit<Optional<CardProps, 'data'>, 'photoCredit'> &
-	Optional<CoverProps, 'data'> &
-	Optional<TidbitProps, 'data'> &
-	Optional<TileProps, 'data'> &
-	Optional<IconTileProps, 'data'> &
-	Optional<PostcardProps, 'data'> &
-	Optional<IconTidbitProps, 'data'> &
-	Optional<ImageTidbitProps, 'data'> &
-	Optional<DateTidbitProps, 'data'> &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * Takes an array of data and renders it as a row of components
@@ -92,25 +72,22 @@ export type RowsProps = {
  * Each `componentType` has a maximum supported number of slides, if more
  * slides than that are provided, they will be truncated.
  */
-const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
-	{
-		className = '',
-		rowTitle,
-		rowHeading = 2,
-		rowLink,
-		rowLinkEndIcon = {
-			def: faChevronRight,
-			iconSize: 'sm',
-		},
-		rowButtonName: buttonLabel = 'View All',
-		dataArray,
-		componentType,
-		listingsCategoryMap,
-		fullwidth,
-		...args
+const Rows = ({
+	className = '',
+	rowTitle,
+	rowHeading = 2,
+	rowLink,
+	rowLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
 	},
+	rowButtonName: buttonLabel = 'View All',
+	dataArray,
+	componentType,
+	fullwidth,
 	ref,
-) {
+	...args
+}: RowsProps) => {
 	const ID = useId();
 	const [additionalStyles, setAdditionalStyles] = useState<{
 		[key: string]: string;
@@ -128,10 +105,13 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 
 	const filteredData = dataArray.slice(
 		0,
-		MaxSlideCount[componentType as keyof typeof MaxSlideCount],
+		maxSlideCount[componentType],
 	);
 
-	const Component = loadRowComponent(componentType);
+	const Component = rowComponentMap[
+		componentType
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	] as React.ComponentType<any>;
 
 	if (
 		!Component ||
@@ -193,30 +173,27 @@ const Rows = forwardRef<HTMLDivElement, RowsProps>(function Rows(
 					buttonName={buttonLabel}
 					separator={componentType === 'tidbit'}
 				/>
-				<Suspense fallback={<div />}>
-					<div className={rowWrapperClasses.join(' ')}>
-						{filteredData.map((datum: DataType) => (
+				<div className={rowWrapperClasses.join(' ')}>
+					<Suspense fallback={<div />}>
+						{filteredData.map((datum, index) => (
 							<div
 								className={styles['container-root']}
-								key={`${ID}-${datum.type}-${datum.recid}`}
+								key={`${ID}-${
+									'id' in datum ? datum.id : index
+								}`}
 							>
-								<Component
-									className={
-										styles['component-container']
-									}
-									listingsCategoryMap={
-										listingsCategoryMap
-									}
-									data={datum}
-									{...args}
-								/>
+								{React.createElement(Component, {
+									className:
+										styles['component-container'],
+									...datum,
+								})}
 							</div>
 						))}
-					</div>
-				</Suspense>
+					</Suspense>
+				</div>
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Rows;

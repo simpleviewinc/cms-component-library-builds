@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faArrowRight,
 	faCactus,
@@ -25,6 +25,7 @@ import { FavoritesData } from '../FavoriteButton';
 import NavigationCallout from '../NavigationCallout';
 import Icon from '../Icon';
 import { Text } from '../Text';
+import { createMediaFromAsset } from '../../stories/utils/createMediaFromAsset';
 
 export default {
 	title: 'Widgets/ Announcements',
@@ -33,6 +34,15 @@ export default {
 		layout: 'fullwidth',
 	},
 } as Meta<typeof Announcements>;
+
+const announcementSlide = {
+	id: String(slide.recid),
+	title: slide.title,
+	description: slide.description,
+	link: slide.link,
+	asset: createMediaFromAsset(slide.asset),
+	ctaLabel: slide.ctaLabel,
+};
 
 const Template: StoryFn<typeof Announcements> = (
 	args: AnnouncementsProps,
@@ -59,11 +69,9 @@ const Template: StoryFn<typeof Announcements> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	slide: {
-		...slide,
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum quis quod voluptatibus totam, iure amet quo adipisci dolorum veritatis vel deleniti officia ullam.',
-	},
+	...announcementSlide,
+	description:
+		'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum quis quod voluptatibus totam, iure amet quo adipisci dolorum veritatis vel deleniti officia ullam.',
 };
 
 const CTAChildren = () => {
@@ -170,24 +178,20 @@ const MenuCallouts = () => {
 					id: 'image-id',
 					sources: [
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 							minScreenWidth: '400px',
 						},
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 							minScreenWidth: '600px',
 						},
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 							minScreenWidth: '900px',
 						},
 					],
 					defaultSource: {
-						imageUrl:
-							'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+						url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					},
 				}}
 				buttonLabel='Button label'
@@ -208,24 +212,20 @@ const MenuCallouts = () => {
 					id: 'image-id',
 					sources: [
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_400,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 							minScreenWidth: '400px',
 						},
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_600,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 							minScreenWidth: '600px',
 						},
 						{
-							imageUrl:
-								'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+							url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 							minScreenWidth: '900px',
 						},
 					],
 					defaultSource: {
-						imageUrl:
-							'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
+						url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_550,q_65,w_938,x_3096,y_2146/v1/crm/demo/unnamed_82D106F1-5056-A36A-098DEBAD3FCE4495-82cf049f5056a36_82d2c2cb-5056-a36a-09d3f91e1d72d2c3',
 					},
 				}}
 				buttonLabel='Button label'
@@ -328,13 +328,11 @@ const ComboNavTemplate: StoryFn<typeof Announcements> = (
 
 export const ComboNav = ComboNavTemplate.bind({});
 ComboNav.args = {
-	slide: {
-		...slide,
-		color: 'var(--brand-900)',
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum quis quod voluptatibus totam, iure amet quo adipisci dolorum veritatis vel deleniti officia ullam.',
-	},
-	readMoreButtonProps: {
+	...announcementSlide,
+	slideColor: 'var(--brand-900)',
+	description:
+		'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum quis quod voluptatibus totam, iure amet quo adipisci dolorum veritatis vel deleniti officia ullam.',
+	ctaButtonProps: {
 		variant: 'secondaryWhite',
 		label: (
 			<span>

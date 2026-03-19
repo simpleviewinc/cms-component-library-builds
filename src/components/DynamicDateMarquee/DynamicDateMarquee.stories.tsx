@@ -1,9 +1,10 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import DynamicDateMarquee, {
 	DynamicDateMarqueeProps,
 } from './DynamicDateMarquee';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
 import * as testData from '../../utils/test-data';
 
 export default {
@@ -40,16 +41,57 @@ Default.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		testData.event,
-		{ ...testData.event, recid: 101 },
-		{ ...testData.event, recid: 102 },
-		{ ...testData.event, recid: 103 },
-		{ ...testData.event, recid: 104 },
-		{ ...testData.event, recid: 105 },
-		{ ...testData.slide, recid: 106 },
+	featureSlide: createCoverArgs(testData.event),
+	slides: [
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '101',
+		},
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '102',
+		},
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '103',
+		},
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '104',
+		},
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '105',
+		},
+		{
+			title: testData.event.title,
+			link: testData.event.link,
+			date: testData.event.nextDate,
+			venue: testData.event.venue,
+			category: testData.event.cat,
+			id: '106',
+		},
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Default.parameters = {

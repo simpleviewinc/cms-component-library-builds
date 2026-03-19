@@ -1,13 +1,13 @@
-import React, { AnchorHTMLAttributes, forwardRef } from 'react';
+import React from 'react';
 
-import type { SVComponentWithChildren } from '../../types/shared';
+import type { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from '../Button/Button.module.css';
 import {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
 } from '../../types/link-button';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from '../Button/Button.module.css';
 
 // TODO: Add support for tracking events
 
@@ -39,11 +39,7 @@ export type LinkProps = {
 	 * The target attribute specifies where to open the linked document, overriding the `target` key in the `to` object.
 	 */
 	target?: '_self' | '_blank' | '_parent' | '_top';
-} & Omit<
-	Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href'>,
-	'target'
-> &
-	SVComponentWithChildren;
+} & Omit<SVComponentWithChildrenAndRef<'a'>, 'href' | 'target'>;
 
 /**
  * The Link component is used to trigger an action or event where the primary intention is navigation.
@@ -52,22 +48,20 @@ export type LinkProps = {
  * as a prop on the Link component itself. If both are specified, the `to` object is ignored.
  * This way, you can override the target without modifing the `to` object.
  */
-const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
-	{
-		children,
-		to,
-		size = 'medium',
-		variant = 'link',
-		className = '',
-		/* eslint-disable @typescript-eslint/no-unused-vars */
-		// @ts-expect-error not in type, desctructed to avoid passing to <a>
-		href,
-		/* eslint-enable @typescript-eslint/no-unused-vars */
-		target,
-		...props
-	},
+const Link = ({
+	children,
+	to,
+	size = 'medium',
+	variant = 'link',
+	className = '',
+	/* eslint-disable @typescript-eslint/no-unused-vars */
+	// @ts-expect-error not in type, desctructed to avoid passing to <a>
+	href,
+	/* eslint-enable @typescript-eslint/no-unused-vars */
+	target,
 	ref,
-) {
+	...props
+}: LinkProps) => {
 	const variantClass = LinkButtonStyleVariants[variant];
 	const sizeClass = LinkButtonSizes[size];
 	const isButton = [
@@ -105,6 +99,6 @@ const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 			</a>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Link;

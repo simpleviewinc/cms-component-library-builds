@@ -1,14 +1,10 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Image from '../Image';
-import type WidgetImageType from '../../types/Widgets/ImageType';
+import type { MediaType } from '../../types/shared';
 import Icon, { type IconProps } from '../Icon';
-import {
-	useCloudinaryAsset,
-	type GenerateSourcesProps,
-} from '../../hooks';
 import { WrapLink, type LinkAsset } from '../Link';
 import styles from './Avatar.module.css';
 
@@ -40,52 +36,42 @@ export type AvatarProps = {
 	/**
 	 * An image or icon to be displayed.
 	 */
-	avatarAsset?: WidgetImageType | IconProps | React.ReactNode;
+	avatarAsset?: MediaType | IconProps | React.ReactNode;
 	/**
 	 * The default image or icon to display if no `avatarImage` is provided.
 	 */
-	avatarDefaultAsset: WidgetImageType | IconProps | React.ReactNode;
+	avatarDefaultAsset: MediaType | IconProps | React.ReactNode;
 	/**
-	 * The size of the avatar.
+	 * The size of the avatar container. If using a MediaType with image sources,
+	 * ensure the image was generated with matching dimensions for optimal display.
 	 */
 	avatarSize?: AvatarSizeOption;
 	/**
-	 * If `avatarSize` is set to 'custom', sets the custom size of the icon as a number in 'rem' units
+	 * If `avatarSize` is set to 'custom', sets the custom size of the avatar container
+	 * as a number in 'rem' units. If using a MediaType with image sources, ensure the
+	 * image was generated with matching dimensions for optimal display.
 	 */
 	customSize?: number;
-	/**
-	 * Image sources to override the default.
-	 */
-	imageSourceArgs?: GenerateSourcesProps;
-	/**
-	 * Aspect ratio of the avatar image
-	 */
-	avatarAspect?: [number, number];
 	/**
 	 * A link for the avatar.
 	 */
 	avatarLink?: LinkAsset;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * An avatar that displays an image or icon.
  */
-const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
-	{
-		avatarAsset,
-		avatarDefaultAsset,
-		avatarAspect = [1, 1],
-		imageSourceArgs,
-		avatarSize = 'md',
-		customSize,
-		avatarLink,
-		style,
-		className = '',
-		...otherProps
-	},
+const Avatar = ({
+	avatarAsset,
+	avatarDefaultAsset,
+	avatarSize = 'md',
+	customSize,
+	avatarLink,
+	style,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: AvatarProps) => {
 	const ariaLabel = otherProps?.['aria-label'];
 	const sanitizedArgs = { ...otherProps };
 	delete sanitizedArgs['aria-label'];
@@ -93,7 +79,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	const asset = avatarAsset || avatarDefaultAsset;
 
 	const isImageType = (): boolean | undefined => {
-		return (asset as WidgetImageType).resource_raw !== undefined;
+		return (asset as MediaType).defaultSource !== undefined;
 	};
 	const isIconProps = (): boolean | undefined => {
 		return (asset as IconProps).def !== undefined;
@@ -116,7 +102,7 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 	const avatarIconAsset =
 		isIconProps() === true ? (asset as IconProps) : undefined;
 	const avatarImageAsset =
-		isImageType() === true ? (asset as WidgetImageType) : undefined;
+		isImageType() === true ? (asset as MediaType) : undefined;
 	const avatarSvgAsset =
 		isSvgType() === true ? (asset as React.ReactNode) : undefined;
 
@@ -134,34 +120,6 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 		...style,
 	} as React.CSSProperties;
 
-	// Image handling
-	let avatarDefaultSource;
-	let avatarSources;
-	let generateSourcesArgs: GenerateSourcesProps | undefined =
-		imageSourceArgs;
-
-	generateSourcesArgs = avatarImageAsset && {
-		asset:
-			avatarImageAsset.resource_raw.public_id ||
-			avatarImageAsset.resource_raw.secure_url ||
-			'',
-		defaultSize: {
-			width: avatarWidth * 16,
-			aspect: avatarAspect[0] / avatarAspect[1],
-		},
-		defaultFormat: avatarImageAsset.resource_raw.format || 'jpg',
-		gravity: avatarImageAsset.focal_point,
-	};
-
-	const { generateSources } = useCloudinaryAsset();
-	if (generateSourcesArgs) {
-		const { defaultSource, sources } = generateSources(
-			generateSourcesArgs,
-		);
-		avatarDefaultSource = defaultSource;
-		avatarSources = sources;
-	}
-
 	return (
 		<ErrorBoundary name='Avatar'>
 			<div
@@ -175,12 +133,14 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 					className={styles['avatar-wrapper']}
 					aria-label={ariaLabel}
 				>
-					{avatarImageAsset && avatarDefaultSource && (
+					{avatarImageAsset && (
 						<Image
-							sources={avatarSources}
-							defaultSource={avatarDefaultSource}
-							altText={avatarImageAsset.alt_text}
-							id={avatarImageAsset._id}
+							sources={avatarImageAsset.sources}
+							defaultSource={
+								avatarImageAsset.defaultSource
+							}
+							altText={avatarImageAsset.altText}
+							id={avatarImageAsset.id}
 						/>
 					)}
 					{avatarIconAsset && (
@@ -200,6 +160,5 @@ const Avatar = forwardRef<HTMLDivElement, AvatarProps>(function Avatar(
 			</div>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default Avatar;

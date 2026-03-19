@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import AlternatingBanner, {
 	AlternatingBannerProps,
 } from './AlternatingBanner';
@@ -10,13 +10,14 @@ import trailCollectionTestData from '../../utils/test-data/collections/TrailColl
 import blogCollectionTestData from '../../utils/test-data/collections/BlogCollectionTestData';
 import { mediaGalleryAlbumCollectionTestData } from '../../utils/test-data/collections/MediaGalleryCollectionTestData';
 import { LinkProps } from '../Link';
+import { transformCollectionsToBanner } from '../Banner/Banner.stories';
 
 export default {
 	title: 'Widgets/Alternating Banner',
 	component: AlternatingBanner,
 } as Meta<typeof AlternatingBanner>;
 
-const link: LinkProps = {
+const headerLink: LinkProps = {
 	to: {
 		url: 'https://www.simpleviewinc.com',
 		target: '_blank',
@@ -40,30 +41,34 @@ Default.parameters = {
 Default.args = {
 	data: [
 		{
-			data: lodgingCollectionTestData[0],
+			...transformCollectionsToBanner(
+				lodgingCollectionTestData[0],
+			),
 			buttonText: 'CTA Lodging Button',
 		},
 		{
-			data: eventCollectionTestData[0],
+			...transformCollectionsToBanner(eventCollectionTestData[0]),
 			buttonText: 'CTA Event Button',
 		},
 		{
-			data: trailCollectionTestData[0],
+			...transformCollectionsToBanner(trailCollectionTestData[0]),
 			buttonText: 'CTA Trail Button',
 		},
 		{
-			data: mediaGalleryAlbumCollectionTestData[0],
+			...transformCollectionsToBanner(
+				mediaGalleryAlbumCollectionTestData[0],
+			),
 			buttonText: 'CTA Media Button',
 		},
 		{
-			data: blogCollectionTestData[0],
+			...transformCollectionsToBanner(blogCollectionTestData[0]),
 			buttonText: 'CTA Blog Button',
 		},
 		{
-			data: tourCollectionTestData[0],
+			...transformCollectionsToBanner(tourCollectionTestData[0]),
 		},
 	],
 	title: 'Alternating Banner',
-	link,
-	heading: 2,
+	headerLink,
+	headerHeading: 2,
 };

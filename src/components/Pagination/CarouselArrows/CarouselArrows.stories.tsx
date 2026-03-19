@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React, { useEffect, useState } from 'react';
 
 import CarouselArrows from './CarouselArrows';

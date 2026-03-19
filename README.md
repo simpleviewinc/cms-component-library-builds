@@ -1,6 +1,6 @@
 # CMS Component Library
 
-[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/?path=/docs/introduction--docs)
+[Simpleview CMS Component Library](https://simpleviewinc.github.io/cms-component-library/master/?path=/docs/introduction--docs)
 
 ## Table of Contents
 [Quickstart](#quick-start) - A guide to setting up the repo  
@@ -217,7 +217,7 @@ describe('Link Component', () => {
 ### Storybook Documentation
 We use Storybook to document our components. Storybook [auto-generates](https://storybook.js.org/docs/writing-docs/autodocs) documentation from comments in the component code, so it's crucial to add clear and contextual comments directly in the component files, not in the story files. 
 
-[An example of the Docs page for the Link component](https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs)
+[An example of the Docs page for the Link component](https://simpleviewinc.github.io/cms-component-library/master/?path=/docs/ui-controls-link--docs)
 
 Here is an example showing the comments for the Link component's props that are automatically converted to Storybook Docs:
 ``` js
@@ -234,7 +234,7 @@ export type LinkProps = {
 ```
 
 In the above code example, the `LinkProps` will automatically render like this:
-![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/?path=/docs/ui-controls-link--docs'](./src/stories/assets/sb-autodocs-example.png)  
+![Storybook Link Props from 'https://simpleviewinc.github.io/cms-component-library/master/?path=/docs/ui-controls-link--docs'](./src/stories/assets/sb-autodocs-example.png)  
 
 > NOTE: In the above code example the comment `/** **/` that is directly above the prop is used in Storybook as documentation for that prop. Storybook will be able to auto-detect the type and default (most of the time).
 

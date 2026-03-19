@@ -1,127 +1,396 @@
 :where(.map-pin-slide) {
-	position: relative;
-	width: 100%;
-	max-width: 342px;
-	min-height: 75px;
-	display: flex;
-	flex-direction: row-reverse;
-	inline-size: 100%;
-	border: 1px solid var(--gray-300);
-	background-color: var(--base-white);
-	cursor: pointer;
-	border-radius: var(--radius-xl);
-	overflow: clip;
-	box-shadow: var(--shadow-lg);
-	box-sizing: border-box;
+	/* Define all overridable variables at root for easy access */
+	--map-pin-slide-position: var(
+		--map-pin-slide-position-override,
+		relative
+	);
+	--map-pin-slide-width: var(--map-pin-slide-width-override, 100%);
+	--map-pin-slide-max-width: var(
+		--map-pin-slide-max-width-override,
+		342px
+	);
+	--map-pin-slide-min-height: var(
+		--map-pin-slide-min-height-override,
+		75px
+	);
+	--map-pin-slide-display: var(
+		--map-pin-slide-display-override,
+		flex
+	);
+	--map-pin-slide-flex-direction: var(
+		--map-pin-slide-flex-direction-override,
+		row-reverse
+	);
+	--map-pin-slide-inline-size: var(
+		--map-pin-slide-inline-size-override,
+		100%
+	);
+	--map-pin-slide-border: var(
+		--map-pin-slide-border-override,
+		1px solid var(--gray-300)
+	);
+	--map-pin-slide-background-color: var(
+		--map-pin-slide-background-color-override,
+		var(--base-white)
+	);
+	--map-pin-slide-cursor: var(
+		--map-pin-slide-cursor-override,
+		pointer
+	);
+	--map-pin-slide-border-radius: var(
+		--map-pin-slide-border-radius-override,
+		var(--radius-xl)
+	);
+	--map-pin-slide-overflow: var(
+		--map-pin-slide-overflow-override,
+		clip
+	);
+	--map-pin-slide-box-shadow: var(
+		--map-pin-slide-box-shadow-override,
+		var(--shadow-lg)
+	);
+	--map-pin-slide-box-sizing: var(
+		--map-pin-slide-box-sizing-override,
+		border-box
+	);
+	--map-pin-slide-img-cont-slide-media-border-radius: var(
+		--map-pin-slide-img-cont-slide-media-border-radius-override,
+		0
+	);
+	--map-pin-slide-img-cont-slide-media-overflow: var(
+		--map-pin-slide-img-cont-slide-media-overflow-override,
+		hidden
+	);
+	--map-pin-slide-img-cont-width: var(
+		--map-pin-slide-img-cont-width-override,
+		135px
+	);
+	--map-pin-slide-img-cont-flex-shrink: var(
+		--map-pin-slide-img-cont-flex-shrink-override,
+		0
+	);
+	--map-pin-slide-details-display: var(
+		--map-pin-slide-details-display-override,
+		flex
+	);
+	--map-pin-slide-details-flex-grow: var(
+		--map-pin-slide-details-flex-grow-override,
+		1
+	);
+	--map-pin-slide-details-flex-direction: var(
+		--map-pin-slide-details-flex-direction-override,
+		column
+	);
+	--map-pin-slide-details-justify-content: var(
+		--map-pin-slide-details-justify-content-override,
+		center
+	);
+	--map-pin-slide-details-gap: var(
+		--map-pin-slide-details-gap-override,
+		2px
+	);
+	--map-pin-slide-details-z-index: var(
+		--map-pin-slide-details-z-index-override,
+		var(--layer-2)
+	);
+	--map-pin-slide-details-padding: var(
+		--map-pin-slide-details-padding-override,
+		var(--space-4)
+	);
+	--map-pin-slide-title-position: var(
+		--map-pin-slide-title-position-override,
+		relative
+	);
+	--map-pin-slide-title-z-index: var(
+		--map-pin-slide-title-z-index-override,
+		var(--layer-4)
+	);
+	--map-pin-slide-title-color: var(
+		--map-pin-slide-title-color-override,
+		var(--gray-950)
+	);
+	--map-pin-slide-title-font-size: var(
+		--map-pin-slide-title-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--map-pin-slide-title-line-height: var(
+		--map-pin-slide-title-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--map-pin-slide-title-letter-spacing: var(
+		--map-pin-slide-title-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--map-pin-slide-title-font-weight: var(
+		--map-pin-slide-title-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--map-pin-slide-wrap-link-before-position: var(
+		--map-pin-slide-wrap-link-before-position-override,
+		absolute
+	);
+	--map-pin-slide-wrap-link-before-inset: var(
+		--map-pin-slide-wrap-link-before-inset-override,
+		0
+	);
+	--map-pin-slide-wrap-link-before-z-index: var(
+		--map-pin-slide-wrap-link-before-z-index-override,
+		var(--layer-3)
+	);
+	--map-pin-slide-wrap-link-before-content: var(
+		--map-pin-slide-wrap-link-before-content-override,
+		''
+	);
+	--map-pin-slide-wrap-link-before-pointer-events: var(
+		--map-pin-slide-wrap-link-before-pointer-events-override,
+		all
+	);
+	--map-pin-slide-meta-text-color: var(
+		--map-pin-slide-meta-text-color-override,
+		var(--gray-600)
+	);
+	--map-pin-slide-meta-text-font-size: var(
+		--map-pin-slide-meta-text-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--map-pin-slide-meta-text-line-height: var(
+		--map-pin-slide-meta-text-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--map-pin-slide-meta-text-letter-spacing: var(
+		--map-pin-slide-meta-text-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--map-pin-slide-meta-text-font-weight: var(
+		--map-pin-slide-meta-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--map-pin-slide-booking-meta-text-booking-display: var(
+		--map-pin-slide-booking-meta-text-booking-display-override,
+		block
+	);
+	--map-pin-slide-booking-meta-text-booking-color: var(
+		--map-pin-slide-booking-meta-text-booking-color-override,
+		var(--gray-600)
+	);
+	--map-pin-slide-booking-meta-text-booking-font-size: var(
+		--map-pin-slide-booking-meta-text-booking-font-size-override,
+		var(--font-size-text-tiny)
+	);
+	--map-pin-slide-booking-meta-text-booking-line-height: var(
+		--map-pin-slide-booking-meta-text-booking-line-height-override,
+		var(--font-lineheight-text-tiny)
+	);
+	--map-pin-slide-booking-meta-text-booking-letter-spacing: var(
+		--map-pin-slide-booking-meta-text-booking-letter-spacing-override,
+		var(--font-letterspacing-text-tiny)
+	);
+	--map-pin-slide-booking-meta-text-booking-font-weight: var(
+		--map-pin-slide-booking-meta-text-booking-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--map-pin-slide-booking-average-price-color: var(
+		--map-pin-slide-booking-average-price-color-override,
+		var(--gray-950)
+	);
+	--map-pin-slide-booking-average-price-font-size: var(
+		--map-pin-slide-booking-average-price-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--map-pin-slide-booking-average-price-line-height: var(
+		--map-pin-slide-booking-average-price-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--map-pin-slide-booking-average-price-letter-spacing: var(
+		--map-pin-slide-booking-average-price-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--map-pin-slide-booking-average-price-font-weight: var(
+		--map-pin-slide-booking-average-price-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--map-pin-slide-booking-meta-text-display: var(
+		--map-pin-slide-booking-meta-text-display-override,
+		none
+	);
+	--map-pin-slide-rating-display: var(
+		--map-pin-slide-rating-display-override,
+		inline-flex
+	);
+	--map-pin-slide-rating-z-index: var(
+		--map-pin-slide-rating-z-index-override,
+		var(--layer-3)
+	);
+	--map-pin-slide-hover-text-decoration: var(
+		--map-pin-slide-hover-text-decoration-override,
+		underline
+	);
+	--map-pin-slide-hover-nested-text-decoration: var(
+		--map-pin-slide-hover-nested-text-decoration-override,
+		none
+	);
+	--map-pin-slide-max-width-medium: var(
+		--map-pin-slide-max-width-medium-override,
+		300px
+	);
+	--map-pin-slide-img-cont-width-medium: var(
+		--map-pin-slide-img-cont-width-medium-override,
+		75px
+	);
+	--map-pin-slide-booking-meta-text-display-medium: var(
+		--map-pin-slide-booking-meta-text-display-medium-override,
+		block
+	);
+	--map-pin-slide-booking-meta-text-booking-display-medium: var(
+		--map-pin-slide-booking-meta-text-booking-display-medium-override,
+		none
+	);
+	--map-pin-slide-rating-display-medium: var(
+		--map-pin-slide-rating-display-medium-override,
+		none
+	);
+	--map-pin-slide-details-padding-medium: var(
+		--map-pin-slide-details-padding-medium-override,
+		var(--space-2) var(--space-4)
+	);
+
+	position: var(--map-pin-slide-position);
+	width: var(--map-pin-slide-width);
+	max-width: var(--map-pin-slide-max-width);
+	min-height: var(--map-pin-slide-min-height);
+	display: var(--map-pin-slide-display);
+	flex-direction: var(--map-pin-slide-flex-direction);
+	inline-size: var(--map-pin-slide-inline-size);
+	border: var(--map-pin-slide-border);
+	background-color: var(--map-pin-slide-background-color);
+	cursor: var(--map-pin-slide-cursor);
+	border-radius: var(--map-pin-slide-border-radius);
+	overflow: var(--map-pin-slide-overflow);
+	box-shadow: var(--map-pin-slide-box-shadow);
+	box-sizing: var(--map-pin-slide-box-sizing);
 }
 
 :where(.map-pin-slide :global(.img-cont)) {
-	--slide-media-border-radius-override: 0;
-	--slide-media-overflow-override: hidden;
-	width: 135px;
-	flex-shrink: 0;
+	--slide-media-border-radius-override: var(
+		--map-pin-slide-img-cont-slide-media-border-radius
+	);
+	--slide-media-overflow-override: var(
+		--map-pin-slide-img-cont-slide-media-overflow
+	);
+	width: var(--map-pin-slide-img-cont-width);
+	flex-shrink: var(--map-pin-slide-img-cont-flex-shrink);
 }
 
 :where(.map-pin-slide .details) {
-	display: flex;
-	flex-grow: 1;
-	flex-direction: column;
-	justify-content: center;
-	gap: 2px;
-	z-index: var(--layer-2);
-	padding: var(--space-4);
+	display: var(--map-pin-slide-details-display);
+	flex-grow: var(--map-pin-slide-details-flex-grow);
+	flex-direction: var(--map-pin-slide-details-flex-direction);
+	justify-content: var(--map-pin-slide-details-justify-content);
+	gap: var(--map-pin-slide-details-gap);
+	z-index: var(--map-pin-slide-details-z-index);
+	padding: var(--map-pin-slide-details-padding);
 }
 
 :where(.map-pin-slide .details .map-pin-slide-title) {
-	position: relative;
-	z-index: var(--layer-4);
-	color: var(--gray-950);
-	font-size: var(--font-size-text-sm);
-	line-height: var(--font-lineheight-text-sm);
-	letter-spacing: var(--font-letterspacing-text-sm);
-	font-weight: var(--font-weight-semibold);
+	position: var(--map-pin-slide-title-position);
+	z-index: var(--map-pin-slide-title-z-index);
+	color: var(--map-pin-slide-title-color);
+	font-size: var(--map-pin-slide-title-font-size);
+	line-height: var(--map-pin-slide-title-line-height);
+	letter-spacing: var(--map-pin-slide-title-letter-spacing);
+	font-weight: var(--map-pin-slide-title-font-weight);
 }
 
 :where(.map-pin-slide .details .wrap-link)::before {
-	position: absolute;
-	inset: 0;
-	z-index: var(--layer-3);
-	content: '';
-	pointer-events: all;
+	position: var(--map-pin-slide-wrap-link-before-position);
+	inset: var(--map-pin-slide-wrap-link-before-inset);
+	z-index: var(--map-pin-slide-wrap-link-before-z-index);
+	content: var(--map-pin-slide-wrap-link-before-content);
+	pointer-events: var(
+		--map-pin-slide-wrap-link-before-pointer-events
+	);
 }
 
 :where(.map-pin-slide .details .meta-text) {
-	color: var(--gray-600);
-	font-size: var(--font-size-text-xs);
-	line-height: var(--font-lineheight-text-xs);
-	letter-spacing: var(--font-letterspacing-text-xs);
-	font-weight: var(--font-weight-medium);
+	color: var(--map-pin-slide-meta-text-color);
+	font-size: var(--map-pin-slide-meta-text-font-size);
+	line-height: var(--map-pin-slide-meta-text-line-height);
+	letter-spacing: var(--map-pin-slide-meta-text-letter-spacing);
+	font-weight: var(--map-pin-slide-meta-text-font-weight);
 }
 
 :where(.map-pin-slide.booking .details .meta-text-booking) {
-	display: block;
-	color: var(--gray-600);
-	font-size: var(--font-size-text-tiny);
-	line-height: var(--font-lineheight-text-tiny);
-	letter-spacing: var(--font-letterspacing-text-tiny);
-	font-weight: var(--font-weight-medium);
+	display: var(--map-pin-slide-booking-meta-text-booking-display);
+	color: var(--map-pin-slide-booking-meta-text-booking-color);
+	font-size: var(--map-pin-slide-booking-meta-text-booking-font-size);
+	line-height: var(
+		--map-pin-slide-booking-meta-text-booking-line-height
+	);
+	letter-spacing: var(
+		--map-pin-slide-booking-meta-text-booking-letter-spacing
+	);
+	font-weight: var(
+		--map-pin-slide-booking-meta-text-booking-font-weight
+	);
 }
 
-:where(
-		.map-pin-slide.booking
-			.details
-			.meta-text-booking
-			.average-price
-	) {
-	color: var(--gray-950);
-	font-size: var(--font-size-text-xs);
-	line-height: var(--font-lineheight-text-xs);
-	letter-spacing: var(--font-letterspacing-text-xs);
-	font-weight: var(--font-weight-semibold);
+:where(.map-pin-slide.booking
+		.details
+		.meta-text-booking
+		.average-price) {
+	color: var(--map-pin-slide-booking-average-price-color);
+	font-size: var(--map-pin-slide-booking-average-price-font-size);
+	line-height: var(--map-pin-slide-booking-average-price-line-height);
+	letter-spacing: var(
+		--map-pin-slide-booking-average-price-letter-spacing
+	);
+	font-weight: var(--map-pin-slide-booking-average-price-font-weight);
 }
 
 :where(.map-pin-slide.booking .details .meta-text) {
-	display: none;
+	display: var(--map-pin-slide-booking-meta-text-display);
 }
 
 :where(.map-pin-slide .details .rating) {
-	display: inline-flex;
-	z-index: var(--layer-3);
+	display: var(--map-pin-slide-rating-display);
+	z-index: var(--map-pin-slide-rating-z-index);
 }
 
 @media (hover: hover) {
 	:where(.map-pin-slide:hover a.wrap-link),
 	:where(.map-pin-slide .details a:hover) {
-		text-decoration: underline;
+		text-decoration: var(--map-pin-slide-hover-text-decoration);
 	}
 
-	:where(
-			.map-pin-slide:hover:has(.details a:hover:not(.wrap-link))
-				a.wrap-link
-		) {
-		text-decoration: none;
+	:where(.map-pin-slide:hover:has(.details a:hover:not(.wrap-link))
+			a.wrap-link) {
+		text-decoration: var(
+			--map-pin-slide-hover-nested-text-decoration
+		);
 	}
 }
 
 @media (min-width: 37.5em) {
 	:where(.map-pin-slide) {
-		max-width: 300px;
+		max-width: var(--map-pin-slide-max-width-medium);
 	}
 
 	:where(.map-pin-slide :global(.img-cont)) {
-		width: 75px;
+		width: var(--map-pin-slide-img-cont-width-medium);
 	}
 
 	:where(.map-pin-slide.booking .details .meta-text) {
-		display: block;
+		display: var(--map-pin-slide-booking-meta-text-display-medium);
 	}
 
 	:where(.map-pin-slide.booking .details .meta-text-booking),
 	:where(.map-pin-slide .details .rating) {
-		display: none;
+		display: var(
+			--map-pin-slide-booking-meta-text-booking-display-medium
+		);
 	}
 
 	:where(.map-pin-slide .details) {
-		padding: var(--space-2) var(--space-4);
+		padding: var(--map-pin-slide-details-padding-medium);
 	}
 }

@@ -1,30 +1,32 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
-	LEOSlideMapLayoutProps,
+	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
-import LEOSlideMapButton from './LEOSlideMapButton';
-import { ListingType } from '../../../types/LEO/ListingType';
+import LEOSlideMapButton, {
+	LEOMapButtonProps,
+} from './LEOSlideMapButton';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from '../LEOSlide.module.css';
 
-const AttractionSlide = forwardRef<
-	HTMLDivElement,
-	Omit<LEOSlideMapLayoutProps, 'leoType'>
->(function AttractionSlide(
-	{
-		data,
-		heading,
-		imageAspectRatio,
-		pageLayoutType,
-		onMapButtonClickHandler,
-		onMapButtonClickCallback,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
+type AttractionSlideProps = LEOSlideLayoutProps &
+	Partial<Pick<LEOMapButtonProps, 'onViewOnMapClick'>> &
+	Pick<
+		SVSharedCollectionTypeBase,
+		'category' | 'region' | 'tripAdvisor'
+	>;
+
+const AttractionSlide = ({
+	id,
+	category,
+	region,
+	tripAdvisor,
+	onViewOnMapClick,
+	className = '',
+	...otherProps
+}: AttractionSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-slide-attraction',
@@ -33,74 +35,50 @@ const AttractionSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const listingData = data as ListingType;
-	const category = (() => {
-		if (listingData.primary_category)
-			return listingData.primary_category;
-		if (listingData.categories?.length)
-			return (
-				listingData.categories.find((cat) => cat.primary) ||
-				listingData.categories[0]
-			);
-		return null;
-	})();
 
 	return (
 		<LEOSlideLayout
-			ref={ref}
-			data={listingData}
-			imageAspectRatio={imageAspectRatio}
-			heading={heading}
-			leoType='attraction'
+			id={id}
+			favoritesKey='attraction'
 			{...otherProps}
 			className={classes}
 		>
-			{listingData.region && (
+			{region && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.region}
+					{region.title}
 				</Text>
 			)}
-			{!!category && (
+			{category && (
 				<Text
-					className={`${styles['meta-text']} ${styles.cat}`}
+					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{category.subcatname}
+					{category.title}
 				</Text>
 			)}
-			{listingData.tripadvisor &&
-				listingData.tripadvisor.rating && (
-					<Rating
-						className={styles.rating}
-						rating={listingData.tripadvisor.rating}
-						ratingLink={listingData.tripadvisor.taurl}
-						tripAdvisorRatingImageUrl={
-							listingData.tripadvisor.ratingimage
-						}
-					/>
-				)}
-			{listingData.recid &&
-				pageLayoutType === 'map' &&
-				onMapButtonClickHandler && (
-					<LEOSlideMapButton
-						slideId={`${listingData.recid}`}
-						onMapButtonClickHandler={
-							onMapButtonClickHandler
-						}
-						onMapButtonClickCallback={
-							onMapButtonClickCallback
-						}
-					/>
-				)}
+			{!!tripAdvisor?.rating && (
+				<Rating
+					className={styles.rating}
+					rating={tripAdvisor.rating}
+					ratingLink={tripAdvisor.reviewLink}
+					tripAdvisorRatingImageUrl={tripAdvisor.ratingImage}
+				/>
+			)}
+			{id && onViewOnMapClick && (
+				<LEOSlideMapButton
+					id={id}
+					onViewOnMapClick={onViewOnMapClick}
+				/>
+			)}
 		</LEOSlideLayout>
 	);
-});
+};
 
 export default AttractionSlide;

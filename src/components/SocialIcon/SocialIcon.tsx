@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import {
 	faFacebookF,
 	faInstagram,
@@ -6,42 +6,34 @@ import {
 	faReddit,
 	faSnapchat,
 	faTiktok,
-	faTwitter,
+	faXTwitter,
 	faYoutube,
+	faPinterest,
 } from '@fortawesome/free-brands-svg-icons';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
 import Icon, { IconProps } from '../Icon';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './SocialIcon.module.css';
 
-export enum LEOSocialMap {
-	serviceid_4 = 'facebook',
-	serviceid_1 = 'twitter-x',
-	serviceid_2 = 'youtube',
-	serviceid_10 = 'linkedin',
-	serviceid_12 = 'pinterest',
-	serviceid_13 = 'instagram',
-	serviceid_17 = 'snapchat',
-}
-
 export const socialTypes = {
 	facebook: faFacebookF,
 	instagram: faInstagram,
 	snapchat: faSnapchat,
 	tiktok: faTiktok,
-	'twitter-x': faTwitter,
+	'twitter-x': faXTwitter,
 	youtube: faYoutube,
 	linkedin: faLinkedin,
 	reddit: faReddit,
+	pinterest: faPinterest,
 } as const;
 
 export type SocialTypes = typeof socialTypes;
 
 export type SocialTypeOption = keyof SocialTypes | 'custom';
 
-export type SocialIconProps = {
+type SocialIconBaseProps = {
 	/**
 	 * The socials icon to display
 	 */
@@ -51,18 +43,28 @@ export type SocialIconProps = {
 	 */
 	sizeVariant?: 'sm' | 'md' | 'lg';
 	/**
-	 * The social link for the icon.
-	 */
-	link?: LinkAsset;
-	/**
 	 * The 'custom' socials icon to display
 	 */
 	customIcon?: IconProps;
-} & SVComponent &
-	(
-		| React.HTMLAttributes<HTMLAnchorElement>
-		| React.HTMLAttributes<HTMLSpanElement>
-	);
+};
+
+type SocialIconAnchorProps = SocialIconBaseProps & {
+	/**
+	 * The social link for the icon. When provided, renders as an `<a>` tag.
+	 */
+	link: LinkAsset;
+} & SVComponentWithRef<'a'>;
+
+type SocialIconSpanProps = SocialIconBaseProps & {
+	/**
+	 * When absent, renders as a `<span>` tag.
+	 */
+	link?: undefined;
+} & SVComponentWithRef<'span'>;
+
+export type SocialIconProps =
+	| SocialIconAnchorProps
+	| SocialIconSpanProps;
 
 /**
  * The Social Icons component displays any number of social media links with icons, plus an optional title.
@@ -74,20 +76,16 @@ export type SocialIconProps = {
  * - `--social-icon-aspect-ratio-override` sets the aspect-ratio.
  * - `--social-icon-width-override` sets the width of the entire clickable area.
  */
-const SocialIcon = forwardRef<
-	HTMLSpanElement | HTMLAnchorElement,
-	SocialIconProps
->(function SocialIcon(
-	{
+const SocialIcon = (props: SocialIconProps) => {
+	const {
 		socialName,
 		sizeVariant = 'sm',
 		link,
 		customIcon,
 		className = '',
 		...otherProps
-	},
-	ref,
-) {
+	} = props;
+
 	const classes = getClasses({
 		classes: [
 			'social-icon',
@@ -129,23 +127,39 @@ const SocialIcon = forwardRef<
 		return <span />;
 	}
 
+	const iconNode = (
+		<Icon
+			def={dispayedIcon.def}
+			iconSize={dispayedIcon.iconSize}
+			widthType={dispayedIcon.widthType}
+		/>
+	);
+
+	if (link) {
+		return (
+			<ErrorBoundary name='SocialIcons'>
+				<WrapLink
+					className={classes}
+					link={link}
+					aria-label={`visit our ${ariaLabel} page`}
+					{...(otherProps as React.ComponentPropsWithRef<'a'>)}
+				>
+					{iconNode}
+				</WrapLink>
+			</ErrorBoundary>
+		);
+	}
+
 	return (
 		<ErrorBoundary name='SocialIcons'>
 			<WrapLink
-				ref={ref}
 				className={classes}
-				link={link?.url ? link : null}
-				aria-label={`visit our ${ariaLabel} page`}
-				{...otherProps}
+				{...(otherProps as React.ComponentPropsWithRef<'span'>)}
 			>
-				<Icon
-					def={dispayedIcon.def}
-					iconSize={dispayedIcon.iconSize}
-					widthType={dispayedIcon.widthType}
-				/>
+				{iconNode}
 			</WrapLink>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default SocialIcon;

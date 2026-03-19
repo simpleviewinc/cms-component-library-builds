@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import SocialIcon from '../SocialIcon';
 import type {
@@ -57,8 +57,7 @@ export type FooterProps = {
 	 * The copyright text to show at the bottom of the footer.
 	 */
 	copyrightText?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The footer component displays contact info, relevant links, and other useful information at the foot of the page.
@@ -78,21 +77,19 @@ export type FooterProps = {
  * - `--footer-contact-font-weight-override`: Adjusts the font weight of the address and contact info.
  * - `--social-icon-gap-override`: Adjusts the gap between each of the social icons.
  */
-const Footer = forwardRef<HTMLDivElement, FooterProps>(function Footer(
-	{
-		logo,
-		address,
-		contactInfo,
-		links,
-		socialMedia,
-		socialIconSize,
-		madeBy,
-		copyrightText,
-		className = '',
-		...otherProps
-	},
+const Footer = ({
+	logo,
+	address,
+	contactInfo,
+	links,
+	socialMedia,
+	socialIconSize,
+	madeBy,
+	copyrightText,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: FooterProps) => {
 	const classes = getClasses({
 		classes: ['footer', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -144,7 +141,7 @@ const Footer = forwardRef<HTMLDivElement, FooterProps>(function Footer(
 											link={
 												info.link
 													? { url: info.link }
-													: null
+													: undefined
 											}
 										>
 											{info.title}
@@ -203,7 +200,7 @@ const Footer = forwardRef<HTMLDivElement, FooterProps>(function Footer(
 										url: madeByLink.url,
 										target: madeByLink.target,
 								  }
-								: null
+								: undefined
 						}
 					>
 						{madeBy?.madeByText}
@@ -216,6 +213,6 @@ const Footer = forwardRef<HTMLDivElement, FooterProps>(function Footer(
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Footer;

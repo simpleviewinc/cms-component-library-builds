@@ -1,6 +1,6 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
-import { Panel, PanelColumn, PanelProps } from './Panel';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import { Panel, PanelColumn } from './Panel';
 
 const dummyData = {
 	evenCol: (
@@ -62,7 +62,7 @@ export default {
 	component: Panel,
 } as Meta<typeof Panel>;
 
-const Template: StoryFn<typeof Panel> = (args: PanelProps) => {
+const Template: StoryFn<typeof Panel> = (args) => {
 	const { children } = args;
 	return <Panel {...args}>{children}</Panel>;
 };

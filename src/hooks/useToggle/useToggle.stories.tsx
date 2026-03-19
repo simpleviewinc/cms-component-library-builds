@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import useToggle from './useToggle';
 
 const Demo = () => {
@@ -12,12 +12,10 @@ const Demo = () => {
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Toggle',
 	component: Demo,
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -6,67 +6,74 @@ import CoverLayoutTemplate, {
 import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
 import styles from '../Cover.module.css';
+import type { SVSharedCollectionTypeBase } from '../../../types/shared';
+import DateComponent from '../../Date';
 
-const EventCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
-	function EventCover(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['cover-event', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const category = (() => {
-			if (data.primary_cat) return data.primary_cat;
-			if (data.cat) return data.cat;
-			if (data.cats?.length) return data.cats[0];
-			if (data.subcats?.length) return data.subcats[0];
-			return null;
-		})();
+export interface EventCoverProps
+	extends CoverLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'category' | 'venue' | 'nextDate'
+		> {}
 
-		return (
-			<CoverLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType='date'
-				stickerTitle={
-					data.nextDate && `${new Date(data.nextDate)}`
-				}
-				{...otherProps}
-				className={classes}
-			>
-				{!!data.venue && (
-					<WrapLink
-						link={
-							data.venue.url
-								? { url: data.venue.url }
-								: undefined
-						}
-					>
-						<Text
-							className={styles.venue}
-							variant='textXs'
-							weight='medium'
-						>
-							{data.venue.title}
-						</Text>
-					</WrapLink>
-				)}
+const EventCover = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'event',
+	venue,
+	nextDate,
+	category,
+	ref,
+	...otherProps
+}: EventCoverProps) => {
+	const classes = getClasses({
+		classes: ['cover-event', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-				{!!category && (
+	return (
+		<CoverLayoutTemplate
+			ref={ref}
+			heading={heading}
+			sticker={
+				nextDate && (
+					<DateComponent
+						className={styles['date-box']}
+						variant='sticker'
+						sizeVariant='sm'
+						date={nextDate}
+					/>
+				)
+			}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{venue && (
+				<WrapLink
+					link={venue.url ? { url: venue.url } : undefined}
+				>
 					<Text
-						className={styles.cat}
-						as='p'
+						className={styles.venue}
 						variant='textXs'
 						weight='medium'
 					>
-						{category.title}
+						{venue.title}
 					</Text>
-				)}
-			</CoverLayoutTemplate>
-		);
-	},
-);
+				</WrapLink>
+			)}
 
+			{category && (
+				<Text
+					className={styles.cat}
+					as='p'
+					variant='textXs'
+					weight='medium'
+				>
+					{category.title}
+				</Text>
+			)}
+		</CoverLayoutTemplate>
+	);
+};
 export default EventCover;

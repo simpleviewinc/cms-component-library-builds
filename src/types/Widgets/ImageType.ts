@@ -1,4 +1,4 @@
-import { GeoJson } from '../LEO/LEOSharedTypes';
+import { LEOGeoJson } from '../LEO/LEOSharedTypes';
 
 type WidgetImageType = {
 	_id: string;
@@ -64,7 +64,7 @@ type WidgetImageType = {
 		id: string;
 		modelName?: string;
 	};
-	loc?: GeoJson;
+	loc?: LEOGeoJson;
 	content_owner?: string;
 	title_sort?: string;
 	updated?: string;

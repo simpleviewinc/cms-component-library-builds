@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
-import { SVComponent, HeadingType } from '../../types/shared';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { IconProps } from '../Icon';
 import { LinkProps } from '../Link';
@@ -45,61 +45,56 @@ export type AccordionProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The Accordion component is a wrapper for AccordionTab components. The only permitted children are AccordionTabs.
  */
-const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
-	function Accordion(
-		{
-			children,
-			defaultOpen = 'none',
-			heading = 2,
-			headingTitle,
-			headingLink,
-			headingLinkEndIcon = {
-				def: faChevronRight,
-				iconSize: 'sm',
-			},
-			headingButtonText = 'View All',
-			fullwidth,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'accordion',
-				fullwidth ? 'full-width' : 'contained-width',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		return (
-			<ErrorBoundary name='Accordion'>
-				<div
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				>
-					<AccordionContextProvider defaultOpen={defaultOpen}>
-						<CollectionHeader
-							title={headingTitle}
-							heading={heading}
-							link={headingLink}
-							linkEndIcon={headingLinkEndIcon}
-							buttonName={headingButtonText}
-						/>
-						{children}
-					</AccordionContextProvider>
-				</div>
-			</ErrorBoundary>
-		);
+const Accordion = ({
+	children,
+	defaultOpen = 'none',
+	heading = 2,
+	headingTitle,
+	headingLink,
+	headingLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
 	},
-);
+	headingButtonText = 'View All',
+	fullwidth,
+	className = '',
+	ref,
+	...otherProps
+}: AccordionProps) => {
+	const classes = getClasses({
+		classes: [
+			'accordion',
+			fullwidth ? 'full-width' : 'contained-width',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	return (
+		<ErrorBoundary name='Accordion'>
+			<div
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				<AccordionContextProvider defaultOpen={defaultOpen}>
+					<CollectionHeader
+						title={headingTitle}
+						heading={heading}
+						link={headingLink}
+						linkEndIcon={headingLinkEndIcon}
+						buttonName={headingButtonText}
+					/>
+					{children}
+				</AccordionContextProvider>
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default Accordion;

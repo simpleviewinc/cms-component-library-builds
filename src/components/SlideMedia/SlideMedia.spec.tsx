@@ -6,6 +6,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import { LinkAsset } from '../Link';
 import SlideMedia from './SlideMedia';
 import styles from './SlideMedia.module.css';
+import { MediaType } from '../../types/shared';
 
 expect.extend(toHaveNoViolations);
 
@@ -13,29 +14,32 @@ const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
 };
 const ariaLabelContent = 'This is an aria-label';
-const asset = {
+const imageAsset: MediaType = {
 	id: '1',
+	type: 'image',
 	sources: [
 		{
-			imageUrl:
-				'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
+			url: 'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1920&auto=format&fit=crop',
 		},
 	],
 	defaultSource: {
-		imageUrl:
-			'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1024&auto=format&fit=crop',
+		url: 'https://images.unsplash.com/photo-1707343848723-bd87dea7b118?q=80&w=1024&auto=format&fit=crop',
 	},
-	credits: 'NEOM',
-	videoAltText: 'This is the video atlText',
-	videoSource: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
+};
+
+const videoAsset: MediaType = {
+	id: '2',
+	type: 'video',
+	defaultSource: {
+		url: 'https://www.youtube.com/watch?v=UYvYYGDJ8Ko',
+	},
 };
 
 describe('SlideMedia', () => {
 	it('renders an image', () => {
 		render(
 			<SlideMedia
-				asset={asset}
-				type='image'
+				asset={imageAsset}
 				data-testid='test-slide-media'
 			/>,
 		);
@@ -43,7 +47,7 @@ describe('SlideMedia', () => {
 		const media = screen.getByTestId('test-slide-media');
 		const hasImage =
 			media.querySelector('.image')?.getAttribute('src') ===
-			asset.defaultSource.imageUrl;
+			imageAsset.defaultSource.url;
 
 		expect(hasImage).toBeTruthy();
 	});
@@ -51,10 +55,10 @@ describe('SlideMedia', () => {
 	it('renders a link', () => {
 		render(
 			<SlideMedia
-				asset={asset}
-				type='image'
+				asset={imageAsset}
 				data-testid='test-slide-media'
 				link={link}
+				aria-label='Link description'
 			/>,
 		);
 
@@ -68,8 +72,7 @@ describe('SlideMedia', () => {
 	it('renders a play button', () => {
 		render(
 			<SlideMedia
-				asset={asset}
-				type='video'
+				asset={videoAsset}
 				data-testid='test-slide-media'
 			/>,
 		);
@@ -86,8 +89,7 @@ describe('SlideMedia', () => {
 	it('renders a tripbuilder button', () => {
 		render(
 			<SlideMedia
-				asset={asset}
-				type='image'
+				asset={imageAsset}
 				data-testid='test-slide-media'
 				hasTripBuilder
 				favoritesData={{
@@ -110,8 +112,7 @@ describe('SlideMedia', () => {
 
 		render(
 			<SlideMedia
-				asset={asset}
-				type='image'
+				asset={imageAsset}
 				data-testid='test-slide-media'
 				hasTripBuilder
 				favoritesData={{
@@ -137,8 +138,7 @@ describe('SlideMedia', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<SlideMedia
-				asset={asset}
-				type='image'
+				asset={imageAsset}
 				aria-label={ariaLabelContent}
 				hasTripBuilder
 				favoritesData={{

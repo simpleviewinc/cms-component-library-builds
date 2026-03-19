@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import CardLayoutTemplate, {
@@ -7,69 +7,74 @@ import CardLayoutTemplate, {
 import OfferDateValid from '../../OfferDateValid';
 import { WrapLink } from '../../Link';
 import styles from '../Card.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const OfferCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
-	function OfferCard(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['card-offer', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const hasDetailList =
-			!!data.listings?.length ||
-			!!data.startDate ||
-			!!data.endDate;
+export interface OfferCardProps
+	extends CardLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'listing' | 'startDate' | 'endDate'
+		> {}
 
-		return (
-			<CardLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType='none'
-				{...otherProps}
-				className={classes}
-			>
-				{hasDetailList && (
-					<>
-						{!!data.listings?.length && (
-							<WrapLink
-								className={
-									styles['listing-title-wrapper']
-								}
-								link={
-									data.listings[0].url
-										? { url: data.listings[0].url }
-										: undefined
-								}
-							>
-								<Text
-									className={styles['listing-title']}
-									variant='textXs'
-									weight='medium'
-								>
-									{data.listings[0].title}
-								</Text>
-							</WrapLink>
-						)}
-						{(!!data.startDate || !!data.endDate) && (
+const OfferCard = ({
+	listing,
+	startDate,
+	endDate,
+	favoritesKey = 'offer',
+	heading = 2,
+	className = '',
+	ref,
+	...otherProps
+}: OfferCardProps) => {
+	const classes = getClasses({
+		classes: ['card-offer', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	const hasDetailList = !!listing || !!startDate || !!endDate;
+
+	return (
+		<CardLayoutTemplate
+			ref={ref}
+			heading={heading}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{hasDetailList && (
+				<>
+					{!!listing && (
+						<WrapLink
+							className={styles['listing-title-wrapper']}
+							link={
+								listing.url
+									? { url: listing.url }
+									: undefined
+							}
+						>
 							<Text
-								className={styles['offer-valid-dates']}
+								className={styles['listing-title']}
 								variant='textXs'
 								weight='medium'
 							>
-								<OfferDateValid
-									startDate={data.startDate}
-									endDate={data.endDate}
-								/>
+								{listing.title}
 							</Text>
-						)}
-					</>
-				)}
-			</CardLayoutTemplate>
-		);
-	},
-);
-
+						</WrapLink>
+					)}
+					{(!!startDate || !!endDate) && (
+						<Text
+							className={styles['offer-valid-dates']}
+							variant='textXs'
+							weight='medium'
+						>
+							<OfferDateValid
+								startDate={startDate}
+								endDate={endDate}
+							/>
+						</Text>
+					)}
+				</>
+			)}
+		</CardLayoutTemplate>
+	);
+};
 export default OfferCard;

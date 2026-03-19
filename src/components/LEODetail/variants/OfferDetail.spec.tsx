@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import OfferDetail from './OfferDetail';
 import { offerDetailTestData } from '../../../utils/test-data/LEO/detail/OfferDetailTestData';
+import { createOfferArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and date range', async () => {
 		render(
 			<OfferDetail
-				data={offerDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createOfferArgs(offerDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -34,8 +33,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<OfferDetail
-				data={offerDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createOfferArgs(offerDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -50,8 +48,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<OfferDetail
-				data={offerDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createOfferArgs(offerDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -65,10 +62,7 @@ describe('LEO Detail', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<OfferDetail
-				data={offerDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
-			/>,
+			<OfferDetail {...createOfferArgs(offerDetailTestData)} />,
 		);
 		const results = await axe(container);
 

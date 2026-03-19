@@ -1,13 +1,12 @@
-import React, { Children, forwardRef, useState, useRef } from 'react';
+import React, { Children, useState, useRef } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, Thumbs } from 'swiper';
 import type { Swiper as SwiperType, SwiperOptions } from 'swiper/types';
 import 'swiper/swiper.min.css';
-
-import type { SVComponent } from '../../types/shared';
+import type { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Slider.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Slider.module.css';
 
 export type SliderProps = {
 	/**
@@ -41,31 +40,29 @@ export type SliderProps = {
 	thumbnails?: React.ReactElement[];
 
 	children: React.ReactElement[];
-} & SVComponent;
+} & SVComponentWithRef;
 
 /**
  * The slider component is used to display a series of slides without taking up too much vertical space on the page.
  */
-const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
-	{
-		slidesPerView = 1,
-		centeredSlides = false,
-		showDots = false,
-		spaceBetween = 12,
-		className = '',
-		children,
-		thumbnails,
-	}: SliderProps,
-	forwardedRef,
-) {
+const Slider = ({
+	slidesPerView = 1,
+	centeredSlides = false,
+	showDots = false,
+	spaceBetween = 12,
+	className = '',
+	children,
+	thumbnails,
+	ref,
+}: SliderProps) => {
 	const [thumbsSwiper, setThumbsSwiper] = useState<
 		SwiperType | undefined
 	>(undefined);
 
 	const [activeIndex, setActiveIndex] = useState(0);
 
-	const swiperRef = useRef<SwiperType>();
-	const swiperThumbnailRef = useRef<SwiperType>();
+	const swiperRef = useRef<SwiperType | null>(null);
+	const swiperThumbnailRef = useRef<SwiperType | null>(null);
 
 	const classes = getClasses({
 		classes: ['slider', ...className.trim().split(' ')],
@@ -88,7 +85,7 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 	return (
 		<ErrorBoundary name='Slider'>
 			<div
-				ref={forwardedRef}
+				ref={ref}
 				className={classes}
 			>
 				<div className={styles['slider-cont']}>
@@ -238,6 +235,5 @@ const Slider = forwardRef<HTMLDivElement, SliderProps>(function Slider(
 			</div>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default Slider;

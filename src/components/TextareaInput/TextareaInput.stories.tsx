@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import TextareaInput, {
 	type TextareaInputProps,
 } from './TextareaInput';
@@ -50,7 +50,7 @@ Textarea.argTypes = {
 		},
 		table: {
 			defaultValue: {
-				summary: 5,
+				summary: '5',
 			},
 			type: {
 				summary: 'number',

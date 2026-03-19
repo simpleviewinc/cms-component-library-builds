@@ -1,10 +1,10 @@
-import React, { forwardRef, useId } from 'react';
-import { SVComponent, HeadingType } from '../../../types/shared';
-import { getClasses } from '../../../lib/componentLib';
+import React from 'react';
 import {
-	useCloudinaryAsset,
-	GenerateSourcesProps,
-} from '../../../hooks';
+	SVComponentWithRef,
+	HeadingType,
+	ImageType,
+} from '../../../types/shared';
+import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import Image from '../../Image';
@@ -27,19 +27,11 @@ export type HighlightCardSlideProps = {
 	 */
 	date?: string;
 	/**
-	 * The asset url or public_id that sets the slide image.
+	 * The image to render (MediaType format with sources)
 	 */
-	assetSource: string;
+	image: ImageType;
 	/**
-	 * The asset format of the image.
-	 */
-	assetFormat?: 'jpg' | 'avif' | 'webp' | 'png' | 'gif';
-	/**
-	 * The asset alt text for the slide image.
-	 */
-	assetAltText?: string;
-	/**
-	 * Tuple to set the aspect ratio, `[width, height]`
+	 * Tuple to set the aspect ratio for CSS, `[width, height]`
 	 */
 	aspectRatio?: [number, number];
 	/**
@@ -54,33 +46,25 @@ export type HighlightCardSlideProps = {
 	 * Determines the heading tag in the card's content section.
 	 */
 	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'article'>;
 
 /**
  * The Highlight Card Slide component displays data as an image followed by text content. If a link is passed in, the entire card is clickable. Intended to be used in the `HighlightCards` component.
  */
-const HighlightCardSlide = forwardRef<
-	HTMLElement,
-	HighlightCardSlideProps
->(function HighlightCardSlide(
-	{
-		title,
-		description,
-		date,
-		assetSource,
-		assetFormat = 'jpg',
-		assetAltText,
-		aspectRatio = [170, 96],
-		buttonText,
-		url,
-		heading = 3,
-		className = '',
-		style = {},
-		...otherProps
-	},
+const HighlightCardSlide = ({
+	title,
+	description,
+	date,
+	image,
+	aspectRatio = [170, 96],
+	buttonText,
+	url,
+	heading = 3,
+	className = '',
+	style = {},
 	ref,
-) {
+	...otherProps
+}: HighlightCardSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'highlight-card-slide',
@@ -91,32 +75,6 @@ const HighlightCardSlide = forwardRef<
 		cssModules: [styles],
 	});
 	const aspect = aspectRatio[0] / aspectRatio[1];
-	const generateSourcesArgs: GenerateSourcesProps = {
-		asset: assetSource,
-		defaultSize: {
-			width: 600,
-			aspect,
-		},
-		sizes: [
-			{
-				minScreenWidth: '1000px',
-				width: 1400,
-				aspect,
-			},
-			{
-				minScreenWidth: '600px',
-				width: 1000,
-				aspect,
-			},
-		],
-		defaultFormat: assetFormat,
-	};
-	const { generateSources } = useCloudinaryAsset();
-	const { defaultSource, sources } = generateSources(
-		generateSourcesArgs,
-	);
-
-	const imgId = useId();
 	return (
 		<ErrorBoundary name='Highlight Card Slide'>
 			<article
@@ -167,12 +125,12 @@ const HighlightCardSlide = forwardRef<
 					)}
 				</div>
 				<div className={styles['image-wrapper']}>
-					{!!assetSource && (
+					{!!image && (
 						<Image
-							sources={sources}
-							defaultSource={defaultSource}
-							altText={assetAltText}
-							id={imgId}
+							sources={image.sources}
+							defaultSource={image.defaultSource}
+							altText={image.altText}
+							id={image.id}
 						/>
 					)}
 					{!!date && (
@@ -189,6 +147,6 @@ const HighlightCardSlide = forwardRef<
 			</article>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default HighlightCardSlide;

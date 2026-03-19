@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faPinterestP } from '@fortawesome/free-brands-svg-icons';
 import SocialIcon, {
 	type SocialIconProps,
@@ -10,8 +10,8 @@ import { socialMedia } from '../../utils/test-data';
 export default {
 	title: 'UI Controls/Social Media Icon',
 	component: SocialIcon,
-	parameters: {
-		backgrounds: { default: 'dark' },
+	globals: {
+		backgrounds: { value: 'dark' },
 	},
 } as Meta<SocialIconProps>;
 

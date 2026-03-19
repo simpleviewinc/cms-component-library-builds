@@ -1,21 +1,27 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
 	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
-import { OfferType } from '../../../types/LEO/OfferType';
 import OfferDateValid from '../../OfferDateValid';
 import { WrapLink } from '../../Link';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from '../LEOSlide.module.css';
 
-const OfferSlide = forwardRef<
-	HTMLDivElement,
-	Omit<LEOSlideLayoutProps, 'leoType'>
->(function OfferSlide(
-	{ data, heading, imageAspectRatio, className = '', ...otherProps },
-	ref,
-) {
+type OfferSlideProps = LEOSlideLayoutProps &
+	Pick<
+		SVSharedCollectionTypeBase,
+		'listing' | 'startDate' | 'endDate'
+	>;
+
+const OfferSlide = ({
+	listing,
+	startDate,
+	endDate,
+	className = '',
+	...otherProps
+}: OfferSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-slide-offer',
@@ -25,40 +31,37 @@ const OfferSlide = forwardRef<
 		cssModules: [styles],
 	});
 
-	const listingData = data as OfferType;
+	const listingText = listing && (
+		<Text
+			className={styles['meta-text']}
+			as='p'
+			variant='textSm'
+			weight='medium'
+		>
+			{listing.title}
+		</Text>
+	);
 
 	return (
 		<LEOSlideLayout
-			ref={ref}
-			data={data}
-			leoType='offer'
-			imageAspectRatio={imageAspectRatio}
-			heading={heading}
+			favoritesKey='offer'
 			{...otherProps}
 			className={classes}
 		>
-			{!!listingData.listings?.length && (
-				<WrapLink
-					className={styles.location}
-					link={
-						listingData.listings[0].url
-							? {
-									url: listingData.listings[0].url,
-							  }
-							: undefined
-					}
-				>
-					<Text
-						className={styles['meta-text']}
-						as='p'
-						variant='textSm'
-						weight='medium'
+			{listingText &&
+				(listing.url ? (
+					<WrapLink
+						className={styles.location}
+						link={{
+							url: listing.url,
+						}}
 					>
-						{listingData.listings[0].title}
-					</Text>
-				</WrapLink>
-			)}
-			{!!listingData.redeemstart && !!listingData.redeemend && (
+						{listingText}
+					</WrapLink>
+				) : (
+					listingText
+				))}
+			{(startDate || endDate) && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
@@ -66,13 +69,13 @@ const OfferSlide = forwardRef<
 					weight='medium'
 				>
 					<OfferDateValid
-						startDate={listingData.redeemstart}
-						endDate={listingData.redeemend}
+						startDate={startDate}
+						endDate={endDate}
 					/>
 				</Text>
 			)}
 		</LEOSlideLayout>
 	);
-});
+};
 
 export default OfferSlide;

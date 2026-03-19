@@ -1,4 +1,108 @@
-:where(.checkbox, .checkbox-wrapper) {
+:where(.checkbox) {
+	--checkbox-wrapper-width: var(
+		--checkbox-wrapper-width-override,
+		var(--space-4)
+	);
+	--checkbox-wrapper-height: var(
+		--checkbox-wrapper-height-override,
+		var(--space-5)
+	);
+	--checkbox-root-bg-color: var(
+		--checkbox-root-bg-color-override,
+		transparent
+	);
+	--checkbox-root-border: var(
+		--checkbox-root-border-override,
+		1px solid var(--gray-300)
+	);
+	--checkbox-root-border-radius: var(
+		--checkbox-root-border-radius-override,
+		var(--radius-xs)
+	);
+	--checkbox-root-width: var(
+		--checkbox-root-width-override,
+		calc(var(--space-4) - 2px)
+	);
+	--checkbox-root-height: var(
+		--checkbox-root-height-override,
+		calc(var(--space-4) - 2px)
+	);
+	--checkbox-root-checked-bg-color: var(
+		--checkbox-root-checked-bg-color-override,
+		var(--brand-600)
+	);
+	--checkbox-root-checked-border: var(
+		--checkbox-root-checked-border-override,
+		1px solid var(--brand-600)
+	);
+	--checkbox-root-hover-bg-color: var(
+		--checkbox-root-hover-bg-color-override,
+		var(--brand-700)
+	);
+	--checkbox-root-focus-outline: var(
+		--checkbox-root-focus-outline-override,
+		var(--ring-gray)
+	);
+	--checkbox-root-checked-focus-outline: var(
+		--checkbox-root-checked-focus-outline-override,
+		var(--ring-brand)
+	);
+	--checkbox-root-disabled-bg-color: var(
+		--checkbox-root-disabled-bg-color-override,
+		var(--gray-50)
+	);
+	--checkbox-root-disabled-border: var(
+		--checkbox-root-disabled-border-override,
+		1px solid var(--gray-300)
+	);
+	--checkbox-root-disabled-checked-color: var(
+		--checkbox-root-disabled-checked-color-override,
+		var(--gray-300)
+	);
+	--checkbox-root-disabled-checked-stroke: var(
+		--checkbox-root-disabled-checked-stroke-override,
+		var(--gray-300)
+	);
+	--checkbox-thumb-width: var(--checkbox-thumb-width-override, 12px);
+	--checkbox-thumb-height: var(
+		--checkbox-thumb-height-override,
+		12px
+	);
+	--checkbox-label-padding-left: var(
+		--checkbox-label-padding-left-override,
+		var(--space-2)
+	);
+	--checkbox-label-font-size: var(
+		--checkbox-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--checkbox-label-line-height: var(
+		--checkbox-label-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--checkbox-label-font-weight: var(
+		--checkbox-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--checkbox-label-color: var(
+		--checkbox-label-color-override,
+		var(--gray-700)
+	);
+	--checkbox-hint-font-weight: var(
+		--checkbox-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--checkbox-hint-color: var(
+		--checkbox-hint-color-override,
+		var(--gray-600)
+	);
+
+	display: inline-flex;
+	position: relative;
+	height: fit-content;
+}
+
+:where(.checkbox-wrapper) {
 	display: inline-flex;
 	position: relative;
 	height: fit-content;
@@ -7,23 +111,18 @@
 :where(.checkbox .checkbox-wrapper) {
 	align-items: center;
 	justify-content: center;
-}
-
-:where(.checkbox.sm .checkbox-wrapper) {
-	width: var(--space-4);
-	height: var(--space-5);
-}
-
-:where(.checkbox.lg .checkbox-wrapper) {
-	width: var(--space-5);
-	height: var(--space-6);
+	width: var(--checkbox-wrapper-width);
+	height: var(--checkbox-wrapper-height);
 }
 
 :where(.checkbox .checkbox-root) {
 	box-sizing: border-box;
 	all: unset;
-	background-color: transparent;
-	border: 1px solid var(--gray-300);
+	background-color: var(--checkbox-root-bg-color);
+	border: var(--checkbox-root-border);
+	border-radius: var(--checkbox-root-border-radius);
+	width: var(--checkbox-root-width);
+	height: var(--checkbox-root-height);
 	position: relative;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
 	flex-shrink: 0;
@@ -32,20 +131,8 @@
 }
 
 :where(.checkbox .checkbox-root[data-state='on']) {
-	background-color: var(--brand-600);
-	border: 1px solid var(--brand-600);
-}
-
-:where(.checkbox.sm .checkbox-root) {
-	border-radius: var(--radius-xs);
-	width: calc(var(--space-4) - 2px);
-	height: calc(var(--space-4) - 2px);
-}
-
-:where(.checkbox.lg .checkbox-root) {
-	border-radius: var(--radius-sm);
-	width: calc(var(--space-5) - 2px);
-	height: calc(var(--space-5) - 2px);
+	background-color: var(--checkbox-root-checked-bg-color);
+	border: var(--checkbox-root-checked-border);
 }
 
 :where(.checkbox .checkbox-thumb) {
@@ -57,93 +144,108 @@
 	transition: background-color 200ms ease 0s;
 	will-change: transform;
 	pointer-events: none;
-}
-
-:where(.checkbox.sm .checkbox-thumb) {
-	height: 12px;
-	width: 12px;
-}
-
-:where(.checkbox.lg .checkbox-thumb) {
-	height: 14px;
-	width: 14px;
+	height: var(--checkbox-thumb-height);
+	width: var(--checkbox-thumb-width);
 }
 
 :where(.checkbox .label) {
-	padding-left: var(--space-2);
+	padding-left: var(--checkbox-label-padding-left);
 	display: inline-flex;
 	flex-direction: column;
 }
 
-:where(.checkbox.sm label, .checkbox.sm .hint-text) {
-	font-size: var(--font-size-text-sm);
-	line-height: var(--font-lineheight-text-md);
-}
-
-:where(.checkbox.lg label, .checkbox.lg .hint-text) {
-	font-size: var(--font-size-text-md);
-	line-height: var(--font-lineheight-body-md);
+:where(.checkbox label, .checkbox .hint-text) {
+	font-size: var(--checkbox-label-font-size);
+	line-height: var(--checkbox-label-line-height);
 }
 
 :where(.checkbox label) {
-	font-weight: var(--font-weight-medium);
-	color: var(--gray-700);
+	font-weight: var(--checkbox-label-font-weight);
+	color: var(--checkbox-label-color);
 }
 
 :where(.checkbox .hint-text) {
-	font-weight: var(--font-weight-regular);
-	color: var(--gray-600);
+	font-weight: var(--checkbox-hint-font-weight);
+	color: var(--checkbox-hint-color);
 }
 
 @media (hover: hover) {
 	:where(.checkbox .checkbox-root[data-state='on']:hover) {
-		background-color: var(--brand-700);
+		background-color: var(--checkbox-root-hover-bg-color);
 		transition: background-color 200ms ease 0s;
 	}
 }
 
 :where(.checkbox .checkbox-root:focus-visible) {
-	outline: var(--ring-gray) !important;
+	outline: var(--checkbox-root-focus-outline) !important;
 }
 
 :where(.checkbox .checkbox-root[data-state='on']:focus-visible) {
-	outline: var(--ring-brand) !important;
+	outline: var(--checkbox-root-checked-focus-outline) !important;
 }
 
-:where(
-		.checkbox .checkbox-root[disabled],
-		.checkbox .checkbox-root[aria-disabled='true'],
-
-	) {
-	background-color: var(--gray-50);
-	border: 1px solid var(--gray-300);
+:where(.checkbox .checkbox-root[disabled], .checkbox
+		.checkbox-root[aria-disabled='true'], ) {
+	background-color: var(--checkbox-root-disabled-bg-color);
+	border: var(--checkbox-root-disabled-border);
 	cursor: not-allowed;
 }
 
-:where(
-		.checkbox .checkbox-root[disabled][data-state='on'],
-		.checkbox .checkbox-root[aria-disabled='true'][data-state='on']
-	) {
-	color: var(--gray-300);
+:where(.checkbox .checkbox-root[disabled][data-state='on'], .checkbox
+		.checkbox-root[aria-disabled='true'][data-state='on']) {
+	color: var(--checkbox-root-disabled-checked-color);
 }
 
-:where(
-		.checkbox
-			.checkbox-root[disabled][data-state='on']
-			+ span
-			svg
-			path,
-		.checkbox
-			.checkbox-root[aria-disabled='true'][data-state='on']
-			+ span
-			svg
-			path
-	) {
-	stroke: var(--gray-300);
+:where(.checkbox
+		.checkbox-root[disabled][data-state='on']
+		+ span
+		svg
+		path, .checkbox
+		.checkbox-root[aria-disabled='true'][data-state='on']
+		+ span
+		svg
+		path) {
+	stroke: var(--checkbox-root-disabled-checked-stroke);
 }
 
 :where(.checkbox .children) {
 	display: flex;
 	align-items: center;
 	height: 100%;
+}
+
+:where(.checkbox.lg) {
+	--checkbox-wrapper-width: var(
+		--checkbox-wrapper-width-override,
+		var(--space-5)
+	);
+	--checkbox-wrapper-height: var(
+		--checkbox-wrapper-height-override,
+		var(--space-6)
+	);
+	--checkbox-root-border-radius: var(
+		--checkbox-root-border-radius-override,
+		var(--radius-sm)
+	);
+	--checkbox-root-width: var(
+		--checkbox-root-width-override,
+		calc(var(--space-5) - 2px)
+	);
+	--checkbox-root-height: var(
+		--checkbox-root-height-override,
+		calc(var(--space-5) - 2px)
+	);
+	--checkbox-thumb-width: var(--checkbox-thumb-width-override, 14px);
+	--checkbox-thumb-height: var(
+		--checkbox-thumb-height-override,
+		14px
+	);
+	--checkbox-label-font-size: var(
+		--checkbox-label-font-size-override,
+		var(--font-size-text-md)
+	);
+	--checkbox-label-line-height: var(
+		--checkbox-label-line-height-override,
+		var(--font-lineheight-body-md)
+	);
 }

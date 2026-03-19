@@ -3,35 +3,11 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from './LEOSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../hooks';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import styles from './slide.module.css';
+import { createListingArgs } from './LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 // Shared tests for all LEO Slide Components.
 // Specific variant tests handled separately.
@@ -39,9 +15,7 @@ describe('LEO Slide', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<LEOSlide
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[0])}
 				data-testid='test-slide'
 				heading={3}
 			/>,
@@ -57,12 +31,11 @@ describe('LEO Slide', () => {
 		const mockSetId = jest.fn();
 		render(
 			<LEOSlide
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...{
+					...createListingArgs(listingData[0]),
+					onViewOnMapClick: mockSetId,
+				}}
 				data-testid='test-slide'
-				pageLayoutType='map'
-				onMapButtonClickHandler={mockSetId}
 			/>,
 		);
 		const slide = screen.getByTestId('test-slide');
@@ -78,11 +51,9 @@ describe('LEO Slide', () => {
 				{variants.map((variant) => (
 					<LEOSlide
 						key={variant}
-						data={listingData[0]}
-						assetFormat={assetFormat}
+						{...createListingArgs(listingData[0])}
 						hasTripBuilder
 						sizeVariant={variant}
-						listingsCategoryMap={listingsCategoryMapping}
 						heading={3}
 						data-testid={variant}
 					/>
@@ -99,9 +70,7 @@ describe('LEO Slide', () => {
 	it('renders links', () => {
 		render(
 			<LEOSlide
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[0])}
 				data-testid='test-slide'
 			/>,
 		);
@@ -118,9 +87,7 @@ describe('LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[0])}
 				data-testid='test-slide'
 			/>,
 		);

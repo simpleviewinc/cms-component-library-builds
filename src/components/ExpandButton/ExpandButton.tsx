@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import { getClasses } from '../../lib/componentLib';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { IconProps } from '../Icon';
 import Button from '../Button';
 import styles from '../Button/Button.module.css';
@@ -15,46 +15,46 @@ export type ExpandButtonProps = {
 	 * Aria label attribute for screen readers
 	 */
 	'aria-label'?: string;
-} & SVComponentWithChildren &
-	React.ButtonHTMLAttributes<HTMLButtonElement>;
+} & SVComponentWithChildrenAndRef<'button'>;
 
 /**
  * ExpandButton outputs a button with an icon and custom text. Ideal for triggering hidden content to show.
  */
-const ExpandButton = forwardRef<HTMLButtonElement, ExpandButtonProps>(
-	function ExpandButton(
-		{ children, icon = undefined, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['expand-button', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const ExpandButton = ({
+	children,
+	icon = undefined,
+	className = '',
+	ref,
+	...otherProps
+}: ExpandButtonProps) => {
+	const classes = getClasses({
+		classes: ['expand-button', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
+	const ariaLabel = otherProps?.['aria-label'];
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
 
-		return (
-			<ErrorBoundary name='ExpandButton'>
-				<Button
-					className={classes}
-					ref={ref}
-					label={ariaLabel || 'expand content'}
-					size='small'
-					startIcon={
-						icon && {
-							def: icon,
-							iconSize: 'md',
-						}
+	return (
+		<ErrorBoundary name='ExpandButton'>
+			<Button
+				className={classes}
+				ref={ref}
+				label={ariaLabel || 'expand content'}
+				size='small'
+				startIcon={
+					icon && {
+						def: icon,
+						iconSize: 'md',
 					}
-					{...sanitizedArgs}
-				>
-					{children}
-				</Button>
-			</ErrorBoundary>
-		);
-	},
-);
+				}
+				{...sanitizedArgs}
+			>
+				{children}
+			</Button>
+		</ErrorBoundary>
+	);
+};
 
 export default ExpandButton;

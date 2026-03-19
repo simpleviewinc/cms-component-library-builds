@@ -1,13 +1,19 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import { faHome, faCat, faPaw } from '@fortawesome/pro-solid-svg-icons';
 import Rows, { type RowsProps } from './Rows';
 import * as testData from '../../utils/test-data';
 import { LinkProps } from '../Link';
 import { DataType } from '../../types/data-types';
+import { createArgs as createCardArgs } from '../Card/Card.stories';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
+import { createArgs as createTidbitArgs } from '../Tidbit/Tidbit.stories';
+import { createArgs as createPostcardArgs } from '../Postcard/Postcard.stories';
+import { createArgs as createImageTidbitArgs } from '../ImageTidbit/ImageTidbit.stories';
 
 const data: DataType[] = [
 	testData.slide,
-	{ hasTripBuilder: true, ...testData.accommodation },
+	{ hasTripBuilder: true, ...testData.lodging },
 	{ hasTripBuilder: true, ...testData.restaurant },
 	{ hasTripBuilder: true, ...testData.offer },
 	{ hasTripBuilder: true, ...testData.attraction },
@@ -65,8 +71,7 @@ const Template: StoryFn<typeof Rows> = ({
 
 export const CardRow = Template.bind({});
 CardRow.args = {
-	dataArray: data.slice(0, 6),
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.slice(0, 5).map(createCardArgs),
 	componentType: 'card',
 	rowTitle: 'Card',
 	rowLink: link,
@@ -77,9 +82,7 @@ CardRow.parameters = {
 
 export const CoverRow = Template.bind({});
 CoverRow.args = {
-	dataArray: data.slice(0, 5),
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.slice(0, 5).map(createCoverArgs),
 	componentType: 'cover',
 	rowTitle: 'Cover',
 	rowLink: link,
@@ -90,9 +93,7 @@ CoverRow.parameters = {
 
 export const TidbitRow = Template.bind({});
 TidbitRow.args = {
-	dataArray: data.slice(0, 5),
-	listingsCategoryMap: testData.listingsCategoryMap,
-	heading: 4,
+	dataArray: data.slice(0, 5).map(createTidbitArgs),
 	componentType: 'tidbit',
 	rowTitle: 'Tidbit',
 	rowLink: link,
@@ -103,8 +104,11 @@ TidbitRow.parameters = {
 
 export const TileRow = Template.bind({});
 TileRow.args = {
-	dataArray: data,
-	heading: 6,
+	dataArray: data.map(({ title, link: tileLink, asset }) => ({
+		title,
+		link: tileLink,
+		background: asset?.thumbnail,
+	})),
 	componentType: 'tile',
 	rowTitle: 'Tile',
 	rowLink: link,
@@ -115,8 +119,7 @@ TileRow.parameters = {
 
 export const IconTileRow = Template.bind({});
 IconTileRow.args = {
-	dataArray: data,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.map((item) => ({ ...item, icon: faHome })),
 	componentType: 'iconTile',
 	rowTitle: 'Icon Tile',
 	rowLink: link,
@@ -127,8 +130,7 @@ IconTileRow.parameters = {
 
 export const PostcardRow = Template.bind({});
 PostcardRow.args = {
-	dataArray: data.slice(0, 4),
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.slice(0, 4).map(createPostcardArgs),
 	componentType: 'postcard',
 	rowTitle: 'Postcard',
 	rowLink: link,
@@ -139,8 +141,7 @@ PostcardRow.parameters = {
 
 export const ImageTidbitRow = Template.bind({});
 ImageTidbitRow.args = {
-	dataArray: data.slice(0, 4),
-	listingsCategoryMap: testData.listingsCategoryMap,
+	dataArray: data.slice(0, 4).map(createImageTidbitArgs),
 	componentType: 'imageTidbit',
 	rowTitle: 'Image Tidbit',
 	rowLink: link,
@@ -152,12 +153,11 @@ ImageTidbitRow.parameters = {
 export const IconTidbitRow = Template.bind({});
 IconTidbitRow.args = {
 	dataArray: [
-		{ ...data[5], icon: { name: 'home', appearance: 'solid' } },
-		{ ...data[4], icon: { name: 'paw', appearance: 'solid' } },
-		{ ...data[3], icon: 18 },
-		{ ...data[2], icon: { name: 'cat', appearance: 'solid' } },
+		{ ...data[5], icon: 'GB' },
+		{ ...data[4], icon: faPaw },
+		{ ...data[3], icon: 28 },
+		{ ...data[2], icon: faCat },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'iconTidbit',
 	rowTitle: 'Icon Tidbit',
 	rowLink: link,
@@ -169,12 +169,11 @@ IconTidbitRow.parameters = {
 export const DateTidbitRow = Template.bind({});
 DateTidbitRow.args = {
 	dataArray: [
-		data[5],
+		{ ...data[5], date: data[5].nextDate, category: data[5].cat },
 		{ date: '2023-10-31T00:00:00-07:00', ...data[4] },
-		data[3],
-		data[2],
+		{ ...data[3], date: data[3].startDate },
+		{ ...data[2], date: data[2].nextDate },
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 	componentType: 'dateTidbit',
 	rowTitle: 'Date Tidbit',
 	rowLink: link,

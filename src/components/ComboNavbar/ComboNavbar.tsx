@@ -1,5 +1,5 @@
-import React, { forwardRef, useState } from 'react';
-import { debounce } from 'lodash';
+import React, { useState } from 'react';
+import debounce from 'lodash-es/debounce';
 import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
 import { type LinkAsset } from '../Link';
@@ -12,15 +12,15 @@ import MobileNavigation, {
 	type MobileNavigationProps,
 } from '../MobileNavigation';
 import SearchInput, { type SearchInputProps } from '../SearchInput';
-import { type SVComponent } from '../../types/shared';
+import { type SVComponentWithRef } from '../../types/shared';
 import { type NavigationSearchProps } from '../NavigationSearch';
 import NavCallsToAction from '../NavCallsToAction';
 import ComboNavigation from '../ComboNavigation';
 import SocialIconContainer from '../SocialIconContainer';
 import SocialIcon from '../SocialIcon';
 import { type SocialTypes } from '../SocialIcon/SocialIcon';
-import styles from './ComboNavbar.module.css';
 import NavLogo, { type NavLogoProps } from '../NavLogo';
+import styles from './ComboNavbar.module.css';
 
 export type NavigationShortcutLink = {
 	/**
@@ -118,7 +118,7 @@ export type ComboNavbarProps = {
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
 	searchLabelHidden?: SearchInputProps['labelHidden'];
-} & SVComponent &
+} & SVComponentWithRef &
 	NavigationSearchProps;
 
 /**
@@ -140,66 +140,87 @@ export type ComboNavbarProps = {
  * - `--mobile-nav-search-padding-inline`, `--mobile-nav-search-padding-block`: Adjusts the mobile search input padding.
  */
 
-const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
-	function ComboNavbar(
-		{
-			navLists,
-			logoLink,
-			logoLabel,
-			logoAsset,
-			socialMedia,
-			ctaChildrenMobileHeader,
-			ctaChildrenMobileFooter,
-			headerWidgetsDesktop,
-			searchInputRef,
-			className = '',
-			shortcutLinks,
-			navMenuAriaLabel,
-			navMenuCloseIcon,
-			navHideMenuText,
-			navMenuOpenIcon,
-			menuCallouts,
-			searchLabel = 'Search',
-			searchName = 'mobile-nav-search',
-			searchHint,
-			searchLabelHidden = true,
-			searchPlaceholder = 'Search...',
-			navItemOpenIcon,
-			navItemCloseIcon,
-			...args
-		},
+const ComboNavbar = ({
+	navLists,
+	logoLink,
+	logoLabel,
+	logoAsset,
+	socialMedia,
+	ctaChildrenMobileHeader,
+	ctaChildrenMobileFooter,
+	headerWidgetsDesktop,
+	searchInputRef,
+	className = '',
+	shortcutLinks,
+	navMenuAriaLabel,
+	navMenuCloseIcon,
+	navHideMenuText,
+	navMenuOpenIcon,
+	menuCallouts,
+	searchLabel = 'Search',
+	searchName = 'mobile-nav-search',
+	searchHint,
+	searchLabelHidden = true,
+	searchPlaceholder = 'Search...',
+	navItemOpenIcon,
+	navItemCloseIcon,
+	ref,
+	...args
+}: ComboNavbarProps) => {
+	const [menuOpen, setMenuOpen] = useState(false);
+	const [shortcutLinksVisible, setShortcutLinksVisible] = useState(
+		shortcutLinks?.length || 0,
+	);
+	const shortcutLinksRef = React.useRef<HTMLDivElement>(null);
+	const [headerHeight, setHeaderHeight] = useState(0);
+	const headerRef = React.useRef<HTMLDivElement>(null);
+	React.useImperativeHandle(
 		ref,
-	) {
-		const [menuOpen, setMenuOpen] = useState(false);
-		const [shortcutLinksVisible, setShortcutLinksVisible] =
-			useState(shortcutLinks?.length || 0);
-		const shortcutLinksRef = React.useRef<HTMLDivElement>(null);
-		const [headerHeight, setHeaderHeight] = useState(0);
-		const headerRef = React.useRef<HTMLDivElement>(null);
-		React.useImperativeHandle(
-			ref,
-			() => headerRef.current as HTMLDivElement,
-		);
-		const menuBtnRef = React.useRef<HTMLButtonElement>(null);
+		() => headerRef.current as HTMLDivElement,
+	);
+	const menuBtnRef = React.useRef<HTMLButtonElement>(null);
 
-		const classes = getClasses({
-			classes: [
-				'navbar',
-				'combo-navbar',
-				'combo',
-				menuOpen ? 'open' : 'closed',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		let primaryNav: NavListType | undefined;
-		navLists.forEach((list) => {
-			if (list.type === 'primary' || list.type === undefined) {
-				primaryNav = list;
-			}
-		});
+	const classes = getClasses({
+		classes: [
+			'navbar',
+			'combo-navbar',
+			'combo',
+			menuOpen ? 'open' : 'closed',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	let primaryNav: NavListType | undefined;
+	navLists.forEach((list) => {
+		if (list.type === 'primary' || list.type === undefined) {
+			primaryNav = list;
+		}
+	});
 
-		const MobileSocialsContainer = (
+	const MobileSocialsContainer = (
+		<SocialIconContainer className={styles.socials}>
+			{socialMedia?.map((icon) => (
+				<li
+					key={icon.social_network}
+					className={styles.social}
+				>
+					<SocialIcon
+						socialName={
+							icon.social_network as keyof SocialTypes
+						}
+						sizeVariant='sm'
+						link={icon.link}
+					/>
+				</li>
+			))}
+		</SocialIconContainer>
+	);
+
+	const DesktopSocialsContainer = (
+		<>
+			<span className={styles['social-title']}>
+				Follow&nbsp;Us
+			</span>
 			<SocialIconContainer className={styles.socials}>
 				{socialMedia?.map((icon) => (
 					<li
@@ -210,290 +231,180 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 							socialName={
 								icon.social_network as keyof SocialTypes
 							}
-							sizeVariant='sm'
+							sizeVariant='md'
 							link={icon.link}
 						/>
 					</li>
 				))}
 			</SocialIconContainer>
-		);
+		</>
+	);
 
-		const DesktopSocialsContainer = (
-			<>
-				<span className={styles['social-title']}>
-					Follow&nbsp;Us
-				</span>
-				<SocialIconContainer className={styles.socials}>
-					{socialMedia?.map((icon) => (
-						<li
-							key={icon.social_network}
-							className={styles.social}
-						>
-							<SocialIcon
-								socialName={
-									icon.social_network as keyof SocialTypes
-								}
-								sizeVariant='md'
-								link={icon.link}
-							/>
-						</li>
-					))}
-				</SocialIconContainer>
-			</>
-		);
-
-		const checkOverflow = React.useCallback((root: HTMLElement) => {
-			if (root.scrollWidth > root.clientWidth) {
-				setShortcutLinksVisible((prev) => (prev || 1) - 1);
-				requestAnimationFrame(() => {
-					checkOverflow(root);
-				});
-			}
-		}, []);
-
-		const handleResize = React.useCallback(
-			(root: HTMLElement) => {
-				setShortcutLinksVisible(shortcutLinks?.length || 0);
-				requestAnimationFrame(() => {
-					checkOverflow(root);
-				});
-			},
-			[shortcutLinks?.length, checkOverflow],
-		);
-
-		React.useEffect(() => {
-			const { current } = shortcutLinksRef;
-			if (!current || !shortcutLinks?.length) return () => {};
-
-			const debounceResize = debounce(
-				() => handleResize(current),
-				100,
-			);
-
-			setTimeout(() => {
-				debounceResize();
-			}, 1);
-
-			['resize', 'orientationchange'].forEach((event) => {
-				window.addEventListener(event, debounceResize);
+	const checkOverflow = React.useCallback((root: HTMLElement) => {
+		if (root.scrollWidth > root.clientWidth) {
+			setShortcutLinksVisible((prev) => (prev || 1) - 1);
+			requestAnimationFrame(() => {
+				checkOverflow(root);
 			});
+		}
+	}, []);
 
-			return () => {
-				['resize', 'orientationchange'].forEach((event) => {
-					window.removeEventListener(event, debounceResize);
-				});
-			};
-		}, [shortcutLinksRef, handleResize, shortcutLinks?.length]);
+	const handleResize = React.useCallback(
+		(root: HTMLElement) => {
+			setShortcutLinksVisible(shortcutLinks?.length || 0);
+			requestAnimationFrame(() => {
+				checkOverflow(root);
+			});
+		},
+		[shortcutLinks?.length, checkOverflow],
+	);
 
-		React.useEffect(() => {
-			const { current } = headerRef;
-			if (!current) return () => {};
-			setHeaderHeight(current.clientHeight);
+	React.useEffect(() => {
+		const { current } = shortcutLinksRef;
+		if (!current || !shortcutLinks?.length) return () => {};
 
+		const debounceResize = debounce(
+			() => handleResize(current),
+			100,
+		);
+
+		setTimeout(() => {
+			debounceResize();
+		}, 1);
+
+		['resize', 'orientationchange'].forEach((event) => {
+			window.addEventListener(event, debounceResize);
+		});
+
+		return () => {
 			['resize', 'orientationchange'].forEach((event) => {
-				window.addEventListener(event, () => {
+				window.removeEventListener(event, debounceResize);
+			});
+		};
+	}, [shortcutLinksRef, handleResize, shortcutLinks?.length]);
+
+	React.useEffect(() => {
+		const { current } = headerRef;
+		if (!current) return () => {};
+		setHeaderHeight(current.clientHeight);
+
+		['resize', 'orientationchange'].forEach((event) => {
+			window.addEventListener(event, () => {
+				setHeaderHeight(current.clientHeight);
+			});
+		});
+
+		return () => {
+			['resize', 'orientationchange'].forEach((event) => {
+				window.removeEventListener(event, () => {
 					setHeaderHeight(current.clientHeight);
 				});
 			});
+		};
+	}, [headerRef]);
 
-			return () => {
-				['resize', 'orientationchange'].forEach((event) => {
-					window.removeEventListener(event, () => {
-						setHeaderHeight(current.clientHeight);
+	const handleEscape = React.useCallback(
+		(event: KeyboardEvent) => {
+			if (event.key === 'Escape' || event.key === 'ArrowUp') {
+				setMenuOpen(false);
+				const { current } = menuBtnRef;
+				if (current) {
+					requestAnimationFrame(() => {
+						current.focus();
 					});
-				});
-			};
-		}, [headerRef]);
-
-		const handleEscape = React.useCallback(
-			(event: KeyboardEvent) => {
-				if (event.key === 'Escape' || event.key === 'ArrowUp') {
-					setMenuOpen(false);
-					const { current } = menuBtnRef;
-					if (current) {
-						requestAnimationFrame(() => {
-							current.focus();
-						});
-					}
 				}
-			},
-			[menuBtnRef],
-		);
-
-		React.useEffect(() => {
-			if (menuOpen && typeof window !== 'undefined') {
-				window.addEventListener('keydown', handleEscape);
-				return () =>
-					window.removeEventListener('keydown', handleEscape);
 			}
-			return () => {};
-		}, [menuOpen, handleEscape]);
+		},
+		[menuBtnRef],
+	);
 
-		return (
-			<ErrorBoundary name='Combo Navbar'>
-				<div
-					{...args}
-					className={classes}
-					ref={headerRef}
-					style={
-						{
-							'--header-height': `${headerHeight}px`,
-						} as React.CSSProperties
-					}
-				>
-					<div className={styles.desktop}>
-						<div className={styles.logo}>
-							<NavLogo
-								asset={logoAsset}
-								label={logoLabel}
-								link={logoLink}
-							/>
-						</div>
-						<div className={styles['desktop-nav-wrapper']}>
-							{primaryNav !== undefined && (
-								<div
-									className={
-										styles['primary-wrapper']
-									}
-								>
-									<nav
-										className={
-											styles['shortcut-links']
-										}
-										ref={shortcutLinksRef}
-									>
-										<ul>
-											{shortcutLinks?.map(
-												(shortcut, index) => {
-													if (
-														index >=
-														shortcutLinksVisible
-													) {
-														return null;
-													}
+	React.useEffect(() => {
+		if (menuOpen && typeof window !== 'undefined') {
+			window.addEventListener('keydown', handleEscape);
+			return () =>
+				window.removeEventListener('keydown', handleEscape);
+		}
+		return () => {};
+	}, [menuOpen, handleEscape]);
 
-													return (
-														<li
-															key={`${shortcut.title}${shortcut.link.url}`}
-															className={
-																styles[
-																	'shortcut-link'
-																]
-															}
-														>
-															<a
-																href={
-																	shortcut
-																		.link
-																		.url
-																}
-																rel='noreferrer'
-																target='_blank'
-															>
-																{
-																	shortcut.title
-																}
-															</a>
-														</li>
-													);
-												},
-											)}
-										</ul>
-									</nav>
-									<NavCallsToAction>
-										{headerWidgetsDesktop}
-									</NavCallsToAction>
-									<NavMenuButton
-										ref={menuBtnRef}
-										className={
-											styles['mobile-nav-menu']
-										}
-										onKeyDown={(e) => {
-											if (e.key === 'ArrowDown') {
-												setMenuOpen(true);
-											}
-										}}
-										menuOpen={menuOpen}
-										setMenuOpen={setMenuOpen}
-										hideMenuText={navHideMenuText}
-										aria-label={navMenuAriaLabel}
-										openIcon={navMenuOpenIcon}
-										closeIcon={navMenuCloseIcon}
-									/>
-								</div>
-							)}
-						</div>
-						{menuOpen && (
-							<div
-								className={styles['combo-menu-wrapper']}
-							>
-								<div
-									className={
-										styles['desktop-nav-body']
-									}
-								>
-									<ComboNavigation
-										navLists={navLists}
-										navOpen={menuOpen}
-										openIcon={navItemOpenIcon}
-										closeIcon={navItemCloseIcon}
-									/>
-								</div>
-								<div
-									className={
-										styles['desktop-nav-search']
-									}
-								>
-									<SearchInput
-										className={
-											styles['search-input']
-										}
-										ref={searchInputRef}
-										label={searchLabel}
-										name={searchName}
-										placeholder={searchPlaceholder}
-										hint={searchHint}
-										labelHidden={searchLabelHidden}
-									/>
-								</div>
-								<div
-									className={
-										styles['desktop-nav-social']
-									}
-								>
-									{DesktopSocialsContainer}
-								</div>
-								{!!menuCallouts && (
-									<div
-										className={
-											styles[
-												'desktop-nav-callouts'
-											]
-										}
-									>
-										{menuCallouts}
-									</div>
-								)}
-							</div>
-						)}
+	return (
+		<ErrorBoundary name='Combo Navbar'>
+			<div
+				{...args}
+				className={classes}
+				ref={headerRef}
+				style={
+					{
+						'--header-height': `${headerHeight}px`,
+					} as React.CSSProperties
+				}
+			>
+				<div className={styles.desktop}>
+					<div className={styles.logo}>
+						<NavLogo
+							asset={logoAsset}
+							label={logoLabel}
+							link={logoLink}
+						/>
 					</div>
-					<div className={styles['mobile-tablet']}>
-						<div className={styles['mobile-nav-header']}>
-							<div className={styles['mobile-logo']}>
-								<NavLogo
-									asset={logoAsset}
-									label={logoLabel}
-									link={logoLink}
-								/>
-							</div>
-							<div className={styles['mobile-cta']}>
+					<div className={styles['desktop-nav-wrapper']}>
+						{primaryNav !== undefined && (
+							<div className={styles['primary-wrapper']}>
+								<nav
+									className={styles['shortcut-links']}
+									ref={shortcutLinksRef}
+								>
+									<ul>
+										{shortcutLinks?.map(
+											(shortcut, index) => {
+												if (
+													index >=
+													shortcutLinksVisible
+												) {
+													return null;
+												}
+
+												return (
+													<li
+														key={`${shortcut.title}${shortcut.link.url}`}
+														className={
+															styles[
+																'shortcut-link'
+															]
+														}
+													>
+														<a
+															href={
+																shortcut
+																	.link
+																	.url
+															}
+															rel='noreferrer'
+															target='_blank'
+														>
+															{
+																shortcut.title
+															}
+														</a>
+													</li>
+												);
+											},
+										)}
+									</ul>
+								</nav>
 								<NavCallsToAction>
-									{ctaChildrenMobileHeader}
+									{headerWidgetsDesktop}
 								</NavCallsToAction>
 								<NavMenuButton
+									ref={menuBtnRef}
 									className={
 										styles['mobile-nav-menu']
 									}
+									onKeyDown={(e) => {
+										if (e.key === 'ArrowDown') {
+											setMenuOpen(true);
+										}
+									}}
 									menuOpen={menuOpen}
 									setMenuOpen={setMenuOpen}
 									hideMenuText={navHideMenuText}
@@ -502,95 +413,147 @@ const ComboNavbar = forwardRef<HTMLDivElement, ComboNavbarProps>(
 									closeIcon={navMenuCloseIcon}
 								/>
 							</div>
-						</div>
-						{menuOpen && (
+						)}
+					</div>
+					{menuOpen && (
+						<div className={styles['combo-menu-wrapper']}>
+							<div className={styles['desktop-nav-body']}>
+								<ComboNavigation
+									navLists={navLists}
+									navOpen={menuOpen}
+									openIcon={navItemOpenIcon}
+									closeIcon={navItemCloseIcon}
+								/>
+							</div>
 							<div
-								className={styles['mobile-nav-wrapper']}
+								className={styles['desktop-nav-search']}
+							>
+								<SearchInput
+									className={styles['search-input']}
+									ref={searchInputRef}
+									label={searchLabel}
+									name={searchName}
+									placeholder={searchPlaceholder}
+									hint={searchHint}
+									labelHidden={searchLabelHidden}
+								/>
+							</div>
+							<div
+								className={styles['desktop-nav-social']}
+							>
+								{DesktopSocialsContainer}
+							</div>
+							{!!menuCallouts && (
+								<div
+									className={
+										styles['desktop-nav-callouts']
+									}
+								>
+									{menuCallouts}
+								</div>
+							)}
+						</div>
+					)}
+				</div>
+				<div className={styles['mobile-tablet']}>
+					<div className={styles['mobile-nav-header']}>
+						<div className={styles['mobile-logo']}>
+							<NavLogo
+								asset={logoAsset}
+								label={logoLabel}
+								link={logoLink}
+							/>
+						</div>
+						<div className={styles['mobile-cta']}>
+							<NavCallsToAction>
+								{ctaChildrenMobileHeader}
+							</NavCallsToAction>
+							<NavMenuButton
+								className={styles['mobile-nav-menu']}
+								menuOpen={menuOpen}
+								setMenuOpen={setMenuOpen}
+								hideMenuText={navHideMenuText}
+								aria-label={navMenuAriaLabel}
+								openIcon={navMenuOpenIcon}
+								closeIcon={navMenuCloseIcon}
+							/>
+						</div>
+					</div>
+					{menuOpen && (
+						<div className={styles['mobile-nav-wrapper']}>
+							<div
+								className={styles['mobile-nav-search']}
+							>
+								<SearchInput
+									className={styles['search-input']}
+									ref={searchInputRef}
+									label={searchLabel}
+									name={searchName}
+									placeholder={searchPlaceholder}
+									hint={searchHint}
+									labelHidden={searchLabelHidden}
+								/>
+							</div>
+							<div
+								className={
+									styles['mobile-nav-body-and-footer']
+								}
 							>
 								<div
 									className={
-										styles['mobile-nav-search']
+										styles['mobile-nav-body']
 									}
 								>
-									<SearchInput
-										className={
-											styles['search-input']
-										}
-										ref={searchInputRef}
-										label={searchLabel}
-										name={searchName}
-										placeholder={searchPlaceholder}
-										hint={searchHint}
-										labelHidden={searchLabelHidden}
+									<MobileNavigation
+										navLists={navLists}
+										navOpen={menuOpen}
+										openIcon={navItemOpenIcon}
+										closeIcon={navItemCloseIcon}
 									/>
 								</div>
 								<div
 									className={
-										styles[
-											'mobile-nav-body-and-footer'
-										]
+										styles['mobile-nav-footer']
 									}
 								>
-									<div
-										className={
-											styles['mobile-nav-body']
-										}
-									>
-										<MobileNavigation
-											navLists={navLists}
-											navOpen={menuOpen}
-											openIcon={navItemOpenIcon}
-											closeIcon={navItemCloseIcon}
-										/>
-									</div>
-									<div
-										className={
-											styles['mobile-nav-footer']
-										}
-									>
-										{MobileSocialsContainer}
-										{!!menuCallouts && (
-											<div
-												className={
-													styles[
-														'mobile-nav-callouts'
-													]
-												}
-											>
-												{menuCallouts}
-											</div>
-										)}
-										{!!ctaChildrenMobileFooter && (
-											<div
-												className={
-													styles['mobile-cta']
-												}
-											>
-												{
-													ctaChildrenMobileFooter
-												}
-											</div>
-										)}
-									</div>
+									{MobileSocialsContainer}
+									{!!menuCallouts && (
+										<div
+											className={
+												styles[
+													'mobile-nav-callouts'
+												]
+											}
+										>
+											{menuCallouts}
+										</div>
+									)}
+									{!!ctaChildrenMobileFooter && (
+										<div
+											className={
+												styles['mobile-cta']
+											}
+										>
+											{ctaChildrenMobileFooter}
+										</div>
+									)}
 								</div>
-								{!!menuCallouts && (
-									<div
-										className={
-											styles[
-												'tablet-nav-callouts'
-											]
-										}
-									>
-										{menuCallouts}
-									</div>
-								)}
 							</div>
-						)}
-					</div>
+							{!!menuCallouts && (
+								<div
+									className={
+										styles['tablet-nav-callouts']
+									}
+								>
+									{menuCallouts}
+								</div>
+							)}
+						</div>
+					)}
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default ComboNavbar;

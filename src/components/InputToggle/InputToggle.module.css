@@ -1,73 +1,211 @@
+:where(.toggle) {
+	/* Wrapper variables */
+	--toggle-wrapper-height-sm: var(
+		--toggle-wrapper-height-sm-override,
+		20px
+	);
+	--toggle-wrapper-height-lg: var(
+		--toggle-wrapper-height-lg-override,
+		24px
+	);
+
+	/* Root variables */
+	--toggle-root-background: var(
+		--toggle-root-background-override,
+		var(--gray-100)
+	);
+	--toggle-root-background-on: var(
+		--toggle-root-background-on-override,
+		var(--brand-600)
+	);
+	--toggle-root-background-on-hover: var(
+		--toggle-root-background-on-hover-override,
+		var(--brand-700)
+	);
+	--toggle-root-background-disabled: var(
+		--toggle-root-background-disabled-override,
+		var(--gray-100)
+	);
+	--toggle-root-border-radius: var(
+		--toggle-root-border-radius-override,
+		var(--radius-xl)
+	);
+	--toggle-root-width-sm: var(--toggle-root-width-sm-override, 36px);
+	--toggle-root-height-sm: var(
+		--toggle-root-height-sm-override,
+		var(--space-5)
+	);
+	--toggle-root-width-lg: var(--toggle-root-width-lg-override, 44px);
+	--toggle-root-height-lg: var(
+		--toggle-root-height-lg-override,
+		var(--space-6)
+	);
+	--toggle-root-outline: var(
+		--toggle-root-outline-override,
+		var(--ring-gray)
+	);
+	--toggle-root-outline-on: var(
+		--toggle-root-outline-on-override,
+		var(--ring-brand)
+	);
+
+	/* Thumb variables */
+	--toggle-thumb-width-sm: var(
+		--toggle-thumb-width-sm-override,
+		var(--space-4)
+	);
+	--toggle-thumb-height-sm: var(
+		--toggle-thumb-height-sm-override,
+		var(--space-4)
+	);
+	--toggle-thumb-width-lg: var(
+		--toggle-thumb-width-lg-override,
+		var(--space-5)
+	);
+	--toggle-thumb-height-lg: var(
+		--toggle-thumb-height-lg-override,
+		var(--space-5)
+	);
+	--toggle-thumb-background: var(
+		--toggle-thumb-background-override,
+		var(--base-white)
+	);
+	--toggle-thumb-background-disabled: var(
+		--toggle-thumb-background-disabled-override,
+		var(--gray-50)
+	);
+	--toggle-thumb-border-radius: var(
+		--toggle-thumb-border-radius-override,
+		var(--radius-full)
+	);
+	--toggle-thumb-box-shadow: var(
+		--toggle-thumb-box-shadow-override,
+		var(--shadow-sm)
+	);
+	--toggle-thumb-transform: var(
+		--toggle-thumb-transform-override,
+		translateX(2px) translateY(-50%)
+	);
+	--toggle-thumb-transform-on-sm: var(
+		--toggle-thumb-transform-on-sm-override,
+		translateX(18px) translateY(-50%)
+	);
+	--toggle-thumb-transform-on-lg: var(
+		--toggle-thumb-transform-on-lg-override,
+		translateX(22px) translateY(-50%)
+	);
+
+	/* Label variables */
+	--toggle-label-padding-left: var(
+		--toggle-label-padding-left-override,
+		var(--space-2)
+	);
+	--toggle-label-font-size-sm: var(
+		--toggle-label-font-size-sm-override,
+		var(--font-size-text-sm)
+	);
+	--toggle-label-line-height-sm: var(
+		--toggle-label-line-height-sm-override,
+		var(--font-lineheight-text-md)
+	);
+	--toggle-label-font-size-lg: var(
+		--toggle-label-font-size-lg-override,
+		var(--font-size-text-md)
+	);
+	--toggle-label-line-height-lg: var(
+		--toggle-label-line-height-lg-override,
+		var(--font-lineheight-body-md)
+	);
+	--toggle-label-font-weight: var(
+		--toggle-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--toggle-label-color: var(
+		--toggle-label-color-override,
+		var(--gray-700)
+	);
+
+	/* Hint text variables */
+	--toggle-hint-font-weight: var(
+		--toggle-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--toggle-hint-color: var(
+		--toggle-hint-color-override,
+		var(--gray-600)
+	);
+}
+
 :where(.toggle, .toggle .toggle-wrapper) {
 	display: inline-flex;
 	position: relative;
 }
 
 :where(.toggle.sm .toggle-wrapper) {
-	height: 20px;
+	height: var(--toggle-wrapper-height-sm);
 }
 
 :where(.toggle.lg .toggle-wrapper) {
-	height: 24px;
+	height: var(--toggle-wrapper-height-lg);
 }
 
 :where(.toggle .toggle-root:focus-visible) {
-	outline: var(--ring-gray) !important;
+	outline: var(--toggle-root-outline) !important;
 }
 
 :where(.toggle .toggle-root) {
 	all: unset;
-	background-color: var(--gray-100);
+	background-color: var(--toggle-root-background);
 	position: relative;
 	-webkit-tap-highlight-color: rgba(0, 0, 0, 0);
-	border-radius: var(--radius-xl);
+	border-radius: var(--toggle-root-border-radius);
 	flex-shrink: 0;
 	cursor: pointer;
 }
 
 :where(.toggle .toggle-root[data-state='on']:focus-visible) {
-	outline: var(--ring-brand) !important;
+	outline: var(--toggle-root-outline-on) !important;
 }
 
 :where(.toggle .toggle-root[data-state='on']) {
-	background-color: var(--brand-600);
+	background-color: var(--toggle-root-background-on);
 }
 
 :where(.toggle.sm .toggle-root) {
-	width: 36px;
-	height: var(--space-5);
+	width: var(--toggle-root-width-sm);
+	height: var(--toggle-root-height-sm);
 }
 
 :where(.toggle.lg .toggle-root) {
-	width: 44px;
-	height: var(--space-6);
+	width: var(--toggle-root-width-lg);
+	height: var(--toggle-root-height-lg);
 }
 
 @media (hover: hover) {
 	:where(.toggle .toggle-root[data-state='on']:hover) {
-		background-color: var(--brand-700);
+		background-color: var(--toggle-root-background-on-hover);
 		transition: background-color 200ms ease 0s;
 	}
 }
 
 :where(.toggle.sm .toggle-thumb) {
-	width: var(--space-4);
-	height: var(--space-4);
+	width: var(--toggle-thumb-width-sm);
+	height: var(--toggle-thumb-height-sm);
 }
 
 :where(.toggle.lg .toggle-thumb) {
-	width: var(--space-5);
-	height: var(--space-5);
+	width: var(--toggle-thumb-width-lg);
+	height: var(--toggle-thumb-height-lg);
 }
 
 :where(.toggle .toggle-thumb) {
 	position: absolute;
 	top: 50%;
 	display: block;
-	background-color: var(--base-white);
-	border-radius: var(--radius-full);
-	box-shadow: var(--shadow-sm);
-	transform: translateX(2px) translateY(-50%);
+	background-color: var(--toggle-thumb-background);
+	border-radius: var(--toggle-thumb-border-radius);
+	box-shadow: var(--toggle-thumb-box-shadow);
+	transform: var(--toggle-thumb-transform);
 	transition: transform 200ms ease 50ms,
 		background-color 200ms ease 0s;
 	will-change: transform;
@@ -75,51 +213,47 @@
 }
 
 :where(.toggle.sm .toggle-thumb[data-state='on']) {
-	transform: translateX(18px) translateY(-50%);
+	transform: var(--toggle-thumb-transform-on-sm);
 }
 
 :where(.toggle.lg .toggle-thumb[data-state='on']) {
-	transform: translateX(22px) translateY(-50%);
+	transform: var(--toggle-thumb-transform-on-lg);
 }
 
 :where(.toggle .label) {
-	padding-left: var(--space-2);
+	padding-left: var(--toggle-label-padding-left);
 	display: inline-flex;
 	flex-direction: column;
 }
 
 :where(.toggle.sm label, .toggle.sm .hint-text) {
-	font-size: var(--font-size-text-sm);
-	line-height: var(--font-lineheight-text-md);
+	font-size: var(--toggle-label-font-size-sm);
+	line-height: var(--toggle-label-line-height-sm);
 }
 
 :where(.toggle.lg label, .toggle.lg .hint-text) {
-	font-size: var(--font-size-text-md);
-	line-height: var(--font-lineheight-body-md);
+	font-size: var(--toggle-label-font-size-lg);
+	line-height: var(--toggle-label-line-height-lg);
 }
 
 :where(.toggle label) {
-	font-weight: var(--font-weight-medium);
-	color: var(--gray-700);
+	font-weight: var(--toggle-label-font-weight);
+	color: var(--toggle-label-color);
 }
 
 :where(.toggle .hint-text) {
-	font-weight: var(--font-weight-regular);
-	color: var(--gray-600);
+	font-weight: var(--toggle-hint-font-weight);
+	color: var(--toggle-hint-color);
 }
 
-:where(
-		.toggle .toggle-root[disabled],
-		.toggle .toggle-root[aria-disabled='true'],
-
-	) {
-	background-color: var(--gray-100);
+:where(.toggle .toggle-root[disabled], .toggle
+		.toggle-root[aria-disabled='true'], ) {
+	background-color: var(--toggle-root-background-disabled);
 	cursor: not-allowed;
 }
 
-:where(
-		.toggle .toggle-root[disabled] + .toggle-thumb,
-		.toggle .toggle-root[aria-disabled='true'] + .toggle-thumb
-	) {
-	background-color: var(--gray-50);
+:where(.toggle .toggle-root[disabled] + .toggle-thumb, .toggle
+		.toggle-root[aria-disabled='true']
+		+ .toggle-thumb) {
+	background-color: var(--toggle-thumb-background-disabled);
 }

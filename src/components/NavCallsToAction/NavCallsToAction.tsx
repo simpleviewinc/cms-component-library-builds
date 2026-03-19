@@ -1,11 +1,10 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './NavCallsToAction.module.css';
 
-export type NavCallsToActionProps = SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+export type NavCallsToActionProps = SVComponentWithChildrenAndRef;
 
 /**
  * The Nav Calls to Action component accepts any children and maintains them in a vertically centered row.
@@ -14,13 +13,12 @@ export type NavCallsToActionProps = SVComponentWithChildren &
  * - `--nav-cta-color-override`: overrides the text color
  * - `--nav-cta-background-override`: overrides the background color
  */
-const NavCallsToAction = forwardRef<
-	HTMLDivElement,
-	NavCallsToActionProps
->(function NavCallsToAction(
-	{ children, className = '', ...otherProps },
+const NavCallsToAction = ({
+	children,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: NavCallsToActionProps) => {
 	const classes = getClasses({
 		classes: [
 			'nav-calls-to-action',
@@ -40,6 +38,5 @@ const NavCallsToAction = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default NavCallsToAction;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import Jumplist, { type JumplistProps } from './Jumplist';
 import JumplistItem from './JumplistItem';
 import { Text } from '../Text';

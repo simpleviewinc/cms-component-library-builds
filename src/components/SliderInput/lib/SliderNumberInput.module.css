@@ -1,39 +1,196 @@
-:where(.slider-number-input),
-:where(.slider-number-input label) {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
+:where(.slider-number-input) {
+	/* Define all overridable variables at root for easy access */
+	/* These are also accessible via .slider-input */
+	--slider-number-input-display: var(
+		--slider-number-input-display-override,
+		flex
+	);
+	--slider-number-input-flex-direction: var(
+		--slider-number-input-flex-direction-override,
+		column
+	);
+	--slider-number-input-gap: var(
+		--slider-number-input-gap-override,
+		6px
+	);
+	--slider-number-input-label-display: var(
+		--slider-number-input-label-display-override,
+		flex
+	);
+	--slider-number-input-label-flex-direction: var(
+		--slider-number-input-label-flex-direction-override,
+		column
+	);
+	--slider-number-input-label-gap: var(
+		--slider-number-input-label-gap-override,
+		6px
+	);
+	--slider-number-input-label-color: var(
+		--slider-number-input-label-color-override,
+		var(--gray-700)
+	);
+	--slider-number-input-label-font-size: var(
+		--slider-number-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-number-input-label-font-weight: var(
+		--slider-number-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--slider-number-input-label-line-height: var(
+		--slider-number-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--slider-number-input-wrapper-display: var(
+		--slider-number-input-wrapper-display-override,
+		flex
+	);
+	--slider-number-input-wrapper-bg-color: var(
+		--slider-number-input-wrapper-bg-color-override,
+		var(--base-white)
+	);
+	--slider-number-input-wrapper-border: var(
+		--slider-number-input-wrapper-border-override,
+		1px solid var(--gray-300)
+	);
+	--slider-number-input-wrapper-border-radius: var(
+		--slider-number-input-wrapper-border-radius-override,
+		var(--radius-md)
+	);
+	--slider-number-input-wrapper-padding: var(
+		--slider-number-input-wrapper-padding-override,
+		8px 12px
+	);
+	--slider-number-input-wrapper-color: var(
+		--slider-number-input-wrapper-color-override,
+		var(--gray-900)
+	);
+	--slider-number-input-wrapper-font-size: var(
+		--slider-number-input-wrapper-font-size-override,
+		var(--font-size-text-md)
+	);
+	--slider-number-input-wrapper-letter-spacing: var(
+		--slider-number-input-wrapper-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--slider-number-input-wrapper-font-weight: var(
+		--slider-number-input-wrapper-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-wrapper-line-height: var(
+		--slider-number-input-wrapper-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--slider-number-input-wrapper-max-width: var(
+		--slider-number-input-wrapper-max-width-override,
+		none
+	);
+	--slider-number-input-wrapper-outline-focus: var(
+		--slider-number-input-wrapper-outline-focus-override,
+		var(--ring-brand)
+	);
+	--slider-number-input-bg-color: var(
+		--slider-number-input-bg-color-override,
+		var(--base-white)
+	);
+	--slider-number-input-color: var(
+		--slider-number-input-color-override,
+		var(--gray-900)
+	);
+	--slider-number-input-font-size: var(
+		--slider-number-input-font-size-override,
+		var(--font-size-text-md)
+	);
+	--slider-number-input-font-weight: var(
+		--slider-number-input-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-line-height: var(
+		--slider-number-input-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--slider-number-input-padding: var(
+		--slider-number-input-padding-override,
+		0
+	);
+	--slider-number-input-max-width: var(
+		--slider-number-input-max-width-override,
+		68px
+	);
+	--slider-number-input-md-padding: var(
+		--slider-number-input-md-padding-override,
+		9.334px 13.334px
+	);
+	--slider-number-input-disabled-bg-color: var(
+		--slider-number-input-disabled-bg-color-override,
+		var(--gray-50)
+	);
+	--slider-number-input-disabled-color: var(
+		--slider-number-input-disabled-color-override,
+		var(--gray-500)
+	);
+	--slider-number-input-disabled-cursor: var(
+		--slider-number-input-disabled-cursor-override,
+		not-allowed
+	);
+	--slider-number-input-hint-align-self: var(
+		--slider-number-input-hint-align-self-override,
+		stretch
+	);
+	--slider-number-input-hint-color: var(
+		--slider-number-input-hint-color-override,
+		var(--gray-600)
+	);
+	--slider-number-input-hint-font-size: var(
+		--slider-number-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-number-input-hint-font-weight: var(
+		--slider-number-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-hint-line-height: var(
+		--slider-number-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+
+	display: var(--slider-number-input-display);
+	flex-direction: var(--slider-number-input-flex-direction);
+	gap: var(--slider-number-input-gap);
 }
 
 :where(.slider-number-input label) {
-	color: var(--gray-700);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-sm);
+	display: var(--slider-number-input-label-display);
+	flex-direction: var(--slider-number-input-label-flex-direction);
+	gap: var(--slider-number-input-label-gap);
+	color: var(--slider-number-input-label-color);
+	font-size: var(--slider-number-input-label-font-size);
+	font-weight: var(--slider-number-input-label-font-weight);
+	line-height: var(--slider-number-input-label-line-height);
 }
 
 :where(.slider-number-input .input-wrapper) {
-	display: flex;
-	background-color: var(--base-white);
-	border: 1px solid var(--gray-300);
-	border-radius: var(--radius-md);
-	padding: 8px 12px;
-	color: var(--gray-900);
-	font-size: var(--font-size-text-md);
-	letter-spacing: var(--font-letterspacing-text-md);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-md);
-	max-width: var(--slide-number-input-wrapper-max-width);
+	display: var(--slider-number-input-wrapper-display);
+	background-color: var(--slider-number-input-wrapper-bg-color);
+	border: var(--slider-number-input-wrapper-border);
+	border-radius: var(--slider-number-input-wrapper-border-radius);
+	padding: var(--slider-number-input-wrapper-padding);
+	color: var(--slider-number-input-wrapper-color);
+	font-size: var(--slider-number-input-wrapper-font-size);
+	letter-spacing: var(--slider-number-input-wrapper-letter-spacing);
+	font-weight: var(--slider-number-input-wrapper-font-weight);
+	line-height: var(--slider-number-input-wrapper-line-height);
+	max-width: var(--slider-number-input-wrapper-max-width);
 }
 
 :where(.slider-number-input input) {
-	background-color: var(--base-white);
-	color: var(--gray-900);
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-md);
-	padding: 0;
-	max-width: var(--slide-number-input-max-width, 68px);
+	background-color: var(--slider-number-input-bg-color);
+	color: var(--slider-number-input-color);
+	font-size: var(--slider-number-input-font-size);
+	font-weight: var(--slider-number-input-font-weight);
+	line-height: var(--slider-number-input-line-height);
+	padding: var(--slider-number-input-padding);
+	max-width: var(--slider-number-input-max-width);
 }
 
 :where(.slider-number-input input):focus {
@@ -41,23 +198,23 @@
 }
 
 :where(.slider-number-input .input-wrapper:has(input:focus)) {
-	outline: var(--ring-brand);
+	outline: var(--slider-number-input-wrapper-outline-focus);
 }
 
 :where(.slider-number-input.md input) {
-	padding: 9.334px 13.334px;
+	padding: var(--slider-number-input-md-padding);
 }
 
 :where(.slider-number-input input:disabled) {
-	background-color: var(--gray-50);
-	color: var(--gray-500);
-	cursor: not-allowed;
+	background-color: var(--slider-number-input-disabled-bg-color);
+	color: var(--slider-number-input-disabled-color);
+	cursor: var(--slider-number-input-disabled-cursor);
 }
 
 :where(.hint) {
-	align-self: stretch;
-	color: var(--gray-600);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-sm);
+	align-self: var(--slider-number-input-hint-align-self);
+	color: var(--slider-number-input-hint-color);
+	font-size: var(--slider-number-input-hint-font-size);
+	font-weight: var(--slider-number-input-hint-font-weight);
+	line-height: var(--slider-number-input-hint-line-height);
 }

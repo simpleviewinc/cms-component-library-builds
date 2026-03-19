@@ -1,41 +1,39 @@
-import React, { forwardRef } from 'react';
-import { SVComponentWithChildren } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import Link, { LinkAsset } from './Link';
 
-export type WrapLinkProps = {
+type WrapLinkAnchorProps = {
 	/**
-	 * A `link` object. See the `Link` component for more details.
+	 * A `link` object. When provided, renders an `<a>` tag via the Link component.
 	 */
-	link?: LinkAsset | null;
-} & SVComponentWithChildren &
-	(
-		| React.HTMLAttributes<HTMLAnchorElement>
-		| React.HTMLAttributes<HTMLSpanElement>
-	);
+	link: LinkAsset;
+} & SVComponentWithChildrenAndRef<'a'>;
+
+type WrapLinkSpanProps = {
+	link?: undefined;
+} & SVComponentWithChildrenAndRef<'span'>;
+
+export type WrapLinkProps = WrapLinkAnchorProps | WrapLinkSpanProps;
 
 /**
  * The `WrapLink` component takes an optional `link` property and, if it exists, renders an anchor (`<a>`) tag. Otherwise, it renders a `<span>` tag.
  */
-const WrapLink = forwardRef<
-	HTMLSpanElement | HTMLAnchorElement,
-	WrapLinkProps
->(function WrapLink(
-	{ children, link = undefined, className = '', ...args },
-	ref,
-) {
-	const ariaLabel = args?.['aria-label'];
-	const sanitizedArgs = { ...args };
-	delete sanitizedArgs['aria-label'];
-
+const WrapLink = ({
+	link,
+	children,
+	className = '',
+	...rest
+}: WrapLinkProps) => {
 	if (link) {
 		return (
 			<Link
-				ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+				to={link}
 				className={className}
 				variant='inherit'
-				to={link}
-				aria-label={ariaLabel}
-				{...sanitizedArgs}
+				{...(rest as Omit<
+					React.ComponentPropsWithRef<'a'>,
+					'href' | 'target'
+				>)}
 			>
 				{children}
 			</Link>
@@ -44,13 +42,12 @@ const WrapLink = forwardRef<
 
 	return (
 		<span
-			ref={ref as React.ForwardedRef<HTMLSpanElement>}
 			className={className}
-			{...sanitizedArgs}
+			{...(rest as React.ComponentPropsWithRef<'span'>)}
 		>
 			{children}
 		</span>
 	);
-});
+};
 
 export default WrapLink;

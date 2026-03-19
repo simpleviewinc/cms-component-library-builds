@@ -1,115 +1,187 @@
 :where(.icon-tile) {
-	--icon-tile-min-height: var(--space-20);
-	--icon-tile-padding-block: var(--space-3);
-	--icon-tile-padding-inline: var(--space-2);
-	--icon-tile-color: var(--gray-950);
-	--icon-tile-border-radius: var(--radius-xl);
-	--icon-tile-gap: var(--space-05);
+	/* Layout variables */
+	--icon-tile-min-height: var(
+		--icon-tile-min-height-override,
+		var(--space-20)
+	);
+	--icon-tile-padding-block: var(
+		--icon-tile-padding-block-override,
+		var(--space-3)
+	);
+	--icon-tile-padding-inline: var(
+		--icon-tile-padding-inline-override,
+		var(--space-2)
+	);
+	--icon-tile-gap: var(--icon-tile-gap-override, var(--space-05));
+	--icon-tile-border-radius: var(
+		--icon-tile-border-radius-override,
+		var(--radius-xl)
+	);
+
+	/* Color variables */
+	--icon-tile-color: var(--icon-tile-color-override, var(--gray-950));
+	--icon-tile-text-color: var(
+		--icon-tile-text-color-override,
+		var(--icon-tile-color)
+	);
+	--icon-tile-icon-color: var(
+		--icon-tile-icon-color-override,
+		var(--icon-tile-color)
+	);
+	--icon-tile-background-color: var(
+		--icon-tile-background-color-override,
+		var(--gray-200)
+	);
+
+	/* Hover color variables */
+	--icon-tile-text-color-hover: var(
+		--icon-tile-text-color-hover-override,
+		var(--icon-tile-color)
+	);
+	--icon-tile-icon-color-hover: var(
+		--icon-tile-icon-color-hover-override,
+		var(--icon-tile-color)
+	);
+	--icon-tile-background-color-hover: var(
+		--icon-tile-background-color-hover-override,
+		var(--gray-300)
+	);
+
+	/* Transition variables */
+	--icon-tile-transition: var(
+		--icon-tile-transition-override,
+		0.1s ease-out
+	);
+
+	/* Icon variables */
+	--icon-tile-icon-min-width: var(
+		--icon-tile-icon-min-width-override,
+		1.5625rem
+	);
+	--icon-tile-icon-font-size: var(
+		--icon-tile-icon-font-size-override,
+		inherit
+	);
+
+	/* Title variables */
+	--icon-tile-title-font-size: var(
+		--icon-tile-title-font-size-override,
+		inherit
+	);
+	--icon-tile-title-line-height: var(
+		--icon-tile-title-line-height-override,
+		inherit
+	);
 
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: var(--icon-tile-gap-override, var(--icon-tile-gap));
+	gap: var(--icon-tile-gap);
 	inline-size: 100%;
-	min-height: var(
-		--icon-tile-min-height-override,
-		var(--icon-tile-min-height)
-	);
+	min-height: var(--icon-tile-min-height);
 	flex-shrink: 0;
-	padding-block: var(
-		--icon-tile-padding-block-override,
-		var(--icon-tile-padding-block)
-	);
-	padding-inline: var(
-		--icon-tile-padding-inline-override,
-		var(--icon-tile-padding-inline)
-	);
+	padding-block: var(--icon-tile-padding-block);
+	padding-inline: var(--icon-tile-padding-inline);
 	text-align: center;
 	text-decoration: none;
-	color: var(
-		--icon-tile-text-color-override,
-		var(--icon-tile-base-color-override, var(--icon-tile-color))
-	);
-	background-color: var(
-		--icon-tile-background-color-override,
-		var(--gray-200)
-	);
+	color: var(--icon-tile-text-color);
+	background-color: var(--icon-tile-background-color);
 	border-radius: var(--icon-tile-border-radius);
 	/* Note: backdrop-filter has minimal browser support */
 	backdrop-filter: blur(2px);
-	transition: color
-			var(--icon-tile-transition-override, 0.1s ease-out),
-		background-color
-			var(--icon-tile-transition-override, 0.1s ease-out);
+	transition: color var(--icon-tile-transition),
+		background-color var(--icon-tile-transition);
 }
 
 :where(.icon-tile svg) {
 	line-height: 1.2;
-	color: var(
-		--icon-tile-icon-color-override,
-		var(--icon-tile-base-color-override, var(--icon-tile-color))
-	);
+	color: var(--icon-tile-icon-color);
 }
 
 :where(.icon-tile :global(.icon)) {
 	flex-shrink: 0;
-	min-width: 1.5625rem;
+	min-width: var(--icon-tile-icon-min-width);
 	max-height: fit-content;
+	--icon-font-size-override: var(--icon-tile-icon-font-size);
 }
 
 @media (hover: hover) {
 	:where(.icon-tile:hover) {
-		color: var(
-			--icon-tile-text-color-hover-override,
-			var(
-				--icon-tile-base-color-hover-override,
-				var(--icon-tile-color)
-			)
-		);
-		background-color: var(
-			--icon-tile-background-color-hover-override,
-			var(--gray-300)
-		);
+		color: var(--icon-tile-text-color-hover);
+		background-color: var(--icon-tile-background-color-hover);
 	}
 
 	:where(.icon-tile:hover svg) {
-		color: var(
-			--icon-tile-icon-color-hover-override,
-			var(
-				--icon-tile-base-color-hover-override,
-				var(--icon-tile-color)
-			)
-		);
+		color: var(--icon-tile-icon-color-hover);
 	}
 }
 
 @container (min-width: 10.3125em) {
 	:where(.icon-tile) {
-		--icon-tile-min-height: 5.875rem;
-		--icon-tile-padding-block: var(--space-5);
-		--icon-tile-padding-inline: var(--space-5);
-		--icon-font-size-override: 1.375rem;
+		--icon-tile-min-height: var(
+			--icon-tile-min-height-override,
+			5.875rem
+		);
+		--icon-tile-padding-block: var(
+			--icon-tile-padding-block-override,
+			var(--space-5)
+		);
+		--icon-tile-padding-inline: var(
+			--icon-tile-padding-inline-override,
+			var(--space-5)
+		);
+		--icon-tile-icon-font-size: var(
+			--icon-tile-icon-font-size-override,
+			1.375rem
+		);
 	}
 
 	:where(.icon-tile .icon-tile-title) {
-		font-size: var(--font-size-text-md);
-		line-height: var(--font-lineheight-text-md);
+		font-size: var(
+			--icon-tile-title-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--icon-tile-title-line-height-override,
+			var(--font-lineheight-text-md)
+		);
 	}
 }
 
 @container (min-width: 17.25em) {
 	:where(.icon-tile) {
-		--icon-tile-min-height: 8.25rem;
-		--icon-tile-padding-block: var(--space-5);
-		--icon-tile-padding-inline: var(--space-10);
-		--icon-tile-border-radius: var(--radius-2xl);
-		--icon-tile-gap: var(--space-1);
-		--icon-font-size-override: 2.125rem;
+		--icon-tile-min-height: var(
+			--icon-tile-min-height-override,
+			8.25rem
+		);
+		--icon-tile-padding-block: var(
+			--icon-tile-padding-block-override,
+			var(--space-5)
+		);
+		--icon-tile-padding-inline: var(
+			--icon-tile-padding-inline-override,
+			var(--space-10)
+		);
+		--icon-tile-border-radius: var(
+			--icon-tile-border-radius-override,
+			var(--radius-2xl)
+		);
+		--icon-tile-gap: var(--icon-tile-gap-override, var(--space-1));
+		--icon-tile-icon-font-size: var(
+			--icon-tile-icon-font-size-override,
+			2.125rem
+		);
 	}
 
 	:where(.icon-tile .icon-tile-title) {
-		font-size: var(--font-size-text-xl);
-		line-height: var(--font-lineheight-text-xl);
+		font-size: var(
+			--icon-tile-title-font-size-override,
+			var(--font-size-text-xl)
+		);
+		line-height: var(
+			--icon-tile-title-line-height-override,
+			var(--font-lineheight-text-xl)
+		);
 	}
 }

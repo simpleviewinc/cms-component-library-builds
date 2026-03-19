@@ -1,10 +1,10 @@
-import React, { forwardRef, useId, useRef, useEffect } from 'react';
+import React, { useId, useRef, useEffect } from 'react';
 import {
 	faSearch,
 	faXmarkLarge,
 } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { useToggle } from '../../hooks';
 import Icon from '../Icon';
@@ -15,9 +15,8 @@ export type NavigationSearchProps = {
 	/**
 	 * Custom ref to be applied to the search input. Can be used to grab the input value.
 	 */
-	searchInputRef?: React.MutableRefObject<HTMLInputElement | null>;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	searchInputRef?: React.RefObject<HTMLInputElement | null>;
+} & SVComponentWithRef;
 
 /**
  * The Navigation Search component is used in desktop header navigations to hide a search input until the user toggles it.
@@ -27,13 +26,12 @@ export type NavigationSearchProps = {
  * - `--nav-search-space-right`: space to the right of the toggle (🔍) button; used to position the search input container
  * - `--search-toggle-color-override`: Overrides the toggle (🔍) button icon color
  */
-const NavigationSearch = forwardRef<
-	HTMLDivElement,
-	NavigationSearchProps
->(function NavigationSearch(
-	{ searchInputRef = undefined, className = '', ...otherProps },
+const NavigationSearch = ({
+	searchInputRef = undefined,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: NavigationSearchProps) => {
 	const [isOpen, toggleIsOpen] = useToggle();
 	const classes = getClasses({
 		classes: [
@@ -133,6 +131,6 @@ const NavigationSearch = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default NavigationSearch;

@@ -1,10 +1,4 @@
-import React, {
-	Children,
-	forwardRef,
-	useState,
-	useRef,
-	useEffect,
-} from 'react';
+import React, { Children, useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { A11y, EffectFade } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
@@ -12,30 +6,28 @@ import 'swiper/swiper.min.css';
 import 'swiper/swiper-bundle.min.css';
 import CarouselArrows from '../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../Pagination/ActiveSlideIndicator';
-import type { SVComponent } from '../../types/shared';
+import type { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from '../Slider/Slider.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from '../Slider/Slider.module.css';
 
 export type ListingMediaSliderProps = {
 	children: React.ReactElement[];
-} & SVComponent;
+} & SVComponentWithRef;
 
 /**
  * The slider component is used to display a series of slides without taking up too much vertical space on the page.
  */
-const ListingMediaSlider = forwardRef<
-	HTMLDivElement,
-	ListingMediaSliderProps
->(function Slider(
-	{ className = '', children }: ListingMediaSliderProps,
-	forwardedRef,
-) {
+const ListingMediaSlider = ({
+	className = '',
+	children,
+	ref: forwardedRef,
+}: ListingMediaSliderProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
 	const [activeSRIndex, setActiveSRIndex] = useState(1);
 	const [activeSRAltTag, setActiveSRAltTag] = useState('');
 
-	const swiperRef = useRef<SwiperType>();
+	const swiperRef = useRef<SwiperType | null>(null);
 
 	const classes = getClasses({
 		classes: [
@@ -117,6 +109,5 @@ const ListingMediaSlider = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default ListingMediaSlider;

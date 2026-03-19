@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link, { LinkProps } from '../Link';
 import styles from './ButtonWidget.module.css';
@@ -22,54 +22,49 @@ export type ButtonWidgetProps = {
 	 * Aria label attribute for screen readers
 	 */
 	'aria-label'?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The Button Widget renders a button link with an optional horizontal alignment
  */
-const ButtonWidget = forwardRef<HTMLDivElement, ButtonWidgetProps>(
-	function ButtonWidget(
-		{
-			link,
-			buttonText,
-			alignment = 'left',
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'button-widget',
-				`align-${alignment}`,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const ButtonWidget = ({
+	link,
+	buttonText,
+	alignment = 'left',
+	className = '',
+	ref,
+	...otherProps
+}: ButtonWidgetProps) => {
+	const classes = getClasses({
+		classes: [
+			'button-widget',
+			`align-${alignment}`,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
+	const ariaLabel = otherProps?.['aria-label'];
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
 
-		return (
-			<ErrorBoundary name='ButtonWidget'>
-				<div
-					ref={ref}
-					className={classes}
-					{...sanitizedArgs}
+	return (
+		<ErrorBoundary name='ButtonWidget'>
+			<div
+				ref={ref}
+				className={classes}
+				{...sanitizedArgs}
+			>
+				<Link
+					className={styles.button}
+					{...link}
+					aria-label={ariaLabel}
 				>
-					<Link
-						className={styles.button}
-						{...link}
-						aria-label={ariaLabel}
-					>
-						{buttonText}
-					</Link>
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+					{buttonText}
+				</Link>
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default ButtonWidget;

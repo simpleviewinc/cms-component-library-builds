@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import type { CookieType } from './useCookies';
 import useCookies from './useCookies';
 import { Button, Text } from '../../components';

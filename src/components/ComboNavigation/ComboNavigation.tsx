@@ -1,8 +1,8 @@
-import React, { forwardRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { faCirclePlus } from '@fortawesome/pro-solid-svg-icons';
 import { faCircleMinus } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { NavListType } from '../../types/navigation/NavigationType';
 import NavItem, { NavItemIconType } from '../NavItem';
@@ -26,90 +26,82 @@ export type ComboNavigationProps = {
 	 * Option to use a custom "close" icon for the dropdown toggle
 	 */
 	closeIcon?: NavItemIconType;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'nav'>;
 
 /**
  * The Combo Navigation component provides a tree of navigation items for a desktop navigation
  */
-const ComboNavigation = forwardRef<HTMLElement, ComboNavigationProps>(
-	function ComboNavigation(
-		{
-			navLists,
-			openIcon = {
-				def: faCirclePlus,
-				iconSize: 'lg',
-			},
-			closeIcon = {
-				def: faCircleMinus,
-				iconSize: 'lg',
-			},
-			navOpen = true,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const {
-			openDropdowns,
-			handleToggleDropdown,
-			setOpenDropdowns,
-		} = useDropdownToggle();
-		const classes = getClasses({
-			classes: ['combo-nav', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-
-		useEffect(() => {
-			if (!navOpen) setOpenDropdowns(null);
-		}, [navOpen, setOpenDropdowns]);
-
-		return (
-			<ErrorBoundary name='ComboNavigation'>
-				<nav
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					<div className={styles['combo-nav-inner']}>
-						{navLists.map((list) => {
-							const listClasses = getClasses({
-								classes: [
-									'nav-list',
-									list.type || 'primary',
-								],
-								cssModules: [styles],
-							});
-
-							return (
-								<ul
-									key={list.id}
-									className={listClasses}
-								>
-									{list.items.map((item) => {
-										return (
-											<NavItem
-												key={item.data.id}
-												openIcon={openIcon}
-												closeIcon={closeIcon}
-												openDropdowns={
-													openDropdowns
-												}
-												toggleDropdownOpen={
-													handleToggleDropdown
-												}
-												{...item}
-											/>
-										);
-									})}
-								</ul>
-							);
-						})}
-					</div>
-				</nav>
-			</ErrorBoundary>
-		);
+const ComboNavigation = ({
+	navLists,
+	openIcon = {
+		def: faCirclePlus,
+		iconSize: 'lg',
 	},
-);
+	closeIcon = {
+		def: faCircleMinus,
+		iconSize: 'lg',
+	},
+	navOpen = true,
+	className = '',
+	ref,
+	...otherProps
+}: ComboNavigationProps) => {
+	const { openDropdowns, handleToggleDropdown, setOpenDropdowns } =
+		useDropdownToggle();
+	const classes = getClasses({
+		classes: ['combo-nav', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	useEffect(() => {
+		if (!navOpen) setOpenDropdowns(null);
+	}, [navOpen, setOpenDropdowns]);
+
+	return (
+		<ErrorBoundary name='ComboNavigation'>
+			<nav
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				<div className={styles['combo-nav-inner']}>
+					{navLists.map((list) => {
+						const listClasses = getClasses({
+							classes: [
+								'nav-list',
+								list.type || 'primary',
+							],
+							cssModules: [styles],
+						});
+
+						return (
+							<ul
+								key={list.id}
+								className={listClasses}
+							>
+								{list.items.map((item) => {
+									return (
+										<NavItem
+											key={item.data.id}
+											openIcon={openIcon}
+											closeIcon={closeIcon}
+											openDropdowns={
+												openDropdowns
+											}
+											toggleDropdownOpen={
+												handleToggleDropdown
+											}
+											{...item}
+										/>
+									);
+								})}
+							</ul>
+						);
+					})}
+				</div>
+			</nav>
+		</ErrorBoundary>
+	);
+};
 
 export default ComboNavigation;

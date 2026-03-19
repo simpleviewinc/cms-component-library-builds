@@ -1,54 +1,46 @@
-import React, { useState, lazy, forwardRef, Suspense } from 'react';
-import { faCamera } from '@fortawesome/pro-solid-svg-icons';
+import React, { useState, lazy, Suspense } from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import {
-	SVComponentWithChildren,
-	HeadingType,
+	SVComponentWithChildrenAndRef,
+	SVSharedCollectionTypeBase,
 } from '../../../types/shared';
 import { Text } from '../../Text';
-import { DataType } from '../../../types/data-types';
 import FavoriteButton from '../../FavoriteButton';
 import { WrapLink } from '../../Link';
-import Sticker from '../../Sticker';
-import DateComponent from '../../Date';
-import DifficultySticker from '../../DifficultySticker';
 import styles from '../Cover.module.css';
 
-export type CoverLayoutTemplateProps = {
-	data: DataType;
-	heading?: HeadingType;
-	stickerType?:
-		| 'sticker'
-		| 'date'
-		| 'difficulty'
-		| 'media'
-		| 'blog'
-		| 'viator'
-		| 'none';
-	stickerTitle?: string;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLElement>;
+export type CoverLayoutTemplateProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'title'
+	| 'link'
+	| 'heading'
+	| 'id'
+	| 'asset'
+	| 'favoritesKey'
+	| 'hasTripBuilder'
+	| 'sticker'
+> &
+	SVComponentWithChildrenAndRef<'article'>;
 
-const CoverLayoutTemplate = forwardRef<
-	HTMLElement,
-	CoverLayoutTemplateProps
->(function CoverLayoutTemplate(
-	{
-		data,
-		heading = 2,
-		stickerType,
-		stickerTitle,
-		className = '',
-		style,
-		children,
-		...otherProps
-	},
+const CoverLayoutTemplate = ({
+	asset,
+	id,
+	link,
+	title,
+	favoritesKey,
+	hasTripBuilder,
+	heading = 2,
+	sticker,
+	className = '',
+	style,
+	children,
 	ref,
-) {
+	...otherProps
+}: CoverLayoutTemplateProps) => {
 	const classes = getClasses({
 		classes: [
 			'cover-template',
-			data.asset.type === 'video' ? 'has-video' : '',
+			asset?.type === 'video' ? 'has-video' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -62,11 +54,16 @@ const CoverLayoutTemplate = forwardRef<
 	const LightboxMedia = lazy(() => import('../../LightboxMedia'));
 	const PlayButton = lazy(() => import('../../PlayButton'));
 
+	const background =
+		asset?.type === 'video' && asset?.coverImage?.defaultSource?.url
+			? asset.coverImage.defaultSource.url
+			: asset?.defaultSource?.url;
+
 	return (
 		<article
 			className={classes}
 			ref={ref}
-			aria-labelledby={`${data._id}_title`}
+			aria-labelledby={`${id}_title`}
 			style={
 				{
 					'--cover-title-wrap': `${
@@ -74,79 +71,30 @@ const CoverLayoutTemplate = forwardRef<
 							? 'break-word'
 							: 'normal'
 					}`,
-					'--cover-image-background': `url(${data.asset.thumbnail})`,
+					...(background
+						? {
+								'--cover-image-background': `url(${background})`,
+						  }
+						: {}),
 					...style,
 				} as React.CSSProperties
 			}
 			{...otherProps}
 		>
 			<div className={styles.details}>
-				{stickerType === 'sticker' && stickerTitle && (
-					<Sticker
-						className={styles['cover-tag']}
-						colorVariant='brand'
-						size='small'
-						title={stickerTitle}
-					/>
-				)}
-				{stickerType === 'date' && data.nextDate && (
-					<DateComponent
-						className={styles['date-box']}
-						variant='sticker'
-						sizeVariant='sm'
-						date={data.nextDate}
-					/>
-				)}
-				{stickerType === 'difficulty' &&
-					data.difficulty &&
-					['easy', 'moderate', 'difficult'].includes(
-						data.difficulty,
-					) && (
-						<DifficultySticker
-							className={styles['cover-tag']}
-							level={data.difficulty}
-						/>
-					)}
-				{stickerType === 'media' && stickerTitle && (
-					<>
-						<p className='sr-only'>
-							{stickerTitle}{' '}
-							{stickerTitle === '1' ? 'Photo' : 'Photos'}
-						</p>
-						<Sticker
-							aria-hidden='true'
-							className={styles['cover-media-tag']}
-							startIcon={{
-								def: faCamera,
-							}}
-							colorVariant='dark'
-							size='large'
-							title={stickerTitle}
-						/>
-					</>
-				)}
-				{stickerType === 'blog' && data.cats && (
-					<Text
-						className={styles['cover-header-tag']}
-						variant='textXs'
-						weight='medium'
-					>
-						{data.cats[0].title}
-					</Text>
-				)}
-
+				{sticker}
 				<WrapLink
 					className={styles['cover-title-wrapper']}
-					link={data.link}
+					link={link}
 				>
 					<Text
 						className={styles['cover-title']}
-						id={`${data._id}_title`}
+						id={`${id}_title`}
 						as={`h${heading}`}
 						variant='textMd'
 						weight='semibold'
 					>
-						{data.title}
+						{title}
 					</Text>
 				</WrapLink>
 				{children}
@@ -154,18 +102,15 @@ const CoverLayoutTemplate = forwardRef<
 
 			<div
 				role='img'
-				aria-label={data.title}
+				aria-label={title}
 				className={styles.image}
 			/>
-			{data.hasTripBuilder && data.recid && (
+			{hasTripBuilder && id && favoritesKey && (
 				<FavoriteButton
-					favoritesData={{
-						type: data.type,
-						id: data.recid,
-					}}
+					favoritesData={{ type: favoritesKey, id }}
 				/>
 			)}
-			{data.asset.type === 'video' && data.asset.videourl && (
+			{asset?.type === 'video' && asset?.defaultSource?.url && (
 				<Suspense fallback={<div />}>
 					<LightboxButton
 						isOpen={lightBoxOpen}
@@ -183,8 +128,8 @@ const CoverLayoutTemplate = forwardRef<
 					</LightboxButton>
 					<LightboxMedia
 						media={{
-							source: data.asset.videourl,
-							caption: data.asset.altText,
+							source: asset.defaultSource.url,
+							caption: asset.altText,
 							isOpen: lightBoxOpen,
 						}}
 						type='video'
@@ -196,6 +141,6 @@ const CoverLayoutTemplate = forwardRef<
 			)}
 		</article>
 	);
-});
+};
 
 export default CoverLayoutTemplate;

@@ -3,12 +3,11 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../../utils/test-data/LEO/ListingTestData';
-import Map, { MapProviders, MapIconOpts } from '../Map';
+import listingData from '../../../utils/test-data/LEO/ListingTestData';
+import Map, { MapProviders } from '../Map';
 import RatePin from '../../RatePin';
-import { POI } from '../types';
+import { MapPoi } from '../types';
+import { createPoiFromListing } from '../../../stories/utils/createPoiFromListing';
 
 expect.extend(toHaveNoViolations);
 
@@ -50,24 +49,25 @@ const mapMarkerCustomSVG = (
 	</svg>
 );
 
-const pois: {
-	poi: POI;
-	markerIcon?: React.ReactNode | MapIconOpts | string;
-}[] = [{ poi: listingData[0] }, { poi: listingData[1] }];
+const pois: MapPoi[] = [
+	createPoiFromListing({
+		listing: listingData[0],
+		subtitle: ({ region }) => region,
+	}),
+	createPoiFromListing({ listing: listingData[1] }),
+];
 
-const poisWithMarker: {
-	poi: POI;
-	markerIcon?: React.ReactNode | MapIconOpts | string;
-}[] = [
-	{
-		poi: listingData[0],
-		markerIcon: (
+const poisWithMarker: MapPoi[] = [
+	createPoiFromListing({
+		listing: listingData[0],
+		subtitle: ({ region }) => region,
+		icon: (
 			<RatePin
 				data-testid='rate-marker'
 				rate={99}
 			/>
 		),
-	},
+	}),
 ];
 
 describe('GoogleMapProvider', () => {
@@ -77,7 +77,6 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				pois={pois}
 				defaultSelectedPOI={listingData[0].recid}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 		const { title } = listingData[0];
@@ -91,7 +90,6 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				pois={[pois[0]]}
 				defaultSelectedPOI={listingData[0].recid}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 
@@ -108,7 +106,6 @@ describe('GoogleMapProvider', () => {
 				pois={[pois[0]]}
 				defaultSelectedPOI={listingData[0].recid}
 				markerIcon={mapMarkerCustomSVG}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 
@@ -121,7 +118,6 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				pois={poisWithMarker}
 				defaultSelectedPOI={listingData[0].recid}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 
@@ -138,10 +134,9 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				onPOISelectHandler={cb}
 				pois={pois}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
-		const label = `Show information about ${pois[0].poi.title}`;
+		const label = `Show information about ${pois[0].title}`;
 
 		await user.click(screen.getByLabelText(label));
 
@@ -154,7 +149,6 @@ describe('GoogleMapProvider', () => {
 				provider={MapProviders.google}
 				pois={pois}
 				defaultSelectedPOI={listingData[0].recid}
-				listingsCategoryMap={listingsCategoryMapping}
 			/>,
 		);
 		const results = await axe(container);

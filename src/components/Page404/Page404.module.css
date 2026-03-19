@@ -1,81 +1,118 @@
 :where(.page-404) {
-	padding-inline: var(
+	/* Define all overridable variables at root for easy access */
+	--page-404-padding-inline: var(
 		--page-404-padding-inline-override,
 		var(--page-margin)
 	);
-	max-width: var(
+	--page-404-max-width: var(
 		--page-404-max-width-override,
 		var(--width-text-with-margin)
 	);
-	padding-block: var(--page-404-padding-block-override, 40px);
-	margin: var(--page-404-margin-override, 0 auto);
-}
-
-:where(.page-404 .content-wrapper) {
-	display: var(--page-404-content-display-override, flex);
-	flex-direction: var(
+	--page-404-padding-block: var(
+		--page-404-padding-block-override,
+		40px
+	);
+	--page-404-margin: var(--page-404-margin-override, 0 auto);
+	--page-404-content-display: var(
+		--page-404-content-display-override,
+		flex
+	);
+	--page-404-content-flex-direction: var(
 		--page-404-content-flex-direction-override,
 		column
 	);
-	gap: var(--page-404-content-gap-override, var(--space-4));
-	margin-bottom: var(--page-404-content-margin-bottom-override, 40px);
-}
-
-:where(.page-404 .content-wrapper .title) {
-	font-size: var(
+	--page-404-content-gap: var(
+		--page-404-content-gap-override,
+		var(--space-4)
+	);
+	--page-404-content-gap-medium: var(
+		--page-404-content-gap-medium-override,
+		var(--space-5)
+	);
+	--page-404-content-margin-bottom: var(
+		--page-404-content-margin-bottom-override,
+		40px
+	);
+	--page-404-title-font-size: var(
 		--page-404-title-font-size-override,
 		var(--font-size-display-sm)
 	);
-	line-height: var(
+	--page-404-title-font-size-medium: var(
+		--page-404-title-font-size-medium-override,
+		var(--font-size-display-md)
+	);
+	--page-404-title-line-height: var(
 		--page-404-title-line-height-override,
 		var(--font-lineheight-display-sm)
 	);
-	letter-spacing: var(
+	--page-404-title-line-height-medium: var(
+		--page-404-title-line-height-medium-override,
+		var(--font-lineheight-display-md)
+	);
+	--page-404-title-letter-spacing: var(
 		--page-404-title-letter-spacing-override,
 		var(--font-letterspacing-display-sm)
 	);
-	font-weight: var(
+	--page-404-title-letter-spacing-medium: var(
+		--page-404-title-letter-spacing-medium-override,
+		var(--font-letterspacing-display-md)
+	);
+	--page-404-title-font-weight: var(
 		--page-404-title-font-weight-override,
 		var(--font-weight-semibold)
 	);
-}
-
-:where(.page-404 .content-wrapper .subtitle) {
-	font-size: var(
+	--page-404-subtitle-font-size: var(
 		--page-404-subtitle-font-size-override,
 		var(--font-size-body-md)
 	);
-	line-height: var(
+	--page-404-subtitle-line-height: var(
 		--page-404-subtitle-line-height-override,
 		var(--font-lineheight-body-md)
 	);
-	letter-spacing: var(
+	--page-404-subtitle-letter-spacing: var(
 		--page-404-subtitle-letter-spacing-override,
 		var(--font-letterspacing-body-md)
 	);
-	font-weight: var(
+	--page-404-subtitle-font-weight: var(
 		--page-404-subtitle-font-weight-override,
 		var(--font-weight-regular)
 	);
+
+	padding-inline: var(--page-404-padding-inline);
+	max-width: var(--page-404-max-width);
+	padding-block: var(--page-404-padding-block);
+	margin: var(--page-404-margin);
+}
+
+:where(.page-404 .content-wrapper) {
+	display: var(--page-404-content-display);
+	flex-direction: var(--page-404-content-flex-direction);
+	gap: var(--page-404-content-gap);
+	margin-bottom: var(--page-404-content-margin-bottom);
+}
+
+:where(.page-404 .content-wrapper .title) {
+	font-size: var(--page-404-title-font-size);
+	line-height: var(--page-404-title-line-height);
+	letter-spacing: var(--page-404-title-letter-spacing);
+	font-weight: var(--page-404-title-font-weight);
+}
+
+:where(.page-404 .content-wrapper .subtitle) {
+	font-size: var(--page-404-subtitle-font-size);
+	line-height: var(--page-404-subtitle-line-height);
+	letter-spacing: var(--page-404-subtitle-letter-spacing);
+	font-weight: var(--page-404-subtitle-font-weight);
 }
 
 @media (min-width: 37.5em) {
 	:where(.page-404 .content-wrapper .title) {
-		font-size: var(
-			--page-404-title-font-size-override,
-			var(--font-size-display-md)
-		);
-		line-height: var(
-			--page-404-title-line-height-override,
-			var(--font-lineheight-display-md)
-		);
-		letter-spacing: var(
-			--page-404-title-letter-spacing-override,
-			var(--font-letterspacing-display-md)
-		);
+		font-size: var(--page-404-title-font-size-medium);
+		line-height: var(--page-404-title-line-height-medium);
+		letter-spacing: var(--page-404-title-letter-spacing-medium);
 	}
 
 	:where(.page-404 .content-wrapper) {
-		gap: var(--page-404-content-gap-override, var(--space-5));
+		gap: var(--page-404-content-gap-medium);
 	}
 }

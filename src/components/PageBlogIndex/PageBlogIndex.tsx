@@ -1,13 +1,12 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import OverflowNavbar, { OverflowNavbarProps } from '../OverflowNavbar';
-import * as DataTypes from '../../types/data-types';
 import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
-import Postcard from '../Postcard';
+import Postcard, { PostcardProps } from '../Postcard';
 import styles from './PageBlogIndex.module.css';
 
 export type PageBlogIndexProps = {
@@ -20,15 +19,10 @@ export type PageBlogIndexProps = {
 	 */
 	paginationProps?: Omit<PaginatedSlidesProps, 'children'>;
 	/**
-	 * An object with category IDs grouped into macro-categories.
+	 * Blog Posts displayed as Postcards
 	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
-	/**
-	 * Blog Posts
-	 */
-	posts?: DataTypes.DataType[];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	posts?: PostcardProps[];
+} & SVComponentWithRef;
 
 /**
  * Displays a list of blog posts with optional overflow navigation and pagination
@@ -39,57 +33,45 @@ export type PageBlogIndexProps = {
  * - `--blog-index-padding-inline-override`: Sets the inline padding of the posts div
  * - `--blog-index-max-width-override`: Sets the max width of the posts div
  */
-const PageBlogIndex = forwardRef<HTMLDivElement, PageBlogIndexProps>(
-	function PageBlogIndex(
-		{
-			navProps,
-			paginationProps,
-			listingsCategoryMap,
-			posts,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'page-blog-index',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const PageBlogIndex = ({
+	navProps,
+	paginationProps,
+	posts,
+	className = '',
+	ref,
+	...otherProps
+}: PageBlogIndexProps) => {
+	const classes = getClasses({
+		classes: ['page-blog-index', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='PageBlogIndex'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					{!!navProps && (
-						<div className={`nav ${styles.nav}`}>
-							<OverflowNavbar {...navProps} />
-						</div>
-					)}
-					{!!posts && (
-						<div className={`posts ${styles.posts}`}>
-							<PaginatedSlides {...paginationProps}>
-								{posts.map((post) => (
-									<Postcard
-										key={post.recid || post.title}
-										listingsCategoryMap={
-											listingsCategoryMap
-										}
-										data={post}
-									/>
-								))}
-							</PaginatedSlides>
-						</div>
-					)}
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+	return (
+		<ErrorBoundary name='PageBlogIndex'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{!!navProps && (
+					<div className={`nav ${styles.nav}`}>
+						<OverflowNavbar {...navProps} />
+					</div>
+				)}
+				{posts?.length && (
+					<div className={`posts ${styles.posts}`}>
+						<PaginatedSlides {...paginationProps}>
+							{posts.map((post) => (
+								<Postcard
+									key={post.id || post.title}
+									{...post}
+								/>
+							))}
+						</PaginatedSlides>
+					</div>
+				)}
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default PageBlogIndex;

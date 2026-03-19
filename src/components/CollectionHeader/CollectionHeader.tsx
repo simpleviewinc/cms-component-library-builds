@@ -1,12 +1,11 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import { HeadingType, SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link, { LinkProps } from '../Link';
 import Icon, { IconProps } from '../Icon';
 import { Text } from '../Text';
-
 import styles from './CollectionHeader.module.css';
 
 export type CollectionHeaderProps = {
@@ -34,31 +33,22 @@ export type CollectionHeaderProps = {
 	 * Adds a horizontal separator under the heading
 	 */
 	separator?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const CollectionHeader = forwardRef<
-	HTMLDivElement,
-	CollectionHeaderProps
->(function CollectionHeader(
-	{
-		className = '',
-		title: rowTitle,
-		heading: rowHeading = 2,
-		link: linkDetails = {
-			size: 'small',
-			variant: 'linkGray',
-		},
-		linkEndIcon: rowLinkEndIcon = {
-			def: faChevronRight,
-			iconSize: 'sm',
-		},
-		buttonName: buttonLabel = 'View All',
-		separator = false,
-		...otherProps
+const CollectionHeader = ({
+	className = '',
+	title: rowTitle,
+	heading: rowHeading = 2,
+	link: linkDetails,
+	linkEndIcon: rowLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
 	},
+	buttonName: buttonLabel = 'View All',
+	separator = false,
 	ref,
-) {
+	...otherProps
+}: CollectionHeaderProps) => {
 	const classList = ['collection-header'];
 	if (separator) {
 		classList.push('with-separator');
@@ -88,7 +78,7 @@ const CollectionHeader = forwardRef<
 				>
 					{rowTitle}
 				</Text>
-				{!!linkDetails.to && !!linkDetails.to.url && (
+				{linkDetails?.to?.url && (
 					<Link
 						{...linkDetails}
 						to={linkDetails.to}
@@ -102,6 +92,6 @@ const CollectionHeader = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default CollectionHeader;

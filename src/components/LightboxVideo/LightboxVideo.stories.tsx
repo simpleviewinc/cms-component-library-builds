@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import LightboxVideo from './LightboxVideo';
 import Lightbox from '../Lightbox';
 import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import { mediaGallery } from '../../utils/test-data';
+import { getAssetUrl } from '../../utils/utils';
 
 export type DemoProps = {
 	source: string;
@@ -39,7 +40,9 @@ const Demo = ({
 					<Image
 						id={mediaGallery.asset._id}
 						defaultSource={{
-							imageUrl: mediaGallery.asset.thumbnail,
+							url: getAssetUrl({
+								asset: mediaGallery.asset,
+							}),
 						}}
 					/>
 				</LightboxButton>

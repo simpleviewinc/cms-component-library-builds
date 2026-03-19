@@ -6,10 +6,7 @@ export function throwTestError() {
 	throw new Error('Ooops, I broke it... on purpose! XD');
 }
 
-const ErrorTestComponent = React.forwardRef<
-	HTMLButtonElement,
-	ButtonProps
->(function ErrorTestComponent(props, ref) {
+const ErrorTestComponent = ({ ref, ...props }: ButtonProps) => {
 	const [throwError, toggleError] = useToggle(false);
 
 	if (throwError) {
@@ -25,6 +22,6 @@ const ErrorTestComponent = React.forwardRef<
 			Throw an error
 		</Button>
 	);
-});
+};
 
 export default ErrorTestComponent;

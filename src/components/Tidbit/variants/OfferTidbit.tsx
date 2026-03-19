@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
 } from './TidbitLayoutTemplate';
@@ -6,53 +6,58 @@ import { getClasses } from '../../../lib/componentLib';
 import OfferDateValid from '../../OfferDateValid/OfferDateValid';
 import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const OfferTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
-	function OfferTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['offer', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+export interface OfferTidbitProps
+	extends TidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'listing' | 'startDate' | 'endDate'
+		> {}
 
-		let metaTextTitle;
+const OfferTidbit = ({
+	heading = 2,
+	className = '',
+	listing,
+	startDate,
+	endDate,
+	ref,
+	...otherProps
+}: OfferTidbitProps) => {
+	const classes = getClasses({
+		classes: ['offer', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		if (data.listings) {
-			if (data.listings[0].url) {
-				metaTextTitle = (
+	return (
+		<TidbitLayoutTemplate
+			className={classes}
+			heading={heading}
+			metaTextTitle={
+				listing &&
+				(listing.url ? (
 					<WrapLink
-						link={{ url: data.listings[0].url }}
+						link={{ url: listing.url }}
 						className={styles.listing}
 					>
-						{data.listings[0].title}
+						{listing.title}
 					</WrapLink>
-				);
-			} else {
-				metaTextTitle = data.listings[0].title;
+				) : (
+					listing.title
+				))
 			}
-		}
-
-		const metaTextBody = (data.startDate || !!data.endDate) && (
-			<OfferDateValid
-				startDate={data.startDate}
-				endDate={data.endDate}
-			/>
-		);
-
-		return (
-			<TidbitLayoutTemplate
-				className={classes}
-				data={data}
-				heading={heading}
-				metaTextTitle={metaTextTitle}
-				metaTextBody={metaTextBody}
-				ref={ref}
-				{...otherProps}
-			/>
-		);
-	},
-);
+			metaTextBody={
+				(startDate || endDate) && (
+					<OfferDateValid
+						startDate={startDate}
+						endDate={endDate}
+					/>
+				)
+			}
+			ref={ref}
+			{...otherProps}
+		/>
+	);
+};
 
 export default OfferTidbit;

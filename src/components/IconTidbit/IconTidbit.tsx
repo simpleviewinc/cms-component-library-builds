@@ -1,167 +1,136 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import { injectDangerousHtml } from '../../utils/utils';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
-import { getVariantType } from '../../utils/utils';
-import Icon, { IconProps } from '../Icon/Icon';
+import Icon from '../Icon/Icon';
 import LineClamp from '../LineClamp';
-import { Text, TextStyleVariants } from '../Text';
+import { Text } from '../Text';
 import { WrapLink } from '../Link';
 import styles from './IconTidbit.module.css';
 
-export type IconOpts = Omit<
-	IconProps,
-	'iconSize' | 'customSize' | 'widthType'
->;
-export type IntOpts = number;
-
-export type IconTidbitProps = {
+export type IconTidbitProps = Pick<
+	SVSharedCollectionTypeBase,
+	'title' | 'link' | 'heading' | 'description'
+> & {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
+	 * The icon to display. Can be a FontAwesome icon definition, a short string (max 3 characters), or a number (0-999).
 	 */
-	data: DataTypes.DataType;
-	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
-	/**
-	 * Determines the heading tag associated with the title.
-	 */
-	heading?: HeadingType;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	icon?: IconDefinition | string | number;
+} & SVComponentWithRef<'article'>;
 
 /**
  * The IconTidbit component displays an icon with a title and description.
  */
-const IconTidbit = forwardRef<HTMLDivElement, IconTidbitProps>(
-	function IconTidbit(
-		{
-			data,
-			listingsCategoryMap,
-			heading = 3,
-			className = '',
-			...args
-		},
-		ref,
+const IconTidbit = ({
+	title,
+	description,
+	icon,
+	link,
+	heading = 3,
+	className = '',
+	ref,
+	...args
+}: IconTidbitProps) => {
+	const hasDescription = !!description;
+
+	const classes = getClasses({
+		classes: [
+			'icon-tidbit',
+			!hasDescription
+				? 'without-description'
+				: 'with-description',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	if (
+		typeof process !== 'undefined' &&
+		process.env?.NODE_ENV !== 'production'
 	) {
-		const hasDescription = data.description ?? data.teaser;
-		const dataType = getVariantType({
-			type: data.type,
-			listingsCategoryMap,
-			primaryCategory: data.primary_cat,
-		});
-		const classes = getClasses({
-			classes: [
-				'icon-tidbit',
-				dataType === 'navItem'
-					? 'without-description'
-					: 'with-description',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const titleVariant: keyof typeof TextStyleVariants = (() => {
-			if (!hasDescription?.trim().length) return 'displayXs';
-			return 'textLg';
-		})();
-		let num: IntOpts | undefined;
-		let iconProps: IconOpts | undefined;
-
-		if (typeof data.icon === 'number') {
-			if (data.icon < 0) {
-				if (
-					typeof process !== 'undefined' &&
-					process.env?.NODE_ENV !== 'production'
-				) {
-					// eslint-disable-next-line no-console
-					console.warn(
-						`IconTidbit: Invalid number: ${data.icon}. Number must be between 0 and 999.`,
-					);
-				}
-				num = 0;
-			} else if (data.icon > 999) {
-				if (
-					typeof process !== 'undefined' &&
-					process.env?.NODE_ENV !== 'production'
-				) {
-					// eslint-disable-next-line no-console
-					console.warn(
-						`IconTidbit: Invalid number: ${data.icon}. Number must be between 0 and 999.`,
-					);
-				}
-				num = 999;
-			} else {
-				num = data.icon;
+		if (typeof icon === 'number') {
+			if (icon < 0 || icon > 999) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`IconTidbit: Invalid number: ${icon}. Number must be between 0 and 999.`,
+				);
 			}
-		} else if (typeof data.icon === 'object') {
-			iconProps = data.icon;
+		} else if (typeof icon === 'string') {
+			if (icon.length > 3) {
+				// eslint-disable-next-line no-console
+				console.warn(
+					`IconTidbit: Invalid string: ${icon}. String must be 3 characters or less.`,
+				);
+			}
 		}
+	}
 
-		return (
-			<ErrorBoundary name='IconTidbit'>
-				<article
-					ref={ref}
-					className={classes}
-					{...args}
+	return (
+		<ErrorBoundary name='IconTidbit'>
+			<article
+				ref={ref}
+				className={classes}
+				{...args}
+			>
+				<WrapLink
+					className={styles['content-wrapper']}
+					link={link}
 				>
-					<WrapLink
-						className={styles['content-wrapper']}
-						link={data.link}
-					>
-						{(!!iconProps?.def ||
-							typeof num === 'number') && (
-							<div className={styles['icon-wrapper']}>
-								{!!num || num === 0 ? (
-									<Text
-										as='span'
-										variant='displayMd'
-										weight='bold'
-									>
-										{num}
-									</Text>
-								) : (
-									<Icon
-										{...(iconProps as IconProps)}
-										iconSize='2xl'
-										widthType='fixed'
-									/>
-								)}
-							</div>
+					<div className={styles['icon-wrapper']}>
+						{typeof icon === 'object' ? (
+							<Icon
+								def={icon}
+								iconSize='2xl'
+								widthType='fixed'
+							/>
+						) : (
+							<Text
+								as='span'
+								variant='displayMd'
+								weight='bold'
+							>
+								{icon}
+							</Text>
 						)}
-						<div className={styles['text-wrapper']}>
-							{!!data.title && (
+					</div>
+					<div className={styles['text-wrapper']}>
+						{title && (
+							<Text
+								as={`h${heading}`}
+								variant={
+									hasDescription
+										? 'textLg'
+										: 'displayXs'
+								}
+								weight='semibold'
+								className={styles.title}
+							>
+								{title}
+							</Text>
+						)}
+						{hasDescription && (
+							<LineClamp maxLine={2}>
 								<Text
-									as={`h${heading}`}
-									variant={titleVariant}
-									weight='semibold'
-									className={styles.title}
-								>
-									{data.title}
-								</Text>
-							)}
-							{dataType !== 'navItem' &&
-								!!hasDescription?.trim().length && (
-									<LineClamp maxLine={2}>
-										<Text
-											as='p'
-											variant='bodySm'
-											weight='regular'
-											className={
-												styles.description
-											}
-										>
-											{hasDescription}
-										</Text>
-									</LineClamp>
-								)}
-						</div>
-					</WrapLink>
-				</article>
-			</ErrorBoundary>
-		);
-	},
-);
+									as='p'
+									variant='bodySm'
+									weight='regular'
+									className={styles.description}
+									{...injectDangerousHtml(
+										description,
+									)}
+								/>
+							</LineClamp>
+						)}
+					</div>
+				</WrapLink>
+			</article>
+		</ErrorBoundary>
+	);
+};
 
 export default IconTidbit;

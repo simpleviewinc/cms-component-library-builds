@@ -1,18 +1,18 @@
-import React, { forwardRef } from 'react';
-import { SVComponentWithChildren } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 
 import { getClasses } from '../../lib/componentLib';
 import TextStyleVariants, {
 	TextWeightVariants,
 } from './TextStyleVariants';
-import styles from './Text.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Text.module.css';
 
-export type TextProps = {
+export type TextProps<C extends React.ElementType = 'p'> = {
 	/**
 	 * Sets the html tag to be used for the root.
 	 */
-	as?: React.ElementType;
+	as?: C;
 	/**
 	 * Sets the visual size of the text.
 	 */
@@ -21,26 +21,27 @@ export type TextProps = {
 	 * Sets the visual size of the text.
 	 */
 	weight?: keyof typeof TextWeightVariants;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLElement>;
+} & Omit<SVComponentWithChildrenAndRef<C>, 'as' | 'variant' | 'weight'>;
 
 /**
  * The text component is used to render text
  * and paragraphs
  */
-const Text = forwardRef<HTMLElement, TextProps>(function Text(
-	{
-		as: Component = 'p',
-		variant = 'body1',
-		weight = 'regular',
-		children,
-		className = '',
-		...extraProps
-	},
-	ref,
-) {
-	const variantClass = TextStyleVariants[variant];
-	const variantWeightClass = TextWeightVariants[weight];
+const Text = <C extends React.ElementType = 'p'>({
+	as,
+	variant = 'bodySm',
+	weight = 'regular',
+	children,
+	className = '',
+	...extraProps
+}: TextProps<C>) => {
+	const Component = as || 'p';
+	const variantClass = variant
+		? TextStyleVariants[variant]
+		: TextStyleVariants.bodySm;
+	const variantWeightClass = weight
+		? TextWeightVariants[weight]
+		: TextWeightVariants.regular;
 	const classes = getClasses({
 		classes: [
 			'text',
@@ -54,14 +55,13 @@ const Text = forwardRef<HTMLElement, TextProps>(function Text(
 	return (
 		<ErrorBoundary name='Text'>
 			<Component
-				ref={ref}
 				className={classes}
-				{...extraProps}
+				{...(extraProps as React.ComponentPropsWithRef<C>)}
 			>
 				{children}
 			</Component>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Text;

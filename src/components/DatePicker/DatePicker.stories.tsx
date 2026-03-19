@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import DatePicker, { type DatePickerProps } from './DatePicker';
 
 export default {
@@ -72,9 +72,9 @@ Default.argTypes = {
 		},
 	},
 	setStartDate: {
-		control: 'function',
+		type: 'function',
 	},
 	setEndDate: {
-		control: 'function',
+		type: 'function',
 	},
 };

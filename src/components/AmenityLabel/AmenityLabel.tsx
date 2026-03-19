@@ -1,10 +1,10 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './AmenityLabel.module.css';
 import Icon, { IconProps } from '../Icon';
+import styles from './AmenityLabel.module.css';
 
 export type AmenityLabelSizes = 'sm' | 'lg';
 
@@ -25,8 +25,7 @@ export type AmenityLabelProps = {
 	 * Aria label attribute for screen readers
 	 */
 	'aria-label'?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * A visual indication of an amenity that a listing has.
@@ -35,61 +34,62 @@ export type AmenityLabelProps = {
  *
  * See the "System Assets/Icon" component for icon options.
  */
-const AmenityLabel = forwardRef<HTMLDivElement, AmenityLabelProps>(
-	function AmenityLabel(
-		{ title, icon, size = 'sm', className = '', ...args },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'amenity-label',
-				size,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const AmenityLabel = ({
+	title,
+	icon,
+	size = 'sm',
+	className = '',
+	ref,
+	...args
+}: AmenityLabelProps) => {
+	const classes = getClasses({
+		classes: [
+			'amenity-label',
+			size,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const ariaLabel = args?.['aria-label'] || 'Amenity';
-		const sanitizedArgs = { ...args };
-		delete sanitizedArgs['aria-label'];
+	const ariaLabel = args?.['aria-label'] || 'Amenity';
+	const sanitizedArgs = { ...args };
+	delete sanitizedArgs['aria-label'];
 
-		if (!title) {
-			if (
-				typeof process !== 'undefined' &&
-				process?.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.error(
-					'`title` prop is required for `AmenityLabel`',
-				);
-			}
-
-			return null;
+	if (!title) {
+		if (
+			typeof process !== 'undefined' &&
+			process?.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'`title` prop is required for `AmenityLabel`',
+			);
 		}
 
-		return (
-			<ErrorBoundary name='AmenityLabel'>
-				<div
-					ref={ref}
-					className={classes}
-					{...sanitizedArgs}
-				>
-					{!!icon && (
-						<Icon
-							{...icon}
-							className={styles.icon}
-							iconSize='custom'
-							widthType='fixed'
-						/>
-					)}
-					<span className={styles.title}>
-						<span className='sr-only'>{ariaLabel}</span>
-						{title}
-					</span>
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+		return null;
+	}
 
+	return (
+		<ErrorBoundary name='AmenityLabel'>
+			<div
+				ref={ref}
+				className={classes}
+				{...sanitizedArgs}
+			>
+				{!!icon && (
+					<Icon
+						{...icon}
+						className={styles.icon}
+						iconSize='custom'
+						widthType='fixed'
+					/>
+				)}
+				<span className={styles.title}>
+					<span className='sr-only'>{ariaLabel}</span>
+					{title}
+				</span>
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default AmenityLabel;

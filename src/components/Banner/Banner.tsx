@@ -1,43 +1,56 @@
-import React, { forwardRef, useId } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent, HeadingType } from '../../types/shared';
-import { CollectionsType } from '../../types/collections/CollectionsType';
+import {
+	SVComponentWithRef,
+	HeadingType,
+	ImageType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
 import Image from '../Image';
 import DateComponent from '../Date';
-import Link, { WrapLink } from '../Link';
+import Link, { LinkAsset, WrapLink } from '../Link';
 import LineClamp from '../LineClamp';
 import { Text } from '../Text';
 import styles from './Banner.module.css';
 
-export type BannerProps = {
+export type BannerSlideProps = {
 	/**
-	 * Sets the slide data.
+	 * Sets the banner title.
 	 */
-	data: CollectionsType;
+	title?: string;
 	/**
-	 * An override for the default size of the image.
+	 * The image to render (MediaType format with sources)
 	 */
-	defaultSize?: GenerateSourcesProps['defaultSize'];
+	image: ImageType;
 	/**
-	 * An override for the breakpoint sizes of the image.
+	 * Sets the banner link, resulting in a call to action button.
 	 */
-	sizes?: GenerateSourcesProps['sizes'];
-	/**
-	 * Determines the heading tag of the banners title.
-	 */
-	heading?: HeadingType;
-	/**
-	 * Remove the default max width and inline padding.
-	 */
-	fullwidth?: boolean;
+	link?: LinkAsset;
 	/**
 	 * Sets the button text of the banner.
 	 */
 	buttonText?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+	/**
+	 * Sets the banner description.
+	 */
+	description?: string;
+	/**
+	 * Sets the banner display date.
+	 */
+	displayDate?: string;
+	/**
+	 * Determines the heading tag of the banners title.
+	 */
+	heading?: HeadingType;
+};
+
+export type BannerProps = {
+	/**
+	 * Remove the default max width and inline padding.
+	 */
+	fullwidth?: boolean;
+} & BannerSlideProps &
+	SVComponentWithRef<'article'>;
 
 /**
  * The `Banner` component displays an image and information together in set layouts.
@@ -75,27 +88,19 @@ export type BannerProps = {
  * - `--letter-spacing-description-override` overrides letter spacing of the description.
  */
 
-const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
-	{
-		data,
-		heading = 3,
-		fullwidth,
-		buttonText,
-		defaultSize,
-		sizes,
-		className = '',
-		...args
-	},
+const Banner = ({
+	title,
+	image,
+	link,
+	description,
+	displayDate,
+	heading = 3,
+	fullwidth,
+	buttonText,
+	className = '',
 	ref,
-) {
-	let displayDate: string | undefined;
-	if ('nextDate' in data && data.nextDate) {
-		displayDate = data.nextDate;
-	} else if ('startDate' in data && data.startDate) {
-		displayDate = data.startDate;
-	} else if ('endDate' in data && data.endDate) {
-		displayDate = data.endDate;
-	}
+	...args
+}: BannerProps) => {
 	const classes = getClasses({
 		classes: [
 			'banner',
@@ -105,74 +110,6 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 		],
 		cssModules: [styles],
 	});
-
-	let assetSource = '';
-	let assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif' = 'jpg';
-	let altText = '';
-	let description = '';
-
-	// format asset data from different collection feeds
-	if (data && 'asset' in data) {
-		if (
-			data.asset &&
-			'alt_text' in data.asset &&
-			data.asset.alt_text
-		) {
-			altText = data.asset.alt_text;
-		} else if (
-			data.asset &&
-			'title' in data.asset &&
-			data.asset.title
-		) {
-			altText = data.asset.title;
-		}
-		if (
-			data.asset &&
-			'resource_raw' in data.asset &&
-			data.asset.resource_raw?.url
-		) {
-			assetSource = data.asset?.resource_raw.url;
-		} else if (
-			data.asset &&
-			'resource' in data.asset &&
-			data.asset.resource?.raw?.public_id
-		) {
-			assetSource = data.asset?.resource.raw.public_id;
-			assetFormat = data.asset.resource.raw.format ?? 'jpg';
-		}
-	} else {
-		assetSource = '';
-	}
-
-	const imgId = useId();
-	const generateSourcesArgs: GenerateSourcesProps = {
-		asset: assetSource,
-		defaultSize: defaultSize ?? {
-			width: 600,
-			aspect: 342 / 228,
-		},
-		sizes: sizes ?? [
-			{
-				minScreenWidth: '1000px',
-				width: 600,
-				aspect: 6 / 4,
-			},
-			{
-				minScreenWidth: '600px',
-				width: 325,
-				aspect: 1 / 1,
-			},
-		],
-		defaultFormat: assetFormat,
-	};
-	const { generateSources } = useCloudinaryAsset();
-	const { defaultSource, sources } = generateSources(
-		generateSourcesArgs,
-	);
-
-	if ('description' in data && data.description) {
-		description = data.description;
-	}
 
 	return (
 		<ErrorBoundary name='Banner'>
@@ -197,8 +134,8 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 					<WrapLink
 						className={styles['title-wraplink']}
 						link={
-							!buttonText && data.link?.url
-								? { url: data.link?.url }
+							!buttonText && link?.url
+								? { url: link?.url }
 								: undefined
 						}
 					>
@@ -208,7 +145,7 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 							weight='semibold'
 							variant='displayXs'
 						>
-							{data.title}
+							{title}
 						</Text>
 					</WrapLink>
 					<LineClamp
@@ -223,10 +160,10 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 							{description}
 						</Text>
 					</LineClamp>
-					{buttonText && data.link?.url !== undefined && (
+					{buttonText && link?.url !== undefined && (
 						<Link
 							className={styles['banner-link-btn']}
-							to={{ url: data.link.url }}
+							to={{ url: link.url }}
 							variant='primary'
 							size='medium'
 						>
@@ -237,10 +174,10 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 				<div className={styles['image-wrapper']}>
 					<Image
 						className={styles['img-cont']}
-						sources={sources}
-						defaultSource={defaultSource}
-						altText={altText}
-						id={imgId}
+						sources={image.sources}
+						defaultSource={image.defaultSource}
+						altText={image.altText}
+						id={image.id}
 					/>
 				</div>
 				{displayDate !== undefined && (
@@ -258,6 +195,6 @@ const Banner = forwardRef<HTMLElement, BannerProps>(function Banner(
 			</article>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Banner;

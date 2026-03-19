@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './CarouselPositionIndicator.module.css';
 
@@ -17,8 +17,7 @@ export type CarouselPositionIndicatorProps = {
 	 * Total number of pages
 	 */
 	totalPages?: number;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The CarouselPositionIndicator component is a simple indicator component that displays the current page and the total number of pages in a carousel.
@@ -34,18 +33,13 @@ export type CarouselPositionIndicatorProps = {
  * - `--carousel-position-indicator-border-radius`: The border radius of the indicator
  * - `--carousel-position-indicator-thumb-color`: The color of the indicator thumb
  */
-const CarouselPositionIndicator = forwardRef<
-	HTMLDivElement,
-	CarouselPositionIndicatorProps
->(function CarouselPositionIndicator(
-	{
-		page: pageArg = 1,
-		totalPages = 0,
-		className = '',
-		...otherProps
-	},
+const CarouselPositionIndicator = ({
+	page: pageArg = 1,
+	totalPages = 0,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: CarouselPositionIndicatorProps) => {
 	const classes = getClasses({
 		classes: [
 			'carousel-position-indicator',
@@ -130,6 +124,6 @@ const CarouselPositionIndicator = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default CarouselPositionIndicator;

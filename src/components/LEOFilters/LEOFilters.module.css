@@ -2,6 +2,23 @@
 	display: flex;
 	gap: var(--space-6);
 	flex-direction: column;
+	--filters-gap: var(--filters-gap-override, var(--space-6));
+	--fieldset-column-gap: var(
+		--fieldset-column-gap-override,
+		var(--space-3)
+	);
+	--fieldset-row-gap: var(
+		--fieldset-row-gap-override,
+		var(--space-3)
+	);
+	/* LocationControl variables - set these to customize */
+	--leo-filters-location-control-gap-override: initial;
+	/* GuestDropdownControl variables - set these to customize */
+	--leo-filters-guest-counter-padding-override: initial;
+	--leo-filters-guest-counter-min-width-override: initial;
+	--leo-filters-date-arrow-color-override: initial;
+	--leo-filters-popover-padding-override: initial;
+	--leo-filters-date-trigger-gap-override: initial;
 }
 
 :where(.filter-label) {
@@ -20,16 +37,23 @@
 	padding: 0;
 	display: flex;
 	flex-direction: column;
-	column-gap: var(--space-3);
-	row-gap: var(--space-3);
+	column-gap: var(--fieldset-column-gap);
+	row-gap: var(--fieldset-row-gap);
 }
 
 @container (min-width: 37.5em) {
+	:where(.leo-filters) {
+		--fieldset-column-gap: var(
+			--fieldset-column-gap-override,
+			var(--space-5)
+		);
+	}
+
 	:where(.leo-filters fieldset),
 	:where(.leo-filters) :global(.radio-group.default) {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		column-gap: var(--space-5);
-		row-gap: var(--space-3);
+		column-gap: var(--fieldset-column-gap);
+		row-gap: var(--fieldset-row-gap);
 	}
 }

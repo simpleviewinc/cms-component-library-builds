@@ -14,10 +14,16 @@ export type CookiesType = {
 
 const useCookies = () => {
 	const getCookies = (): CookiesType => {
-		const allCookies = document.cookie.split('; ');
+		if (typeof window === 'undefined') {
+			return {};
+		}
+
+		const allCookies = document.cookie
+			? document.cookie.split('; ')
+			: [];
 		const result = allCookies.reduce(
 			(prev: CookiesType, curr: string) => {
-				const [key, value] = curr.split('='); // cookie name is before the '=' and value is after
+				const [key, value] = curr.split('=');
 				return { ...prev, [key]: value };
 			},
 			{},
@@ -27,11 +33,18 @@ const useCookies = () => {
 	};
 
 	const getCookie = (name: string): string | undefined => {
+		if (typeof window === 'undefined') {
+			return undefined;
+		}
 		const allCookies = getCookies();
 		return allCookies[name];
 	};
 
 	const setCookie = (args: CookieType): void => {
+		if (typeof window === 'undefined') {
+			return;
+		}
+
 		const terms: { [key: string]: string | number | boolean } = {};
 		terms[args.name] = encodeURIComponent(args.value);
 
@@ -42,7 +55,7 @@ const useCookies = () => {
 		).forEach((val) => {
 			const argsVal = args[val];
 			if (argsVal !== undefined) {
-				terms[val] = argsVal;
+				terms[String(val)] = argsVal;
 			}
 		});
 
@@ -53,7 +66,7 @@ const useCookies = () => {
 
 		(['secure'] as Array<keyof CookieType>).forEach((val) => {
 			if (args[val] === true) {
-				cookieString += `${val}; `;
+				cookieString += `${String(val)}; `;
 			}
 		});
 
@@ -61,6 +74,13 @@ const useCookies = () => {
 	};
 
 	const removeCookie = (name: string): void => {
+		if (
+			typeof window === 'undefined' ||
+			typeof document === 'undefined'
+		) {
+			return;
+		}
+
 		document.cookie = `${name}=; max-age=0;`;
 	};
 

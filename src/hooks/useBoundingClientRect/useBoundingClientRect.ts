@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 export default function useBoundingClientRect(
-	ref: React.RefObject<HTMLElement>,
+	ref: React.RefObject<HTMLElement | null>,
 ) {
 	const [rect, setRect] = useState<DOMRect | null>(null);
 

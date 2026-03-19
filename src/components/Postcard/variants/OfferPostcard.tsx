@@ -1,72 +1,82 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
 import { Text } from '../../Text';
 import { WrapLink } from '../../Link';
 import OfferDateValid from '../../OfferDateValid';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from './OfferPostcard.module.css';
 
-export type OfferPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
+export interface OfferPostcardProps
+	extends PostcardLayoutProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'listing' | 'startDate' | 'endDate'
+		> {}
 
-const OfferPostcard = forwardRef<HTMLDivElement, OfferPostcardProps>(
-	function OfferPostcard(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['postcard-offer', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const OfferPostcard = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'offer',
+	listing,
+	startDate,
+	endDate,
+	ref,
+	...otherProps
+}: OfferPostcardProps) => {
+	const classes = getClasses({
+		classes: [
+			'offer',
+			'postcard-offer',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		return (
-			<PostcardLayout
-				ref={ref}
-				className={classes}
-				data={data}
-				slideType='slide'
-				heading={heading}
-				{...otherProps}
-			>
-				<div className={styles['text-content']}>
-					{!!data.listings?.[0] && (
-						<WrapLink
-							className={styles['listing-wrapper']}
-							link={
-								data.listings[0].url
-									? { url: data.listings[0].url }
-									: null
-							}
-						>
-							<Text
-								className={styles.listing}
-								variant='textSm'
-								weight='medium'
-							>
-								{data.listings?.[0].title}
-							</Text>
-						</WrapLink>
-					)}
-					{(!!data.startDate || !!data.endDate) && (
+	return (
+		<PostcardLayout
+			ref={ref}
+			className={classes}
+			heading={heading}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+		>
+			<div className={styles['text-content']}>
+				{listing && (
+					<WrapLink
+						className={styles['listing-wrapper']}
+						link={
+							listing.url
+								? { url: listing.url }
+								: undefined
+						}
+					>
 						<Text
-							className={styles['valid-dates']}
+							className={styles.listing}
 							variant='textSm'
 							weight='medium'
 						>
-							<OfferDateValid
-								startDate={data.startDate}
-								endDate={data.endDate}
-							/>
+							{listing.title}
 						</Text>
-					)}
-				</div>
-			</PostcardLayout>
-		);
-	},
-);
+					</WrapLink>
+				)}
+				{(startDate || endDate) && (
+					<Text
+						className={styles['valid-dates']}
+						variant='textSm'
+						weight='medium'
+					>
+						<OfferDateValid
+							startDate={startDate}
+							endDate={endDate}
+						/>
+					</Text>
+				)}
+			</div>
+		</PostcardLayout>
+	);
+};
 
 export default OfferPostcard;

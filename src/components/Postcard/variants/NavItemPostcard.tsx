@@ -1,24 +1,22 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
 import styles from './NavItemPostcard.module.css';
 
-export type NavItemPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
-
-const NavItemPostcard = forwardRef<
-	HTMLDivElement,
-	NavItemPostcardProps
->(function NavItemPostcard(
-	{ data, heading = 2, className = '', ...otherProps },
+const NavItemPostcard = ({
+	heading = 2,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: PostcardLayoutProps) => {
 	const classes = getClasses({
-		classes: ['postcard-nav-item', ...className.trim().split(' ')],
+		classes: [
+			'navItem',
+			'postcard-nav-item',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -26,13 +24,11 @@ const NavItemPostcard = forwardRef<
 		<PostcardLayout
 			ref={ref}
 			className={classes}
-			data={data}
-			slideType='navItem'
 			heading={heading}
 			hidePhotoCredit
 			{...otherProps}
 		/>
 	);
-});
+};
 
 export default NavItemPostcard;

@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import TidbitLayoutTemplate, {
@@ -6,38 +6,43 @@ import TidbitLayoutTemplate, {
 } from './TidbitLayoutTemplate';
 import Icon from '../../Icon';
 import styles from '../Tidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const TourTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
-	function TourTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['tour', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+export interface TourTidbitProps
+	extends TidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'duration'> {}
 
-		const metaTextBody = data.time_range && (
-			<span className={styles['tidbit-time-range']}>
-				<Icon
-					def={faClock}
-					iconSize='sm'
-				/>
-				<span>{data.time_range}</span>
-			</span>
-		);
+const TourTidbit = ({
+	heading = 2,
+	className = '',
+	duration,
+	ref,
+	...otherProps
+}: TourTidbitProps) => {
+	const classes = getClasses({
+		classes: ['tour', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<TidbitLayoutTemplate
-				className={classes}
-				data={data}
-				heading={heading}
-				metaTextBody={metaTextBody}
-				ref={ref}
-				{...otherProps}
-			/>
-		);
-	},
-);
+	return (
+		<TidbitLayoutTemplate
+			className={classes}
+			heading={heading}
+			metaTextBody={
+				duration && (
+					<span className={styles['tidbit-time-range']}>
+						<Icon
+							def={faClock}
+							iconSize='sm'
+						/>
+						<span>{duration}</span>
+					</span>
+				)
+			}
+			ref={ref}
+			{...otherProps}
+		/>
+	);
+};
 
 export default TourTidbit;

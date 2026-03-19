@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import { Text, TextProps } from '../../Text';
 import { WrapLink } from '../../Link';
@@ -12,24 +12,18 @@ export type SidebarTextDetailProps = {
 	bodyUrl?: string;
 	bodyTextProps: TextProps;
 	headerTextProps: TextProps;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const SidebarTextDetail = forwardRef<
-	HTMLDivElement,
-	SidebarTextDetailProps
->(function SidebarTextDetail(
-	{
-		header,
-		body,
-		bodyUrl,
-		bodyTextProps,
-		headerTextProps,
-		className = '',
-		...otherProps
-	},
+const SidebarTextDetail = ({
+	header,
+	body,
+	bodyUrl,
+	bodyTextProps,
+	headerTextProps,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: SidebarTextDetailProps) => {
 	const classes = getClasses({
 		classes: [
 			'sidebar-text-detail',
@@ -62,7 +56,9 @@ const SidebarTextDetail = forwardRef<
 					>
 						<WrapLink
 							className={styles['detail-text-link']}
-							link={bodyUrl ? { url: bodyUrl } : null}
+							link={
+								bodyUrl ? { url: bodyUrl } : undefined
+							}
 						>
 							{body}
 						</WrapLink>
@@ -71,6 +67,6 @@ const SidebarTextDetail = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default SidebarTextDetail;

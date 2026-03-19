@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faCamera } from '@fortawesome/pro-regular-svg-icons';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
@@ -7,37 +7,40 @@ import LineClamp from '../../LineClamp';
 import Icon from '../../Icon';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
+import { injectDangerousHtml } from '../../../utils/utils';
+import AlbumCount from '../../AlbumCount';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from '../ImageTidbit.module.css';
 
-const MediaGalleryImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function DefaultTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface MediaGalleryImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'albumCount' | 'description'
+		> {}
+
+const MediaGalleryImageTidbit = ({
+	heading = 2,
+	className = '',
+	albumCount,
+	description,
 	ref,
-) {
+	...otherProps
+}: MediaGalleryImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const stickerTitle =
-		data.asset && data.albumCount
-			? `${data.albumCount}`
-			: undefined;
+
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
 			{...otherProps}
 		>
-			{data.asset && data.albumCount && (
-				<>
-					<p className='sr-only'>
-						{stickerTitle}{' '}
-						{stickerTitle === '1' ? 'Photo' : 'Photos'}
-					</p>
+			<AlbumCount albumCount={albumCount}>
+				{(count) => (
 					<div
 						className={`${styles['meta-text']} ${styles['icon-text']} ${styles['media-tag']}`}
 					>
@@ -51,23 +54,22 @@ const MediaGalleryImageTidbit = forwardRef<
 							variant='textSm'
 							as='span'
 						>
-							{data.albumCount}
+							{count}
 						</Text>
 					</div>
-				</>
-			)}
-			{data.description && (
+				)}
+			</AlbumCount>
+			{description && (
 				<LineClamp maxLine={2}>
 					<Text
 						className={styles.description}
 						variant='bodySm'
-					>
-						{data.description}
-					</Text>
+						{...injectDangerousHtml(description)}
+					/>
 				</LineClamp>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default MediaGalleryImageTidbit;

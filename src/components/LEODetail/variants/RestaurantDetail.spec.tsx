@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import { restaurantDetailTestData } from '../../../utils/test-data/LEO/detail/ListingDetailTestData';
 import RestaurantDetail from './RestaurantDetail';
+import { createListingArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and subcat', async () => {
 		render(
 			<RestaurantDetail
-				data={restaurantDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(restaurantDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -36,8 +35,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<RestaurantDetail
-				data={restaurantDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(restaurantDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -71,8 +69,7 @@ describe('LEO Detail', () => {
 	it('should display trip advisor', async () => {
 		render(
 			<RestaurantDetail
-				data={restaurantDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(restaurantDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -89,8 +86,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<RestaurantDetail
-				data={restaurantDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(restaurantDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -105,8 +101,7 @@ describe('LEO Detail', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<RestaurantDetail
-				data={restaurantDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(restaurantDetailTestData)}
 			/>,
 		);
 		const results = await axe(container);

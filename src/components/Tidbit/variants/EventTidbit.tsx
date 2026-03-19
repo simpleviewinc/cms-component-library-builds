@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
 } from './TidbitLayoutTemplate';
@@ -6,55 +6,60 @@ import { getClasses } from '../../../lib/componentLib';
 import DateRange from '../../DateRange';
 import { WrapLink } from '../../Link';
 import styles from '../Tidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const EventTidbit = forwardRef<HTMLElement, TidbitLayoutTemplateProps>(
-	function EventsTidbit(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['event', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+export interface EventTidbitProps
+	extends TidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'startDate' | 'endDate' | 'venue'
+		> {}
 
-		const metaTextTitle = (data.startDate || data.endDate) && (
-			<div className={styles['tidbit-meta']}>
-				<DateRange
-					startDate={data.startDate}
-					endDate={data.endDate}
-				/>
-			</div>
-		);
+const EventTidbit = ({
+	heading = 2,
+	className = '',
+	startDate,
+	endDate,
+	venue,
+	ref,
+	...otherProps
+}: EventTidbitProps) => {
+	const classes = getClasses({
+		classes: ['event', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		let metaTextBody;
-
-		if (data.venue) {
-			if (data.venue.url) {
-				metaTextBody = (
+	return (
+		<TidbitLayoutTemplate
+			className={classes}
+			heading={heading}
+			metaTextTitle={
+				(startDate || endDate) && (
+					<div className={styles['tidbit-meta']}>
+						<DateRange
+							startDate={startDate}
+							endDate={endDate}
+						/>
+					</div>
+				)
+			}
+			metaTextBody={
+				venue &&
+				(venue.url ? (
 					<WrapLink
-						link={{ url: data.venue.url }}
+						link={{ url: venue.url }}
 						className={styles.venue}
 					>
-						{data.venue.title}
+						{venue.title}
 					</WrapLink>
-				);
-			} else {
-				metaTextBody = data.venue.title;
+				) : (
+					venue.title
+				))
 			}
-		}
-
-		return (
-			<TidbitLayoutTemplate
-				className={classes}
-				data={data}
-				heading={heading}
-				metaTextTitle={metaTextTitle}
-				metaTextBody={metaTextBody}
-				ref={ref}
-				{...otherProps}
-			/>
-		);
-	},
-);
+			ref={ref}
+			{...otherProps}
+		/>
+	);
+};
 
 export default EventTidbit;

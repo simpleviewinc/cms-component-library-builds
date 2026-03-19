@@ -1,5 +1,5 @@
-import React, { forwardRef } from 'react';
-import { SVComponentWithChildren } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Marquee.module.css';
@@ -22,31 +22,28 @@ enum MarqueeStyleVariants {
 	mosaic2 = 'mosaic-variant2',
 }
 
-export type MarqueeProps = {
+export type MarqueeProps<C extends React.ElementType = 'div'> = {
 	/**
 	 * Sets the html tag to be used for the root.
 	 */
-	as?: React.ElementType;
+	as?: C;
 	/**
 	 * Sets the layout style.
 	 */
 	variant?: keyof typeof MarqueeStyleVariants;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLElement>;
+} & Omit<SVComponentWithChildrenAndRef<C>, 'as' | 'variant'>;
 
 /**
  * The Marquee component accepts any children and arranges them into a grid whose layout is determined by the `variant` prop.
  */
-const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
-	{
-		as: Component = 'div',
-		variant = 'variant1',
-		className = '',
-		children,
-		...otherProps
-	},
-	ref,
-) {
+const Marquee = <C extends React.ElementType = 'div'>({
+	as,
+	variant = 'variant1',
+	className = '',
+	children,
+	...otherProps
+}: MarqueeProps<C>) => {
+	const Component = as || 'div';
 	const classes = getClasses({
 		classes: [
 			'marquee',
@@ -59,14 +56,13 @@ const Marquee = forwardRef<HTMLElement, MarqueeProps>(function Marquee(
 	return (
 		<ErrorBoundary name='Marquee'>
 			<Component
-				ref={ref}
 				className={classes}
-				{...otherProps}
+				{...(otherProps as React.ComponentPropsWithRef<C>)}
 			>
 				{children}
 			</Component>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Marquee;

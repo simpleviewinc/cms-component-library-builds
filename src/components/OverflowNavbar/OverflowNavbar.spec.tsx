@@ -33,7 +33,9 @@ describe('OverflowNavbar', () => {
 	it('should render a navbar with a descriptor', () => {
 		render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				navLinkDescriptorText={navLinkDescriptorText}
 			/>,
 		);
@@ -44,7 +46,9 @@ describe('OverflowNavbar', () => {
 	it('should render an overflow trigger button', () => {
 		render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				navLinkDescriptorText={navLinkDescriptorText}
 			/>,
 		);
@@ -59,7 +63,9 @@ describe('OverflowNavbar', () => {
 
 		render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				navLinkDescriptorText={navLinkDescriptorText}
 				triggerButtonText={triggerButtonText}
 			/>,
@@ -82,7 +88,9 @@ describe('OverflowNavbar', () => {
 	it('should render navlinks as hidden links', () => {
 		render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				navLinkDescriptorText={navLinkDescriptorText}
 				triggerButtonText={triggerButtonText}
 			/>,
@@ -98,7 +106,9 @@ describe('OverflowNavbar', () => {
 	it('should render a navbar with a descriptor', () => {
 		render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				navLinkDescriptorText={navLinkDescriptorText}
 			/>,
 		);
@@ -109,7 +119,9 @@ describe('OverflowNavbar', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<OverflowNavbar
-				navLinks={navCollectionTestData}
+				navLinks={
+					navCollectionTestData as OverflowNavbarProps['navLinks']
+				}
 				triggerButtonProps={triggerButtonProps}
 			/>,
 		);

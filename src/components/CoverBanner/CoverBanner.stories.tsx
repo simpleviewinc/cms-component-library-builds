@@ -1,11 +1,30 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import CoverBanner, { CoverBannerProps } from './CoverBanner';
 import lodgingCollectionTestData from '../../utils/test-data/collections/LodgingCollectionTestData';
 import eventCollectionTestData from '../../utils/test-data/collections/EventCollectionTestData';
 import trailCollectionTestData from '../../utils/test-data/collections/TrailCollectionTestData';
 import blogCollectionTestData from '../../utils/test-data/collections/BlogCollectionTestData';
 import { mediaGalleryAlbumCollectionTestData } from '../../utils/test-data/collections/MediaGalleryCollectionTestData';
+import { transformCollectionsToBanner } from '../Banner/Banner.stories';
+
+const coverBannerDefaultSize = {
+	width: 600,
+	aspect: 342 / 550,
+};
+
+const coverBannerSizes = [
+	{
+		minScreenWidth: '1000px',
+		width: 1392,
+		aspect: 1392 / 784,
+	},
+	{
+		minScreenWidth: '600px',
+		width: 1000,
+		aspect: 754 / 425,
+	},
+];
 
 export default {
 	title: 'Widgets/Cover Banner',
@@ -27,7 +46,11 @@ Default.parameters = {
 	layout: 'fullscreen',
 };
 Default.args = {
-	data: lodgingCollectionTestData[0],
+	...transformCollectionsToBanner(
+		lodgingCollectionTestData[0],
+		coverBannerDefaultSize,
+		coverBannerSizes,
+	),
 	buttonText: 'CTA Button',
 };
 
@@ -36,7 +59,11 @@ Event.parameters = {
 	layout: 'fullscreen',
 };
 Event.args = {
-	data: eventCollectionTestData[0],
+	...transformCollectionsToBanner(
+		eventCollectionTestData[0],
+		coverBannerDefaultSize,
+		coverBannerSizes,
+	),
 	buttonText: 'CTA Button',
 };
 
@@ -45,7 +72,11 @@ Trail.parameters = {
 	layout: 'fullscreen',
 };
 Trail.args = {
-	data: trailCollectionTestData[0],
+	...transformCollectionsToBanner(
+		trailCollectionTestData[0],
+		coverBannerDefaultSize,
+		coverBannerSizes,
+	),
 	buttonText: 'CTA Button',
 };
 
@@ -54,7 +85,11 @@ Media.parameters = {
 	layout: 'fullscreen',
 };
 Media.args = {
-	data: mediaGalleryAlbumCollectionTestData[0],
+	...transformCollectionsToBanner(
+		mediaGalleryAlbumCollectionTestData[0],
+		coverBannerDefaultSize,
+		coverBannerSizes,
+	),
 	buttonText: 'CTA Button',
 };
 
@@ -63,6 +98,10 @@ Blog.parameters = {
 	layout: 'fullscreen',
 };
 Blog.args = {
-	data: blogCollectionTestData[0],
+	...transformCollectionsToBanner(
+		blogCollectionTestData[0],
+		coverBannerDefaultSize,
+		coverBannerSizes,
+	),
 	buttonText: 'CTA Button',
 };

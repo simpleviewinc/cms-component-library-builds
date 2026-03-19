@@ -22,8 +22,8 @@ export default function useFollowLastChangedDate({
 	calendarDate,
 	setCalendarDate,
 }: FollowLastChangedDateProps) {
-	const prevStartDate = React.useRef<string | undefined>();
-	const prevEndDate = React.useRef<string | undefined>();
+	const prevStartDate = React.useRef<string | undefined>(undefined);
+	const prevEndDate = React.useRef<string | undefined>(undefined);
 
 	React.useEffect(() => {
 		if (

@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import { attractionDetailTestData } from '../../../utils/test-data/LEO/detail/ListingDetailTestData';
 import AttractionDetail from './AttractionDetail';
+import { createListingArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and subcat', async () => {
 		render(
 			<AttractionDetail
-				data={attractionDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(attractionDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -36,8 +35,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<AttractionDetail
-				data={attractionDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(attractionDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -69,8 +67,7 @@ describe('LEO Detail', () => {
 	it('should display trip advisor', async () => {
 		render(
 			<AttractionDetail
-				data={attractionDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(attractionDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -87,8 +84,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<AttractionDetail
-				data={attractionDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(attractionDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -103,8 +99,7 @@ describe('LEO Detail', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<AttractionDetail
-				data={attractionDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(attractionDetailTestData)}
 			/>,
 		);
 		const results = await axe(container);

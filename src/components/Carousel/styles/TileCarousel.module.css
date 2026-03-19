@@ -1,82 +1,86 @@
 :where(.carousel.tile) {
-	--tile-font-size: var(
+	--carousel-tile-font-size: var(
 		--carousel-tile-font-size-override,
 		var(--font-size-text-sm)
 	);
-	--tile-line-height: var(
+	--carousel-tile-line-height: var(
 		--carousel-tile-line-height-override,
 		var(--font-lineheight-text-sm)
 	);
-	--tile-font-letterspacing: var(
+	--carousel-tile-font-letterspacing: var(
 		--carousel-tile-font-letterspacing-override,
 		var(--font-letterspacing-text-sm)
 	);
-	--tile-font-weight: var(
+	--carousel-tile-font-weight: var(
 		--carousel-tile-font-weight-override,
 		var(--font-weight-bold)
 	);
-	--tile-min-height-override: var(
+	--carousel-tile-min-height: var(
 		--carousel-tile-min-height-override,
 		80px
 	);
-	--tile-title-wrap-override: var(
-		--tile-carousel-title-wrap-override,
-		var(--tile-carousel-title-wrap)
+	--carousel-tile-title-wrap: var(
+		--carousel-tile-title-wrap-override,
+		break-word
 	);
-	--tile-carousel-title-wrap: break-word;
+	--carousel-tile-padding-block: var(
+		--carousel-tile-padding-block-override,
+		0.75rem
+	);
+	--carousel-tile-padding-inline: var(
+		--carousel-tile-padding-inline-override,
+		0.5rem
+	);
+	--carousel-tile-container-type: var(
+		--carousel-tile-container-type-override,
+		inline-size
+	);
 }
 
 :where(.carousel.tile :global(.swiper-slide)) {
-	container-type: var(--container-type-override, inline-size);
+	container-type: var(--carousel-tile-container-type);
 	container-name: var(--carousel-name-override, var(--carousel-name));
 	height: auto !important;
 }
 
 :where(.carousel.tile :global(.tile)) {
-	--tile-padding-block-override: var(
-		--carousel-tile-padding-block-override,
-		0.75rem
-	);
-	--tile-padding-inline-override: var(
-		--carousel-tile-padding-inline-override,
-		0.5rem
-	);
+	--tile-padding-block-override: var(--carousel-tile-padding-block);
+	--tile-padding-inline-override: var(--carousel-tile-padding-inline);
+	--tile-min-height-override: var(--carousel-tile-min-height);
+	--tile-title-wrap-override: var(--carousel-tile-title-wrap);
 	height: 100%;
 }
 
 :where(.carousel.tile :global(.tile :is(h1, h2, h3, h4, h5, h6))) {
-	font-size: var(--tile-font-size);
-	line-height: var(--tile-line-height);
-	letter-spacing: var(--tile-font-letterspacing);
-	font-weight: var(--tile-font-weight);
+	font-size: var(--carousel-tile-font-size);
+	line-height: var(--carousel-tile-line-height);
+	letter-spacing: var(--carousel-tile-font-letterspacing);
+	font-weight: var(--carousel-tile-font-weight);
 }
 
 @container (min-width: 37.5em) {
 	:where(.carousel.tile) {
-		--tile-font-size: var(
+		--carousel-tile-font-size: var(
 			--carousel-tile-font-size-override,
 			var(--font-size-text-lg)
 		);
-		--tile-line-height: var(
+		--carousel-tile-line-height: var(
 			--carousel-tile-line-height-override,
 			var(--font-lineheight-text-lg)
 		);
-		--tile-font-letterspacing: var(
+		--carousel-tile-font-letterspacing: var(
 			--carousel-tile-font-letterspacing-override,
 			var(--font-letterspacing-text-lg)
 		);
-		--tile-min-height-override: var(
+		--carousel-tile-min-height: var(
 			--carousel-tile-min-height-override,
 			103px
 		);
-	}
-
-	:where(.carousel.tile :global(.tile)) {
-		--tile-padding-block-override: var(
+		--carousel-tile-padding-block: var(
 			--carousel-tile-padding-block-override,
 			0.75rem
 		);
-		--tile-padding-inline-override: var(
+		--carousel-tile-padding-inline: var(
 			--carousel-tile-padding-inline-override,
 			0.75rem
 		);
@@ -85,34 +89,31 @@
 
 @container (min-width: 62.5em) {
 	:where(.carousel.tile) {
-		--tile-font-size: var(
+		--carousel-tile-font-size: var(
 			--carousel-tile-font-size-override,
 			var(--font-size-display-xs)
 		);
-		--tile-line-height: var(
+		--carousel-tile-line-height: var(
 			--carousel-tile-line-height-override,
 			var(--font-lineheight-display-xs)
 		);
-		--tile-font-letterspacing: var(
+		--carousel-tile-font-letterspacing: var(
 			--carousel-tile-font-letterspacing-override,
 			var(--font-letterspacing-display-xs)
 		);
-		--tile-font-weight: var(
+		--carousel-tile-font-weight: var(
 			--carousel-tile-font-weight-override,
 			var(--font-weight-semibold)
 		);
-		--tile-min-height-override: var(
+		--carousel-tile-min-height: var(
 			--carousel-tile-min-height-override,
 			150px
 		);
-	}
-
-	:where(.carousel.tile :global(.tile)) {
-		--tile-padding-block-override: var(
+		--carousel-tile-padding-block: var(
 			--carousel-tile-padding-block-override,
 			1.75rem
 		);
-		--tile-padding-inline-override: var(
+		--carousel-tile-padding-inline: var(
 			--carousel-tile-padding-inline-override,
 			1.75rem
 		);

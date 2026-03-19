@@ -1,81 +1,32 @@
-import React, { ImgHTMLAttributes, forwardRef, useState } from 'react';
+import React, {
+	ImgHTMLAttributes,
+	useState,
+	useEffect,
+	useRef,
+} from 'react';
 import { getClasses } from '../../lib/componentLib';
-import { SVComponent } from '../../types/shared';
-import styles from './Image.module.css';
+import { ImageType, SVComponentWithRef } from '../../types/shared';
 import ErrorBoundary from '../ErrorBoundary';
-
-export type ImageType = {
-	/**
-	 * Sets the `<source>` tag attributes
-	 *
-	 * - `imageURL` is used to fill the `srcset` attribute
-	 * - `minScreenWidth` is used to fill the `media` attribute
-	 * - `imageFormat` is used to fill the `type` attribute
-	 * - `width` and `height` are used to generate aspect ratio styles in the SlideMedia component. They are not used by the Image component directly.
-	 */
-	sources?: {
-		imageUrl: string;
-		minScreenWidth?: string;
-		imageFormat?: 'avif' | 'webp' | 'jpg' | 'png' | 'apng' | 'gif';
-		width?: number;
-		height?: number;
-	}[];
-	/**
-	 * Sets the default `<img>` tag `src`, along with `width` and `height`, if they are provided
-	 *
-	 * A JPEG image is strongly recommended for the `defaultSource`
-	 */
-	defaultSource: {
-		imageUrl: string;
-		width?: number;
-		height?: number;
-	};
-	/**
-	 * Sets the `alt` attribute of the `<img>` tag
-	 */
-	altText?: string;
-	/**
-	 * Sets the `loading` attribute of the `<img>` tag
-	 */
-	loading?: 'lazy' | 'eager';
-	/**
-	 * Sets the `width` and `height` attributes of the `<img>` tag
-	 */
-	dimensions?: 'auto' | 'unset';
-	/**
-	 * Sets the unique image id that can be used as a key.
-	 */
-	id: string;
-	/**
-	 * Photo credit for the image
-	 */
-	credit?: string;
-	/**
-	 * Caption relating to the image
-	 */
-	caption?: string;
-};
+import styles from './Image.module.css';
 
 export type ImageProps = ImageType &
-	SVComponent &
+	SVComponentWithRef<'picture'> &
 	ImgHTMLAttributes<HTMLImageElement>;
 
 /**
  * The Image component outputs a responsive `<picture>` tag with image sources for each provided breakpoint
  */
-const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
-	{
-		id,
-		sources,
-		defaultSource,
-		altText = '',
-		className = '',
-		loading = 'lazy',
-		dimensions = 'auto',
-		...props
-	},
+const Image = ({
+	id,
+	sources,
+	defaultSource,
+	altText = '',
+	className = '',
+	loading = 'lazy',
+	dimensions = 'auto',
 	ref,
-) {
+	...props
+}: ImageProps) => {
 	if (!id) {
 		if (
 			typeof process !== 'undefined' &&
@@ -87,6 +38,15 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	}
 
 	const [imageLoaded, setImageLoaded] = useState(false);
+	const imgRef = useRef<HTMLImageElement>(null);
+
+	useEffect(() => {
+		// Check if the image is already cached/loaded when component mounts
+		if (imgRef.current?.complete) {
+			setImageLoaded(true);
+		}
+	}, [defaultSource.url]);
+
 	const classes = getClasses({
 		classes: [
 			'image',
@@ -98,7 +58,7 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 	});
 	const Img = 'img' as React.ElementType<
 		React.HtmlHTMLAttributes<HTMLImageElement> & {
-			fetchpriority: 'low' | 'high';
+			fetchPriority: 'low' | 'high' | 'auto';
 		}
 	>;
 
@@ -110,24 +70,25 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 					sources.map((source) => {
 						return (
 							<source
-								key={source.imageUrl}
-								srcSet={source.imageUrl}
+								key={source.url}
+								srcSet={source.url}
 								media={
 									source.minScreenWidth
 										? `screen and (min-width: ${source.minScreenWidth})`
 										: undefined
 								}
-								type={`image/${source.imageFormat}`}
+								type={`image/${source.type}`}
 							/>
 						);
 					})}
 
 				<Img
+					ref={imgRef}
 					className={classes}
-					src={defaultSource.imageUrl}
+					src={defaultSource.url}
 					alt={altText}
 					loading={loading}
-					fetchpriority={loading === 'lazy' ? 'low' : 'high'}
+					fetchPriority={loading === 'lazy' ? 'low' : 'high'}
 					width={defaultSource.width || undefined}
 					height={defaultSource.height || undefined}
 					onLoad={() => setImageLoaded(true)}
@@ -136,6 +97,6 @@ const Image = forwardRef<HTMLPictureElement, ImageProps>(function Image(
 			</picture>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Image;

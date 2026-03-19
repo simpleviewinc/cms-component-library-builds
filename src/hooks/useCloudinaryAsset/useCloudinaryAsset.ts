@@ -1,7 +1,7 @@
 import { Cloudinary, CloudinaryImage } from '@cloudinary/url-gen';
 import { fill } from '@cloudinary/url-gen/actions/resize';
 import { xyCenter } from '@cloudinary/url-gen/qualifiers/gravity';
-import { type ImageType } from '../../components/Image';
+import { type ImageType } from '../../types/shared';
 
 // NOTE: Docs are in the story file as they are not pulled in automatically from hooks.
 
@@ -69,7 +69,7 @@ function prepareSrc({
 	return src;
 }
 
-function generateSources({
+export function generateSources({
 	asset,
 	defaultSize,
 	sizes,
@@ -94,28 +94,28 @@ function generateSources({
 	formats.forEach((format) => {
 		sizes?.forEach((size) => {
 			sources.push({
-				imageUrl: prepareSrc({
+				url: prepareSrc({
 					assetIsURL,
 					image,
 					size,
 					format,
 					gravity,
 				}),
-				imageFormat: format,
+				type: format,
 				minScreenWidth: size.minScreenWidth,
 				width: size.width,
 				height: Math.round(size.width / size.aspect),
 			});
 		});
 		sources.push({
-			imageUrl: prepareSrc({
+			url: prepareSrc({
 				assetIsURL,
 				image,
 				size: defaultSize,
 				format,
 				gravity,
 			}),
-			imageFormat: format,
+			type: format,
 			width: defaultSize.width,
 			height: Math.round(defaultSize.width / defaultSize.aspect),
 		});
@@ -123,7 +123,7 @@ function generateSources({
 
 	return {
 		defaultSource: {
-			imageUrl: prepareSrc({
+			url: prepareSrc({
 				assetIsURL,
 				image,
 				size: defaultSize,

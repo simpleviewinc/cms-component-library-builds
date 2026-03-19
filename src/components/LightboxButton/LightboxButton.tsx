@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../lib/componentLib';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import styles from './LightboxButton.module.css';
 
 export type LightboxButtonProps = {
@@ -24,26 +24,21 @@ export type LightboxButtonProps = {
 	 * An optional aria-label override.
 	 */
 	'aria-label'?: string;
-} & SVComponentWithChildren;
+} & SVComponentWithChildrenAndRef<'button'>;
 
 /**
  * Lightbox Button is the button that should be used in conjunction with the Lightbox suite. It is set to handle keyboard accessibility for dialogs.
  */
 
-const LightboxButton = forwardRef<
-	HTMLButtonElement,
-	LightboxButtonProps
->(function LightboxButton(
-	{
-		isOpen,
-		setIsOpen,
-		customButton,
-		className = '',
-		children,
-		...args
-	},
+const LightboxButton = ({
+	isOpen,
+	setIsOpen,
+	customButton,
+	className = '',
+	children,
 	ref,
-) {
+	...args
+}: LightboxButtonProps) => {
 	const ariaLabel = args?.['aria-label'] || 'Open Lightbox Popup';
 	const sanitizedArgs = { ...args };
 	delete sanitizedArgs['aria-label'];
@@ -104,6 +99,6 @@ const LightboxButton = forwardRef<
 	) : (
 		<button {...buttonProps}>{children}</button>
 	);
-});
+};
 
 export default LightboxButton;

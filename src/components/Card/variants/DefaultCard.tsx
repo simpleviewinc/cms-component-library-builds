@@ -1,53 +1,54 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
+import { injectDangerousHtml } from '../../../utils/utils';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import LineClamp from '../../LineClamp';
 import styles from '../Card.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const DefaultCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
-	function DefaultCard(
-		{
-			data,
-			heading = 2,
-			photoCredit,
-			hidePhotoCreditIcon,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['card-slide', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+export type DefaultCardProps = Pick<
+	SVSharedCollectionTypeBase,
+	'description' | 'photoCredit'
+> &
+	CardLayoutTemplateProps;
 
-		return (
-			<CardLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				photoCredit={photoCredit}
-				hidePhotoCreditIcon={hidePhotoCreditIcon}
-				{...otherProps}
-				className={classes}
-			>
-				{!!data.description?.trim().length && (
-					<LineClamp maxLine={3}>
-						<Text
-							className={styles.description}
-							variant='bodySm'
-							weight='medium'
-						>
-							{data.description}
-						</Text>
-					</LineClamp>
-				)}
-			</CardLayoutTemplate>
-		);
-	},
-);
+const DefaultCard = ({
+	description,
+	heading = 2,
+	photoCredit,
+	hidePhotoCreditIcon,
+	className = '',
+	ref,
+	...otherProps
+}: DefaultCardProps) => {
+	const classes = getClasses({
+		classes: ['card-slide', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
+	return (
+		<CardLayoutTemplate
+			ref={ref}
+			heading={heading}
+			photoCredit={photoCredit}
+			hidePhotoCreditIcon={hidePhotoCreditIcon}
+			{...otherProps}
+			className={classes}
+		>
+			{description && (
+				<LineClamp maxLine={3}>
+					<Text
+						className={styles.description}
+						variant='bodySm'
+						weight='medium'
+						{...injectDangerousHtml(description)}
+					/>
+				</LineClamp>
+			)}
+		</CardLayoutTemplate>
+	);
+};
 export default DefaultCard;

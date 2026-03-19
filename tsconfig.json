@@ -27,11 +27,16 @@
 		"modules.d.ts",
 		"babel.config.js",
 		"__MOCKS__/*.ts",
+		"__MOCKS__/*.tsx",
 		".storybook/*",
 		"rollup.config.js",
 	],
 	"exclude": [
 		"node_modules",
 		"dist"
-	]
+	],
+	"watchOptions": {
+		"watchFile": "priorityPollingInterval",
+		"watchDirectory": "fixedpollinginterval"
+	}
 }

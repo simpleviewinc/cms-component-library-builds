@@ -11,6 +11,8 @@ export * from './useCookies';
 
 export { default as useDropdownToggle } from './useDropdownToggle';
 
+export { default as useIsClient } from './useIsClient';
+
 export * from './useExpander';
 
 export { default as useLocalStorage } from './useLocalStorage';

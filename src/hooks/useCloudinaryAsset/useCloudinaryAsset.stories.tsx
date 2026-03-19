@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArgTypes, Meta, StoryFn } from '@storybook/react';
+import { ArgTypes, Meta, StoryFn } from '@storybook/react-webpack5';
 import useCloudinaryAsset, {
 	type GenerateSourcesProps,
 } from './useCloudinaryAsset';
@@ -54,7 +54,7 @@ const argTypes: Partial<ArgTypes<GenerateSourcesProps>> = {
 		},
 		table: {
 			defaultValue: {
-				summary: ['avif', 'webp', 'jpg'],
+				summary: 'avif, webp, jpg',
 			},
 		},
 	},
@@ -116,5 +116,4 @@ Demo.parameters = {
 
 export default {
 	title: 'Hooks/Use Cloudinary Asset',
-	component: Demo,
 } as Meta<typeof Demo>;

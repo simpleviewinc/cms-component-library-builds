@@ -8,7 +8,7 @@ import {
 } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
-import { faAbacus, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
+import { faAbacus, faCat } from '@fortawesome/pro-solid-svg-icons';
 import NavItem, { NavItemProps } from './NavItem';
 import { navTree } from '../../utils/test-data/navigation/NavTestData';
 import { NavTreeType } from '../../types/navigation/NavigationType';
@@ -86,7 +86,7 @@ describe('NavItem', () => {
 		render(
 			<Demo
 				openIcon={{
-					def: faDinosaur,
+					def: faCat,
 				}}
 				closeIcon={{
 					def: faAbacus,
@@ -94,16 +94,16 @@ describe('NavItem', () => {
 			/>,
 		);
 		const navItem = screen.getByTestId('test-nav-item');
-		const openIconIsDinosaur =
+		const openIconIsCat =
 			navItem
 				.querySelector(`.${styles['open-icon']} svg`)
-				?.getAttribute('data-icon') === 'dinosaur';
+				?.getAttribute('data-icon') === 'cat';
 		const closeIconIsAbacus =
 			navItem
 				.querySelector(`.${styles['close-icon']} svg`)
 				?.getAttribute('data-icon') === 'abacus';
 
-		expect(openIconIsDinosaur).toBeTruthy();
+		expect(openIconIsCat).toBeTruthy();
 		expect(closeIconIsAbacus).toBeTruthy();
 	});
 
@@ -111,7 +111,7 @@ describe('NavItem', () => {
 		render(
 			<Demo
 				openIconInsideDropdownMenus={{
-					def: faDinosaur,
+					def: faCat,
 				}}
 				closeIconInsideDropdownMenus={{
 					def: faAbacus,
@@ -131,12 +131,12 @@ describe('NavItem', () => {
 					`.dropdown-toggle.level-1 .${styles['close-icon']} svg`,
 				)
 				?.getAttribute('data-icon') === 'circle-minus';
-		const openIconInsideDropdownMenuIsDinosaur =
+		const openIconInsideDropdownMenuIsCat =
 			navItem
 				.querySelector(
 					`.dropdown-toggle.level-2 .${styles['open-icon']} svg`,
 				)
-				?.getAttribute('data-icon') === 'dinosaur';
+				?.getAttribute('data-icon') === 'cat';
 		const closeIconInsideDropdownMenuIsAbacus =
 			navItem
 				.querySelector(
@@ -146,7 +146,7 @@ describe('NavItem', () => {
 
 		expect(level1OpenIconIsDefault).toBeTruthy();
 		expect(level1CloseIconIsDefault).toBeTruthy();
-		expect(openIconInsideDropdownMenuIsDinosaur).toBeTruthy();
+		expect(openIconInsideDropdownMenuIsCat).toBeTruthy();
 		expect(closeIconInsideDropdownMenuIsAbacus).toBeTruthy();
 	});
 

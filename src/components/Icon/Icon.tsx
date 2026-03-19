@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import {
 	config,
 	IconDefinition,
@@ -7,11 +7,11 @@ import {
 	FontAwesomeIcon,
 	FontAwesomeIconProps,
 } from '@fortawesome/react-fontawesome';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
+import ErrorBoundary from '../ErrorBoundary';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import styles from './Icon.module.css';
-import ErrorBoundary from '../ErrorBoundary';
 
 config.autoAddCss = false;
 
@@ -42,8 +42,7 @@ export type IconProps = {
 	 * Sets the width of the icon
 	 */
 	widthType?: 'inherit' | 'fixed';
-} & SVComponent &
-	React.HTMLAttributes<SVGSVGElement> &
+} & SVComponentWithRef<'svg'> &
 	Omit<FontAwesomeIconProps, 'icon'>;
 
 /**
@@ -53,17 +52,15 @@ export type IconProps = {
  *
  * Example: `import { faCaretRight } from '@fortawesome/pro-solid-svg-icons';` `<Icon def={faCaretRight} />`
  */
-const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
-	{
-		def: iconDef,
-		widthType = 'fixed',
-		iconSize = 'md',
-		customSize,
-		className = '',
-		...props
-	},
+const Icon = ({
+	def: iconDef,
+	widthType = 'fixed',
+	iconSize = 'md',
+	customSize,
+	className = '',
 	ref,
-) {
+	...props
+}: IconProps) => {
 	const classes = getClasses({
 		classes: ['icon', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -96,6 +93,6 @@ const Icon = forwardRef<SVGSVGElement, IconProps>(function Icon(
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Icon;

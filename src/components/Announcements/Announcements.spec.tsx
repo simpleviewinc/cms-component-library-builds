@@ -5,12 +5,23 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import Announcements from './Announcements';
 import { slide } from '../../utils/test-data';
+import { getAssetUrl } from '../../utils/utils';
+import { createMediaFromAsset } from '../../stories/utils/createMediaFromAsset';
 
 expect.extend(toHaveNoViolations);
 
+const announcementSlide = {
+	id: String(slide.recid),
+	title: slide.title,
+	description: slide.description,
+	link: slide.link,
+	asset: createMediaFromAsset(slide.asset),
+	ctaLabel: slide.ctaLabel,
+};
+
 describe('Announcements', () => {
 	it('renders an announcement', async () => {
-		render(<Announcements slide={slide} />);
+		render(<Announcements {...announcementSlide} />);
 		const titleEl = screen.getByRole('heading', { level: 3 });
 		const imageEl = screen.getByRole('img', {
 			name: slide.asset.altText,
@@ -22,14 +33,16 @@ describe('Announcements', () => {
 		expect(titleEl).toHaveTextContent(slide.title);
 		expect(titleEl).toBeVisible();
 		expect(imageEl).toBeVisible();
-		expect(imageEl.src).toMatch(slide.asset?.thumbnail);
+		expect(imageEl.src).toMatch(
+			getAssetUrl({ asset: slide.asset }) as string,
+		);
 		expect(buttonEl).toBeVisible();
 	});
 
 	it('renders an announcement without a `read more` button', async () => {
 		render(
 			<Announcements
-				slide={slide}
+				{...announcementSlide}
 				hideLink
 			/>,
 		);
@@ -44,7 +57,7 @@ describe('Announcements', () => {
 	it('renders an announcement without an image', async () => {
 		render(
 			<Announcements
-				slide={slide}
+				{...announcementSlide}
 				hideImage
 			/>,
 		);
@@ -58,7 +71,7 @@ describe('Announcements', () => {
 	it('closes the announcement', async () => {
 		render(
 			<Announcements
-				slide={slide}
+				{...announcementSlide}
 				data-testid='announcement-test'
 			/>,
 		);
@@ -73,7 +86,9 @@ describe('Announcements', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<Announcements slide={slide} />);
+		const { container } = render(
+			<Announcements {...announcementSlide} />,
+		);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

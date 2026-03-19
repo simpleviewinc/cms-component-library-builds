@@ -8,11 +8,10 @@ import {
 } from '@fortawesome/pro-solid-svg-icons';
 import PageBlogIndex, { PageBlogIndexProps } from './PageBlogIndex';
 import * as testData from '../../utils/test-data';
+import { createArgs } from '../Postcard/Postcard.stories';
 import navCollectionTestData from '../../utils/test-data/collections/NavigationCollectionTestData';
 
 expect.extend(toHaveNoViolations);
-
-const { listingsCategoryMap } = testData;
 
 const navLinksWithoutShow = navCollectionTestData.map(
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -42,18 +41,17 @@ const props: PageBlogIndexProps = {
 	paginationProps: {
 		totalPages: 3,
 	},
-	listingsCategoryMap,
 	posts: [
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
-		testData.blog,
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 2 }),
+		createArgs({ ...testData.blog, recid: 3 }),
+		createArgs({ ...testData.blog, recid: 4 }),
+		createArgs({ ...testData.blog, recid: 5 }),
+		createArgs({ ...testData.blog, recid: 6 }),
+		createArgs({ ...testData.blog, recid: 7 }),
+		createArgs({ ...testData.blog, recid: 8 }),
+		createArgs({ ...testData.blog, recid: 9 }),
+		createArgs({ ...testData.blog, recid: 10 }),
 	],
 };
 

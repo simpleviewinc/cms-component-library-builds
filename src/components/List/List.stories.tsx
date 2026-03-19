@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { List, ListItem } from './List';
 
 const dummyData = [
@@ -30,7 +30,9 @@ export default {
 	component: List,
 } as Meta<typeof List>;
 
-const Template: StoryFn<typeof List> = (args) => {
+const Template: StoryFn<typeof List> = (
+	args: React.ComponentProps<typeof List>,
+) => {
 	const { children } = args;
 	return <List {...args}>{children}</List>;
 };

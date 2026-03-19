@@ -1,193 +1,385 @@
 :where(.popup-callout) {
-	container-type: inline-size;
-	margin: 0;
-	padding: 0;
-	height: 0;
-	max-height: var(--popup-callout-max-height-override, 100svh);
-	inline-size: 100%;
-	max-inline-size: 100vw;
-	block-size: 100%;
-	max-block-size: 100svh;
-	border: none;
-	border-radius: 0;
-	background-color: var(
+	/* Define all overridable variables at root for easy access */
+	--popup-callout-container-type: var(
+		--popup-callout-container-type-override,
+		inline-size
+	);
+	--popup-callout-margin: var(--popup-callout-margin-override, 0);
+	--popup-callout-padding: var(--popup-callout-padding-override, 0);
+	--popup-callout-height: var(--popup-callout-height-override, 0);
+	--popup-callout-max-height: var(
+		--popup-callout-max-height-override,
+		100svh
+	);
+	--popup-callout-inline-size: var(
+		--popup-callout-inline-size-override,
+		100%
+	);
+	--popup-callout-max-inline-size: var(
+		--popup-callout-max-inline-size-override,
+		100vw
+	);
+	--popup-callout-block-size: var(
+		--popup-callout-block-size-override,
+		100%
+	);
+	--popup-callout-max-block-size: var(
+		--popup-callout-max-block-size-override,
+		100svh
+	);
+	--popup-callout-border: var(--popup-callout-border-override, none);
+	--popup-callout-border-radius: var(
+		--popup-callout-border-radius-override,
+		0
+	);
+	--popup-callout-background-color: var(
 		--popup-callout-background-color-override,
 		transparent
 	);
-	backdrop-filter: var(
+	--popup-callout-backdrop-filter: var(
 		--popup-callout-backdrop-filter-override,
 		none
 	);
-	box-shadow: none;
-}
-
-:where(dialog.popup-callout) {
-	display: block !important;
-	position: fixed;
-	top: 0;
-	height: 0;
-	opacity: 0;
-	pointer-events: none;
-}
-
-:where(dialog.popup-callout.open) {
-	height: var(--popup-callout-height-open-override, 100svh);
-	opacity: 1;
-	pointer-events: all;
-}
-
-:where(.popup-callout.open .inner) {
-	position: relative;
-	height: var(
+	--popup-callout-box-shadow: var(
+		--popup-callout-box-shadow-override,
+		none
+	);
+	--popup-callout-dialog-display: var(
+		--popup-callout-dialog-display-override,
+		block
+	);
+	--popup-callout-dialog-position: var(
+		--popup-callout-dialog-position-override,
+		fixed
+	);
+	--popup-callout-dialog-top: var(
+		--popup-callout-dialog-top-override,
+		0
+	);
+	--popup-callout-dialog-height: var(
+		--popup-callout-dialog-height-override,
+		0
+	);
+	--popup-callout-dialog-opacity: var(
+		--popup-callout-dialog-opacity-override,
+		0
+	);
+	--popup-callout-dialog-pointer-events: var(
+		--popup-callout-dialog-pointer-events-override,
+		none
+	);
+	--popup-callout-open-height: var(
+		--popup-callout-height-open-override,
+		100svh
+	);
+	--popup-callout-open-opacity: var(
+		--popup-callout-open-opacity-override,
+		1
+	);
+	--popup-callout-open-pointer-events: var(
+		--popup-callout-open-pointer-events-override,
+		all
+	);
+	--popup-callout-inner-position: var(
+		--popup-callout-inner-position-override,
+		relative
+	);
+	--popup-callout-inner-height: var(
 		--popup-callout-inner-height-open-override,
 		fit-content
 	);
-	width: var(--popup-callout-inner-width-override, 100%);
-	max-width: var(--popup-callout-inner-max-width-override, 342px);
-	margin: var(--popup-callout-inner-margin-override, 0);
-	padding: var(--popup-callout-inner-padding-override, 36px 28px);
-	border: var(
+	--popup-callout-inner-width: var(
+		--popup-callout-inner-width-override,
+		100%
+	);
+	--popup-callout-inner-max-width: var(
+		--popup-callout-inner-max-width-override,
+		342px
+	);
+	--popup-callout-inner-margin: var(
+		--popup-callout-inner-margin-override,
+		0
+	);
+	--popup-callout-inner-padding: var(
+		--popup-callout-inner-padding-override,
+		36px 28px
+	);
+	--popup-callout-inner-border: var(
 		--popup-callout-inner-border-override,
 		1px solid var(--gray-300)
 	);
-	border-radius: var(
+	--popup-callout-inner-border-radius: var(
 		--popup-callout-inner-border-radius-override,
 		var(--radius-md)
 	);
-	top: var(--popup-callout-inner-top-override, 50%);
-	left: var(--popup-callout-inner-left-override, 50%);
-	transform: translate(-50%, -50%);
-	box-shadow: var(
+	--popup-callout-inner-top: var(
+		--popup-callout-inner-top-override,
+		50%
+	);
+	--popup-callout-inner-left: var(
+		--popup-callout-inner-left-override,
+		50%
+	);
+	--popup-callout-inner-transform: var(
+		--popup-callout-inner-transform-override,
+		translate(-50%, -50%)
+	);
+	--popup-callout-inner-box-shadow: var(
 		--popup-callout-inner-box-shadow-override,
 		var(--shadow-lg)
 	);
-	background-color: var(
+	--popup-callout-inner-background-color: var(
 		--popup-callout-inner-background-color-override,
 		var(--base-white)
 	);
+	--popup-callout-inner-form-padding: var(
+		--popup-callout-inner-form-padding-override,
+		32px 28px
+	);
+	--popup-callout-inner-short-top: var(
+		--popup-callout-inner-short-top-override,
+		var(--space-4)
+	);
+	--popup-callout-inner-short-left: var(
+		--popup-callout-inner-short-left-override,
+		50%
+	);
+	--popup-callout-inner-short-transform: var(
+		--popup-callout-inner-short-transform-override,
+		translateX(-50%)
+	);
+	--popup-callout-short-position: var(
+		--popup-callout-short-position-override,
+		absolute
+	);
+	--popup-callout-content-display: var(
+		--popup-callout-inner-display-override,
+		flex
+	);
+	--popup-callout-content-flex-direction: var(
+		--popup-callout-inner-flex-direction-override,
+		column
+	);
+	--popup-callout-content-gap: var(
+		--popup-callout-inner-gap-override,
+		20px
+	);
+	--popup-callout-exit-button-position: var(
+		--popup-callout-exit-button-position-override,
+		absolute
+	);
+	--popup-callout-exit-button-top: var(
+		--popup-callout-exit-button-top-override,
+		10px
+	);
+	--popup-callout-exit-button-right: var(
+		--popup-callout-exit-button-right-override,
+		10px
+	);
+	--popup-callout-exit-button-padding: var(
+		--popup-callout-exit-button-padding-override,
+		0
+	);
+	--popup-callout-exit-button-background-color: var(
+		--popup-callout-exit-button-background-color-override,
+		transparent
+	);
+	--popup-callout-exit-button-color: var(
+		--popup-callout-exit-button-color-override,
+		var(--gray-500)
+	);
+	--popup-callout-submit-button-width: var(
+		--popup-callout-submit-button-width-override,
+		fit-content
+	);
+	--popup-callout-submit-button-height: var(
+		--popup-callout-submit-button-height-override,
+		fit-content
+	);
+	--popup-callout-submit-button-flex-shrink: var(
+		--popup-callout-submit-button-shrink-override,
+		0
+	);
+	--popup-callout-link-button-width: var(
+		--popup-callout-link-button-width-override,
+		fit-content
+	);
+	--popup-callout-link-button-height: var(
+		--popup-callout-link-button-height-override,
+		fit-content
+	);
+	--popup-callout-link-button-flex-shrink: var(
+		--popup-callout-link-button-shrink-override,
+		0
+	);
+	--popup-callout-title-font-size: var(
+		--popup-callout-title-font-size-override,
+		var(--font-size-display-xs)
+	);
+	--popup-callout-title-letter-spacing: var(
+		--popup-callout-title-letter-spacing-override,
+		var(--font-letterspacing-display-xs)
+	);
+	--popup-callout-title-line-height: var(
+		--popup-callout-title-line-height-override,
+		var(--font-lineheight-display-xs)
+	);
+	--popup-callout-title-font-weight: var(
+		--popup-callout-title-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--popup-callout-description-font-size: var(
+		--popup-callout-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--popup-callout-description-letter-spacing: var(
+		--popup-callout-description-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	--popup-callout-description-line-height: var(
+		--popup-callout-description-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--popup-callout-description-font-weight: var(
+		--popup-callout-description-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--popup-callout-link-text-decoration: var(
+		--popup-callout-link-text-decoration-override,
+		none
+	);
+	--popup-callout-inner-max-width-container: var(
+		--popup-callout-inner-max-width-container-override,
+		575px
+	);
+	--popup-callout-inner-padding-container: var(
+		--popup-callout-inner-padding-container-override,
+		36px
+	);
+	--popup-callout-inner-form-padding-container: var(
+		--popup-callout-inner-form-padding-container-override,
+		28px 44px
+	);
+
+	container-type: var(--popup-callout-container-type);
+	margin: var(--popup-callout-margin);
+	padding: var(--popup-callout-padding);
+	height: var(--popup-callout-height);
+	max-height: var(--popup-callout-max-height);
+	inline-size: var(--popup-callout-inline-size);
+	max-inline-size: var(--popup-callout-max-inline-size);
+	block-size: var(--popup-callout-block-size);
+	max-block-size: var(--popup-callout-max-block-size);
+	border: var(--popup-callout-border);
+	border-radius: var(--popup-callout-border-radius);
+	background-color: var(--popup-callout-background-color);
+	backdrop-filter: var(--popup-callout-backdrop-filter);
+	box-shadow: var(--popup-callout-box-shadow);
+}
+
+:where(dialog.popup-callout) {
+	display: var(--popup-callout-dialog-display) !important;
+	position: var(--popup-callout-dialog-position);
+	top: var(--popup-callout-dialog-top);
+	height: var(--popup-callout-dialog-height);
+	opacity: var(--popup-callout-dialog-opacity);
+	pointer-events: var(--popup-callout-dialog-pointer-events);
+}
+
+:where(dialog.popup-callout.open) {
+	height: var(--popup-callout-open-height);
+	opacity: var(--popup-callout-open-opacity);
+	pointer-events: var(--popup-callout-open-pointer-events);
+}
+
+:where(.popup-callout.open .inner) {
+	position: var(--popup-callout-inner-position);
+	height: var(--popup-callout-inner-height);
+	width: var(--popup-callout-inner-width);
+	max-width: var(--popup-callout-inner-max-width);
+	margin: var(--popup-callout-inner-margin);
+	padding: var(--popup-callout-inner-padding);
+	border: var(--popup-callout-inner-border);
+	border-radius: var(--popup-callout-inner-border-radius);
+	top: var(--popup-callout-inner-top);
+	left: var(--popup-callout-inner-left);
+	transform: var(--popup-callout-inner-transform);
+	box-shadow: var(--popup-callout-inner-box-shadow);
+	background-color: var(--popup-callout-inner-background-color);
 }
 
 :where(.popup-callout.open.form .inner) {
-	padding: var(--popup-callout-inner-padding-override, 32px 28px);
+	padding: var(--popup-callout-inner-form-padding);
 }
 
 :where(.popup-callout.open.short .inner) {
-	top: var(--popup-callout-inner-short-top-override, var(--space-4));
-	left: var(--popup-callout-inner-short-left-override, 50%);
-	transform: translateX(-50%);
+	top: var(--popup-callout-inner-short-top);
+	left: var(--popup-callout-inner-short-left);
+	transform: var(--popup-callout-inner-short-transform);
 }
 
 :where(dialog.popup-callout.short) {
-	position: absolute;
+	position: var(--popup-callout-short-position);
 }
 
 :where(.popup-callout.open .content),
 :where(.popup-callout.open .content .header),
 :where(.popup-callout.open .content .inner-content .form-group),
 :where(.popup-callout.open .content .inner-content) {
-	display: var(--popup-callout-inner-display-override, flex);
-	flex-direction: var(
-		--popup-callout-inner-flex-direction-override,
-		column
-	);
-	gap: var(--popup-callout-inner-gap-override, 20px);
+	display: var(--popup-callout-content-display);
+	flex-direction: var(--popup-callout-content-flex-direction);
+	gap: var(--popup-callout-content-gap);
 }
 
 :where(.popup-callout.open .popup-callout-exit-button) {
-	position: var(
-		--popup-callout-exit-button-position-override,
-		absolute
-	);
-	top: var(--popup-callout-exit-button-top-override, 10px);
-	right: var(--popup-callout-exit-button-right-override, 10px);
-	padding: var(--popup-callout-exit-button-padding-override, 0);
-	background-color: var(
-		--popup-callout-exit-button-background-color-override,
-		transparent
-	);
-	color: var(
-		--popup-callout-exit-button-color-override,
-		var(--gray-500)
-	);
+	position: var(--popup-callout-exit-button-position);
+	top: var(--popup-callout-exit-button-top);
+	right: var(--popup-callout-exit-button-right);
+	padding: var(--popup-callout-exit-button-padding);
+	background-color: var(--popup-callout-exit-button-background-color);
+	color: var(--popup-callout-exit-button-color);
 }
 
 :where(.popup-callout.open .popup-callout-submit-button) {
-	width: var(
-		--popup-callout-submit-button-width-override,
-		fit-content
-	);
-	height: var(
-		--popup-callout-submit-button-height-override,
-		fit-content
-	);
-	flex-shrink: var(--popup-callout-submit-button-shrink-override, 0);
+	width: var(--popup-callout-submit-button-width);
+	height: var(--popup-callout-submit-button-height);
+	flex-shrink: var(--popup-callout-submit-button-flex-shrink);
 }
 
 :where(.popup-callout.open .popup-callout-link),
 :where(.popup-callout.open .popup-callout-link-button) {
-	width: var(
-		--popup-callout-link--button-width-override,
-		fit-content
-	);
-	height: var(
-		--popup-callout-link--button-height-override,
-		fit-content
-	);
-	flex-shrink: var(--popup-callout-link--button-shrink-override, 0);
+	width: var(--popup-callout-link-button-width);
+	height: var(--popup-callout-link-button-height);
+	flex-shrink: var(--popup-callout-link-button-flex-shrink);
 }
 
 :where(.popup-callout .title) {
-	font-size: var(
-		--popup-callout-title-font-size-override,
-		var(--font-size-display-xs)
-	);
-	letter-spacing: var(
-		--popup-callout-title-letter-spacing-override,
-		var(--font-letterspacing-display-xs)
-	);
-	line-height: var(
-		--popup-callout-title-line-height-override,
-		var(--font-lineheight-display-xs)
-	);
-	font-weight: var(
-		--popup-callout-title-font-weight-override,
-		var(--font-weight-semibold)
-	);
+	font-size: var(--popup-callout-title-font-size);
+	letter-spacing: var(--popup-callout-title-letter-spacing);
+	line-height: var(--popup-callout-title-line-height);
+	font-weight: var(--popup-callout-title-font-weight);
 }
 
 :where(.popup-callout .description) {
-	font-size: var(
-		--popup-callout-title-font-size-override,
-		var(--font-size-body-sm)
-	);
-	letter-spacing: var(
-		--popup-callout-title-letter-spacing-override,
-		var(--font-letterspacing-body-sm)
-	);
-	line-height: var(
-		--popup-callout-title-line-height-override,
-		var(--font-lineheight-body-sm)
-	);
-	font-weight: var(
-		--popup-callout-title-font-weight-override,
-		var(--font-weight-regular)
-	);
+	font-size: var(--popup-callout-description-font-size);
+	letter-spacing: var(--popup-callout-description-letter-spacing);
+	line-height: var(--popup-callout-description-line-height);
+	font-weight: var(--popup-callout-description-font-weight);
 }
 
 :where(.popup-callout .popup-callout-link:global(.link)) {
 	--text-decoration-link-override: var(
-		--popup-callout-link-text-decoration-override,
-		none
+		--popup-callout-link-text-decoration
 	);
 }
 
 @container (min-width: 37.5em) {
 	:where(.popup-callout.open .inner) {
-		max-width: var(--popup-callout-inner-max-width-override, 575px);
-		padding: var(--popup-callout-inner-padding-override, 36px);
+		max-width: var(--popup-callout-inner-max-width-container);
+		padding: var(--popup-callout-inner-padding-container);
 	}
 
 	:where(.popup-callout.open.form .inner) {
-		padding: var(--popup-callout-inner-padding-override, 28px 44px);
+		padding: var(--popup-callout-inner-form-padding-container);
 	}
 }

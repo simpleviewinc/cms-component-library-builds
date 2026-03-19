@@ -1,12 +1,17 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import {
+	DangerousHtml,
+	HeadingType,
+	SVComponentWithRef,
+	ImageType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkAsset, WrapLink } from '../Link';
 import { Text } from '../Text';
 import LineClamp from '../LineClamp';
 import SlideMedia from '../SlideMedia';
-import { ImageType } from '../Image';
+import { injectDangerousHtml } from '../../utils/utils';
 import styles from './SearchResultSlide.module.css';
 
 export type SearchResultSlideProps = {
@@ -17,19 +22,22 @@ export type SearchResultSlideProps = {
 	/**
 	 * Page title
 	 */
-	title: string;
+	title: DangerousHtml;
 	/**
 	 * Page description
 	 */
-	description?: string;
+	description?: DangerousHtml;
 	/**
 	 * Page type (Listings/Events/Blog/etc.)
 	 */
 	pageType?: string;
 	/**
-	 * Link to page
+	 * Link to page. If "display" is not provided,
+	 * the path of the url will be displayed.
 	 */
-	link: LinkAsset;
+	link: LinkAsset & {
+		display?: DangerousHtml;
+	};
 	/**
 	 * Heading tag level for title
 	 */
@@ -38,8 +46,7 @@ export type SearchResultSlideProps = {
 	 * Toggle default gutters
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & Omit<SVComponentWithRef, 'title'>;
 
 /**
  * Search Result Slide displays a clickable search result
@@ -49,23 +56,18 @@ export type SearchResultSlideProps = {
  * - `--search-result-slide-max-width`: Override max width (disabled when `fullwidth` is `true`)
  * - `--search-result-slide-img-border-radius`: Override the image border radius
  */
-const SearchResultSlide = forwardRef<
-	HTMLDivElement,
-	SearchResultSlideProps
->(function SearchResultSlide(
-	{
-		image,
-		heading = 2,
-		title,
-		description,
-		pageType,
-		link,
-		fullwidth = false,
-		className = '',
-		...otherProps
-	},
+const SearchResultSlide = ({
+	image,
+	heading = 2,
+	title,
+	description,
+	pageType,
+	link,
+	fullwidth = false,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: SearchResultSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'search-result-slide',
@@ -97,17 +99,25 @@ const SearchResultSlide = forwardRef<
 		return null;
 	}
 
-	let pathname: string;
+	let pathname: DangerousHtml;
 
 	try {
-		let baseUrl = 'https://simpleviewinc.com';
-		if (typeof window !== 'undefined') {
-			baseUrl = `${window.location.protocol}//${
-				window.location.hostname
-			}${window.location.port ? `:${window.location.port}` : ''}`;
+		if (link.display) {
+			pathname = link.display;
+		} else {
+			let baseUrl = 'https://simpleviewinc.com';
+			if (typeof window !== 'undefined') {
+				baseUrl = `${window.location.protocol}//${
+					window.location.hostname
+				}${
+					window.location.port
+						? `:${window.location.port}`
+						: ''
+				}`;
+			}
+			const url = new URL(link.url, baseUrl);
+			pathname = url.pathname;
 		}
-		const url = new URL(link.url, baseUrl);
-		pathname = url.pathname;
 	} catch (e) {
 		if (consoleEnabled) {
 			// eslint-disable-next-line no-console
@@ -132,8 +142,10 @@ const SearchResultSlide = forwardRef<
 					>
 						<SlideMedia
 							id={image.id}
-							asset={image}
-							type='image'
+							asset={{
+								type: 'image',
+								...image,
+							}}
 						/>
 					</div>
 				)}
@@ -147,9 +159,8 @@ const SearchResultSlide = forwardRef<
 							variant='displayXs'
 							weight='semibold'
 							className={`title ${styles.title}`}
-						>
-							{title}
-						</Text>
+							{...injectDangerousHtml(title)}
+						/>
 					</WrapLink>
 					<div className={`meta ${styles.meta}`}>
 						{!!pageType && (
@@ -169,7 +180,8 @@ const SearchResultSlide = forwardRef<
 							className={`path ${styles.path}`}
 						>
 							{' '}
-							- {pathname}
+							-{' '}
+							<span {...injectDangerousHtml(pathname)} />
 						</Text>
 					</div>
 					<LineClamp maxLine={3}>
@@ -178,14 +190,13 @@ const SearchResultSlide = forwardRef<
 							className={`description ${styles.description}`}
 							variant='bodyMd'
 							weight='regular'
-						>
-							{description}
-						</Text>
+							{...injectDangerousHtml(description)}
+						/>
 					</LineClamp>
 				</div>
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default SearchResultSlide;

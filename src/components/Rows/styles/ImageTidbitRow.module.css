@@ -1,34 +1,52 @@
 :where(.rows.imageTidbit) {
-	--rows-display: flex;
-	--rows-direction: column;
-	--rows-gap: 0.75rem;
+	--rows-display: var(--rows-image-tidbit-display-override, flex);
+	--rows-direction: var(
+		--rows-image-tidbit-direction-override,
+		column
+	);
+	--rows-gap: var(--rows-image-tidbit-gap-override, 0.75rem);
 }
 
 @container (min-width: 37.5em) {
 	:where(.rows.imageTidbit) {
-		--rows-display: grid;
-		--rows-gap: 1.25rem;
-		--rows-columns: repeat(2, 1fr);
-		--rows-rows: repeat(1, 1fr);
-		--rows-flow: column;
+		--rows-display: var(--rows-image-tidbit-display-override, grid);
+		--rows-gap: var(--rows-image-tidbit-gap-override, 1.25rem);
+		--rows-columns: var(
+			--rows-image-tidbit-columns-override,
+			repeat(2, 1fr)
+		);
+		--rows-rows: var(
+			--rows-image-tidbit-rows-override,
+			repeat(1, 1fr)
+		);
+		--rows-flow: var(--rows-image-tidbit-flow-override, column);
 	}
 
 	:where(.rows.imageTidbit .row-wrapper) {
-		row-gap: 1rem;
+		row-gap: var(--rows-image-tidbit-row-gap-override, 1rem);
 	}
 
 	:where(.rows.imageTidbit.slide-count-3) {
-		--rows-rows: repeat(2, 1fr);
+		--rows-rows: var(
+			--rows-image-tidbit-slide-count-3-rows-override,
+			repeat(2, 1fr)
+		);
 	}
 }
 
 @container (min-width: 62.5em) {
 	:where(.rows.imageTidbit:not(.slide-count-4)) {
-		--rows-columns: repeat(2, 1fr);
-		--rows-rows: 1fr;
+		--rows-columns: var(
+			--rows-image-tidbit-columns-override,
+			repeat(2, 1fr)
+		);
+		--rows-rows: var(--rows-image-tidbit-rows-override, 1fr);
 	}
 
 	:where(.rows.imageTidbit.slide-count-3) {
-		--rows-columns: repeat(3, 1fr);
+		--rows-columns: var(
+			--rows-image-tidbit-slide-count-3-columns-override,
+			repeat(3, 1fr)
+		);
 	}
 }

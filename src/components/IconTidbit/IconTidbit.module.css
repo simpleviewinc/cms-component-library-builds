@@ -1,17 +1,83 @@
 /* Controls */
 
 :where(.icon-tidbit) {
-	--icon-bg-color: var(--gray-200);
-	--icon-fg-color: var(--gray-950);
-	--title-color: var(--gray-950);
-	--description-color: var(--gray-600);
+	/* Color variables */
+	--icon-tidbit-icon-bg-color: var(
+		--icon-tidbit-icon-bg-color-override,
+		var(--gray-200)
+	);
+	--icon-tidbit-icon-fg-color: var(
+		--icon-tidbit-icon-fg-color-override,
+		var(--gray-950)
+	);
+	--icon-tidbit-title-color: var(
+		--icon-tidbit-title-color-override,
+		var(--gray-950)
+	);
+	--icon-tidbit-description-color: var(
+		--icon-tidbit-description-color-override,
+		var(--gray-600)
+	);
+
+	/* Layout variables */
+	--icon-tidbit-grid-columns: var(
+		--icon-tidbit-grid-columns-override,
+		4.6875rem minmax(0, 1fr)
+	);
+	--icon-tidbit-gap: var(--icon-tidbit-gap-override, var(--space-3));
+	--icon-tidbit-icon-border-radius: var(
+		--icon-tidbit-icon-border-radius-override,
+		var(--radius-xl)
+	);
+	--icon-tidbit-text-gap: var(
+		--icon-tidbit-text-gap-override,
+		0.125rem
+	);
+	--icon-tidbit-text-margin-top: var(
+		--icon-tidbit-text-margin-top-override,
+		0.25rem
+	);
+
+	/* Title variables */
+	--icon-tidbit-title-font-size: var(
+		--icon-tidbit-title-font-size-override,
+		inherit
+	);
+	--icon-tidbit-title-line-height: var(
+		--icon-tidbit-title-line-height-override,
+		inherit
+	);
+
+	/* Description variables */
+	--icon-tidbit-description-font-size: var(
+		--icon-tidbit-description-font-size-override,
+		inherit
+	);
+	--icon-tidbit-description-line-height: var(
+		--icon-tidbit-description-line-height-override,
+		inherit
+	);
+
+	/* Without description variables */
+	--icon-tidbit-without-description-text-margin-top: var(
+		--icon-tidbit-without-description-text-margin-top-override,
+		0
+	);
+	--icon-tidbit-without-description-title-font-size: var(
+		--icon-tidbit-without-description-title-font-size-override,
+		inherit
+	);
+	--icon-tidbit-without-description-title-line-height: var(
+		--icon-tidbit-without-description-title-line-height-override,
+		inherit
+	);
 }
 
 :where(.icon-tidbit .content-wrapper) {
 	display: grid;
-	grid-template-columns: 4.6875rem minmax(0, 1fr);
+	grid-template-columns: var(--icon-tidbit-grid-columns);
 	align-items: start;
-	gap: var(--space-3);
+	gap: var(--icon-tidbit-gap);
 }
 
 :where(.icon-tidbit .icon-wrapper) {
@@ -20,12 +86,12 @@
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border-radius: var(--radius-xl);
-	background-color: var(--icon-bg-color);
+	border-radius: var(--icon-tidbit-icon-border-radius);
+	background-color: var(--icon-tidbit-icon-bg-color);
 }
 
 :where(.icon-tidbit .icon-wrapper :global(.icon)) {
-	color: var(--icon-fg-color);
+	color: var(--icon-tidbit-icon-fg-color);
 }
 
 :where(.icon-tidbit .text-wrapper) {
@@ -33,12 +99,12 @@
 	flex-direction: column;
 	align-items: flex-start;
 	justify-content: flex-start;
-	gap: 0.125rem;
-	margin-top: 0.25rem;
+	gap: var(--icon-tidbit-text-gap);
+	margin-top: var(--icon-tidbit-text-margin-top);
 }
 
 :where(.icon-tidbit .description) {
-	color: var(--description-color);
+	color: var(--icon-tidbit-description-color);
 }
 
 /* Without description */
@@ -48,7 +114,7 @@
 }
 
 :where(.icon-tidbit.without-description .text-wrapper) {
-	margin-top: 0;
+	margin-top: var(--icon-tidbit-without-description-text-margin-top);
 }
 
 /* Media queries */
@@ -60,23 +126,47 @@
 }
 
 @container (min-width: 35em) {
-	:where(.icon-tidbit .content-wrapper) {
-		grid-template-columns: 5.375rem minmax(0, 1fr);
-		gap: var(--space-4);
+	:where(.icon-tidbit) {
+		--icon-tidbit-grid-columns: var(
+			--icon-tidbit-grid-columns-override,
+			5.375rem minmax(0, 1fr)
+		);
+		--icon-tidbit-gap: var(
+			--icon-tidbit-gap-override,
+			var(--space-4)
+		);
 	}
 
 	:where(.icon-tidbit .title) {
-		font-size: var(--font-size-text-xl);
-		line-height: var(--font-lineheight-text-xl);
+		font-size: var(
+			--icon-tidbit-title-font-size-override,
+			var(--font-size-text-xl)
+		);
+		line-height: var(
+			--icon-tidbit-title-line-height-override,
+			var(--font-lineheight-text-xl)
+		);
 	}
 
 	:where(.icon-tidbit .description) {
-		font-size: var(--font-size-body-md);
-		line-height: var(--font-lineheight-body-md);
+		font-size: var(
+			--icon-tidbit-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--icon-tidbit-description-line-height-override,
+			var(--font-lineheight-body-md)
+		);
 	}
 
 	:where(.icon-tidbit.without-description .title) {
-		font-size: var(--font-size-display-sm);
-		line-height: var(--font-lineheight-display-sm);
+		font-size: var(
+			--icon-tidbit-without-description-title-font-size-override,
+			var(--font-size-display-sm)
+		);
+		line-height: var(
+			--icon-tidbit-without-description-title-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
 	}
 }

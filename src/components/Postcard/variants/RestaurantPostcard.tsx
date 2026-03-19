@@ -1,27 +1,35 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import PriceScale from '../../PriceScale';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from './RestaurantPostcard.module.css';
 
-export type RestaurantPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
+export interface RestaurantPostcardProps
+	extends PostcardLayoutProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'category' | 'region' | 'rating' | 'price'
+		> {}
 
-const RestaurantPostcard = forwardRef<
-	HTMLDivElement,
-	RestaurantPostcardProps
->(function RestaurantPostcard(
-	{ data, heading, className = '', ...otherProps },
+const RestaurantPostcard = ({
+	heading,
+	className = '',
+	favoritesKey = 'listing',
+	category,
+	region,
+	rating,
+	price,
 	ref,
-) {
+	...otherProps
+}: RestaurantPostcardProps) => {
 	const classes = getClasses({
 		classes: [
+			'restaurant',
 			'postcard-restaurant',
 			...className.trim().split(' '),
 		],
@@ -32,47 +40,46 @@ const RestaurantPostcard = forwardRef<
 		<PostcardLayout
 			ref={ref}
 			className={classes}
-			data={data}
-			slideType='restaurant'
 			heading={heading}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
 			<div className={styles['text-content']}>
-				{!!data?.subcats?.[0]?.title && (
+				{category && (
 					<Text
 						variant='textSm'
 						className={styles.subcat}
 					>
-						{data.subcats[0].title}
+						{category.title}
 					</Text>
 				)}
-				{!!data?.region?.title && (
+				{region && (
 					<Text
 						variant='textSm'
 						className={styles.region}
 					>
-						{data.region.title}
+						{region.title}
 					</Text>
 				)}
-				{data?.rating?.rating !== undefined && (
+				{rating && (
 					<Rating
 						className={styles.rating}
-						rating={data.rating.rating}
-						tripAdvisorRatingImageUrl={data.rating.image}
-						ratingLink={data.rating.link}
+						rating={rating.rating}
+						tripAdvisorRatingImageUrl={rating.image}
+						ratingLink={rating.link}
 					/>
 				)}
-				{!!data.price?.value && (
+				{price && (
 					<Text
 						variant='textSm'
 						className={styles['price-scale']}
 					>
-						<PriceScale level={data.price.value} />
+						<PriceScale level={price} />
 					</Text>
 				)}
 			</div>
 		</PostcardLayout>
 	);
-});
+};
 
 export default RestaurantPostcard;

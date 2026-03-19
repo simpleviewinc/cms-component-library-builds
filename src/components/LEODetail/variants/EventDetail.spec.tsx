@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import EventDetail from './EventDetail';
 import { eventDetailTestData } from '../../../utils/test-data/LEO/detail/EventDetailTestData';
+import { createEventArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and subcat', async () => {
 		render(
 			<EventDetail
-				data={eventDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createEventArgs(eventDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -34,8 +33,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<EventDetail
-				data={eventDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createEventArgs(eventDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -62,8 +60,7 @@ describe('LEO Detail', () => {
 	it('should display event detail text', async () => {
 		render(
 			<EventDetail
-				data={eventDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createEventArgs(eventDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -91,8 +88,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<EventDetail
-				data={eventDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createEventArgs(eventDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -106,10 +102,7 @@ describe('LEO Detail', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<EventDetail
-				data={eventDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
-			/>,
+			<EventDetail {...createEventArgs(eventDetailTestData)} />,
 		);
 		const results = await axe(container);
 

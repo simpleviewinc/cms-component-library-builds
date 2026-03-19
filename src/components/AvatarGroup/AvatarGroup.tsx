@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Avatar, {
 	type AvatarSizeOption,
@@ -34,69 +34,61 @@ export type AvatarGroupProps = {
 	 * Sets the size of the avatar group.
 	 */
 	sizeVariant?: Exclude<AvatarSizeOption, 'xs' | '2xl' | 'custom'>;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * An avatar image with related text fields.
  */
-const AvatarGroup = forwardRef<HTMLDivElement, AvatarGroupProps>(
-	function AvatarGroup(
-		{
-			avatarData,
-			headerText,
-			subHeaderText,
-			link,
-			sizeVariant = 'md',
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'avatar-group',
-				sizeVariant,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const AvatarGroup = ({
+	avatarData,
+	headerText,
+	subHeaderText,
+	link,
+	sizeVariant = 'md',
+	className = '',
+	ref,
+	...otherProps
+}: AvatarGroupProps) => {
+	const classes = getClasses({
+		classes: [
+			'avatar-group',
+			sizeVariant,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const ariaLabel = otherProps?.['aria-label'];
-		const sanitizedArgs = { ...otherProps };
-		delete sanitizedArgs['aria-label'];
+	const ariaLabel = otherProps?.['aria-label'];
+	const sanitizedArgs = { ...otherProps };
+	delete sanitizedArgs['aria-label'];
 
-		return (
-			<ErrorBoundary name='Avatar Group'>
-				<div
-					ref={ref}
-					className={classes}
-					{...sanitizedArgs}
+	return (
+		<ErrorBoundary name='Avatar Group'>
+			<div
+				ref={ref}
+				className={classes}
+				{...sanitizedArgs}
+			>
+				<WrapLink
+					className={styles.wrapper}
+					aria-label={ariaLabel}
+					link={link?.url ? { url: link.url } : undefined}
 				>
-					<WrapLink
-						className={styles.wrapper}
-						aria-label={ariaLabel}
-						link={link?.url ? { url: link.url } : undefined}
-					>
-						<Avatar
-							{...avatarData}
-							avatarSize={sizeVariant}
-						/>
-						<div>
-							<p className={styles.header}>
-								{headerText}
+					<Avatar
+						{...avatarData}
+						avatarSize={sizeVariant}
+					/>
+					<div>
+						<p className={styles.header}>{headerText}</p>
+						{subHeaderText && (
+							<p className={styles['sub-header']}>
+								{subHeaderText}
 							</p>
-							{subHeaderText && (
-								<p className={styles['sub-header']}>
-									{subHeaderText}
-								</p>
-							)}
-						</div>
-					</WrapLink>
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+						)}
+					</div>
+				</WrapLink>
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default AvatarGroup;

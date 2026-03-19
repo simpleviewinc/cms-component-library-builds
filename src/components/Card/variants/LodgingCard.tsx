@@ -1,61 +1,78 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import Rating from '../../Rating';
+import Sticker from '../../Sticker';
 import styles from '../Card.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const LodgingCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
-	function LodgingCard(
-		{ data, photoCredit, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['card-lodging', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const hasDetailList = !!data.primary_cat || !!data.rating;
+export interface LodgingCardProps
+	extends CardLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'category' | 'rating'
+		> {}
 
-		return (
-			<CardLayoutTemplate
-				ref={ref}
-				data={data}
-				stickerType={data.region ? 'sticker' : 'none'}
-				stickerTitle={data.region?.title}
-				photoCredit={photoCredit}
-				{...otherProps}
-				className={classes}
-			>
-				{hasDetailList && (
-					<>
-						{data.subcats?.length &&
-							data.subcats.length > 0 && (
-								<Text
-									className={styles.subcat}
-									variant='textXs'
-									weight='medium'
-								>
-									{data.subcats[0].title}
-								</Text>
-							)}
+const LodgingCard = ({
+	category,
+	rating,
+	region,
+	credit,
+	favoritesKey = 'listing',
+	className = '',
+	ref,
+	...otherProps
+}: LodgingCardProps) => {
+	const classes = getClasses({
+		classes: ['card-lodging', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	const hasDetailList = !!category || !!rating;
 
-						{!!data.rating && (
-							<Rating
-								className={styles.rating}
-								rating={data.rating.rating}
-								ratingLink={data.rating.link}
-								tripAdvisorRatingImageUrl={
-									data.rating.image
-								}
-							/>
-						)}
-					</>
-				)}
-			</CardLayoutTemplate>
-		);
-	},
-);
+	return (
+		<CardLayoutTemplate
+			ref={ref}
+			sticker={
+				region && (
+					<Sticker
+						className={styles['card-tag']}
+						colorVariant='brand'
+						size='medium'
+						title={region.title}
+					/>
+				)
+			}
+			credit={credit}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{hasDetailList && (
+				<>
+					{category && (
+						<Text
+							className={styles.subcat}
+							variant='textXs'
+							weight='medium'
+						>
+							{category.title}
+						</Text>
+					)}
 
+					{!!rating && (
+						<Rating
+							className={styles.rating}
+							rating={rating.rating}
+							ratingLink={rating.link}
+							tripAdvisorRatingImageUrl={rating.image}
+						/>
+					)}
+				</>
+			)}
+		</CardLayoutTemplate>
+	);
+};
 export default LodgingCard;

@@ -1,7 +1,8 @@
-import React, { forwardRef, useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
 	BillboardSlideProps,
 	BillboardLayoutTemplateProps,
+	isDivVariant,
 } from '../billboard-types';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
@@ -12,13 +13,13 @@ import Image from '../../Image';
 import Link from '../../Link';
 import styles from '../Billboard.module.css';
 
-const BillboardLayoutTemplate = forwardRef<
-	HTMLElement,
-	BillboardLayoutTemplateProps
->(function BillboardLayoutTemplate(
-	{ titleID, children, className = '', ...otherProps },
+const BillboardLayoutTemplate = ({
+	titleID,
+	children,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: BillboardLayoutTemplateProps) => {
 	const classes = getClasses({
 		classes: className.trim().split(' '),
 		cssModules: [styles],
@@ -34,13 +35,10 @@ const BillboardLayoutTemplate = forwardRef<
 			<div className={styles['billboard-inner']}>{children}</div>
 		</section>
 	);
-});
+};
 
-export const BillboardSlide = forwardRef<
-	HTMLElement & HTMLDivElement,
-	BillboardSlideProps
->(function BillboardSlide(
-	{
+export const BillboardSlide = (props: BillboardSlideProps) => {
+	const {
 		data,
 		titleID = undefined,
 		heading = 1,
@@ -55,9 +53,7 @@ export const BillboardSlide = forwardRef<
 		video = undefined,
 		className = '',
 		...otherProps
-	},
-	ref,
-) {
+	} = props;
 	const [videoSource, setVideoSource] = useState<string | null>(null);
 	const [videoFailedToLoad, setVideoFailedToLoad] =
 		useState<boolean>(false);
@@ -71,10 +67,8 @@ export const BillboardSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const OuterComponent: React.ElementType =
-		variant === 'slim' || variant === 'mosaic' ? 'div' : 'article';
 	const subtitle = (() => {
-		if (data.isDTN) return 'Sponsored';
+		if (data.sponsored) return 'Sponsored';
 		if (data.subtitle?.trim().length && !hideSubtitle)
 			return data.subtitle;
 		return undefined;
@@ -89,7 +83,7 @@ export const BillboardSlide = forwardRef<
 		</Text>
 	);
 	const descriptionRender = (() => {
-		if (data.isDTN) return description;
+		if (data.sponsored) return description;
 		if (hideDescription) return null;
 		return (
 			<LineClamp
@@ -110,18 +104,10 @@ export const BillboardSlide = forwardRef<
 					title={photoCredit}
 				/>
 			)}
-			{!!data?.asset && (
+			{data.asset && (
 				<SlideMedia
 					className={styles['billboard-img-cont']}
-					asset={{
-						id: data.asset._id,
-						defaultSource: {
-							imageUrl: data.asset.thumbnail,
-						},
-						altText: data.asset.altText,
-						loading: 'eager',
-					}}
-					type={data.asset.type}
+					asset={data.asset}
 					aria-label={data.title}
 				/>
 			)}
@@ -201,17 +187,13 @@ export const BillboardSlide = forwardRef<
 		};
 	}, [videoSource, variant, video?.url, videoFailedToLoad]);
 
-	return (
-		<OuterComponent
-			ref={ref}
-			className={classes}
-			{...otherProps}
-		>
+	const innerContent = (
+		<>
 			<div className={styles['billboard-details']}>
 				{variant === 'slim' ? (
 					<Text
 						className={styles['billboard-title']}
-						id={`${data._id}_title`}
+						id={`${data.id}_title`}
 						as={`h${heading}`}
 						variant='displayXs'
 						weight='semibold'
@@ -225,7 +207,7 @@ export const BillboardSlide = forwardRef<
 								<Image
 									className={styles['title-graphic']}
 									defaultSource={{
-										imageUrl: titleGraphic.url,
+										url: titleGraphic.url,
 									}}
 									id={titleGraphic.id}
 									aria-hidden='true'
@@ -292,8 +274,27 @@ export const BillboardSlide = forwardRef<
 			</div>
 
 			{imageRender}
-		</OuterComponent>
+		</>
 	);
-});
 
+	if (isDivVariant(props)) {
+		return (
+			<div
+				className={classes}
+				{...(otherProps as React.ComponentPropsWithRef<'div'>)}
+			>
+				{innerContent}
+			</div>
+		);
+	}
+
+	return (
+		<article
+			className={classes}
+			{...(otherProps as React.ComponentPropsWithRef<'article'>)}
+		>
+			{innerContent}
+		</article>
+	);
+};
 export default BillboardLayoutTemplate;

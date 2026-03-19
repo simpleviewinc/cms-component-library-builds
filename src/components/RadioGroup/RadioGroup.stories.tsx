@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import RadioButton from '../RadioButton';
 import RadioGroup, { RadioGroupProps } from './RadioGroup';

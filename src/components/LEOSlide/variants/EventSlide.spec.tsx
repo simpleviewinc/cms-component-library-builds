@@ -2,45 +2,20 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../../utils/test-data/LEO/EventTestData';
-import { GenerateSourcesProps } from '../../../hooks';
 import LEOSlide from '../LEOSlide';
 import styles from '../LEOSlide.module.css';
+import { createEventArgs } from '../LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 describe('Event LEO Slide', () => {
 	const ticketUpgradeLink = 'https://www.simpleviewinc.com/';
 	it('renders event data', () => {
 		render(
 			<LEOSlide
-				data={eventData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
-				ticketUpgradesUrl={ticketUpgradeLink}
+				{...createEventArgs(eventData[0])}
+				favoritesKey='event'
 				data-testid='test-leo-slide'
 			/>,
 		);
@@ -85,11 +60,7 @@ describe('Event LEO Slide', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<LEOSlide
-				data={eventData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
-			/>,
+			<LEOSlide {...createEventArgs(eventData[0])} />,
 		);
 		const results = await axe(container);
 

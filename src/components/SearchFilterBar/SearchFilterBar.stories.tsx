@@ -1,5 +1,5 @@
-import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import React, { useState } from 'react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faCalendarDays,
 	faFileLines,
@@ -33,18 +33,38 @@ const Template: StoryFn<typeof SearchFilterBar> = (
 };
 
 export const Default = Template.bind({});
+Default.decorators = [
+	(Story, { args }) => {
+		const [selectedFilter, setSelectedFilter] = useState<
+			undefined | string
+		>();
+		const [query, setQuery] = useState('');
+
+		return (
+			<Story
+				args={{
+					...args,
+					selectedFilterButton: selectedFilter,
+					onFilterButtonChange: setSelectedFilter,
+					query,
+					onQueryChange: setQuery,
+				}}
+			/>
+		);
+	},
+];
 Default.args = {
 	query: 'Tacos',
 	filterButtons: [
 		{
 			name: 'all',
 			label: 'All',
-			count: 56,
+			count: 0,
 		},
 		{
 			name: 'listings',
 			label: 'Listings',
-			count: 20,
+			count: undefined,
 			icon: {
 				def: faList,
 			},
@@ -95,6 +115,11 @@ Default.parameters = {
 	layout: 'fullscreen',
 };
 Default.argTypes = {
+	query: {
+		control: {
+			disable: true,
+		},
+	},
 	onFilterButtonChange: {
 		control: {
 			disable: true,

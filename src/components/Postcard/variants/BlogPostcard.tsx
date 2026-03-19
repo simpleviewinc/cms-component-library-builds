@@ -1,62 +1,67 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
+import { injectDangerousHtml } from '../../../utils/utils';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
 import LineClamp from '../../LineClamp';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from './BlogPostcard.module.css';
 
-export type BlogPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
+export interface BlogPostcardProps
+	extends PostcardLayoutProps,
+		Pick<SVSharedCollectionTypeBase, 'category' | 'teaser'> {}
 
-const BlogPostcard = forwardRef<HTMLDivElement, BlogPostcardProps>(
-	function BlogPostcard(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['postcard-blog', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const subtitle = !!data.cats?.[0].title && (
-			<Text
-				className={styles.subtitle}
-				variant='textSm'
-				weight='medium'
-			>
-				{data.cats?.[0].title}
-			</Text>
-		);
+const BlogPostcard = ({
+	heading = 2,
+	className = '',
+	category,
+	teaser,
+	ref,
+	...otherProps
+}: BlogPostcardProps) => {
+	const classes = getClasses({
+		classes: [
+			'blog',
+			'postcard-blog',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		return (
-			<PostcardLayout
-				ref={ref}
-				className={classes}
-				data={data}
-				slideType='blog'
-				subtitle={subtitle}
-				heading={heading}
-				{...otherProps}
-			>
+	return (
+		<PostcardLayout
+			ref={ref}
+			className={classes}
+			subtitle={
+				category && (
+					<Text
+						className={styles.subtitle}
+						variant='textSm'
+						weight='medium'
+					>
+						{category.title}
+					</Text>
+				)
+			}
+			heading={heading}
+			{...otherProps}
+		>
+			{teaser && (
 				<div className={styles['text-content']}>
-					{!!data.teaser && (
-						<LineClamp maxLine={3}>
-							<Text
-								className={styles.teaser}
-								variant='bodySm'
-								weight='medium'
-							>
-								{data.teaser}
-							</Text>
-						</LineClamp>
-					)}
+					<LineClamp maxLine={3}>
+						<Text
+							className={styles.teaser}
+							variant='bodySm'
+							weight='medium'
+							{...injectDangerousHtml(teaser)}
+						/>
+					</LineClamp>
 				</div>
-			</PostcardLayout>
-		);
-	},
-);
+			)}
+		</PostcardLayout>
+	);
+};
 
 export default BlogPostcard;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import useExpander from './useExpander';
 
 export type DemoProps = {
@@ -97,7 +97,7 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Expander',
 	component: Demo,
 	parameters: {
@@ -108,9 +108,7 @@ const meta: Meta = {
 			},
 		},
 	},
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const DefaultWithText = Template.bind({});

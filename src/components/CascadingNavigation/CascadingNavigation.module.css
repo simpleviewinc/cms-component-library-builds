@@ -3,20 +3,131 @@
 /*===========================================*/
 
 :where(.cascading-nav) {
-	--padding-vertical: var(--padding-vertical-override, 27px);
-	--padding-horizontal: var(--padding-horizontal-override, 40px);
-	--top-level-gap: var(--top-level-gap-override, 24px);
-	--dropdown-padding-vertical: var(
-		--dropdown-padding-vertical-override,
+	--cascading-nav-padding-vertical: var(
+		--cascading-nav-padding-vertical-override,
+		27px
+	);
+	--cascading-nav-padding-horizontal: var(
+		--cascading-nav-padding-horizontal-override,
 		40px
 	);
-	--dropdown-padding-horizontal: var(
-		--dropdown-padding-horizontal-override,
+	--cascading-nav-top-level-gap: var(
+		--cascading-nav-top-level-gap-override,
+		24px
+	);
+	--cascading-nav-dropdown-padding-vertical: var(
+		--cascading-nav-dropdown-padding-vertical-override,
 		40px
+	);
+	--cascading-nav-dropdown-padding-horizontal: var(
+		--cascading-nav-dropdown-padding-horizontal-override,
+		40px
+	);
+	--cascading-nav-align-items: var(
+		--cascading-nav-align-items-override,
+		baseline
+	);
+	--cascading-nav-nav-item-control-gap: var(
+		--cascading-nav-nav-item-control-gap-override,
+		var(--space-1)
+	);
+	--cascading-nav-dropdown-toggle-width: var(
+		--cascading-nav-dropdown-toggle-width-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-toggle-height: var(
+		--cascading-nav-dropdown-toggle-height-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-toggle-color: var(
+		--cascading-nav-dropdown-toggle-color-override,
+		var(--base-white)
+	);
+	--cascading-nav-dropdown-toggle-icon-font-size-override: var(
+		--font-size-text-sm
+	);
+	--cascading-nav-nav-link-font-size: var(
+		--cascading-nav-nav-link-font-size-override,
+		var(--font-size-text-md)
+	);
+	--cascading-nav-nav-link-line-height: var(
+		--cascading-nav-nav-link-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--cascading-nav-nav-link-letter-spacing: var(
+		--cascading-nav-nav-link-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--cascading-nav-nav-link-color: var(
+		--cascading-nav-nav-link-color-override,
+		var(--gray-950)
+	);
+	--cascading-nav-nav-link-level-1-font-weight: var(
+		--cascading-nav-nav-link-level-1-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--cascading-nav-nav-link-level-1-font-size: var(
+		--cascading-nav-nav-link-level-1-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-line-height: var(
+		--cascading-nav-nav-link-level-1-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-color: var(
+		--cascading-nav-nav-link-level-1-color-override,
+		var(--base-white)
+	);
+	--cascading-nav-nav-link-level-1-focus-outline: var(
+		--cascading-nav-nav-link-level-1-focus-outline-override,
+		var(--ring-brand-white)
+	);
+	--cascading-nav-dropdown-menu-width: var(
+		--cascading-nav-dropdown-menu-width-override,
+		315px
+	);
+	--cascading-nav-dropdown-menu-bg: var(
+		--cascading-nav-dropdown-menu-bg-override,
+		var(--base-white)
+	);
+	--cascading-nav-dropdown-menu-border: var(
+		--cascading-nav-dropdown-menu-border-override,
+		1px solid var(--gray-200)
+	);
+	--cascading-nav-dropdown-inner-gap: var(
+		--cascading-nav-dropdown-inner-gap-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-menu-nested-width: var(
+		--cascading-nav-dropdown-menu-nested-width-override,
+		292px
+	);
+	--cascading-nav-dropdown-menu-nav-item-min-block-size: var(
+		--cascading-nav-dropdown-menu-nav-item-min-block-size-override,
+		var(--space-6)
+	);
+	--cascading-nav-dropdown-toggle-dropdown-color: var(
+		--cascading-nav-dropdown-toggle-dropdown-color-override,
+		var(--gray-500)
 	);
 
 	position: relative;
-	align-items: var(--align-items-override, var(--align-items));
+	align-items: var(--cascading-nav-align-items);
+	/* Expose legacy variables for backward compatibility */
+	--padding-vertical: var(--cascading-nav-padding-vertical);
+	--padding-horizontal: var(--cascading-nav-padding-horizontal);
+	--top-level-gap: var(--cascading-nav-top-level-gap);
+	--dropdown-padding-vertical: var(
+		--cascading-nav-dropdown-padding-vertical
+	);
+	--dropdown-padding-horizontal: var(
+		--cascading-nav-dropdown-padding-horizontal
+	);
+	--align-items: var(--cascading-nav-align-items);
 }
 
 :where(.cascading-nav .nav-list) {
@@ -33,31 +144,32 @@
 }
 
 :where(.cascading-nav :global(.nav-item.level-1)) {
-	padding: var(--padding-vertical) calc(var(--top-level-gap) / 2);
+	padding: var(--cascading-nav-padding-vertical)
+		calc(var(--cascading-nav-top-level-gap) / 2);
 }
 
 :where(.cascading-nav :global(.nav-item.level-1):first-child) {
-	padding-left: var(--padding-horizontal);
+	padding-left: var(--cascading-nav-padding-horizontal);
 }
 
 :where(.cascading-nav :global(.nav-item.level-1):last-child) {
-	padding-right: var(--padding-horizontal);
+	padding-right: var(--cascading-nav-padding-horizontal);
 }
 
 :where(.cascading-nav :global(.nav-item-control)) {
 	position: relative;
-	gap: var(--space-1);
+	gap: var(--cascading-nav-nav-item-control-gap);
 }
 
 :where(.cascading-nav :global(.dropdown-toggle.level-1)) {
 	position: absolute;
 	inset: 50% 0 auto auto;
 	translate: 100% -50%;
-	width: var(--space-4);
-	height: var(--space-4);
+	width: var(--cascading-nav-dropdown-toggle-width);
+	height: var(--cascading-nav-dropdown-toggle-height);
 	min-width: 0;
 	min-height: 0;
-	color: var(--base-white);
+	color: var(--cascading-nav-dropdown-toggle-color);
 	opacity: 0;
 	transition: opacity 0.2s ease;
 }
@@ -66,38 +178,42 @@
 	opacity: 1;
 }
 
-:where(
-		.cascading-nav :global(.dropdown-toggle.level-1) :global(.icon)
-	) {
-	--icon-font-size-override: var(--font-size-text-sm);
+:where(.cascading-nav
+		:global(.dropdown-toggle.level-1)
+		:global(.icon)) {
+	--icon-font-size-override: var(
+		--cascading-nav-dropdown-toggle-icon-font-size-override
+	);
 }
 
 :where(.cascading-nav :global(.nav-link)) {
-	font-size: var(--font-size-text-md);
-	line-height: var(--font-lineheight-text-md);
-	letter-spacing: var(--font-letterspacing-text-md);
-	color: var(--gray-950);
+	font-size: var(--cascading-nav-nav-link-font-size);
+	line-height: var(--cascading-nav-nav-link-line-height);
+	letter-spacing: var(--cascading-nav-nav-link-letter-spacing);
+	color: var(--cascading-nav-nav-link-color);
 }
 
 :where(.cascading-nav :global(.nav-link)):visited {
-	color: var(--gray-950);
+	color: var(--cascading-nav-nav-link-color);
 }
 
 :where(.cascading-nav :global(.nav-link.level-1)) {
-	font-weight: var(--font-weight-medium);
-	font-size: var(--font-size-text-lg);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
-	color: var(--base-white);
+	font-weight: var(--cascading-nav-nav-link-level-1-font-weight);
+	font-size: var(--cascading-nav-nav-link-level-1-font-size);
+	line-height: var(--cascading-nav-nav-link-level-1-line-height);
+	letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing
+	);
+	color: var(--cascading-nav-nav-link-level-1-color);
 }
 
 :where(.cascading-nav :global(.nav-link.level-1)):visited {
-	color: var(--base-white);
+	color: var(--cascading-nav-nav-link-level-1-color);
 }
 
 :where(.cascading-nav :global(.nav-link.level-1)):focus-visible,
 :where(.cascading-nav :global(.dropdown-toggle.level-1)):focus-visible {
-	outline: var(--ring-brand-white);
+	outline: var(--cascading-nav-nav-link-level-1-focus-outline);
 }
 
 /*----- dropdown menus -----*/
@@ -108,24 +224,24 @@
 	left: 0;
 	z-index: var(--layer-2);
 	display: block;
-	width: 315px;
+	width: var(--cascading-nav-dropdown-menu-width);
 	height: auto;
-	padding: var(--dropdown-padding-vertical) 0;
-	background: var(--base-white);
-	border: 1px solid var(--gray-200);
+	padding: var(--cascading-nav-dropdown-padding-vertical) 0;
+	background: var(--cascading-nav-dropdown-menu-bg);
+	border: var(--cascading-nav-dropdown-menu-border);
 	overflow: visible;
 	transition: opacity 0.2s ease, visibility 0.2s ease;
 }
 
 :where(.cascading-nav :global(.dropdown-inner)) {
-	gap: var(--space-4);
+	gap: var(--cascading-nav-dropdown-inner-gap);
 	padding: 0;
 }
 
 :where(.cascading-nav :global(.dropdown-menu .dropdown-menu)) {
-	top: calc(var(--dropdown-padding-vertical) * -1);
+	top: calc(var(--cascading-nav-dropdown-padding-vertical) * -1);
 	left: 100%;
-	width: 292px;
+	width: var(--cascading-nav-dropdown-menu-nested-width);
 }
 
 :where(.cascading-nav :global(.dropdown-menu .nav-item)) {
@@ -133,26 +249,26 @@
 	flex-direction: column;
 	justify-content: center;
 	inline-size: 100%;
-	min-block-size: var(--space-6);
-	padding: 0 var(--dropdown-padding-horizontal);
+	min-block-size: var(
+		--cascading-nav-dropdown-menu-nav-item-min-block-size
+	);
+	padding: 0 var(--cascading-nav-dropdown-padding-horizontal);
 }
 
 :where(.cascading-nav :global(.dropdown-menu .nav-link)) {
 	flex-grow: 1;
 }
 
-:where(
-		.cascading-nav :global(.dropdown-menu) :global(.dropdown-toggle)
-	) {
-	color: var(--gray-500);
+:where(.cascading-nav
+		:global(.dropdown-menu)
+		:global(.dropdown-toggle)) {
+	color: var(--cascading-nav-dropdown-toggle-dropdown-color);
 }
 
 /*----- dropdowns positioned on left -----*/
 
-:where(
-		.cascading-nav
-			:global(.dropdown-menu.position-left .dropdown-menu)
-	) {
+:where(.cascading-nav
+		:global(.dropdown-menu.position-left .dropdown-menu)) {
 	left: auto;
 	right: 100%;
 }
@@ -162,12 +278,42 @@
 /*===================================*/
 
 :where(.cascading-nav.secondary) {
-	--padding-vertical: var(--padding-vertical-override, 15.5px);
+	--cascading-nav-padding-vertical: var(
+		--cascading-nav-padding-vertical-override,
+		15.5px
+	);
+	--cascading-nav-nav-link-font-size: var(
+		--cascading-nav-nav-link-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--cascading-nav-nav-link-line-height: var(
+		--cascading-nav-nav-link-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--cascading-nav-nav-link-letter-spacing: var(
+		--cascading-nav-nav-link-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-font-size: var(
+		--cascading-nav-nav-link-level-1-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-line-height: var(
+		--cascading-nav-nav-link-level-1-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+
+	/* Update legacy variables */
+	--padding-vertical: var(--cascading-nav-padding-vertical);
 }
 
 :where(.cascading-nav.secondary :global(.nav-link)),
 :where(.cascading-nav.secondary :global(.nav-link.level-1)) {
-	font-size: var(--font-size-text-sm);
-	line-height: var(--font-lineheight-text-sm);
-	letter-spacing: var(--font-letterspacing-text-sm);
+	font-size: var(--cascading-nav-nav-link-font-size);
+	line-height: var(--cascading-nav-nav-link-line-height);
+	letter-spacing: var(--cascading-nav-nav-link-letter-spacing);
 }

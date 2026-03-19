@@ -1,36 +1,16 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import listingData from '../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../hooks';
 import { LinkAsset, WrapLink } from '../Link';
 import ListingMedia, { ListingMediaProps } from './ListingMedia';
 import { Text } from '../Text';
 import Rating from '../Rating';
 import './ListingMediaStoryDemo.css';
+import createImageFromLeoMedia from '../../stories/utils/createImageFromLeoMedia';
 
-const asset = listingData[0].media;
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
+const assets = listingData[0].media?.map((media) =>
+	createImageFromLeoMedia(media),
+);
 
 const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
@@ -50,8 +30,7 @@ const Template: StoryFn<typeof ListingMedia> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	asset,
-	assetFormat,
+	assets,
 	link,
 	hasTripBuilder: false,
 	favBtnPadding: 16,
@@ -59,8 +38,7 @@ Default.args = {
 
 export const WithTripBuilder = Template.bind({});
 WithTripBuilder.args = {
-	asset,
-	assetFormat,
+	assets,
 	link,
 	hasTripBuilder: true,
 	favBtnPadding: 16,
@@ -115,8 +93,7 @@ const DemoTemplate: StoryFn<typeof ListingMedia> = (
 
 export const LEODemo = DemoTemplate.bind({});
 LEODemo.args = {
-	asset,
-	assetFormat,
+	assets,
 	link,
 	hasTripBuilder: true,
 	favBtnPadding: 16,

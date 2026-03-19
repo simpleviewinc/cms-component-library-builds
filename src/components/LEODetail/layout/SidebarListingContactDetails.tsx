@@ -1,32 +1,33 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import {
 	faEnvelope,
 	faLocationDot,
 	faPhone,
 } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import type { EventDetailType } from '../../../types/LEO/detail/EventDetailType';
 import SidebarDetail from './SidebarDetail';
 import styles from '../LEODetail.module.css';
 
-export type SidebarListingContactDetailsProps = {
-	/**
-	 * Data used to populate Sidebar Contact info
-	 */
-	listingData: ListingDetailType | EventDetailType;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+export type SidebarListingContactDetailsProps = Pick<
+	SVSharedCollectionTypeBase,
+	'address' | 'phone' | 'phoneTollFree' | 'email'
+> &
+	SVComponentWithRef<'address'>;
 
-const SidebarListingContactDetails = forwardRef<
-	HTMLDivElement,
-	SidebarListingContactDetailsProps
->(function SidebarListingContactDetails(
-	{ listingData, className = '', ...otherProps },
+const SidebarListingContactDetails = ({
+	address,
+	phone,
+	phoneTollFree,
+	email,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: SidebarListingContactDetailsProps) => {
 	const classes = getClasses({
 		classes: [
 			'sidebar-listing-contact-details',
@@ -42,7 +43,7 @@ const SidebarListingContactDetails = forwardRef<
 				className={classes}
 				{...otherProps}
 			>
-				{listingData.address && (
+				{address && (
 					<SidebarDetail
 						className={`${styles['contact-info']} ${styles.address}`}
 						textProps={{
@@ -57,13 +58,13 @@ const SidebarListingContactDetails = forwardRef<
 					>
 						<a
 							className={styles['contact-link']}
-							href={`//maps.google.com/maps/?daddr=${listingData.address}`}
+							href={`//maps.google.com/maps/?daddr=${address}`}
 						>
-							{listingData.address}
+							{address}
 						</a>
 					</SidebarDetail>
 				)}
-				{listingData.phone && (
+				{phone && (
 					<SidebarDetail
 						className={`${styles['contact-info']} ${styles.phone}`}
 						textProps={{
@@ -79,12 +80,11 @@ const SidebarListingContactDetails = forwardRef<
 						<span className={styles['phone-numbers']}>
 							<a
 								className={styles['contact-link']}
-								href={`tel:${listingData.phone}`}
+								href={`tel:${phone}`}
 							>
-								{listingData.phone}
+								{phone}
 							</a>
-							{(listingData as ListingDetailType)
-								.tollfree && (
+							{phoneTollFree && (
 								<span>
 									<span className={styles.tollfree}>
 										Toll Free:{' '}
@@ -93,24 +93,16 @@ const SidebarListingContactDetails = forwardRef<
 										className={
 											styles['contact-link']
 										}
-										href={`tel:${
-											(
-												listingData as ListingDetailType
-											).tollfree
-										}`}
+										href={`tel:${phoneTollFree}`}
 									>
-										{
-											(
-												listingData as ListingDetailType
-											).tollfree
-										}
+										{phoneTollFree}
 									</a>
 								</span>
 							)}
 						</span>
 					</SidebarDetail>
 				)}
-				{listingData.email && (
+				{email && (
 					<SidebarDetail
 						className={`${styles['contact-info']} ${styles.email}`}
 						textProps={{
@@ -125,15 +117,15 @@ const SidebarListingContactDetails = forwardRef<
 					>
 						<a
 							className={styles['contact-link']}
-							href={`mailto:${listingData.email}`}
+							href={`mailto:${email}`}
 						>
-							{listingData.email}
+							{email}
 						</a>
 					</SidebarDetail>
 				)}
 			</address>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default SidebarListingContactDetails;

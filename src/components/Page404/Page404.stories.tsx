@@ -1,19 +1,18 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import Page404, { type Page404Props } from './Page404';
 import { DataType } from '../../types/data-types';
 import {
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	event,
-	listingsCategoryMap,
 } from '../../utils/test-data';
 
 const data: DataType[] = [
 	{
 		hasTripBuilder: true,
-		...accommodation,
+		...lodging,
 		title: 'Hotels',
 	},
 	{
@@ -59,7 +58,6 @@ Default.args = {
 		"Oops, you've entered the unknown. There's nothing to see here.",
 	rowProps: {
 		dataArray: data,
-		listingsCategoryMap,
 		componentType: 'iconTile',
 		fullwidth: true,
 	},

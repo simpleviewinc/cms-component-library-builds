@@ -1,21 +1,19 @@
-import React, { forwardRef } from 'react';
-import * as DataTypes from '../../../types/data-types';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent, HeadingType } from '../../../types/shared';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../../types/shared';
 import { Text } from '../../Text';
 import LineClamp from '../../LineClamp';
 import { WrapLink } from '../../Link';
+import { injectDangerousHtml } from '../../../utils/utils';
 import styles from '../Tidbit.module.css';
 
-export type TidbitLayoutTemplateProps = {
-	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
-	 */
-	data: DataTypes.DataType;
-	/**
-	 * Determines the heading tag in the card's content section.
-	 */
-	heading?: HeadingType;
+export type TidbitLayoutTemplateProps = Pick<
+	SVSharedCollectionTypeBase,
+	'title' | 'link' | 'heading' | 'description' | 'teaser'
+> & {
 	/**
 	 * Sets the meta text above the title. This can be text or a component.
 	 */
@@ -24,23 +22,20 @@ export type TidbitLayoutTemplateProps = {
 	 * Sets the meta text below the title. This can be text or a component.
 	 */
 	metaTextBody?: React.ReactNode;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'article'>;
 
-const TidbitLayoutTemplate = forwardRef<
-	HTMLElement,
-	TidbitLayoutTemplateProps
->(function TidbitLayoutTemplate(
-	{
-		data,
-		heading = 2,
-		metaTextTitle,
-		metaTextBody,
-		className = '',
-		...otherProps
-	},
+const TidbitLayoutTemplate = ({
+	link,
+	title,
+	description,
+	teaser,
+	heading = 2,
+	metaTextTitle,
+	metaTextBody,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: TidbitLayoutTemplateProps) => {
 	const classes = getClasses({
 		classes: ['tidbit', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -65,7 +60,7 @@ const TidbitLayoutTemplate = forwardRef<
 
 			<WrapLink
 				className={styles['title-text']}
-				link={data.link}
+				link={link}
 			>
 				<Text
 					className={styles['tidbit-title']}
@@ -73,7 +68,7 @@ const TidbitLayoutTemplate = forwardRef<
 					variant='textLg'
 					weight='semibold'
 				>
-					{data.title}
+					{title}
 				</Text>
 			</WrapLink>
 
@@ -88,7 +83,7 @@ const TidbitLayoutTemplate = forwardRef<
 				</Text>
 			)}
 
-			{(data.description || data.teaser) && (
+			{(description || teaser) && (
 				<LineClamp
 					className={styles['tidbit-description-clamp']}
 					maxLine={2}
@@ -97,13 +92,11 @@ const TidbitLayoutTemplate = forwardRef<
 						as='p'
 						variant='bodySm'
 						className={styles['tidbit-description']}
-					>
-						{data.description || data.teaser}
-					</Text>
+						{...injectDangerousHtml(description || teaser)}
+					/>
 				</LineClamp>
 			)}
 		</article>
 	);
-});
-
+};
 export default TidbitLayoutTemplate;

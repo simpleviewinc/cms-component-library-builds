@@ -1,23 +1,21 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../../../types/shared';
 import { getClasses } from '../../../../lib/componentLib';
 import styles from './LEOSidebarLayout.module.css';
 
-export type LEOSidebarLayoutProps = SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+export type LEOSidebarLayoutProps = SVComponentWithChildrenAndRef;
 
 /**
  * To be used in the LEO Detail component. This is the layout for the contact info and other similar content of a LEO detail page.
  */
 
-const LEOSidebarLayout = forwardRef<
-	HTMLDivElement,
-	LEOSidebarLayoutProps
->(function LEOSidebarLayout(
-	{ children, className = '', ...otherProps },
+const LEOSidebarLayout = ({
+	children,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: LEOSidebarLayoutProps) => {
 	const classes = getClasses({
 		classes: ['leo-sidebar-layout', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -34,6 +32,6 @@ const LEOSidebarLayout = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default LEOSidebarLayout;

@@ -1,4 +1,6 @@
-import Amenities, { AmenitiesProps } from './layout/Amenities';
+import LEOBullets, {
+	LEOBulletsProps,
+} from './layout/LEOBullets/LEOBullets';
 import HeaderText, { HeaderTextProps } from './layout/HeaderText';
 import HoursOpen, { HoursOpenProps } from './layout/HoursOpen';
 import SidebarDetail, {
@@ -21,7 +23,7 @@ import LEODetailLayout, {
 import LEODetail from './LEODetail';
 
 export type {
-	AmenitiesProps as LEODetailAmentiesType,
+	LEOBulletsProps as LEODetailAmentiesType,
 	HeaderTextProps as LEODetailHeaderTextType,
 	HoursOpenProps as LEODetailHoursOpenType,
 	SidebarTextDetailProps as LEODetailSidebarTextDetailType,
@@ -33,7 +35,7 @@ export type {
 	LEODetailLayoutProps as LEODetailLayoutType,
 };
 export {
-	Amenities as LEODetailAmenties,
+	LEOBullets as LEODetailAmenties,
 	HeaderText as LEODetailHeaderText,
 	HoursOpen as LEODetailHoursOpen,
 	SidebarDetail as LEODetailSidebarDetail,
@@ -46,4 +48,5 @@ export {
 };
 
 export type { LEODetailProps } from './LEODetail';
+export { LEODetailVariants } from './LEODetail';
 export default LEODetail;

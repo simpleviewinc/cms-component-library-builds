@@ -3,29 +3,57 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import MapPinSlide from './MapPinSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import styles from './MapPinSlide.module.css';
+import createImageFromLeoMedia from '../../stories/utils/createImageFromLeoMedia';
 
 expect.extend(toHaveNoViolations);
+
+const generateSourcesParams = {
+	sizes: [],
+	defaultSize: {
+		width: 75,
+		aspect: 1,
+	},
+};
 
 describe('MapPinSlide', () => {
 	it('renders hotel data', () => {
 		render(
 			<MapPinSlide
-				data={listingData[3]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[3]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[3].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[3].title}
+				subtitle={listingData[3].primary_category?.subcatname}
+				rating={
+					listingData[0].tripadvisor?.taurl &&
+					listingData[0].tripadvisor?.rating &&
+					listingData[0].tripadvisor?.ratingimage
+						? {
+								rating: listingData[0].tripadvisor
+									?.rating,
+								link: listingData[0].tripadvisor?.taurl,
+								image: listingData[0].tripadvisor
+									?.ratingimage,
+						  }
+						: undefined
+				}
 				data-testid='test-map-pin'
 			/>,
 		);
 		const mapPin = screen.getByTestId('test-map-pin');
 		const hasImage =
 			listingData[3]?.media?.[0]?.mediaurl &&
-			mapPin
-				.querySelector('.img-cont .image')
-				?.getAttribute('src')
-				?.includes(listingData[3].media[0].mediaurl);
+			decodeURIComponent(
+				mapPin
+					.querySelector('.img-cont .image')
+					?.getAttribute('src') ?? '',
+			)?.includes(listingData[3].media[0].mediaurl);
 		const hasTitle = mapPin.textContent?.includes(
 			listingData[3].title,
 		);
@@ -45,8 +73,16 @@ describe('MapPinSlide', () => {
 	it('renders bookdirect data', () => {
 		render(
 			<MapPinSlide
-				data={listingData[4]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[4]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[4].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[4].title}
+				subtitle={listingData[4].primary_category?.subcatname}
+				averageRate={String(listingData[4].booking_price_avg)}
 				data-testid='test-map-pin'
 			/>,
 		);
@@ -61,18 +97,39 @@ describe('MapPinSlide', () => {
 	it('renders restaurant data', () => {
 		render(
 			<MapPinSlide
-				data={listingData[2]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[2]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[2].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[2].title}
+				subtitle={listingData[2].primary_category?.subcatname}
+				rating={
+					listingData[0].tripadvisor?.taurl &&
+					listingData[0].tripadvisor?.rating &&
+					listingData[0].tripadvisor?.ratingimage
+						? {
+								rating: listingData[0].tripadvisor
+									?.rating,
+								link: listingData[0].tripadvisor?.taurl,
+								image: listingData[0].tripadvisor
+									?.ratingimage,
+						  }
+						: undefined
+				}
 				data-testid='test-map-pin'
 			/>,
 		);
 		const mapPin = screen.getByTestId('test-map-pin');
 		const hasImage =
 			listingData[2].media?.[0]?.mediaurl &&
-			mapPin
-				.querySelector('.img-cont .image')
-				?.getAttribute('src')
-				?.includes(listingData[2].media[0].mediaurl);
+			decodeURIComponent(
+				mapPin
+					.querySelector('.img-cont .image')
+					?.getAttribute('src') ?? '',
+			)?.includes(listingData[2].media[0].mediaurl);
 		const hasTitle = mapPin.textContent?.includes(
 			listingData[2].title,
 		);
@@ -92,18 +149,41 @@ describe('MapPinSlide', () => {
 	it('renders attraction data', () => {
 		render(
 			<MapPinSlide
-				data={listingData[0]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[0]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[0].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[0].title}
+				subtitle={listingData[0].region}
+				rating={
+					listingData[0].tripadvisor?.taurl &&
+					listingData[0].tripadvisor?.rating &&
+					listingData[0].tripadvisor?.ratingimage
+						? {
+								rating: listingData[0].tripadvisor
+									?.rating,
+								link: listingData[0].tripadvisor?.taurl,
+								image: listingData[0].tripadvisor
+									?.ratingimage,
+						  }
+						: undefined
+				}
 				data-testid='test-map-pin'
 			/>,
 		);
 		const mapPin = screen.getByTestId('test-map-pin');
+
 		const hasImage =
 			listingData[0].media?.[0]?.mediaurl &&
-			mapPin
-				.querySelector('.img-cont .image')
-				?.getAttribute('src')
-				?.includes(listingData[0].media[0].mediaurl);
+			decodeURIComponent(
+				mapPin
+					.querySelector('.img-cont .image')
+					?.getAttribute('src') ?? '',
+			)?.includes(listingData[0].media[0].mediaurl);
+
 		const hasTitle = mapPin.textContent?.includes(
 			listingData[0].title,
 		);
@@ -121,8 +201,15 @@ describe('MapPinSlide', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<MapPinSlide
-				data={listingData[0]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[0]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[0].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[0].title}
+				subtitle={listingData[0].region}
 				data-testid='test-map-pin'
 				heading={3}
 			/>,
@@ -138,8 +225,16 @@ describe('MapPinSlide', () => {
 	it('renders links', () => {
 		render(
 			<MapPinSlide
-				data={listingData[0]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[0]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[0].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[0].title}
+				subtitle={listingData[0].region}
+				websiteUrl={listingData[0].url}
 				data-testid='test-map-pin'
 			/>,
 		);
@@ -160,8 +255,15 @@ describe('MapPinSlide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<MapPinSlide
-				data={listingData[0]}
-				listingsCategoryMap={listingsCategoryMapping}
+				asset={
+					listingData[0]?.media?.[0] &&
+					createImageFromLeoMedia(
+						listingData[0].media[0],
+						generateSourcesParams,
+					)
+				}
+				title={listingData[0].title}
+				subtitle={listingData[0].region}
 				data-testid='test-map-pin'
 			/>,
 		);

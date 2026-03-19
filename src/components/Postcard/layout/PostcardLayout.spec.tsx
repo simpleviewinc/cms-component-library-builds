@@ -3,11 +3,10 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import * as testData from '../../../utils/test-data';
-import { AssetType } from '../../../types/data-types';
 import { GenerateSourcesProps } from '../../../hooks';
 import PostcardLayout from './PostcardLayout';
-import { VariantTypes } from '../types';
-import { HeadingType } from '../../../types/shared';
+import { HeadingType, MediaType } from '../../../types/shared';
+import { createArgs } from '../Postcard.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -36,17 +35,18 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 const cloudinaryUrl =
 	'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg';
 
-const url: AssetType = {
-	_id: '123',
+const url: MediaType = {
+	id: '123',
 	type: 'image',
-	thumbnail: cloudinaryUrl,
+	defaultSource: {
+		url: cloudinaryUrl,
+	},
 };
 
 const postcardOptions = {
-	slideType: 'slide' as VariantTypes,
-	assetFormat,
 	heading: 3 as HeadingType,
 	hasTripBuilder: true,
+	assetFormat,
 };
 
 const postcardChildren = (
@@ -76,11 +76,9 @@ describe('PostcardLayour Slide', () => {
 	it('should render with children', () => {
 		render(
 			<PostcardLayout
-				data={{
-					...testData.slide,
-					isDTN: true,
-					asset: url,
-				}}
+				{...createArgs(testData.slide)}
+				asset={url}
+				sponsored
 				{...postcardOptions}
 				data-testid='test-postcard'
 			>
@@ -102,11 +100,9 @@ describe('PostcardLayour Slide', () => {
 	it('should render with sticker', () => {
 		render(
 			<PostcardLayout
-				data={{
-					...testData.slide,
-					isDTN: true,
-					asset: url,
-				}}
+				{...createArgs(testData.slide)}
+				asset={url}
+				sponsored
 				{...postcardOptions}
 				data-testid='test-postcard'
 				stickerOverlay={
@@ -127,11 +123,9 @@ describe('PostcardLayour Slide', () => {
 	it('should render with content left of image', () => {
 		render(
 			<PostcardLayout
-				data={{
-					...testData.slide,
-					isDTN: true,
-					asset: url,
-				}}
+				{...createArgs(testData.slide)}
+				asset={url}
+				sponsored
 				{...postcardOptions}
 				contentLeft={
 					<div data-testid='test-left-content'>
@@ -151,11 +145,9 @@ describe('PostcardLayour Slide', () => {
 	it('should render with images', () => {
 		render(
 			<PostcardLayout
-				data={{
-					...testData.slide,
-					isDTN: true,
-					asset: url,
-				}}
+				{...createArgs(testData.slide)}
+				asset={url}
+				sponsored
 				{...postcardOptions}
 				data-testid='test-postcard'
 			>
@@ -176,11 +168,9 @@ describe('PostcardLayour Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<PostcardLayout
-				data={{
-					...testData.slide,
-					isDTN: true,
-					asset: url,
-				}}
+				{...createArgs(testData.slide)}
+				asset={url}
+				sponsored
 				{...postcardOptions}
 			>
 				{postcardChildren}

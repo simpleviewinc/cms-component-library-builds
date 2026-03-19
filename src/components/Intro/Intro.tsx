@@ -1,10 +1,10 @@
-import React, { forwardRef } from 'react';
-import { SVComponent, HeadingType } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link, { LinkAsset } from '../Link';
 import { Text } from '../Text';
-import styles from './Intro.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Intro.module.css';
 
 export type IntroProps = {
 	title: string;
@@ -12,21 +12,18 @@ export type IntroProps = {
 	ctaText?: string;
 	ctaLink?: LinkAsset;
 	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
-	{
-		title,
-		body = undefined,
-		ctaText = undefined,
-		ctaLink = undefined,
-		heading = 1,
-		className = '',
-		...otherProps
-	},
+const Intro = ({
+	title,
+	body = undefined,
+	ctaText = undefined,
+	ctaLink = undefined,
+	heading = 1,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: IntroProps) => {
 	const classes = getClasses({
 		classes: ['intro', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -43,7 +40,7 @@ const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
 					<Text
 						className={styles['intro-title']}
 						as={`h${heading}`}
-						variant={`heading${heading}`}
+						variant='displayLg'
 					>
 						{title}
 					</Text>
@@ -58,7 +55,7 @@ const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
 						<Link
 							className={styles['intro-cta']}
 							to={ctaLink}
-							variant='primary'
+							variant='secondary'
 						>
 							{ctaText}
 						</Link>
@@ -67,6 +64,6 @@ const Intro = forwardRef<HTMLDivElement, IntroProps>(function Intro(
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Intro;

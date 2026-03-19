@@ -1,7 +1,7 @@
 import {
-	UdfObjType,
-	GeoJson,
-	BooleanBinaryType,
+	LEOUdfObjType,
+	LEOGeoJson,
+	LEOBooleanBinaryType,
 } from './LEOSharedTypes';
 import { ListingType } from './ListingType';
 
@@ -14,7 +14,7 @@ export type EventType = {
 	recId?: string;
 	recid: string;
 	title: string;
-	active: BooleanBinaryType;
+	active: LEOBooleanBinaryType;
 	title_sort?: string;
 	cms_title?: string;
 	cms_title_sort?: string;
@@ -26,7 +26,7 @@ export type EventType = {
 	typename?: string;
 	linkurl?: string;
 	email?: string;
-	featured?: BooleanBinaryType;
+	featured?: LEOBooleanBinaryType;
 	rank?: number;
 	occurrences?: number;
 	recurtype?: number;
@@ -57,9 +57,9 @@ export type EventType = {
 	daymask?: number;
 	date?: string;
 	nextDate?: string;
-	expired?: BooleanBinaryType;
-	past?: BooleanBinaryType;
-	neverexpire?: BooleanBinaryType;
+	expired?: LEOBooleanBinaryType;
+	past?: LEOBooleanBinaryType;
+	neverexpire?: LEOBooleanBinaryType;
 	hostname?: string;
 	location?: string;
 	address1?: string;
@@ -68,7 +68,7 @@ export type EventType = {
 	city?: string;
 	state?: string;
 	zip?: string;
-	loc?: GeoJson;
+	loc?: LEOGeoJson;
 	contact?: string;
 	contactid?: number;
 	contact_title?: string;
@@ -90,11 +90,11 @@ export type EventType = {
 		status?: string;
 		status_type?: string;
 		status_id?: number;
-		has_convention_center?: BooleanBinaryType;
+		has_convention_center?: LEOBooleanBinaryType;
 		facilities_raw: {
 			listingid?: number;
-			hq?: BooleanBinaryType;
-			is_convention_center?: BooleanBinaryType;
+			hq?: LEOBooleanBinaryType;
+			is_convention_center?: LEOBooleanBinaryType;
 		}[];
 		primary_contact?: ContactType;
 		planner_contact?: ContactType;
@@ -121,8 +121,8 @@ export type EventType = {
 	}[];
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	_media?: { [key: string]: any }[];
-	udfs?: UdfObjType[];
-	udfs_object?: { [key: string]: UdfObjType };
+	udfs?: LEOUdfObjType[];
+	udfs_object?: { [key: string]: LEOUdfObjType };
 	updated?: string;
 	primary_site: string;
 	sites: string[];

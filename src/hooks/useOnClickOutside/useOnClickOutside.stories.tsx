@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import useOnClickOutside from './useOnClickOutside';
 
 const Demo = () => {
-	const ref = React.useRef<HTMLDialogElement>(null);
+	const ref = React.useRef<HTMLDialogElement | null>(null);
 	const btnRef = React.useRef<HTMLButtonElement>(null);
 	const [open, setOpen] = useState(false);
 
@@ -35,12 +35,10 @@ const Demo = () => {
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use On Click Outside',
 	component: Demo,
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn = () => <Demo />;
 export const Default = Template.bind({});

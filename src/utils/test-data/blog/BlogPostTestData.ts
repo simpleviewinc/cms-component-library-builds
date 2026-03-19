@@ -89,7 +89,7 @@ const blogDetailTestData: BlogDetailType[] = [
 				resource_raw: {
 					asset_id: '8b02bb300226706af30432d1e02f7a10',
 					public_id:
-						'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+						'clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e.jpg',
 					version: 1724365963,
 					version_id: 'e00439940c8d866a359d273ef33c38d7',
 					signature:
@@ -104,9 +104,9 @@ const blogDetailTestData: BlogDetailType[] = [
 					type: 'upload',
 					etag: '7f1483ebad855d216c5a04162f5c07fe',
 					placeholder: false,
-					url: 'http://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+					url: 'http://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e.jpg',
 					secure_url:
-						'https://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+						'https://res.cloudinary.com/simpleview/image/upload/v1724365963/clients/starter/im_434425_6fc648cd-95c7-496d-9ac4-a2a3def2311e.jpg',
 					folder: 'clients/starter',
 					access_mode: 'public',
 					exif: {
@@ -203,13 +203,13 @@ const blogDetailTestData: BlogDetailType[] = [
 		image: {
 			_id: '61008a1139620237f5293928',
 			original_public_id:
-				'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99',
+				'clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 			title: 'Mt. Lemmon',
 			created: '2021-07-27T22:34:57.519Z',
 			resource_raw: {
 				asset_id: '2fd7b8f6355b0d1b4c0818dc80b779df',
 				public_id:
-					'clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99',
+					'clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 				version: 1627425204,
 				version_id: '7412a4b6934d2d6bb612a02fbafefaa6',
 				signature: 'cf3959c5ec7a532c7e467c6dc38e8da850467b6e',
@@ -223,9 +223,9 @@ const blogDetailTestData: BlogDetailType[] = [
 				type: 'upload',
 				etag: '5f9781bab4ad489855f0a4bd2fc149e1',
 				placeholder: false,
-				url: 'http://res.cloudinary.com/simpleview/image/upload/v1627425204/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+				url: 'https://res.cloudinary.com/simpleview/image/upload/v1719356258/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 				secure_url:
-					'https://res.cloudinary.com/simpleview/image/upload/v1627425204/clients/base/20210611_175037_fd83728f-bfec-45ac-8797-b2a2f861da99.jpg',
+					'https://res.cloudinary.com/simpleview/image/upload/v1719356258/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 				access_mode: 'public',
 				original_filename: 'file',
 				api_key: '756897581616859',
@@ -238,7 +238,7 @@ const blogDetailTestData: BlogDetailType[] = [
 			alt_text_raw:
 				'A hillside covered with green ferns and the burnt trunks of several trees. In the distance is a ridge of mountains. In the foreground is a large boulder.',
 			focal_point: { x: 489, y: 646 },
-			credits: 'Andrea Carmichael',
+			credits: 'Joseph Corl',
 			loc: {
 				type: 'Point',
 				coordinates: [-122.462908, 48.788701],
@@ -325,27 +325,27 @@ const blogDetailTestData: BlogDetailType[] = [
 			'<picture>\r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" media="screen and (min-width: 640px)" type="image/avif" width="600" height="400">\r\n' +
+			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" media="screen and (min-width: 640px)" type="image/avif" width="600" height="400">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" media="screen and (min-width: 640px)" type="image/webp" width="600" height="400">\r\n' +
+			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" media="screen and (min-width: 640px)" type="image/webp" width="600" height="400">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" media="screen and (min-width: 640px)" type="image/jpeg" width="600" height="400">\r\n' +
+			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" media="screen and (min-width: 640px)" type="image/jpeg" width="600" height="400">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" type="image/avif" width="600" height="400">\r\n' +
+			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" type="image/avif" width="600" height="400">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" type="image/webp" width="600" height="400">\r\n' +
+			'  <source srcset="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" type="image/webp" width="600" height="400">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'        \r\n' +
-			'  <img class="slide-img" src="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_600/v1/clients/base/20211107_173357_69066e08-f656-437a-a665-2ef43c1a54be.jpg" alt="Sweetwater Preserve" loading="lazy" fetchpriority="low" width="600" height="400" onload="this.classList.add(&apos;loaded&apos;)">\r\n' +
+			'  <img class="slide-img" src="https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_600/v1/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg" alt="Desert Landscape" loading="lazy" fetchpriority="low" width="600" height="400" onload="this.classList.add(&apos;loaded&apos;)">\r\n' +
 			'        \r\n' +
 			'    \r\n' +
 			'</picture>\r\n' +

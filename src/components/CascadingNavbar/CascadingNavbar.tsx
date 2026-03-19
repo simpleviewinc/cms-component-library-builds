@@ -1,7 +1,7 @@
-import React, { forwardRef, useState } from 'react';
+import React, { useState } from 'react';
 import { getClasses } from '../../lib/componentLib';
 import ErrorBoundary from '../ErrorBoundary';
-import { type SVComponent } from '../../types/shared';
+import { type SVComponentWithRef } from '../../types/shared';
 import { type NavListType } from '../../types/navigation/NavigationType';
 import CascadingNavigation, {
 	type CascadingNavigationProps,
@@ -107,7 +107,7 @@ export type CascadingNavbarProps = {
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
 	mobileSearchLabelHidden?: SearchInputProps['labelHidden'];
-} & SVComponent &
+} & SVComponentWithRef &
 	NavigationSearchProps;
 
 /**
@@ -129,38 +129,33 @@ export type CascadingNavbarProps = {
  * - `--mobile-nav-search-padding-inline`, `--mobile-nav-search-padding-block`: Adjusts the mobile search input padding.
  */
 
-const CascadingNavbar = forwardRef<
-	HTMLDivElement,
-	CascadingNavbarProps
->(function CascadingNavbar(
-	{
-		navLists,
-		showSecondaryNav,
-		positionCascadingRightmostDropdownsOnLeft = true,
-		socialMedia,
-		ctaChildrenMobileHeader,
-		ctaChildrenMobileFooter,
-		headerWidgetsDesktop,
-		searchInputRef,
-		logoAsset,
-		logoLink,
-		logoLabel,
-		mobileNavItemCloseIcon,
-		mobileNavItemOpenIcon,
-		mobileNavHideMenuText,
-		mobileNavMenuAriaLabel,
-		mobileNavMenuCloseIcon,
-		mobileNavMenuOpenIcon,
-		mobileSearchLabel = 'Search',
-		mobileSearchName = 'mobile-nav-search',
-		mobileSearchHint,
-		mobileSearchLabelHidden = true,
-		mobileSearchPlaceholder = 'Search...',
-		className = '',
-		...args
-	},
+const CascadingNavbar = ({
+	navLists,
+	showSecondaryNav,
+	positionCascadingRightmostDropdownsOnLeft = true,
+	socialMedia,
+	ctaChildrenMobileHeader,
+	ctaChildrenMobileFooter,
+	headerWidgetsDesktop,
+	searchInputRef,
+	logoAsset,
+	logoLink,
+	logoLabel,
+	mobileNavItemCloseIcon,
+	mobileNavItemOpenIcon,
+	mobileNavHideMenuText,
+	mobileNavMenuAriaLabel,
+	mobileNavMenuCloseIcon,
+	mobileNavMenuOpenIcon,
+	mobileSearchLabel = 'Search',
+	mobileSearchName = 'mobile-nav-search',
+	mobileSearchHint,
+	mobileSearchLabelHidden = true,
+	mobileSearchPlaceholder = 'Search...',
+	className = '',
 	ref,
-) {
+	...args
+}: CascadingNavbarProps) => {
 	const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
 	const classNames = ['navbar', 'cascading-navbar', 'cascading'];
@@ -323,6 +318,6 @@ const CascadingNavbar = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default CascadingNavbar;

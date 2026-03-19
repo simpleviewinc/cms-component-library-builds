@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faCalendarDays,
 	faFileLines,
@@ -26,7 +26,7 @@ const Template: StoryFn<typeof PageSearchDetail> = (
 export const Default = Template.bind({});
 Default.args = {
 	filterBarProps: {
-		query: '',
+		query: 'hotels',
 		filterButtons: [
 			{
 				name: 'all',
@@ -92,25 +92,22 @@ Default.args = {
 				id: 'image-id-1',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-1/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-1/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-1/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-1/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-1/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-1/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -131,25 +128,22 @@ Default.args = {
 				id: 'image-id-2',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-2/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-2/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-2/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-2/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-2/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-2/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -170,25 +164,22 @@ Default.args = {
 				id: 'image-id-3',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-3/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-3/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-3/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-3/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-3/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-3/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -209,25 +200,22 @@ Default.args = {
 				id: 'image-id-4',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-4/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-4/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-4/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-4/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-4/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-4/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -248,25 +236,22 @@ Default.args = {
 				id: 'image-id-5',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-5/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-5/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-5/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-5/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-5/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-5/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -287,25 +272,22 @@ Default.args = {
 				id: 'image-id-6',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-6/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-6/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-6/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-6/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-6/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-6/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -326,25 +308,22 @@ Default.args = {
 				id: 'image-id-7',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-7/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-7/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-7/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-7/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-7/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-7/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -365,25 +344,22 @@ Default.args = {
 				id: 'image-id-8',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-8/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-8/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-8/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-8/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-8/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-8/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -404,25 +380,22 @@ Default.args = {
 				id: 'image-id-9',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-9/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-9/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-9/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-9/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-9/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-9/328/224',
 					width: 328,
 					height: 224,
 				},
@@ -443,25 +416,22 @@ Default.args = {
 				id: 'image-id-10',
 				sources: [
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-10/225/150',
+						url: 'https://picsum.photos/seed/search-result-slide-10/225/150',
 						width: 225,
 						height: 150,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '680px',
 					},
 					{
-						imageUrl:
-							'https://picsum.photos/seed/search-result-slide-10/600/410',
+						url: 'https://picsum.photos/seed/search-result-slide-10/600/410',
 						width: 600,
 						height: 410,
-						imageFormat: 'jpg',
+						type: 'jpg',
 						minScreenWidth: '375px',
 					},
 				],
 				defaultSource: {
-					imageUrl:
-						'https://picsum.photos/seed/search-result-slide-10/328/224',
+					url: 'https://picsum.photos/seed/search-result-slide-10/328/224',
 					width: 328,
 					height: 224,
 				},

@@ -1,12 +1,12 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { useCallback } from 'react';
 import { faHeart as faHeartSolid } from '@fortawesome/pro-solid-svg-icons';
 import { faHeart as faHeartRegular } from '@fortawesome/pro-regular-svg-icons';
 import { useLocalStorage } from '../../hooks';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './FavoriteButton.module.css';
 import Icon from '../Icon';
+import styles from './FavoriteButton.module.css';
 
 export type FavoritesData = {
 	[type: string]: string[];
@@ -24,8 +24,7 @@ export type FavoriteButtonProps = {
 	 * Sets the visual style of the button. `'light'` will give the button a light background with a dark icon, `'dark'` a dark background with a light icon. Defaults to `'dark'`.
 	 */
 	variant?: 'light' | 'dark';
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLButtonElement>;
+} & SVComponentWithRef<'button'>;
 
 /**
  * The `FavoriteButton` component is a button that can be used to toggle a "favorited" state.
@@ -36,13 +35,13 @@ export type FavoriteButtonProps = {
  * with the exception of `aria-label` which is being set automatically,
  * but can be overridden if needed.
  */
-const FavoriteButton = forwardRef<
-	HTMLButtonElement,
-	FavoriteButtonProps
->(function FavoriteButton(
-	{ favoritesData, variant = 'dark', className = '', ...args },
+const FavoriteButton = ({
+	favoritesData,
+	variant = 'dark',
+	className = '',
 	ref,
-) {
+	...args
+}: FavoriteButtonProps) => {
 	const [localStorageValue, setLocalStorageValue] =
 		useLocalStorage<FavoritesData>({
 			key: 'tripbuilder_tripItems',
@@ -127,6 +126,6 @@ const FavoriteButton = forwardRef<
 			</button>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default FavoriteButton;

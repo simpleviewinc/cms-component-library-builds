@@ -5,6 +5,7 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import CoverBanner from './CoverBanner';
 import lodgingCollectionTestData from '../../utils/test-data/collections/LodgingCollectionTestData';
 import eventCollectionTestData from '../../utils/test-data/collections/EventCollectionTestData';
+import { transformCollectionsToBanner } from '../Banner/Banner.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,7 +13,9 @@ describe('Cover Banner', () => {
 	it('renders a banner with image, description and title', () => {
 		render(
 			<CoverBanner
-				data={lodgingCollectionTestData[0]}
+				{...transformCollectionsToBanner(
+					lodgingCollectionTestData[0],
+				)}
 				data-testid='banner'
 			/>,
 		);
@@ -47,7 +50,9 @@ describe('Cover Banner', () => {
 
 		render(
 			<CoverBanner
-				data={lodgingCollectionTestData[0]}
+				{...transformCollectionsToBanner(
+					lodgingCollectionTestData[0],
+				)}
 				buttonText={label}
 			/>,
 		);
@@ -61,7 +66,9 @@ describe('Cover Banner', () => {
 	it('renders a date', () => {
 		render(
 			<CoverBanner
-				data={eventCollectionTestData[0]}
+				{...transformCollectionsToBanner(
+					eventCollectionTestData[0],
+				)}
 				data-testid='banner'
 			/>,
 		);
@@ -74,7 +81,9 @@ describe('Cover Banner', () => {
 		const label = 'CTA Button Label';
 		const { container } = render(
 			<CoverBanner
-				data={eventCollectionTestData[0]}
+				{...transformCollectionsToBanner(
+					eventCollectionTestData[0],
+				)}
 				buttonText={label}
 			/>,
 		);

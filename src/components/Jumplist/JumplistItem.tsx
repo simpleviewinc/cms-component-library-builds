@@ -1,13 +1,13 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import {
 	HeadingType,
-	SVComponentWithChildren,
+	SVComponentWithChildrenAndRef,
 } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { Text, TextProps } from '../Text';
-import styles from './JumplistItem.module.css';
 import { slugify } from '../../lib/urlLib';
+import styles from './JumplistItem.module.css';
 
 export type JumplistItemProps = {
 	/**
@@ -30,54 +30,49 @@ export type JumplistItemProps = {
 	 * Text font weight for title
 	 */
 	titleWeight?: TextProps['weight'];
-} & SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithChildrenAndRef;
 
 /**
  * Items for use with Jumplist
  */
-const JumplistItem = forwardRef<HTMLDivElement, JumplistItemProps>(
-	function JumplistItem(
-		{
-			title,
-			titleVariant = 'displayXs',
-			titleWeight = 'semibold',
-			hideTitle,
-			heading = 3,
-			children,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['jumplist-item', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const JumplistItem = ({
+	title,
+	titleVariant = 'displayXs',
+	titleWeight = 'semibold',
+	hideTitle,
+	heading = 3,
+	children,
+	className = '',
+	ref,
+	...otherProps
+}: JumplistItemProps) => {
+	const classes = getClasses({
+		classes: ['jumplist-item', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='JumplistItem'>
-				<div
-					id={slugify(title)}
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					{!hideTitle && (
-						<Text
-							as={`h${heading}`}
-							variant={titleVariant}
-							weight={titleWeight}
-							className={`heading ${styles.heading}`}
-						>
-							{title}
-						</Text>
-					)}
-					{children}
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+	return (
+		<ErrorBoundary name='JumplistItem'>
+			<div
+				id={slugify(title)}
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{!hideTitle && (
+					<Text
+						as={`h${heading}`}
+						variant={titleVariant}
+						weight={titleWeight}
+						className={`heading ${styles.heading}`}
+					>
+						{title}
+					</Text>
+				)}
+				{children}
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default JumplistItem;

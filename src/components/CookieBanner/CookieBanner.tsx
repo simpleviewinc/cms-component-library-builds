@@ -1,13 +1,13 @@
-import React, { forwardRef, useRef, useState } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link, { LinkAsset } from '../Link';
 import Button from '../Button';
 import Icon, { type IconProps } from '../Icon';
 import { Text } from '../Text';
-import { useCookies } from '../../hooks';
+import { useCookies, useIsClient } from '../../hooks';
 import styles from './CookieBanner.module.css';
 
 export type CookieBannerProps = {
@@ -31,8 +31,7 @@ export type CookieBannerProps = {
 	 * Icon override for the button that closes the banner
 	 */
 	closeIcon?: IconProps;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDialogElement>;
+} & SVComponentWithChildrenAndRef<'dialog'>;
 
 /**
  * A Banner displaying specific info regarding cookies and accepting their use.
@@ -52,80 +51,114 @@ export type CookieBannerProps = {
  * - `--cookie-banner-link-display-override`: Adjusts the position of the link in the banner content.
  */
 
-const CookieBanner = forwardRef<HTMLDialogElement, CookieBannerProps>(
-	function CookieBanner(
-		{
-			description,
-			link,
-			linkText,
-			buttonText = 'Accept',
-			closeIcon = {
-				iconSize: 'lg',
-				def: faXmark,
-			},
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const { getCookie, setCookie } = useCookies();
-		const cookieName = 'cookie-banner-seen';
-		const hasSeenCookieBanner = getCookie(cookieName);
-		const dialogRef = useRef<HTMLDialogElement>(null);
-		const instanceRef = (ref ||
-			dialogRef) as React.RefObject<HTMLDialogElement>;
+const CookieBanner = ({
+	description,
+	link,
+	linkText,
+	buttonText = 'Accept',
+	closeIcon = {
+		iconSize: 'lg',
+		def: faXmark,
+	},
+	children,
+	className = '',
+	ref,
+	...otherProps
+}: CookieBannerProps) => {
+	const { getCookie, setCookie } = useCookies();
+	const isClient = useIsClient();
+	const cookieName = 'cookie-banner-seen';
+	const dialogRef = useRef<HTMLDialogElement>(null);
+	const instanceRef = (ref ||
+		dialogRef) as React.RefObject<HTMLDialogElement>;
 
-		const [isOpen, setIsOpen] = useState(!hasSeenCookieBanner);
+	const [isOpen, setIsOpen] = useState(false);
+	const [hasCheckedCookie, setHasCheckedCookie] = useState(false);
 
-		// if the banner is seen, no need to load anything else.
-		if (hasSeenCookieBanner) {
-			return <div />;
+	// Check for cookie only after client-side hydration
+	useEffect(() => {
+		if (isClient) {
+			const hasSeenCookieBanner = getCookie(cookieName);
+			setIsOpen(!hasSeenCookieBanner);
+			setHasCheckedCookie(true);
 		}
+	}, [isClient, getCookie]);
 
-		const classes = getClasses({
-			classes: [
-				'cookie-banner',
-				isOpen ? 'open' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		const closeAndAcceptCookieBanner = () => {
-			setCookie({
-				name: cookieName,
-				value: 'true',
-				path: '/',
-				'max-age': 1438560 * 60, // 999 days
-			});
-			setIsOpen(false);
-		};
-
+	// During SSR and before cookie check, render hidden placeholder
+	if (!hasCheckedCookie) {
 		return (
 			<ErrorBoundary name='Cookie Banner'>
-				{isOpen && (
-					<dialog
-						ref={instanceRef}
-						className={classes}
-						{...otherProps}
-					>
-						<div className={styles.inner}>
-							<form method='dialog'>
-								<button
-									className={
-										styles[
-											'cookie-banner-exit-button'
-										]
-									}
-									aria-label='Accept cookies use'
-									onClick={closeAndAcceptCookieBanner}
-									aria-hidden={!isOpen}
-									disabled={!isOpen}
-								>
-									<Icon {...closeIcon} />
-								</button>
-							</form>
-							<div className={styles['inner-content']}>
+				<dialog
+					ref={instanceRef}
+					style={{ display: 'none' }}
+					aria-hidden='true'
+				/>
+			</ErrorBoundary>
+		);
+	}
+
+	// if the banner is seen, no need to load anything else.
+	if (!isOpen) {
+		return null;
+	}
+
+	const classes = getClasses({
+		classes: [
+			'cookie-banner',
+			isOpen ? 'open' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	let child = children;
+	if (children && typeof children === 'string') {
+		child = (
+			<span
+				className={styles['child-content']}
+				data-inner-html
+				// eslint-disable-next-line react/no-danger
+				dangerouslySetInnerHTML={{
+					__html: children,
+				}}
+			/>
+		);
+	}
+
+	const closeAndAcceptCookieBanner = () => {
+		setCookie({
+			name: cookieName,
+			value: 'true',
+			path: '/',
+			'max-age': 1438560 * 60, // 999 days
+		});
+		setIsOpen(false);
+	};
+
+	return (
+		<ErrorBoundary name='Cookie Banner'>
+			{isOpen && (
+				<dialog
+					ref={instanceRef}
+					className={classes}
+					{...otherProps}
+				>
+					<div className={styles.inner}>
+						<form method='dialog'>
+							<button
+								className={
+									styles['cookie-banner-exit-button']
+								}
+								aria-label='Accept cookies use'
+								onClick={closeAndAcceptCookieBanner}
+								aria-hidden={!isOpen}
+								disabled={!isOpen}
+							>
+								<Icon {...closeIcon} />
+							</button>
+						</form>
+						<div className={styles['inner-content']}>
+							{child || (
 								<div className={styles.content}>
 									<Text
 										className={styles.description}
@@ -143,25 +176,25 @@ const CookieBanner = forwardRef<HTMLDialogElement, CookieBannerProps>(
 										)}
 									</Text>
 								</div>
-								<Button
-									className={
-										styles[
-											'cookie-banner-accept-button'
-										]
-									}
-									aria-label='Accept cookies use'
-									variant='secondaryGray'
-									onClick={closeAndAcceptCookieBanner}
-								>
-									{buttonText || 'Accept'}
-								</Button>
-							</div>
+							)}
+							<Button
+								className={
+									styles[
+										'cookie-banner-accept-button'
+									]
+								}
+								aria-label='Accept cookies use'
+								variant='secondaryGray'
+								onClick={closeAndAcceptCookieBanner}
+							>
+								{buttonText || 'Accept'}
+							</Button>
 						</div>
-					</dialog>
-				)}
-			</ErrorBoundary>
-		);
-	},
-);
+					</div>
+				</dialog>
+			)}
+		</ErrorBoundary>
+	);
+};
 
 export default CookieBanner;

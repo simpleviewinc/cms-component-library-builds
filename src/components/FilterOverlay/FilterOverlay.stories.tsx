@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import { faCheck } from '@fortawesome/pro-solid-svg-icons';
 import FilterOverlay from './FilterOverlay';
 import InputToggle from '../InputToggle';

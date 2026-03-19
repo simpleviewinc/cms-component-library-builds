@@ -1,45 +1,69 @@
 :where(.postcard-trail .text-content) {
-	display: flex;
-	flex-direction: column;
-	gap: var(--space-05);
+	--postcard-trail-text-content-display-override: flex;
+	--postcard-trail-text-content-flex-direction-override: column;
+	--postcard-trail-text-content-gap-override: var(--space-05);
+	display: var(--postcard-trail-text-content-display-override);
+	flex-direction: var(
+		--postcard-trail-text-content-flex-direction-override
+	);
+	gap: var(--postcard-trail-text-content-gap-override);
 }
 
 :where(.postcard-trail .region),
 :where(.postcard-trail .distance) {
-	color: var(--gray-600);
+	--postcard-trail-text-color-override: var(--gray-600);
+	color: var(--postcard-trail-text-color-override);
 }
 
 :where(.postcard-trail .difficulty) {
-	display: none;
+	--postcard-trail-difficulty-display-override: none;
+	display: var(--postcard-trail-difficulty-display-override);
 }
 
 :where(.postcard-trail .distance) {
-	display: flex;
-	align-items: center;
-	gap: 6px;
+	--postcard-trail-distance-display-override: flex;
+	--postcard-trail-distance-align-items-override: center;
+	--postcard-trail-distance-gap-override: 6px;
+	display: var(--postcard-trail-distance-display-override);
+	align-items: var(--postcard-trail-distance-align-items-override);
+	gap: var(--postcard-trail-distance-gap-override);
 }
 
 @container (min-width: 35em) {
 	:where(.postcard-trail .region),
 	:where(.postcard-trail .distance) {
-		color: var(--gray-600);
+		--postcard-trail-text-color-override: var(--gray-600);
+		color: var(--postcard-trail-text-color-override);
 	}
 
 	:where(.postcard-trail .difficulty) {
-		display: block;
+		--postcard-trail-difficulty-display-override: block;
+		display: var(--postcard-trail-difficulty-display-override);
 	}
 }
 
 @container (min-width: 56.25em) {
 	:where(.postcard-trail .text-content) {
-		gap: var(--space-1);
+		--postcard-trail-text-content-gap-override: var(--space-1);
+		gap: var(--postcard-trail-text-content-gap-override);
 	}
 
 	:where(.postcard-trail .region),
 	:where(.postcard-trail .distance) {
-		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-text-md);
-		line-height: var(--font-lineheight-text-md);
+		--postcard-trail-text-font-size-override: var(
+			--font-size-text-md
+		);
+		--postcard-trail-text-letter-spacing-override: var(
+			--font-letterspacing-text-md
+		);
+		--postcard-trail-text-line-height-override: var(
+			--font-lineheight-text-md
+		);
+		font-size: var(--postcard-trail-text-font-size-override);
+		letter-spacing: var(
+			--postcard-trail-text-letter-spacing-override
+		);
+		line-height: var(--postcard-trail-text-line-height-override);
 	}
 
 	:where(.postcard-trail .distance :global(.icon)) {

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import useTruncateText, {
 	TruncateTextArgs,
 	Breakpoint,
@@ -41,7 +41,7 @@ const Demo = ({
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Truncate Text',
 	component: Demo,
 	argTypes: {
@@ -82,9 +82,7 @@ const meta: Meta = {
 	parameters: {
 		controls: { expanded: true },
 	},
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 export const Default = Template.bind({});

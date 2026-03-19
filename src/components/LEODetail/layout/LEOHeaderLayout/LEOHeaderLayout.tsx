@@ -1,53 +1,44 @@
-import React, { useState, useEffect, forwardRef } from 'react';
+import React, { useState } from 'react';
 import { faImages } from '@fortawesome/sharp-regular-svg-icons';
 import ErrorBoundary from '../../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../../types/shared';
+import {
+	ImageType,
+	SVSharedCollectionTypeBase,
+	SVComponentWithChildrenAndRef,
+} from '../../../../types/shared';
 import { getClasses } from '../../../../lib/componentLib';
-import LightboxMedia, {
-	LightboxMediaProps,
-} from '../../../LightboxMedia/LightboxMedia';
+import LightboxMedia from '../../../LightboxMedia/LightboxMedia';
 import LightboxButton from '../../../LightboxButton';
-import Image, { ImageType } from '../../../Image';
-import FavoriteButton, {
-	FavoriteButtonProps,
-} from '../../../FavoriteButton';
+import Image from '../../../Image';
+import FavoriteButton from '../../../FavoriteButton';
 import ShareButton, { ShareButtonProps } from '../../../ShareButton';
 import ExpandButton from '../../../ExpandButton';
-import {
-	GenerateSourcesProps,
-	useCloudinaryAsset,
-} from '../../../../hooks';
 import { Text } from '../../../Text';
-import { LightboxSliderProps } from '../../../LightboxSlider';
 import styles from './LEOHeaderLayout.module.css';
 
-export type LEOHeaderLayoutProps = {
+export type LEOHeaderLayoutProps = Pick<
+	SVSharedCollectionTypeBase,
+	'id' | 'favoritesKey' | 'title'
+> & {
 	/**
-	 * Sets the image that displays.
+	 * Sets the image that displays in the header.
+	 * If no asset is provided, the main image will be taken
+	 * from sliderMedia if possible.
 	 */
-	// asset: MediaType;
-	asset: ImageType;
+	asset?: ImageType;
 	/**
-	 * Sets the format of the asset.
+	 * The aspect ratio of the main image
 	 */
-	assetFormat?: {
-		loading?: 'lazy' | 'eager';
-		dimensions?: 'auto' | 'unset';
-	} & Omit<GenerateSourcesProps, 'asset'>;
+	aspectRatio?: number;
 	/**
 	 * Array of images or videos that will display in a Lightbox.
 	 */
-	sliderMedia?: LightboxMediaProps['media'];
+	media?: ImageType[];
 	/**
-	 * Sets the title.
+	 * Props to pass down to the share button
 	 */
-	title: string;
-	/**
-	 * Sets favorite button information.
-	 */
-	favoritesData?: FavoriteButtonProps['favoritesData'];
-} & SVComponentWithChildren &
-	ShareButtonProps &
+	shareButtonProps?: Partial<ShareButtonProps>;
+} & SVComponentWithChildrenAndRef &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -64,89 +55,28 @@ export type LEOHeaderLayoutProps = {
  * - `--leo-header-title-font-weight-override` overrides the title font weight.
  */
 
-const LEOHeaderLayout = forwardRef<
-	HTMLDivElement,
-	LEOHeaderLayoutProps
->(function LEOHeaderLayout(
-	{
-		sliderMedia,
-		favoritesData,
-		asset,
-		assetFormat,
-		title,
-		popoverArgs,
-		buttonIcon,
-		buttonText,
-		style,
-		children,
-		className = '',
-		...otherProps
-	},
+const emptyMedia: ImageType[] = [];
+
+const LEOHeaderLayout = ({
+	media = emptyMedia,
+	id,
+	favoritesKey,
+	asset,
+	aspectRatio,
+	title,
+	shareButtonProps,
+	style,
+	children,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: LEOHeaderLayoutProps) => {
 	const classes = getClasses({
 		classes: ['leo-header-layout', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 	const [isOpen, setIsOpen] = useState<boolean | boolean[]>(false);
-	const [mainAsset, setMainAsset] = useState<ImageType>();
-	const [slideCount, setSlideCount] = useState<number | null>(null);
-
-	useEffect(() => {
-		if ((sliderMedia as LightboxSliderProps)?.items.length) {
-			setSlideCount(
-				(sliderMedia as LightboxSliderProps).items.length,
-			);
-			if (!asset) {
-				const sliderFirstAsset = (
-					sliderMedia as LightboxSliderProps
-				)?.items.find((item) => item.type === 'image');
-				if (sliderFirstAsset) {
-					const defaultAsset = {
-						id: sliderFirstAsset._id,
-						defaultSource: {
-							imageUrl:
-								sliderFirstAsset.defaultImage ||
-								sliderFirstAsset.source,
-						},
-						caption: sliderFirstAsset.caption,
-						credit: sliderFirstAsset.credit,
-					};
-					setMainAsset(defaultAsset);
-				}
-			}
-		}
-	}, [asset, sliderMedia]);
-
-	const { generateSources } = useCloudinaryAsset();
-	useEffect(() => {
-		if (assetFormat !== undefined && asset) {
-			const assetSrc = asset.defaultSource.imageUrl;
-			const { defaultSource, sources } = generateSources({
-				asset: assetSrc || '',
-				...assetFormat,
-			});
-
-			const formattedAssets = {
-				sources,
-				defaultSource,
-				altText: asset.altText,
-				loading: assetFormat.loading
-					? assetFormat.loading
-					: 'eager',
-				dimensions: assetFormat.dimensions
-					? assetFormat.dimensions
-					: 'auto',
-				id: `${
-					asset.id ||
-					asset.defaultSource.imageUrl ||
-					new Date()
-				}`,
-			};
-
-			setMainAsset(formattedAssets);
-		}
-	}, [assetFormat, asset, generateSources]);
+	const mainAsset = asset || media[0];
 
 	return (
 		<ErrorBoundary name='LEO Header Layout'>
@@ -155,7 +85,7 @@ const LEOHeaderLayout = forwardRef<
 				className={classes}
 				style={
 					{
-						'--leo-header-asset-aspect-ratio': `${assetFormat?.defaultSize.aspect}`,
+						'--leo-header-asset-aspect-ratio': `${aspectRatio}`,
 						...style,
 					} as React.CSSProperties
 				}
@@ -163,26 +93,26 @@ const LEOHeaderLayout = forwardRef<
 			>
 				<div className={styles['header-wrapper']}>
 					<div className={styles['cta-wrapper']}>
-						{favoritesData && (
+						{id && favoritesKey && (
 							<FavoriteButton
-								favoritesData={favoritesData}
+								favoritesData={{
+									id,
+									type: favoritesKey,
+								}}
 							/>
 						)}
 						<ShareButton
 							colorVariant='dark'
-							popoverArgs={
-								popoverArgs || {
-									placement: {
-										anchor: 'relative',
-										position: 'bottom',
-										alignment: 'end',
-										gap: 5,
-									},
-									dismiss: 'auto',
-								}
-							}
-							buttonIcon={buttonIcon}
-							buttonText={buttonText}
+							popoverArgs={{
+								placement: {
+									anchor: 'relative',
+									position: 'bottom',
+									alignment: 'end',
+									gap: 5,
+								},
+								dismiss: 'auto',
+							}}
+							{...shareButtonProps}
 						/>
 					</div>
 					<div className={styles['content-wrapper']}>
@@ -209,7 +139,7 @@ const LEOHeaderLayout = forwardRef<
 								/>
 							)}
 						</div>
-						{sliderMedia && slideCount && (
+						{media.length > 0 && (
 							<>
 								<LightboxButton
 									className={
@@ -221,17 +151,36 @@ const LEOHeaderLayout = forwardRef<
 										<ExpandButton icon={faImages} />
 									}
 								>
-									{`(${slideCount})`}
+									{`(${media.length})`}
 								</LightboxButton>
 								<LightboxMedia
 									isOpen={isOpen}
 									setIsOpen={setIsOpen}
 									type={
-										slideCount === 1
+										media.length === 1
 											? 'image'
 											: 'slider'
 									}
-									media={sliderMedia}
+									media={{
+										showDots: false,
+										isOpen: true,
+										items: media.map(
+											({
+												id: _id,
+												defaultSource,
+												caption,
+												credit,
+											}) => ({
+												_id,
+												source: defaultSource?.url,
+												type: 'image',
+												defaultImage:
+													defaultSource?.url,
+												caption,
+												credit,
+											}),
+										),
+									}}
 								/>
 							</>
 						)}
@@ -240,6 +189,6 @@ const LEOHeaderLayout = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default LEOHeaderLayout;

@@ -11,7 +11,7 @@ expect.extend(toHaveNoViolations);
 
 const data: DataType[] = [
 	testData.slide,
-	{ hasTripBuilder: true, ...testData.accommodation },
+	{ hasTripBuilder: true, ...testData.lodging },
 	{ hasTripBuilder: true, ...testData.restaurant },
 	{ hasTripBuilder: true, ...testData.offer },
 	{ hasTripBuilder: true, ...testData.attraction },
@@ -59,7 +59,6 @@ describe('Carousel', () => {
 		render(
 			<Carousel
 				dataArray={data}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				carouselTitle={title}
 				carouselLink={link}
@@ -80,7 +79,6 @@ describe('Carousel', () => {
 		render(
 			<Carousel
 				dataArray={data}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				carouselTitle='Carousel Title'
 				carouselButtonName='Carousel Button Name'
@@ -107,7 +105,6 @@ describe('Carousel', () => {
 		render(
 			<Carousel
 				dataArray={data}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				carouselTitle='Carousel Title'
 				carouselLink={link}
@@ -128,7 +125,6 @@ describe('Carousel', () => {
 		const { container } = render(
 			<Carousel
 				dataArray={data}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				carouselTitle='Card'
 				carouselLink={link}

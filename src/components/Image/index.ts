@@ -1,4 +1,4 @@
 import Image from './Image';
 
-export type { ImageProps, ImageType } from './Image';
+export type { ImageProps } from './Image';
 export default Image;

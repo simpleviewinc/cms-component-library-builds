@@ -21,6 +21,7 @@
 
 :where(.image.loaded) {
 	animation: none;
+	background-image: unset;
 }
 
 @keyframes img-loading {

@@ -1,14 +1,14 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import Icon, { IconProps } from '../Icon';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Button.module.css';
 import {
 	LinkButtonStyleVariants,
 	LinkButtonSizes,
 } from '../../types/link-button';
 import ErrorBoundary from '../ErrorBoundary';
 import { IconSizeOption } from '../Icon/Icon';
+import styles from './Button.module.css';
 
 // TODO: Add support for tracking events
 
@@ -24,7 +24,7 @@ const buttonIconSizeMap: ButtonIconSizeMap = {
 	xxlarge: 'lg',
 };
 
-export type ButtonProps = {
+export type ButtonProps<C extends React.ElementType = 'button'> = {
 	/**
 	 * Sets the visual size of the button.
 	 */
@@ -50,13 +50,15 @@ export type ButtonProps = {
 	/**
 	 * Sets the `popovertarget` attribute for the button
 	 */
-	popovertarget?: string;
+	popoverTarget?: string;
 	/**
 	 * Sets the html tag to be used for the root.
 	 */
-	as?: React.ElementType;
-} & SVComponentWithChildren &
-	React.ButtonHTMLAttributes<HTMLButtonElement>;
+	as?: C;
+} & Omit<
+	SVComponentWithChildrenAndRef<C>,
+	'as' | 'size' | 'label' | 'popoverTarget'
+>;
 
 /**
  * The button component is used to trigger an action or event where the primary intention is not navigation.
@@ -71,93 +73,84 @@ export type ButtonProps = {
  *
  * See the `Custom Button` story for the full list of CSS variables.
  */
-const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-	function Button(
-		{
-			children,
-			className = '',
-			size = 'medium',
-			variant = 'primary',
-			label,
-			as: Component = 'button',
-			startIcon,
-			endIcon,
-			...props
-		},
-		ref,
-	) {
-		const variantClass =
-			variant === 'custom'
-				? 'custom'
-				: LinkButtonStyleVariants[variant];
-		let linkColor = '';
-		if (variant === 'linkGray') {
-			linkColor = 'gray';
-		}
-		if (variant === 'linkWhite') {
-			linkColor = 'white';
-		}
+const Button = <C extends React.ElementType = 'button'>({
+	children,
+	className = '',
+	size = 'medium',
+	variant = 'primary',
+	label,
+	as,
+	startIcon,
+	endIcon,
+	ref,
+	...props
+}: ButtonProps<C>) => {
+	const Component = as || 'button';
+	const variantClass =
+		variant === 'custom'
+			? 'custom'
+			: LinkButtonStyleVariants[variant];
+	let linkColor = '';
+	if (variant === 'linkGray') {
+		linkColor = 'gray';
+	}
+	if (variant === 'linkWhite') {
+		linkColor = 'white';
+	}
 
-		const isIconOnlyButton =
-			children === undefined ? 'icon-btn' : '';
-		const sizeClass = LinkButtonSizes[size];
-		const classes = getClasses({
-			classes: [
-				'btn',
-				variantClass,
-				linkColor,
-				isIconOnlyButton,
-				sizeClass,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const startIconSize: IconSizeOption = (() => {
-			if (startIcon?.iconSize) return startIcon.iconSize;
-			return buttonIconSizeMap?.[size] || 'md';
-		})();
-		const endIconSize: IconSizeOption = (() => {
-			if (endIcon?.iconSize) return endIcon.iconSize;
-			return buttonIconSizeMap?.[size] || 'md';
-		})();
+	const isIconOnlyButton = children === undefined ? 'icon-btn' : '';
+	const sizeClass = LinkButtonSizes[size];
+	const classes = getClasses({
+		classes: [
+			'btn',
+			variantClass,
+			linkColor,
+			isIconOnlyButton,
+			sizeClass,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const startIconSize: IconSizeOption = (() => {
+		if (startIcon?.iconSize) return startIcon.iconSize;
+		return buttonIconSizeMap?.[size] || 'md';
+	})();
+	const endIconSize: IconSizeOption = (() => {
+		if (endIcon?.iconSize) return endIcon.iconSize;
+		return buttonIconSizeMap?.[size] || 'md';
+	})();
 
-		return (
-			<ErrorBoundary name='Button'>
-				<Component
-					ref={ref}
-					className={classes}
-					aria-label={label && label}
-					{...props}
-				>
-					{startIcon && (
-						<Icon
-							{...startIcon}
-							className={`${styles.icon} ${styles['start-icon']}`}
-							widthType={
-								children !== undefined
-									? 'inherit'
-									: 'fixed'
-							}
-							iconSize={startIconSize}
-						/>
-					)}
-					{children && <span>{children}</span>}
-					{endIcon && (
-						<Icon
-							{...endIcon}
-							className={`${styles.icon} ${styles['end-icon']}`}
-							widthType={
-								children !== undefined
-									? 'inherit'
-									: 'fixed'
-							}
-							iconSize={endIconSize}
-						/>
-					)}
-				</Component>
-			</ErrorBoundary>
-		);
-	},
-);
-
+	return (
+		<ErrorBoundary name='Button'>
+			<Component
+				ref={ref}
+				className={classes}
+				aria-label={label && label}
+				{...props}
+			>
+				{startIcon && (
+					<Icon
+						{...startIcon}
+						className={`${styles.icon} ${styles['start-icon']}`}
+						widthType={
+							children !== undefined ? 'inherit' : 'fixed'
+						}
+						iconSize={startIconSize}
+					/>
+				)}
+				{children && <span>{children}</span>}
+				{endIcon && (
+					<Icon
+						{...endIcon}
+						className={`${styles.icon} ${styles['end-icon']}`}
+						widthType={
+							children !== undefined ? 'inherit' : 'fixed'
+						}
+						iconSize={endIconSize}
+					/>
+				)}
+			</Component>
+		</ErrorBoundary>
+	);
+};
 export default Button;

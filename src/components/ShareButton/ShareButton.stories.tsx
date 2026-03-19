@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faArrowUpFromBracket } from '@fortawesome/pro-solid-svg-icons';
 import ShareButton, { type ShareButtonProps } from './ShareButton';
 

@@ -1,9 +1,9 @@
 import React, { useRef } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import useBoundingClientRect from './useBoundingClientRect';
 
 const Demo = () => {
-	const ref = useRef<HTMLDivElement>(null);
+	const ref = useRef<HTMLDivElement | null>(null);
 	const rect = useBoundingClientRect(ref);
 	return (
 		<div>
@@ -20,12 +20,10 @@ const Demo = () => {
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Bounding Client Rect',
 	component: Demo,
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
 export const Default = Template.bind({});

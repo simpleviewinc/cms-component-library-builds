@@ -1,12 +1,11 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import { faLocationSmile } from '@fortawesome/pro-solid-svg-icons';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import Map, { MapProviders, type MapProps } from './Map';
 import RatePin from '../RatePin';
 import Icon from '../Icon';
+import { createPoiFromListing } from '../../stories/utils/createPoiFromListing';
 
 export default {
 	title: 'Widgets/Map',
@@ -79,8 +78,15 @@ export const GoogleMaps = Template.bind({});
 GoogleMaps.args = {
 	provider: MapProviders.google,
 	defaultSelectedPOI: listingData[0].recid,
-	pois: [{ poi: listingData[0] }, { poi: listingData[1] }],
-	listingsCategoryMap: listingsCategoryMapping,
+	pois: [
+		createPoiFromListing({
+			listing: listingData[0],
+			subtitle: ({ region }) => region,
+		}),
+		createPoiFromListing({
+			listing: listingData[1],
+		}),
+	],
 };
 GoogleMaps.parameters = {
 	layout: 'fullscreen',
@@ -102,22 +108,39 @@ GoogleMapsWithUniquePOIMarkers.args = {
 	provider: MapProviders.google,
 	defaultSelectedPOI: listingData[0].recid,
 	pois: [
-		{ poi: listingData[0], markerIcon: <RatePin rate={299} /> },
-		{ poi: listingData[1], markerIcon: <RatePin rate={99} /> },
-		{
-			poi: listingData[2],
-			markerIcon: (
+		createPoiFromListing({
+			listing: listingData[0],
+			icon: <RatePin rate={299} />,
+			subtitle: ({ region }) => region,
+		}),
+		createPoiFromListing({
+			listing: listingData[1],
+			icon: <RatePin rate={99} />,
+		}),
+		createPoiFromListing({
+			listing: listingData[2],
+			icon: (
 				<Icon
 					def={faLocationSmile}
 					iconSize='2xl'
 					style={{ color: 'orange' }}
 				/>
 			),
-		},
-		{ poi: listingData[3] },
-		{ poi: listingData[4], markerIcon: <RatePin rate={79} /> },
+			subtitle: ({ primary_category: primaryCategory }) =>
+				primaryCategory?.subcatname,
+		}),
+		createPoiFromListing({
+			listing: listingData[3],
+			subtitle: ({ primary_category: primaryCategory }) =>
+				primaryCategory?.subcatname,
+		}),
+		createPoiFromListing({
+			listing: listingData[4],
+			icon: <RatePin rate={79} />,
+			subtitle: ({ primary_category: primaryCategory }) =>
+				primaryCategory?.subcatname,
+		}),
 	],
-	listingsCategoryMap: listingsCategoryMapping,
 };
 GoogleMapsWithUniquePOIMarkers.parameters = {
 	layout: 'fullscreen',

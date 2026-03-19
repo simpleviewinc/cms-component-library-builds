@@ -1,6 +1,6 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
-import Marquee, { MarqueeProps } from './Marquee';
+import Marquee from './Marquee';
 
 export default {
 	title: 'Layouts/Modular/Marquee',
@@ -49,7 +49,7 @@ function handleMarqueeItems(num: number) {
 	return marqueeItemStyles;
 }
 
-const Template: StoryFn<typeof Marquee> = (args: MarqueeProps) => {
+const Template: StoryFn<typeof Marquee> = (args) => {
 	const { variant = defaultVariant } = args;
 	const slideCount = variant && slideCountMap[variant];
 	return (

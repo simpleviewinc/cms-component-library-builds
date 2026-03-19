@@ -1,8 +1,10 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import React from 'react';
 import DynamicMarquee, { DynamicMarqueeProps } from './DynamicMarquee';
 import * as testData from '../../utils/test-data';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
+import { createArgs as createPostcardArgs } from '../Postcard/Postcard.stories';
 
 export default {
 	title: 'Widgets/Dynamic Marquee',
@@ -38,16 +40,13 @@ Default.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		testData.slide,
-		testData.restaurant,
-		testData.attraction,
-		testData.offer,
-		testData.accommodation,
-		testData.blog,
-		testData.event,
+	featureSlide: createCoverArgs(testData.slide),
+	slides: [
+		createPostcardArgs(testData.restaurant),
+		createPostcardArgs(testData.attraction),
+		createPostcardArgs(testData.offer),
+		createPostcardArgs(testData.lodging),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Default.parameters = {
@@ -68,13 +67,12 @@ Lodging.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.accommodation, recid: 301 },
-		{ ...testData.accommodation, recid: 302 },
-		{ ...testData.accommodation, recid: 303 },
-		{ ...testData.accommodation, recid: 304 },
+	featureSlide: createCoverArgs({ ...testData.lodging, recid: 301 }),
+	slides: [
+		createPostcardArgs({ ...testData.lodging, recid: 302 }),
+		createPostcardArgs({ ...testData.lodging, recid: 303 }),
+		createPostcardArgs({ ...testData.lodging, recid: 304 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Lodging.parameters = {
@@ -95,13 +93,12 @@ Events.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.event, recid: 101 },
-		{ ...testData.event, recid: 102 },
-		{ ...testData.event, recid: 103 },
-		{ ...testData.event, recid: 104 },
+	featureSlide: createCoverArgs({ ...testData.event, recid: 101 }),
+	slides: [
+		createPostcardArgs({ ...testData.event, recid: 102 }),
+		createPostcardArgs({ ...testData.event, recid: 103 }),
+		createPostcardArgs({ ...testData.event, recid: 104 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Events.parameters = {
@@ -122,13 +119,12 @@ Blog.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.blog, recid: 201 },
-		{ ...testData.blog, recid: 202 },
-		{ ...testData.blog, recid: 203 },
-		{ ...testData.blog, recid: 204 },
+	featureSlide: createCoverArgs({ ...testData.blog, recid: 201 }),
+	slides: [
+		createPostcardArgs({ ...testData.blog, recid: 202 }),
+		createPostcardArgs({ ...testData.blog, recid: 203 }),
+		createPostcardArgs({ ...testData.blog, recid: 204 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Blog.parameters = {

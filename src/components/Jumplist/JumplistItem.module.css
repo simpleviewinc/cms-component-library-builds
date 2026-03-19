@@ -1,3 +1,6 @@
 :where(.jumplist-item .heading) {
-	margin-block-end: 0.25rem;
+	margin-block-end: var(
+		--jumplist-item-heading-margin-block-end-override,
+		0.25rem
+	);
 }

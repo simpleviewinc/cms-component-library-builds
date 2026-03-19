@@ -23,7 +23,7 @@ export type ErrorBoundaryProps = {
 
 type State = {
 	hasError: boolean;
-	errorBoundaryRefs?: React.RefObject<HTMLElement>[];
+	errorBoundaryRefs?: React.RefObject<HTMLElement | null>[];
 	displayName?: string;
 };
 
@@ -48,10 +48,6 @@ type State = {
  * from itself or its children instead.
  */
 class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
-	static defaultProps: Partial<ErrorBoundaryProps> = {
-		propagate: 'parent',
-	};
-
 	constructor(props: ErrorBoundaryProps) {
 		super(props);
 
@@ -96,7 +92,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 
 	eventHandler = (e: Event): void => {
 		const { hasError } = this.state;
-		const { propagate } = this.props;
+		const { propagate = 'parent' } = this.props;
 
 		if (hasError) {
 			return;
@@ -115,7 +111,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 
 	fireEvent = (): void => {
 		const { errorBoundaryRefs } = this.state;
-		const { name, propagate } = this.props;
+		const { name, propagate = 'parent' } = this.props;
 
 		if (propagate === 'self' || propagate === 'child') {
 			return;
@@ -178,23 +174,17 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 		return React.Children.map(
 			children,
 			(child: React.ReactNode) => {
-				if (React.isValidElement(child)) {
+				if (
+					React.isValidElement<{
+						ref?: React.RefObject<HTMLElement | null>;
+					}>(child)
+				) {
 					let newRef:
-						| React.RefObject<HTMLElement>
+						| React.RefObject<HTMLElement | null>
 						| undefined;
-					if (
-						typeof child === 'object' &&
-						(
-							child as {
-								ref?: React.RefObject<HTMLElement>;
-							}
-						)?.ref
-					) {
-						newRef = (
-							child as {
-								ref?: React.RefObject<HTMLElement>;
-							}
-						).ref;
+					const existingRef = child.props.ref;
+					if (existingRef) {
+						newRef = existingRef;
 					} else {
 						newRef = React.createRef<HTMLElement>();
 					}
@@ -203,7 +193,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, State> {
 					}
 					return React.cloneElement(child, {
 						ref: newRef,
-					} as React.Attributes);
+					});
 				}
 				return child;
 			},

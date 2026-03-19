@@ -1,9 +1,14 @@
 /* eslint-disable testing-library/no-node-access */
 import React, { useState } from 'react';
-import { render, screen, cleanup } from '@testing-library/react';
+import {
+	render,
+	screen,
+	cleanup,
+	waitFor,
+} from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
-import { faAbacus, faDinosaur } from '@fortawesome/pro-solid-svg-icons';
+import { faAbacus, faCat } from '@fortawesome/pro-solid-svg-icons';
 import {
 	navTree,
 	navTreeTheSecond,
@@ -12,7 +17,7 @@ import ComboNavigation from './ComboNavigation';
 import styles from './ComboNavigation.module.css';
 
 const Demo = () => {
-	const [navOpen, setNavOpen] = useState(false);
+	const [navOpen, setNavOpen] = useState(true);
 
 	return (
 		<div data-testid='combo-nav-demo'>
@@ -84,7 +89,7 @@ describe('ComboNavigation', () => {
 					},
 				]}
 				openIcon={{
-					def: faDinosaur,
+					def: faCat,
 				}}
 				closeIcon={{
 					def: faAbacus,
@@ -93,24 +98,20 @@ describe('ComboNavigation', () => {
 			/>,
 		);
 		const nav = screen.getByTestId('test-combo-nav');
-		const openIconIsDinosaur =
+		const openIconIsCat =
 			nav
 				.querySelector('.dropdown-toggle .open-icon svg')
-				?.getAttribute('data-icon') === 'dinosaur';
+				?.getAttribute('data-icon') === 'cat';
 		const closeIconIsAbacus =
 			nav
 				.querySelector('.dropdown-toggle .close-icon svg')
 				?.getAttribute('data-icon') === 'abacus';
 
-		expect(openIconIsDinosaur).toBeTruthy();
+		expect(openIconIsCat).toBeTruthy();
 		expect(closeIconIsAbacus).toBeTruthy();
 	});
 
-	// TODO Flaky test works when run in isolation but not when run as part of the entire suite.
-	// 		Weirdly, it reports the test below as failing when it's the
-	// 		dropdownMenu?.classList.contains('open') assertion that throws. Presumably a race
-	// 		condition due to the use of setTimeout.
-	it.skip('should close all dropdown menus when "navOpen" is set to false', async () => {
+	it('should close all dropdown menus when "navOpen" is set to false', async () => {
 		render(<Demo />);
 		const nav = screen.getByTestId('combo-nav-demo');
 		const closeNavButton = screen.getByTestId('close-nav-button');
@@ -118,29 +119,22 @@ describe('ComboNavigation', () => {
 		const dropdownToggle = nav.querySelector(
 			'.dropdown-toggle',
 		) as HTMLButtonElement;
-		const dropdownMenu = nav.querySelector(
-			`.dropdown-menu#${dropdownToggle.getAttribute(
-				'aria-controls',
-			)}`,
-		);
 
 		await user.click(dropdownToggle);
 
-		// I tried waitFor here but it wasn't working 😕
-		await setTimeout(() => {
-			expect(
-				dropdownMenu?.classList.contains('open'),
-			).toBeTruthy();
-		}, 500);
+		await waitFor(() => {
+			expect(dropdownToggle.getAttribute('aria-expanded')).toBe(
+				'true',
+			);
+		});
 
 		await user.click(closeNavButton);
 
-		// I tried waitFor here but it wasn't working 😕
-		await setTimeout(() => {
-			expect(
-				dropdownMenu?.classList.contains('open'),
-			).toBeFalsy();
-		}, 500);
+		await waitFor(() => {
+			expect(dropdownToggle.getAttribute('aria-expanded')).toBe(
+				'false',
+			);
+		});
 	});
 
 	it('should not have any testable a11y violations', async () => {

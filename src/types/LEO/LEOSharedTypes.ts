@@ -1,4 +1,4 @@
-export type UdfObjType = {
+export type LEOUdfObjType = {
 	name?: string;
 	fieldid?: number;
 	typeid?: number;
@@ -16,7 +16,7 @@ export type UdfObjType = {
 	listid?: number;
 };
 
-export type AmenityDataType = {
+export type LEOAmenityDataType = {
 	tabshortname: string;
 	amenitytabid: number;
 	value?: string;
@@ -38,31 +38,21 @@ export type AmenityDataType = {
 	digits?: number;
 };
 
-export type GeoJson = {
+export type LEOGeoJson = {
 	type?: string;
 	coordinates: number[];
 };
 
-export type BooleanBinaryType = boolean | 0 | 1;
+export type LEOBooleanBinaryType = boolean | 0 | 1;
 
-export type ListingCategoryMap = {
+export type LEOListingCategoryMap = {
 	lodging: number[];
 	restaurant: number[];
 	attraction: number[];
 	tour: number[];
 };
 
-export type LEOVariantTypes =
-	| 'attraction'
-	| 'lodging'
-	| 'restaurant'
-	| 'tour'
-	// | 'trail'
-	| 'event'
-	| 'offer'
-	| 'listing';
-
-export type MediaType = {
+export type LEOMediaType = {
 	mediathumbfile?: string;
 	mediaid?: number;
 	mediafile?: string;

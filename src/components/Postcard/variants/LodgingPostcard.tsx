@@ -1,26 +1,36 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from './LodgingPostcard.module.css';
 
-export type LodgingPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
+export interface LodgingPostcardProps
+	extends PostcardLayoutProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'rating' | 'category'
+		> {}
 
-const LodgingPostcard = forwardRef<
-	HTMLDivElement,
-	LodgingPostcardProps
->(function LodgingPostcard(
-	{ data, heading, className = '', ...otherProps },
+const LodgingPostcard = ({
+	heading,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	rating,
+	category,
 	ref,
-) {
+	...otherProps
+}: LodgingPostcardProps) => {
 	const classes = getClasses({
-		classes: ['postcard-lodging', ...className.trim().split(' ')],
+		classes: [
+			'lodging',
+			'postcard-lodging',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -28,39 +38,38 @@ const LodgingPostcard = forwardRef<
 		<PostcardLayout
 			ref={ref}
 			className={classes}
-			data={data}
-			slideType='lodging'
 			heading={heading}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
 			<div className={styles['text-content']}>
-				{!!data?.region?.title && (
+				{region && (
 					<Text
 						variant='textSm'
 						className={styles.region}
 					>
-						{data.region.title}
+						{region.title}
 					</Text>
 				)}
-				{!!data?.subcats?.[0]?.title && (
+				{category && (
 					<Text
 						variant='textSm'
 						className={styles.subcat}
 					>
-						{data.subcats[0].title}
+						{category.title}
 					</Text>
 				)}
-				{data?.rating?.rating !== undefined && (
+				{rating && (
 					<Rating
 						className={styles.rating}
-						rating={data.rating.rating}
-						tripAdvisorRatingImageUrl={data.rating.image}
-						ratingLink={data.rating.link}
+						rating={rating.rating}
+						tripAdvisorRatingImageUrl={rating.image}
+						ratingLink={rating.link}
 					/>
 				)}
 			</div>
 		</PostcardLayout>
 	);
-});
+};
 
 export default LodgingPostcard;

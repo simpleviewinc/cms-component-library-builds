@@ -2,34 +2,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { GenerateSourcesProps } from '../../../hooks';
 import offerData from '../../../utils/test-data/LEO/OfferTestData';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import LEOSlide from '../LEOSlide';
+import { createOfferArgs } from '../LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 const convertStringToDate = (dateString: string | undefined) => {
 	if (!dateString) return '';
@@ -45,9 +22,7 @@ describe('Offer LEO Slide', () => {
 	it('renders restaurant data', () => {
 		render(
 			<LEOSlide
-				data={offerData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createOfferArgs(offerData[0])}
 				data-testid='test-slide'
 			/>,
 		);
@@ -78,9 +53,7 @@ describe('Offer LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={offerData[0]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createOfferArgs(offerData[0])}
 				data-testid='test-slide'
 			/>,
 		);

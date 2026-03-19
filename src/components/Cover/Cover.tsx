@@ -1,7 +1,9 @@
-import React, { forwardRef } from 'react';
-import { SVComponent, HeadingType } from '../../types/shared';
+import React from 'react';
+import {
+	SVComponentWithRef,
+	DiscriminatedComponentUnion,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
 import LodgingCover from './variants/LodgingCover';
 import AttractionCover from './variants/AttractionCover';
 import BlogCover from './variants/BlogCover';
@@ -13,33 +15,34 @@ import RestaurantCover from './variants/RestaurantCover';
 import DefaultCover from './variants/DefaultCover';
 import TourCover from './variants/TourCover';
 import TrailCover from './variants/TrailCover';
-import { getVariantType } from '../../utils/utils';
-import styles from './Cover.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Cover.module.css';
+
+export const coverComponentMap = {
+	default: DefaultCover,
+	lodging: LodgingCover,
+	attraction: AttractionCover,
+	blog: BlogCover,
+	event: EventCover,
+	mediagallery: MediaGalleryCover,
+	navItem: NavItemCover,
+	offer: OfferCover,
+	restaurant: RestaurantCover,
+	tour: TourCover,
+	trail: TrailCover,
+} as const;
 
 export type CoverProps = {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
-	 */
-	data: DataTypes.DataType;
-	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	listingsCategoryMap: DataTypes.CategoryMap;
-	/**
-	 * Determines the heading tag in the Cover's content section.
-	 */
-	heading?: HeadingType;
-	/**
 	 * Option to display in the photo credit sticker. The photoCredit will not show if no string is passed. Photo credit is only visible in the Default variant.
 	 */
-	hidePhotoCredit?: boolean;
+	photoCredit?: boolean;
 	/**
 	 * Option to show or hide the camera icon when using the photoCredit. Photo credit is only visible in the Default variant.
 	 */
 	hidePhotoCreditIcon?: boolean;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'article'> &
+	DiscriminatedComponentUnion<typeof coverComponentMap>;
 
 /**
  * Cover displays data as an image with a text overlay and features a zoom effect when hovered.
@@ -57,108 +60,54 @@ export type CoverProps = {
  * - `--cover-transition-override` overrides the hover transition of the Cover image.
  */
 
-const Cover = forwardRef<HTMLElement, CoverProps>(function Cover(
-	{
-		data,
-		listingsCategoryMap,
-		heading = 2,
-		hidePhotoCredit = false,
-		hidePhotoCreditIcon = false,
-		className = '',
-		...otherProps
-	},
+const Cover = ({
+	heading = 2,
+	photoCredit = true,
+	hidePhotoCreditIcon = false,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: CoverProps) => {
+	const { type } = otherProps;
 	const classes = getClasses({
 		classes: ['cover', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const dataType = getVariantType({
-		type: data.type,
-		listingsCategoryMap,
-		primaryCategory: data.primary_cat,
-	});
 
 	const sharedProps = {
-		data,
 		heading,
 		className: classes,
 		ref,
 		...otherProps,
 	};
 
-	switch (dataType) {
-		case 'accommodation':
-			return (
-				<ErrorBoundary name='Accommodation Cover'>
-					<LodgingCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'restaurant':
-			return (
-				<ErrorBoundary name='Restaurant Cover'>
-					<RestaurantCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'attraction':
-			return (
-				<ErrorBoundary name='Attraction Cover'>
-					<AttractionCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'tour':
-			return (
-				<ErrorBoundary name='Tour Cover'>
-					<TourCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'trail':
-			return (
-				<ErrorBoundary name='Trail Cover'>
-					<TrailCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'event':
-			return (
-				<ErrorBoundary name='Event Cover'>
-					<EventCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'blog':
-			return (
-				<ErrorBoundary name='Blog Cover'>
-					<BlogCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'offer':
-			return (
-				<ErrorBoundary name='Offer Cover'>
-					<OfferCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'mediagallery':
-			return (
-				<ErrorBoundary name='Media Gallery Cover'>
-					<MediaGalleryCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		case 'navItem':
-			return (
-				<ErrorBoundary name='Nav Item Cover'>
-					<NavItemCover {...sharedProps} />
-				</ErrorBoundary>
-			);
-		default:
-			return (
-				<ErrorBoundary name='Slide Cover'>
-					<DefaultCover
-						photoCredit={hidePhotoCredit}
-						hidePhotoCreditIcon={hidePhotoCreditIcon}
-						{...sharedProps}
-					/>
-				</ErrorBoundary>
-			);
+	if (type && type in coverComponentMap && type !== 'default') {
+		const Component =
+			coverComponentMap[
+				type as Exclude<
+					keyof typeof coverComponentMap,
+					'default'
+				>
+			];
+
+		return (
+			<ErrorBoundary name={`Cover (${type})`}>
+				<Component {...sharedProps} />
+			</ErrorBoundary>
+		);
 	}
-});
+
+	return (
+		<ErrorBoundary name='Slide Cover'>
+			<DefaultCover
+				photoCredit={photoCredit}
+				hidePhotoCreditIcon={hidePhotoCreditIcon}
+				{...(sharedProps as React.ComponentProps<
+					typeof DefaultCover
+				>)}
+			/>
+		</ErrorBoundary>
+	);
+};
 
 export default Cover;

@@ -1,30 +1,33 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import { WrapLink } from '../../Link';
 import Icon from '../../Icon';
 import styles from '../LEODetail.module.css';
 
-export type TripAdvisorReviewsProps = {
-	/**
-	 * Data used to populate Sidebar TripAdvisor review
-	 */
-	tripAdvisor: ListingDetailType['tripAdvisor'];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+export type TripAdvisorReviewsProps = Exclude<
+	SVSharedCollectionTypeBase['tripAdvisor'],
+	undefined
+> &
+	SVComponentWithRef;
 
-const TripAdvisorReviews = forwardRef<
-	HTMLDivElement,
-	TripAdvisorReviewsProps
->(function TripAdvisorReviews(
-	{ tripAdvisor, className = '', ...otherProps },
+const TripAdvisorReviews = ({
+	rating,
+	rankText,
+	reviewCount,
+	reviewLink,
+	ratingImage,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: TripAdvisorReviewsProps) => {
 	const classes = getClasses({
 		classes: [
 			'tripadvisor-reviews',
@@ -35,35 +38,31 @@ const TripAdvisorReviews = forwardRef<
 
 	return (
 		<ErrorBoundary name='TripAdvisor Reviews'>
-			<div
-				ref={ref}
-				className={classes}
-				{...otherProps}
-			>
-				{tripAdvisor?.rating && (
+			{rating && (
+				<div
+					ref={ref}
+					className={classes}
+					{...otherProps}
+				>
 					<div className={styles.tripadvisor}>
-						{tripAdvisor?.rating && (
-							<Rating
-								rating={tripAdvisor?.rating}
-								tripAdvisorRatingImageUrl={
-									tripAdvisor.ratingImage
-								}
-								ratingLink={tripAdvisor.reviewLink}
-							/>
-						)}
-						{tripAdvisor?.rankText && (
+						<Rating
+							rating={rating}
+							tripAdvisorRatingImageUrl={ratingImage}
+							ratingLink={reviewLink}
+						/>
+						{rankText && (
 							<Text
 								variant='textSm'
 								weight='medium'
 							>
-								{tripAdvisor.rankText}
+								{rankText}
 							</Text>
 						)}
-						{tripAdvisor?.reviewLink && (
+						{reviewLink && reviewCount !== undefined && (
 							<WrapLink
 								className={styles['reviews-link']}
 								link={{
-									url: tripAdvisor.reviewLink,
+									url: reviewLink,
 								}}
 							>
 								<Text
@@ -71,7 +70,7 @@ const TripAdvisorReviews = forwardRef<
 									variant='textSm'
 									weight='medium'
 								>
-									{tripAdvisor.reviewCount} Reviews
+									{reviewCount} Reviews
 									<Icon
 										def={faChevronRight}
 										iconSize='sm'
@@ -80,10 +79,10 @@ const TripAdvisorReviews = forwardRef<
 							</WrapLink>
 						)}
 					</div>
-				)}
-			</div>
+				</div>
+			)}
 		</ErrorBoundary>
 	);
-});
+};
 
 export default TripAdvisorReviews;

@@ -1,105 +1,308 @@
 :where(.listing-img-cont) {
-	--listing-aspect-ratio: var(
-		--listing-aspect-ratio-override,
+	/* Define all overridable variables at root for easy access */
+	--listing-img-cont-aspect-ratio: var(
+		--listing-img-cont-aspect-ratio-override,
 		var(--aspect-ratio)
 	);
-	aspect-ratio: var(--listing-aspect-ratio);
-	display: grid;
-	grid-template-columns: 1fr;
-	grid-template-rows: 1fr;
-	position: relative;
-
-	--listing-media-width: 332px;
-	--listing-media-border-radius: 1rem;
-	width: var(--listing-media-width);
-	max-width: var(--listing-media-width);
-	border-radius: var(
-		--listing-media-border-radius-override,
-		var(--listing-media-border-radius, 1rem)
+	--listing-img-cont-display: var(
+		--listing-img-cont-display-override,
+		grid
 	);
+	--listing-img-cont-grid-template-columns: var(
+		--listing-img-cont-grid-template-columns-override,
+		1fr
+	);
+	--listing-img-cont-grid-template-rows: var(
+		--listing-img-cont-grid-template-rows-override,
+		1fr
+	);
+	--listing-img-cont-position: var(
+		--listing-img-cont-position-override,
+		relative
+	);
+	--listing-img-cont-media-width: var(
+		--listing-img-cont-media-width-override,
+		332px
+	);
+	--listing-img-cont-media-border-radius: var(
+		--listing-img-cont-media-border-radius-override,
+		1rem
+	);
+	--listing-img-cont-width: var(
+		--listing-img-cont-width-override,
+		var(--listing-img-cont-media-width)
+	);
+	--listing-img-cont-max-width: var(
+		--listing-img-cont-max-width-override,
+		var(--listing-img-cont-media-width)
+	);
+	--listing-img-cont-border-radius: var(
+		--listing-img-cont-border-radius-override,
+		var(--listing-img-cont-media-border-radius)
+	);
+	--listing-img-cont-slider-width: var(
+		--listing-img-cont-slider-width-override,
+		var(--listing-img-cont-media-width)
+	);
+	--listing-img-cont-slider-aspect-ratio: var(
+		--listing-img-cont-slider-aspect-ratio-override,
+		var(--listing-img-cont-aspect-ratio)
+	);
+	--listing-img-cont-slider-padding: var(
+		--listing-img-cont-slider-padding-override,
+		0
+	);
+	--listing-img-cont-swiper-width: var(
+		--listing-img-cont-swiper-width-override,
+		var(--listing-img-cont-media-width)
+	);
+	--listing-img-cont-slide-indicator-position: var(
+		--listing-img-cont-slide-indicator-position-override,
+		absolute
+	);
+	--listing-img-cont-carousel-arrows-position: var(
+		--listing-img-cont-carousel-arrows-position-override,
+		absolute
+	);
+	--listing-img-cont-carousel-arrows-opacity: var(
+		--listing-img-cont-carousel-arrows-opacity-override,
+		0
+	);
+	--listing-img-cont-carousel-arrows-height: var(
+		--listing-img-cont-carousel-arrows-height-override,
+		1px
+	);
+	--listing-img-cont-carousel-arrows-button-opacity: var(
+		--listing-img-cont-carousel-arrows-button-opacity-override,
+		0
+	);
+	--listing-img-cont-carousel-arrows-button-backdrop-filter: var(
+		--listing-img-cont-carousel-arrows-button-backdrop-filter-override,
+		var(--backdrop-blur-md)
+	);
+	--listing-img-cont-carousel-arrows-button-transition: var(
+		--listing-img-cont-carousel-arrows-button-transition-override,
+		opacity 200ms ease
+	);
+	--listing-img-cont-z-index: var(
+		--listing-img-cont-z-index-override,
+		var(--layer-4)
+	);
+	--listing-img-cont-slide-indicator-bottom: var(
+		--listing-img-cont-slide-indicator-bottom-override,
+		0px
+	);
+	--listing-img-cont-slide-indicator-padding-bottom: var(
+		--listing-img-cont-slide-indicator-padding-bottom-override,
+		var(--space-4)
+	);
+	--listing-img-cont-slide-indicator-pointer-events: var(
+		--listing-img-cont-slide-indicator-pointer-events-override,
+		none
+	);
+	--listing-img-cont-carousel-arrows-top: var(
+		--listing-img-cont-carousel-arrows-top-override,
+		50%
+	);
+	--listing-img-cont-carousel-arrows-transform: var(
+		--listing-img-cont-carousel-arrows-transform-override,
+		translateY(-50%)
+	);
+	--listing-img-cont-carousel-arrows-padding-inline: var(
+		--listing-img-cont-carousel-arrows-padding-inline-override,
+		var(--space-4)
+	);
+	--listing-img-cont-image-wraplink-display: var(
+		--listing-img-cont-image-wraplink-display-override,
+		block
+	);
+	--listing-img-cont-image-wraplink-z-index: var(
+		--listing-img-cont-image-wraplink-z-index-override,
+		var(--layer-2)
+	);
+	--listing-img-cont-image-wraplink-border-radius: var(
+		--listing-img-cont-image-wraplink-border-radius-override,
+		var(--listing-img-cont-media-border-radius)
+	);
+	--listing-img-cont-listing-image-position: var(
+		--listing-img-cont-listing-image-position-override,
+		relative
+	);
+	--listing-img-cont-listing-image-z-index: var(
+		--listing-img-cont-listing-image-z-index-override,
+		var(--layer-2)
+	);
+	--listing-img-cont-listing-image-width: var(
+		--listing-img-cont-listing-image-width-override,
+		100%
+	);
+	--listing-img-cont-listing-image-aspect-ratio: var(
+		--listing-img-cont-listing-image-aspect-ratio-override,
+		var(
+			--listing-aspect-ratio-override,
+			var(--listing-img-cont-aspect-ratio)
+		)
+	);
+	--listing-img-cont-link-button-pointer-events: var(
+		--listing-img-cont-link-button-pointer-events-override,
+		all
+	);
+	--listing-img-cont-listing-image-height: var(
+		--listing-img-cont-listing-image-height-override,
+		100%
+	);
+	--listing-img-cont-listing-image-object-fit: var(
+		--listing-img-cont-listing-image-object-fit-override,
+		cover
+	);
+	--listing-img-cont-listing-image-overflow: var(
+		--listing-img-cont-listing-image-overflow-override,
+		clip
+	);
+	--listing-img-cont-favorites-button-position: var(
+		--listing-img-cont-favorites-button-position-override,
+		absolute
+	);
+	--listing-img-cont-favorites-button-inset: var(
+		--listing-img-cont-favorites-button-inset-override,
+		var(--image-padding) var(--image-padding) auto auto
+	);
+	--listing-img-cont-favorites-button-z-index: var(
+		--listing-img-cont-favorites-button-z-index-override,
+		var(--layer-4)
+	);
+	--listing-img-cont-favorites-button-display: var(
+		--listing-img-cont-favorites-button-display-override,
+		flex
+	);
+	--listing-img-cont-favorites-button-align-items: var(
+		--listing-img-cont-favorites-button-align-items-override,
+		center
+	);
+	--listing-img-cont-favorites-button-justify-content: var(
+		--listing-img-cont-favorites-button-justify-content-override,
+		center
+	);
+	--listing-img-cont-hover-opacity-medium: var(
+		--listing-img-cont-hover-opacity-medium-override,
+		1
+	);
+	--listing-img-cont-hover-button-opacity-medium: var(
+		--listing-img-cont-hover-button-opacity-medium-override,
+		1
+	);
+
+	--listing-aspect-ratio: var(
+		--listing-aspect-ratio-override,
+		var(--listing-img-cont-aspect-ratio)
+	);
+	aspect-ratio: var(--listing-aspect-ratio);
+	display: var(--listing-img-cont-display);
+	grid-template-columns: var(
+		--listing-img-cont-grid-template-columns
+	);
+	grid-template-rows: var(--listing-img-cont-grid-template-rows);
+	position: var(--listing-img-cont-position);
+
+	--listing-media-width: var(--listing-img-cont-media-width);
+	--listing-media-border-radius: var(
+		--listing-img-cont-media-border-radius
+	);
+	width: var(--listing-img-cont-width);
+	max-width: var(--listing-img-cont-max-width);
+	border-radius: var(--listing-img-cont-border-radius);
 }
 
 :where(.listing-img-cont :global(.slider)) {
-	width: var(--listing-media-width);
-	aspect-ratio: var(--listing-aspect-ratio);
-	padding: 0;
+	width: var(--listing-img-cont-slider-width);
+	aspect-ratio: var(--listing-img-cont-slider-aspect-ratio);
+	padding: var(--listing-img-cont-slider-padding);
 }
 
 :where(.listing-img-cont :global(.swiper)) {
-	width: var(--listing-media-width);
+	width: var(--listing-img-cont-swiper-width);
 }
 
 :where(.listing-img-cont :global(.slide-indicator)) {
-	position: absolute;
+	position: var(--listing-img-cont-slide-indicator-position);
 }
 
 :where(.listing-img-cont :global(.carousel-arrows)) {
-	position: absolute;
-	opacity: 0;
-	height: 1px;
+	position: var(--listing-img-cont-carousel-arrows-position);
+	opacity: var(--listing-img-cont-carousel-arrows-opacity);
+	height: var(--listing-img-cont-carousel-arrows-height);
 }
 
 :where(.listing-img-cont :global(.carousel-arrows button)) {
-	opacity: 0;
-	backdrop-filter: var(--backdrop-blur-md);
-	transition: opacity 200ms ease;
+	opacity: var(--listing-img-cont-carousel-arrows-button-opacity);
+	backdrop-filter: var(
+		--listing-img-cont-carousel-arrows-button-backdrop-filter
+	);
+	transition: var(
+		--listing-img-cont-carousel-arrows-button-transition
+	);
 }
 
 :where(.listing-img-cont :global(.slide-indicator)),
 :where(.listing-img-cont :global(.carousel-arrows button)),
 :where(.listing-img-cont :global(.carousel-arrows)) {
-	z-index: var(--layer-4);
+	z-index: var(--listing-img-cont-z-index);
 }
 
 :where(.listing-img-cont :global(.slide-indicator)) {
-	bottom: 0px;
-	padding-bottom: var(--space-4);
-	pointer-events: none;
+	bottom: var(--listing-img-cont-slide-indicator-bottom);
+	padding-bottom: var(
+		--listing-img-cont-slide-indicator-padding-bottom
+	);
+	pointer-events: var(
+		--listing-img-cont-slide-indicator-pointer-events
+	);
 }
 
 :where(.listing-img-cont :global(.carousel-arrows)) {
-	top: 50%;
-	transform: translateY(-50%);
-	padding-inline: var(--space-4);
+	top: var(--listing-img-cont-carousel-arrows-top);
+	transform: var(--listing-img-cont-carousel-arrows-transform);
+	padding-inline: var(
+		--listing-img-cont-carousel-arrows-padding-inline
+	);
 }
 
 :where(.listing-img-cont .image-wraplink) {
-	display: block;
-	z-index: var(--layer-2);
-	border-radius: var(
-		--listing-media-border-radius-override,
-		var(--listing-media-border-radius, 1rem)
-	);
+	display: var(--listing-img-cont-image-wraplink-display);
+	z-index: var(--listing-img-cont-image-wraplink-z-index);
+	border-radius: var(--listing-img-cont-image-wraplink-border-radius);
 }
 
 :where(.listing-img-cont, .listing-img-cont .listing-image) {
-	position: relative;
-	z-index: var(--layer-2);
-	width: 100%;
-	aspect-ratio: var(--listing-aspect-ratio);
+	position: var(--listing-img-cont-listing-image-position);
+	z-index: var(--listing-img-cont-listing-image-z-index);
+	width: var(--listing-img-cont-listing-image-width);
+	aspect-ratio: var(--listing-img-cont-listing-image-aspect-ratio);
 }
 
 :where(.listing-img-cont) :where(a, button) {
-	pointer-events: all;
+	pointer-events: var(--listing-img-cont-link-button-pointer-events);
 }
 
 :where(.listing-img-cont .listing-image) {
-	height: 100%;
-	object-fit: cover;
+	height: var(--listing-img-cont-listing-image-height);
+	object-fit: var(--listing-img-cont-listing-image-object-fit);
 	border-radius: var(
 		--listing-media-border-radius-override,
-		var(--listing-media-border-radius, 1rem)
+		var(--listing-img-cont-media-border-radius)
 	);
-	overflow: var(--listing-media-overflow-override, clip);
+	overflow: var(--listing-img-cont-listing-image-overflow);
 }
 
 :where(.listing-img-cont .favorites-button) {
-	position: absolute;
-	inset: var(--image-padding) var(--image-padding) auto auto;
-	z-index: var(--layer-4);
-	display: flex;
-	align-items: center;
-	justify-content: center;
+	position: var(--listing-img-cont-favorites-button-position);
+	inset: var(--listing-img-cont-favorites-button-inset);
+	z-index: var(--listing-img-cont-favorites-button-z-index);
+	display: var(--listing-img-cont-favorites-button-display);
+	align-items: var(--listing-img-cont-favorites-button-align-items);
+	justify-content: var(
+		--listing-img-cont-favorites-button-justify-content
+	);
 }
 
 @media (min-width: 37.5em) {
@@ -107,21 +310,17 @@
 	:where(.listing-img-cont.visible :global(.slide-indicator)),
 	:where(.listing-img-cont:hover :global(.carousel-arrows)),
 	:where(.listing-img-cont.visible :global(.carousel-arrows)),
-	:where(
-			:global(.leo-slide:hover)
-				.listing-img-cont
-				:global(.carousel-arrows)
-		) {
-		opacity: 1;
+	:where(:global(.leo-slide:hover)
+			.listing-img-cont
+			:global(.carousel-arrows)) {
+		opacity: var(--listing-img-cont-hover-opacity-medium);
 	}
 
 	:where(.listing-img-cont:hover :global(.carousel-arrows button)),
 	:where(.listing-img-cont.visible :global(.carousel-arrows button)),
-	:where(
-			:global(.leo-slide:hover)
-				.listing-img-cont
-				:global(.carousel-arrows button)
-		) {
-		opacity: 1;
+	:where(:global(.leo-slide:hover)
+			.listing-img-cont
+			:global(.carousel-arrows button)) {
+		opacity: var(--listing-img-cont-hover-button-opacity-medium);
 	}
 }

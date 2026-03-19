@@ -1,29 +1,43 @@
-import React, { forwardRef, useId } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent, HeadingType } from '../../types/shared';
-import { CollectionsType } from '../../types/collections/CollectionsType';
+import {
+	SVComponentWithRef,
+	HeadingType,
+	ImageType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { useCloudinaryAsset, GenerateSourcesProps } from '../../hooks';
 import Image from '../Image';
 import DateComponent from '../Date';
-import Link, { WrapLink } from '../Link';
+import Link, { WrapLink, type LinkAsset } from '../Link';
 import LineClamp from '../LineClamp';
 import { Text } from '../Text';
 import styles from './CoverBanner.module.css';
 
 export type CoverBannerProps = {
 	/**
-	 * Sets the slide data.
+	 * Sets the banner title.
 	 */
-	data: CollectionsType;
+	title?: string;
 	/**
-	 * An override for the default size of the image.
+	 * The image to render (MediaType format with sources)
 	 */
-	defaultSize?: GenerateSourcesProps['defaultSize'];
+	image: ImageType;
 	/**
-	 * An override for the breakpoint sizes of the image.
+	 * Sets the banner link, resulting in a call to action button.
 	 */
-	sizes?: GenerateSourcesProps['sizes'];
+	link?: LinkAsset;
+	/**
+	 * Sets the button text of the banner.
+	 */
+	buttonText?: string;
+	/**
+	 * Sets the banner description.
+	 */
+	description?: string;
+	/**
+	 * Sets the banner display date.
+	 */
+	displayDate?: string;
 	/**
 	 * Determines the heading tag of the banners title.
 	 */
@@ -32,12 +46,7 @@ export type CoverBannerProps = {
 	 * Remove the default max width and inline padding.
 	 */
 	fullwidth?: boolean;
-	/**
-	 * Sets the button text of the banner.
-	 */
-	buttonText?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'article'>;
 
 /**
  * The `CoverBanner` component displays an image and information together in set layouts.
@@ -83,178 +92,98 @@ export type CoverBannerProps = {
  * - `--letter-spacing-description-override` overrides letter spacing of the description.
  */
 
-const CoverBanner = forwardRef<HTMLElement, CoverBannerProps>(
-	function CoverBanner(
-		{
-			data,
-			heading = 3,
-			fullwidth,
-			buttonText,
-			defaultSize,
-			sizes,
-			className = '',
-			...args
-		},
-		ref,
-	) {
-		let displayDate: string | undefined;
-		if ('nextDate' in data && data.nextDate) {
-			displayDate = data.nextDate;
-		} else if ('startDate' in data && data.startDate) {
-			displayDate = data.startDate;
-		} else if ('endDate' in data && data.endDate) {
-			displayDate = data.endDate;
-		}
-		const classes = getClasses({
-			classes: [
-				'cover-banner',
-				fullwidth ? 'full-width' : 'contained-width',
-				displayDate !== undefined ? 'with-date' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const CoverBanner = ({
+	title,
+	image,
+	link,
+	description,
+	displayDate,
+	heading = 3,
+	fullwidth,
+	buttonText,
+	className = '',
+	ref,
+	...args
+}: CoverBannerProps) => {
+	const classes = getClasses({
+		classes: [
+			'cover-banner',
+			fullwidth ? 'full-width' : 'contained-width',
+			displayDate !== undefined ? 'with-date' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		let assetSource = '';
-		let assetFormat: 'jpg' | 'avif' | 'webp' | 'png' | 'gif' =
-			'jpg';
-		let altText = '';
-		let description = '';
-
-		// format asset data from different collection feeds
-		if (data && 'asset' in data) {
-			if (
-				data.asset &&
-				'alt_text' in data.asset &&
-				data.asset.alt_text
-			) {
-				altText = data.asset.alt_text;
-			} else if (
-				data.asset &&
-				'title' in data.asset &&
-				data.asset.title
-			) {
-				altText = data.asset.title;
-			}
-			if (
-				data.asset &&
-				'resource_raw' in data.asset &&
-				data.asset.resource_raw?.url
-			) {
-				assetSource = data.asset?.resource_raw.url;
-			} else if (
-				data.asset &&
-				'resource' in data.asset &&
-				data.asset.resource?.raw?.public_id
-			) {
-				assetSource = data.asset?.resource.raw.public_id;
-				assetFormat = data.asset.resource.raw.format ?? 'jpg';
-			}
-		} else {
-			assetSource = '';
-		}
-
-		const imgId = useId();
-		const generateSourcesArgs: GenerateSourcesProps = {
-			asset: assetSource,
-			defaultSize: defaultSize ?? {
-				width: 600,
-				aspect: 342 / 550,
-			},
-			sizes: sizes ?? [
-				{
-					minScreenWidth: '1000px',
-					width: 1392,
-					aspect: 1392 / 784,
-				},
-				{
-					minScreenWidth: '600px',
-					width: 1000,
-					aspect: 754 / 425,
-				},
-			],
-			defaultFormat: assetFormat,
-		};
-		const { generateSources } = useCloudinaryAsset();
-		const { defaultSource, sources } = generateSources(
-			generateSourcesArgs,
-		);
-
-		if ('description' in data && data.description) {
-			description = data.description;
-		}
-
-		return (
-			<ErrorBoundary name='Cover Banner'>
-				<article
-					ref={ref}
-					className={classes}
-					{...args}
-				>
-					<div className={styles['image-wrapper']}>
-						<Image
-							className={styles['img-cont']}
-							sources={sources}
-							defaultSource={defaultSource}
-							altText={altText}
-							id={imgId}
-						/>
-					</div>
-					<div className={styles['content-wrapper']}>
-						{displayDate !== undefined && (
-							<div className={styles['date-wrapper']}>
-								<DateComponent
-									className={styles['date-box']}
-									variant='sticker'
-									sizeVariant='sm'
-									date={displayDate}
-								/>
-							</div>
-						)}
-						<WrapLink
-							className={styles['title-wraplink']}
-							link={
-								!buttonText && data.link?.url
-									? { url: data.link?.url }
-									: undefined
-							}
+	return (
+		<ErrorBoundary name='Cover Banner'>
+			<article
+				ref={ref}
+				className={classes}
+				{...args}
+			>
+				<div className={styles['image-wrapper']}>
+					<Image
+						className={styles['img-cont']}
+						sources={image.sources}
+						defaultSource={image.defaultSource}
+						altText={image.altText}
+						id={image.id}
+					/>
+				</div>
+				<div className={styles['content-wrapper']}>
+					{displayDate !== undefined && (
+						<div className={styles['date-wrapper']}>
+							<DateComponent
+								className={styles['date-box']}
+								variant='sticker'
+								sizeVariant='sm'
+								date={displayDate}
+							/>
+						</div>
+					)}
+					<WrapLink
+						className={styles['title-wraplink']}
+						link={
+							!buttonText && link?.url
+								? { url: link?.url }
+								: undefined
+						}
+					>
+						<Text
+							className={styles.title}
+							as={`h${heading}`}
+							weight='semibold'
+							variant='displayXs'
 						>
-							<Text
-								className={styles.title}
-								as={`h${heading}`}
-								weight='semibold'
-								variant='displayXs'
-							>
-								{data.title}
-							</Text>
-						</WrapLink>
-						<LineClamp
-							className={styles['description-wrapper']}
-							maxLine={7}
+							{title}
+						</Text>
+					</WrapLink>
+					<LineClamp
+						className={styles['description-wrapper']}
+						maxLine={7}
+					>
+						<Text
+							className={styles.description}
+							variant='bodySm'
+							weight='regular'
 						>
-							<Text
-								className={styles.description}
-								variant='bodySm'
-								weight='regular'
-							>
-								{description}
-							</Text>
-						</LineClamp>
-						{buttonText && data.link?.url !== undefined && (
-							<Link
-								className={styles['banner-link-btn']}
-								to={{ url: data.link.url }}
-								variant='primary'
-								size='medium'
-							>
-								<span>{buttonText}</span>
-							</Link>
-						)}
-					</div>
-				</article>
-			</ErrorBoundary>
-		);
-	},
-);
-
+							{description}
+						</Text>
+					</LineClamp>
+					{buttonText && link?.url !== undefined && (
+						<Link
+							className={styles['banner-link-btn']}
+							to={{ url: link.url }}
+							variant='primary'
+							size='medium'
+						>
+							<span>{buttonText}</span>
+						</Link>
+					)}
+				</div>
+			</article>
+		</ErrorBoundary>
+	);
+};
 export default CoverBanner;

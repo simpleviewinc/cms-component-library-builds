@@ -1,61 +1,153 @@
 :where(.carousel.imageTidbit) {
-	--image-tidbit-image-width: 100px;
-	--image-tidbit-title-font-size: var(--font-size-text-lg);
-	--image-tidbit-title-line-height: var(--font-lineheight-text-lg);
-	--image-tidbit-title-letter-spacing: var(
-		--font-letterspacing-text-lg
+	--carousel-image-tidbit-image-width: var(
+		--carousel-image-tidbit-image-width-override,
+		100px
 	);
-	--image-tidbit-navitem-title-font-size: var(--font-size-display-sm);
-	--image-tidbit-navitem-title-line-height: var(
-		--font-lineheight-display-sm
+	--carousel-image-tidbit-title-font-size: var(
+		--carousel-image-tidbit-title-font-size-override,
+		var(--font-size-text-lg)
 	);
-	--image-tidbit-navitem-title-letter-spacing: var(
-		--font-letterspacing-display-sm
+	--carousel-image-tidbit-title-line-height: var(
+		--carousel-image-tidbit-title-line-height-override,
+		var(--font-lineheight-text-lg)
 	);
-	--image-tidbit-description-font-size: var(--font-size-body-sm);
-	--image-tidbit-description-line-height: var(
-		--font-lineheight-body-sm
+	--carousel-image-tidbit-title-letter-spacing: var(
+		--carousel-image-tidbit-title-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
 	);
-	--image-tidbit-description-letter-spacing: var(
-		--font-letterspacing-body-sm
+	--carousel-image-tidbit-navitem-title-font-size: var(
+		--carousel-image-tidbit-navitem-title-font-size-override,
+		var(--font-size-display-sm)
 	);
-	--image-tidbit-meta-font-size: var(--font-size-text-sm);
-	--image-tidbit-meta-line-height: var(--font-lineheight-text-sm);
-	--image-tidbit-meta-letter-spacing: var(
-		--font-letterspacing-text-sm
+	--carousel-image-tidbit-navitem-title-line-height: var(
+		--carousel-image-tidbit-navitem-title-line-height-override,
+		var(--font-lineheight-display-sm)
+	);
+	--carousel-image-tidbit-navitem-title-letter-spacing: var(
+		--carousel-image-tidbit-navitem-title-letter-spacing-override,
+		var(--font-letterspacing-display-sm)
+	);
+	--carousel-image-tidbit-description-font-size: var(
+		--carousel-image-tidbit-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--carousel-image-tidbit-description-line-height: var(
+		--carousel-image-tidbit-description-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--carousel-image-tidbit-description-letter-spacing: var(
+		--carousel-image-tidbit-description-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	--carousel-image-tidbit-meta-font-size: var(
+		--carousel-image-tidbit-meta-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--carousel-image-tidbit-meta-line-height: var(
+		--carousel-image-tidbit-meta-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--carousel-image-tidbit-meta-letter-spacing: var(
+		--carousel-image-tidbit-meta-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+}
+
+:where(.carousel.imageTidbit :global(.image-tidbit)) {
+	--image-tidbit-image-width-override: var(
+		--carousel-image-tidbit-image-width
+	);
+	--image-tidbit-title-font-size-override: var(
+		--carousel-image-tidbit-title-font-size
+	);
+	--image-tidbit-title-line-height-override: var(
+		--carousel-image-tidbit-title-line-height
+	);
+	--image-tidbit-title-letter-spacing-override: var(
+		--carousel-image-tidbit-title-letter-spacing
+	);
+	--image-tidbit-navitem-title-font-size-override: var(
+		--carousel-image-tidbit-navitem-title-font-size
+	);
+	--image-tidbit-navitem-title-line-height-override: var(
+		--carousel-image-tidbit-navitem-title-line-height
+	);
+	--image-tidbit-navitem-title-letter-spacing-override: var(
+		--carousel-image-tidbit-navitem-title-letter-spacing
+	);
+	--image-tidbit-description-font-size-override: var(
+		--carousel-image-tidbit-description-font-size
+	);
+	--image-tidbit-description-line-height-override: var(
+		--carousel-image-tidbit-description-line-height
+	);
+	--image-tidbit-description-letter-spacing-override: var(
+		--carousel-image-tidbit-description-letter-spacing
+	);
+	--image-tidbit-meta-font-size-override: var(
+		--carousel-image-tidbit-meta-font-size
+	);
+	--image-tidbit-meta-line-height-override: var(
+		--carousel-image-tidbit-meta-line-height
+	);
+	--image-tidbit-meta-letter-spacing-override: var(
+		--carousel-image-tidbit-meta-letter-spacing
 	);
 }
 
 @container (min-width: 37.5em) {
 	:where(.carousel.imageTidbit) {
-		--image-tidbit-image-width: 125px;
-		--image-tidbit-title-font-size: var(--font-size-display-xs);
-		--image-tidbit-title-line-height: var(
-			--font-lineheight-display-xs
+		--carousel-image-tidbit-image-width: var(
+			--carousel-image-tidbit-image-width-override,
+			125px
 		);
-		--image-tidbit-title-letter-spacing: var(
-			--font-letterspacing-display-xs
+		--carousel-image-tidbit-title-font-size: var(
+			--carousel-image-tidbit-title-font-size-override,
+			var(--font-size-display-xs)
 		);
-		--image-tidbit-navitem-title-font-size: var(
-			--font-size-display-md
+		--carousel-image-tidbit-title-line-height: var(
+			--carousel-image-tidbit-title-line-height-override,
+			var(--font-lineheight-display-xs)
 		);
-		--image-tidbit-navitem-title-line-height: var(
-			--font-lineheight-display-md
+		--carousel-image-tidbit-title-letter-spacing: var(
+			--carousel-image-tidbit-title-letter-spacing-override,
+			var(--font-letterspacing-display-xs)
 		);
-		--image-tidbit-navitem-title-letter-spacing: var(
-			--font-letterspacing-display-md
+		--carousel-image-tidbit-navitem-title-font-size: var(
+			--carousel-image-tidbit-navitem-title-font-size-override,
+			var(--font-size-display-md)
 		);
-		--image-tidbit-description-font-size: var(--font-size-body-md);
-		--image-tidbit-description-line-height: var(
-			--font-lineheight-body-md
+		--carousel-image-tidbit-navitem-title-line-height: var(
+			--carousel-image-tidbit-navitem-title-line-height-override,
+			var(--font-lineheight-display-md)
 		);
-		--image-tidbit-description-letter-spacing: var(
-			--font-letterspacing-body-md
+		--carousel-image-tidbit-navitem-title-letter-spacing: var(
+			--carousel-image-tidbit-navitem-title-letter-spacing-override,
+			var(--font-letterspacing-display-md)
 		);
-		--image-tidbit-meta-font-size: var(--font-size-text-md);
-		--image-tidbit-meta-line-height: var(--font-lineheight-text-md);
-		--image-tidbit-meta-letter-spacing: var(
-			--font-letterspacing-text-md
+		--carousel-image-tidbit-description-font-size: var(
+			--carousel-image-tidbit-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		--carousel-image-tidbit-description-line-height: var(
+			--carousel-image-tidbit-description-line-height-override,
+			var(--font-lineheight-body-md)
+		);
+		--carousel-image-tidbit-description-letter-spacing: var(
+			--carousel-image-tidbit-description-letter-spacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		--carousel-image-tidbit-meta-font-size: var(
+			--carousel-image-tidbit-meta-font-size-override,
+			var(--font-size-text-md)
+		);
+		--carousel-image-tidbit-meta-line-height: var(
+			--carousel-image-tidbit-meta-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		--carousel-image-tidbit-meta-letter-spacing: var(
+			--carousel-image-tidbit-meta-letter-spacing-override,
+			var(--font-letterspacing-text-md)
 		);
 	}
 }

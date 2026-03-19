@@ -1,7 +1,8 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import DynamicMosaic, { DynamicMosaicProps } from './DynamicMosaic';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
 import * as testData from '../../utils/test-data';
 
 export default {
@@ -38,15 +39,14 @@ Default.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		testData.slide,
-		testData.mediaGallery,
-		testData.slide,
-		testData.slide,
-		testData.slide,
-		testData.slide,
+	slides: [
+		createCoverArgs(testData.slide),
+		createCoverArgs(testData.mediaGallery),
+		createCoverArgs(testData.slide),
+		createCoverArgs(testData.slide),
+		createCoverArgs(testData.slide),
+		createCoverArgs(testData.slide),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Default.parameters = {
@@ -67,13 +67,12 @@ Lodging.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.accommodation, recid: 301 },
-		{ ...testData.accommodation, recid: 302 },
-		{ ...testData.accommodation, recid: 303 },
-		{ ...testData.accommodation, recid: 304 },
+	slides: [
+		createCoverArgs({ ...testData.lodging, recid: 301 }),
+		createCoverArgs({ ...testData.lodging, recid: 302 }),
+		createCoverArgs({ ...testData.lodging, recid: 303 }),
+		createCoverArgs({ ...testData.lodging, recid: 304 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Lodging.parameters = {
@@ -94,13 +93,12 @@ Events.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.event, recid: 101 },
-		{ ...testData.event, recid: 102 },
-		{ ...testData.event, recid: 103 },
-		{ ...testData.event, recid: 104 },
+	slides: [
+		createCoverArgs({ ...testData.event, recid: 101 }),
+		createCoverArgs({ ...testData.event, recid: 102 }),
+		createCoverArgs({ ...testData.event, recid: 103 }),
+		createCoverArgs({ ...testData.event, recid: 104 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Events.parameters = {
@@ -121,13 +119,12 @@ Blog.args = {
 		def: faChevronRight,
 		iconSize: 'sm',
 	},
-	data: [
-		{ ...testData.blog, recid: 201 },
-		{ ...testData.blog, recid: 202 },
-		{ ...testData.blog, recid: 203 },
-		{ ...testData.blog, recid: 204 },
+	slides: [
+		createCoverArgs({ ...testData.blog, recid: 201 }),
+		createCoverArgs({ ...testData.blog, recid: 202 }),
+		createCoverArgs({ ...testData.blog, recid: 203 }),
+		createCoverArgs({ ...testData.blog, recid: 204 }),
 	],
-	listingsCategoryMap: testData.listingsCategoryMap,
 };
 
 Blog.parameters = {

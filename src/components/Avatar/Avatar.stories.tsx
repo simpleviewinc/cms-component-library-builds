@@ -1,13 +1,65 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faCat } from '@fortawesome/pro-solid-svg-icons';
-import Avatar, { type AvatarProps } from './Avatar';
+import Avatar, {
+	type AvatarProps,
+	AvatarSizes,
+	type AvatarSizeOption,
+} from './Avatar';
 import { image } from '../../utils/test-data/Widgets/image';
+import WidgetImageType from '../../types/Widgets/ImageType';
+import { MediaType } from '../../types/shared';
+import {
+	generateSources,
+	type GenerateSourcesProps,
+} from '../../hooks';
 
 export default {
 	title: 'System Assets/Avatar',
 	component: Avatar,
+	excludeStories: ['transformWidgetImagetoMediaType'],
 } as Meta<typeof Avatar>;
+
+/**
+ * Transforms a WidgetImageType to MediaType with Cloudinary sources.
+ * This is a regular function that can be used inline in story args.
+ */
+// eslint-disable-next-line storybook/prefer-pascal-case
+export const transformWidgetImagetoMediaType = (
+	data: WidgetImageType,
+	avatarSize: AvatarSizeOption = 'md',
+	customSize?: number,
+): MediaType => {
+	const avatarWidth =
+		avatarSize === 'custom'
+			? Number(customSize)
+			: Number(AvatarSizes[avatarSize]);
+
+	const generateSourcesArgs: GenerateSourcesProps = {
+		asset:
+			data.resource_raw.public_id ||
+			data.resource_raw.secure_url ||
+			'',
+		defaultSize: {
+			width: avatarWidth * 16,
+			aspect: 1 / 1,
+		},
+		defaultFormat: data.resource_raw.format || 'jpg',
+		gravity: data.focal_point,
+	};
+
+	const { defaultSource, sources } = generateSources(
+		generateSourcesArgs,
+	);
+
+	return {
+		defaultSource,
+		sources,
+		altText: data.alt_text,
+		id: data._id,
+		type: 'image',
+	};
+};
 
 const Template: StoryFn<typeof Avatar> = (args: AvatarProps) => {
 	return <Avatar {...args} />;
@@ -33,6 +85,7 @@ const defaultSVG = (
 
 export const Default = Template.bind({});
 Default.args = {
+	avatarAsset: defaultSVG,
 	avatarSize: 'xl',
 	avatarDefaultAsset: defaultSVG,
 	'aria-label': 'Avatar',
@@ -41,7 +94,7 @@ Default.args = {
 
 export const Image = Template.bind({});
 Image.args = {
-	avatarAsset: image,
+	avatarAsset: transformWidgetImagetoMediaType(image, '2xl'),
 	avatarSize: '2xl',
 	avatarDefaultAsset: defaultSVG,
 	'aria-label': 'Avatar',

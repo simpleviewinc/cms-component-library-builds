@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Cover from './Cover';
 import * as testData from '../../utils/test-data';
+import { createArgs } from './Cover.stories';
 import styles from './Cover.module.css';
 
 expect.extend(toHaveNoViolations);
@@ -13,11 +14,8 @@ describe('Cover', () => {
 	it('renders hotel data', () => {
 		render(
 			<Cover
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.lodging)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -29,11 +27,11 @@ describe('Cover', () => {
 			`.${styles['favorite-button']}`,
 		);
 		const hasTitle = cover.textContent?.includes(
-			testData.accommodation.title,
+			testData.lodging.title,
 		);
 		const hasCategory = cover.textContent?.includes(
 			// @ts-expect-error this is test data, we know it won't be undefined
-			testData.accommodation.subcats[0].title,
+			testData.lodging.subcats[0].title,
 		);
 		const hasRating = !!cover.querySelector(`.${styles.rating}`);
 
@@ -41,7 +39,7 @@ describe('Cover', () => {
 			'linear-gradient(180deg,rgba(0, 0, 0, 0) 0%,rgba(0, 0, 0, 0.55) 100%))';
 
 		expect(imageElement).toHaveStyle(`background-image:
-			${gradient}, url("${testData.accommodation.asset.thumbnail}")`);
+			${gradient}, url("${testData.lodging.asset.thumbnail}")`);
 		expect(hasTbButton).toBeTruthy();
 		expect(hasTitle).toBeTruthy();
 		expect(hasCategory).toBeTruthy();
@@ -51,11 +49,8 @@ describe('Cover', () => {
 	it('renders restaurant data', () => {
 		render(
 			<Cover
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -91,11 +86,8 @@ describe('Cover', () => {
 	it('renders event data', () => {
 		render(
 			<Cover
-				data={{
-					...testData.event,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.event)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -132,11 +124,8 @@ describe('Cover', () => {
 	it('renders tour data', () => {
 		render(
 			<Cover
-				data={{
-					...testData.tour,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.tour)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -175,8 +164,7 @@ describe('Cover', () => {
 	it('renders trail data', () => {
 		render(
 			<Cover
-				data={testData.trail}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.trail)}
 				data-testid='test-cover'
 			/>,
 		);
@@ -209,8 +197,8 @@ describe('Cover', () => {
 	it('renders attraction data', () => {
 		render(
 			<Cover
-				data={testData.attraction}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.attraction)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -247,8 +235,7 @@ describe('Cover', () => {
 	it('renders blog data', () => {
 		render(
 			<Cover
-				data={testData.blog}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.blog)}
 				data-testid='test-cover'
 			/>,
 		);
@@ -275,11 +262,8 @@ describe('Cover', () => {
 	it('renders offer data', () => {
 		render(
 			<Cover
-				data={{
-					...testData.offer,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.offer)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -316,8 +300,7 @@ describe('Cover', () => {
 	it('renders media gallery data', () => {
 		render(
 			<Cover
-				data={testData.mediaGallery}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.mediaGallery)}
 				data-testid='test-cover'
 			/>,
 		);
@@ -346,8 +329,8 @@ describe('Cover', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<Cover
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-cover'
 				heading={3}
 			/>,
@@ -363,8 +346,8 @@ describe('Cover', () => {
 	it('renders links', () => {
 		render(
 			<Cover
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -385,8 +368,8 @@ describe('Cover', () => {
 	it('renders a video button', async () => {
 		render(
 			<Cover
-				data={testData.video}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.video)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -404,11 +387,8 @@ describe('Cover', () => {
 
 		render(
 			<Cover
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);
@@ -428,8 +408,8 @@ describe('Cover', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Cover
-				data={{ ...testData.accommodation }}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-cover'
 			/>,
 		);

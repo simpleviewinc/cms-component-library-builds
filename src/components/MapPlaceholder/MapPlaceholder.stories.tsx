@@ -1,11 +1,10 @@
 import React from 'react';
 import { faLocationDot } from '@fortawesome/pro-solid-svg-icons';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import MapPlaceholderComponent, {
 	type MapPlaceholderProps,
 } from './MapPlaceholder';
 import Map, { MapProviders } from '../Map/Map';
-import { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
 
 export default {
 	title: 'Widgets/Map/Placeholder',
@@ -18,10 +17,7 @@ const Template: StoryFn<typeof MapPlaceholderComponent> = (
 	return (
 		<div style={{ maxWidth: 626 }}>
 			<MapPlaceholderComponent {...args}>
-				<Map
-					listingsCategoryMap={listingsCategoryMapping}
-					provider={MapProviders.google}
-				/>
+				<Map provider={MapProviders.google} />
 			</MapPlaceholderComponent>
 		</div>
 	);
@@ -33,8 +29,7 @@ MapPlaceholder.args = {
 		id: 'placeholder',
 		altText: 'Map Placeholder',
 		defaultSource: {
-			imageUrl:
-				'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
+			url: 'https://images.unsplash.com/photo-1478860409698-8707f313ee8b?q=80&h=980&auto=format&fit=crop',
 			width: 626,
 			height: 980,
 		},

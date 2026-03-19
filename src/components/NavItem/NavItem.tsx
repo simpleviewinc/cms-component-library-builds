@@ -2,7 +2,7 @@ import React, { useRef, useEffect } from 'react';
 import { faCirclePlus } from '@fortawesome/pro-solid-svg-icons';
 import { faCircleMinus } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { NavTreeType } from '../../types/navigation/NavigationType';
 import Link from '../Link';
@@ -64,17 +64,12 @@ export type NavItemType = NavTreeType & {
 	'aria-label'?: string;
 };
 
-export type NavItemProps = NavItemType &
-	SVComponent &
-	React.HtmlHTMLAttributes<HTMLLIElement>;
+export type NavItemProps = NavItemType & SVComponentWithRef<'li'>;
 
-export type NavItemControlProps = NavItemType &
-	SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+export type NavItemControlProps = NavItemType & SVComponentWithRef;
 
 export type DropdownMenuProps = Omit<NavItemType, 'href' | 'section'> &
-	SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	SVComponentWithRef;
 
 /**
  * The Nav Item component renders list items for various site navigations.

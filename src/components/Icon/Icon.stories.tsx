@@ -1,8 +1,8 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faCaretRight,
-	faDinosaur,
+	faCat,
 	faArrowRight,
 	faChevronRight,
 	faRight,
@@ -21,7 +21,7 @@ export const Icon: StoryFn<typeof IconComponent> = (args) => (
 	<IconComponent {...args} />
 );
 Icon.args = {
-	def: faDinosaur,
+	def: faCat,
 	iconSize: 'custom',
 	customSize: 3.75,
 	widthType: 'fixed',

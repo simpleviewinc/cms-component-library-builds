@@ -1,4 +1,5 @@
 :where(.lightbox.modal) {
+	/* Define all overridable variables at root for easy access */
 	--lightbox-button-height: var(
 		--lightbox-button-height-override,
 		44px
@@ -16,108 +17,258 @@
 		--lightbox-button-margin-bottom-override,
 		21.5px
 	);
-	margin: 0;
-	padding: 0;
-	inline-size: 100%;
-	max-inline-size: 100%;
-	block-size: 100%;
-	max-block-size: 100%;
-	border: none;
-	background-color: var(
-		--lightbox-background-color,
+	--lightbox-margin: var(--lightbox-margin-override, 0);
+	--lightbox-padding: var(--lightbox-padding-override, 0);
+	--lightbox-inline-size: var(--lightbox-inline-size-override, 100%);
+	--lightbox-max-inline-size: var(
+		--lightbox-max-inline-size-override,
+		100%
+	);
+	--lightbox-block-size: var(--lightbox-block-size-override, 100%);
+	--lightbox-max-block-size: var(
+		--lightbox-max-block-size-override,
+		100%
+	);
+	--lightbox-border: var(--lightbox-border-override, none);
+	--lightbox-background-color: var(
+		--lightbox-background-color-override,
 		rgba(0, 0, 0, 0.85)
 	);
-	backdrop-filter: blur(4px);
-	border-radius: 0;
+	--lightbox-backdrop-filter: var(
+		--lightbox-backdrop-filter-override,
+		blur(4px)
+	);
+	--lightbox-border-radius: var(--lightbox-border-radius-override, 0);
+	--lightbox-user-select: var(--lightbox-user-select-override, none);
+	--lightbox-fullscreen-pointer-events: var(
+		--lightbox-fullscreen-pointer-events-override,
+		all
+	);
+	--lightbox-dialog-display: var(
+		--lightbox-dialog-display-override,
+		block
+	);
+	--lightbox-dialog-position: var(
+		--lightbox-dialog-position-override,
+		fixed
+	);
+	--lightbox-dialog-height: var(--lightbox-dialog-height-override, 0);
+	--lightbox-dialog-opacity: var(
+		--lightbox-dialog-opacity-override,
+		0
+	);
+	--lightbox-dialog-pointer-events: var(
+		--lightbox-dialog-pointer-events-override,
+		none
+	);
+	--lightbox-open-cursor: var(
+		--lightbox-open-cursor-override,
+		pointer
+	);
+	--lightbox-open-height: var(--lightbox-open-height-override, 100%);
+	--lightbox-open-opacity: var(--lightbox-open-opacity-override, 1);
+	--lightbox-open-pointer-events: var(
+		--lightbox-open-pointer-events-override,
+		all
+	);
+	--lightbox-inner-display: var(
+		--lightbox-inner-display-override,
+		grid
+	);
+	--lightbox-inner-padding: var(--lightbox-inner-padding-override, 0);
+	--lightbox-inner-grid-template-rows: var(
+		--lightbox-inner-grid-template-rows-override,
+		calc(
+				var(--lightbox-button-height) +
+					var(--lightbox-button-margin-top) +
+					var(--lightbox-button-margin-bottom)
+			)
+			minmax(0, 100px)
+	);
+	--lightbox-inner-inline-size: var(
+		--lightbox-inner-inline-size-override,
+		100%
+	);
+	--lightbox-inner-max-inline-size: var(
+		--lightbox-inner-max-inline-size-override,
+		100%
+	);
+	--lightbox-inner-block-size: var(
+		--lightbox-inner-block-size-override,
+		100%
+	);
+	--lightbox-inner-max-block-size: var(
+		--lightbox-inner-max-block-size-override,
+		100%
+	);
+	--lightbox-inner-pointer-events: var(
+		--lightbox-inner-pointer-events-override,
+		none
+	);
+	--lightbox-inner-padding-inline: var(
+		--lightbox-inner-padding-inline-override,
+		var(--page-margin)
+	);
+	--lightbox-inner-padding-block: var(
+		--lightbox-inner-padding-block-override,
+		var(--lightbox-padding-top) var(--lightbox-padding-bottom)
+	);
+	--lightbox-inner-inner-width: var(
+		--lightbox-inner-inner-width-override,
+		100%
+	);
+	--lightbox-inner-inner-container-type: var(
+		--lightbox-inner-inner-container-type-override,
+		inline-size
+	);
+	--lightbox-inner-inner-align-items: var(
+		--lightbox-inner-inner-align-items-override,
+		start
+	);
+	--lightbox-inner-inner-justify-content: var(
+		--lightbox-inner-inner-justify-content-override,
+		center
+	);
+	--lightbox-inner-inner-margin: var(
+		--lightbox-inner-inner-margin-override,
+		0 auto
+	);
+	--lightbox-inner-wrapper-position: var(
+		--lightbox-inner-wrapper-position-override,
+		relative
+	);
+	--lightbox-inner-wrapper-height: var(
+		--lightbox-inner-wrapper-height-override,
+		fit-content
+	);
+	--lightbox-inner-wrapper-width: var(
+		--lightbox-inner-wrapper-width-override,
+		100%
+	);
+	--lightbox-inner-wrapper-cursor: var(
+		--lightbox-inner-wrapper-cursor-override,
+		default
+	);
+	--lightbox-inner-wrapper-pointer-events: var(
+		--lightbox-inner-wrapper-pointer-events-override,
+		all
+	);
+	--lightbox-inner-wrapper-text-align: var(
+		--lightbox-inner-wrapper-text-align-override,
+		center
+	);
+	--lightbox-form-display: var(
+		--lightbox-form-display-override,
+		block
+	);
+	--lightbox-form-margin-block: var(
+		--lightbox-form-margin-block-override,
+		var(--lightbox-button-margin-top)
+			var(--lightbox-button-margin-bottom)
+	);
+	--lightbox-form-width: var(
+		--lightbox-form-width-override,
+		fit-content
+	);
+	--lightbox-form-height: var(
+		--lightbox-form-height-override,
+		fit-content
+	);
+	--lightbox-form-justify-self: var(
+		--lightbox-form-justify-self-override,
+		end
+	);
+	--lightbox-form-button-pointer-events: var(
+		--lightbox-form-button-pointer-events-override,
+		all
+	);
+	--lightbox-padding-block: var(
+		--lightbox-padding-block-override,
+		40px
+	);
+
+	margin: var(--lightbox-margin);
+	padding: var(--lightbox-padding);
+	inline-size: var(--lightbox-inline-size);
+	max-inline-size: var(--lightbox-max-inline-size);
+	block-size: var(--lightbox-block-size);
+	max-block-size: var(--lightbox-max-block-size);
+	border: var(--lightbox-border);
+	background-color: var(--lightbox-background-color);
+	backdrop-filter: var(--lightbox-backdrop-filter);
+	border-radius: var(--lightbox-border-radius);
 }
 
 :where(.lightbox.modal *) {
-	user-select: none;
-	-moz-user-select: none;
-	-webkit-user-select: none;
-	-ms-user-select: none;
+	user-select: var(--lightbox-user-select);
+	-moz-user-select: var(--lightbox-user-select);
+	-webkit-user-select: var(--lightbox-user-select);
+	-ms-user-select: var(--lightbox-user-select);
 }
 
 :where(.lightbox.modal *:fullscreen) {
-	pointer-events: all;
+	pointer-events: var(--lightbox-fullscreen-pointer-events);
 }
 
 :where(dialog.lightbox.modal) {
-	display: block !important;
-	position: fixed;
-	height: 0;
-	opacity: 0;
-	pointer-events: none;
+	display: var(--lightbox-dialog-display) !important;
+	position: var(--lightbox-dialog-position);
+	height: var(--lightbox-dialog-height);
+	opacity: var(--lightbox-dialog-opacity);
+	pointer-events: var(--lightbox-dialog-pointer-events);
 }
 
 :where(dialog.lightbox.modal[open]) {
-	cursor: pointer;
-	height: 100%;
-	opacity: 1;
-	pointer-events: all;
+	cursor: var(--lightbox-open-cursor);
+	height: var(--lightbox-open-height);
+	opacity: var(--lightbox-open-opacity);
+	pointer-events: var(--lightbox-open-pointer-events);
 }
 
 :where(.lightbox.modal[open] .inner) {
-	display: grid;
-	padding: 0;
-	grid-template-rows:
-		calc(
-			var(--lightbox-button-height) +
-				var(--lightbox-button-margin-top) +
-				var(--lightbox-button-margin-bottom)
-		)
-		minmax(0, 100px);
-	inline-size: 100%;
-	max-inline-size: 100%;
-	block-size: 100%;
-	max-block-size: 100%;
-	pointer-events: none;
-	padding-inline: var(
-		--lightbox-padding-inline-override,
-		var(--page-margin)
-	);
-	padding-block: var(
-			--lightbox-padding-top-override,
-			var(--lightbox-padding-top)
-		)
-		var(
-			--lightbox-padding-bottom-override,
-			var(--lightbox-padding-bottom)
-		);
+	display: var(--lightbox-inner-display);
+	padding: var(--lightbox-inner-padding);
+	grid-template-rows: var(--lightbox-inner-grid-template-rows);
+	inline-size: var(--lightbox-inner-inline-size);
+	max-inline-size: var(--lightbox-inner-max-inline-size);
+	block-size: var(--lightbox-inner-block-size);
+	max-block-size: var(--lightbox-inner-max-block-size);
+	pointer-events: var(--lightbox-inner-pointer-events);
+	padding-inline: var(--lightbox-inner-padding-inline);
+	padding-block: var(--lightbox-inner-padding-block);
 }
 
 :where(.lightbox.modal[open] .inner-inner) {
-	width: 100%;
-	container-type: inline-size;
-	align-items: start;
-	justify-content: center;
-	margin: 0 auto;
+	width: var(--lightbox-inner-inner-width);
+	container-type: var(--lightbox-inner-inner-container-type);
+	align-items: var(--lightbox-inner-inner-align-items);
+	justify-content: var(--lightbox-inner-inner-justify-content);
+	margin: var(--lightbox-inner-inner-margin);
 }
 
 :where(.lightbox.modal[open] .inner-inner .inner-wrapper) {
-	position: relative;
-	height: fit-content;
-	width: 100%;
-	cursor: default;
-	pointer-events: all;
-	text-align: center;
+	position: var(--lightbox-inner-wrapper-position);
+	height: var(--lightbox-inner-wrapper-height);
+	width: var(--lightbox-inner-wrapper-width);
+	cursor: var(--lightbox-inner-wrapper-cursor);
+	pointer-events: var(--lightbox-inner-wrapper-pointer-events);
+	text-align: var(--lightbox-inner-wrapper-text-align);
 }
 
 :where(.lightbox.modal[open] form) {
-	display: block;
-	margin-block: var(--lightbox-button-margin-top)
-		var(--lightbox-button-margin-bottom);
-	width: fit-content;
-	height: fit-content;
-	justify-self: end;
+	display: var(--lightbox-form-display);
+	margin-block: var(--lightbox-form-margin-block);
+	width: var(--lightbox-form-width);
+	height: var(--lightbox-form-height);
+	justify-self: var(--lightbox-form-justify-self);
 }
 
 :where(.lightbox.modal[open] form button) {
-	pointer-events: all;
+	pointer-events: var(--lightbox-form-button-pointer-events);
 }
 
 @container (min-width: 35em) {
-	:where(.lightbox.modal[open] form) {
+	:where(.lightbox.modal[open]) {
 		--lightbox-padding-block: var(
 			--lightbox-padding-block-override,
 			40px
@@ -126,7 +277,7 @@
 }
 
 @container (min-width: 62.5em) {
-	:where(.lightbox.modal[open] form) {
+	:where(.lightbox.modal[open]) {
 		--lightbox-padding-block: var(
 			--lightbox-padding-block-override,
 			28px

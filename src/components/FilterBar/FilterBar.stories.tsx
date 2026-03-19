@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import type { SelectedFiltersTypes } from './FilterBarDefault';
 import type { LEOFilter } from '../LEOFilters';
 import FilterBar, { type FilterBarProps } from './FilterBar';

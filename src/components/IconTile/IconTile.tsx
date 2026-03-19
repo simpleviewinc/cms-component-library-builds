@@ -1,63 +1,77 @@
-import React, { forwardRef } from 'react';
-import { SVComponent, HeadingType } from '../../types/shared';
+import React from 'react';
+import { IconDefinition } from '@fortawesome/fontawesome-svg-core';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
 import Icon from '../Icon/Icon';
-import { WrapLink } from '../Link';
+import { LinkAsset, WrapLink } from '../Link';
 import { Text } from '../Text';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './IconTile.module.css';
 
-export type IconTileProps = {
+type IconTileBaseProps = Pick<
+	SVSharedCollectionTypeBase,
+	'title' | 'heading'
+> & {
 	/**
-	 * Determines the heading tag associated with the title.
+	 * Icon to display next to content.
 	 */
-	heading?: HeadingType;
+	icon: IconDefinition;
+};
+
+type IconTileAnchorProps = IconTileBaseProps & {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
+	 * Optional link. When provided, the tile renders as an `<a>` tag.
 	 */
-	data: DataTypes.DataType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+	link: LinkAsset;
+} & SVComponentWithRef<'a'>;
+
+type IconTileSpanProps = IconTileBaseProps & {
+	link?: undefined;
+} & SVComponentWithRef<'span'>;
+
+export type IconTileProps = IconTileAnchorProps | IconTileSpanProps;
 
 /**
  * Icon Tile renders data as a simple tile with a flat background, icon, and some text, all wrapped in an optional link.
  */
-const IconTile = forwardRef<HTMLDivElement, IconTileProps>(
-	function IconTile(
-		{ data, heading = 2, className = '', ...props },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['icon-tile', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const IconTile = (props: IconTileProps) => {
+	const {
+		title,
+		icon,
+		heading = 2,
+		className = '',
+		...otherProps
+	} = props;
 
-		return (
-			<ErrorBoundary name='Icon Tile'>
-				<WrapLink
-					link={data.link}
-					ref={ref}
-					className={classes}
-					aria-label={data.title}
-					{...props}
+	const classes = getClasses({
+		classes: ['icon-tile', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	return (
+		<ErrorBoundary name='Icon Tile'>
+			<WrapLink
+				className={classes}
+				aria-label={title}
+				{...otherProps}
+			>
+				<Icon
+					def={icon}
+					widthType='inherit'
+				/>
+				<Text
+					as={`h${heading}`}
+					variant='textXs'
+					weight='semibold'
+					className={styles['icon-tile-title']}
 				>
-					<Icon
-						def={data.icon}
-						widthType='inherit'
-					/>
-					<Text
-						as={`h${heading}`}
-						variant='textXs'
-						weight='semibold'
-						className={styles['icon-tile-title']}
-					>
-						{data.title}
-					</Text>
-				</WrapLink>
-			</ErrorBoundary>
-		);
-	},
-);
-
+					{title}
+				</Text>
+			</WrapLink>
+		</ErrorBoundary>
+	);
+};
 export default IconTile;

@@ -4,7 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import { faPaw } from '@fortawesome/pro-solid-svg-icons';
 import IconTidbit from './IconTidbit';
-import * as testData from '../../utils/test-data';
+import { slide } from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,49 +12,38 @@ describe('IconTidbit', () => {
 	it('should apply the heading prop correctly', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 			/>,
 		);
 		expect(
 			screen.getByRole('heading', { level: 6 }),
-		).toHaveTextContent(testData.slide.title);
+		).toHaveTextContent(slide.title);
 	});
 
 	it('should render the title text', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 			/>,
 		);
-		expect(
-			screen.getByText(testData.slide.title),
-		).toBeInTheDocument();
+		expect(screen.getByText(slide.title)).toBeInTheDocument();
 	});
 
 	it('should render the description text', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 			/>,
 		);
-		if (testData.slide.description) {
+		if (slide.description) {
 			expect(
-				screen.getByText(testData.slide.description),
+				screen.getByText(slide.description),
 			).toBeInTheDocument();
 		}
 	});
@@ -62,11 +51,8 @@ describe('IconTidbit', () => {
 	it('should render the icon', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { def: faPaw },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 				data-testid='test-icon-tidbit'
 			/>,
@@ -79,11 +65,8 @@ describe('IconTidbit', () => {
 	it('should render the number as an icon', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: 41,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={41}
 				heading={6}
 				data-testid='test-icon-tidbit'
 			/>,
@@ -95,27 +78,21 @@ describe('IconTidbit', () => {
 	it('should render a link', () => {
 		render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 			/>,
 		);
 		const titleLink = screen.getByRole('link');
 		expect(titleLink).toBeInTheDocument();
-		expect(titleLink).toHaveAttribute('href', testData.slide.url);
+		expect(titleLink).toHaveAttribute('href', slide.url);
 	});
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<IconTidbit
-				data={{
-					...testData.slide,
-					icon: { name: 'paw', appearance: 'solid' },
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...slide}
+				icon={faPaw}
 				heading={6}
 			/>,
 		);

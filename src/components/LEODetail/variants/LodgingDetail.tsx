@@ -1,103 +1,132 @@
-import React, { forwardRef } from 'react';
+import React, { useMemo } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailVariantType } from './types';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
-import buildAccordionTabs from '../layout/buildAccordionTabs';
+import LEODetailLayout, {
+	LEODetailLayoutProps,
+} from '../layout/LEODetailLayout/LEODetailLayout';
+import { accordionTabFactory } from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
 import TripAdvisorReviews from '../layout/TripAdvisorReviews';
 import Socials from '../layout/Socials';
 import UrlButton from '../layout/UrlButton';
 import HeaderText from '../layout/HeaderText';
 import styles from './LodgingDetail.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const LodgingDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
-	function LodgingDetail(
-		{
-			data,
-			sidebarChildren,
-			headerChildren,
-			accordionTabs,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-detail-lodging',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const listingData = data as ListingDetailType;
-		const headerChildrenEls = (
-			<div className={styles['header-content-wrapper']}>
-				{listingData.region && listingData.primaryCategory && (
-					<HeaderText
-						text={[
-							listingData.region,
-							listingData.primaryCategory.subcatname,
-						]}
+type LodgingDetailProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'description'
+	| 'address'
+	| 'phone'
+	| 'phoneTollFree'
+	| 'email'
+	| 'region'
+	| 'category'
+	| 'websiteUrl'
+	| 'tripAdvisor'
+	| 'social'
+	| 'longitude'
+	| 'latitude'
+	| 'amenities'
+	| 'meetingFacilities'
+	| 'similar'
+> &
+	LEODetailLayoutProps;
+
+const LodgingDetail = ({
+	description,
+	region,
+	category,
+	address,
+	phone,
+	phoneTollFree,
+	email,
+	websiteUrl,
+	tripAdvisor,
+	social,
+	longitude,
+	latitude,
+	amenities,
+	meetingFacilities,
+	similar,
+	sidebarChildren,
+	headerChildren,
+	accordionTabs,
+	className = '',
+	...otherProps
+}: LodgingDetailProps) => {
+	const classes = getClasses({
+		classes: ['leo-detail-lodging', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	const headerChildrenEls = (
+		<div className={styles['header-content-wrapper']}>
+			<HeaderText text={[region?.title, category?.title]} />
+			{websiteUrl && <UrlButton url={websiteUrl} />}
+		</div>
+	);
+
+	const hasContactInfo = address || phone || phoneTollFree || email;
+
+	const sidebarChildrenEls = (
+		<div className={styles['sidebar-wrapper']}>
+			{hasContactInfo && (
+				<div className={styles['contact-wrapper']}>
+					<SidebarListingContactDetails
+						address={address}
+						phone={phone}
+						phoneTollFree={phoneTollFree}
+						email={email}
 					/>
-				)}
-				{listingData.weburl && (
-					<UrlButton url={listingData.weburl} />
-				)}
-			</div>
-		);
-
-		const sidebarChildrenEls = (
-			<div className={styles['sidebar-wrapper']}>
-				<SidebarListingContactDetails
-					listingData={listingData}
+				</div>
+			)}
+			{tripAdvisor && <TripAdvisorReviews {...tripAdvisor} />}
+			{social && <Socials socials={social} />}
+			{websiteUrl && (
+				<UrlButton
+					className='hide-on-mobile'
+					url={websiteUrl}
+					variant='link'
+					useEndIcon
 				/>
-				{listingData.tripAdvisor?.rating && (
-					<TripAdvisorReviews
-						tripAdvisor={listingData.tripAdvisor}
-					/>
-				)}
-				{listingData.social && (
-					<Socials socials={listingData.social} />
-				)}
-				{listingData.weburl && (
-					<UrlButton
-						className='hide-on-mobile'
-						url={listingData.weburl}
-						variant='link'
-						useEndIcon
-					/>
-				)}
-			</div>
-		);
+			)}
+		</div>
+	);
 
-		const accordionTabEls = buildAccordionTabs(
-			listingData,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-		);
+	const accordionTabEls = useMemo(
+		() => [
+			...accordionTabFactory.overview({ description }),
+			...accordionTabFactory.map({ longitude, latitude }),
+			...accordionTabFactory.amenities({ amenities }),
+			...accordionTabFactory.meetingFacilities({
+				meetingFacilities,
+			}),
+			...accordionTabFactory.similar({ similar }),
+		],
+		[
+			description,
+			longitude,
+			latitude,
+			amenities,
+			meetingFacilities,
+			similar,
+		],
+	);
 
-		return (
-			<ErrorBoundary name='Lodging Detail'>
-				<LEODetailLayout
-					ref={ref}
-					className={classes}
-					leoType='lodging'
-					data={data}
-					headerChildren={headerChildren || headerChildrenEls}
-					sidebarChildren={
-						sidebarChildren || sidebarChildrenEls
-					}
-					accordionTabs={accordionTabs || accordionTabEls}
-					defaultOpenAccordionTab='overview'
-					{...otherProps}
-				/>
-			</ErrorBoundary>
-		);
-	},
-);
+	return (
+		<ErrorBoundary name='Lodging Detail'>
+			<LEODetailLayout
+				className={classes}
+				headerChildren={headerChildren || headerChildrenEls}
+				sidebarChildren={sidebarChildren || sidebarChildrenEls}
+				accordionTabs={accordionTabs || accordionTabEls}
+				defaultOpenAccordionTab='overview'
+				favoritesKey='lodging'
+				{...otherProps}
+			/>
+		</ErrorBoundary>
+	);
+};
 
 export default LodgingDetail;

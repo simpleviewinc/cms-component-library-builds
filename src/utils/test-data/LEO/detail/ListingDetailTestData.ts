@@ -1,9 +1,9 @@
 import { ListingDetailType } from '../../../../types/LEO/detail/ListingDetailType';
-import { ListingCategoryMap } from '../../../../types/LEO/LEOSharedTypes';
+import { LEOListingCategoryMap } from '../../../../types/LEO/LEOSharedTypes';
 import eventData from '../EventTestData';
 import offerData from '../OfferTestData';
 
-export const listingsDetailCategoryMap: ListingCategoryMap = {
+export const listingsDetailCategoryMap: LEOListingCategoryMap = {
 	lodging: [26],
 	attraction: [262],
 	tour: [592],
@@ -53,10 +53,12 @@ export const lodgingDetailTestData: ListingDetailType = {
 			smserviceid: 13,
 		},
 	],
-	description: `
+	description: {
+		__html: `
     <img style="width: 300px; height: 100px;" src="https://picsum.photos/seed/sv-leo-detail-lodging-test-data/300/100" alt="" aria-hidden="true">
     <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
   `,
+	},
 	latitude: 32.289116,
 	longitude: -110.87396872014719,
 	media: [
@@ -64,73 +66,61 @@ export const lodgingDetailTestData: ListingDetailType = {
 			id: '138_3_10611',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_640/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,h_400,q_65,w_640/v1/crm/demo/slide_1_E284FA29-C263-4CA6-87C549E0935D6FC5_c4277526-b915-4173-bcf63e82edc02b49.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -141,73 +131,61 @@ export const lodgingDetailTestData: ListingDetailType = {
 			id: '138_3_10612',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,q_75,w_1200/v1/crm/demo/101942006_C609DF35-A3F5-4D2F-8F72048539677FE2_24b95519-5e52-4a2e-b047e052c7048c57.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -218,73 +196,61 @@ export const lodgingDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -2676,73 +2642,61 @@ export const attractionDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -2753,73 +2707,61 @@ export const attractionDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -2830,73 +2772,61 @@ export const attractionDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -2942,73 +2872,61 @@ export const tourDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -3019,73 +2937,61 @@ export const tourDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -3096,73 +3002,61 @@ export const tourDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -4096,73 +3990,61 @@ export const restaurantDetailTestData: ListingDetailType = {
 			id: '138_3_10613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/crm/demo/The-Monica_C0E07AF9-AA43-C3DF-5F3261BB259F03B1-c0e0729e9b75a77_c0e08791-f0f1-fd7e-de1638d90dd09a4c.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -4173,73 +4055,61 @@ export const restaurantDetailTestData: ListingDetailType = {
 			id: '138_3_11613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/crm/demo/SouthernCocktails_2712C69F-5056-A36A-091FEF142ADD9CCB-2712c58f5056a36_2712cea0-5056-a36a-098dbb4cf8c6e834.jpg',
 				width: 640,
 				height: 996,
 			},
@@ -4250,73 +4120,61 @@ export const restaurantDetailTestData: ListingDetailType = {
 			id: '138_3_12613',
 			sources: [
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_799,q_65,w_1920,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1440px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_599,q_65,w_1400,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '1024px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'avif',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'webp',
+					type: 'webp',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_426,q_65,w_1024,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 					minScreenWidth: '640px',
-					imageFormat: 'jpg',
+					type: 'jpg',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'avif',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_avif,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'avif',
 				},
 				{
-					imageUrl:
-						'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
-					imageFormat: 'webp',
+					url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_webp,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+					type: 'webp',
 				},
 			],
 			defaultSource: {
-				imageUrl:
-					'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
+				url: 'https://assets.simpleviewinc.com/simpleview/image/upload/c_fill,f_jpg,g_xy_center,h_996,q_65,w_640,x_3096,y_2146/v1/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 				width: 640,
 				height: 996,
 			},

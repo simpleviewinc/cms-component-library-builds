@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Image, { ImageProps } from '../Image';
 import PhotoCredit, { PhotoCreditProps } from '../PhotoCredit';
@@ -18,56 +18,54 @@ export type LightboxImageProps = {
 	credit?: string;
 } & ImageProps &
 	PhotoCreditProps &
-	SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	SVComponentWithRef;
 
 /**
  * The image component used in the lightbox suite and is used in the Lightbox Media component.
  */
 
-const LightboxImage = forwardRef<HTMLDivElement, LightboxImageProps>(
-	function LightboxImage(
-		{ credit, caption, className = '', ...args },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['lightbox-image', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const LightboxImage = ({
+	credit,
+	caption,
+	className = '',
+	ref,
+	...args
+}: LightboxImageProps) => {
+	const classes = getClasses({
+		classes: ['lightbox-image', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='LightboxImage'>
-				<div
-					ref={ref}
-					className={classes}
-				>
-					<div className={styles['lightbox-img-cont']}>
-						<div className={styles['lightbox-image']}>
-							<Image {...args} />
-						</div>
-						{credit && (
-							<div
-								className={
-									styles['lightbox-photo-credit']
-								}
-							>
-								<PhotoCredit title={credit} />
-							</div>
-						)}
+	return (
+		<ErrorBoundary name='LightboxImage'>
+			<div
+				ref={ref}
+				className={classes}
+			>
+				<div className={styles['lightbox-img-cont']}>
+					<div className={styles['lightbox-image']}>
+						<Image {...args} />
 					</div>
-					{caption && (
-						<Text
-							className={styles.caption}
-							variant='textXs'
-							weight='regular'
+					{credit && (
+						<div
+							className={styles['lightbox-photo-credit']}
 						>
-							{caption}
-						</Text>
+							<PhotoCredit title={credit} />
+						</div>
 					)}
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+				{caption && (
+					<Text
+						className={styles.caption}
+						variant='textXs'
+						weight='regular'
+					>
+						{caption}
+					</Text>
+				)}
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default LightboxImage;

@@ -4,7 +4,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Rating, { RatingProps } from './Rating';
-import { accommodation } from '../../utils/test-data';
+import { lodging } from '../../utils/test-data';
 import styles from './Rating.module.css';
 
 expect.extend(toHaveNoViolations);
@@ -39,7 +39,7 @@ describe('Rating', () => {
 						rating={1}
 						ratingType={variant}
 						tripAdvisorRatingImageUrl={
-							accommodation.rating!.image
+							lodging.rating!.image
 						}
 						data-testid={variant}
 						key={variant}
@@ -82,9 +82,7 @@ describe('Rating', () => {
 				<Rating
 					rating={4}
 					ratingType='tripAdvisor'
-					tripAdvisorRatingImageUrl={
-						accommodation.rating!.image
-					}
+					tripAdvisorRatingImageUrl={lodging.rating!.image}
 					customLeadingImage={
 						<img
 							src='custom-image.jpg'
@@ -150,7 +148,7 @@ describe('Rating', () => {
 			<Rating
 				rating={4}
 				ratingType='tripAdvisor'
-				tripAdvisorRatingImageUrl={accommodation.rating!.image}
+				tripAdvisorRatingImageUrl={lodging.rating!.image}
 				totalRatings={totalRatingCount}
 				data-testid='test-rating-ta'
 			/>,
@@ -242,8 +240,8 @@ describe('Rating', () => {
 	it('should render an image as a rating instead of icons when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is set', () => {
 		render(
 			<Rating
-				rating={accommodation.rating!.rating}
-				tripAdvisorRatingImageUrl={accommodation.rating!.image}
+				rating={lodging.rating!.rating}
+				tripAdvisorRatingImageUrl={lodging.rating!.image}
 				data-testid='test-rating'
 			/>,
 		);
@@ -258,9 +256,9 @@ describe('Rating', () => {
 	it('should not render the Tripadvisor rating image when "tripAdvisorRatingImageUrl" is set but "ratingType" is not "tripAdvisor"', () => {
 		render(
 			<Rating
-				rating={accommodation.rating!.rating}
+				rating={lodging.rating!.rating}
 				ratingType='custom'
-				tripAdvisorRatingImageUrl={accommodation.rating!.image}
+				tripAdvisorRatingImageUrl={lodging.rating!.image}
 				data-testid='test-rating'
 			/>,
 		);
@@ -275,7 +273,7 @@ describe('Rating', () => {
 	it('should render nothing when "ratingType" is set to "tripAdvisor" and "tripAdvisorRatingImageUrl" is not set', () => {
 		render(
 			<Rating
-				rating={accommodation.rating!.rating}
+				rating={lodging.rating!.rating}
 				data-testid='test-rating'
 			/>,
 		);

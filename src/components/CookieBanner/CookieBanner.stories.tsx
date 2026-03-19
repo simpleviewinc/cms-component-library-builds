@@ -1,7 +1,8 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { Text } from '../Text';
 import CookieBanner, { type CookieBannerProps } from './CookieBanner';
+import Link from '../Link';
 
 export default {
 	title: 'Widgets/Cookie Banner',
@@ -30,6 +31,22 @@ const loremText = (
 		rich in mystery citizens of distant epochs made in the interiors
 		of collapsing stars.
 	</Text>
+);
+
+const loremChildrenStringText =
+	"<p>Children as string with HTML. Extraordinary <b>claims</b> require extraordinary evidence vastness is bearable only through love quasar rich in mystery Vangelis dream of the minds eye. <br/><a href='/privacy'}}>Read More</a></p>";
+const loremChildrenText = (
+	<p>
+		Children as HTML Element. Extraordinary <b>claims</b> require
+		extraordinary evidence vastness is bearable only through love
+		quasar rich in mystery Vangelis dream of the minds eye. <br />
+		<Link
+			variant='primary'
+			to={{ url: '/privacy' }}
+		>
+			Read More
+		</Link>
+	</p>
 );
 
 const Template: StoryFn<typeof CookieBanner> = (
@@ -69,4 +86,14 @@ Default.args = {
 		'This website stores data such as cookies to enable essential site functionality, as well as marketing, personalization and analytics. By remaining on this website you indicate your consent.',
 	link: { url: 'http://simpleviewinc.com/privacy', target: '_blank' },
 	linkText: 'Read our Privacy Policy.',
+};
+
+export const UsingChildren = Template.bind({});
+UsingChildren.args = {
+	children: loremChildrenText,
+};
+
+export const UsingChildrenHTMLString = Template.bind({});
+UsingChildrenHTMLString.args = {
+	children: loremChildrenStringText,
 };

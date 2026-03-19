@@ -1,6 +1,9 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../../../ErrorBoundary';
-import { SVComponentWithChildren } from '../../../../types/shared';
+import {
+	ImageType,
+	SVComponentWithChildrenAndRef,
+} from '../../../../types/shared';
 import { getClasses } from '../../../../lib/componentLib';
 
 import LEOSidebarLayout from '../LEOSidebarLayout/LEOSidebarLayout';
@@ -12,20 +15,14 @@ import type {
 	AccordionProps,
 	AccordionTabProps,
 } from '../../../Accordion';
-import type { ListingDetailType } from '../../../../types/LEO/detail/ListingDetailType';
-import type { EventDetailType } from '../../../../types/LEO/detail/EventDetailType';
-import type { OfferDetailType } from '../../../../types/LEO/detail/OfferDetailType';
 import styles from './LEODetailLayout.module.css';
 
 export type LEODetailLayoutProps = {
 	/**
-	 * The object representing the data to display.
+	 * The media to use for the lightbox slider. If no asset is provided,
+	 * the main image will be the first item in this array.
 	 */
-	data: ListingDetailType | EventDetailType | OfferDetailType;
-	/**
-	 * The type of LEO slide being rendered
-	 */
-	leoType: string;
+	media?: ImageType[];
 	/**
 	 * Sets the Header children.
 	 */
@@ -44,29 +41,9 @@ export type LEODetailLayoutProps = {
 	 * Sets the default open tab, if any, for the Accordion.
 	 */
 	defaultOpenAccordionTab?: AccordionProps['defaultOpen'];
-	/**
-	 * Overrides the Share Button icon.
-	 */
-	shareButtonIcon?: LEOHeaderLayoutProps['buttonIcon'];
-	/**
-	 * Sets the Share Button text.
-	 */
-	shareButtonText?: LEOHeaderLayoutProps['buttonText'];
-} & SVComponentWithChildren &
+} & SVComponentWithChildrenAndRef &
 	Omit<LEOSidebarLayoutProps, 'children'> &
-	Omit<
-		LEOHeaderLayoutProps,
-		| 'children'
-		| 'colorVariant'
-		| 'variant'
-		| 'title'
-		| 'favoritesData'
-		| 'pageUrl'
-		| 'pageTitle'
-		| 'buttonIcon'
-		| 'buttonText'
-		| 'asset'
-	> &
+	LEOHeaderLayoutProps &
 	React.HtmlHTMLAttributes<HTMLDivElement>;
 
 /**
@@ -89,53 +66,26 @@ export type LEODetailLayoutProps = {
  * - `--leo-detail-accordion-tab-padding-override` overrides the tab padding of the Accordion in the LEO Detail
  */
 
-const LEODetailLayout = forwardRef<
-	HTMLDivElement,
-	LEODetailLayoutProps
->(function LEODetailLayout(
-	{
-		data,
-		sliderMedia,
-		leoType,
-		assetFormat = {
-			defaultSize: {
-				width: 600,
-				aspect: 390 / 260,
-			},
-			sizes: [
-				{
-					minScreenWidth: '1000px',
-					width: 2160,
-					aspect: 332 / 230,
-				},
-				{
-					minScreenWidth: '600px',
-					width: 1024,
-					aspect: 662 / 441,
-				},
-			],
-			defaultFormat: 'jpg',
-			formats: ['avif', 'webp', 'jpg'],
-			gravity: { x: 1100, y: 600 },
-		},
-		popoverArgs,
-		headerChildren,
-		sidebarChildren,
-		accordionTabs,
-		defaultOpenAccordionTab = 'none',
-		shareButtonIcon,
-		shareButtonText,
-		className = '',
-		...otherProps
-	},
+const LEODetailLayout = ({
+	title,
+	id,
+	asset,
+	media,
+	aspectRatio = 390 / 260,
+	favoritesKey,
+	shareButtonProps,
+	headerChildren,
+	sidebarChildren,
+	accordionTabs,
+	defaultOpenAccordionTab = 'none',
+	className = '',
 	ref,
-) {
+	...otherProps
+}: LEODetailLayoutProps) => {
 	const classes = getClasses({
 		classes: ['leo-detail-layout', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-
-	const leoMedia = data.media?.[0];
 
 	return (
 		<ErrorBoundary name='LEO Detail Layout'>
@@ -144,27 +94,17 @@ const LEODetailLayout = forwardRef<
 				className={classes}
 				{...otherProps}
 			>
-				{leoMedia && data.title && (
-					<LEOHeaderLayout
-						sliderMedia={sliderMedia}
-						favoritesData={
-							data.recid
-								? {
-										id: data.recid,
-										type: leoType,
-								  }
-								: undefined
-						}
-						asset={leoMedia}
-						assetFormat={assetFormat}
-						title={data.title}
-						popoverArgs={popoverArgs}
-						buttonIcon={shareButtonIcon}
-						buttonText={shareButtonText}
-					>
-						{headerChildren}
-					</LEOHeaderLayout>
-				)}
+				<LEOHeaderLayout
+					media={media}
+					id={id}
+					favoritesKey={favoritesKey}
+					asset={asset}
+					aspectRatio={aspectRatio}
+					title={title}
+					shareButtonProps={shareButtonProps}
+				>
+					{headerChildren}
+				</LEOHeaderLayout>
 				<div className={styles['content-wrapper']}>
 					<LEOSidebarLayout>
 						{sidebarChildren}
@@ -197,6 +137,6 @@ const LEODetailLayout = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default LEODetailLayout;

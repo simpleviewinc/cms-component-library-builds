@@ -1,11 +1,9 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
-import { SVComponent, HeadingType } from '../../types/shared';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { CategoryMap, DataType } from '../../types/data-types';
-import { getVariantType } from '../../utils/utils';
-import Cover from '../Cover';
-import DateTidbit from '../DateTidbit';
+import Cover, { CoverProps } from '../Cover';
+import DateTidbit, { DateTidbitProps } from '../DateTidbit';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import { LinkProps } from '../Link';
 import { IconProps } from '../Icon';
@@ -14,13 +12,13 @@ import styles from './DynamicDateMarquee.module.css';
 
 export type DynamicDateMarqueeProps = {
 	/**
-	 * The array of objects representing the data to display.
+	 * The feature slide data that dsiplays as a Cover.
 	 */
-	data: DataType[];
+	featureSlide: CoverProps;
 	/**
-	 * An object with category IDs grouped into macro-categories.
+	 * The array of objects representing the non-feature slide data to display as Date Tidbits.
 	 */
-	listingsCategoryMap: CategoryMap;
+	slides: DateTidbitProps[];
 	/**
 	 * Determines the heading tag for the slides.
 	 */
@@ -49,35 +47,29 @@ export type DynamicDateMarqueeProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef;
 
 /**
  * DynamicDateMarquee displays event data as a cover and up to four tidits.
  */
 
-const DynamicDateMarquee = forwardRef<
-	HTMLDivElement,
-	DynamicDateMarqueeProps
->(function DynamicDateMarquee(
-	{
-		data,
-		listingsCategoryMap,
-		slideHeading = 3,
-		heading = 2,
-		headingTitle,
-		headingLink,
-		headingLinkEndIcon = {
-			def: faChevronRight,
-			iconSize: 'sm',
-		},
-		headingButtonText = 'View All',
-		fullwidth,
-		className = '',
-		...otherProps
+const DynamicDateMarquee = ({
+	featureSlide,
+	slides,
+	slideHeading = 3,
+	heading = 2,
+	headingTitle,
+	headingLink,
+	headingLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
 	},
+	headingButtonText = 'View All',
+	fullwidth,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: DynamicDateMarqueeProps) => {
 	const classes = getClasses({
 		classes: [
 			'dynamic-date-marquee',
@@ -87,56 +79,38 @@ const DynamicDateMarquee = forwardRef<
 		cssModules: [styles],
 	});
 
-	const sanitizedArr = data
-		.reduce<DataType[]>((acc, datum) => {
-			const dataType = getVariantType({
-				type: datum.type,
-				listingsCategoryMap,
-				primaryCategory: datum.primary_cat,
-			});
-			if (dataType === 'event') {
-				acc.push(datum);
-			}
-			return acc;
-		}, [])
-		.slice(0, 5);
+	const sanitizedArr = slides.slice(0, 4);
 
-	if (
-		sanitizedArr.length !== data.length &&
-		sanitizedArr.length === 5
-	) {
+	if (!featureSlide) {
 		if (
 			typeof process !== 'undefined' &&
 			process.env?.NODE_ENV !== 'production'
 		) {
 			// eslint-disable-next-line no-console
 			console.warn(
-				`Dynamic Date Marquee: Requires data of the type 'event'. Data that does not match that type will not render.`,
+				`Dynamic Dat Marquee: A featureSlide must be provided to render.`,
 			);
 		}
-	} else if (
-		sanitizedArr.length === 0 ||
-		sanitizedArr === undefined
-	) {
-		if (
-			typeof process !== 'undefined' &&
-			process.env?.NODE_ENV !== 'production'
-		) {
-			// eslint-disable-next-line no-console
-			console.warn(
-				`Dynamic Date Marquee: Requires data of the type 'event'. No events were provided. Component will not render.`,
-			);
-		}
-		return <div />;
 	}
-	if (sanitizedArr.length < 5) {
+	if (slides.length > 4) {
 		if (
 			typeof process !== 'undefined' &&
 			process.env?.NODE_ENV !== 'production'
 		) {
 			// eslint-disable-next-line no-console
 			console.warn(
-				`Dynamic Date Marquee: Requires five events to render - ${sanitizedArr.length} provided. Component will not render.`,
+				`Dynamic Date Marquee: Received too many slides in data. Only the first four will render.`,
+			);
+		}
+	}
+	if (slides.length < 4) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Date Marquee: Requires four events to render - ${slides.length} provided. Component will not render.`,
 			);
 		}
 		return <div />;
@@ -157,42 +131,26 @@ const DynamicDateMarquee = forwardRef<
 					buttonName={headingButtonText}
 				/>
 				<div className={styles['content-wrapper']}>
-					{sanitizedArr.map(
-						(datum, index) =>
-							index === 0 && (
-								<Cover
-									className={styles['slide-primary']}
-									key={datum.recid}
-									heading={slideHeading}
-									listingsCategoryMap={
-										listingsCategoryMap
-									}
-									data={datum}
-								/>
-							),
-					)}
+					<Cover
+						className={styles['slide-primary']}
+						key={featureSlide.id}
+						heading={slideHeading}
+						{...featureSlide}
+					/>
 					<div className={styles['slide-secondary-wrapper']}>
-						{sanitizedArr.map(
-							(datum, index) =>
-								index !== 0 && (
-									<DateTidbit
-										className={
-											styles['slide-secondary']
-										}
-										key={datum.recid}
-										heading={slideHeading}
-										listingsCategoryMap={
-											listingsCategoryMap
-										}
-										data={datum}
-									/>
-								),
-						)}
+						{sanitizedArr.map((slide) => (
+							<DateTidbit
+								className={styles['slide-secondary']}
+								key={slide.id}
+								heading={slideHeading}
+								{...slide}
+							/>
+						))}
 					</div>
 				</div>
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default DynamicDateMarquee;

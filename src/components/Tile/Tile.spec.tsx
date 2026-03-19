@@ -8,11 +8,17 @@ import styles from './Tile.module.css';
 
 expect.extend(toHaveNoViolations);
 
+const slideProps = {
+	background: slide.asset.thumbnail,
+	title: slide.title,
+	link: slide.link,
+};
+
 describe('Tile', () => {
 	it('renders the correct background image', () => {
 		render(
 			<Tile
-				data={slide}
+				{...slideProps}
 				data-testid='test-tile'
 			/>,
 		);
@@ -31,7 +37,7 @@ describe('Tile', () => {
 	it('renders a title', () => {
 		render(
 			<Tile
-				data={slide}
+				{...slideProps}
 				data-testid='test-tile'
 			/>,
 		);
@@ -44,7 +50,7 @@ describe('Tile', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<Tile
-				data={slide}
+				{...slideProps}
 				heading={3}
 				data-testid='test-tile'
 			/>,
@@ -60,7 +66,7 @@ describe('Tile', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Tile
-				data={slide}
+				{...slideProps}
 				heading={3}
 				data-testid='test-tile'
 			/>,

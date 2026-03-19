@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -6,41 +6,46 @@ import { getClasses } from '../../../lib/componentLib';
 import { WrapLink } from '../../Link';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const EventImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function EventsImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface EventImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'category' | 'venue' | 'nextDate'
+		> {}
+
+const EventImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'event',
+	category,
+	venue,
+	nextDate,
 	ref,
-) {
+	...otherProps
+}: EventImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['event', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
-	const category = (() => {
-		if (data.primary_cat) return data.primary_cat;
-		if (data.cat) return data.cat;
-		if (data.cats?.length) return data.cats[0];
-		if (data.subcats?.length) return data.subcats[0];
-		return null;
-	})();
 
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			nextDate={nextDate}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{!!data.venue?.title && (
+			{venue && (
 				<WrapLink
 					className={`${styles['meta-text']} ${styles['venue-wrapper']}`}
 					link={
-						data.venue?.url
+						venue.url
 							? {
-									url: data.venue.url,
+									url: venue.url,
 									target: '_blank',
 							  }
 							: undefined
@@ -51,7 +56,7 @@ const EventImageTidbit = forwardRef<
 						variant='textSm'
 						weight='medium'
 					>
-						{data.venue.title}
+						{venue.title}
 					</Text>
 				</WrapLink>
 			)}
@@ -67,6 +72,6 @@ const EventImageTidbit = forwardRef<
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default EventImageTidbit;

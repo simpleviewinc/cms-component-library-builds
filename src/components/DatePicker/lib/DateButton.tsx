@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './DateButton.module.css';
 
@@ -29,51 +29,45 @@ export type DateButtonProps = {
 		| 'trailing-edge'
 		| 'middle'
 		| 'disabled';
-} & SVComponent &
-	React.ButtonHTMLAttributes<HTMLButtonElement>;
+} & SVComponentWithRef<'button'>;
 
 /**
  * DateButton provides a button for date selection in a calendar.
  */
-const DateButton = forwardRef<HTMLButtonElement, DateButtonProps>(
-	function DateButton(
-		{
-			dayOfMonth,
-			size = 'sm',
-			active = false,
-			selected = false,
-			rangePosition = 'middle',
-			className = '',
-			...args
-		},
-		ref,
-	) {
-		const classesArr = ['date-button', size];
+const DateButton = ({
+	dayOfMonth,
+	size = 'sm',
+	active = false,
+	selected = false,
+	rangePosition = 'middle',
+	className = '',
+	ref,
+	...args
+}: DateButtonProps) => {
+	const classesArr = ['date-button', size];
 
-		if (active) {
-			classesArr.push('active');
-		}
+	if (active) {
+		classesArr.push('active');
+	}
 
-		if (selected) {
-			classesArr.push('selected');
-			classesArr.push(`position-${rangePosition}`);
-		}
+	if (selected) {
+		classesArr.push('selected');
+		classesArr.push(`position-${rangePosition}`);
+	}
 
-		const classes = getClasses({
-			classes: [...classesArr, ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+	const classes = getClasses({
+		classes: [...classesArr, ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<button
-				ref={ref}
-				className={classes}
-				{...args}
-			>
-				{dayOfMonth}
-			</button>
-		);
-	},
-);
-
+	return (
+		<button
+			ref={ref}
+			className={classes}
+			{...args}
+		>
+			{dayOfMonth}
+		</button>
+	);
+};
 export default DateButton;

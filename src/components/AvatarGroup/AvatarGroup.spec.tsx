@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import AvatarGroup, { type AvatarGroupProps } from './AvatarGroup';
 import { image } from '../../utils/test-data/Widgets/image';
+import { transformWidgetImagetoMediaType } from '../Avatar/Avatar.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -29,7 +30,7 @@ const avatarGroupProps: AvatarGroupProps = {
 	headerText: 'Jeff Goldblum',
 	subHeaderText: 'Feb. 13, 2025',
 	avatarData: {
-		avatarAsset: image,
+		avatarAsset: transformWidgetImagetoMediaType(image, 'xl'),
 		avatarSize: 'xl',
 		avatarDefaultAsset: defaultSVG,
 		'aria-label': 'Avatar',

@@ -1,32 +1,29 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import {
-	SVComponentWithChildren,
-	HeadingType,
+	ImageType,
+	SVSharedCollectionTypeBase,
+	SVComponentWithChildrenAndRef,
 } from '../../../types/shared';
-import { ListingType } from '../../../types/LEO/ListingType';
-import { EventType } from '../../../types/LEO/EventType';
-import { OfferType } from '../../../types/LEO/OfferType';
 import { WrapLink } from '../../Link';
-import ListingMedia, { ListingMediaProps } from '../../ListingMedia';
+import ListingMedia from '../../ListingMedia';
 import { Text } from '../../Text';
 import ErrorBoundary from '../../ErrorBoundary';
-import { POI } from '../../Map/types';
 import styles from '../LEOSlide.module.css';
 
-export type LEOSlideLayoutProps = {
+export type LEOSlideLayoutProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'title'
+	| 'id'
+	| 'hasTripBuilder'
+	| 'link'
+	| 'heading'
+	| 'favoritesKey'
+> & {
 	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
+	 * Array of transformed image assets in ImageType format
 	 */
-	data: ListingType | EventType | OfferType;
-	/**
-	 * Determines the heading tag in the Slide's title.
-	 */
-	heading: HeadingType;
-	/**
-	 * Tuple to set the aspect ratio, `[width, height]`
-	 */
-	imageAspectRatio?: [number, number];
+	assets: ImageType[];
 	/**
 	 * Component or information displayed to the left of the image when in the large variant.
 	 */
@@ -39,131 +36,90 @@ export type LEOSlideLayoutProps = {
 	 * A sticker, such as a date or difficulty, that sits above the children in the large variant and shifts it's placement higher when in small variant or when the large variant viewport has a mobile viewport.
 	 */
 	stickerContent?: React.ReactNode;
-	/**
-	 * The type of LEO slide being rendered
-	 */
-	leoType: string;
-} & SVComponentWithChildren &
-	Omit<ListingMediaProps, 'asset' | ' link' | ' favoritesData'> &
+} & SVComponentWithChildrenAndRef &
 	React.HTMLAttributes<HTMLDivElement>;
-
-export type LEOSlideMapLayoutProps = {
-	pageLayoutType?: 'map' | 'default';
-	onMapButtonClickHandler?: React.Dispatch<
-		React.SetStateAction<POI['recid']>
-	>;
-	onMapButtonClickCallback?: () => void;
-	rateLabel?: string;
-	numberOfDeals?: number;
-} & LEOSlideLayoutProps;
 
 /**
  * The `LEOSlideLayout` component handles the layout of the LEO Slides.
  */
-const LEOSlideLayout = forwardRef<HTMLDivElement, LEOSlideLayoutProps>(
-	function LEOSlideLayout(
-		{
-			data,
-			assetFormat,
-			contentLeft,
-			contentRight,
-			stickerContent,
-			leoType,
-			hasTripBuilder,
-			heading,
-			className = '',
-			children,
-			imageAspectRatio: _imageAspectRatio,
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['leo-slide', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		let leoMedia = data.media;
-		if (!data.media && (data as OfferType)) {
-			leoMedia = [
-				{
-					mediaurl: (data as OfferType).mediaurl,
-					mediatype: (data as OfferType).mediatype,
-					mediaid: (data as OfferType).mediaid,
-				},
-			];
-		}
-		return (
-			<ErrorBoundary name='LEO Slide'>
-				<div
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				>
-					<div className={styles['flex-wrapper']}>
-						<div className={styles['content-wrapper']}>
-							{stickerContent && (
-								<span className={styles.sticker}>
-									{stickerContent}
-								</span>
-							)}
-							<WrapLink
-								className={styles['slide-wraplink']}
-								link={
-									data.url
-										? { url: data.url }
-										: undefined
-								}
-							>
-								<Text
-									as={`h${heading}`}
-									className={styles.title}
-								>
-									{data.title}
-								</Text>
-							</WrapLink>
-							<div className={styles.content}>
-								{children}
-							</div>
-						</div>
-						{contentRight && (
-							<div className={styles['content-right']}>
-								{contentRight}
-							</div>
-						)}
-					</div>
-					<div className={styles['image-wrapper']}>
-						{contentLeft && (
-							<span className={styles['left-content']}>
-								{contentLeft}
+const LEOSlideLayout = ({
+	id,
+	title,
+	link,
+	assets,
+	contentLeft,
+	contentRight,
+	stickerContent,
+	favoritesKey,
+	hasTripBuilder,
+	heading = 2,
+	className = '',
+	children,
+	...otherProps
+}: LEOSlideLayoutProps) => {
+	const classes = getClasses({
+		classes: ['leo-slide', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	return (
+		<ErrorBoundary name='LEO Slide'>
+			<div
+				className={classes}
+				{...otherProps}
+			>
+				<div className={styles['flex-wrapper']}>
+					<div className={styles['content-wrapper']}>
+						{stickerContent && (
+							<span className={styles.sticker}>
+								{stickerContent}
 							</span>
 						)}
-						{leoMedia && (
-							<ListingMedia
-								className={styles.media}
-								asset={leoMedia}
-								assetFormat={assetFormat}
-								favBtnPadding={16}
-								favoritesData={
-									data.recid
-										? {
-												type: leoType,
-												id: data.recid,
-										  }
-										: undefined
-								}
-								link={
-									data.url
-										? { url: data.url }
-										: undefined
-								}
-								hasTripBuilder={hasTripBuilder}
-							/>
-						)}
+						<WrapLink
+							className={styles['slide-wraplink']}
+							link={link}
+						>
+							<Text
+								as={`h${heading}`}
+								className={styles.title}
+							>
+								{title}
+							</Text>
+						</WrapLink>
+						<div className={styles.content}>{children}</div>
 					</div>
+					{contentRight && (
+						<div className={styles['content-right']}>
+							{contentRight}
+						</div>
+					)}
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+				<div className={styles['image-wrapper']}>
+					{contentLeft && (
+						<span className={styles['left-content']}>
+							{contentLeft}
+						</span>
+					)}
+					{assets.length > 0 && (
+						<ListingMedia
+							className={styles.media}
+							assets={assets}
+							favBtnPadding={16}
+							favoritesData={
+								id && favoritesKey
+									? {
+											type: favoritesKey,
+											id,
+									  }
+									: undefined
+							}
+							link={link}
+							hasTripBuilder={hasTripBuilder}
+						/>
+					)}
+				</div>
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default LEOSlideLayout;

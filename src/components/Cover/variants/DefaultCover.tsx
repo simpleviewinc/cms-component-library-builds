@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -6,61 +6,59 @@ import CoverLayoutTemplate, {
 import { Text } from '../../Text';
 import PhotoCredit from '../../PhotoCredit';
 import LineClamp from '../../LineClamp';
+import { injectDangerousHtml } from '../../../utils/utils';
 import styles from '../Cover.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-export type DefaultCoverProps = {
-	photoCredit?: boolean;
-	hidePhotoCreditIcon?: boolean;
-} & CoverLayoutTemplateProps;
+export type DefaultCoverProps = Pick<
+	SVSharedCollectionTypeBase,
+	'photoCredit' | 'hidePhotoCreditIcon' | 'description' | 'credit'
+> &
+	CoverLayoutTemplateProps & { type?: 'default' };
 
-const DefaultCover = forwardRef<HTMLElement, DefaultCoverProps>(
-	function DefaultCover(
-		{
-			data,
-			photoCredit = false,
-			hidePhotoCreditIcon = false,
-			heading = 2,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['cover-default', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const DefaultCover = ({
+	photoCredit = true,
+	hidePhotoCreditIcon = false,
+	heading = 2,
+	className = '',
+	description,
+	credit,
+	ref,
+	...otherProps
+}: DefaultCoverProps) => {
+	const classes = getClasses({
+		classes: ['cover-default', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<CoverLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				{...otherProps}
-				className={classes}
-			>
-				{!!data.description?.trim().length && (
-					<Text
-						className={styles.description}
-						as='div'
-						variant='bodyXs'
-						weight='medium'
-					>
-						<LineClamp maxLine={2}>
-							{data.description}
-						</LineClamp>
-					</Text>
-				)}
-				{!!data.credit && !!photoCredit && (
-					<PhotoCredit
-						className={styles['cover-photo-tag']}
-						hideIcon={hidePhotoCreditIcon}
-						variant='contained'
-						title={data.credit}
-					/>
-				)}
-			</CoverLayoutTemplate>
-		);
-	},
-);
-
+	return (
+		<CoverLayoutTemplate
+			ref={ref}
+			heading={heading}
+			{...otherProps}
+			className={classes}
+		>
+			{description && (
+				<Text
+					className={styles.description}
+					as='div'
+					variant='bodyXs'
+					weight='medium'
+				>
+					<LineClamp maxLine={2}>
+						<Text {...injectDangerousHtml(description)} />
+					</LineClamp>
+				</Text>
+			)}
+			{credit && !!photoCredit && (
+				<PhotoCredit
+					className={styles['cover-photo-tag']}
+					hideIcon={hidePhotoCreditIcon}
+					variant='contained'
+					title={credit}
+				/>
+			)}
+		</CoverLayoutTemplate>
+	);
+};
 export default DefaultCover;

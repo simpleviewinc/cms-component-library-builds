@@ -1,11 +1,11 @@
-import React, { forwardRef, useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { faPlay } from '@fortawesome/pro-solid-svg-icons';
-import ReactPlayer from 'react-player/lazy';
+import ReactPlayer from 'react-player';
 import IconButton from '../IconButton';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './Video.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Video.module.css';
 
 export type VideoProps = {
 	/**
@@ -56,102 +56,96 @@ export type VideoProps = {
 	 * Calls a function to change the value of reset.
 	 */
 	handleReset?: (bool: boolean) => void;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The Video component acts as a wrapper for the ReactPlayer component. It is used to display videos from virtually any source.
  */
-const VideoPlayer = forwardRef<HTMLDivElement, VideoProps>(
-	function Video(
-		{
-			source,
-			controls = true,
-			muted = true,
-			loop = false,
-			autoplay = false,
-			thumbnail = undefined,
-			vertical = false,
-			playing,
-			onPlay,
-			onPause,
-			reset,
-			handleReset,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'video-player',
-				vertical ? 'vertical' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const playIcon = (
-			<IconButton
-				def={faPlay}
-				label='play video'
-			/>
-		);
-		const defaultVideoSource = source;
-		const [videoUrl, setVideoUrl] = useState(source);
-		const [playingStatus, setPlayingStatus] = useState(false);
-		const playerRef = useRef<ReactPlayer>(null);
+const VideoPlayer = ({
+	source,
+	controls = true,
+	muted = true,
+	loop = false,
+	autoplay = false,
+	thumbnail = undefined,
+	vertical = false,
+	playing,
+	onPlay,
+	onPause,
+	reset,
+	handleReset,
+	className = '',
+	ref,
+	...otherProps
+}: VideoProps) => {
+	const classes = getClasses({
+		classes: [
+			'video-player',
+			vertical ? 'vertical' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const playIcon = (
+		<IconButton
+			def={faPlay}
+			label='play video'
+		/>
+	);
+	const defaultVideoSource = source;
+	const [videoUrl, setVideoUrl] = useState(source);
+	const [playingStatus, setPlayingStatus] = useState(false);
+	const playerRef = useRef<HTMLVideoElement | null>(null);
 
-		useEffect(() => {
-			if (playing) {
-				setPlayingStatus(playing);
-			} else if (thumbnail) {
-				setPlayingStatus(true);
-			} else {
-				setPlayingStatus(autoplay);
-			}
-		}, [playing, thumbnail, autoplay]);
+	useEffect(() => {
+		if (playing) {
+			setPlayingStatus(playing);
+		} else if (thumbnail) {
+			setPlayingStatus(true);
+		} else {
+			setPlayingStatus(autoplay);
+		}
+	}, [playing, thumbnail, autoplay]);
 
-		useEffect(() => {
-			if (playerRef.current && reset === true) {
-				playerRef.current.seekTo(0);
-				setVideoUrl('');
-				if (handleReset) {
-					handleReset(false);
-				}
-			}
-			if (playerRef.current && reset === false) {
-				setVideoUrl(defaultVideoSource);
-			}
-		}, [reset, playerRef, handleReset, defaultVideoSource]);
+	useEffect(() => {
+		if (playerRef.current && reset === true) {
+			setVideoUrl('');
+			setTimeout(() => {
+				setVideoUrl(source); // Remounts the player at the beginning
+				if (handleReset) handleReset(false);
+			}, 10);
+		}
+		if (playerRef.current && reset === false) {
+			setVideoUrl(defaultVideoSource);
+		}
+	}, [reset, playerRef, handleReset, defaultVideoSource, source]);
 
-		return (
-			<ErrorBoundary name='Video Player'>
-				<div
-					className={classes}
-					ref={ref}
-					{...otherProps}
-				>
-					<ReactPlayer
-						ref={playerRef}
-						className={styles['video-player']}
-						url={videoUrl}
-						controls={controls}
-						muted={autoplay ? true : muted}
-						volume={1}
-						loop={loop}
-						playing={playingStatus}
-						playsinline={autoplay}
-						playIcon={playIcon}
-						light={thumbnail || false}
-						onPlay={onPlay}
-						onPause={onPause}
-						width='auto'
-						height='auto'
-					/>
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
-
+	return (
+		<ErrorBoundary name='Video Player'>
+			<div
+				className={classes}
+				ref={ref}
+				{...otherProps}
+			>
+				<ReactPlayer
+					ref={playerRef}
+					className={styles['video-player']}
+					src={videoUrl}
+					controls={controls}
+					muted={autoplay ? true : muted}
+					volume={1}
+					loop={loop}
+					playing={playingStatus}
+					playsInline={autoplay}
+					playIcon={playIcon}
+					light={thumbnail || false}
+					onPlay={onPlay}
+					onPause={onPause}
+					width='auto'
+					height='auto'
+				/>
+			</div>
+		</ErrorBoundary>
+	);
+};
 export default VideoPlayer;

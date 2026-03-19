@@ -1,9 +1,22 @@
-import type { ListingType } from '../../types/LEO/ListingType';
-import type { ListingDetailType } from '../../types/LEO/detail/ListingDetailType';
+import { ReactNode } from 'react';
+import { MapPinSlideProps } from '../MapPinSlide';
+import { IconProps } from '../Icon';
 
 export type Coordinates = {
-	lat: number;
-	long: number;
+	longitude: number;
+	latitude: number;
 };
 
-export type POI = ListingType | ListingDetailType;
+export type MapMarkerIconProps = Omit<
+	IconProps,
+	'iconSize' | 'customSize' | 'widthType'
+>;
+
+export type MapMarkerIcon = ReactNode | MapMarkerIconProps;
+
+export interface MapPoi extends Coordinates {
+	id?: string | number;
+	title?: string;
+	icon?: MapMarkerIcon;
+	slideProps?: Omit<Partial<MapPinSlideProps>, 'title'>;
+}

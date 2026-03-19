@@ -1,8 +1,8 @@
 /* eslint-disable no-case-declarations */
 
-import React, { forwardRef, lazy, Suspense } from 'react';
+import React, { lazy, Suspense } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LEOFilter } from './types';
 import styles from './LEOFilters.module.css';
@@ -29,8 +29,7 @@ export type LEOFiltersProps = {
 	 * Filter controls
 	 */
 	filters: LEOFilter[];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * LEO Filters displays a list of programmatically defined filters.
@@ -62,70 +61,26 @@ export type LEOFiltersProps = {
  * where `ControlProps` is the props type of the custom control component.
  * See the "Custom Filters" story below for a code example.
  */
-const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
-	function LEOFilters(
-		{ filters, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['leo-filters', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const LEOFilters = ({
+	filters,
+	className = '',
+	ref,
+	...otherProps
+}: LEOFiltersProps) => {
+	const classes = getClasses({
+		classes: ['leo-filters', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='LEOFilters'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					{filters.map((filterProps) => {
-						if (filterProps.uiControl === 'custom') {
-							const rest = {
-								...filterProps,
-							};
-							delete rest.title;
-							delete rest.hideTitle;
-							delete rest.uiControl;
-							delete rest.component;
-
-							const CustomControl = filterProps.component;
-
-							if (!CustomControl) {
-								return null;
-							}
-
-							return (
-								<div
-									className={`leo-filter-control ${filterProps.uiControl}`}
-									key={filterProps.title}
-								>
-									{!!filterProps.title &&
-										!filterProps.hideTitle && (
-											<div
-												className={`${styles['filter-label']} leo-filter-label`}
-											>
-												{filterProps.title}
-											</div>
-										)}
-									<CustomControl {...rest} />
-								</div>
-							);
-						}
-
-						const Control:
-							| React.LazyExoticComponent<
-									(props: LEOFilter) => JSX.Element
-							  >
-							| undefined =
-							filterControlsMap[
-								filterProps.uiControl as keyof typeof filterControlsMap
-							];
-
-						if (!Control) {
-							return null;
-						}
-
+	return (
+		<ErrorBoundary name='LEOFilters'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{filters.map((filterProps) => {
+					if (filterProps.uiControl === 'custom') {
 						const rest = {
 							...filterProps,
 						};
@@ -134,31 +89,75 @@ const LEOFilters = forwardRef<HTMLDivElement, LEOFiltersProps>(
 						delete rest.uiControl;
 						delete rest.component;
 
+						const CustomControl = filterProps.component;
+
+						if (!CustomControl) {
+							return null;
+						}
+
 						return (
-							<Suspense
+							<div
+								className={`leo-filter-control ${filterProps.uiControl}`}
 								key={filterProps.title}
-								fallback={<div aria-busy='true' />}
 							>
-								<div
-									className={`leo-filter-control ${filterProps.uiControl}`}
-								>
-									{!!filterProps.title &&
-										!filterProps.hideTitle && (
-											<div
-												className={`${styles['filter-label']} leo-filter-label`}
-											>
-												{filterProps.title}
-											</div>
-										)}
-									<Control {...rest} />
-								</div>
-							</Suspense>
+								{!!filterProps.title &&
+									!filterProps.hideTitle && (
+										<div
+											className={`${styles['filter-label']} leo-filter-label`}
+										>
+											{filterProps.title}
+										</div>
+									)}
+								<CustomControl {...rest} />
+							</div>
 						);
-					})}
-				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+					}
+
+					const Control:
+						| React.LazyExoticComponent<
+								(props: LEOFilter) => React.JSX.Element
+						  >
+						| undefined =
+						filterControlsMap[
+							filterProps.uiControl as keyof typeof filterControlsMap
+						];
+
+					if (!Control) {
+						return null;
+					}
+
+					const rest = {
+						...filterProps,
+					};
+					delete rest.title;
+					delete rest.hideTitle;
+					delete rest.uiControl;
+					delete rest.component;
+
+					return (
+						<Suspense
+							key={filterProps.title}
+							fallback={<div aria-busy='true' />}
+						>
+							<div
+								className={`leo-filter-control ${filterProps.uiControl}`}
+							>
+								{!!filterProps.title &&
+									!filterProps.hideTitle && (
+										<div
+											className={`${styles['filter-label']} leo-filter-label`}
+										>
+											{filterProps.title}
+										</div>
+									)}
+								<Control {...rest} />
+							</div>
+						</Suspense>
+					);
+				})}
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default LEOFilters;

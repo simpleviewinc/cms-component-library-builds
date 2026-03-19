@@ -11,9 +11,10 @@ import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import {
 	mediaGallery,
-	accommodation,
+	lodging,
 	restaurant,
 } from '../../utils/test-data';
+import { getAssetUrl } from '../../utils/utils';
 
 expect.extend(toHaveNoViolations);
 
@@ -33,7 +34,7 @@ export type DemoProps = {
 describe('LightboxMedia', () => {
 	const Demo = ({
 		type = 'image',
-		media = { id: '1', defaultSource: { imageUrl: '' } },
+		media = { id: '1', defaultSource: { url: '' } },
 	}: DemoProps) => {
 		const [lightBoxOpen, setLightBoxOpen] = useState<
 			boolean | boolean[]
@@ -57,7 +58,9 @@ describe('LightboxMedia', () => {
 						<Image
 							id={mediaGallery.asset._id}
 							defaultSource={{
-								imageUrl: mediaGallery.asset.thumbnail,
+								url: getAssetUrl({
+									asset: mediaGallery.asset,
+								}),
 							}}
 						/>
 					</LightboxButton>
@@ -79,7 +82,7 @@ describe('LightboxMedia', () => {
 				type='image'
 				media={{
 					id: '1',
-					defaultSource: { imageUrl: '' },
+					defaultSource: { url: '' },
 				}}
 			/>,
 		);
@@ -109,7 +112,7 @@ describe('LightboxMedia', () => {
 
 	it('renders slider source, credit, and caption', async () => {
 		const user = userEvent.setup();
-		const testUrl = mediaGallery.asset.thumbnail;
+		const testUrl = getAssetUrl({ asset: mediaGallery.asset });
 		const testCredit = 'Test credit';
 		const testCaption = 'Test caption';
 		render(
@@ -117,7 +120,7 @@ describe('LightboxMedia', () => {
 				type='image'
 				media={{
 					id: '1',
-					defaultSource: { imageUrl: testUrl },
+					defaultSource: { url: testUrl },
 					credit: testCredit,
 					caption: testCaption,
 				}}
@@ -137,12 +140,12 @@ describe('LightboxMedia', () => {
 
 	it('renders slider sources and captions', async () => {
 		const user = userEvent.setup();
-		const testItems = [mediaGallery, accommodation, restaurant];
+		const testItems = [mediaGallery, lodging, restaurant];
 		const mappedTestSliderItems = testItems.map((item) => ({
 			_id: item._id,
-			source: item.asset.videourl || item.asset.thumbnail,
+			source: getAssetUrl({ asset: item.asset, isVideo: true }),
 			type: item.asset.type,
-			defaultImage: item.asset.thumbnail,
+			defaultImage: getAssetUrl({ asset: item.asset }),
 			caption:
 				'Lorem ipsum dolor sit amet, consectetur adipiscing elit',
 		}));
@@ -179,7 +182,7 @@ describe('LightboxMedia', () => {
 				type='image'
 				media={{
 					id: '1',
-					defaultSource: { imageUrl: '' },
+					defaultSource: { url: '' },
 				}}
 			/>,
 		);

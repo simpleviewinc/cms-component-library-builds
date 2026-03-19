@@ -1,11 +1,177 @@
 :where(.banner) {
-	--display-banner: var(--display-banner-override, grid);
-	--line-clamp-max-line-override: var(--line-clamp-banner-override);
-	display: var(--display-banner);
-	justify-content: var(--justify-content-banner, flex-start);
-	gap: var(--gap-banner, 12px);
-	grid-template-columns: var(--grid-template-columns-banner, 1fr);
-	grid-template-rows: var(--grid-template-rows-banner, auto);
+	/* Layout variables */
+	--banner-display: var(--banner-display-override, grid);
+	--banner-justify-content: var(
+		--banner-justify-content-override,
+		flex-start
+	);
+	--banner-gap: var(--banner-gap-override, 12px);
+	--banner-grid-template-columns: var(
+		--banner-grid-template-columns-override,
+		1fr
+	);
+	--banner-grid-template-rows: var(
+		--banner-grid-template-rows-override,
+		auto
+	);
+
+	/* Image variables */
+	--banner-image-wrapper-width: var(
+		--banner-image-wrapper-width-override,
+		100%
+	);
+	--banner-image-wrapper-grid-row: var(
+		--banner-image-wrapper-grid-row-override,
+		1 / span 2
+	);
+	--banner-image-wrapper-grid-column: var(
+		--banner-image-wrapper-grid-column-override,
+		1
+	);
+	--banner-image-border-radius: var(
+		--banner-image-border-radius-override,
+		16px
+	);
+
+	/* Content variables */
+	--banner-content-wrapper-grid-row: var(
+		--banner-content-wrapper-grid-row-override,
+		3
+	);
+	--banner-content-wrapper-grid-column: var(
+		--banner-content-wrapper-grid-column-override,
+		1
+	);
+
+	/* Title variables */
+	--banner-title-margin-bottom: var(
+		--banner-title-margin-bottom-override,
+		0.25rem
+	);
+	--banner-title-font-size: var(
+		--banner-title-font-size-override,
+		var(--font-size-display-xs)
+	);
+	--banner-title-line-height: var(
+		--banner-title-line-height-override,
+		var(--font-lineheight-display-xs)
+	);
+	--banner-title-letter-spacing: var(
+		--banner-title-letter-spacing-override,
+		var(--font-letterspacing-display-xs)
+	);
+
+	/* Description variables */
+	--banner-description-margin-bottom: var(
+		--banner-description-margin-bottom-override,
+		1rem
+	);
+	--banner-description-font-size: var(
+		--banner-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--banner-description-line-height: var(
+		--banner-description-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--banner-description-letter-spacing: var(
+		--banner-description-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	--banner-description-color: var(
+		--banner-description-color-override,
+		var(--gray-600)
+	);
+
+	/* Button variables */
+	--banner-button-width: var(
+		--banner-button-width-override,
+		fit-content
+	);
+
+	/* Date wrapper variables (with-date variant) */
+	--banner-date-wrapper-grid-row: var(
+		--banner-date-wrapper-grid-row-override,
+		2
+	);
+	--banner-date-wrapper-grid-column: var(
+		--banner-date-wrapper-grid-column-override,
+		1
+	);
+	--banner-date-wrapper-mobile-display: var(
+		--banner-date-wrapper-mobile-display-override,
+		inline-block
+	);
+	--banner-date-wrapper-mobile-padding-block: var(
+		--banner-date-wrapper-mobile-padding-block-override,
+		14px
+	);
+	--banner-date-wrapper-mobile-padding-inline: var(
+		--banner-date-wrapper-mobile-padding-inline-override,
+		14px
+	);
+	--banner-date-wrapper-non-mobile-display: var(
+		--banner-date-wrapper-non-mobile-display-override,
+		none
+	);
+	--banner-date-wrapper-non-mobile-margin-bottom: var(
+		--banner-date-wrapper-non-mobile-margin-bottom-override,
+		1rem
+	);
+
+	/* Legacy variable support */
+	--display-banner: var(--banner-display);
+	--justify-content-banner: var(--banner-justify-content);
+	--gap-banner: var(--banner-gap);
+	--grid-template-columns-banner: var(--banner-grid-template-columns);
+	--grid-template-rows-banner: var(--banner-grid-template-rows);
+	--grid-row-image: var(--banner-image-wrapper-grid-row);
+	--grid-column-image: var(--banner-image-wrapper-grid-column);
+	--width-image-wrapper: var(--banner-image-wrapper-width);
+	--border-radius-image: var(--banner-image-border-radius);
+	--grid-row-content: var(--banner-content-wrapper-grid-row);
+	--grid-column-content: var(--banner-content-wrapper-grid-column);
+	--margin-bottom-title: var(--banner-title-margin-bottom);
+	--font-size-title-override: var(--banner-title-font-size);
+	--line-height-title-override: var(--banner-title-line-height);
+	--letter-spacing-title-override: var(--banner-title-letter-spacing);
+	--margin-bottom-description: var(
+		--banner-description-margin-bottom
+	);
+	--font-size-description-override: var(
+		--banner-description-font-size
+	);
+	--line-height-description-override: var(
+		--banner-description-line-height
+	);
+	--letter-spacing-description-override: var(
+		--banner-description-letter-spacing
+	);
+	--color-description-override: var(--banner-description-color);
+	--width-button: var(--banner-button-width);
+	--grid-row-date: var(--banner-date-wrapper-grid-row);
+	--grid-column-date: var(--banner-date-wrapper-grid-column);
+	--display-date-wrapper-mobile: var(
+		--banner-date-wrapper-mobile-display
+	);
+	--padding-block-date-wrapper-mobile: var(
+		--banner-date-wrapper-mobile-padding-block
+	);
+	--padding-inline-date-wrapper-mobile: var(
+		--banner-date-wrapper-mobile-padding-inline
+	);
+	--display-date-wrapper-non-mobile: var(
+		--banner-date-wrapper-non-mobile-display
+	);
+	--margin-bottom-date-wrapper-non-mobile: var(
+		--banner-date-wrapper-non-mobile-margin-bottom
+	);
+
+	display: var(--banner-display);
+	justify-content: var(--banner-justify-content);
+	gap: var(--banner-gap);
+	grid-template-columns: var(--banner-grid-template-columns);
+	grid-template-rows: var(--banner-grid-template-rows);
 	position: relative;
 	container-type: inline-size;
 }
@@ -26,20 +192,20 @@
 }
 
 :where(.banner .content-wrapper) {
-	grid-row: var(--grid-row-content, 3);
-	grid-column: var(--grid-column-content, 1);
+	grid-row: var(--grid-row-content);
+	grid-column: var(--grid-column-content);
 }
 
 :where(.banner .image-wrapper) {
 	position: relative;
-	grid-row: var(--grid-row-image, 1 / span 2);
-	grid-column: var(--grid-column-image, 1);
-	width: var(--width-image-wrapper, 100%);
+	grid-row: var(--grid-row-image);
+	grid-column: var(--grid-column-image);
+	width: var(--width-image-wrapper);
 }
 
 :where(.banner .img-cont) {
 	width: 100%;
-	border-radius: var(--border-radius-image, 16px);
+	border-radius: var(--border-radius-image);
 }
 
 :where(.banner:has(a):hover .title) {
@@ -47,43 +213,25 @@
 }
 
 :where(.banner .title) {
-	margin-bottom: var(--margin-bottom-title, 0.25rem);
-	font-size: var(
-		--font-size-title-override,
-		var(--font-size-display-xs)
-	);
-	line-height: var(
-		--line-height-title-override,
-		var(--font-lineheight-display-xs)
-	);
-	letter-spacing: var(
-		--letter-spacing-title-override,
-		var(--font-letterspacing-display-xs)
-	);
+	margin-bottom: var(--margin-bottom-title);
+	font-size: var(--font-size-title-override);
+	line-height: var(--line-height-title-override);
+	letter-spacing: var(--letter-spacing-title-override);
 }
 
 :where(.banner .description-wrapper) {
-	margin-bottom: var(--margin-bottom-description, 1rem);
+	margin-bottom: var(--margin-bottom-description);
 }
 
 :where(.banner .description) {
-	font-size: var(
-		--font-size-description-override,
-		var(--font-size-body-sm)
-	);
-	line-height: var(
-		--line-height-description-override,
-		var(--font-lineheight-body-sm)
-	);
-	letter-spacing: var(
-		--letter-spacing-description-override,
-		var(--font-letterspacing-body-sm)
-	);
-	color: var(--color-description-override, var(--gray-600));
+	font-size: var(--font-size-description-override);
+	line-height: var(--line-height-description-override);
+	letter-spacing: var(--letter-spacing-description-override);
+	color: var(--color-description-override);
 }
 
 :where(.banner .banner-link-btn) {
-	width: var(--width-button, fit-content);
+	width: var(--width-button);
 }
 
 :where(.banner a.title-wraplink)::before,
@@ -105,36 +253,35 @@
 
 /* Date */
 :where(.banner.with-date) {
-	--display-banner: var(--display-banner-override, grid);
 	grid-template-columns: var(
 		--grid-template-columns-banner-with-date,
-		var(--grid-template-columns-banner, 1fr)
+		var(--banner-grid-template-columns)
 	);
 	grid-template-rows: var(
 		--grid-template-rows-banner-with-date,
-		var(--grid-template-rows-banner, auto)
+		var(--banner-grid-template-rows)
 	);
 }
 
 :where(.banner.with-date .date-wrapper.mobile-view) {
-	display: var(--display-date-wrapper-mobile, inline-block);
-	padding-block: var(--padding-block-date-wrapper-mobile, 14px);
-	padding-inline: var(--padding-inline-date-wrapper-mobile, 14px);
+	display: var(--display-date-wrapper-mobile);
+	padding-block: var(--padding-block-date-wrapper-mobile);
+	padding-inline: var(--padding-inline-date-wrapper-mobile);
 }
 
 :where(.banner.with-date .date-wrapper.non-mobile-view) {
-	display: var(--display-date-wrapper-non-mobile, none);
+	display: var(--display-date-wrapper-non-mobile);
 }
 
 :where(.banner.with-date .image-wrapper) {
-	grid-row: var(--grid-row-image, 1 / span 2);
-	grid-column: var(--grid-column-image, 1);
+	grid-row: var(--grid-row-image);
+	grid-column: var(--grid-column-image);
 }
 
 :where(.banner.with-date .date-wrapper) {
 	position: relative;
-	grid-row: var(--grid-row-date, 2);
-	grid-column: var(--grid-column-date, 1);
+	grid-row: var(--grid-row-date);
+	grid-column: var(--grid-column-date);
 	z-index: var(--layer-2);
 }
 
@@ -143,113 +290,107 @@
 }
 
 :where(.banner.with-date .content-wrapper) {
-	grid-row: var(--grid-row-content, 3);
-	grid-column: var(--grid-column-content, 1);
+	grid-row: var(--grid-row-content);
+	grid-column: var(--grid-column-content);
 }
 
 @container (min-width: 37.5em) {
 	:where(.banner) {
-		--display-banner: var(--display-banner-override, grid);
+		--banner-line-clamp-max-line: 4;
+		--banner-gap: 2rem;
+		--banner-grid-template-columns: auto;
+		--banner-grid-template-rows: 1fr;
+		--banner-image-wrapper-width: 325px;
+		--banner-image-wrapper-grid-row: 1;
+		--banner-image-wrapper-grid-column: 1;
+		--banner-content-wrapper-grid-row: 1;
+		--banner-content-wrapper-grid-column: 2;
+		--banner-title-font-size: var(--font-size-display-sm);
+		--banner-title-line-height: var(--font-lineheight-display-sm);
+		--banner-title-letter-spacing: var(
+			--font-letterspacing-display-sm
+		);
+		--banner-date-wrapper-mobile-display: none;
+		--banner-date-wrapper-non-mobile-display: inline-block;
+
+		/* Legacy variable support */
 		--line-clamp-max-line-override: var(
-			--line-clamp-banner-override,
-			4
+			--banner-line-clamp-max-line
 		);
-		gap: var(--gap-banner, 2rem);
-		grid-template-columns: var(
-			--grid-template-columns-banner,
-			auto
-		);
-		grid-template-rows: var(--grid-template-rows-banner, 1fr);
 	}
 
 	:where(.banner .image-wrapper) {
-		grid-row: var(--grid-row-image, 1);
-		grid-column: var(--grid-column-image, 1);
-		width: var(--width-image-wrapper, 325px);
+		width: var(--banner-image-wrapper-width);
 	}
 
 	:where(.banner .content-wrapper) {
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		grid-row: var(--grid-row-content, 1);
-		grid-column: var(--grid-column-content, 2);
 	}
 
 	:where(.banner .title) {
-		font-size: var(
-			--font-size-title-override,
-			var(--font-size-display-sm)
-		);
-		line-height: var(
-			--line-height-title-override,
-			var(--font-lineheight-display-sm)
-		);
-		letter-spacing: var(
-			--letter-spacing-title-override,
-			var(--font-letterspacing-display-sm)
-		);
+		font-size: var(--banner-title-font-size);
+		line-height: var(--banner-title-line-height);
+		letter-spacing: var(--banner-title-letter-spacing);
 	}
 
 	/* Date */
 	:where(.banner.with-date .date-wrapper.mobile-view) {
-		display: var(--display-date-wrapper-mobile, none);
+		display: var(--banner-date-wrapper-mobile-display);
 	}
 
 	:where(.banner.with-date .date-wrapper.non-mobile-view) {
-		display: var(--display-date-wrapper-non-mobile, inline-block);
+		display: var(--banner-date-wrapper-non-mobile-display);
 		margin-bottom: var(
-			--margin-bottom-date-wrapper-non-mobile,
-			1rem
+			--banner-date-wrapper-non-mobile-margin-bottom
 		);
 	}
 }
 
 @container (min-width: 62.5em) {
 	:where(.banner) {
-		--line-clamp-max-line-override: var(
-			--line-clamp-banner-override,
-			3
+		--banner-line-clamp-max-line: 3;
+		--banner-gap: 3.25rem;
+		--banner-image-wrapper-width: 600px;
+		--banner-image-border-radius: 20px;
+		--banner-title-font-size: var(--font-size-display-md);
+		--banner-title-line-height: var(--font-lineheight-display-md);
+		--banner-title-letter-spacing: var(
+			--font-letterspacing-display-md
 		);
-		gap: var(--gap-banner, 3.25rem);
+		--banner-description-font-size: var(--font-size-body-md);
+		--banner-description-line-height: var(
+			--font-lineheight-body-md
+		);
+		--banner-description-letter-spacing: var(
+			--font-letterspacing-body-md
+		);
+
+		/* Legacy variable support */
+		--line-clamp-max-line-override: var(
+			--banner-line-clamp-max-line
+		);
 	}
 
 	:where(.banner .image-wrapper) {
-		width: var(--width-image-wrapper, 600px);
+		width: var(--banner-image-wrapper-width);
 	}
 
 	:where(.banner .img-cont) {
-		border-radius: var(--border-radius-image, 20px);
+		border-radius: var(--banner-image-border-radius);
 	}
 
 	:where(.banner .title) {
-		font-size: var(
-			--font-size-title-override,
-			var(--font-size-display-md)
-		);
-		line-height: var(
-			--line-height-title-override,
-			var(--font-lineheight-display-md)
-		);
-		letter-spacing: var(
-			--letter-spacing-title-override,
-			var(--font-letterspacing-display-md)
-		);
+		font-size: var(--banner-title-font-size);
+		line-height: var(--banner-title-line-height);
+		letter-spacing: var(--banner-title-letter-spacing);
 	}
 
 	:where(.banner .description) {
-		font-size: var(
-			--font-size-description-override,
-			var(--font-size-body-md)
-		);
-		line-height: var(
-			--line-height-description-override,
-			var(--font-lineheight-body-md)
-		);
-		letter-spacing: var(
-			--letter-spacing-description-override,
-			var(--font-letterspacing-body-md)
-		);
+		font-size: var(--banner-description-font-size);
+		line-height: var(--banner-description-line-height);
+		letter-spacing: var(--banner-description-letter-spacing);
 	}
 
 	:where(.banner.with-date .date-wrapper :global(.date-sticker)) {

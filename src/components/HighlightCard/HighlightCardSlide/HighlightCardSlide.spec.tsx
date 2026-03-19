@@ -3,6 +3,11 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import HighlightCardSlide from './HighlightCardSlide';
+import {
+	generateSources,
+	GenerateSourcesProps,
+} from '../../../hooks/useCloudinaryAsset/useCloudinaryAsset';
+import { ImageType } from '../../../types/shared';
 
 expect.extend(toHaveNoViolations);
 
@@ -18,6 +23,42 @@ const assetAltText = 'Alt Text';
 const buttonText = 'Button Text';
 const date = '2024-08-31T06:59:59.000Z';
 
+const createImage = (
+	assetSource: string,
+	altText: string = assetAltText,
+): ImageType => {
+	const aspect = 170 / 96;
+	const generateSourcesArgs: GenerateSourcesProps = {
+		asset: assetSource,
+		defaultSize: {
+			width: 600,
+			aspect,
+		},
+		sizes: [
+			{
+				minScreenWidth: '1000px',
+				width: 1400,
+				aspect,
+			},
+			{
+				minScreenWidth: '600px',
+				width: 1000,
+				aspect,
+			},
+		],
+		defaultFormat: 'jpg',
+	};
+	const { defaultSource, sources } = generateSources(
+		generateSourcesArgs,
+	);
+	return {
+		id: 'test-image-id',
+		altText,
+		defaultSource,
+		sources,
+	};
+};
+
 describe('HighlightCardSlide', () => {
 	it('renders highlight card slide including image, description, and button', () => {
 		render(
@@ -25,8 +66,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				data-testid='test-highlight-card-slide'
 			/>,
@@ -52,8 +92,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				data-testid='test-highlight-card-slide'
 			/>,
@@ -72,8 +111,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceURL}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceURL)}
 				buttonText={buttonText}
 				data-testid='test-highlight-card-slide'
 			/>,
@@ -93,8 +131,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				date={date}
 				data-testid='test-highlight-card-slide'
@@ -114,8 +151,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				heading={6}
 			/>,
@@ -133,8 +169,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				heading={6}
 			/>,
@@ -151,8 +186,7 @@ describe('HighlightCardSlide', () => {
 				title={title}
 				description={description}
 				url={url}
-				assetSource={assetSourceID}
-				assetAltText={assetAltText}
+				image={createImage(assetSourceID)}
 				buttonText={buttonText}
 				date={date}
 			/>,

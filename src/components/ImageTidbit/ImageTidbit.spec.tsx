@@ -5,6 +5,7 @@ import userEvent from '@testing-library/user-event';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageTidbit from './ImageTidbit';
 import * as testData from '../../utils/test-data';
+import { createArgs } from './ImageTidbit.stories';
 import styles from './ImageTidbit.module.css';
 import mediaStyles from '../SlideMedia/SlideMedia.module.css';
 
@@ -14,11 +15,8 @@ describe('ImageTidbit', () => {
 	it('renders hotel data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.accommodation,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.lodging)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -27,17 +25,17 @@ describe('ImageTidbit', () => {
 			imagetidbit
 				.querySelector('.img-cont .image')
 				?.getAttribute('src') ===
-			testData.accommodation.asset.thumbnail;
+			testData.lodging.asset.thumbnail;
 		const hasTbButton = !!imagetidbit.querySelector(
 			`.${mediaStyles['tb-button']}`,
 		);
 		const hasTitle = imagetidbit.textContent?.includes(
-			testData.accommodation.title,
+			testData.lodging.title,
 		);
 		const hasCategory =
-			testData.accommodation.subcats &&
+			testData.lodging.subcats &&
 			imagetidbit.textContent?.includes(
-				testData.accommodation.subcats[0].title,
+				testData.lodging.subcats[0].title,
 			);
 		const hasRating = !!imagetidbit.querySelector(
 			`.${styles.rating}`,
@@ -53,11 +51,8 @@ describe('ImageTidbit', () => {
 	it('renders restaurant data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -95,10 +90,8 @@ describe('ImageTidbit', () => {
 	it('renders event data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.event,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.event)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -132,11 +125,8 @@ describe('ImageTidbit', () => {
 	it('renders tour data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.tour,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.tour)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -170,11 +160,8 @@ describe('ImageTidbit', () => {
 	it('renders trail data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.trail,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.trail)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -209,11 +196,8 @@ describe('ImageTidbit', () => {
 	it('renders attraction data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.attraction,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.attraction)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -248,8 +232,7 @@ describe('ImageTidbit', () => {
 	it('renders blog data', () => {
 		render(
 			<ImageTidbit
-				data={testData.blog}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.blog)}
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -273,11 +256,8 @@ describe('ImageTidbit', () => {
 	it('renders offer data', () => {
 		render(
 			<ImageTidbit
-				data={{
-					...testData.offer,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.offer)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -312,8 +292,7 @@ describe('ImageTidbit', () => {
 	it('renders media gallery data', () => {
 		render(
 			<ImageTidbit
-				data={testData.mediaGallery}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.mediaGallery)}
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -346,8 +325,8 @@ describe('ImageTidbit', () => {
 	it('renders an h3 tag', () => {
 		render(
 			<ImageTidbit
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 				heading={3}
 			/>,
@@ -362,8 +341,8 @@ describe('ImageTidbit', () => {
 	it('renders links', () => {
 		render(
 			<ImageTidbit
-				data={testData.restaurant}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -386,11 +365,8 @@ describe('ImageTidbit', () => {
 
 		render(
 			<ImageTidbit
-				data={{
-					...testData.restaurant,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 				data-testid='test-image-tidbit'
 			/>,
 		);
@@ -410,10 +386,8 @@ describe('ImageTidbit', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<ImageTidbit
-				data={{
-					...testData.restaurant,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
+				hasTripBuilder
 			/>,
 		);
 		const results = await axe(container);

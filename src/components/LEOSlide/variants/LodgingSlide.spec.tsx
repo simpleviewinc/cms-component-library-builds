@@ -3,43 +3,17 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../../hooks';
+import listingData from '../../../utils/test-data/LEO/ListingTestData';
 import styles from './slide.module.css';
+import { createListingArgs } from '../LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 describe('Lodging LEO Slide', () => {
 	it('renders lodging data', () => {
 		render(
 			<LEOSlide
-				data={listingData[3]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[3])}
 				data-testid='test-slide'
 			/>,
 		);
@@ -77,10 +51,7 @@ describe('Lodging LEO Slide', () => {
 	it('renders Book Direct data', () => {
 		render(
 			<LEOSlide
-				data={listingData[4]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
-				numberOfDeals={4}
+				{...createListingArgs(listingData[4])}
 				data-testid='test-slide'
 			/>,
 		);
@@ -99,9 +70,7 @@ describe('Lodging LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={{ ...listingData[3] }}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[3])}
 				data-testid='test-slide'
 			/>,
 		);

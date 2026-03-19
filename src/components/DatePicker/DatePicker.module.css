@@ -1,19 +1,83 @@
-:where(.date-picker .text-inputs) {
-	display: flex;
-	gap: 8px;
-	justify-content: center;
-	align-items: center;
-	width: 320px;
-	max-width: 100%;
-	margin-bottom: 20px;
+:where(.date-picker) {
+	/* Text inputs container */
+	--date-picker-text-inputs-display: var(
+		--date-picker-text-inputs-display-override,
+		flex
+	);
+	--date-picker-text-inputs-gap: var(
+		--date-picker-text-inputs-gap-override,
+		8px
+	);
+	--date-picker-text-inputs-justify-content: var(
+		--date-picker-text-inputs-justify-content-override,
+		center
+	);
+	--date-picker-text-inputs-align-items: var(
+		--date-picker-text-inputs-align-items-override,
+		center
+	);
+	--date-picker-text-inputs-width: var(
+		--date-picker-text-inputs-width-override,
+		320px
+	);
+	--date-picker-text-inputs-max-width: var(
+		--date-picker-text-inputs-max-width-override,
+		100%
+	);
+	--date-picker-text-inputs-margin-bottom: var(
+		--date-picker-text-inputs-margin-bottom-override,
+		20px
+	);
+
+	/* Child component overrides */
+	--calendar-width-override: var(
+		--date-picker-calendar-width-override,
+		320px
+	);
+	--date-input-width-override: var(
+		--date-picker-date-input-width-override,
+		148px
+	);
 }
 
-:where(.date-picker.lg .text-inputs) {
-	width: 420px;
+:where(.date-picker .text-inputs) {
+	display: var(--date-picker-text-inputs-display);
+	gap: var(--date-picker-text-inputs-gap);
+	justify-content: var(--date-picker-text-inputs-justify-content);
+	align-items: var(--date-picker-text-inputs-align-items);
+	width: var(--date-picker-text-inputs-width);
+	max-width: var(--date-picker-text-inputs-max-width);
+	margin-bottom: var(--date-picker-text-inputs-margin-bottom);
+}
+
+:where(.date-picker.lg) {
+	--date-picker-text-inputs-width: var(
+		--date-picker-text-inputs-width-override,
+		420px
+	);
+	--calendar-width-override: var(
+		--date-picker-calendar-width-override,
+		420px
+	);
+	--date-input-width-override: var(
+		--date-picker-date-input-width-override,
+		198px
+	);
 }
 
 @container (min-width: 31.25em) {
-	:where(.date-picker .text-inputs) {
-		width: 420px;
+	:where(.date-picker) {
+		--date-picker-text-inputs-width: var(
+			--date-picker-text-inputs-width-override,
+			420px
+		);
+		--calendar-width-override: var(
+			--date-picker-calendar-width-override,
+			420px
+		);
+		--date-input-width-override: var(
+			--date-picker-date-input-width-override,
+			198px
+		);
 	}
 }

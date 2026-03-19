@@ -1,81 +1,229 @@
 :where(.nav-menu-button) {
-	--block-padding: 6px;
-	position: relative;
-	display: inline-flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 2px;
-	min-inline-size: 38px;
-	min-block-size: 40px;
-	padding-block-end: var(--block-padding-end, revert);
-	padding-block-start: var(--block-padding);
-	margin: 0;
-	font-family: var(--font-brand-body);
-	font-weight: var(--font-weight-medium);
-	font-size: var(--font-size-text-sm);
-	line-height: 1.25;
-	text-align: center;
-	color: var(--base-white);
-	border: none;
-	background-color: transparent;
-	cursor: pointer;
+	/* Define all overridable variables at root for easy access */
+	--nav-menu-button-block-padding: var(
+		--nav-menu-button-block-padding-override,
+		6px
+	);
+	--nav-menu-button-block-padding-end: var(
+		--nav-menu-button-block-padding-end-override,
+		1px
+	);
+	--nav-menu-button-position: var(
+		--nav-menu-button-position-override,
+		relative
+	);
+	--nav-menu-button-display: var(
+		--nav-menu-button-display-override,
+		inline-flex
+	);
+	--nav-menu-button-flex-direction: var(
+		--nav-menu-button-flex-direction-override,
+		column
+	);
+	--nav-menu-button-align-items: var(
+		--nav-menu-button-align-items-override,
+		center
+	);
+	--nav-menu-button-justify-content: var(
+		--nav-menu-button-justify-content-override,
+		center
+	);
+	--nav-menu-button-gap: var(--nav-menu-button-gap-override, 2px);
+	--nav-menu-button-min-inline-size: var(
+		--nav-menu-button-min-inline-size-override,
+		38px
+	);
+	--nav-menu-button-min-block-size: var(
+		--nav-menu-button-min-block-size-override,
+		40px
+	);
+	--nav-menu-button-margin: var(--nav-menu-button-margin-override, 0);
+	--nav-menu-button-font-family: var(
+		--nav-menu-button-font-family-override,
+		var(--font-brand-body)
+	);
+	--nav-menu-button-font-weight: var(
+		--nav-menu-button-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--nav-menu-button-font-size: var(
+		--nav-menu-button-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--nav-menu-button-line-height: var(
+		--nav-menu-button-line-height-override,
+		1.25
+	);
+	--nav-menu-button-text-align: var(
+		--nav-menu-button-text-align-override,
+		center
+	);
+	--nav-menu-button-color: var(
+		--nav-menu-button-color-override,
+		var(--base-white)
+	);
+	--nav-menu-button-border: var(
+		--nav-menu-button-border-override,
+		none
+	);
+	--nav-menu-button-background-color: var(
+		--nav-menu-button-background-color-override,
+		transparent
+	);
+	--nav-menu-button-cursor: var(
+		--nav-menu-button-cursor-override,
+		pointer
+	);
+	--nav-menu-button-focus-outline: var(
+		--nav-menu-button-focus-outline-override,
+		var(--ring-brand-white)
+	);
+	--nav-menu-button-disabled-cursor: var(
+		--nav-menu-button-disabled-cursor-override,
+		not-allowed
+	);
+	--nav-menu-button-icon-text-inline-size: var(
+		--nav-menu-button-icon-text-inline-size-override,
+		100%
+	);
+	--nav-menu-button-icon-text-transition: var(
+		--nav-menu-button-icon-text-transition-override,
+		opacity 0.2s ease,
+		visibility 0.2s ease
+	);
+	--nav-menu-button-icon-font-size: var(
+		--nav-menu-button-icon-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--nav-menu-button-open-icon-opacity: var(
+		--nav-menu-button-open-icon-opacity-override,
+		1
+	);
+	--nav-menu-button-open-icon-visibility: var(
+		--nav-menu-button-open-icon-visibility-override,
+		visible
+	);
+	--nav-menu-button-close-icon-position: var(
+		--nav-menu-button-close-icon-position-override,
+		absolute
+	);
+	--nav-menu-button-close-icon-inset: var(
+		--nav-menu-button-close-icon-inset-override,
+		50% auto auto 50%
+	);
+	--nav-menu-button-close-icon-translate: var(
+		--nav-menu-button-close-icon-translate-override,
+		-50% -50%
+	);
+	--nav-menu-button-close-icon-opacity: var(
+		--nav-menu-button-close-icon-opacity-override,
+		0
+	);
+	--nav-menu-button-close-icon-visibility: var(
+		--nav-menu-button-close-icon-visibility-override,
+		hidden
+	);
+	--nav-menu-button-active-open-icon-opacity: var(
+		--nav-menu-button-active-open-icon-opacity-override,
+		0
+	);
+	--nav-menu-button-active-open-icon-visibility: var(
+		--nav-menu-button-active-open-icon-visibility-override,
+		hidden
+	);
+	--nav-menu-button-active-close-icon-opacity: var(
+		--nav-menu-button-active-close-icon-opacity-override,
+		1
+	);
+	--nav-menu-button-active-close-icon-visibility: var(
+		--nav-menu-button-active-close-icon-visibility-override,
+		visible
+	);
+	--nav-menu-button-no-icon-display: var(
+		--nav-menu-button-no-icon-display-override,
+		none
+	);
+	--nav-menu-button-no-icon-menu-text-margin-top: var(
+		--nav-menu-button-no-icon-menu-text-margin-top-override,
+		calc(-0.5 * var(--nav-menu-button-block-padding))
+	);
+
+	position: var(--nav-menu-button-position);
+	display: var(--nav-menu-button-display);
+	flex-direction: var(--nav-menu-button-flex-direction);
+	align-items: var(--nav-menu-button-align-items);
+	justify-content: var(--nav-menu-button-justify-content);
+	gap: var(--nav-menu-button-gap);
+	min-inline-size: var(--nav-menu-button-min-inline-size);
+	min-block-size: var(--nav-menu-button-min-block-size);
+	padding-block-end: var(--nav-menu-button-block-padding-end);
+	padding-block-start: var(--nav-menu-button-block-padding);
+	margin: var(--nav-menu-button-margin);
+	font-family: var(--nav-menu-button-font-family);
+	font-weight: var(--nav-menu-button-font-weight);
+	font-size: var(--nav-menu-button-font-size);
+	line-height: var(--nav-menu-button-line-height);
+	text-align: var(--nav-menu-button-text-align);
+	color: var(--nav-menu-button-color);
+	border: var(--nav-menu-button-border);
+	background-color: var(--nav-menu-button-background-color);
+	cursor: var(--nav-menu-button-cursor);
 }
 
 :where(.nav-menu-button):focus-visible {
-	outline: var(--ring-brand-white);
+	outline: var(--nav-menu-button-focus-outline);
 }
 
 :where(.nav-menu-button):disabled,
 :where(.nav-menu-button.disabled),
 :where(.nav-menu-button[aria-disabled='true']) {
-	cursor: not-allowed;
+	cursor: var(--nav-menu-button-disabled-cursor);
 }
 
 :where(.nav-menu-button) :where(.close-icon, .open-icon, .menu-text) {
-	inline-size: 100%;
-	transition: opacity 0.2s ease, visibility 0.2s ease;
+	inline-size: var(--nav-menu-button-icon-text-inline-size);
+	transition: var(--nav-menu-button-icon-text-transition);
 }
 
 :where(.nav-menu-button) :where(.close-icon, .open-icon) {
-	font-size: var(--font-size-text-lg);
+	font-size: var(--nav-menu-button-icon-font-size);
 }
 
 :where(.nav-menu-button) :where(.open-icon, .menu-text) {
-	opacity: 1;
-	visibility: visible;
+	opacity: var(--nav-menu-button-open-icon-opacity);
+	visibility: var(--nav-menu-button-open-icon-visibility);
 }
 
 :where(.nav-menu-button .open-icon) {
-	inline-size: 100%;
+	inline-size: var(--nav-menu-button-icon-text-inline-size);
 }
 
 :where(.nav-menu-button .close-icon) {
-	position: absolute;
-	inset: 50% auto auto 50%;
-	translate: -50% -50%;
-	opacity: 0;
-	visibility: hidden;
+	position: var(--nav-menu-button-close-icon-position);
+	inset: var(--nav-menu-button-close-icon-inset);
+	translate: var(--nav-menu-button-close-icon-translate);
+	opacity: var(--nav-menu-button-close-icon-opacity);
+	visibility: var(--nav-menu-button-close-icon-visibility);
 }
 
 /*----- active button -----*/
 
 :where(.nav-menu-button.active) :where(.open-icon, .menu-text) {
-	opacity: 0;
-	visibility: hidden;
+	opacity: var(--nav-menu-button-active-open-icon-opacity);
+	visibility: var(--nav-menu-button-active-open-icon-visibility);
 }
 
 :where(.nav-menu-button.active .close-icon) {
-	opacity: 1;
-	visibility: visible;
+	opacity: var(--nav-menu-button-active-close-icon-opacity);
+	visibility: var(--nav-menu-button-active-close-icon-visibility);
 }
 
 /*----- handle no rendered icons -----*/
 
 :where(.nav-menu-button .fa-icon:not(:has(svg))) {
-	display: none;
+	display: var(--nav-menu-button-no-icon-display);
 }
 
 :where(.nav-menu-button .fa-icon:not(:has(svg)) + .menu-text) {
-	margin-top: calc(-0.5 * var(--block-padding));
+	margin-top: var(--nav-menu-button-no-icon-menu-text-margin-top);
 }

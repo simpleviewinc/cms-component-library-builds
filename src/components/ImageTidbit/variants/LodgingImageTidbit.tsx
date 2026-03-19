@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -6,46 +6,53 @@ import { getClasses } from '../../../lib/componentLib';
 import Rating from '../../Rating';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const LodgingImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function LodgingImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface LodgingImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'rating' | 'category'> {}
+
+const LodgingImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	rating,
+	category,
 	ref,
-) {
+	...otherProps
+}: LodgingImageTidbitProps) => {
 	const classes = getClasses({
-		classes: ['accommodation', ...className.trim().split(' ')],
+		classes: ['lodging', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{data.subcats && (
+			{category && (
 				<Text
 					className={`${styles['meta-text']} ${styles.category}`}
 					variant='textSm'
 					weight='medium'
 				>
-					{data.subcats[0].title}
+					{category.title}
 				</Text>
 			)}
-			{data.rating && (
+			{rating && (
 				<Rating
 					className={styles.rating}
-					rating={data.rating.rating}
-					ratingLink={data.rating.link}
-					tripAdvisorRatingImageUrl={data.rating.image}
+					rating={rating.rating}
+					ratingLink={rating.link}
+					tripAdvisorRatingImageUrl={rating.image}
 				/>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default LodgingImageTidbit;

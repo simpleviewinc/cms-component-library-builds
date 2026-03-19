@@ -6,31 +6,12 @@ import listingData from '../../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../../utils/test-data/LEO/EventTestData';
 import DateComponent from '../../Date';
 import LEOSlideLayout from './LEOSlideLayout';
-import { GenerateSourcesProps } from '../../../hooks';
+import {
+	createEventArgs,
+	createListingArgs,
+} from '../LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 const imageAssets = listingData[0].media || [];
 
@@ -79,11 +60,10 @@ describe('LEO Slide', () => {
 	it('should render with children', () => {
 		render(
 			<LEOSlideLayout
-				data={listingData[0]}
-				assetFormat={assetFormat}
+				{...createListingArgs(listingData[0])}
 				hasTripBuilder
 				heading={3}
-				leoType='attraction'
+				favoritesKey='attraction'
 				data-testid='test-slide'
 			>
 				{LEOChildren}
@@ -104,9 +84,8 @@ describe('LEO Slide', () => {
 	it('should render with sticker', () => {
 		render(
 			<LEOSlideLayout
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				leoType='attraction'
+				{...createListingArgs(listingData[0])}
+				favoritesKey='attraction'
 				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
@@ -124,9 +103,8 @@ describe('LEO Slide', () => {
 	it('should render with content left of image', () => {
 		render(
 			<LEOSlideLayout
-				data={eventData[0]}
-				assetFormat={assetFormat}
-				leoType='event'
+				{...createEventArgs(eventData[0])}
+				favoritesKey='event'
 				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
@@ -144,9 +122,8 @@ describe('LEO Slide', () => {
 	it('should render with images', () => {
 		render(
 			<LEOSlideLayout
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				leoType='attraction'
+				{...createListingArgs(listingData[0])}
+				favoritesKey='attraction'
 				hasTripBuilder
 				heading={3}
 				data-testid='test-slide'
@@ -173,9 +150,8 @@ describe('LEO Slide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlideLayout
-				data={listingData[0]}
-				assetFormat={assetFormat}
-				leoType='attraction'
+				{...createListingArgs(listingData[0])}
+				favoritesKey='attraction'
 				hasTripBuilder
 				heading={3}
 				data-testid='test-card'

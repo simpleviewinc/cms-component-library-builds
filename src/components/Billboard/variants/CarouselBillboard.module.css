@@ -6,10 +6,12 @@
 
 :where(.billboard .arrow-buttons) {
 	position: absolute;
-	inset: 50% 14px auto 14px;
+	inset: var(--billboard-arrow-buttons-inset-block-start)
+		var(--billboard-arrow-buttons-inset-inline) auto
+		var(--billboard-arrow-buttons-inset-inline);
 	z-index: var(--layer-1);
 	translate: 0 -50%;
-	display: none;
+	display: var(--billboard-arrow-buttons-display);
 	justify-content: space-between;
 	width: auto;
 }
@@ -21,7 +23,8 @@
 
 :where(.billboard .dots) {
 	position: absolute;
-	inset: auto 12px 12px;
+	inset: auto var(--billboard-dots-inset-inline)
+		var(--billboard-dots-inset-block-end);
 	z-index: var(--layer-1);
 	align-items: center;
 	width: auto;
@@ -38,22 +41,9 @@
 }
 
 @container (min-width: 37.5em) {
-	:where(.billboard .arrow-buttons) {
-		display: flex;
-	}
+	/* Variables set in main Billboard.module.css */
 }
 
 @container (min-width: 62.5em) {
-	:where(.billboard .arrow-buttons) {
-		right: 18px;
-		left: 18px;
-	}
-
-	:where(.billboard .arrow-buttons button) {
-		width: 44px;
-	}
-
-	:where(.billboard .dots) {
-		inset: auto 28px 28px;
-	}
+	/* Variables set in main Billboard.module.css */
 }

@@ -1,22 +1,43 @@
+:where(.image-box-grid) {
+	/* Grid variables */
+	--image-box-grid-gap: var(--image-box-grid-gap-override, 8px);
+	--image-box-grid-max-width: var(
+		--image-box-grid-max-width-override,
+		var(--width-media)
+	);
+	--image-box-grid-padding-inline: var(
+		--image-box-grid-padding-inline-override,
+		24px
+	);
+
+	/* Child ImageBox overrides */
+	--image-box-grid-child-padding-inline: var(
+		--image-box-grid-child-padding-inline-override,
+		0
+	);
+	--image-box-grid-child-max-inline-size: var(
+		--image-box-grid-child-max-inline-size-override,
+		var(--width-content)
+	);
+}
+
 :where(.image-box-grid:not(.slide-count-1)) {
 	display: grid;
 	container-type: inline-size;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: auto;
-	gap: var(--image-box-grid-gap-override, 8px);
-	max-width: var(
-		--image-box-grid-max-width-override,
-		var(--width-media)
-	);
-	padding-inline: var(
-		--image-box-grid-padding-inline-overrride,
-		24px
-	);
+	gap: var(--image-box-grid-gap);
+	max-width: var(--image-box-grid-max-width);
+	padding-inline: var(--image-box-grid-padding-inline);
 }
 
 :where(.image-box-grid:not(.slide-count-1) :global(.image-box)) {
-	--padding-inline-override: 0;
-	--max-inline-size-override: var(--width-content);
+	--image-box-padding-inline-override: var(
+		--image-box-grid-child-padding-inline
+	);
+	--image-box-max-inline-size-override: var(
+		--image-box-grid-child-max-inline-size
+	);
 }
 
 :where(.image-box-grid.slide-count-3 > :nth-child(1)) {
@@ -27,17 +48,19 @@
 	:where(.image-box-grid:not(.slide-count-1)) {
 		gap: var(--image-box-grid-gap-override, 20px);
 		padding-inline: var(
-			--image-box-grid-padding-inline-overrride,
+			--image-box-grid-padding-inline-override,
 			40px
 		);
 	}
 
-	:where(
-			.image-box-grid:not(.slide-count-1)
-				:global(.image-box-inner)
-		) {
-		--padding-inline-override: 0;
-		--max-inline-size-override: var(--width-content);
+	:where(.image-box-grid:not(.slide-count-1)
+			:global(.image-box-inner)) {
+		--image-box-padding-inline-override: var(
+			--image-box-grid-child-padding-inline
+		);
+		--image-box-max-inline-size-override: var(
+			--image-box-grid-child-max-inline-size
+		);
 	}
 }
 
@@ -45,16 +68,18 @@
 	:where(.image-box-grid:not(.slide-count-1)) {
 		gap: var(--image-box-grid-gap-override, 20px);
 		padding-inline: var(
-			--image-box-grid-padding-inline-overrride,
+			--image-box-grid-padding-inline-override,
 			0px
 		);
 	}
 
-	:where(
-			.image-box-grid:not(.slide-count-1)
-				:global(.image-box-inner)
-		) {
-		--padding-inline-override: 0;
-		--max-inline-size-override: var(--width-content);
+	:where(.image-box-grid:not(.slide-count-1)
+			:global(.image-box-inner)) {
+		--image-box-padding-inline-override: var(
+			--image-box-grid-child-padding-inline
+		);
+		--image-box-max-inline-size-override: var(
+			--image-box-grid-child-max-inline-size
+		);
 	}
 }

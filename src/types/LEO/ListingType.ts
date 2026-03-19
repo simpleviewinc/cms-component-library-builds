@@ -1,9 +1,9 @@
 import {
-	UdfObjType,
-	AmenityDataType,
-	GeoJson,
-	BooleanBinaryType,
-	MediaType,
+	LEOUdfObjType,
+	LEOAmenityDataType,
+	LEOGeoJson,
+	LEOBooleanBinaryType,
+	LEOMediaType,
 } from './LEOSharedTypes';
 
 // Some data types may need updating:
@@ -22,13 +22,13 @@ export type ListingType = {
 	taid?: number;
 	wctid?: string | number;
 	ares_endrange?: string;
-	taoptin?: BooleanBinaryType;
+	taoptin?: LEOBooleanBinaryType;
 	address1?: string;
 	address2?: string;
 	address3?: string;
 	zip?: string;
 	contact_email?: string;
-	media?: MediaType[];
+	media?: LEOMediaType[];
 	primary_image_url?: string;
 	primary_image_is_default?: boolean;
 	region?: string;
@@ -84,8 +84,8 @@ export type ListingType = {
 		imagefile?: string;
 		spacenotes?: string;
 		theatre?: number;
-		additional?: AmenityDataType[];
-		additional_object?: AmenityDataType[];
+		additional?: LEOAmenityDataType[];
+		additional_object?: LEOAmenityDataType[];
 		bigfile?: string;
 		villas?: number;
 		banquet?: number;
@@ -108,14 +108,14 @@ export type ListingType = {
 	addresstype?: string;
 	statusid?: number | string;
 	categories?: {
-		primary?: BooleanBinaryType;
+		primary?: LEOBooleanBinaryType;
 		subcatid?: number;
 		subcatname?: string;
 		catname?: string;
 		catid?: number;
 	}[];
 	primary_category?: {
-		primary?: BooleanBinaryType;
+		primary?: LEOBooleanBinaryType;
 		subcatid?: number;
 		subcatname?: string;
 		catname?: string;
@@ -195,17 +195,17 @@ export type ListingType = {
 		length?: string | number;
 		sqft?: string | number;
 		amphitheater?: string | number;
-		udfs?: UdfObjType[];
-		udfs_object?: UdfObjType[];
+		udfs?: LEOUdfObjType[];
+		udfs_object?: LEOUdfObjType[];
 	}[];
-	loc?: GeoJson;
-	listingudfs?: UdfObjType[];
-	listingudfs_object?: { [key: string]: UdfObjType };
-	accountudfs?: UdfObjType[];
-	accountudfs_object?: { [key: string]: UdfObjType };
-	amenities?: AmenityDataType[];
-	amenities_array?: AmenityDataType[];
-	donotpublishaddress?: BooleanBinaryType;
+	loc?: LEOGeoJson;
+	listingudfs?: LEOUdfObjType[];
+	listingudfs_object?: { [key: string]: LEOUdfObjType };
+	accountudfs?: LEOUdfObjType[];
+	accountudfs_object?: { [key: string]: LEOUdfObjType };
+	amenities?: LEOAmenityDataType[];
+	amenities_array?: LEOAmenityDataType[];
+	donotpublishaddress?: LEOBooleanBinaryType;
 	bookdirectid?: string;
 	couponids?: number[];
 	latitude?: number;

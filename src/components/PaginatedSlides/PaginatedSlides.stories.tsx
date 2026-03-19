@@ -1,13 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import PaginatedSlides, {
 	type PaginatedSlidesProps,
 } from './PaginatedSlides';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../hooks';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import LEOSlide from '../LEOSlide';
+import { createListingArgs } from '../LEOSlide/LEOSlide.stories';
 
 export default {
 	title: 'System Assets/Pagination/Paginated Slides',
@@ -69,47 +67,19 @@ Default.args = {
 
 Default.argTypes = {
 	children: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	currentPage: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	onPageChange: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	'aria-label': {
 		table: {
 			defaultValue: { summary: 'Paginated List' },
 		},
 	},
-};
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
 };
 
 export const LEO: StoryFn<typeof PaginatedSlides> = (
@@ -145,10 +115,8 @@ export const LEO: StoryFn<typeof PaginatedSlides> = (
 				.map((listing) => (
 					<LEOSlide
 						key={listing.recid}
-						assetFormat={assetFormat}
+						{...createListingArgs(listing)}
 						hasTripBuilder
-						listingsCategoryMap={listingsCategoryMapping}
-						data={listing}
 					/>
 				))}
 		</PaginatedSlides>
@@ -169,24 +137,16 @@ LEO.args = {
 
 LEO.argTypes = {
 	children: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	currentPage: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	totalPages: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	onPageChange: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	'aria-label': {
 		table: {

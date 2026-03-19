@@ -1,48 +1,25 @@
 import React, { useState, useEffect } from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import LEOList, { type LEOListProps } from './LEOList';
 import type { SelectedFiltersTypes } from '../FilterBar/FilterBarDefault';
 import type { FilterBarProps } from '../FilterBar';
 import Map from '../Map';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import LEOSlide from '../LEOSlide';
-import { GenerateSourcesProps } from '../../hooks/useCloudinaryAsset';
 import { PaginatedSlidesProps } from '../PaginatedSlides';
-import { POI } from '../Map/types';
+import { MapPoi } from '../Map/types';
 import { LEOFilter } from '../LEOFilters';
 import clearFilters from '../LEOFilters/lib/clearFilters';
 import removeFilter from '../LEOFilters/lib/removeFilter';
 import triggerChangeEvent from './lib/triggerFilterChange';
 import getSelectedFilters from './lib/getSelectedFilters';
+import { createPoiFromListing } from '../../stories/utils/createPoiFromListing';
+import { createListingArgs } from '../LEOSlide/LEOSlide.stories';
 
 export default {
 	title: 'Modules/LEO List',
 	component: LEOList,
 } as Meta<typeof LEOList>;
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 export const Restaurants: StoryFn<typeof LEOList> = ({
 	filters,
@@ -52,7 +29,7 @@ export const Restaurants: StoryFn<typeof LEOList> = ({
 	const [currentPage, setCurrentPage] = useState(1);
 	const [isMapVisible, setIsMapVisible] = useState(false);
 	const [selectedPOI, setSelectedPOI] = useState<
-		POI['recid'] | undefined
+		MapPoi['id'] | undefined
 	>();
 	const [filterState, setFilterState] = useState<LEOFilter[]>([]);
 	const [selectedFilters, setSelectedFilters] = useState<
@@ -163,10 +140,9 @@ export const Restaurants: StoryFn<typeof LEOList> = ({
 					<Map
 						selectedPOI={selectedPOI}
 						setSelectedPOI={setSelectedPOI}
-						pois={listingData.map((datum) => ({
-							poi: datum,
-						}))}
-						listingsCategoryMap={listingsCategoryMapping}
+						pois={listingData.map((listing) =>
+							createPoiFromListing({ listing }),
+						)}
 					/>
 				}
 				sponsoredResults={
@@ -175,19 +151,21 @@ export const Restaurants: StoryFn<typeof LEOList> = ({
 							<LEOSlide
 								// eslint-disable-next-line react/no-array-index-key
 								key={i}
-								data={listingData[2]}
-								assetFormat={assetFormat}
+								{...{
+									...createListingArgs(
+										listingData[2],
+									),
+									booking: undefined,
+									onViewOnMapClick: showMap
+										? (id) => {
+												setIsMapVisible(true);
+												setSelectedPOI(
+													Number(id),
+												);
+										  }
+										: undefined,
+								}}
 								hasTripBuilder
-								onMapButtonClickHandler={setSelectedPOI}
-								onMapButtonClickCallback={() =>
-									setIsMapVisible(true)
-								}
-								pageLayoutType={
-									showMap ? 'map' : 'default'
-								}
-								listingsCategoryMap={
-									listingsCategoryMapping
-								}
 							/>
 						))}
 					</>
@@ -198,19 +176,21 @@ export const Restaurants: StoryFn<typeof LEOList> = ({
 							<LEOSlide
 								// eslint-disable-next-line react/no-array-index-key
 								key={i}
-								data={listingData[2]}
-								assetFormat={assetFormat}
+								{...{
+									...createListingArgs(
+										listingData[2],
+									),
+									booking: undefined,
+									onViewOnMapClick: showMap
+										? (id) => {
+												setIsMapVisible(true);
+												setSelectedPOI(
+													Number(id),
+												);
+										  }
+										: undefined,
+								}}
 								hasTripBuilder
-								onMapButtonClickHandler={setSelectedPOI}
-								onMapButtonClickCallback={() =>
-									setIsMapVisible(true)
-								}
-								pageLayoutType={
-									showMap ? 'map' : 'default'
-								}
-								listingsCategoryMap={
-									listingsCategoryMapping
-								}
 							/>
 						))}
 					</>

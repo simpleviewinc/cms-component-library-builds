@@ -1,8 +1,12 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import {
+	HeadingType,
+	SVComponentWithRef,
+	ImageType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Image, { ImageType } from '../Image';
+import Image from '../Image';
 import { Text } from '../Text';
 import { LinkAsset, WrapLink } from '../Link';
 import styles from './FooterHighlights.module.css';
@@ -39,8 +43,7 @@ export type FooterHighlightsProps = {
 	 * Content to be displayed, supports a maximum of 3 slides
 	 */
 	slides: FooterHighlightSlide[];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * Footer Highlights displays up to 3 slides above the footer.
@@ -53,13 +56,12 @@ export type FooterHighlightsProps = {
  * - `--footer-highlights-slide-gap`: Gap between slides
  * - `--footer-highlights-description-max-width`: Maximum width of the description text
  */
-const FooterHighlights = forwardRef<
-	HTMLDivElement,
-	FooterHighlightsProps
->(function FooterHighlights(
-	{ slides, className = '', ...otherProps },
+const FooterHighlights = ({
+	slides,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: FooterHighlightsProps) => {
 	const classes = getClasses({
 		classes: ['footer-highlights', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -160,6 +162,6 @@ const FooterHighlights = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default FooterHighlights;

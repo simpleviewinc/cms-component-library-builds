@@ -1,4 +1,4 @@
-import React, { forwardRef, useId } from 'react';
+import React, { useId } from 'react';
 import { faStar as faStarSharpSolid } from '@fortawesome/sharp-solid-svg-icons';
 import { faCircle as faCircleSolid } from '@fortawesome/pro-solid-svg-icons';
 import {
@@ -9,7 +9,7 @@ import {
 	faCircle as faCircleRegular,
 	faCircleHalfStroke,
 } from '@fortawesome/pro-regular-svg-icons';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Icon, { IconProps } from '../Icon';
 import { WrapLink } from '../Link';
@@ -50,27 +50,24 @@ export type RatingProps = {
 	 * The link of the rating service to provide to the `Wraplink`.
 	 */
 	ratingLink?: string;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * The Rating component returns a simple `<div>` tag with five icons in a row. The specified rating determines how many icons are filled.
  */
-const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
-	{
-		rating,
-		ratingType = 'tripAdvisor',
-		colorVariant = 'black',
-		tripAdvisorRatingImageUrl = undefined,
-		totalRatings = undefined,
-		ratingLink,
-		customIconShape,
-		customLeadingImage,
-		className = '',
-		...props
-	},
+const Rating = ({
+	rating,
+	ratingType = 'tripAdvisor',
+	colorVariant = 'black',
+	tripAdvisorRatingImageUrl = undefined,
+	totalRatings = undefined,
+	ratingLink,
+	customIconShape,
+	customLeadingImage,
+	className = '',
 	ref,
-) {
+	...props
+}: RatingProps) => {
 	const imageID = useId();
 	const iconID = useId();
 	const classes = getClasses({
@@ -113,7 +110,7 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 				<Image
 					className={styles['ta-rating-image']}
 					defaultSource={{
-						imageUrl: tripAdvisorRatingImageUrl,
+						url: tripAdvisorRatingImageUrl,
 					}}
 					altText={`Tripadvisor traveler rating: ${rating} out of 5`}
 					id={imageID}
@@ -253,6 +250,6 @@ const Rating = forwardRef<HTMLDivElement, RatingProps>(function Rating(
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Rating;

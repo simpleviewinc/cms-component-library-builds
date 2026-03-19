@@ -1,50 +1,164 @@
 :where(.map-placeholder) {
-	--map-width-override: 100%;
-	--map-height-override: 100%;
-
-	position: var(--map-placeholder-position-override, relative);
-	width: var(--map-placeholder-width-override, 100%);
-	height: var(--map-placeholder-height-override, auto);
-	aspect-ratio: var(
+	/* Define all overridable variables at root for easy access */
+	--map-placeholder-map-width: var(
+		--map-placeholder-map-width-override,
+		100%
+	);
+	--map-placeholder-map-height: var(
+		--map-placeholder-map-height-override,
+		100%
+	);
+	--map-placeholder-position: var(
+		--map-placeholder-position-override,
+		relative
+	);
+	--map-placeholder-width: var(
+		--map-placeholder-width-override,
+		100%
+	);
+	--map-placeholder-height: var(
+		--map-placeholder-height-override,
+		auto
+	);
+	--map-placeholder-aspect-ratio: var(
 		--map-placeholder-aspect-ratio-override,
 		var(--aspect-ratio)
 	);
+	--map-placeholder-btn-position: var(
+		--map-placeholder-btn-position-override,
+		absolute
+	);
+	--map-placeholder-btn-left: var(
+		--map-placeholder-btn-left-override,
+		50%
+	);
+	--map-placeholder-btn-top: var(
+		--map-placeholder-btn-top-override,
+		50%
+	);
+	--map-placeholder-btn-transform: var(
+		--map-placeholder-btn-transform-override,
+		translate(-50%, -50%)
+	);
+	--map-placeholder-btn-z-index: var(
+		--map-placeholder-btn-z-index-override,
+		1
+	);
+	--map-placeholder-image-wrapper-width: var(
+		--map-placeholder-image-wrapper-width-override,
+		100%
+	);
+	--map-placeholder-image-wrapper-height: var(
+		--map-placeholder-image-wrapper-height-override,
+		100%
+	);
+	--map-placeholder-image-wrapper-overflow: var(
+		--map-placeholder-image-wrapper-overflow-override,
+		hidden
+	);
+	--map-placeholder-image-wrapper-before-content: var(
+		--map-placeholder-image-wrapper-before-content-override,
+		''
+	);
+	--map-placeholder-image-wrapper-before-position: var(
+		--map-placeholder-image-wrapper-before-position-override,
+		absolute
+	);
+	--map-placeholder-image-wrapper-before-top: var(
+		--map-placeholder-image-wrapper-before-top-override,
+		0
+	);
+	--map-placeholder-image-wrapper-before-left: var(
+		--map-placeholder-image-wrapper-before-left-override,
+		0
+	);
+	--map-placeholder-image-wrapper-before-width: var(
+		--map-placeholder-image-wrapper-before-width-override,
+		100%
+	);
+	--map-placeholder-image-wrapper-before-height: var(
+		--map-placeholder-image-wrapper-before-height-override,
+		100%
+	);
+	--map-placeholder-image-wrapper-before-background: var(
+		--map-placeholder-image-wrapper-before-background-override,
+		rgba(0, 0, 0, 0.1)
+	);
+	--map-placeholder-image-wrapper-before-pointer-events: var(
+		--map-placeholder-image-wrapper-before-pointer-events-override,
+		none
+	);
+	--map-placeholder-image-wrapper-before-z-index: var(
+		--map-placeholder-image-wrapper-before-z-index-override,
+		1
+	);
+	--map-placeholder-image-position: var(
+		--map-placeholder-image-position-override,
+		relative
+	);
+	--map-placeholder-image-width: var(
+		--map-placeholder-image-width-override,
+		100%
+	);
+	--map-placeholder-image-height: var(
+		--map-placeholder-image-height-override,
+		100%
+	);
+	--map-placeholder-image-object-fit: var(
+		--map-placeholder-image-object-fit-override,
+		cover
+	);
+	--map-placeholder-image-aspect-ratio: var(
+		--map-placeholder-image-aspect-ratio-override,
+		var(--aspect-ratio)
+	);
+	--map-placeholder-image-filter: var(
+		--map-placeholder-image-filter-override,
+		blur(2px)
+	);
+
+	--map-width-override: var(--map-placeholder-map-width);
+	--map-height-override: var(--map-placeholder-map-height);
+
+	position: var(--map-placeholder-position);
+	width: var(--map-placeholder-width);
+	height: var(--map-placeholder-height);
+	aspect-ratio: var(--map-placeholder-aspect-ratio);
 }
 
 :where(.map-placeholder .map-btn) {
-	position: absolute;
-	left: 50%;
-	top: 50%;
-	transform: translate(-50%, -50%);
-	z-index: 1;
+	position: var(--map-placeholder-btn-position);
+	left: var(--map-placeholder-btn-left);
+	top: var(--map-placeholder-btn-top);
+	transform: var(--map-placeholder-btn-transform);
+	z-index: var(--map-placeholder-btn-z-index);
 }
 
 :where(.map-placeholder .placeholder-image-wrapper) {
-	width: 100%;
-	height: 100%;
-	overflow: hidden;
+	width: var(--map-placeholder-image-wrapper-width);
+	height: var(--map-placeholder-image-wrapper-height);
+	overflow: var(--map-placeholder-image-wrapper-overflow);
 }
 
 :where(.map-placeholder .placeholder-image-wrapper):before {
-	content: '';
-	position: absolute;
-	top: 0;
-	left: 0;
-	width: 100%;
-	height: 100%;
-	background: rgba(0, 0, 0, 0.1);
-	pointer-events: none;
-	z-index: 1;
+	content: var(--map-placeholder-image-wrapper-before-content);
+	position: var(--map-placeholder-image-wrapper-before-position);
+	top: var(--map-placeholder-image-wrapper-before-top);
+	left: var(--map-placeholder-image-wrapper-before-left);
+	width: var(--map-placeholder-image-wrapper-before-width);
+	height: var(--map-placeholder-image-wrapper-before-height);
+	background: var(--map-placeholder-image-wrapper-before-background);
+	pointer-events: var(
+		--map-placeholder-image-wrapper-before-pointer-events
+	);
+	z-index: var(--map-placeholder-image-wrapper-before-z-index);
 }
 
 :where(.map-placeholder .placeholder-image) {
-	position: relative;
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-	aspect-ratio: var(
-		--map-placeholder-aspect-ratio-override,
-		var(--aspect-ratio)
-	);
-	filter: blur(2px);
+	position: var(--map-placeholder-image-position);
+	width: var(--map-placeholder-image-width);
+	height: var(--map-placeholder-image-height);
+	object-fit: var(--map-placeholder-image-object-fit);
+	aspect-ratio: var(--map-placeholder-image-aspect-ratio);
+	filter: var(--map-placeholder-image-filter);
 }

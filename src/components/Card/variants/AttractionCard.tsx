@@ -1,67 +1,77 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import Rating from '../../Rating';
+import Sticker from '../../Sticker';
 import styles from '../Card.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const AttractionCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
-	function AttractionCard(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'card-attraction',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const hasDetailList =
-			!!data.region || !!data.subcats?.length || !!data.rating;
+export interface AttractionCardProps
+	extends CardLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'category' | 'rating'
+		> {}
 
-		return (
-			<CardLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType={data.region ? 'sticker' : 'none'}
-				stickerTitle={
-					data.subcats?.length
-						? data.subcats[0].title
-						: undefined
-				}
-				{...otherProps}
-				className={classes}
-			>
-				{hasDetailList && (
-					<>
-						{!!data.region && (
-							<Text
-								className={styles.region}
-								variant='textXs'
-								weight='medium'
-							>
-								{data.region.title}
-							</Text>
-						)}
-						{!!data.rating && (
-							<Rating
-								className={styles.rating}
-								rating={data.rating.rating}
-								ratingLink={data.rating.link}
-								tripAdvisorRatingImageUrl={
-									data.rating.image
-								}
-							/>
-						)}
-					</>
-				)}
-			</CardLayoutTemplate>
-		);
-	},
-);
+const AttractionCard = ({
+	region,
+	category,
+	rating,
+	favoritesKey = 'listing',
+	heading = 2,
+	className = '',
+	ref,
+	...otherProps
+}: AttractionCardProps) => {
+	const classes = getClasses({
+		classes: ['card-attraction', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	const hasDetailList = !!region || !!category || !!rating;
 
+	return (
+		<CardLayoutTemplate
+			ref={ref}
+			heading={heading}
+			sticker={
+				category && (
+					<Sticker
+						className={styles['card-tag']}
+						colorVariant='brand'
+						size='medium'
+						title={category.title}
+					/>
+				)
+			}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{hasDetailList && (
+				<>
+					{!!region && (
+						<Text
+							className={styles.region}
+							variant='textXs'
+							weight='medium'
+						>
+							{region.title}
+						</Text>
+					)}
+					{!!rating && (
+						<Rating
+							className={styles.rating}
+							rating={rating.rating}
+							ratingLink={rating.link}
+							tripAdvisorRatingImageUrl={rating.image}
+						/>
+					)}
+				</>
+			)}
+		</CardLayoutTemplate>
+	);
+};
 export default AttractionCard;

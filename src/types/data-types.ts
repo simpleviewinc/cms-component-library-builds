@@ -2,23 +2,27 @@ import { LinkAsset } from '../components/Link';
 import { DifficultyLevel } from '../components/DifficultySticker';
 import { PriceRatingType } from '../components/PriceScale';
 import { IconProps } from '../components/Icon';
-import { ImageType } from '../components/Image';
+import { ImageType } from './shared';
 
 export type CategoryMap = {
-	accommodation: number[];
+	lodging: number[];
 	restaurant: number[];
 	attraction: number[];
 	tour: number[];
 };
 
+export type IdType = number | string;
+
 export type CategoryType = {
-	id: number;
+	id?: IdType;
 	title: string;
 	url?: string;
 };
 
+export type Difficulty = 'easy' | 'moderate' | 'difficult';
+
 export type VariantTypes =
-	| 'accommodation'
+	| 'lodging'
 	| 'restaurant'
 	| 'attraction'
 	| 'tour'
@@ -30,10 +34,6 @@ export type VariantTypes =
 	| 'navItem'
 	| 'slide';
 
-export type FeedTypes =
-	| Exclude<VariantTypes, keyof CategoryMap>
-	| 'listings';
-
 export type RatingType = {
 	link: string;
 	rating: number;
@@ -43,9 +43,14 @@ export type RatingType = {
 export type AssetType = {
 	_id: string;
 	type: 'image' | 'video';
-	thumbnail: string;
+	thumbnail?: string;
 	videourl?: string;
 	altText?: string;
+	alt_text?: string;
+	resource_raw?: {
+		url: string;
+		secure_url: string;
+	};
 };
 
 export type BookingType = {
@@ -86,6 +91,7 @@ export type AmenitiesType = {
 };
 
 export type DataType = {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	[index: string]: any;
 	asset: AssetType;
 	type: Exclude<VariantTypes, keyof CategoryMap> | 'listing';

@@ -2,7 +2,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { faDinosaur } from '@fortawesome/pro-solid-svg-icons';
+import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import FavoriteCounter from './FavoriteCounter';
 import styles from './FavoriteCounter.module.css';
 
@@ -39,7 +39,7 @@ describe('FavoriteCounter', () => {
 			<FavoriteCounter
 				numberOfFavorites={4}
 				icon={{
-					def: faDinosaur,
+					def: faCat,
 				}}
 				data-testid='test-tb'
 			/>,
@@ -49,7 +49,7 @@ describe('FavoriteCounter', () => {
 			`.${styles.icon} svg`,
 		) as HTMLElement;
 
-		expect(icon.dataset.icon === 'dinosaur').toBeTruthy();
+		expect(icon.dataset.icon === 'cat').toBeTruthy();
 	});
 
 	it('should apply a custom aria-label', () => {

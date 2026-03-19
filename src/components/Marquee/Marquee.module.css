@@ -3,12 +3,23 @@
 /*=============================*/
 
 :where(.marquee) {
-	--content-padding: 24px;
-	--border-radius: 16px;
+	/* Define all overridable variables at root for easy access */
+	--marquee-content-padding: var(
+		--marquee-content-padding-override,
+		24px
+	);
+	--marquee-border-radius: var(
+		--marquee-border-radius-override,
+		16px
+	);
+	--marquee-gap: var(--marquee-gap-override, 0.25rem);
+
+	--content-padding: var(--marquee-content-padding);
+	--border-radius: var(--marquee-border-radius);
 
 	position: relative;
 	display: grid;
-	gap: var(--marquee-gap-override, 0.25rem);
+	gap: var(--marquee-gap);
 	inline-size: 100%;
 }
 
@@ -308,10 +319,8 @@
 	aspect-ratio: 39/35;
 }
 
-:where(
-		.billboard3 > *:nth-child(3n - 1),
-		.billboard3 > *:nth-child(3n)
-	) {
+:where(.billboard3 > *:nth-child(3n - 1), .billboard3
+		> *:nth-child(3n)) {
 	aspect-ratio: 390/225;
 }
 
@@ -332,10 +341,8 @@
 		aspect-ratio: 829/966;
 	}
 
-	:where(
-			.billboard3 > *:nth-child(3n - 1),
-			.billboard3 > *:nth-child(3n)
-		) {
+	:where(.billboard3 > *:nth-child(3n - 1), .billboard3
+			> *:nth-child(3n)) {
 		aspect-ratio: 829/479;
 	}
 
@@ -353,10 +360,8 @@
 		aspect-ratio: 754/750;
 	}
 
-	:where(
-			.billboard3 > *:nth-child(3n - 1),
-			.billboard3 > *:nth-child(3n)
-		) {
+	:where(.billboard3 > *:nth-child(3n - 1), .billboard3
+			> *:nth-child(3n)) {
 		aspect-ratio: 754/373;
 	}
 }
@@ -375,11 +380,8 @@
 	aspect-ratio: 39/35;
 }
 
-:where(
-		.billboard4 > *:nth-child(4n - 2),
-		.billboard4 > *:nth-child(4n - 1),
-		.billboard4 > *:nth-child(4n)
-	) {
+:where(.billboard4 > *:nth-child(4n - 2), .billboard4
+		> *:nth-child(4n - 1), .billboard4 > *:nth-child(4n)) {
 	aspect-ratio: 390/225;
 }
 
@@ -393,12 +395,9 @@
 		height: 100%;
 	}
 
-	:where(
-			.billboard4 > *:nth-child(4n - 3),
-			.billboard4 > *:nth-child(4n - 2),
-			.billboard4 > *:nth-child(4n - 1),
-			.billboard4 > *:nth-child(4n)
-		) {
+	:where(.billboard4 > *:nth-child(4n - 3), .billboard4
+			> *:nth-child(4n - 2), .billboard4
+			> *:nth-child(4n - 1), .billboard4 > *:nth-child(4n)) {
 		aspect-ratio: 829/479;
 	}
 }
@@ -420,10 +419,8 @@
 		aspect-ratio: 858/430;
 	}
 
-	:where(
-			.billboard4 > *:nth-child(4n - 1),
-			.billboard4 > *:nth-child(4n)
-		) {
+	:where(.billboard4 > *:nth-child(4n - 1), .billboard4
+			> *:nth-child(4n)) {
 		aspect-ratio: 427/316;
 	}
 
@@ -466,10 +463,8 @@
 		height: 100%;
 	}
 
-	:where(
-			.billboard5 > *:nth-child(5n - 4),
-			.billboard5 > *:nth-child(5n - 3)
-		) {
+	:where(.billboard5 > *:nth-child(5n - 4), .billboard5
+			> *:nth-child(5n - 3)) {
 		aspect-ratio: 829/679;
 	}
 

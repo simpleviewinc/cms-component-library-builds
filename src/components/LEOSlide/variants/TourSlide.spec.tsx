@@ -3,42 +3,16 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import LEOSlide from '../LEOSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../../utils/test-data/LEO/ListingTestData';
-import { GenerateSourcesProps } from '../../../hooks';
+import listingData from '../../../utils/test-data/LEO/ListingTestData';
+import { createListingArgs } from '../LEOSlide.stories';
 
 expect.extend(toHaveNoViolations);
-
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
-	defaultSize: {
-		width: 768,
-		aspect: 332 / 230,
-	},
-	sizes: [
-		{
-			minScreenWidth: '1024px',
-			width: 2160,
-			aspect: 332 / 230,
-		},
-		{
-			minScreenWidth: '768px',
-			width: 1024,
-			aspect: 332 / 230,
-		},
-	],
-	defaultFormat: 'jpg',
-	formats: ['avif', 'webp', 'jpg'],
-	gravity: { x: 1100, y: 600 },
-};
 
 describe('TourSlide', () => {
 	it('renders tour data', () => {
 		render(
 			<LEOSlide
-				data={listingData[1]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[1])}
 				data-testid='test-slide'
 			/>,
 		);
@@ -69,9 +43,7 @@ describe('TourSlide', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LEOSlide
-				data={listingData[1]}
-				assetFormat={assetFormat}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(listingData[1])}
 				data-testid='test-slide'
 			/>,
 		);

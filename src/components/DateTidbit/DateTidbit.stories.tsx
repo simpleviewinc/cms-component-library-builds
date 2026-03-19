@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import * as testData from '../../utils/test-data';
 import DateTidbit, { type DateTidbitProps } from './DateTidbit';
 
@@ -10,7 +10,7 @@ type DateTidbitStoryArgs = DateTidbitProps & {
 const widthControl = {
 	width: {
 		control: {
-			type: 'number',
+			type: 'number' as const,
 			min: 300,
 			max: 1000,
 			step: 100,
@@ -44,11 +44,10 @@ const Template: StoryFn<DateTidbitStoryArgs> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	data: {
-		date: '2023-10-31T00:00:00-07:00',
-		...testData.slide,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	title: testData.slide.title,
+	description: testData.slide.description,
+	link: testData.slide.link,
+	date: '2023-10-31T00:00:00-07:00',
 	heading: 3,
 	width: 600,
 };
@@ -58,8 +57,11 @@ Default.argTypes = {
 
 export const Event = Template.bind({});
 Event.args = {
-	data: testData.event,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	title: testData.event.title,
+	link: testData.event.link,
+	date: testData.event.nextDate,
+	venue: testData.event.venue,
+	category: testData.event.cat,
 	heading: 3,
 	width: 600,
 };

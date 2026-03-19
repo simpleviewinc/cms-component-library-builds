@@ -1,11 +1,11 @@
-import React, { forwardRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import {
 	faAngleDown,
 	faAngleRight,
 	faAngleUp,
 } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { NavListType } from '../../types/navigation/NavigationType';
 import { useDropdownToggle } from '../../hooks';
@@ -21,24 +21,18 @@ export type CascadingNavigationProps = {
 	 * If this is set to `true`, the final three nav items' dropdown menus at depth 2 or greater will be positioned left instead of right. This will have no effect if there are only three or fewer nav items.
 	 */
 	positionRightmostDropdownsOnLeft?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'nav'>;
 
 /**
  * The Cascading Navigation component provides a tree of navigation items with dropdown menus that appear on hover
  */
-const CascadingNavigation = forwardRef<
-	HTMLElement,
-	CascadingNavigationProps
->(function CascadingNavigation(
-	{
-		navList,
-		positionRightmostDropdownsOnLeft = true,
-		className = '',
-		...otherProps
-	},
+const CascadingNavigation = ({
+	navList,
+	positionRightmostDropdownsOnLeft = true,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: CascadingNavigationProps) => {
 	const navID = `cascading-nav-${navList.id}`;
 	const { openDropdowns, handleToggleDropdown, setOpenDropdowns } =
 		useDropdownToggle();
@@ -130,6 +124,6 @@ const CascadingNavigation = forwardRef<
 			</nav>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default CascadingNavigation;

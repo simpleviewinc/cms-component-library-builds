@@ -1,8 +1,9 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
+import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../lib/componentLib';
 import Button, { ButtonProps } from '../Button';
-import styles from './ExitButton.module.css';
 import { IconProps } from '../Icon';
+import styles from './ExitButton.module.css';
 
 export type ExitButtonProps = Omit<
 	ButtonProps,
@@ -26,33 +27,33 @@ export type ExitButtonProps = Omit<
  * - `--exit-button-border`: sets the border of the button (defaults to `none`).
  * - `--exit-button-disabled-icon-opacity`: sets the opacity of the icon in disabled state.
  */
-const ExitButton = forwardRef<HTMLButtonElement, ExitButtonProps>(
-	function ExitButton(
-		{ className = '', label = 'Exit', icon, ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['exit-button', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const ExitButton = ({
+	className = '',
+	label = 'Exit',
+	icon = faXmark,
+	ref,
+	...otherProps
+}: ExitButtonProps) => {
+	const classes = getClasses({
+		classes: ['exit-button', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<Button
-				ref={ref}
-				size='large'
-				className={classes}
-				label={label}
-				startIcon={
-					icon && {
-						def: icon,
-						iconSize: 'md',
-						widthType: 'fixed',
-					}
+	return (
+		<Button
+			ref={ref}
+			size='large'
+			className={classes}
+			label={label}
+			startIcon={
+				icon && {
+					def: icon,
+					iconSize: 'md',
+					widthType: 'fixed',
 				}
-				{...otherProps}
-			/>
-		);
-	},
-);
-
+			}
+			{...otherProps}
+		/>
+	);
+};
 export default ExitButton;

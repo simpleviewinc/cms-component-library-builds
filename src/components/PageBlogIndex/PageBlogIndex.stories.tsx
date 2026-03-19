@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faChevronRight,
 	faList,
@@ -8,9 +8,8 @@ import PageBlogIndex, {
 	type PageBlogIndexProps,
 } from './PageBlogIndex';
 import * as testData from '../../utils/test-data';
+import { createArgs } from '../Postcard/Postcard.stories';
 import navCollectionTestData from '../../utils/test-data/collections/NavigationCollectionTestData';
-
-const { listingsCategoryMap } = testData;
 
 export default {
 	title: 'Modules/Blog Index Page',
@@ -51,18 +50,17 @@ Default.args = {
 	paginationProps: {
 		totalPages: 3,
 	},
-	listingsCategoryMap,
 	posts: [
-		{ ...testData.blog, recid: 1 },
-		{ ...testData.blog, recid: 2 },
-		{ ...testData.blog, recid: 3 },
-		{ ...testData.blog, recid: 4 },
-		{ ...testData.blog, recid: 5 },
-		{ ...testData.blog, recid: 6 },
-		{ ...testData.blog, recid: 7 },
-		{ ...testData.blog, recid: 8 },
-		{ ...testData.blog, recid: 9 },
-		{ ...testData.blog, recid: 10 },
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
+		createArgs({ ...testData.blog, recid: 1 }),
 	],
 };
 Default.parameters = {

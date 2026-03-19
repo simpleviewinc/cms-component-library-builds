@@ -1,8 +1,8 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
 import {
 	HeadingType,
-	SVComponentWithChildren,
+	SVComponentWithChildrenAndRef,
 } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { Text } from '../Text';
@@ -17,8 +17,7 @@ export type SocialIconContainerProps = {
 	 * Heading level for the title. Defaults to `2`
 	 */
 	heading?: HeadingType;
-} & SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithChildrenAndRef;
 
 /**
  * The Social Icons component displays any number of social media links with icons, plus an optional title.
@@ -27,19 +26,14 @@ export type SocialIconContainerProps = {
  * - `--social-icon-title-color-override` sets the color of the title, if one is present.
  * - Also see `SocialIcon` component for icon specific variables.
  */
-const SocialIconContainer = forwardRef<
-	HTMLDivElement,
-	SocialIconContainerProps
->(function SocialIconContainer(
-	{
-		children,
-		title = undefined,
-		heading = 2,
-		className = '',
-		...otherProps
-	},
+const SocialIconContainer = ({
+	children,
+	title = undefined,
+	heading = 2,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: SocialIconContainerProps) => {
 	const classes = getClasses({
 		classes: ['social-icons', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -71,6 +65,5 @@ const SocialIconContainer = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default SocialIconContainer;

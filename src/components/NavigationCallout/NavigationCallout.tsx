@@ -1,13 +1,17 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faAngleRight } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { HeadingType, SVComponent } from '../../types/shared';
+import {
+	HeadingType,
+	SVComponentWithRef,
+	ImageType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Image, { ImageType } from '../Image';
+import Image from '../Image';
 import { Text } from '../Text';
 import Link from '../Link';
-import styles from './NavigationCallout.module.css';
 import Icon from '../Icon';
+import styles from './NavigationCallout.module.css';
 
 export type NavigationCalloutProps = {
 	/**
@@ -34,28 +38,22 @@ export type NavigationCalloutProps = {
 	 * Icon for the callout
 	 */
 	icon: React.ReactNode;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef<'article'>;
 
 /**
  * This component is used to display a callout with an image and text. It is intended for use with the `Navigation` component.
  */
-const NavigationCallout = forwardRef<
-	HTMLDivElement,
-	NavigationCalloutProps
->(function NavigationCallout(
-	{
-		className = '',
-		heading = 3,
-		title,
-		image,
-		buttonLabel,
-		buttonUrl,
-		icon,
-		...args
-	},
+const NavigationCallout = ({
+	className = '',
+	heading = 3,
+	title,
+	image,
+	buttonLabel,
+	buttonUrl,
+	icon,
 	ref,
-) {
+	...args
+}: NavigationCalloutProps) => {
 	const classes = getClasses({
 		classes: ['navigation-callout', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -118,6 +116,5 @@ const NavigationCallout = forwardRef<
 			</article>
 		</ErrorBoundary>
 	);
-});
-
+};
 export default NavigationCallout;

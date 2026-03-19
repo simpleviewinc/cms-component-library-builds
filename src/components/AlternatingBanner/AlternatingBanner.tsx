@@ -1,9 +1,8 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent, HeadingType } from '../../types/shared';
-import { CollectionsType } from '../../types/collections/CollectionsType';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import Banner, { BannerProps } from '../Banner';
+import Banner, { type BannerSlideProps } from '../Banner';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import { LinkProps } from '../Link';
 import { IconProps } from '../Icon';
@@ -13,45 +12,32 @@ export type AlternatingBannerProps = {
 	/**
 	 * Sets the slide data.
 	 */
-	data: {
-		data: CollectionsType;
-		buttonText?: string;
-		heading?: HeadingType;
-	}[];
-	/**
-	 * An override for the default size of the images.
-	 */
-	defaultSize?: BannerProps['defaultSize'];
-	/**
-	 * An override for the breakpoint sizes of the images.
-	 */
-	sizes?: BannerProps['sizes'];
+	data: BannerSlideProps[];
 	/**
 	 * The title for the heading area. Without one the header will not display.
 	 */
-	title?: string;
+	headerTitle?: string;
 	/**
 	 * The view all button name for the heading area
 	 */
-	buttonName?: string;
+	headerButtonText?: string;
 	/**
 	 * The link props for the view all button
 	 */
-	link?: LinkProps;
+	headerLink?: LinkProps;
 	/**
 	 * The end icon for the view all button
 	 */
-	linkEndIcon?: IconProps;
+	headerLinkEndIcon?: IconProps;
 	/**
-	 * Determines the heading tag of the banners title.
+	 * Determines the heading tag of the banners header title (not the slide title).
 	 */
-	heading?: HeadingType;
+	headerHeading?: HeadingType;
 	/**
 	 * Remove the default max width and inline padding.
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLElement>;
+} & SVComponentWithRef;
 
 /**
  * The `AlternatingBanner` component displays a column of banners with the image and text alternating positions.
@@ -64,25 +50,18 @@ export type AlternatingBannerProps = {
  * - `--alt-banner-content-gap-override` overrides the gap of the content portion of the alternating banner.
  */
 
-const AlternatingBanner = forwardRef<
-	HTMLDivElement,
-	AlternatingBannerProps
->(function AlternatingBanner(
-	{
-		data,
-		defaultSize,
-		sizes,
-		title,
-		buttonName: buttonLabel = 'View All',
-		link,
-		linkEndIcon,
-		heading = 3,
-		fullwidth,
-		className = '',
-		...args
-	},
+const AlternatingBanner = ({
+	data,
+	title,
+	headerButtonText = 'View All',
+	headerLink,
+	headerLinkEndIcon,
+	headerHeading = 3,
+	fullwidth,
+	className = '',
 	ref,
-) {
+	...args
+}: AlternatingBannerProps) => {
 	const classes = getClasses({
 		classes: [
 			'alternating-banner',
@@ -102,22 +81,18 @@ const AlternatingBanner = forwardRef<
 				<CollectionHeader
 					className={styles['alternating-banner-heading']}
 					title={title}
-					heading={heading}
-					link={link}
-					linkEndIcon={linkEndIcon}
-					buttonName={buttonLabel}
+					heading={headerHeading}
+					link={headerLink}
+					linkEndIcon={headerLinkEndIcon}
+					buttonName={headerButtonText}
 				/>
 				{!!data && (
 					<div className={styles.content}>
 						{data.map((item) => (
 							<Banner
-								key={item.data.title}
-								data={item.data}
-								defaultSize={defaultSize}
-								sizes={sizes}
-								heading={item.heading}
+								key={item.title}
+								{...item}
 								fullwidth
-								buttonText={item.buttonText}
 							/>
 						))}
 					</div>
@@ -125,6 +100,6 @@ const AlternatingBanner = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default AlternatingBanner;

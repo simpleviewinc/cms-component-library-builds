@@ -1,22 +1,20 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faAngleRight,
 	faChevronRight,
-	faDinosaur,
+	faCat,
 	faHome,
 	faSunglasses,
 } from '@fortawesome/pro-solid-svg-icons';
-import ButtonComponent, { type ButtonProps } from './Button';
+import ButtonComponent from './Button';
 
 export default {
 	title: 'UI Controls/Button',
 	component: ButtonComponent,
 } as Meta<typeof ButtonComponent>;
 
-const Template: StoryFn<typeof ButtonComponent> = (
-	args: ButtonProps,
-) => {
+const Template: StoryFn<typeof ButtonComponent> = (args) => {
 	return <ButtonComponent {...args} />;
 };
 
@@ -25,7 +23,7 @@ Button.args = {
 	size: 'medium',
 	variant: 'primary',
 	startIcon: {
-		def: faDinosaur,
+		def: faCat,
 	},
 	endIcon: {
 		def: faAngleRight,
@@ -44,9 +42,7 @@ IconButton.args = {
 	label: 'This is a label',
 };
 
-const CustomTemplate: StoryFn<typeof ButtonComponent> = (
-	args: ButtonProps,
-) => {
+const CustomTemplate: StoryFn<typeof ButtonComponent> = (args) => {
 	return (
 		<>
 			<ButtonComponent {...args} />

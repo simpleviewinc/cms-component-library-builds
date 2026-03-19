@@ -1,15 +1,29 @@
 :where(.carousel.cover) {
-	--cover-min-height-override: 200px;
+	--carousel-cover-min-height: var(
+		--carousel-cover-min-height-override,
+		200px
+	);
+	--carousel-cover-container-type: var(
+		--carousel-cover-container-type-override,
+		inline-size
+	);
+}
+
+:where(.carousel.cover :global(.cover)) {
+	--cover-min-height-override: var(--carousel-cover-min-height);
 }
 
 :where(.carousel.cover :global(.swiper-slide)) {
-	container-type: var(--container-type-override, inline-size);
+	container-type: var(--carousel-cover-container-type);
 	container-name: var(--carousel-name-override, var(--carousel-name));
 	height: auto !important;
 }
 
 @container (min-width: 62.5em) {
 	:where(.carousel.cover) {
-		--cover-min-height-override: 250px;
+		--carousel-cover-min-height: var(
+			--carousel-cover-min-height-override,
+			250px
+		);
 	}
 }

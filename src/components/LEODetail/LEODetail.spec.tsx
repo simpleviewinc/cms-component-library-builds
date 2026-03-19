@@ -2,10 +2,10 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
 import { lodgingDetailTestData } from '../../utils/test-data/LEO/detail/ListingDetailTestData';
 import LEODetail from './LEODetail';
 import headerStyles from './layout/LEOHeaderLayout/LEOHeaderLayout.module.css';
+import { createListingArgs } from './LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -13,8 +13,7 @@ describe('LEO Detail', () => {
 	it('should display a title', async () => {
 		render(
 			<LEODetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -28,8 +27,7 @@ describe('LEO Detail', () => {
 	it('should display an image', async () => {
 		render(
 			<LEODetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -46,8 +44,7 @@ describe('LEO Detail', () => {
 		);
 		render(
 			<LEODetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				headerChildren={headerChildren}
 				data-testid='test-detail'
 			/>,
@@ -62,8 +59,7 @@ describe('LEO Detail', () => {
 		);
 		render(
 			<LEODetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				sidebarChildren={sidebarChildren}
 				data-testid='test-detail'
 			/>,
@@ -74,10 +70,7 @@ describe('LEO Detail', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<LEODetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
-			/>,
+			<LEODetail {...createListingArgs(lodgingDetailTestData)} />,
 		);
 		const results = await axe(container);
 

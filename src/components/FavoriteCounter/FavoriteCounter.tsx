@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faHeart } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Link from '../Link';
 import Icon, { IconProps } from '../Icon';
@@ -25,29 +25,23 @@ export type FavoriteCounterProps = {
 	 * Aria label attribute for screen readers. Default value is `'go to Favorites page'`
 	 */
 	'aria-label'?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLAnchorElement | HTMLDivElement>;
+} & SVComponentWithRef<'a'>;
 
 /**
  * The Favorite Counter component provides a link to the Favorites page along with a count of the current number of items the user has favorited for their trip. If there are no items favorited, the link is removed.
  */
-const FavoriteCounter = forwardRef<
-	HTMLAnchorElement | HTMLDivElement,
-	FavoriteCounterProps
->(function FavoriteCounter(
-	{
-		className = '',
-		numberOfFavorites = 0,
-		favoritesPageUrl = '/tripbuilder/',
-		icon = {
-			def: faHeart,
-			iconSize: 'md',
-			widthType: 'fixed',
-		},
-		...otherProps
+const FavoriteCounter = ({
+	className = '',
+	numberOfFavorites = 0,
+	favoritesPageUrl = '/tripbuilder/',
+	icon = {
+		def: faHeart,
+		iconSize: 'md',
+		widthType: 'fixed',
 	},
 	ref,
-) {
+	...otherProps
+}: FavoriteCounterProps) => {
 	const classes = getClasses({
 		classes: ['favorite-counter', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -73,13 +67,16 @@ const FavoriteCounter = forwardRef<
 	return (
 		<ErrorBoundary name='FavoriteCounter'>
 			<Link
-				ref={ref as React.ForwardedRef<HTMLAnchorElement>}
+				ref={ref}
 				to={{
 					url: favoritesPageUrl,
 				}}
 				className={classes}
 				aria-label={ariaLabel}
-				{...sanitizedArgs}
+				{...(sanitizedArgs as Omit<
+					React.AnchorHTMLAttributes<HTMLAnchorElement>,
+					'href' | 'target'
+				>)}
 			>
 				<Icon
 					className={styles.icon}
@@ -97,6 +94,6 @@ const FavoriteCounter = forwardRef<
 			</Link>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default FavoriteCounter;

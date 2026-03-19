@@ -1,17 +1,28 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
-import { listingsCategoryMap } from '../../utils/test-data';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import * as testData from '../../utils/test-data';
 import BlogPost, { type BlogPostProps } from './BlogPost';
 import blogDetailTestData from '../../utils/test-data/blog/BlogPostTestData';
 import { images } from '../../utils/test-data/Widgets/image';
 import { Text } from '../Text';
 import ImageBoxGrid from '../ImageBoxGrid';
+import { createArgs } from '../ImageTidbit/ImageTidbit.stories';
+import { transformWidgetImagetoMediaType as avatarImageTransfrom } from '../Avatar/Avatar.stories';
+import transformWidgetImageToMediaType from '../../stories/utils/transformWidgetImageToMediaType';
+import WidgetImageType from '../../types/Widgets/ImageType';
 
 export default {
 	title: 'Modules / Blog Post',
 	component: BlogPost,
 	parameters: {
-		layout: 'fullwidth',
+		layout: 'fullscreen',
+	},
+	argTypes: {
+		updated: {
+			table: {
+				disable: true,
+			},
+		},
 	},
 } as Meta<typeof BlogPost>;
 
@@ -34,144 +45,88 @@ const defaultAvatarSVG = (
 );
 
 const testYmalData = [
-	{
-		id: '668582b533ff9772dd2b93fe',
-		title: 'Editorial Blog Widgets',
-		image: {
-			alt_text: 'Summit 2024',
-			resource: {
-				raw: {
-					resource_type: 'image',
-					format: 'jpg',
-					pages: 1,
-					public_id:
-						'clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6',
-				},
-			},
-			title: 'Summit 2024',
-		},
-		url: '/blog/post/editorial-blog-widgets/',
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquam, deserunt ipsa totam quam quo nulla hic eos libero voluptatibus architecto vitae quibusdam porro iste nam saepe cum ratione! Alias, nesciunt!',
-	},
-	{
-		id: '668582b533ff9772dd2b93fg',
-		title: 'Editorial Blog Widgets 2',
-		image: {
-			alt_text: 'Summit 2025',
-			resource: {
-				raw: {
-					resource_type: 'image',
-					format: 'jpg',
-					pages: 1,
-					public_id:
-						'clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6',
-				},
-			},
-			title: 'Summit 2025',
-		},
-		url: '/blog/post/editorial-blog-widgets-2/',
-		description:
-			'Lorem ipsum dolor, sit amet consectetur adipisicing elit. Libero fugiat natus eius quibusdam tempora, molestias mollitia vero amet possimus quis aliquam consectetur eligendi hic esse sequi corrupti autem commodi dolores.',
-	},
-	{
-		id: '668582b533ff9772dd2b93fh',
-		title: 'Editorial Blog Widgets 3',
-		image: {
-			alt_text: 'Summit 2025',
-			resource: {
-				raw: {
-					resource_type: 'image',
-					format: 'jpg',
-					pages: 1,
-					public_id:
-						'clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6',
-				},
-			},
-			title: 'Summit 2025',
-		},
-		url: '/blog/post/editorial-blog-widgets-3/',
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Inventore in doloremque exercitationem fugiat labore, quisquam ad quasi. Nesciunt pariatur optio, commodi nobis earum voluptate molestias quidem nihil fugit consectetur! Obcaecati?',
-	},
-	{
-		id: '668582b533ff9772dd2b93fi',
-		title: 'Editorial Blog Widgets 4',
-		image: {
-			alt_text: 'Summit 2025',
-			resource: {
-				raw: {
-					resource_type: 'image',
-					format: 'jpg',
-					pages: 1,
-					public_id:
-						'clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6',
-				},
-			},
-			title: 'Summit 2025',
-		},
-		url: '/blog/post/editorial-blog-widgets-4/',
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.',
-	},
-	{
-		id: '668582b533ff9772dd2b93fj',
-		title: 'Editorial Blog Widgets 5',
-		image: {
-			alt_text: 'Summit 2025',
-			resource: {
-				raw: {
-					resource_type: 'image',
-					format: 'jpg',
-					pages: 1,
-					public_id:
-						'clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6',
-				},
-			},
-			title: 'Summit 2025',
-		},
-		url: '/blog/post/editorial-blog-widgets-5/',
-		description:
-			'Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptatum labore perspiciatis dolor nemo repellendus harum quae nam, omnis, sint quam minima enim officia id tenetur perferendis magnam eum quasi exercitationem.',
-	},
+	createArgs(testData.attraction),
+	createArgs(testData.event),
+	createArgs(testData.offer),
+	createArgs(testData.blog),
+	createArgs(testData.slide),
+	createArgs(testData.restaurant),
 ];
-
 const Template: StoryFn<typeof BlogPost> = (args: BlogPostProps) => {
 	return <BlogPost {...args} />;
 };
 
+const sharedBlogProps = {
+	title: blogDetailTestData[0].title,
+	description: blogDetailTestData[0].description,
+	categories: blogDetailTestData[0].categories?.map((cat) => ({
+		title: cat.title as string,
+		id: Number(cat._id),
+	})),
+	updated: blogDetailTestData[0].updated,
+	tags: blogDetailTestData[0].tags?.map((tag) => ({
+		title: tag.title as string,
+		id: Number(tag._id),
+	})),
+	imageBoxProps: blogDetailTestData[0].image
+		? {
+				image: transformWidgetImageToMediaType(
+					blogDetailTestData[0].image as WidgetImageType,
+					[342, 198],
+					[
+						{
+							minScreenWidth: '1000px',
+							width: 1400,
+							aspect: 1080 / 603,
+						},
+						{
+							minScreenWidth: '600px',
+							width: 1000,
+							aspect: 754 / 419,
+						},
+					],
+				),
+		  }
+		: undefined,
+};
+
 export const Default = Template.bind({});
 Default.args = {
-	data: blogDetailTestData[0],
-	avatarDefaultAsset: defaultAvatarSVG,
+	...sharedBlogProps,
+	avatarGroupProps: {
+		headerText: blogDetailTestData[0].author?.name,
+		avatarData: {
+			avatarAsset: avatarImageTransfrom(
+				blogDetailTestData[0].author?.image as WidgetImageType,
+				'xl',
+			),
+			avatarDefaultAsset: defaultAvatarSVG,
+		},
+	},
 	relatedBlogProps: {
 		title: 'You May Also Like',
-		data: [
-			{ data: testYmalData[0], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[1], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[2], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[3], heading: 4, dataType: 'blog' },
-		],
+		slides: testYmalData,
 		maxResults: 4,
-		listingsCategoryMap,
 	},
 };
 
 export const Custom = Template.bind({});
 Custom.args = {
-	data: blogDetailTestData[0],
-	avatarDefaultAsset: defaultAvatarSVG,
-	avatarSizeVariant: 'md',
+	...sharedBlogProps,
+	avatarGroupProps: {
+		headerText: blogDetailTestData[0].author?.name,
+		avatarData: {
+			avatarAsset: avatarImageTransfrom(
+				blogDetailTestData[0].author?.image as WidgetImageType,
+				'xl',
+			),
+			avatarDefaultAsset: defaultAvatarSVG,
+		},
+		sizeVariant: 'md',
+	},
 	relatedBlogProps: {
 		title: 'You May Also Like',
-		data: [
-			{ data: testYmalData[0], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[1], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[2], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[3], heading: 4, dataType: 'blog' },
-			{ data: testYmalData[4], heading: 4, dataType: 'blog' },
-		],
-		listingsCategoryMap,
+		slides: testYmalData,
 		maxResults: 5,
 	},
 	children: (
@@ -207,11 +162,17 @@ Custom.args = {
 				}}
 				images={[
 					{
-						image: images[1],
+						image: transformWidgetImageToMediaType(
+							images[1],
+							[6, 4],
+						),
 						caption: `Lorem ipsum dolor sit amet, consectetur adipisicing elit. Doloribus iure ad eius nam voluptate ut tempora eveniet ipsam quo repellendus ducimus accusamus, deserunt ab similique itaque modi impedit minus labore.`,
 					},
 					{
-						image: images[2],
+						image: transformWidgetImageToMediaType(
+							images[2],
+							[6, 4],
+						),
 						hidePhotoCredit: true,
 					},
 				]}
@@ -234,7 +195,22 @@ Custom.args = {
 		</div>
 	),
 	imageBoxProps: {
-		image: images[3],
+		image: transformWidgetImageToMediaType(
+			images[3],
+			[342, 198],
+			[
+				{
+					minScreenWidth: '1000px',
+					width: 1400,
+					aspect: 1080 / 603,
+				},
+				{
+					minScreenWidth: '600px',
+					width: 1000,
+					aspect: 754 / 419,
+				},
+			],
+		),
 		hidePhotoCredit: true,
 		hidePhotoCreditIcon: true,
 		caption: 'A custom caption',

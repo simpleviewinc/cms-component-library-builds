@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ExitButton, { type ExitButtonProps } from './ExitButton';
 
@@ -32,9 +32,9 @@ Default.argTypes = {
 		},
 	},
 };
-Default.parameters = {
+Default.globals = {
 	backgrounds: {
-		default: 'dark',
+		value: 'dark',
 	},
 };
 
@@ -79,7 +79,9 @@ OnClick.parameters = {
 			type: 'code',
 		},
 	},
+};
+OnClick.globals = {
 	backgrounds: {
-		default: 'dark',
+		value: 'dark',
 	},
 };

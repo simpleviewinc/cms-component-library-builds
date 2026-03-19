@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
@@ -6,16 +6,22 @@ import LEOSlideLayout, {
 } from '../layout/LEOSlideLayout';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
-import { ListingType } from '../../../types/LEO/ListingType';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from '../LEOSlide.module.css';
 
-const TourSlide = forwardRef<
-	HTMLDivElement,
-	Omit<LEOSlideLayoutProps, 'leoType'>
->(function TourSlide(
-	{ data, heading, imageAspectRatio, className = '', ...otherProps },
-	ref,
-) {
+type TourSlideProps = LEOSlideLayoutProps &
+	Pick<
+		SVSharedCollectionTypeBase,
+		'region' | 'category' | 'duration'
+	>;
+
+const TourSlide = ({
+	region,
+	category,
+	duration,
+	className = '',
+	...otherProps
+}: TourSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-slide-tour',
@@ -24,39 +30,34 @@ const TourSlide = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const listingData = data as ListingType;
 
 	return (
 		<LEOSlideLayout
-			ref={ref}
-			data={listingData}
-			leoType='tour'
-			imageAspectRatio={imageAspectRatio}
-			heading={heading}
+			favoritesKey='tour'
 			{...otherProps}
 			className={classes}
 		>
-			{!!listingData.region && (
+			{region && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.region}
+					{region.title}
 				</Text>
 			)}
-			{listingData.primary_category && (
+			{category && (
 				<Text
 					className={styles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.primary_category.subcatname}
+					{category.title}
 				</Text>
 			)}
-			{!!listingData.custom?.time_range && (
+			{duration && (
 				<div className={styles['meta-wrapper']}>
 					<Icon
 						def={faClock}
@@ -69,12 +70,12 @@ const TourSlide = forwardRef<
 						variant='textSm'
 						weight='medium'
 					>
-						{listingData.custom?.time_range}
+						{duration}
 					</Text>
 				</div>
 			)}
 		</LEOSlideLayout>
 	);
-});
+};
 
 export default TourSlide;

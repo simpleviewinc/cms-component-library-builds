@@ -1,23 +1,23 @@
-import React, { forwardRef } from 'react';
-import { SVComponent, HeadingType } from '../../types/shared';
+import React from 'react';
+import {
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import * as DataTypes from '../../types/data-types';
 import { WrapLink } from '../Link';
 import { Text } from '../Text';
 import ErrorBoundary from '../ErrorBoundary';
 import styles from './Tile.module.css';
 
-export type TileProps = {
+export type TileProps = Pick<
+	SVSharedCollectionTypeBase,
+	'title' | 'link' | 'heading'
+> & {
 	/**
-	 * The data to be rendered by the component. Refer to `DataType` for more information.
+	 * Image string to display as background.
 	 */
-	data: DataTypes.DataType;
-	/**
-	 * The heading level of the title in the component
-	 */
-	heading?: HeadingType;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+	background?: string;
+} & SVComponentWithRef<'article'>;
 
 /**
  * The Tile component displays data as an optional link and a simple title with a background image. The tiles fill 100% width and have set min widths and will grow in height to accommodate long titles.
@@ -34,10 +34,16 @@ export type TileProps = {
  * - `--tile-transform` & `--tile-transform-hover`: Adjusts the transform properties.
  * - `--tile-transition-override`: Adjusts the transition duration and timing-function of the title.
  */
-const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
-	{ data, heading = 2, className = '', style, ...otherProps },
+const Tile = ({
+	heading = 2,
+	className = '',
+	style,
+	background,
+	title,
+	link,
 	ref,
-) {
+	...otherProps
+}: TileProps) => {
 	const classes = getClasses({
 		classes: ['tile', 'slide', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -55,7 +61,7 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 								? 'break-word'
 								: 'normal'
 						}`,
-						'--tile-image-background': `url(${data.asset.thumbnail})`,
+						'--tile-image-background': `url(${background})`,
 						...style,
 					} as React.CSSProperties
 				}
@@ -63,7 +69,7 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 			>
 				<WrapLink
 					className={styles['tile-title-wrapper']}
-					link={data.link}
+					link={link}
 				>
 					<Text
 						className={styles['tile-title']}
@@ -71,17 +77,17 @@ const Tile = forwardRef<HTMLElement, TileProps>(function Tile(
 						variant='textSm'
 						weight='bold'
 					>
-						{data.title}
+						{title}
 					</Text>
 				</WrapLink>
 				<div
 					role='img'
-					aria-label={data.title}
+					aria-label={title}
 					className={styles.image}
 				/>
 			</article>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Tile;

@@ -1,10 +1,10 @@
-import React, { forwardRef } from 'react';
-import type { SVComponent } from '../../types/shared';
+import React from 'react';
+import type { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './SkipLink.module.css';
 import { Text } from '../Text';
 import Link, { LinkAsset } from '../Link';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './SkipLink.module.css';
 
 export type SkipLinkProps = {
 	/**
@@ -15,29 +15,34 @@ export type SkipLinkProps = {
 	 * The #id of the content that the skip link should direct to.
 	 */
 	anchor: LinkAsset['url'];
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'a'>;
 
-const SkipLink = forwardRef<HTMLAnchorElement, SkipLinkProps>(
-	function SkipLink({ text, anchor, className = '', ...props }, ref) {
-		const classes = getClasses({
-			classes: ['skip-link', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const SkipLink = ({
+	text,
+	anchor,
+	className = '',
+	ref,
+	...props
+}: SkipLinkProps) => {
+	const classes = getClasses({
+		classes: ['skip-link', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='Skip Link'>
-				<Link
-					ref={ref}
-					to={{ url: anchor }}
-					className={classes}
-					{...props}
-				>
-					<Text>{text}</Text>
-				</Link>
-			</ErrorBoundary>
-		);
-	},
-);
-
+	return (
+		<ErrorBoundary name='Skip Link'>
+			<Link
+				ref={ref}
+				to={{ url: anchor }}
+				className={classes}
+				{...(props as Omit<
+					React.AnchorHTMLAttributes<HTMLAnchorElement>,
+					'href' | 'target'
+				>)}
+			>
+				<Text>{text}</Text>
+			</Link>
+		</ErrorBoundary>
+	);
+};
 export default SkipLink;

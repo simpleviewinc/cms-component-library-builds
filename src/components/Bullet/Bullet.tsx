@@ -1,20 +1,21 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import Icon, { IconProps } from '../Icon';
 import { Text } from '../Text';
-import styles from './Bullet.module.css';
 import { getClasses } from '../../lib/componentLib';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './Bullet.module.css';
 
 export type BulletProps = {
 	marker: string | IconProps;
-} & SVComponent &
-	React.HTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
-	{ marker, className = '', ...otherProps },
+const Bullet = ({
+	marker,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: BulletProps) => {
 	const classes = getClasses({
 		classes: ['bullet', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -33,7 +34,7 @@ const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
 					ref={ref}
 				>
 					<Text
-						variant='bulletText'
+						variant='displayMd'
 						{...otherProps}
 					>
 						{marker}
@@ -55,6 +56,6 @@ const Bullet = forwardRef<HTMLDivElement, BulletProps>(function Bullet(
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default Bullet;

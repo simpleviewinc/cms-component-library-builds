@@ -1,26 +1,33 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
-import { SVComponent } from '../../../types/shared';
 import PostcardLayout, {
 	PostcardLayoutProps,
 } from '../layout/PostcardLayout';
 import Rating from '../../Rating';
 import { Text } from '../../Text';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import styles from './AttractionPostcard.module.css';
 
-export type AttractionPostcardProps = SVComponent &
-	Omit<PostcardLayoutProps, 'slideType'> &
-	React.HTMLAttributes<HTMLElement>;
+export interface AttractionPostcardProps
+	extends PostcardLayoutProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'rating' | 'category'
+		> {}
 
-const AttractionPostcard = forwardRef<
-	HTMLDivElement,
-	AttractionPostcardProps
->(function AttractionPostcard(
-	{ data, heading = 2, className = '', ...otherProps },
+const AttractionPostcard = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	rating,
+	category,
 	ref,
-) {
+	...otherProps
+}: AttractionPostcardProps) => {
 	const classes = getClasses({
 		classes: [
+			'attraction',
 			'postcard-attraction',
 			...className.trim().split(' '),
 		],
@@ -31,39 +38,38 @@ const AttractionPostcard = forwardRef<
 		<PostcardLayout
 			ref={ref}
 			className={classes}
-			data={data}
-			slideType='attraction'
 			heading={heading}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
 			<div className={styles['text-content']}>
-				{!!data?.region?.title && (
+				{region && (
 					<Text
 						variant='textSm'
 						className={styles.region}
 					>
-						{data.region.title}
+						{region.title}
 					</Text>
 				)}
-				{!!data?.subcats?.[0]?.title && (
+				{category && (
 					<Text
 						variant='textSm'
 						className={styles.subcat}
 					>
-						{data.subcats[0].title}
+						{category.title}
 					</Text>
 				)}
-				{data?.rating?.rating !== undefined && (
+				{rating && (
 					<Rating
 						className={styles.rating}
-						rating={data.rating.rating}
-						tripAdvisorRatingImageUrl={data.rating.image}
-						ratingLink={data.rating.link}
+						rating={rating.rating}
+						tripAdvisorRatingImageUrl={rating.image}
+						ratingLink={rating.link}
 					/>
 				)}
 			</div>
 		</PostcardLayout>
 	);
-});
+};
 
 export default AttractionPostcard;

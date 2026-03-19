@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import { faImage } from '@fortawesome/pro-solid-svg-icons';
 import LightboxButton, { LightboxButtonProps } from './LightboxButton';
 import Lightbox from '../Lightbox';
 import Image from '../Image';
 import ExpandButton from '../ExpandButton';
 import { mediaGallery } from '../../utils/test-data';
+import { getAssetUrl } from '../../utils/utils';
 
 const Demo = ({
 	children,
@@ -55,7 +56,9 @@ ImageAsButton.args = {
 			<Image
 				id={mediaGallery.asset._id}
 				defaultSource={{
-					imageUrl: mediaGallery.asset.thumbnail,
+					url: getAssetUrl({
+						asset: mediaGallery.asset,
+					}),
 				}}
 			/>
 		</>

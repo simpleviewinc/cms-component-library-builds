@@ -1,7 +1,15 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
-import ImageTidbit, { ImageTidbitProps } from './ImageTidbit';
+import ImageTidbit, {
+	imageTidbitComponentMap,
+	ImageTidbitProps,
+} from './ImageTidbit';
 import * as testData from '../../utils/test-data';
+import { componentArgFactory } from '../../utils/utils';
+import { DataType } from '../../types/data-types';
+import getComponentVariant from '../../stories/utils/getComponentVariant';
+import getBestEventCategory from '../../stories/utils/getBestEventCategory';
+import { createMediaFromAsset } from '../../stories/utils/createMediaFromAsset';
 
 type ImageTidbitStoryArgs = ImageTidbitProps & {
 	width?: number;
@@ -29,100 +37,161 @@ const Template: StoryFn<ImageTidbitStoryArgs> = (
 	);
 };
 
+export const { createArgs } = componentArgFactory(
+	imageTidbitComponentMap,
+)<DataType>(
+	({
+		asset,
+		recid,
+		type: _type,
+		link,
+		title,
+		nextDate,
+		hasTripBuilder,
+		...rest
+	}) => {
+		const common = {
+			asset: createMediaFromAsset(asset),
+			id: String(recid),
+			link,
+			title,
+			nextDate,
+			hasTripBuilder,
+		};
+
+		return {
+			default: {
+				...common,
+				description: rest.description,
+				credit: rest.credit,
+			},
+			attraction: {
+				...common,
+				region: rest.region,
+				rating: rest.rating,
+			},
+			blog: {
+				...common,
+				teaser: rest.teaser,
+			},
+			event: {
+				...common,
+				category: getBestEventCategory(rest),
+				venue: rest.venue,
+			},
+			lodging: {
+				...common,
+				rating: rest.rating,
+				category: rest.subcats?.[0],
+			},
+			mediagallery: {
+				...common,
+				albumCount: rest.albumCount,
+				description: rest.description,
+			},
+			navItem: common,
+			offer: {
+				...common,
+				listing: rest.listings?.[0],
+				startDate: rest.startDate,
+				endDate: rest.endDate,
+			},
+			restaurant: {
+				...common,
+				category: rest.subcats?.[0],
+				rating: rest.rating,
+				price: rest.price?.value,
+			},
+			tour: {
+				...common,
+				region: rest.region,
+				duration: rest.time_range,
+			},
+			trail: {
+				...common,
+				region: rest.region,
+				distance: rest.distance,
+			},
+		};
+	},
+	({ type, primary_cat: primaryCategory }) =>
+		getComponentVariant({
+			type,
+			primaryCategory: primaryCategory?.id,
+			listingsCategoryMap: testData.listingsCategoryMap,
+		}),
+);
+
 export const Default = Template.bind({});
 Default.args = {
-	data: testData.slide,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.slide),
 	hidePhotoCredit: false,
 	width: 600,
 };
 
 export const Attraction = Template.bind({});
 Attraction.args = {
-	data: {
-		...testData.attraction,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.attraction),
+	hasTripBuilder: true,
 	width: 600,
 };
 
 export const Blog = Template.bind({});
 Blog.args = {
-	data: testData.blog,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.blog),
 	width: 600,
 };
 
 export const Event = Template.bind({});
 Event.args = {
-	data: {
-		...testData.event,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.event),
+	hasTripBuilder: true,
 	width: 600,
 };
 
 export const Lodging = Template.bind({});
 Lodging.args = {
-	data: {
-		...testData.accommodation,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.lodging),
+	hasTripBuilder: true,
 	width: 600,
 };
 
 export const MediaGallery = Template.bind({});
 MediaGallery.args = {
-	data: testData.mediaGallery,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.mediaGallery),
 	width: 600,
 };
 
 export const NavItem = Template.bind({});
 NavItem.args = {
-	data: testData.navItem,
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.navItem),
 	width: 600,
 };
 
 export const Offer = Template.bind({});
 Offer.args = {
-	data: {
-		...testData.offer,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.offer),
+	hasTripBuilder: true,
 	width: 600,
 };
 
 export const Restaurant = Template.bind({});
 Restaurant.args = {
-	data: {
-		...testData.restaurant,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.restaurant),
+	hasTripBuilder: true,
 	width: 600,
 };
 
 export const Tour = Template.bind({});
 Tour.args = {
-	data: {
-		...testData.tour,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.tour),
+	hasTripBuilder: true,
 };
 
 export const Trail = Template.bind({});
 Trail.args = {
-	data: {
-		...testData.trail,
-		hasTripBuilder: true,
-	},
-	listingsCategoryMap: testData.listingsCategoryMap,
+	...createArgs(testData.trail),
+	hasTripBuilder: true,
 	width: 600,
 };
 
@@ -135,7 +204,7 @@ const addedControls = {
 	},
 	width: {
 		control: {
-			type: 'number',
+			type: 'number' as const,
 			min: 300,
 			max: 2000,
 			step: 100,

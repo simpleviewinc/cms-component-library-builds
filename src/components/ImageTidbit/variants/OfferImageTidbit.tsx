@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
@@ -7,14 +7,25 @@ import OfferDateValid from '../../OfferDateValid/OfferDateValid';
 import { WrapLink } from '../../Link';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const OfferImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function OfferImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface OfferImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'listing' | 'startDate' | 'endDate'
+		> {}
+
+const OfferImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'offer',
+	listing,
+	startDate,
+	endDate,
 	ref,
-) {
+	...otherProps
+}: OfferImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['offer', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -23,18 +34,18 @@ const OfferImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{data.listings?.[0].title && (
+			{listing && (
 				<WrapLink
 					className={`${styles['meta-text']} ${styles['listing-venue']}`}
 					link={
-						data.listings?.[0].url
+						listing.url
 							? {
-									url: data.listings[0].url,
+									url: listing.url,
 									target: '_blank',
 							  }
 							: undefined
@@ -45,26 +56,22 @@ const OfferImageTidbit = forwardRef<
 						variant='textSm'
 						weight='medium'
 					>
-						{data.listings[0].title}
+						{listing.title}
 					</Text>
 				</WrapLink>
 			)}
-			{(data.startDate || !!data.endDate) && (
+			{(startDate || endDate) && (
 				<div
 					className={`${styles['meta-text']} ${styles['valid-dates']}`}
 				>
 					<OfferDateValid
-						startDate={
-							data.startDate ? data.startDate : undefined
-						}
-						endDate={
-							data.endDate ? data.endDate : undefined
-						}
+						startDate={startDate}
+						endDate={endDate}
 					/>
 				</div>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default OfferImageTidbit;

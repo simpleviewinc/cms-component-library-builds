@@ -3,18 +3,18 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import DynamicMosaic from './DynamicMosaic';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
 import * as testData from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
 
 const dataArr = [
-	testData.event,
-	testData.accommodation,
-	testData.restaurant,
-	testData.blog,
-	testData.attraction,
-	testData.offer,
-	testData.slide,
+	createCoverArgs(testData.event),
+	createCoverArgs(testData.lodging),
+	createCoverArgs(testData.blog),
+	createCoverArgs(testData.attraction),
+	createCoverArgs(testData.offer),
+	createCoverArgs(testData.slide),
 ];
 
 describe('Dynamic Mosaic', () => {
@@ -29,8 +29,7 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				slides={dataArr}
 			/>,
 		);
 
@@ -56,8 +55,7 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				slides={dataArr}
 			/>,
 		);
 
@@ -77,13 +75,12 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[
-					testData.event,
-					testData.accommodation,
-					testData.restaurant,
-					testData.blog,
+				slides={[
+					createCoverArgs(testData.event),
+					createCoverArgs(testData.lodging),
+					createCoverArgs(testData.restaurant),
+					createCoverArgs(testData.blog),
 				]}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				data-testid='test-date-mosaic'
 			/>,
 		);
@@ -104,13 +101,12 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[
-					testData.event,
-					testData.accommodation,
-					testData.restaurant,
+				slides={[
+					createCoverArgs(testData.event),
+					createCoverArgs(testData.lodging),
+					createCoverArgs(testData.restaurant),
 				]}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-date-mosaic'
+				data-testid='test-dynamic-mosaic'
 			/>,
 		);
 
@@ -130,13 +126,15 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[testData.event, testData.event]}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-date-mosaic'
+				slides={[
+					createCoverArgs(testData.event),
+					createCoverArgs(testData.lodging),
+				]}
+				data-testid='test-dynamic-mosaic'
 			/>,
 		);
 
-		expect(screen.queryByTestId('test-date-mosaic')).toBeFalsy();
+		expect(screen.queryByTestId('test-dynamic-mosaic')).toBeFalsy();
 	});
 
 	it('should not have any testable a11y violations', async () => {
@@ -150,8 +148,7 @@ describe('Dynamic Mosaic', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={dataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				slides={dataArr}
 			/>,
 		);
 		const results = await axe(container);

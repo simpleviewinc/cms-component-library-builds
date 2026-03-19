@@ -1,10 +1,16 @@
 :where(.cover) {
-	--cover-padding-block-top: 12px;
-	--cover-padding-block-bottom: 12px;
-	--cover-padding-inline: 16px;
-	--details-gap: 2px;
-	--cover-min-height: 200px;
-	--cover-border-radius: 1rem;
+	--cover-padding-block-top: var(
+		--cover-padding-block-top-override,
+		12px
+	);
+	--cover-padding-block-bottom: var(
+		--cover-padding-block-bottom-override,
+		12px
+	);
+	--cover-padding-inline: var(--cover-padding-inline-override, 16px);
+	--cover-details-gap: var(--cover-details-gap-override, 2px);
+	--cover-min-height: var(--cover-min-height-override, 200px);
+	--cover-border-radius: var(--cover-border-radius-override, 1rem);
 	--cover-transition: var(--cover-transition-override, 0.2s ease-out);
 	--cover-bg-image-overlay: var(
 		--cover-bg-image-overlay-override,
@@ -15,38 +21,78 @@
 		)
 	);
 	--cover-title-color: var(--cover-color-override, var(--base-white));
+	--cover-text-base-color: var(
+		--cover-text-base-color-override,
+		#fff
+	);
+	--cover-text-meta-color: var(
+		--cover-text-meta-color-override,
+		#fff
+	);
+	--cover-title-font-size: var(
+		--cover-title-font-size-override,
+		var(--font-size-text-md)
+	);
+	--cover-title-line-height: var(
+		--cover-title-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--cover-title-letter-spacing: var(
+		--cover-title-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--cover-description-font-size: var(
+		--cover-description-font-size-override,
+		var(--font-size-body-xs)
+	);
+	--cover-description-line-height: var(
+		--cover-description-line-height-override,
+		var(--font-lineheight-body-xs)
+	);
+	--cover-description-letter-spacing: var(
+		--cover-description-letter-spacing-override,
+		var(--font-letterspacing-body-xs)
+	);
+	--cover-details-font-size: var(
+		--cover-details-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--cover-details-line-height: var(
+		--cover-details-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--cover-details-letter-spacing: var(
+		--cover-details-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--cover-rating-z-index: var(
+		--cover-rating-z-index-override,
+		var(--layer-4)
+	);
 
 	container-type: inline-size;
 	position: relative;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: minmax(0, 1fr);
-	border-radius: var(
-		--cover-border-radius-override,
-		var(--cover-border-radius)
-	);
-	min-height: var(
-		--cover-min-height-override,
-		var(--cover-min-height)
-	);
+	border-radius: var(--cover-border-radius);
+	min-height: var(--cover-min-height);
 	height: var(--cover-height-override, 100%);
 	overflow: clip;
-	padding-inline: var(
-		--cover-padding-inline-override,
-		var(--cover-padding-inline)
-	);
-	padding-block: var(
-			--cover-padding-block-top-override,
-			var(--cover-padding-block-top)
-		)
-		var(
-			--cover-padding-block-bottom-override,
-			var(--cover-padding-block-bottom)
-		);
+	padding-inline: var(--cover-padding-inline);
+	padding-block: var(--cover-padding-block-top)
+		var(--cover-padding-block-bottom);
 }
 
 :where(.cover.has-video) {
 	grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+}
+
+:where(.cover.cover-media-gallery) {
+	--cover-sticker-padding-inline: var(
+		--cover-sticker-padding-inline-override,
+		var(--space-2)
+	);
 }
 
 :where(.cover :global(.favorite-button)) {
@@ -87,10 +133,7 @@
 	background-position: center;
 	background-repeat: no-repeat;
 	background-size: cover;
-	border-radius: var(
-		--cover-border-radius-override,
-		var(--cover-border-radius)
-	);
+	border-radius: var(--cover-border-radius);
 	transform: var(--cover-transform, scale(1));
 	transition: transform var(--cover-transition);
 }
@@ -109,10 +152,7 @@
 	background: rgba(12, 17, 29, 0.5);
 	opacity: 0;
 	pointer-events: none;
-	border-radius: var(
-		--cover-border-radius-override,
-		var(--cover-border-radius)
-	);
+	border-radius: var(--cover-border-radius);
 }
 
 :where(.cover .image)::after {
@@ -163,48 +203,17 @@
 }
 
 :where(.cover .details :global(.text)) {
-	--text-base-color-override: var(
-		--cover-text-base-color-override,
-		#fff
-	);
-	--text-meta-color-override: var(
-		--cover-text-meta-color-override,
-		#fff
-	);
+	--text-base-color-override: var(--cover-text-base-color);
+	--text-meta-color-override: var(--cover-text-meta-color);
 }
 
 :where(.cover .details .cover-title) {
 	inline-size: 100%;
 	text-shadow: var(--text-shadow-md);
 	z-index: var(--layer-4);
-	font-size: var(
-		--cover-title-font-size-override,
-		var(--font-size-text-md)
-	);
-	line-height: var(
-		--cover-title-line-height-override,
-		var(--font-lineheight-text-md)
-	);
-	letter-spacing: var(
-		--cover-title-letter-spacing-override,
-		var(--font-letterspacing-text-md)
-	);
-	text-shadow: var(--text-shadow-md);
-}
-
-:where(.cover .details .description) {
-	font-size: var(
-		--cover-description-font-size-override,
-		var(--font-size-body-xs)
-	);
-	line-height: var(
-		--cover-description-line-height-override,
-		var(--font-lineheight-body-xs)
-	);
-	letter-spacing: var(
-		--cover-description-letter-spacing-override,
-		var(--font-letterspacing-body-xs)
-	);
+	font-size: var(--cover-title-font-size);
+	line-height: var(--cover-title-line-height);
+	letter-spacing: var(--cover-title-letter-spacing);
 }
 
 :where(.cover .details p),
@@ -216,24 +225,21 @@
 :where(.cover .details .cat),
 :where(.cover .details .cover-price),
 :where(.cover .details .icon-item) {
-	font-size: var(
-		--cover-details-font-size-override,
-		var(--font-size-text-xs)
-	);
-	line-height: var(
-		--cover-details-line-height-override,
-		var(--font-lineheight-text-xs)
-	);
-	letter-spacing: var(
-		--cover-details-letter-spacing-override,
-		var(--font-letterspacing-text-xs)
-	);
+	font-size: var(--cover-details-font-size);
+	line-height: var(--cover-details-line-height);
+	letter-spacing: var(--cover-details-letter-spacing);
+}
+
+:where(.cover .details .description) {
+	font-size: var(--cover-description-font-size);
+	line-height: var(--cover-description-line-height);
+	letter-spacing: var(--cover-description-letter-spacing);
 }
 
 :where(.cover .icon-item) {
 	display: flex;
 	align-items: center;
-	gap: var(--details-gap);
+	gap: var(--cover-details-gap);
 }
 
 :where(.cover .rating) {
@@ -243,7 +249,7 @@
 }
 
 :where(.cover :global(.rating)) {
-	--rating-z-index-override: var(--layer-4);
+	--rating-z-index-override: var(--cover-rating-z-index);
 }
 
 :where(.cover.cover-trail :global(.difficulty-sticker)) {
@@ -251,22 +257,30 @@
 }
 
 :where(.cover.cover-media-gallery .cover-media-tag) {
-	--sticker-padding-inline: var(--space-2);
+	--sticker-padding-inline-override: var(
+		--cover-sticker-padding-inline
+	);
 }
 
-:where(.cover.cover-nav .cover-title) {
-	font-size: var(
+:where(.cover.cover-nav) {
+	--cover-title-font-size: var(
 		--cover-title-font-size-override,
 		var(--font-size-display-sm)
 	);
-	line-height: var(
+	--cover-title-line-height: var(
 		--cover-title-line-height-override,
 		var(--font-lineheight-display-sm)
 	);
-	letter-spacing: var(
+	--cover-title-letter-spacing: var(
 		--cover-title-letter-spacing-override,
 		var(--font-letterspacing-display-sm)
 	);
+}
+
+:where(.cover.cover-nav .cover-title) {
+	font-size: var(--cover-title-font-size);
+	line-height: var(--cover-title-line-height);
+	letter-spacing: var(--cover-title-letter-spacing);
 	text-shadow: var(--text-shadow-md);
 }
 
@@ -296,11 +310,9 @@
 		text-decoration: underline;
 	}
 
-	:where(
-			.cover.cover-offer:hover
-				:has(.listing-title:hover)
-				.cover-title
-		),
+	:where(.cover.cover-offer:hover
+			:has(.listing-title:hover)
+			.cover-title),
 	:where(.cover.cover-event:hover :has(.venue:hover) .cover-title) {
 		text-decoration: none;
 	}
@@ -308,46 +320,50 @@
 
 @container (min-width: 23.438em) {
 	:where(.cover) {
-		--cover-min-height: 250px;
-		--cover-padding-block-top: 16px;
-		--cover-padding-block-bottom: 16px;
-		--cover-padding-inline: 20px;
-	}
-
-	:where(.cover .cover-title) {
-		font-size: var(
+		--cover-min-height: var(--cover-min-height-override, 250px);
+		--cover-padding-block-top: var(
+			--cover-padding-block-top-override,
+			16px
+		);
+		--cover-padding-block-bottom: var(
+			--cover-padding-block-bottom-override,
+			16px
+		);
+		--cover-padding-inline: var(
+			--cover-padding-inline-override,
+			20px
+		);
+		--cover-title-font-size: var(
 			--cover-title-font-size-override,
 			var(--font-size-text-lg)
 		);
-		line-height: var(
+		--cover-title-line-height: var(
 			--cover-title-line-height-override,
 			var(--font-lineheight-text-lg)
 		);
-		letter-spacing: var(
+		--cover-title-letter-spacing: var(
 			--cover-title-letter-spacing-override,
 			var(--font-letterspacing-text-lg)
 		);
-		text-shadow: var(--text-shadow-md);
-	}
-
-	:where(.cover.cover-nav .cover-title) {
-		font-size: var(--font-size-display-sm);
-		line-height: var(--font-lineheight-display-sm);
-		letter-spacing: var(--font-letterspacing-display-sm);
-	}
-
-	:where(.cover .details .description) {
-		font-size: var(
+		--cover-description-font-size: var(
 			--cover-description-font-size-override,
 			var(--font-size-body-sm)
 		);
-		line-height: var(
+		--cover-description-line-height: var(
 			--cover-description-line-height-override,
 			var(--font-lineheight-body-sm)
 		);
-		letter-spacing: var(
+		--cover-description-letter-spacing: var(
 			--cover-description-letter-spacing-override,
 			var(--font-letterspacing-body-sm)
+		);
+	}
+
+	:where(.cover.cover-nav) {
+		--cover-title-font-size: var(--font-size-display-sm);
+		--cover-title-line-height: var(--font-lineheight-display-sm);
+		--cover-title-letter-spacing: var(
+			--font-letterspacing-display-sm
 		);
 	}
 }
@@ -355,87 +371,127 @@
 @container (min-width: 36.25em) {
 	:where(.cover) {
 		--line-clamp-max-line-override: 3;
-		--details-gap: 4px;
-		--cover-min-height: 386px;
-		--cover-padding-block-top: 32px;
-		--cover-padding-block-bottom: 28px;
-		--cover-padding-inline: 32px;
-		font-size: var(--font-size-body-sm);
-	}
-
-	:where(.cover .cover-title) {
-		font-size: var(
+		--cover-details-gap: var(--cover-details-gap-override, 4px);
+		--cover-min-height: var(--cover-min-height-override, 386px);
+		--cover-padding-block-top: var(
+			--cover-padding-block-top-override,
+			32px
+		);
+		--cover-padding-block-bottom: var(
+			--cover-padding-block-bottom-override,
+			28px
+		);
+		--cover-padding-inline: var(
+			--cover-padding-inline-override,
+			32px
+		);
+		--cover-title-font-size: var(
 			--cover-title-font-size-override,
 			var(--font-size-display-xs)
 		);
-		line-height: var(
+		--cover-title-line-height: var(
 			--cover-title-line-height-override,
 			var(--font-lineheight-display-xs)
 		);
-		letter-spacing: var(
+		--cover-title-letter-spacing: var(
 			--cover-title-letter-spacing-override,
 			var(--font-letterspacing-display-xs)
 		);
+		--cover-details-font-size: var(
+			--cover-details-font-size-override,
+			var(--font-size-text-md)
+		);
+		--cover-details-line-height: var(
+			--cover-details-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		--cover-details-letter-spacing: var(
+			--cover-details-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+		--cover-description-font-size: var(
+			--cover-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		--cover-description-line-height: var(
+			--cover-description-line-height-override,
+			var(--font-lineheight-body-md)
+		);
+		--cover-description-letter-spacing: var(
+			--cover-description-letter-spacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		--cover-sticker-font-size: var(
+			--cover-sticker-font-size-override,
+			var(--font-size-body-xs)
+		);
+		--cover-sticker-line-height: var(
+			--cover-sticker-line-height-override,
+			var(--font-lineheight-body-xs)
+		);
+		--cover-sticker-font-weight: var(
+			--cover-sticker-font-weight-override,
+			var(--font-weight-semibold)
+		);
+		--cover-sticker-padding-inline: var(
+			--cover-sticker-padding-inline-override,
+			var(--space-3)
+		);
+		--cover-sticker-padding-block: var(
+			--cover-sticker-padding-block-override,
+			calc(var(--space-05) + 1px)
+		);
+		--cover-sticker-gap: var(
+			--cover-sticker-gap-override,
+			var(--space-1)
+		);
+		--cover-icon-font-size: var(
+			--cover-icon-font-size-override,
+			1.125rem
+		);
+		font-size: var(--font-size-body-sm);
 	}
 
-	:where(.cover.cover-nav .cover-title) {
-		font-size: var(
+	:where(.cover.cover-nav) {
+		--cover-title-font-size: var(
 			--cover-title-font-size-override,
 			var(--font-size-display-sm)
 		);
-		line-height: var(
+		--cover-title-line-height: var(
 			--cover-title-line-height-override,
 			var(--font-lineheight-display-sm)
 		);
-		letter-spacing: var(
+		--cover-title-letter-spacing: var(
 			--cover-title-letter-spacing-override,
 			var(--font-letterspacing-display-sm)
 		);
 	}
 
-	:where(.cover .cover-tag:global(.sticker)) {
-		--sticker-font-size: var(--font-size-body-xs);
-		--sticker-line-height: var(--font-lineheight-body-xs);
-		--sticker-font-weight: var(--font-weight-semibold);
-		--sticker-padding-inline: var(--space-3);
-		--sticker-padding-block: calc(var(--space-05) + 1px);
-		--sticker-gap: var(--space-1);
+	:where(.cover.cover-media-gallery) {
+		--cover-sticker-padding-inline: var(
+			--cover-sticker-padding-inline-override,
+			var(--space-2)
+		);
 	}
 
-	:where(.cover .details p),
-	:where(.cover .details .cat),
-	:where(.cover .details .cover-price),
-	:where(.cover .details .icon-item) {
-		font-size: var(
-			--cover-details-font-size-override,
-			var(--font-size-text-md)
+	:where(.cover .cover-tag:global(.sticker)) {
+		--sticker-font-size-override: var(--cover-sticker-font-size);
+		--sticker-line-height-override: var(
+			--cover-sticker-line-height
 		);
-		line-height: var(
-			--cover-details-line-height-override,
-			var(--font-lineheight-text-md)
+		--sticker-font-weight-override: var(
+			--cover-sticker-font-weight
 		);
-		letter-spacing: var(
-			--cover-details-letter-spacing-override,
-			var(--font-letterspacing-text-md)
+		--sticker-padding-inline-override: var(
+			--cover-sticker-padding-inline
 		);
+		--sticker-padding-block-override: var(
+			--cover-sticker-padding-block
+		);
+		--sticker-gap-override: var(--cover-sticker-gap);
 	}
 
 	:where(.cover .details .icon-item :global(.icon)) {
-		--icon-font-size-override: 1.125rem; /* medium icon size */
-	}
-
-	:where(.cover .details .description) {
-		font-size: var(
-			--cover-description-font-size-override,
-			var(--font-size-body-md)
-		);
-		line-height: var(
-			--cover-description-line-height-override,
-			var(--font-lineheight-body-md)
-		);
-		letter-spacing: var(
-			--cover-description-letter-spacing-override,
-			var(--font-letterspacing-body-md)
-		);
+		--icon-font-size-override: var(--cover-icon-font-size);
 	}
 }

@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import styles from './TextareaInput.module.css';
 
@@ -26,8 +26,7 @@ export type TextareaInputProps = {
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
 	labelHidden?: boolean;
-} & SVComponent &
-	React.TextareaHTMLAttributes<HTMLTextAreaElement>;
+} & SVComponentWithRef<'textarea'>;
 
 /**
  * The Textarea input component is a component that allows the user to enter text
@@ -39,22 +38,17 @@ export type TextareaInputProps = {
  *
  * All native `textarea` props passed in will be applied to the `textarea` element
  */
-const TextareaInput = forwardRef<
-	HTMLTextAreaElement,
-	TextareaInputProps
->(function TextareaInput(
-	{
-		id,
-		name,
-		label,
-		hint,
-		placeholder,
-		labelHidden = false,
-		className = '',
-		...args
-	},
+const TextareaInput = ({
+	id,
+	name,
+	label,
+	hint,
+	placeholder,
+	labelHidden = false,
+	className = '',
 	ref,
-) {
+	...args
+}: TextareaInputProps) => {
 	const classes = getClasses({
 		classes: ['textarea-input', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -109,6 +103,6 @@ const TextareaInput = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default TextareaInput;

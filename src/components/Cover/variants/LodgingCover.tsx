@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
 	CoverLayoutTemplateProps,
@@ -6,51 +6,68 @@ import CoverLayoutTemplate, {
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import styles from '../Cover.module.css';
+import type { SVSharedCollectionTypeBase } from '../../../types/shared';
+import Sticker from '../../Sticker';
 
-const LodgingCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
-	function LodgingCover(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'cover-accommodation',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+export interface LodgingCoverProps
+	extends CoverLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'rating' | 'category'
+		> {}
 
-		return (
-			<CoverLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType='sticker'
-				stickerTitle={data.region && data.region.title}
-				{...otherProps}
-				className={classes}
-			>
-				{data.subcats && data.subcats[0] && (
-					<Text
-						variant='textXs'
-						weight='medium'
-					>
-						{data.subcats[0].title}
-					</Text>
-				)}
+const LodgingCover = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	rating,
+	category,
+	ref,
+	...otherProps
+}: LodgingCoverProps) => {
+	const classes = getClasses({
+		classes: ['cover-lodging', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-				{!!data.rating && (
-					<Rating
-						className={styles['cover-rating']}
-						rating={data.rating.rating}
-						colorVariant='white'
-						tripAdvisorRatingImageUrl={data.rating.image}
-						ratingLink={data.rating.link}
+	return (
+		<CoverLayoutTemplate
+			ref={ref}
+			heading={heading}
+			sticker={
+				region && (
+					<Sticker
+						className={styles['cover-tag']}
+						colorVariant='brand'
+						size='small'
+						title={region.title}
 					/>
-				)}
-			</CoverLayoutTemplate>
-		);
-	},
-);
+				)
+			}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{category && (
+				<Text
+					variant='textXs'
+					weight='medium'
+				>
+					{category.title}
+				</Text>
+			)}
 
+			{rating && (
+				<Rating
+					className={styles['cover-rating']}
+					rating={rating.rating}
+					colorVariant='white'
+					tripAdvisorRatingImageUrl={rating.image}
+					ratingLink={rating.link}
+				/>
+			)}
+		</CoverLayoutTemplate>
+	);
+};
 export default LodgingCover;

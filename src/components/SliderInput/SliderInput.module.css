@@ -1,33 +1,477 @@
 :where(.slider-input) {
-	--track-height: var(--space-2);
-	--thumb-size: var(
-		--space-6
-	); /* this is the minimum size for accessibility touchpoint standards */
-	--thumb-border: 2px solid var(--brand-600);
-	--thumb-bg-color: var(--base-white);
-	max-width: 320px;
+	/* Define all overridable variables at root for easy access */
+	--slider-input-track-height: var(
+		--slider-input-track-height-override,
+		8px
+	); /* hardcoded to match --space-2 at 16px base */
+	--slider-input-thumb-size: var(
+		--slider-input-thumb-size-override,
+		24px
+	); /* hardcoded to match --space-6 at 16px base - minimum size for accessibility touchpoint standards */
+	--slider-input-thumb-border: var(
+		--slider-input-thumb-border-override,
+		2px solid var(--brand-600)
+	);
+	--slider-input-thumb-bg-color: var(
+		--slider-input-thumb-bg-color-override,
+		var(--base-white)
+	);
+	--slider-input-thumb-border-radius: var(
+		--slider-input-thumb-border-radius-override,
+		var(--radius-xl)
+	);
+	--slider-input-thumb-cursor: var(
+		--slider-input-thumb-cursor-override,
+		pointer
+	);
+	--slider-input-thumb-pointer-events: var(
+		--slider-input-thumb-pointer-events-override,
+		all
+	);
+	--slider-input-thumb-margin-top: var(
+		--slider-input-thumb-margin-top-override,
+		4px
+	); /* hardcoded: track-height / 2 = 8px / 2 */
+	--slider-input-thumb-transform-moz: var(
+		--slider-input-thumb-transform-moz-override,
+		translateY(12px)
+	); /* hardcoded: thumb-size / 2 */
+	--slider-input-thumb-outline-focus: var(
+		--slider-input-thumb-outline-focus-override,
+		var(--ring-brand)
+	);
+	--slider-input-max-width: var(
+		--slider-input-max-width-override,
+		320px
+	);
+	--slider-input-wrapper-height: var(
+		--slider-input-wrapper-height-override,
+		24px
+	);
+	--slider-input-wrapper-position: var(
+		--slider-input-wrapper-position-override,
+		relative
+	);
+	--slider-input-top-floating-margin-top: var(
+		--slider-input-top-floating-margin-top-override,
+		48px
+	); /* hardcoded: thumb-size * 2 = 24px * 2 */
+	--slider-input-slider-wrapper-width: var(
+		--slider-input-slider-wrapper-width-override,
+		100%
+	);
+	--slider-input-slider-wrapper-height: var(
+		--slider-input-slider-wrapper-height-override,
+		0
+	);
+	--slider-input-slider-wrapper-position: var(
+		--slider-input-slider-wrapper-position-override,
+		absolute
+	);
+	--slider-input-slider-wrapper-top: var(
+		--slider-input-slider-wrapper-top-override,
+		0
+	);
+	--slider-input-slider-wrapper-display: var(
+		--slider-input-slider-wrapper-display-override,
+		flex
+	);
+	--slider-input-range-width: var(
+		--slider-input-range-width-override,
+		100%
+	);
+	--slider-input-track-width: var(
+		--slider-input-track-width-override,
+		100%
+	);
+	--slider-input-track-position: var(
+		--slider-input-track-position-override,
+		absolute
+	);
+	--slider-input-track-top: var(
+		--slider-input-track-top-override,
+		50%
+	);
+	--slider-input-track-transform: var(
+		--slider-input-track-transform-override,
+		translateY(-50%)
+	);
+	--slider-input-track-bg-color: var(
+		--slider-input-track-bg-color-override,
+		var(--brand-600)
+	);
+	--slider-input-track-border-radius: var(
+		--slider-input-track-border-radius-override,
+		var(--radius-xs)
+	);
+	--slider-input-track-cursor: var(
+		--slider-input-track-cursor-override,
+		default
+	);
+	--slider-input-track-overflow: var(
+		--slider-input-track-overflow-override,
+		hidden
+	);
+	--slider-input-thumb-label-position: var(
+		--slider-input-thumb-label-position-override,
+		absolute
+	);
+	--slider-input-thumb-label-top: var(
+		--slider-input-thumb-label-top-override,
+		34px
+	); /* hardcoded: thumb-size + 10px = 24px + 10px */
+	--slider-input-thumb-label-font-size: var(
+		--slider-input-thumb-label-font-size-override,
+		var(--font-size-text-md)
+	);
+	--slider-input-thumb-label-font-weight: var(
+		--slider-input-thumb-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--slider-input-thumb-label-line-height: var(
+		--slider-input-thumb-label-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--slider-input-tooltip-display: var(
+		--slider-input-tooltip-display-override,
+		flex
+	);
+	--slider-input-tooltip-flex-direction: var(
+		--slider-input-tooltip-flex-direction-override,
+		column
+	);
+	--slider-input-tooltip-align-items: var(
+		--slider-input-tooltip-align-items-override,
+		center
+	);
+	--slider-input-tooltip-box-shadow: var(
+		--slider-input-tooltip-box-shadow-override,
+		var(--shadow-lg)
+	);
+	--slider-input-tooltip-border-radius: var(
+		--slider-input-tooltip-border-radius-override,
+		var(--radius-md)
+	);
+	--slider-input-tooltip-bg-color: var(
+		--slider-input-tooltip-bg-color-override,
+		var(--base-white)
+	);
+	--slider-input-tooltip-position: var(
+		--slider-input-tooltip-position-override,
+		absolute
+	);
+	--slider-input-tooltip-bottom: var(
+		--slider-input-tooltip-bottom-override,
+		9px
+	);
+	--slider-input-tooltip-label-border-radius: var(
+		--slider-input-tooltip-label-border-radius-override,
+		var(--radius-md)
+	);
+	--slider-input-tooltip-label-border: var(
+		--slider-input-tooltip-label-border-override,
+		1px solid var(--gray-200)
+	);
+	--slider-input-tooltip-label-padding: var(
+		--slider-input-tooltip-label-padding-override,
+		var(--space-2) var(--space-3)
+	);
+	--slider-input-tooltip-label-font-size: var(
+		--slider-input-tooltip-label-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--slider-input-tooltip-label-line-height: var(
+		--slider-input-tooltip-label-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--slider-input-tooltip-label-font-weight: var(
+		--slider-input-tooltip-label-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--slider-input-inactive-track-position: var(
+		--slider-input-inactive-track-position-override,
+		absolute
+	);
+	--slider-input-inactive-track-top: var(
+		--slider-input-inactive-track-top-override,
+		50%
+	);
+	--slider-input-inactive-track-transform: var(
+		--slider-input-inactive-track-transform-override,
+		translateY(-50%)
+	);
+	--slider-input-inactive-track-bg-color: var(
+		--slider-input-inactive-track-bg-color-override,
+		var(--gray-200)
+	);
+	--slider-input-inactive-track1-border-radius: var(
+		--slider-input-inactive-track1-border-radius-override,
+		var(--radius-xs) 0 0 var(--radius-xs)
+	);
+	--slider-input-inactive-track1-left: var(
+		--slider-input-inactive-track1-left-override,
+		-0.25px
+	);
+	--slider-input-inactive-track2-border-radius: var(
+		--slider-input-inactive-track2-border-radius-override,
+		0 var(--radius-xs) var(--radius-xs) 0
+	);
+	--slider-input-inactive-track2-right: var(
+		--slider-input-inactive-track2-right-override,
+		-0.25px
+	);
+	--slider-input-label-color: var(
+		--slider-input-label-color-override,
+		var(--gray-700)
+	);
+	--slider-input-label-font-size: var(
+		--slider-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-input-label-font-weight: var(
+		--slider-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--slider-input-label-line-height: var(
+		--slider-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--slider-input-label-margin-bottom: var(
+		--slider-input-label-margin-bottom-override,
+		var(--space-2)
+	);
+	--slider-input-hint-display: var(
+		--slider-input-hint-display-override,
+		inline-block
+	);
+	--slider-input-hint-padding-top: var(
+		--slider-input-hint-padding-top-override,
+		6px
+	);
+	--slider-input-hint-color: var(
+		--slider-input-hint-color-override,
+		var(--gray-600)
+	);
+	--slider-input-hint-font-size: var(
+		--slider-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-input-hint-font-weight: var(
+		--slider-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-input-hint-line-height: var(
+		--slider-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--slider-input-hint-bottom-padding-top: var(
+		--slider-input-hint-bottom-padding-top-override,
+		36px
+	); /* hardcoded: thumb-size * 1.5 = 24px * 1.5 */
+	--slider-input-number-input-wrapper-display: var(
+		--slider-input-number-input-wrapper-display-override,
+		flex
+	);
+	--slider-input-number-input-wrapper-flex-direction: var(
+		--slider-input-number-input-wrapper-flex-direction-override,
+		row
+	);
+	--slider-input-number-input-wrapper-justify-content: var(
+		--slider-input-number-input-wrapper-justify-content-override,
+		space-between
+	);
+	--slider-input-number-input-padding-top: var(
+		--slider-input-number-input-padding-top-override,
+		12px
+	);
+	--slider-input-bottom-number-input-padding-top: var(
+		--slider-input-number-input-padding-top-override,
+		36px
+	);
+
+	/* SliderNumberInput variables accessible via .slider-input */
+	--slider-number-input-display: var(
+		--slider-number-input-display-override,
+		flex
+	);
+	--slider-number-input-flex-direction: var(
+		--slider-number-input-flex-direction-override,
+		column
+	);
+	--slider-number-input-gap: var(
+		--slider-number-input-gap-override,
+		6px
+	);
+	--slider-number-input-label-display: var(
+		--slider-number-input-label-display-override,
+		flex
+	);
+	--slider-number-input-label-flex-direction: var(
+		--slider-number-input-label-flex-direction-override,
+		column
+	);
+	--slider-number-input-label-gap: var(
+		--slider-number-input-label-gap-override,
+		6px
+	);
+	--slider-number-input-label-color: var(
+		--slider-number-input-label-color-override,
+		var(--gray-700)
+	);
+	--slider-number-input-label-font-size: var(
+		--slider-number-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-number-input-label-font-weight: var(
+		--slider-number-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--slider-number-input-label-line-height: var(
+		--slider-number-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--slider-number-input-wrapper-display: var(
+		--slider-number-input-wrapper-display-override,
+		flex
+	);
+	--slider-number-input-wrapper-bg-color: var(
+		--slider-number-input-wrapper-bg-color-override,
+		var(--base-white)
+	);
+	--slider-number-input-wrapper-border: var(
+		--slider-number-input-wrapper-border-override,
+		1px solid var(--gray-300)
+	);
+	--slider-number-input-wrapper-border-radius: var(
+		--slider-number-input-wrapper-border-radius-override,
+		var(--radius-md)
+	);
+	--slider-number-input-wrapper-padding: var(
+		--slider-number-input-wrapper-padding-override,
+		8px 12px
+	);
+	--slider-number-input-wrapper-color: var(
+		--slider-number-input-wrapper-color-override,
+		var(--gray-900)
+	);
+	--slider-number-input-wrapper-font-size: var(
+		--slider-number-input-wrapper-font-size-override,
+		var(--font-size-text-md)
+	);
+	--slider-number-input-wrapper-letter-spacing: var(
+		--slider-number-input-wrapper-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--slider-number-input-wrapper-font-weight: var(
+		--slider-number-input-wrapper-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-wrapper-line-height: var(
+		--slider-number-input-wrapper-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--slider-number-input-wrapper-max-width: var(
+		--slider-number-input-wrapper-max-width-override,
+		none
+	);
+	--slider-number-input-wrapper-outline-focus: var(
+		--slider-number-input-wrapper-outline-focus-override,
+		var(--ring-brand)
+	);
+	--slider-number-input-bg-color: var(
+		--slider-number-input-bg-color-override,
+		var(--base-white)
+	);
+	--slider-number-input-color: var(
+		--slider-number-input-color-override,
+		var(--gray-900)
+	);
+	--slider-number-input-font-size: var(
+		--slider-number-input-font-size-override,
+		var(--font-size-text-md)
+	);
+	--slider-number-input-font-weight: var(
+		--slider-number-input-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-line-height: var(
+		--slider-number-input-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--slider-number-input-padding: var(
+		--slider-number-input-padding-override,
+		0
+	);
+	--slider-number-input-max-width: var(
+		--slider-number-input-max-width-override,
+		68px
+	);
+	--slider-number-input-md-padding: var(
+		--slider-number-input-md-padding-override,
+		9.334px 13.334px
+	);
+	--slider-number-input-disabled-bg-color: var(
+		--slider-number-input-disabled-bg-color-override,
+		var(--gray-50)
+	);
+	--slider-number-input-disabled-color: var(
+		--slider-number-input-disabled-color-override,
+		var(--gray-500)
+	);
+	--slider-number-input-disabled-cursor: var(
+		--slider-number-input-disabled-cursor-override,
+		not-allowed
+	);
+	--slider-number-input-hint-align-self: var(
+		--slider-number-input-hint-align-self-override,
+		stretch
+	);
+	--slider-number-input-hint-color: var(
+		--slider-number-input-hint-color-override,
+		var(--gray-600)
+	);
+	--slider-number-input-hint-font-size: var(
+		--slider-number-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--slider-number-input-hint-font-weight: var(
+		--slider-number-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--slider-number-input-hint-line-height: var(
+		--slider-number-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+
+	/* Legacy support for existing variable names */
+	--track-height: var(--slider-input-track-height);
+	--thumb-size: var(--slider-input-thumb-size);
+	--thumb-border: var(--slider-input-thumb-border);
+	--thumb-bg-color: var(--slider-input-thumb-bg-color);
+
+	max-width: var(--slider-input-max-width);
 }
 
 :where(.slider-input .slider-wrapper) {
-	position: relative;
-	height: 24px;
+	position: var(--slider-input-wrapper-position);
+	height: var(--slider-input-wrapper-height);
 }
 
 :where(.slider-input.top-floating .slider-wrapper) {
-	margin-top: calc(var(--thumb-size) * 2);
+	margin-top: var(--slider-input-top-floating-margin-top);
 }
 
 :where(.slider-input .slider1-wrapper, .slider-input .slider2-wrapper) {
-	width: 100%;
-	height: 0;
-	position: absolute;
-	top: 0;
-	display: flex;
+	width: var(--slider-input-slider-wrapper-width);
+	height: var(--slider-input-slider-wrapper-height);
+	position: var(--slider-input-slider-wrapper-position);
+	top: var(--slider-input-slider-wrapper-top);
+	display: var(--slider-input-slider-wrapper-display);
 }
 
 :where(.slider-input input[type='range']) {
 	all: unset;
-	width: 100%;
+	width: var(--slider-input-range-width);
 }
 
 :where(.slider-input input[type='range']:focus-visible) {
@@ -35,161 +479,163 @@
 }
 
 :where(.slider-input .slider-track) {
-	width: 100%;
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	height: var(--track-height);
-	background-color: var(--brand-600);
-	border-radius: var(--radius-xs);
-	cursor: default;
-	overflow: hidden;
+	width: var(--slider-input-track-width);
+	position: var(--slider-input-track-position);
+	top: var(--slider-input-track-top);
+	transform: var(--slider-input-track-transform);
+	height: var(--slider-input-track-height);
+	background-color: var(--slider-input-track-bg-color);
+	border-radius: var(--slider-input-track-border-radius);
+	cursor: var(--slider-input-track-cursor);
+	overflow: var(--slider-input-track-overflow);
 }
 
 .slider-input input[type='range']::-webkit-slider-runnable-track {
 	-webkit-appearance: none;
-	height: var(--track-height);
+	height: var(--slider-input-track-height);
 	pointer-events: none;
 }
 
 .slider-input input[type='range']::-moz-range-track {
 	-moz-appearance: none;
-	height: var(--track-height);
+	height: var(--slider-input-track-height);
 	pointer-events: none;
 }
 
 .slider-input input[type='range']::-ms-track {
 	appearance: none;
-	height: var(--track-height);
+	height: var(--slider-input-track-height);
 	pointer-events: none;
 }
 
 .slider-input input[type='range']::-webkit-slider-thumb {
 	-webkit-appearance: none;
-	height: var(--thumb-size);
-	width: var(--thumb-size);
-	margin-top: calc(var(--track-height) / 2);
-	background-color: var(--thumb-bg-color);
-	border-radius: var(--radius-xl);
-	border: var(--thumb-border);
-	cursor: pointer;
-	pointer-events: all;
+	height: var(--slider-input-thumb-size);
+	width: var(--slider-input-thumb-size);
+	margin-top: var(--slider-input-thumb-margin-top);
+	background-color: var(--slider-input-thumb-bg-color);
+	border-radius: var(--slider-input-thumb-border-radius);
+	border: var(--slider-input-thumb-border);
+	cursor: var(--slider-input-thumb-cursor);
+	pointer-events: var(--slider-input-thumb-pointer-events);
 }
 
 .slider-input input[type='range']::-moz-range-thumb {
 	-moz-appearance: none;
 	box-sizing: border-box;
-	height: var(--thumb-size);
-	width: var(--thumb-size);
-	transform: translateY(12px);
-	background-color: var(--thumb-bg-color);
-	border-radius: var(--radius-xl);
-	border: var(--thumb-border);
-	cursor: pointer;
-	pointer-events: all;
+	height: var(--slider-input-thumb-size);
+	width: var(--slider-input-thumb-size);
+	transform: var(--slider-input-thumb-transform-moz);
+	background-color: var(--slider-input-thumb-bg-color);
+	border-radius: var(--slider-input-thumb-border-radius);
+	border: var(--slider-input-thumb-border);
+	cursor: var(--slider-input-thumb-cursor);
+	pointer-events: var(--slider-input-thumb-pointer-events);
 }
 
 .slider-input input[type='range']::-ms-thumb {
 	appearance: none;
-	height: var(--thumb-size);
-	width: var(--thumb-size);
-	margin-top: calc(var(--track-height) / 2);
-	background-color: var(--thumb-bg-color);
-	border-radius: var(--radius-xl);
-	border: var(--thumb-border);
-	cursor: pointer;
-	pointer-events: all;
+	height: var(--slider-input-thumb-size);
+	width: var(--slider-input-thumb-size);
+	margin-top: var(--slider-input-thumb-margin-top);
+	background-color: var(--slider-input-thumb-bg-color);
+	border-radius: var(--slider-input-thumb-border-radius);
+	border: var(--slider-input-thumb-border);
+	cursor: var(--slider-input-thumb-cursor);
+	pointer-events: var(--slider-input-thumb-pointer-events);
 }
 
 .slider-input input[type='range']:focus-visible::-webkit-slider-thumb {
-	outline: var(--ring-brand);
+	outline: var(--slider-input-thumb-outline-focus);
 }
 
 .slider-input input[type='range']:focus-visible::-moz-range-thumb {
-	outline: var(--ring-brand);
+	outline: var(--slider-input-thumb-outline-focus);
 }
 
 .slider-input input[type='range']:focus-visible::-ms-thumb {
-	outline: var(--ring-brand);
+	outline: var(--slider-input-thumb-outline-focus);
 }
 
-:where(
-		.slider-input .bottom-thumb-label1,
-		.slider-input .bottom-thumb-label2
-	) {
-	position: absolute;
-	top: calc(var(--thumb-size) + 10px);
-	font-size: var(--font-size-text-md);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-md);
+:where(.slider-input .bottom-thumb-label1, .slider-input
+		.bottom-thumb-label2) {
+	position: var(--slider-input-thumb-label-position);
+	top: var(--slider-input-thumb-label-top);
+	font-size: var(--slider-input-thumb-label-font-size);
+	font-weight: var(--slider-input-thumb-label-font-weight);
+	line-height: var(--slider-input-thumb-label-line-height);
 }
 
 :where(.slider-input.top-floating .tooltip-wrapper) {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	box-shadow: var(--shadow-lg);
-	border-radius: var(--radius-md);
-	background-color: var(--base-white);
-	position: absolute;
-	bottom: 9px;
+	display: var(--slider-input-tooltip-display);
+	flex-direction: var(--slider-input-tooltip-flex-direction);
+	align-items: var(--slider-input-tooltip-align-items);
+	box-shadow: var(--slider-input-tooltip-box-shadow);
+	border-radius: var(--slider-input-tooltip-border-radius);
+	background-color: var(--slider-input-tooltip-bg-color);
+	position: var(--slider-input-tooltip-position);
+	bottom: var(--slider-input-tooltip-bottom);
 }
 
 :where(.slider-input .tooltip-label1, .slider-input .tooltip-label2) {
-	border-radius: var(--radius-md);
-	border: 1px solid var(--gray-200);
-	padding: var(--space-2) var(--space-3);
-	font-size: var(--font-size-text-xs);
-	line-height: var(--font-lineheight-text-xs);
-	font-weight: var(--font-weight-semibold);
+	border-radius: var(--slider-input-tooltip-label-border-radius);
+	border: var(--slider-input-tooltip-label-border);
+	padding: var(--slider-input-tooltip-label-padding);
+	font-size: var(--slider-input-tooltip-label-font-size);
+	line-height: var(--slider-input-tooltip-label-line-height);
+	font-weight: var(--slider-input-tooltip-label-font-weight);
 }
 
 :where(.slider-input .inactive-track1, .slider-input .inactive-track2) {
-	position: absolute;
-	top: 50%;
-	transform: translateY(-50%);
-	height: var(--track-height);
-	background-color: var(--gray-200);
+	position: var(--slider-input-inactive-track-position);
+	top: var(--slider-input-inactive-track-top);
+	transform: var(--slider-input-inactive-track-transform);
+	height: var(--slider-input-track-height);
+	background-color: var(--slider-input-inactive-track-bg-color);
 }
 
 :where(.slider-input .inactive-track1) {
-	border-radius: var(--radius-xs) 0 0 var(--radius-xs);
-	left: -0.25px;
+	border-radius: var(--slider-input-inactive-track1-border-radius);
+	left: var(--slider-input-inactive-track1-left);
 }
 
 :where(.slider-input .inactive-track2) {
-	right: -0.25px;
-	border-radius: 0 var(--radius-xs) var(--radius-xs) 0;
+	right: var(--slider-input-inactive-track2-right);
+	border-radius: var(--slider-input-inactive-track2-border-radius);
 }
 
 :where(.slider-input div.label) {
-	color: var(--gray-700);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-medium);
-	line-height: var(--font-lineheight-text-sm);
-	margin-bottom: var(--space-2);
+	color: var(--slider-input-label-color);
+	font-size: var(--slider-input-label-font-size);
+	font-weight: var(--slider-input-label-font-weight);
+	line-height: var(--slider-input-label-line-height);
+	margin-bottom: var(--slider-input-label-margin-bottom);
 }
 
 :where(.slider-input .hint) {
-	display: inline-block;
-	padding-top: 6px;
-	color: var(--gray-600);
-	font-size: var(--font-size-text-sm);
-	font-weight: var(--font-weight-regular);
-	line-height: var(--font-lineheight-text-sm);
+	display: var(--slider-input-hint-display);
+	padding-top: var(--slider-input-hint-padding-top);
+	color: var(--slider-input-hint-color);
+	font-size: var(--slider-input-hint-font-size);
+	font-weight: var(--slider-input-hint-font-weight);
+	line-height: var(--slider-input-hint-line-height);
 }
 
 :where(.slider-input .hint.bottom) {
-	padding-top: calc(var(--thumb-size) * 1.5);
+	padding-top: var(--slider-input-hint-bottom-padding-top);
 }
 
 :where(.slider-input .input-wrapper) {
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-	padding-top: var(--slider-input-number-input-padding-top, 12px);
+	display: var(--slider-input-number-input-wrapper-display);
+	flex-direction: var(
+		--slider-input-number-input-wrapper-flex-direction
+	);
+	justify-content: var(
+		--slider-input-number-input-wrapper-justify-content
+	);
+	padding-top: var(--slider-input-number-input-padding-top);
 }
 
 :where(.slider-input.bottom .input-wrapper) {
-	padding-top: var(--slider-input-number-input-padding-top, 36px);
+	padding-top: var(--slider-input-bottom-number-input-padding-top);
 }

@@ -1,17 +1,16 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ImageTidbitLayoutTemplate, {
 	ImageTidbitLayoutTemplateProps,
 } from './ImageTidbitLayoutTemplate';
 import { getClasses } from '../../../lib/componentLib';
 import styles from '../ImageTidbit.module.css';
 
-const NavImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function NavImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+const NavItemImageTidbit = ({
+	heading = 2,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: ImageTidbitLayoutTemplateProps) => {
 	const classes = getClasses({
 		classes: ['slide', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -20,13 +19,12 @@ const NavImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			titleSize='displaySm'
 			ref={ref}
 			{...otherProps}
 		/>
 	);
-});
+};
 
-export default NavImageTidbit;
+export default NavItemImageTidbit;

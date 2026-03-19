@@ -1,9 +1,8 @@
 import React from 'react';
-import { SVComponent } from '../../types/shared';
-
-import styles from './NavLogo.module.css';
+import { SVComponentWithRef } from '../../types/shared';
 import Link, { LinkAsset } from '../Link';
 import Image, { ImageProps } from '../Image';
+import styles from './NavLogo.module.css';
 
 export type NavLogoProps = {
 	/**
@@ -18,8 +17,7 @@ export type NavLogoProps = {
 	 * Sets the logo image, accepts either `ImageProps` or a React node for an SVG image
 	 */
 	asset: ImageProps | React.ReactNode;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef<'a'>;
 
 const LogoLink = ({
 	link,

@@ -1,12 +1,4 @@
 import { ListingType } from '../../../types/LEO/ListingType';
-import { ListingCategoryMap } from '../../../types/LEO/LEOSharedTypes';
-
-export const listingsCategoryMapping: ListingCategoryMap = {
-	attraction: [262],
-	tour: [592],
-	restaurant: [22],
-	lodging: [26],
-};
 
 const listingData: ListingType[] = [
 	{

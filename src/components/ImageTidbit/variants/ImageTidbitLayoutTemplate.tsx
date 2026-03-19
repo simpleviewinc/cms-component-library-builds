@@ -1,9 +1,8 @@
-import React, { forwardRef } from 'react';
-import * as DataTypes from '../../../types/data-types';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import {
-	SVComponentWithChildren,
-	HeadingType,
+	SVComponentWithChildrenAndRef,
+	SVSharedCollectionTypeBase,
 } from '../../../types/shared';
 import SlideMedia from '../../SlideMedia';
 import DateComponent from '../../Date';
@@ -11,40 +10,38 @@ import { Text, TextStyleVariants } from '../../Text';
 import { WrapLink } from '../../Link';
 import styles from '../ImageTidbit.module.css';
 
-export type ImageTidbitLayoutTemplateProps = {
-	/**
-	 * The object representing the data to display. Could be from a slide or a feed.
-	 */
-	data: DataTypes.DataType;
-	/**
-	 * Determines the heading tag in the card's content section.
-	 */
-	heading?: HeadingType;
+export type ImageTidbitLayoutTemplateProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'title'
+	| 'link'
+	| 'heading'
+	| 'id'
+	| 'favoritesKey'
+	| 'asset'
+	| 'nextDate'
+	| 'hasTripBuilder'
+> & {
 	/**
 	 * Determines the size of the title, which will be larger for nav items
 	 */
 	titleSize?: keyof typeof TextStyleVariants;
-	/**
-	 * An option for the Default slide variant to hide or display the photo credit.
-	 */
-	hidePhotoCredit?: boolean;
-} & SVComponentWithChildren &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithChildrenAndRef<'article'>;
 
-const ImageTidbitLayoutTemplate = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function ImageTidbitLayoutTemplate(
-	{
-		data,
-		heading = 2,
-		titleSize = 'textLg',
-		children,
-		className = '',
-		...otherProps
-	},
+const ImageTidbitLayoutTemplate = ({
+	id,
+	title,
+	link,
+	asset,
+	nextDate,
+	favoritesKey,
+	hasTripBuilder,
+	heading = 2,
+	titleSize = 'textLg',
+	children,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: ImageTidbitLayoutTemplateProps) => {
 	const classes = getClasses({
 		classes: ['image-tidbit', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -59,7 +56,7 @@ const ImageTidbitLayoutTemplate = forwardRef<
 			<div className={styles['content-wrapper']}>
 				<WrapLink
 					className={styles['title-wrapper']}
-					link={data.link}
+					link={link}
 				>
 					<Text
 						className={styles.title}
@@ -67,42 +64,38 @@ const ImageTidbitLayoutTemplate = forwardRef<
 						variant={titleSize}
 						weight='semibold'
 					>
-						{data.title}
+						{title}
 					</Text>
 				</WrapLink>
 				{children}
 			</div>
 			<div className={styles['image-wrapper']}>
-				{data.nextDate && (
+				{nextDate && (
 					<DateComponent
 						className={styles['date-sticker']}
-						variant='stickerHorizontal'
-						date={data.nextDate}
+						variant='stickerVertical'
+						date={nextDate}
 					/>
 				)}
-				<SlideMedia
-					asset={{
-						id: data.asset._id,
-						defaultSource: {
-							imageUrl: data.asset.thumbnail,
-						},
-					}}
-					aspectRatio={[1, 1]}
-					type={data.asset.type}
-					favBtnPadding={8}
-					hasTripBuilder={data.hasTripBuilder}
-					favoritesData={
-						data.recid
-							? {
-									type: data.type,
-									id: data.recid,
-							  }
-							: undefined
-					}
-				/>
+				{asset && (
+					<SlideMedia
+						asset={asset}
+						aspectRatio={[1, 1]}
+						favBtnPadding={8}
+						hasTripBuilder={hasTripBuilder}
+						favoritesData={
+							id && favoritesKey
+								? {
+										type: favoritesKey,
+										id,
+								  }
+								: undefined
+						}
+					/>
+				)}
 			</div>
 		</article>
 	);
-});
+};
 
 export default ImageTidbitLayoutTemplate;

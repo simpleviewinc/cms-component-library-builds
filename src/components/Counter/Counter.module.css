@@ -1,9 +1,28 @@
 :where(.counter) {
+	--counter-gap: var(--counter-gap-override, var(--space-6));
+	--counter-button-padding: var(
+		--counter-button-padding-override,
+		var(--space-2)
+	);
+	--counter-button-height: var(
+		--counter-button-height-override,
+		36px
+	);
+	--counter-button-width: var(--counter-button-width-override, 36px);
+	--counter-button-svg-width: var(
+		--counter-button-svg-width-override,
+		16px
+	);
+	--counter-button-svg-height: var(
+		--counter-button-svg-height-override,
+		16px
+	);
+
 	display: flex;
 	flex-direction: row;
 	align-items: center;
 	justify-content: space-between;
-	gap: var(--space-6);
+	gap: var(--counter-gap);
 }
 
 :where(.counter input) {
@@ -18,14 +37,14 @@
 }
 
 :where(.counter button svg) {
-	width: 16px;
-	height: 16px;
+	width: var(--counter-button-svg-width);
+	height: var(--counter-button-svg-height);
 }
 
 :where(.counter button) {
-	padding: var(--space-2);
-	height: 36px;
-	width: 36px;
+	padding: var(--counter-button-padding);
+	height: var(--counter-button-height);
+	width: var(--counter-button-width);
 	flex-shrink: 0;
 }
 

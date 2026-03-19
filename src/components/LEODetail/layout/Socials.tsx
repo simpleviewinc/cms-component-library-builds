@@ -1,10 +1,8 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import type { SocialTypes } from '../../SocialIcon/SocialIcon';
-import { LEOSocialMap } from '../../SocialIcon/SocialIcon';
+import type { SocialIconProps } from '../../SocialIcon/SocialIcon';
 import SocialIconContainer from '../../SocialIconContainer';
 import SocialIcon from '../../SocialIcon';
 import styles from '../LEODetail.module.css';
@@ -13,50 +11,44 @@ export type SocialsProps = {
 	/**
 	 * Array of social media links
 	 */
-	socials: ListingDetailType['social'];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	socials: { name: SocialIconProps['socialName']; url: string }[];
+} & SVComponentWithRef;
 
-const Socials = forwardRef<HTMLDivElement, SocialsProps>(
-	function Socials({ socials, className = '', ...otherProps }, ref) {
-		const classes = getClasses({
-			classes: ['socials', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+const Socials = ({
+	socials,
+	className = '',
+	ref,
+	...otherProps
+}: SocialsProps) => {
+	const classes = getClasses({
+		classes: ['socials', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-		return (
-			<ErrorBoundary name='Socials'>
-				<SocialIconContainer
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					{socials !== undefined &&
-						socials.map((item) => (
-							<li key={item.smserviceid}>
-								<SocialIcon
-									className={styles['social-icon']}
-									socialName={
-										LEOSocialMap[
-											`serviceid_${item.smserviceid}` as keyof typeof LEOSocialMap
-										] as keyof SocialTypes
-									}
-									sizeVariant='md'
-									link={
-										item.value
-											? {
-													url: item.value,
-													target: '_blank',
-											  }
-											: undefined
-									}
-								/>
-							</li>
-						))}
-				</SocialIconContainer>
-			</ErrorBoundary>
-		);
-	},
-);
+	return (
+		<ErrorBoundary name='Socials'>
+			<SocialIconContainer
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				{socials !== undefined &&
+					socials.map(({ name, url }) => (
+						<li key={name}>
+							<SocialIcon
+								className={styles['social-icon']}
+								socialName={name}
+								sizeVariant='md'
+								link={{
+									url,
+									target: '_blank',
+								}}
+							/>
+						</li>
+					))}
+			</SocialIconContainer>
+		</ErrorBoundary>
+	);
+};
 
 export default Socials;

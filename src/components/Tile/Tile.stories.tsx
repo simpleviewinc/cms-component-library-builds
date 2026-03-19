@@ -1,5 +1,5 @@
 /* eslint-disable react/no-array-index-key */
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import { slide } from '../../utils/test-data';
 import Tile, { TileProps } from './Tile';
@@ -32,7 +32,9 @@ const Template: StoryFn<TilePropsWithWidth> = (
 
 export const Default = Template.bind({});
 Default.args = {
-	data: slide,
+	background: slide.asset.thumbnail,
+	title: slide.title,
+	link: slide.link,
 	width: 500,
 };
 

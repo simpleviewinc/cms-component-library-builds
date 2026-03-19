@@ -1,21 +1,13 @@
-import React, { forwardRef } from 'react';
-import { SVComponent } from '../../types/shared';
-import Icon, { IconProps } from '../Icon';
-import type { POI, Coordinates } from './types';
+import React from 'react';
+import { SVComponentWithRef } from '../../types/shared';
+import type { Coordinates, MapPoi, MapMarkerIcon } from './types';
 import GoogleMapProvider from './GoogleMapProvider';
-import MapMarkerDefaultSVG from './MapMarkerDefaultSVG';
-import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
 import ErrorBoundary from '../ErrorBoundary';
 
 export enum MapProviders {
 	google = 'map-provider-google',
 	// mapbox = 'map-provider-mapbox',
 }
-
-export type MapIconOpts = Omit<
-	IconProps,
-	'iconSize' | 'customSize' | 'widthType'
->;
 
 export type MapProps = {
 	/**
@@ -25,14 +17,11 @@ export type MapProps = {
 	/**
 	 * Defaults to `[]`. An array of points of interest to be rendered on the map.
 	 */
-	pois?: {
-		poi: POI;
-		markerIcon?: React.ReactNode | MapIconOpts | string;
-	}[];
+	pois?: MapPoi[];
 	/**
 	 * Defaults to `MapProvider` determined center post scaling to fit pois. Sets the center point of the rendered map.
 	 */
-	centerPoint?: Coordinates;
+	defaultCenter?: Coordinates;
 	/**
 	 * Defaults to `MapProvider` determined zoom level post scaling to fit pois. Sets the zoom level of the rendered map. (Ignored if `centerPoint` is not set)
 	 */
@@ -44,25 +33,25 @@ export type MapProps = {
 	/**
 	 * Defaults to `(id) => {}`. This function runs whenever a POI is selected on the map. The id of the POI should be passed to this function in the arguments.
 	 */
-	onPOISelectHandler?: (_id: POI['recid']) => void;
+	onPOISelectHandler?: (id: MapPoi['id']) => void;
 	/**
 	 * Defaults to `''`. Set the default POI to be selected. When unset, no POI should be selected.
 	 */
-	defaultSelectedPOI?: POI['recid'];
+	defaultSelectedPOI?: MapPoi['id'];
 	/**
 	 * React state for selected POI
 	 */
-	selectedPOI?: POI['recid'];
+	selectedPOI?: MapPoi['id'];
 	/**
 	 * React state setter for selected POI
 	 */
 	setSelectedPOI?: React.Dispatch<
-		React.SetStateAction<POI['recid'] | undefined>
+		React.SetStateAction<MapPoi['id'] | undefined>
 	>;
 	/**
 	 *  Either an object with required `name` key and optional `appearance` key for FontAwesome icons (see `Icon` component), or a React element for SVG or custom icons.
 	 */
-	markerIcon?: React.ReactNode | MapIconOpts | string;
+	markerIcon?: MapMarkerIcon;
 	/**
 	 * Defaults to `''`. This is the access key for the map provider. This should be set in environment variables and not stored in git repositories.
 	 */
@@ -75,12 +64,7 @@ export type MapProps = {
 	 * Option to set the height of the map container
 	 */
 	height?: string;
-	/**
-	 * An object with category IDs grouped into macro-categories.
-	 */
-	listingsCategoryMap?: ListingCategoryMap;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef;
 
 /**
  * The Map component displays a map with points of interest.
@@ -94,73 +78,31 @@ export type MapProps = {
  * - `--info-window-offset`: The gap between the POI marker icon and the info window. [`10px`]
  */
 
-const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
-	{
-		provider = MapProviders.google,
-		pois = [],
-		centerPoint,
-		zoom,
-		onPanHandler = () => {},
-		onPOISelectHandler = (_id: POI['recid']) => {},
-		defaultSelectedPOI = '',
-		selectedPOI,
-		setSelectedPOI,
-		apiKey = '',
-		listingsCategoryMap,
-		markerIcon,
-		width = '100%',
-		height = '100svh',
-	},
+const emptyProps: Required<
+	Pick<MapProps, 'onPanHandler' | 'pois' | 'onPOISelectHandler'>
+> = {
+	onPanHandler: () => null,
+	pois: [],
+	onPOISelectHandler: () => null,
+};
+
+const Map = ({
+	provider = MapProviders.google,
+	pois = emptyProps.pois,
+	defaultCenter,
+	zoom,
+	onPanHandler = emptyProps.onPanHandler,
+	onPOISelectHandler = emptyProps.onPOISelectHandler,
+	defaultSelectedPOI = '',
+	selectedPOI,
+	setSelectedPOI,
+	apiKey = '',
+	markerIcon,
+	width = '100%',
+	height = '100svh',
 	ref,
-) {
+}: MapProps) => {
 	let MapProvider: React.ReactNode;
-
-	const formatMarker = (
-		submittedMarker: React.ReactNode | MapIconOpts | string,
-	): React.ReactNode => {
-		let marker: React.ReactNode = (
-			<div className='sv-map-marker-component'>
-				{MapMarkerDefaultSVG}
-			</div>
-		);
-		if (React.isValidElement(submittedMarker)) {
-			marker = (
-				<div className='sv-map-marker-component'>
-					{submittedMarker}
-				</div>
-			);
-		} else if (
-			typeof submittedMarker === 'object' &&
-			(submittedMarker as MapIconOpts)?.name
-		) {
-			marker = (
-				<Icon
-					className='sv-map-marker-icon'
-					{...(submittedMarker as MapIconOpts)}
-					iconSize='custom'
-					customSize={undefined}
-					widthType='fixed'
-				/>
-			);
-		}
-		return marker;
-	};
-	const marker = formatMarker(markerIcon);
-
-	const poisWithFormattedMarker = pois.map((poi) => {
-		if (poi.markerIcon) {
-			return {
-				...poi,
-				markerIcon: formatMarker(
-					poi.markerIcon,
-				) as React.ReactNode,
-			};
-		}
-		return { ...poi } as {
-			poi: POI;
-			markerIcon?: React.ReactNode;
-		};
-	});
 
 	switch (provider) {
 		// case MapProviders.somethingElse:
@@ -171,13 +113,8 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 			MapProvider = (
 				<GoogleMapProvider
 					ref={ref}
-					pois={poisWithFormattedMarker}
-					centerPoint={
-						typeof centerPoint?.lat === 'number' &&
-						typeof centerPoint?.long === 'number'
-							? centerPoint
-							: undefined
-					}
+					pois={pois}
+					defaultCenter={defaultCenter}
 					zoom={typeof zoom === 'number' ? zoom : undefined}
 					onPanHandler={onPanHandler}
 					onPOISelectHandler={onPOISelectHandler}
@@ -188,16 +125,15 @@ const Map = forwardRef<HTMLDivElement, MapProps>(function Map(
 					}
 					selectedPOI={selectedPOI}
 					setSelectedPOI={setSelectedPOI}
-					markerIcon={marker}
+					markerIcon={markerIcon}
 					apiKey={typeof apiKey === 'string' ? apiKey : ''}
 					width={width}
 					height={height}
-					listingsCategoryMap={listingsCategoryMap}
 				/>
 			);
 	}
 
 	return <ErrorBoundary name='Map'>{MapProvider}</ErrorBoundary>;
-});
+};
 
 export default Map;

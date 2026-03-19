@@ -1,23 +1,40 @@
+:where(.leo-detail-event) {
+	--sidebar-gap: var(
+		--leo-detail-sidebar-gap-override,
+		var(--sidebar-gap-override, var(--space-8))
+	);
+	--event-detail-gap: var(
+		--event-detail-gap-override,
+		var(--space-4)
+	);
+	--event-text-display: var(
+		--leo-detail-sidebar-detail-text-display-override,
+		var(--event-text-display-override, flex)
+	);
+	--event-text-flex-direction: var(
+		--leo-detail-sidebar-detail-text-flex-direction-override,
+		var(--event-text-flex-direction-override, column)
+	);
+	--event-text-gap: var(
+		--leo-detail-sidebar-detail-text-gap-override,
+		var(--event-text-gap-override, 12px)
+	);
+}
+
 :where(.leo-detail-event .sidebar-wrapper) {
 	display: flex;
 	flex-direction: column;
-	gap: var(--leo-event-detail-sidebar-gap-override, var(--space-8));
+	gap: var(--sidebar-gap);
 }
 
 :where(.leo-detail-event .event-detail-wrapper) {
 	display: flex;
 	flex-direction: column;
-	gap: var(--leo-event-detail-sidebar-gap-override, var(--space-4));
+	gap: var(--event-detail-gap);
 }
 
 :where(.leo-detail-event .event-text-detail-wrapper) {
-	display: var(
-		--leo-event-detail-sidebar-detail-text-display-override,
-		flex
-	);
-	flex-direction: var(
-		--leo-event-detail-sidebar-detail-text-flex-direction-size-override,
-		column
-	);
-	gap: var(--leo-event-detail-sidebar-detail-text-gap-override, 12px);
+	display: var(--event-text-display);
+	flex-direction: var(--event-text-flex-direction);
+	gap: var(--event-text-gap);
 }

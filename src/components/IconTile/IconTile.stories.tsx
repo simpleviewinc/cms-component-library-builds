@@ -1,6 +1,5 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
-import { faPaw } from '@fortawesome/pro-solid-svg-icons';
 import IconTile, { IconTileProps } from './IconTile';
 import * as testData from '../../utils/test-data';
 
@@ -32,10 +31,9 @@ const Template: StoryFn<IconTileStoryArgs> = (
 
 export const Standard = Template.bind({});
 Standard.args = {
-	data: {
-		...testData.navItem,
-		icon: faPaw,
-	},
+	title: testData.navItem.title,
+	link: testData.navItem.link,
+	icon: testData.navItem.icon,
 	width: 300,
 };
 

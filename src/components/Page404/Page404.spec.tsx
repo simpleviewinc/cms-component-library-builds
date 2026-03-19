@@ -5,11 +5,10 @@ import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
 import { DataType } from '../../types/data-types';
 import {
-	accommodation,
+	lodging,
 	restaurant,
 	attraction,
 	event,
-	listingsCategoryMap,
 } from '../../utils/test-data';
 import Page404 from './Page404';
 
@@ -32,7 +31,7 @@ jest.mock('../IconTile', () => createMockComponent('icontile'));
 const data: DataType[] = [
 	{
 		hasTripBuilder: true,
-		...accommodation,
+		...lodging,
 		title: 'Hotels',
 	},
 	{
@@ -75,7 +74,6 @@ describe('Page404', () => {
 				<Page404
 					rowProps={{
 						dataArray: data,
-						listingsCategoryMap,
 						componentType: 'iconTile',
 						fullwidth: true,
 					}}

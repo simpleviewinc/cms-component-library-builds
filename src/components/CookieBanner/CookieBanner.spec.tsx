@@ -8,6 +8,7 @@ expect.extend(toHaveNoViolations);
 
 describe('Cookie Banner', () => {
 	const testDescription = 'Test description';
+	const testChild = '<p>Test child description</p>';
 
 	beforeEach(() => {
 		// Clear all cookies before each test
@@ -32,6 +33,20 @@ describe('Cookie Banner', () => {
 
 		expect(cookieBanner).toBeInTheDocument();
 		expect(screen.getByText(testDescription)).toBeInTheDocument();
+	});
+
+	it('renders children', () => {
+		render(
+			<CookieBanner data-testid='cookie-banner-test'>
+				{testChild}
+			</CookieBanner>,
+		);
+		const cookieBanner = screen.getByTestId('cookie-banner-test');
+
+		expect(cookieBanner).toBeInTheDocument();
+		expect(
+			screen.getByText('Test child description'),
+		).toBeInTheDocument();
 	});
 
 	it('does not display banner when cookie is set', () => {

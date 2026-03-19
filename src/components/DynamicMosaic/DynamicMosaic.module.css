@@ -1,32 +1,74 @@
 :where(.dynamic-mosaic) {
-	container-type: inline-size;
-	container-name: mosaic;
-	position: relative;
-	margin: 0 auto;
+	/* Container */
+	--dynamic-mosaic-container-type: var(
+		--dynamic-mosaic-container-type-override,
+		inline-size
+	);
+	--dynamic-mosaic-container-name: var(
+		--dynamic-mosaic-container-name-override,
+		mosaic
+	);
+	--dynamic-mosaic-position: var(
+		--dynamic-mosaic-position-override,
+		relative
+	);
+	--dynamic-mosaic-margin: var(
+		--dynamic-mosaic-margin-override,
+		0 auto
+	);
+
+	/* Cover container */
+	--dynamic-mosaic-cover-container-name: var(
+		--dynamic-mosaic-cover-container-name-override,
+		covers
+	);
+	--dynamic-mosaic-cover-container-type: var(
+		--dynamic-mosaic-cover-container-type-override,
+		inline-size
+	);
+
+	/* Width variants */
+	--dynamic-mosaic-full-width-max-width: var(
+		--dynamic-mosaic-full-width-max-width-override,
+		100%
+	);
+	--dynamic-mosaic-contained-padding-inline: var(
+		--dynamic-mosaic-contained-padding-inline-override,
+		var(--page-margin)
+	);
+	--dynamic-mosaic-contained-max-width: var(
+		--dynamic-mosaic-contained-max-width-override,
+		var(--width-content-with-margin)
+	);
+
+	/* Header */
+	--dynamic-mosaic-header-margin-bottom: var(
+		--dynamic-mosaic-header-margin-bottom-override,
+		12px
+	);
+
+	container-type: var(--dynamic-mosaic-container-type);
+	container-name: var(--dynamic-mosaic-container-name);
+	position: var(--dynamic-mosaic-position);
+	margin: var(--dynamic-mosaic-margin);
 }
 
 :where(.dynamic-mosaic .cover-container) {
-	container-name: covers;
-	container-type: inline-size;
+	container-name: var(--dynamic-mosaic-cover-container-name);
+	container-type: var(--dynamic-mosaic-cover-container-type);
 }
 
 :where(.dynamic-mosaic.full-width) {
-	max-width: 100%;
+	max-width: var(--dynamic-mosaic-full-width-max-width);
 }
 
 :where(.dynamic-mosaic.contained-width) {
-	padding-inline: var(
-		--mosaic-padding-inline-override,
-		var(--page-margin)
-	);
-	max-width: var(
-		--mosaic-max-width-override,
-		var(--width-content-with-margin)
-	);
+	padding-inline: var(--dynamic-mosaic-contained-padding-inline);
+	max-width: var(--dynamic-mosaic-contained-max-width);
 }
 
 :where(.dynamic-mosaic .header) {
-	margin-bottom: var(--mosaic-margin-bottom-override, 12px);
+	margin-bottom: var(--dynamic-mosaic-header-margin-bottom);
 }
 
 :where(.dynamic-mosaic :global(.cover)) {
@@ -62,7 +104,10 @@
 
 @container mosaic (min-width: 37.5em) {
 	:where(.dynamic-mosaic .header) {
-		margin-bottom: var(--mosaic-margin-bottom-override, 16px);
+		margin-bottom: var(
+			--dynamic-mosaic-header-margin-bottom-override,
+			16px
+		);
 	}
 
 	:where(.dynamic-mosaic :global(.cover)) {
@@ -90,11 +135,9 @@
 		);
 	}
 
-	:where(
-			.dynamic-mosaic.three-slides
-				.cover-container:first-of-type
-				:global(.cover)
-		) {
+	:where(.dynamic-mosaic.three-slides
+			.cover-container:first-of-type
+			:global(.cover)) {
 		--cover-title-font-size-override: var(--font-size-text-xl);
 		--cover-title-line-height-override: var(
 			--font-lineheight-text-xl
@@ -107,6 +150,7 @@
 
 @container mosaic (min-width: 62.5em) {
 	:where(.dynamic-mosaic.three-slides :global(.cover)) {
+		--line-clamp-max-line-override: 2;
 		--cover-padding-block-top: 20px;
 		--cover-padding-block-bottom: 20px;
 		--cover-padding-inline: 32px;
@@ -149,6 +193,7 @@
 	}
 
 	:where(.dynamic-mosaic.four-slides :global(.cover)) {
+		--line-clamp-max-line-override: 2;
 		--cover-padding-block-top: 20px;
 		--cover-padding-block-bottom: 20px;
 		--cover-padding-inline: 24px;
@@ -190,11 +235,9 @@
 		);
 	}
 
-	:where(
-			.dynamic-mosaic.four-slides
-				.cover-container:nth-of-type(2)
-				:global(.cover)
-		) {
+	:where(.dynamic-mosaic.four-slides
+			.cover-container:nth-of-type(2)
+			:global(.cover)) {
 		--cover-title-font-size-override: var(
 			--mosaic-title-font-size-override,
 			var(--font-size-display-sm)
@@ -233,11 +276,9 @@
 		);
 	}
 
-	:where(
-			.dynamic-mosaic
-				.cover-container:first-of-type
-				:global(.cover)
-		) {
+	:where(.dynamic-mosaic
+			.cover-container:first-of-type
+			:global(.cover)) {
 		--line-clamp-max-line-override: 3;
 		--cover-padding-block-top: 20px;
 		--cover-padding-block-bottom: 20px;

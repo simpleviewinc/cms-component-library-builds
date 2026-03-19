@@ -1,4 +1,4 @@
-import React, { forwardRef, useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Swiper, SwiperSlide, SwiperProps } from 'swiper/react';
 import { A11y } from 'swiper';
 import type { Swiper as SwiperType } from 'swiper/types';
@@ -12,26 +12,21 @@ import CarouselArrows from '../../Pagination/CarouselArrows';
 import ActiveSlideIndicator from '../../Pagination/ActiveSlideIndicator';
 import styles from './CarouselBillboard.module.css';
 
-const CarouselBillboard = forwardRef<
-	HTMLElement,
-	CarouselBillboardProps
->(function CarouselBillboard(
-	{
-		data,
-		titleID,
-		heading = 2,
-		hidePhotoCreditIcon = false,
-		hideButtonLink = false,
-		buttonText = 'Learn More',
-		hideSubtitle = false,
-		hideDescription = false,
-		className = '',
-		...otherProps
-	},
+const CarouselBillboard = ({
+	data,
+	titleID,
+	heading = 2,
+	hidePhotoCreditIcon = false,
+	hideButtonLink = false,
+	buttonText = 'Learn More',
+	hideSubtitle = false,
+	hideDescription = false,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: CarouselBillboardProps) => {
 	const [activeIndex, setActiveIndex] = useState(0);
-	const swiperRef = useRef<SwiperType>();
+	const swiperRef = useRef<SwiperType | null>(null);
 	const dotsRef = useRef<HTMLDivElement | null>(null);
 	const classes = getClasses({
 		classes: ['billboard-carousel', ...className.trim().split(' ')],
@@ -116,7 +111,7 @@ const CarouselBillboard = forwardRef<
 			<Swiper {...sliderSettings}>
 				{data.map((item, index) => {
 					return (
-						<SwiperSlide key={item._id}>
+						<SwiperSlide key={item.id}>
 							<BillboardSlide
 								data={item}
 								titleID={
@@ -139,6 +134,6 @@ const CarouselBillboard = forwardRef<
 			</Swiper>
 		</BillboardLayoutTemplate>
 	);
-});
+};
 
 export default CarouselBillboard;

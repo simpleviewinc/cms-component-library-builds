@@ -1,4 +1,4 @@
-import { UdfObjType } from './LEOSharedTypes';
+import { LEOUdfObjType } from './LEOSharedTypes';
 import { ListingType } from './ListingType';
 
 // Some data types may need updating:
@@ -36,8 +36,8 @@ export type OfferType = {
 		categoryid?: number;
 		categoryname?: string;
 	}[];
-	udfs?: UdfObjType[];
-	udfs_object?: { [key: string]: UdfObjType };
+	udfs?: LEOUdfObjType[];
+	udfs_object?: { [key: string]: LEOUdfObjType };
 	crmtracking?: {
 		[key: string]: string;
 	};

@@ -1,72 +1,86 @@
-// TODO: if we add more exports to this file, remove the comment below
-/* eslint-disable import/prefer-default-export */
+import { DOMAttributes, ComponentProps } from 'react';
 import * as DataTypes from '../types/data-types';
+import { stripHtml } from '../lib/stringLib';
 import {
-	ListingCategoryMap,
-	LEOVariantTypes,
-} from '../types/LEO/LEOSharedTypes';
+	DangerousHtml,
+	ComponentArgs,
+	ComponentMap,
+	Prettify,
+	WithAnyString,
+} from '../types/shared';
 
-export function getVariantType({
-	type,
-	listingsCategoryMap,
-	primaryCategory = undefined,
-}: {
-	type: DataTypes.DataType['type'];
-	listingsCategoryMap: DataTypes.CategoryMap;
-	primaryCategory?: DataTypes.CategoryType;
-}): DataTypes.VariantTypes {
-	let dataType: DataTypes.VariantTypes = 'slide';
-
-	if (type !== 'listing') {
-		dataType = type as DataTypes.VariantTypes;
-	} else if (primaryCategory) {
-		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof DataTypes.CategoryMap;
-
-			if (
-				listingsCategoryMap[key].some(
-					(cat) => cat === primaryCategory?.id,
-				)
-			) {
-				dataType = key as DataTypes.VariantTypes;
-			}
-		});
+export function injectDangerousHtml(
+	children: DangerousHtml,
+):
+	| { children: string }
+	| Pick<DOMAttributes<HTMLElement>, 'dangerouslySetInnerHTML'> {
+	if (typeof children === 'string') {
+		return { children };
 	}
 
-	return dataType;
+	return { dangerouslySetInnerHTML: children };
 }
 
-export function getListingVariantType({
-	isListing,
-	isEvent,
-	isOffer,
-	listingsCategoryMap,
-	primaryCategory = undefined,
-}: {
-	isListing: boolean;
-	isEvent: boolean;
-	isOffer: boolean;
-	listingsCategoryMap: ListingCategoryMap;
-	primaryCategory?: number;
-}): LEOVariantTypes {
-	let dataType: LEOVariantTypes = 'listing';
-
-	if (isEvent) {
-		dataType = 'event';
-	} else if (isOffer) {
-		dataType = 'offer';
-	} else if (isListing && primaryCategory) {
-		Object.keys(listingsCategoryMap).forEach((k) => {
-			const key = k as keyof ListingCategoryMap;
-			if (
-				listingsCategoryMap[key].some(
-					(cat) => cat === primaryCategory,
-				)
-			) {
-				dataType = key as LEOVariantTypes;
-			}
-		});
+export function dangerousHtmlToText(str: DangerousHtml): string {
+	if (typeof str === 'string') {
+		return str;
 	}
 
-	return dataType;
+	const { __html: html } = str || {};
+
+	if (typeof html !== 'string') {
+		return '';
+	}
+
+	return stripHtml(html);
+}
+
+export function getAssetUrl({
+	asset,
+	isVideo,
+}: {
+	asset: DataTypes.AssetType;
+	isVideo?: boolean;
+}): undefined | string {
+	return isVideo
+		? asset.videourl ||
+				asset.thumbnail ||
+				asset.resource_raw?.secure_url ||
+				asset.resource_raw?.url
+		: asset?.thumbnail ||
+				asset?.resource_raw?.secure_url ||
+				asset?.resource_raw?.url;
+}
+
+export function componentArgFactory<M extends ComponentMap>(_: M) {
+	return <
+		D extends object,
+		T extends keyof M = keyof M,
+		G extends (data: D) => WithAnyString<T> = (
+			data: D,
+		) => WithAnyString<T>,
+	>(
+		args: (data: D) => ComponentArgs<M>,
+		getVariant: G,
+	): {
+		createArgs: (data: D) => {
+			[K in keyof M]: Prettify<
+				ComponentProps<M[K]> & { type: K }
+			>;
+		}[T];
+	} => {
+		return {
+			createArgs: (data: D) => {
+				const type = getVariant(data);
+				const resolvedArgs = args(data);
+
+				return {
+					...((type as PropertyKey) in resolvedArgs
+						? resolvedArgs[type]
+						: resolvedArgs.default),
+					type,
+				};
+			},
+		};
+	};
 }

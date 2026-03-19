@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import {
 	faChevronRight,
 	faList,
@@ -30,7 +30,7 @@ const navLinksWithoutShow = navCollectionTestData.map(
 
 export const Default = Template.bind({});
 Default.args = {
-	navLinks: navLinksWithoutShow,
+	navLinks: navLinksWithoutShow as OverflowNavbarProps['navLinks'],
 	triggerButtonText: 'All Categories',
 	triggerButtonProps: {
 		size: 'large',

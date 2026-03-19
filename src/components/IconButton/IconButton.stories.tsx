@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faGamepadModern } from '@fortawesome/pro-solid-svg-icons';
 import React from 'react';
 import IconButton, { IconButtonProps } from './IconButton';

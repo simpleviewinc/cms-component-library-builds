@@ -16,8 +16,7 @@ expect.extend(toHaveNoViolations);
 const logoUrl: ImageProps = {
 	id: 'logo',
 	defaultSource: {
-		imageUrl:
-			'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
+		url: 'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
 	},
 	altText: 'Simpleview Logo',
 	loading: 'eager',
@@ -80,7 +79,7 @@ describe('Navigation', () => {
 		navLogoImgs.forEach((navLogoImg) => {
 			expect(navLogoImg).toHaveAttribute(
 				'src',
-				logoUrl.defaultSource.imageUrl,
+				logoUrl.defaultSource.url,
 			);
 		});
 	});

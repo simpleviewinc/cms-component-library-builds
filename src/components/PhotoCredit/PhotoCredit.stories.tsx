@@ -1,6 +1,6 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
-import { faCamera } from '@fortawesome/pro-regular-svg-icons';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
+import { faCamera } from '@fortawesome/pro-solid-svg-icons';
 import PhotoCredit, { type PhotoCreditProps } from './PhotoCredit';
 
 export default {

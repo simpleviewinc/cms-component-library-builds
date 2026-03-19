@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 
 import ErrorBoundary from './ErrorBoundary';
@@ -24,19 +24,13 @@ export const Standard: StoryFn<typeof ErrorBoundary> = () => {
 Standard.args = {};
 Standard.argTypes = {
 	name: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	fallback: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	children: {
-		control: {
-			type: false,
-		},
+		control: false,
 	},
 	propagate: {
 		table: {

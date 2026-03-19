@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import SocialIconContainer, {
 	type SocialIconContainerProps,
 } from './SocialIconContainer';
@@ -14,7 +14,7 @@ type SocialIconContainerStoryArgs = SocialIconContainerProps & {
 const widthControl = {
 	width: {
 		control: {
-			type: 'number',
+			type: 'number' as const,
 			min: 200,
 			max: 1000,
 			step: 50,

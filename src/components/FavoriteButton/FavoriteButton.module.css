@@ -1,63 +1,123 @@
 :where(.favorite-button) {
-	--fav-button-color: var(
-		--fav-button-color-override,
+	/* Colors */
+	--favorite-button-color: var(
+		--favorite-button-color-override,
 		var(--base-white)
 	);
-	--fav-button-active-color: var(
-		--fav-button-active-color-override,
+	--favorite-button-active-color: var(
+		--favorite-button-active-color-override,
 		var(--error-500)
 	);
-	--fav-button-background: var(
-		--fav-button-background-override,
+	--favorite-button-background: var(
+		--favorite-button-background-override,
 		rgba(0, 0, 0, 0.5)
 	);
-	--fav-button-background-hover: var(
-		--fav-button-background-hover-override,
+	--favorite-button-background-hover: var(
+		--favorite-button-background-hover-override,
 		rgba(0, 0, 0, 0.7)
 	);
-	--fav-button-border: var(--fav-button-border-override, none);
-	--fav-button-transition: var(
-		--fav-button-transition-override,
+	--favorite-button-border: var(
+		--favorite-button-border-override,
+		none
+	);
+
+	/* Layout */
+	--favorite-button-display: var(
+		--favorite-button-display-override,
+		flex
+	);
+	--favorite-button-align-items: var(
+		--favorite-button-align-items-override,
+		center
+	);
+	--favorite-button-justify-content: var(
+		--favorite-button-justify-content-override,
+		center
+	);
+	--favorite-button-padding: var(
+		--favorite-button-padding-override,
+		6.5px 6px 5.5px
+	);
+	--favorite-button-margin: var(--favorite-button-margin-override, 0);
+	--favorite-button-width: var(
+		--favorite-button-width-override,
+		2rem
+	);
+	--favorite-button-height: var(
+		--favorite-button-height-override,
+		2rem
+	);
+	--favorite-button-border-radius: var(
+		--favorite-button-border-radius-override,
+		var(--radius-full)
+	);
+
+	/* Effects */
+	--favorite-button-backdrop-filter: var(
+		--favorite-button-backdrop-filter-override,
+		var(--backdrop-blur-sm)
+	);
+	--favorite-button-transition: var(
+		--favorite-button-transition-override,
 		0.3s ease
 	);
 
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: var(--fav-button-padding-override, 6.5px 6px 5.5px);
-	margin: 0;
-	width: 2rem;
-	height: 2rem;
-	color: var(--fav-button-color);
-	background-color: var(--fav-button-background);
-	border: var(--fav-button-border);
-	border-radius: var(--radius-full);
-	backdrop-filter: var(--backdrop-blur-sm);
-	-webkit-backdrop-filter: var(--backdrop-blur-sm);
-	transition: color var(--fav-button-transition),
-		background-color var(--fav-button-transition);
+	/* Focus */
+	--favorite-button-focus-outline: var(
+		--favorite-button-focus-outline-override,
+		var(--ring-brand)
+	);
+
+	display: var(--favorite-button-display);
+	align-items: var(--favorite-button-align-items);
+	justify-content: var(--favorite-button-justify-content);
+	padding: var(--favorite-button-padding);
+	margin: var(--favorite-button-margin);
+	width: var(--favorite-button-width);
+	height: var(--favorite-button-height);
+	color: var(--favorite-button-color);
+	background-color: var(--favorite-button-background);
+	border: var(--favorite-button-border);
+	border-radius: var(--favorite-button-border-radius);
+	backdrop-filter: var(--favorite-button-backdrop-filter);
+	-webkit-backdrop-filter: var(--favorite-button-backdrop-filter);
+	transition: color var(--favorite-button-transition),
+		background-color var(--favorite-button-transition);
 }
 
 :where(.favorite-button):focus-visible {
-	outline: var(--ring-brand);
+	outline: var(--favorite-button-focus-outline);
 }
 
 :where(.favorite-button.light) {
-	--fav-button-color: var(--gray-800);
-	--fav-button-background: var(--base-white);
-	--fav-button-border: 1px solid var(--gray-300);
-
-	--fav-button-background-hover: var(--gray-200);
-
-	padding: 6.5px 4px 5.5px;
+	--favorite-button-color: var(
+		--favorite-button-color-override,
+		var(--gray-800)
+	);
+	--favorite-button-background: var(
+		--favorite-button-background-override,
+		var(--base-white)
+	);
+	--favorite-button-border: var(
+		--favorite-button-border-override,
+		1px solid var(--gray-300)
+	);
+	--favorite-button-background-hover: var(
+		--favorite-button-background-hover-override,
+		var(--gray-200)
+	);
+	--favorite-button-padding: var(
+		--favorite-button-padding-override,
+		6.5px 4px 5.5px
+	);
 }
 
 :where(.favorite-button.favorite) {
-	color: var(--fav-button-active-color);
+	color: var(--favorite-button-active-color);
 }
 
 @media (hover: hover) {
 	:where(.favorite-button:hover) {
-		background-color: var(--fav-button-background-hover);
+		background-color: var(--favorite-button-background-hover);
 	}
 }

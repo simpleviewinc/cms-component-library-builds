@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import FilterTagComponent, { type FilterTagProps } from './FilterTag';
 
 export default {
@@ -29,7 +29,7 @@ FilterTag.argTypes = {
 		description: 'Whether the filter tag is disabled.',
 		table: {
 			type: { summary: 'boolean' },
-			defaultValue: { summary: false },
+			defaultValue: { summary: 'false' },
 		},
 	},
 	'aria-label': {

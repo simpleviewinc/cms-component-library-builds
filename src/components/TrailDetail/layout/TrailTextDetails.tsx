@@ -1,12 +1,11 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import {
 	faChevronRight,
 	faGlobe,
 	faLocationDot,
 } from '@fortawesome/pro-regular-svg-icons';
-import type { TrailData } from '../TrailDetail';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef, TermType } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
 import Icon from '../../Icon';
@@ -16,55 +15,96 @@ import DifficultySticker, {
 	DifficultyLevel,
 } from '../../DifficultySticker';
 import DateComponent from '../../Date';
+import type { LinkAsset } from '../../Link';
 import styles from '../TrailDetail.module.css';
 
 export type TrailTextDetailsProps = {
 	/**
-	 * Sets the region to show in the text below the title;
+	 * Sets the title.
+	 */
+	title: string;
+	/**
+	 * Sets the difficulty sticker.
+	 */
+	difficulty?: DifficultyStickerProps['level'];
+	/**
+	 * Sets the category to show below the title.
+	 */
+	category?: TermType;
+	/**
+	 * Sets the duration in hours.
+	 */
+	duration?: string;
+	/**
+	 * Sets the distance (default measure is miles).
+	 */
+	distance?: string;
+	/**
+	 * Sets the ascent (default measure is feet).
+	 */
+	ascent?: string;
+	/**
+	 * Start date for the 'best time of year to visit'.
+	 */
+	startDate?: string;
+	/**
+	 * End date for the 'best time of year to visit'.
+	 */
+	endDate?: string;
+	/**
+	 * Address for the trail.
+	 */
+	address?: string;
+	/**
+	 * Link object for trail's 'Visit website' button.
+	 */
+	link?: LinkAsset;
+	/**
+	 * Sets the region to show below the title.
 	 */
 	region?: string;
 	/**
-	 * Sets the measurement type of the distance;
+	 * Sets the measurement type of the distance (default measure is miles).
 	 */
 	distanceMeasure?: string;
 	/**
-	 * Sets the measurement type of the ascent;
+	 * Sets the measurement type of the ascent (default measure is feet).
 	 */
 	ascentMeasure?: string;
 	/**
-	 * Sets the format of the dates for best time of year;
+	 * Sets the format of the dates for best time of year.
 	 */
 	dateFormat?: string;
-} & SVComponent &
-	TrailData &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
-const TrailTextDetails = forwardRef<
-	HTMLDivElement,
-	TrailTextDetailsProps
->(function TrailTextDetails(
-	{
-		data,
-		region,
-		distanceMeasure,
-		ascentMeasure,
-		dateFormat,
-		className = '',
-		...otherProps
-	},
+const TrailTextDetails = ({
+	difficulty,
+	title,
+	category,
+	duration,
+	distance,
+	ascent,
+	startDate,
+	endDate,
+	address,
+	link,
+	region,
+	distanceMeasure,
+	ascentMeasure,
+	dateFormat,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: TrailTextDetailsProps) => {
 	const classes = getClasses({
 		classes: ['trail-text-details', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
-	const difficulty =
-		data.difficulty &&
-		(Object.keys(DifficultyLevel).includes(
-			data.difficulty.toLowerCase(),
-		)
-			? (data.difficulty.toLowerCase() as DifficultyStickerProps['level'])
+	const sanitizedDifficulty =
+		difficulty &&
+		(Object.keys(DifficultyLevel).includes(difficulty.toLowerCase())
+			? (difficulty.toLowerCase() as DifficultyStickerProps['level'])
 			: null);
 
 	return (
@@ -75,17 +115,19 @@ const TrailTextDetails = forwardRef<
 				{...otherProps}
 			>
 				<div className={styles['content-header']}>
-					{!!difficulty && (
-						<DifficultySticker level={difficulty} />
+					{!!sanitizedDifficulty && (
+						<DifficultySticker
+							level={sanitizedDifficulty}
+						/>
 					)}
-					{data.title && (
+					{title && (
 						<Text
 							className={styles.title}
 							variant='displayXs'
 							weight='bold'
 							as='h1'
 						>
-							{data.title}
+							{title}
 						</Text>
 					)}
 					{region && (
@@ -97,19 +139,19 @@ const TrailTextDetails = forwardRef<
 							{region}
 						</Text>
 					)}
-					{data.category && (
+					{category && (
 						<Text
 							className={styles.cat}
 							variant='textSm'
 							weight='medium'
 						>
-							{data.category.tag}
+							{category.title}
 						</Text>
 					)}
 				</div>
 				<div className={styles.info}>
 					<div className={styles['info-unit']}>
-						{data.distance && (
+						{distance && (
 							<Text
 								as='div'
 								className={styles['info-text']}
@@ -119,10 +161,10 @@ const TrailTextDetails = forwardRef<
 								<span className={styles['info-title']}>
 									Distance:{' '}
 								</span>
-								{`${data.distance} ${distanceMeasure}`}
+								{`${distance} ${distanceMeasure}`}
 							</Text>
 						)}
-						{data.duration && (
+						{duration && (
 							<Text
 								as='div'
 								className={styles['info-text']}
@@ -132,14 +174,12 @@ const TrailTextDetails = forwardRef<
 								<span className={styles['info-title']}>
 									Duration:{' '}
 								</span>
-								{`${data.duration} ${
-									data.duration === '1'
-										? 'hour'
-										: 'hours'
+								{`${duration} ${
+									duration === '1' ? 'hour' : 'hours'
 								}`}
 							</Text>
 						)}
-						{data.ascent && (
+						{ascent && (
 							<Text
 								as='div'
 								className={styles['info-text']}
@@ -149,12 +189,12 @@ const TrailTextDetails = forwardRef<
 								<span className={styles['info-title']}>
 									Ascent:{' '}
 								</span>
-								{`${data.ascent} ${ascentMeasure}`}
+								{`${ascent} ${ascentMeasure}`}
 							</Text>
 						)}
 					</div>
 					<div className={styles['info-about']}>
-						{(data.start_date || data.end_date) && (
+						{(startDate || endDate) && (
 							<Text
 								as='div'
 								className={styles['info-text']}
@@ -164,26 +204,22 @@ const TrailTextDetails = forwardRef<
 								<span className={styles['info-title']}>
 									Best time of year to visit:{' '}
 								</span>
-								{data.start_date && (
+								{startDate && (
 									<DateComponent
 										format={dateFormat}
-										date={data.start_date}
+										date={startDate}
 									/>
 								)}
-								{`${
-									data.start_date &&
-									data.end_date &&
-									' - '
-								}`}
-								{data.end_date && (
+								{`${startDate && endDate && ' - '}`}
+								{endDate && (
 									<DateComponent
 										format={dateFormat}
-										date={data.end_date}
+										date={endDate}
 									/>
 								)}
 							</Text>
 						)}
-						{data.address && (
+						{address && (
 							<Text
 								as='div'
 								className={styles['info-address']}
@@ -196,17 +232,17 @@ const TrailTextDetails = forwardRef<
 								/>
 								<a
 									className={styles['contact-link']}
-									href={`//maps.google.com/maps/?daddr=${data.address}`}
+									href={`//maps.google.com/maps/?daddr=${address}`}
 								>
-									{data.address}
+									{address}
 								</a>
 							</Text>
 						)}
-						{data.link?.url && (
+						{link?.url && (
 							<Link
 								className={styles.url}
 								to={{
-									url: data.link.url,
+									url: link.url,
 								}}
 								variant='link'
 							>
@@ -226,6 +262,6 @@ const TrailTextDetails = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default TrailTextDetails;

@@ -1,10 +1,17 @@
 :where(.leo-slide-lodging) {
-	--content-padding-inline-override: 0;
 	--content-padding-block-override: var(--space-5) 12px;
+	--title-font-size-variant-override: var(--font-size-text-lg);
+	--title-font-weight-variant-override: var(--font-weight-semibold);
+	--title-line-height-variant-override: var(
+		--font-lineheight-text-lg
+	);
+	--title-letter-spacing-variant-override: var(
+		--font-letterspacing-text-lg
+	);
 }
 
 :where(.leo-slide-lodging .amenities) {
-	display: none;
+	display: var(--leo-bullets-display);
 }
 
 :where(.leo-slide-lodging h1),
@@ -13,10 +20,10 @@
 :where(.leo-slide-lodging h4),
 :where(.leo-slide-lodging h5),
 :where(.leo-slide-lodging h6) {
-	font-size: var(--font-size-text-lg);
-	font-weight: var(--font-weight-semibold);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
+	font-size: var(--title-font-size);
+	font-weight: var(--title-font-weight);
+	line-height: var(--title-line-height);
+	letter-spacing: var(--title-letter-spacing);
 }
 
 :where(.leo-slide-lodging .booking-content) {
@@ -88,7 +95,7 @@
 	}
 
 	:where(.leo-slide-lodging .amenities) {
-		display: flex;
+		display: var(--leo-bullets-display);
 		gap: var(--space-3);
 		height: fit-content;
 		max-height: 52px; /* height minus container's gap*/
@@ -133,9 +140,8 @@
 		display: inline-flex;
 	}
 
-	:where(
-			.leo-slide-lodging:not(:global(.sm)) .booking-rates-wrapper
-		) {
+	:where(.leo-slide-lodging:not(:global(.sm))
+			.booking-rates-wrapper) {
 		flex-direction: column;
 		justify-content: center;
 		align-items: stretch;

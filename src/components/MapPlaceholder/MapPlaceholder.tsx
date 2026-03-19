@@ -1,7 +1,7 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faLocationDot } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Button, { ButtonProps } from '../Button';
 import Image, { ImageProps } from '../Image';
@@ -20,7 +20,7 @@ export type MapPlaceholderProps = {
 	 * Tuple to set the image aspect ratio, `[width, height]`
 	 */
 	aspectRatio?: [number, number];
-} & SVComponentWithChildren &
+} & SVComponentWithChildrenAndRef<'button'> &
 	ButtonProps;
 
 /**
@@ -31,25 +31,20 @@ export type MapPlaceholderProps = {
  *
  * A static image is used as a placeholder until the map is loaded.
  */
-const MapPlaceholder = forwardRef<
-	HTMLButtonElement,
-	MapPlaceholderProps
->(function MapPlaceholder(
-	{
-		buttonText = 'View Map',
-		variant = 'primary',
-		size = 'xlarge',
-		startIcon = {
-			def: faLocationDot,
-		},
-		placeholderImage,
-		aspectRatio = [626, 980],
-		children,
-		className = '',
-		...args
+const MapPlaceholder = ({
+	buttonText = 'View Map',
+	variant = 'primary',
+	size = 'xlarge',
+	startIcon = {
+		def: faLocationDot,
 	},
+	placeholderImage,
+	aspectRatio = [626, 980],
+	children,
+	className = '',
 	ref,
-) {
+	...args
+}: MapPlaceholderProps) => {
 	const [isOpen, setIsOpen] = React.useState(false);
 
 	const classes = getClasses({
@@ -102,6 +97,6 @@ const MapPlaceholder = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default MapPlaceholder;

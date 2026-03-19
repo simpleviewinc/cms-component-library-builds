@@ -18,9 +18,9 @@ export const mediaGalleryAlbumCollectionTestData: MediaGalleryAlbumCollectionTyp
 					'clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba',
 				title: 'Monument Valley',
 				resource_raw: {
-					url: 'http://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba.jpg',
+					url: 'http://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 					secure_url:
-						'https://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba.jpg',
+						'https://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 					width: 5295,
 					height: 3530,
 				},
@@ -209,9 +209,9 @@ export const mediaGalleryAlbumItemCollectionTestData: MediaGalleryAlbumItemColle
 					'clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba',
 				title: 'Monument Valley',
 				resource_raw: {
-					url: 'http://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba.jpg',
+					url: 'http://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 					secure_url:
-						'https://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/base/cayetano_gil_rguHxZmOF5U_unsplash_e01958f0-52f1-4ff0-91b0-5a1d104d23ba.jpg',
+						'https://res.cloudinary.com/simpleview/image/upload/v1628620331/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 					width: 5295,
 					height: 3530,
 				},

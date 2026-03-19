@@ -1,6 +1,6 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import SearchFilterBar, {
 	SearchFilterBarProps,
@@ -11,8 +11,8 @@ import SearchResultSlide, {
 import PaginatedSlides, {
 	PaginatedSlidesProps,
 } from '../PaginatedSlides';
-import styles from './PageSearchDetail.module.css';
 import { Text } from '../Text';
+import styles from './PageSearchDetail.module.css';
 
 export type PageSearchDetailProps = {
 	/**
@@ -31,8 +31,7 @@ export type PageSearchDetailProps = {
 	 * Search Results
 	 */
 	slides?: Omit<SearchResultSlideProps, 'fullwidth'>[];
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * Displays a list of search results with optional filter bar and pagination
@@ -43,20 +42,15 @@ export type PageSearchDetailProps = {
  * - `--search-detail-padding-inline-override`: Sets the inline padding of the slides div
  * - `--search-detail-max-width-override`: Sets the max width of the slides div
  */
-const PageSearchDetail = forwardRef<
-	HTMLDivElement,
-	PageSearchDetailProps
->(function PageSearchDetail(
-	{
-		title = 'Search Results',
-		filterBarProps,
-		paginationProps,
-		slides,
-		className = '',
-		...otherProps
-	},
+const PageSearchDetail = ({
+	title = 'Search Results',
+	filterBarProps,
+	paginationProps,
+	slides,
+	className = '',
 	ref,
-) {
+	...otherProps
+}: PageSearchDetailProps) => {
 	const classes = getClasses({
 		classes: ['page-search-detail', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -87,11 +81,9 @@ const PageSearchDetail = forwardRef<
 				{!!slides && (
 					<div className={`slides ${styles.slides}`}>
 						<PaginatedSlides {...paginationProps}>
-							{slides.map((slide) => (
+							{slides.map((slide, index) => (
 								<SearchResultSlide
-									key={
-										slide?.link?.url || slide?.title
-									}
+									key={slide.id || index}
 									{...slide}
 									fullwidth
 								/>
@@ -102,6 +94,6 @@ const PageSearchDetail = forwardRef<
 			</div>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default PageSearchDetail;

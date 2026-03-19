@@ -10,7 +10,7 @@ export type ExpanderReturn<T> = {
 
 export default function useExpander<T extends HTMLElement>(
 	defaultOpen = false,
-): ExpanderReturn<T> {
+): ExpanderReturn<T | null> {
 	const [open, setOpen] = useState<boolean>(defaultOpen);
 	const [loaded, setLoaded] = useState<boolean>(defaultOpen);
 	const [height, setHeight] = useState<number | undefined>(0);

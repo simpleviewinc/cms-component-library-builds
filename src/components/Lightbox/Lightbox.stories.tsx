@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import Lightbox from './Lightbox';
 import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import { Text } from '../Text';
 import { mediaGallery } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
+import { getAssetUrl } from '../../utils/utils';
 
 const Demo = ({ children }: SVComponentWithChildren) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
@@ -30,7 +31,9 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 					<Image
 						id={mediaGallery.asset._id}
 						defaultSource={{
-							imageUrl: mediaGallery.asset.thumbnail,
+							url: getAssetUrl({
+								asset: mediaGallery.asset,
+							}),
 						}}
 					/>
 				</LightboxButton>
@@ -58,7 +61,9 @@ WithSingleImage.args = {
 			<Image
 				id={mediaGallery.asset._id}
 				defaultSource={{
-					imageUrl: mediaGallery.asset.thumbnail,
+					url: getAssetUrl({
+						asset: mediaGallery.asset,
+					}),
 				}}
 				altText={mediaGallery.asset.altText}
 			/>

@@ -1,15 +1,11 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
-import {
-	faChevronRight,
-	faDinosaur,
-} from '@fortawesome/pro-solid-svg-icons';
+import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
 import Accordion, { AccordionProps } from './Accordion';
 import AccordionTab from './Tab/AccordionTab';
 import { Text } from '../Text';
 import Button from '../Button';
 import Map, { MapProviders } from '../Map';
-import { listingsCategoryMapping } from '../../utils/test-data/LEO/ListingTestData';
 
 const content = (
 	<Text>
@@ -50,7 +46,6 @@ const mapContent = (
 		<Map
 			provider={MapProviders.google}
 			pois={[]}
-			listingsCategoryMap={listingsCategoryMapping}
 		/>
 	</div>
 );
@@ -102,7 +97,7 @@ Default.args = {
 		},
 	},
 	headingLinkEndIcon: {
-		def: faDinosaur,
+		def: faChevronRight,
 		iconSize: 'sm',
 	},
 	heading: 3,

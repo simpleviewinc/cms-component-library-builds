@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import { Text } from '../../Text';
@@ -6,63 +6,79 @@ import CardLayoutTemplate, {
 	CardLayoutTemplateProps,
 } from './CardLayoutTemplate';
 import Icon from '../../Icon';
+import Sticker from '../../Sticker';
 import styles from '../Card.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const TourCard = forwardRef<HTMLElement, CardLayoutTemplateProps>(
-	function TourCard(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['card-tour', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const hasDetailList = !!data.region || !!data.time_range;
+export interface TourCardProps
+	extends CardLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'region' | 'category' | 'rating' | 'duration'
+		> {}
 
-		return (
-			<CardLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType={data.subcats?.length ? 'sticker' : 'none'}
-				stickerTitle={
-					data.subcats?.length
-						? data.subcats[0].title
-						: undefined
-				}
-				{...otherProps}
-				className={classes}
-			>
-				{hasDetailList && (
-					<>
-						{!!data.region && (
-							<Text
-								className={styles.region}
-								variant='textXs'
-								weight='medium'
-							>
-								{data.region.title}
-							</Text>
-						)}
-						{!!data.time_range && (
-							<Text
-								className={styles['time-range']}
-								variant='textXs'
-								weight='medium'
-								as='div'
-							>
-								<Icon
-									def={faClock}
-									iconSize='sm'
-								/>
-								<span>{data.time_range}</span>
-							</Text>
-						)}
-					</>
-				)}
-			</CardLayoutTemplate>
-		);
-	},
-);
+const TourCard = ({
+	region,
+	category,
+	duration,
+	favoritesKey = 'listing',
+	heading = 2,
+	className = '',
+	ref,
+	...otherProps
+}: TourCardProps) => {
+	const classes = getClasses({
+		classes: ['card-tour', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	const hasDetailList = !!region || !!duration;
 
+	return (
+		<CardLayoutTemplate
+			ref={ref}
+			heading={heading}
+			sticker={
+				category?.title && (
+					<Sticker
+						className={styles['card-tag']}
+						colorVariant='brand'
+						size='medium'
+						title={category.title}
+					/>
+				)
+			}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{hasDetailList && (
+				<>
+					{!!region && (
+						<Text
+							className={styles.region}
+							variant='textXs'
+							weight='medium'
+						>
+							{region.title}
+						</Text>
+					)}
+					{!!duration && (
+						<Text
+							className={styles['time-range']}
+							variant='textXs'
+							weight='medium'
+							as='div'
+						>
+							<Icon
+								def={faClock}
+								iconSize='sm'
+							/>
+							<span>{duration}</span>
+						</Text>
+					)}
+				</>
+			)}
+		</CardLayoutTemplate>
+	);
+};
 export default TourCard;

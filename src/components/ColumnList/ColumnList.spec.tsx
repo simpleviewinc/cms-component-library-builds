@@ -4,7 +4,7 @@ import { act, render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ColumnList from './ColumnList';
 import * as testData from '../../utils/test-data';
-import type { ColumnListComponentType } from './types';
+import type { ColumnListComponentKey } from './types';
 
 expect.extend(toHaveNoViolations);
 
@@ -39,10 +39,9 @@ describe('Column List', () => {
 						testData.slide,
 						{
 							hasTripBuilder: true,
-							...testData.accommodation,
+							...testData.lodging,
 						},
 					]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					columnListTitle='Column List Title'
 					columnListButtonName='Column List Title'
@@ -69,7 +68,7 @@ describe('Column List', () => {
 	});
 
 	it('should render each componentType', async () => {
-		const componentTypes: ColumnListComponentType[] = [
+		const componentTypes: ColumnListComponentKey[] = [
 			'card',
 			'cover',
 			'tidbit',
@@ -79,9 +78,7 @@ describe('Column List', () => {
 			'imageTidbit',
 		];
 		componentTypes.forEach(async (componentType) => {
-			const testDataID = `test-column-lists-${
-				componentType as string
-			}`;
+			const testDataID = `test-column-lists-${componentType}`;
 			// eslint-disable-next-line testing-library/no-unnecessary-act
 			await act(async () => {
 				render(
@@ -90,15 +87,10 @@ describe('Column List', () => {
 							testData.slide,
 							{
 								hasTripBuilder: true,
-								...testData.accommodation,
+								...testData.lodging,
 							},
 						]}
-						listingsCategoryMap={
-							testData.listingsCategoryMap
-						}
-						componentType={
-							componentType as ColumnListComponentType
-						}
+						componentType={componentType}
 						columnListTitle='Column List Title'
 						columnListLink={{
 							to: {
@@ -126,10 +118,9 @@ describe('Column List', () => {
 					testData.slide,
 					{
 						hasTripBuilder: true,
-						...testData.accommodation,
+						...testData.lodging,
 					},
 				]}
-				listingsCategoryMap={testData.listingsCategoryMap}
 				componentType='card'
 				columnListTitle={title}
 				columnListLink={{
@@ -160,10 +151,9 @@ describe('Column List', () => {
 						testData.slide,
 						{
 							hasTripBuilder: true,
-							...testData.accommodation,
+							...testData.lodging,
 						},
 					]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					columnListTitle='Column List Title'
 					columnListLink={{
@@ -192,7 +182,6 @@ describe('Column List', () => {
 			const { container } = render(
 				<ColumnList
 					dataArray={[testData.slide]}
-					listingsCategoryMap={testData.listingsCategoryMap}
 					componentType='card'
 					title='Column List Title'
 					columnListTitle='Column List Title'

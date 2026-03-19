@@ -1,11 +1,6 @@
-import React, {
-	Children,
-	cloneElement,
-	forwardRef,
-	isValidElement,
-} from 'react';
+import React, { Children, cloneElement, isValidElement } from 'react';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponentWithChildren } from '../../types/shared';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Pagination, { PaginationProps } from '../Pagination/Pagination';
 import styles from './PaginatedSlides.module.css';
@@ -27,9 +22,8 @@ export type PaginatedSlidesProps = {
 	 * Sets the `aria-label` attribute on the `PaginatedSlides` component
 	 */
 	'aria-label'?: string;
-} & SVComponentWithChildren &
-	Omit<PaginationProps, 'aria-label' | 'handleClick'> &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithChildrenAndRef<'section'> &
+	Omit<PaginationProps, 'aria-label' | 'handleClick'>;
 
 /**
  * The `PaginatedSlides` component renders children and pagination controls.
@@ -41,22 +35,17 @@ export type PaginatedSlidesProps = {
  * - `--paginated-slides-max-slide-width`: max width of the slides
  * - `--paginated-slides-max-pagination-width`: max width of the pagination controls
  */
-const PaginatedSlides = forwardRef<
-	HTMLDivElement,
-	PaginatedSlidesProps
->(function PaginatedSlides(
-	{
-		className = '',
-		children,
-		currentPage = 1,
-		totalPages = 1,
-		onPageChange,
-		paginationAriaLabel,
-		alwaysShowPagination = false,
-		...otherProps
-	},
+const PaginatedSlides = ({
+	className = '',
+	children,
+	currentPage = 1,
+	totalPages = 1,
+	onPageChange,
+	paginationAriaLabel,
+	alwaysShowPagination = false,
 	ref,
-) {
+	...otherProps
+}: PaginatedSlidesProps) => {
 	const classes = getClasses({
 		classes: ['paginated-slides', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -76,17 +65,18 @@ const PaginatedSlides = forwardRef<
 			>
 				<div className={`${styles['slides-cont']} slides-cont`}>
 					{Children.map(children, (child) => {
-						if (isValidElement(child)) {
-							return cloneElement(
-								child as React.ReactElement,
-								{
-									className: `${
-										child.props.className
-											? `${child.props.className} `
-											: ''
-									}${styles.slide} slide`,
-								},
-							);
+						if (
+							isValidElement<{ className?: string }>(
+								child,
+							)
+						) {
+							return cloneElement(child, {
+								className: `${
+									child.props.className
+										? `${child.props.className} `
+										: ''
+								}${styles.slide} slide`,
+							});
 						}
 						return null;
 					})}
@@ -106,6 +96,6 @@ const PaginatedSlides = forwardRef<
 			</section>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default PaginatedSlides;

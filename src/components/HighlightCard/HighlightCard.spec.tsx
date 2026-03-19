@@ -4,8 +4,15 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import HighlightCard from './HighlightCard';
 import lodgingCollectionTestData from '../../utils/test-data/collections/LodgingCollectionTestData';
+import { mapSlideData } from './HighlightCard.stories';
 
 expect.extend(toHaveNoViolations);
+const dataArr = [
+	mapSlideData(lodgingCollectionTestData[0]),
+	mapSlideData(lodgingCollectionTestData[1]),
+	mapSlideData(lodgingCollectionTestData[2]),
+	mapSlideData(lodgingCollectionTestData[3]),
+];
 
 describe('HighlightCard', () => {
 	it('should render the collection header', () => {
@@ -19,11 +26,7 @@ describe('HighlightCard', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				dataArray={lodgingCollectionTestData
-					.slice(0, 4)
-					.map((item) => ({
-						data: item,
-					}))}
+				dataArray={dataArr}
 			/>,
 		);
 
@@ -39,15 +42,7 @@ describe('HighlightCard', () => {
 	});
 
 	it('should not render less than 2 slides', () => {
-		render(
-			<HighlightCard
-				dataArray={lodgingCollectionTestData
-					.slice(0, 1)
-					.map((item) => ({
-						data: item,
-					}))}
-			/>,
-		);
+		render(<HighlightCard dataArray={dataArr} />);
 
 		expect(
 			screen.queryByTestId('highlight-card'),
@@ -58,9 +53,10 @@ describe('HighlightCard', () => {
 		render(
 			<HighlightCard
 				slideHeading={6}
-				dataArray={lodgingCollectionTestData.map((item) => ({
-					data: item,
-				}))}
+				dataArray={[
+					...dataArr,
+					{ ...mapSlideData(lodgingCollectionTestData[4]) },
+				]}
 			/>,
 		);
 
@@ -78,11 +74,7 @@ describe('HighlightCard', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				dataArray={lodgingCollectionTestData
-					.slice(0, 4)
-					.map((item) => ({
-						data: item,
-					}))}
+				dataArray={dataArr}
 			/>,
 		);
 		const results = await axe(container);

@@ -3,11 +3,77 @@
 /*=============================*/
 
 :where(.billboard) {
+	/* Child component overrides */
 	--slide-media-overflow-override: hidden;
 	--slide-media-bg-override: linear-gradient(
 		180deg,
 		rgba(0, 0, 0, 0) 50%,
 		rgba(0, 0, 0, 0.55) 100%
+	);
+
+	/* Layout variables */
+	--billboard-padding-block: var(
+		--billboard-padding-block-override,
+		16px
+	);
+	--billboard-padding-inline: var(
+		--billboard-padding-inline-override,
+		24px
+	);
+	--billboard-aspect-ratio: var(
+		--billboard-aspect-ratio-override,
+		39 / 35
+	);
+	--billboard-line-clamp-max-line: var(
+		--billboard-line-clamp-max-line-override,
+		2
+	);
+	--billboard-details-gap: var(
+		--billboard-details-gap-override,
+		12px
+	);
+	--billboard-content-max-width: var(
+		--billboard-content-max-width-override,
+		700px
+	);
+
+	/* Title graphic */
+	--billboard-title-graphic-max-width: var(
+		--billboard-title-graphic-max-width-override,
+		178px
+	);
+	--billboard-title-graphic-margin-bottom: var(
+		--billboard-title-graphic-margin-bottom-override,
+		var(--space-10)
+	);
+
+	/* CarouselBillboard variant variables */
+	--billboard-arrow-buttons-inset-inline: var(
+		--billboard-arrow-buttons-inset-inline-override,
+		14px
+	);
+	--billboard-arrow-buttons-inset-block-start: var(
+		--billboard-arrow-buttons-inset-block-start-override,
+		50%
+	);
+	--billboard-arrow-buttons-display: var(
+		--billboard-arrow-buttons-display-override,
+		none
+	);
+	--billboard-dots-inset-inline: var(
+		--billboard-dots-inset-inline-override,
+		12px
+	);
+	--billboard-dots-inset-block-end: var(
+		--billboard-dots-inset-block-end-override,
+		12px
+	);
+
+	/* Legacy variable support */
+	--padding-block: var(--billboard-padding-block);
+	--padding-inline: var(--billboard-padding-inline);
+	--line-clamp-max-line-override: var(
+		--billboard-line-clamp-max-line
 	);
 
 	position: relative;
@@ -18,11 +84,6 @@
 }
 
 :where(.billboard .billboard-inner) {
-	--padding-block: 16px;
-	--padding-inline: 24px;
-	--billboard-aspect-ratio: 39 / 35;
-	--line-clamp-max-line-override: 2;
-
 	inline-size: 100%;
 	block-size: 100%;
 }
@@ -62,7 +123,8 @@
 
 :where(.billboard :global(.photo-credit)) {
 	position: absolute;
-	inset: auto var(--padding-inline) var(--padding-block) auto;
+	inset: auto var(--billboard-padding-inline)
+		var(--billboard-padding-block) auto;
 	z-index: 12;
 	pointer-events: none;
 }
@@ -76,23 +138,19 @@
 	align-items: end;
 	align-content: end;
 	justify-items: start;
-	gap: 12px;
+	gap: var(--billboard-details-gap);
 	inline-size: 100%;
-	padding-inline: var(--padding-inline);
-	padding-block: var(--padding-block);
+	padding-inline: var(--billboard-padding-inline);
+	padding-block: var(--billboard-padding-block);
 }
 
 :where(.billboard .billboard-content) {
 	width: 100%;
-	max-width: 700px;
+	max-width: var(--billboard-content-max-width);
 }
 
 :where(.billboard)
-	:where(
-		.billboard-subtitle,
-		.billboard-title,
-		.billboard-description
-	) {
+	:where(.billboard-subtitle, .billboard-title, .billboard-description) {
 	color: inherit;
 }
 
@@ -106,25 +164,24 @@
 
 :where(.billboard .billboard-description-clamp) {
 	display: none;
-	line-clamp: var(--line-clamp-max-line-override);
-	-webkit-line-clamp: var(--line-clamp-max-line-override);
+	line-clamp: var(--billboard-line-clamp-max-line);
+	-webkit-line-clamp: var(--billboard-line-clamp-max-line);
 }
 
 /*==================================*/
 /*=====----- SLIM VARIANT -----=====*/
 /*==================================*/
 
-:where(
-		.billboard.billboard-slim,
-		.billboard.billboard-slim .billboard-img-cont,
-		.billboard.billboard-slim .billboard-img-cont img
-	) {
-	min-height: 130px;
-	max-height: 130px;
+:where(.billboard.billboard-slim) {
+	--billboard-aspect-ratio: 39 / 13;
 }
 
-:where(.billboard.billboard-slim .billboard-inner) {
-	--billboard-aspect-ratio: 39 / 13;
+:where(.billboard.billboard-slim, .billboard.billboard-slim
+		.billboard-img-cont, .billboard.billboard-slim
+		.billboard-img-cont
+		img) {
+	min-height: 130px;
+	max-height: 130px;
 }
 
 :where(.billboard.billboard-slim :global(.photo-credit)) {
@@ -136,14 +193,12 @@
 /*===================================*/
 
 :where(.billboard.billboard-video) {
+	--billboard-padding-block: 24px 60px;
+	--billboard-aspect-ratio: unset;
+
 	width: 100%;
 	height: 100svh;
 	overflow: hidden;
-}
-
-:where(.billboard.billboard-video .billboard-inner) {
-	--padding-block: 24px 60px;
-	--billboard-aspect-ratio: unset;
 }
 
 :where(.billboard.billboard-video .billboard-slide) {
@@ -160,8 +215,8 @@
 
 :where(.billboard .title-graphic) {
 	width: 100%;
-	max-width: 178px;
-	margin: 0 auto var(--space-10);
+	max-width: var(--billboard-title-graphic-max-width);
+	margin: 0 auto var(--billboard-title-graphic-margin-bottom);
 	background: none;
 }
 
@@ -227,9 +282,9 @@
 	visibility: hidden;
 }
 
-:where(
-		.billboard.billboard-video .video-loaded .billboard-video-player
-	) {
+:where(.billboard.billboard-video
+		.video-loaded
+		.billboard-video-player) {
 	opacity: 1;
 	visibility: visible;
 }
@@ -238,8 +293,12 @@
 /*=====----- CAROUSEL VARIANT -----=====*/
 /*======================================*/
 
-:where(.billboard-carousel .billboard-inner) {
-	--padding-block: 48px;
+:where(.billboard-carousel) {
+	--billboard-padding-block: 48px;
+}
+
+:where(.billboard-carousel :global(.photo-credit)) {
+	inset: auto 24px 48px auto;
 }
 
 :where(.billboard-carousel .billboard-button) {
@@ -247,18 +306,16 @@
 	pointer-events: none;
 }
 
-:where(
-		.billboard-carousel
-			:global(.swiper-slide-active)
-			.billboard-button
-	) {
+:where(.billboard-carousel
+		:global(.swiper-slide-active)
+		.billboard-button) {
 	visibility: visible;
 	pointer-events: all;
 }
 
 :where(.billboard.billboard-slim .billboard-details) {
-	padding: var(--padding-inline) var(--padding-inline)
-		var(--padding-block);
+	padding: var(--billboard-padding-inline)
+		var(--billboard-padding-inline) var(--billboard-padding-block);
 }
 
 /*====================================*/
@@ -283,9 +340,16 @@
 /*===================================*/
 
 @container (min-width: 37.5em) {
-	:where(.billboard, .billboard.dtn) :where(.billboard-inner) {
-		--padding-block: 28px;
-		--padding-inline: 40px;
+	:where(.billboard) {
+		--billboard-padding-block: 28px;
+		--billboard-padding-inline: 40px;
+		--billboard-aspect-ratio: 834 / 414;
+		--billboard-details-gap: 16px;
+	}
+
+	:where(.billboard.dtn) {
+		--billboard-padding-block: 28px;
+		--billboard-padding-inline: 40px;
 		--billboard-aspect-ratio: 834 / 414;
 	}
 
@@ -296,10 +360,6 @@
 	:where(.billboard, .billboard.billboard-slim)
 		:where(:global(.photo-credit)) {
 		inset: auto 10px 10px auto;
-	}
-
-	:where(.billboard .billboard-details) {
-		gap: 16px;
 	}
 
 	:where(.billboard .billboard-title) {
@@ -314,10 +374,20 @@
 
 	/*----- slim variant -----*/
 
-	:where(.billboard.billboard-slim .billboard-inner) {
-		--padding-block: 20px;
+	:where(.billboard.billboard-slim) {
+		--billboard-padding-block: 20px;
 		--billboard-aspect-ratio: 834 / 193;
+	}
 
+	:where(.billboard.billboard-slim, .billboard.billboard-slim
+			.billboard-img-cont, .billboard.billboard-slim
+			.billboard-img-cont
+			img) {
+		min-height: unset;
+		max-height: unset;
+	}
+
+	:where(.billboard.billboard-slim .billboard-inner) {
 		max-height: unset;
 	}
 
@@ -327,10 +397,14 @@
 		letter-spacing: var(--font-letterspacing-display-md);
 	}
 
+	:where(.billboard.billboard-slim .billboard-details) {
+		padding-top: 0;
+	}
+
 	/*----- video variant -----*/
 
-	:where(.billboard.billboard-video .billboard-inner) {
-		--padding-block: 28px;
+	:where(.billboard.billboard-video) {
+		--billboard-padding-block: 28px;
 		--billboard-aspect-ratio: unset;
 	}
 
@@ -347,41 +421,32 @@
 
 	/*----- carousel variant -----*/
 
-	:where(.billboard-carousel .billboard-inner) {
-		--padding-inline: 60px;
+	:where(.billboard-carousel) {
+		--billboard-padding-inline: 60px;
 		--billboard-aspect-ratio: 834 / 413;
-	}
-
-	:where(
-			.billboard.billboard-slim,
-			.billboard.billboard-slim .billboard-img-cont,
-			.billboard.billboard-slim .billboard-img-cont img
-		) {
-		min-height: unset;
-		max-height: unset;
-	}
-
-	:where(.billboard.billboard-slim .billboard-details) {
-		padding-top: 0;
+		--billboard-arrow-buttons-display: flex;
 	}
 
 	/*----- mosaic variant -----*/
 
-	:where(.billboard-mosaic.grid-1 .billboard-inner) {
+	:where(.billboard-mosaic.grid-1) {
 		--billboard-aspect-ratio: 834 / 373;
 	}
 
-	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
-		--padding-block: 16px;
-		--padding-inline: 24px;
+	:where(.billboard-mosaic:not(.grid-1)) {
+		--billboard-padding-block: 16px;
+		--billboard-padding-inline: 24px;
 		--billboard-aspect-ratio: 415 / 373;
 	}
 
-	:where(.billboard-mosaic.grid-3 .billboard-inner) {
+	:where(.billboard-mosaic.grid-3) {
 		--billboard-aspect-ratio: 829 / 966;
 	}
 
-	:where(.billboard-mosaic.grid-3) :where(.slide-2, .slide-3),
+	:where(.billboard-mosaic.grid-3) :where(.slide-2, .slide-3) {
+		--billboard-aspect-ratio: 829 / 479;
+	}
+
 	:where(.billboard-mosaic.grid-4)
 		:where(.billboard-inner, .slide-2, .slide-3, .slide-4) {
 		--billboard-aspect-ratio: 829 / 479;
@@ -418,15 +483,28 @@
 }
 
 @container (min-width: 62.5em) {
-	:where(.billboard, .billboard.dtn, .billboard.carousel)
-		:where(.billboard-inner) {
+	:where(.billboard) {
 		--billboard-aspect-ratio: 1512 / 750;
-		--line-clamp-max-line-override: 3;
+		--billboard-line-clamp-max-line: 3;
+		--billboard-padding-block: 40px;
+		--billboard-padding-inline: 60px;
+		--billboard-arrow-buttons-inset-inline: 18px;
+		--carousel-arrows-small-button-width-override: 44px;
+		--carousel-arrows-small-button-height-override: 44px;
+		--billboard-dots-inset-inline: 28px;
+		--billboard-dots-inset-block-end: 28px;
 	}
 
-	:where(.billboard, .billboard.dtn) :where(.billboard-inner) {
-		--padding-block: 40px;
-		--padding-inline: 60px;
+	:where(.billboard.dtn) {
+		--billboard-aspect-ratio: 1512 / 750;
+		--billboard-line-clamp-max-line: 3;
+		--billboard-padding-block: 40px;
+		--billboard-padding-inline: 60px;
+	}
+
+	:where(.billboard.carousel) {
+		--billboard-aspect-ratio: 1512 / 750;
+		--billboard-line-clamp-max-line: 3;
 	}
 
 	:where(.billboard .billboard-subtitle) {
@@ -449,8 +527,8 @@
 
 	/*----- slim variant -----*/
 
-	:where(.billboard.billboard-slim .billboard-inner) {
-		--padding-block: 40px;
+	:where(.billboard.billboard-slim) {
+		--billboard-padding-block: 40px;
 		--billboard-aspect-ratio: 1512 / 350;
 	}
 
@@ -462,9 +540,9 @@
 
 	/*----- video variant -----*/
 
-	:where(.billboard.billboard-video .billboard-inner) {
-		--padding-block: var(--space-10);
-		--line-clamp-max-line-override: 2;
+	:where(.billboard.billboard-video) {
+		--billboard-padding-block: var(--space-10);
+		--billboard-line-clamp-max-line: 2;
 		--billboard-aspect-ratio: unset;
 	}
 
@@ -480,27 +558,32 @@
 
 	/*----- carousel variant -----*/
 
-	:where(.billboard-carousel .billboard-inner) {
-		--padding-block: 80px;
-		--padding-inline: 80px;
+	:where(.billboard-carousel) {
+		--billboard-padding-block: 80px;
+		--billboard-padding-inline: 80px;
+		--billboard-arrow-buttons-inset-inline: 18px;
+		--carousel-arrows-small-button-width-override: 44px;
+		--carousel-arrows-small-button-height-override: 44px;
+		--billboard-dots-inset-inline: 28px;
+		--billboard-dots-inset-block-end: 28px;
 	}
 
 	/*----- mosaic variant -----*/
 
-	:where(.billboard-mosaic.grid-1 .billboard-inner) {
+	:where(.billboard-mosaic.grid-1) {
 		--billboard-aspect-ratio: 252 / 125;
 	}
 
-	:where(.billboard-mosaic:not(.grid-1) .billboard-inner) {
-		--padding-block: 40px;
-		--padding-inline: 60px;
+	:where(.billboard-mosaic:not(.grid-1)) {
+		--billboard-padding-block: 40px;
+		--billboard-padding-inline: 60px;
 		--billboard-aspect-ratio: 754 / 750;
 	}
 
 	:where(.billboard-mosaic):where(.grid-3, .grid-4, .grid-5)
 		:where(.slide-2, .slide-3, .slide-4, .slide-5) {
-		--padding-block: 28px;
-		--padding-inline: 32px;
+		--billboard-padding-block: 28px;
+		--billboard-padding-inline: 32px;
 	}
 
 	:where(.billboard-mosaic.grid-3) :where(.slide-2, .slide-3) {

@@ -1,5 +1,16 @@
+:where(.leo-slide-restaurant) {
+	--title-font-size-variant-override: var(--font-size-text-lg);
+	--title-font-weight-variant-override: var(--font-weight-semibold);
+	--title-line-height-variant-override: var(
+		--font-lineheight-text-lg
+	);
+	--title-letter-spacing-variant-override: var(
+		--font-letterspacing-text-lg
+	);
+}
+
 :where(.leo-slide-restaurant .amenities) {
-	display: none;
+	display: var(--leo-bullets-display);
 }
 
 :where(.leo-slide-restaurant h1),
@@ -8,15 +19,15 @@
 :where(.leo-slide-restaurant h4),
 :where(.leo-slide-restaurant h5),
 :where(.leo-slide-restaurant h6) {
-	font-size: var(--font-size-text-lg);
-	font-weight: var(--font-weight-semibold);
-	line-height: var(--font-lineheight-text-lg);
-	letter-spacing: var(--font-letterspacing-text-lg);
+	font-size: var(--title-font-size);
+	font-weight: var(--title-font-weight);
+	line-height: var(--title-line-height);
+	letter-spacing: var(--title-letter-spacing);
 }
 
 @container (min-width: 37.5em) {
 	:where(.leo-slide-restaurant .amenities) {
-		display: flex;
+		display: var(--leo-bullets-display);
 		gap: var(--space-3);
 		height: 52px; /* height minus container's gap*/
 		align-items: end;

@@ -2,9 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import { listingsCategoryMapping } from '../../../utils/test-data/LEO/ListingTestData';
 import { lodgingDetailTestData } from '../../../utils/test-data/LEO/detail/ListingDetailTestData';
 import LodgingDetail from './LodgingDetail';
+import { createListingArgs } from '../LEODetail.stories';
 
 expect.extend(toHaveNoViolations);
 
@@ -12,8 +12,7 @@ describe('LEO Detail', () => {
 	it('should display a region and subcat', async () => {
 		render(
 			<LodgingDetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -34,8 +33,7 @@ describe('LEO Detail', () => {
 	it('should display contact info', async () => {
 		render(
 			<LodgingDetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -58,8 +56,7 @@ describe('LEO Detail', () => {
 	it('should display trip advisor', async () => {
 		render(
 			<LodgingDetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -76,8 +73,7 @@ describe('LEO Detail', () => {
 	it('should display accordion', async () => {
 		render(
 			<LodgingDetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 				data-testid='test-detail'
 			/>,
 		);
@@ -92,8 +88,7 @@ describe('LEO Detail', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<LodgingDetail
-				data={lodgingDetailTestData}
-				listingsCategoryMap={listingsCategoryMapping}
+				{...createListingArgs(lodgingDetailTestData)}
 			/>,
 		);
 		const results = await axe(container);

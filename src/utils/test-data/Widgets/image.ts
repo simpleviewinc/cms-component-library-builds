@@ -199,12 +199,12 @@ export const video = {
 const image1: WidgetImageType = {
 	_id: '6595d43cb59aa1307dc8dbfe',
 	original_public_id:
-		'clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441',
+		'clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe',
 	title: 'test',
 	resource_raw: {
-		url: 'http://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441.jpg',
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 		secure_url:
-			'https://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/base/vishnu_r_nair_m1WZS5ye404_unsplash_1ad96543-7502-47a3-87d7-47b274c61441.jpg',
+			'https://res.cloudinary.com/simpleview/image/upload/v1704318009/clients/starter/joseph_corl_F207w_zO_y4_unsplash_7475ecd7-9901-4a2f-8ac2-e88613178abe.jpg',
 		width: 6720,
 		height: 4480,
 	},
@@ -228,12 +228,12 @@ const image1: WidgetImageType = {
 const image2: WidgetImageType = {
 	_id: '64e0028ac7d00448392750a3',
 	original_public_id:
-		'clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399',
+		'clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d',
 	title: 'Shopping',
 	resource_raw: {
-		url: 'http://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399.jpg',
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 		secure_url:
-			'https://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/base/heidi_fin_2TLREZi7BUg_unsplash_76e6ee80-a751-4962-a394-55de8b2f3399.jpg',
+			'https://res.cloudinary.com/simpleview/image/upload/v1692402303/clients/starter/ganapathy_kumar_L75D18aVal8_unsplash_e64b0146-95f9-40fb-aa8c-abd550f1225d.jpg',
 		width: 5313,
 		height: 3446,
 	},
@@ -258,13 +258,13 @@ const image2: WidgetImageType = {
 const image3: WidgetImageType = {
 	_id: '65ea1c9a4920873f8528f8cb',
 	original_public_id:
-		'clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596',
+		'clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7',
 	title: 'Tucson AZ at Sunset',
 	created: '2024-03-07T19:59:22.719Z',
 	resource_raw: {
-		url: 'http://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596.jpg',
+		url: 'http://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 		secure_url:
-			'https://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/base/Image_20240307_120147_1__51216978-0d90-4236-81fd-d2119e916596.jpg',
+			'https://res.cloudinary.com/simpleview/image/upload/v1709841554/clients/columbia/138_3_10613_jpeg_03f8d16c-cabe-4bd5-93b6-42feb248bbf7.jpg',
 		width: 4032,
 		height: 3024,
 	},

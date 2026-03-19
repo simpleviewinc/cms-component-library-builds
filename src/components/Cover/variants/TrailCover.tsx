@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faPersonHiking } from '@fortawesome/pro-solid-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import CoverLayoutTemplate, {
@@ -7,54 +7,72 @@ import CoverLayoutTemplate, {
 import { Text } from '../../Text';
 import Icon from '../../Icon';
 import styles from '../Cover.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
+import DifficultySticker from '../../DifficultySticker';
 
-const TrailCover = forwardRef<HTMLElement, CoverLayoutTemplateProps>(
-	function TrailCover(
-		{ data, heading = 2, className = '', ...otherProps },
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['cover-trail', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
+export interface TrailCoverProps
+	extends CoverLayoutTemplateProps,
+		Pick<
+			SVSharedCollectionTypeBase,
+			'difficulty' | 'region' | 'distance'
+		> {}
 
-		return (
-			<CoverLayoutTemplate
-				ref={ref}
-				data={data}
-				heading={heading}
-				stickerType='difficulty'
-				stickerTitle={data.difficulty}
-				{...otherProps}
-				className={classes}
-			>
-				{!!data.region && (
-					<Text
-						variant='textXs'
-						weight='medium'
-					>
-						{data.region.title}
-					</Text>
-				)}
+const TrailCover = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'trail',
+	region,
+	distance,
+	difficulty,
+	ref,
+	...otherProps
+}: TrailCoverProps) => {
+	const classes = getClasses({
+		classes: ['cover-trail', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
 
-				{!!data.distance && (
-					<Text
-						as='div'
-						className={styles['icon-item']}
-						variant='textXs'
-						weight='medium'
-					>
-						<Icon
-							def={faPersonHiking}
-							iconSize='sm'
-							widthType='fixed'
-						/>
-						{data.distance}
-					</Text>
-				)}
-			</CoverLayoutTemplate>
-		);
-	},
-);
+	return (
+		<CoverLayoutTemplate
+			ref={ref}
+			heading={heading}
+			sticker={
+				difficulty && (
+					<DifficultySticker
+						className={styles['cover-tag']}
+						level={difficulty}
+					/>
+				)
+			}
+			favoritesKey={favoritesKey}
+			{...otherProps}
+			className={classes}
+		>
+			{region && (
+				<Text
+					variant='textXs'
+					weight='medium'
+				>
+					{region.title}
+				</Text>
+			)}
 
+			{distance && (
+				<Text
+					as='div'
+					className={styles['icon-item']}
+					variant='textXs'
+					weight='medium'
+				>
+					<Icon
+						def={faPersonHiking}
+						iconSize='sm'
+						widthType='fixed'
+					/>
+					{distance}
+				</Text>
+			)}
+		</CoverLayoutTemplate>
+	);
+};
 export default TrailCover;

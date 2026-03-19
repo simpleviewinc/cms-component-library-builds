@@ -9,32 +9,35 @@ import trailCollectionTestData from '../../utils/test-data/collections/TrailColl
 import blogCollectionTestData from '../../utils/test-data/collections/BlogCollectionTestData';
 import { mediaGalleryAlbumCollectionTestData } from '../../utils/test-data/collections/MediaGalleryCollectionTestData';
 import { LinkProps } from '../Link';
+import { transformCollectionsToBanner } from '../Banner/Banner.stories';
 
 expect.extend(toHaveNoViolations);
 
 const dataObj = [
 	{
-		data: lodgingCollectionTestData[0],
+		...transformCollectionsToBanner(lodgingCollectionTestData[0]),
 		buttonText: 'CTA Lodging Button',
 	},
 	{
-		data: eventCollectionTestData[0],
+		...transformCollectionsToBanner(eventCollectionTestData[0]),
 		buttonText: 'CTA Event Button',
 	},
 	{
-		data: trailCollectionTestData[0],
+		...transformCollectionsToBanner(trailCollectionTestData[0]),
 		buttonText: 'CTA Trail Button',
 	},
 	{
-		data: mediaGalleryAlbumCollectionTestData[0],
+		...transformCollectionsToBanner(
+			mediaGalleryAlbumCollectionTestData[0],
+		),
 		buttonText: 'CTA Media Button',
 	},
 	{
-		data: blogCollectionTestData[0],
+		...transformCollectionsToBanner(blogCollectionTestData[0]),
 		buttonText: 'CTA Blog Button',
 	},
 	{
-		data: lodgingCollectionTestData[0],
+		...transformCollectionsToBanner(lodgingCollectionTestData[0]),
 	},
 ];
 const titleString = 'Test Title';
@@ -51,8 +54,8 @@ describe('Alternating Banner', () => {
 			<AlternatingBanner
 				data={dataObj}
 				title={titleString}
-				link={linkObj}
-				heading={6}
+				headerLink={linkObj}
+				headerHeading={6}
 				data-testid='alt-banner'
 			/>,
 		);
@@ -78,8 +81,8 @@ describe('Alternating Banner', () => {
 			<AlternatingBanner
 				data={dataObj}
 				title={titleString}
-				link={linkObj}
-				buttonName={label}
+				headerLink={linkObj}
+				headerButtonText={label}
 				data-testid='alt-banner'
 			/>,
 		);
@@ -96,8 +99,8 @@ describe('Alternating Banner', () => {
 			<AlternatingBanner
 				data={dataObj}
 				title={titleString}
-				link={linkObj}
-				buttonName={label}
+				headerLink={linkObj}
+				headerButtonText={label}
 				data-testid='alt-banner'
 			/>,
 		);

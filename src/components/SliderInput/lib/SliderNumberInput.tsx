@@ -1,5 +1,5 @@
-import React, { forwardRef, memo } from 'react';
-import { SVComponent } from '../../../types/shared';
+import React, { memo } from 'react';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import styles from './SliderNumberInput.module.css';
 
@@ -34,8 +34,7 @@ export type SliderNumberInputProps = {
 	 * A string to be placed after the input field.
 	 */
 	suffix?: string;
-} & SVComponent &
-	React.InputHTMLAttributes<HTMLInputElement>;
+} & SVComponentWithRef<'input'>;
 
 /**
  * the text input component is a component that allows the user to enter text
@@ -47,24 +46,19 @@ export type SliderNumberInputProps = {
  *
  * All native `input` props passed in will be applied to the input element
  */
-const SliderNumberInput = forwardRef<
-	HTMLInputElement,
-	SliderNumberInputProps
->(function SliderNumberInput(
-	{
-		id,
-		variant = 'sm',
-		name,
-		label,
-		hint,
-		labelHidden,
-		className = '',
-		prefix,
-		suffix,
-		...args
-	},
+const SliderNumberInput = ({
+	id,
+	variant = 'sm',
+	name,
+	label,
+	hint,
+	labelHidden,
+	className = '',
+	prefix,
+	suffix,
 	ref,
-) {
+	...args
+}: SliderNumberInputProps) => {
 	const classes = getClasses({
 		classes: [
 			'slider-number-input',
@@ -112,6 +106,6 @@ const SliderNumberInput = forwardRef<
 			)}
 		</div>
 	);
-});
+};
 
 export default memo(SliderNumberInput);

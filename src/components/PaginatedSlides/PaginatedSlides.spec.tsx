@@ -7,9 +7,6 @@ import PaginatedSlides from './PaginatedSlides';
 
 expect.extend(toHaveNoViolations);
 
-// TODO: Delete `userEvent` if not needed
-// TODO: Delete all `TODO` comments in file.
-
 describe('PaginatedSlides', () => {
 	it('should render children and pagination', () => {
 		render(

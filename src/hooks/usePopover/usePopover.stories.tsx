@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import usePopover, { PopoverArgs } from './usePopover';
 import { SVComponentWithChildren } from '../../types/shared';
 
@@ -80,7 +80,7 @@ The hook returns an array of \`popover\`, \`trigger\`, \`PopoverStyles\`, and \`
 `;
 
 type HTMLButtonPopover = {
-	popovertarget?: string;
+	popoverTarget?: string;
 } & SVComponentWithChildren &
 	React.ButtonHTMLAttributes<HTMLButtonElement>;
 
@@ -118,7 +118,7 @@ export const Demo: StoryFn<PopoverArgs> = (args) => {
 						minWidth: '30px',
 						height: '30px',
 					}}
-					popovertarget={id}
+					popoverTarget={id}
 				>
 					X
 				</Button>
@@ -202,7 +202,6 @@ Demo.parameters = {
 
 export default {
 	title: 'Hooks/Use Popover',
-	component: Demo,
 	parameters: {
 		docs: {
 			description: {

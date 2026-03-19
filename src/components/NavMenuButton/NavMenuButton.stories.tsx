@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import NavMenuButton, { NavMenuButtonProps } from './NavMenuButton';
 import { useToggle } from '../../hooks';
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta } from '@storybook/react';
+import { Meta } from '@storybook/react-webpack5';
 import useLocalStorage from './useLocalStorage';
 
 const description = `
@@ -87,9 +87,7 @@ Demo.parameters = {
 	},
 };
 
-const meta: Meta = {
+export default {
 	title: 'Hooks/Use Local Storage',
 	component: Demo,
-};
-
-export default meta;
+} as Meta<typeof Demo>;

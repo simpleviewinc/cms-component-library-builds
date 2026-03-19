@@ -1,11 +1,11 @@
-import React, { forwardRef } from 'react';
+import React, { useMemo } from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailVariantType } from './types';
-import type { EventDetailType } from '../../../types/LEO/detail/EventDetailType';
-import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
-import buildAccordionTabs from '../layout/buildAccordionTabs';
+import LEODetailLayout, {
+	LEODetailLayoutProps,
+} from '../layout/LEODetailLayout/LEODetailLayout';
+import { accordionTabFactory } from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
 import Socials from '../layout/Socials';
 import UrlButton from '../layout/UrlButton';
@@ -14,152 +14,169 @@ import SidebarDetail from '../layout/SidebarDetail';
 import SidebarTextDetail from '../layout/SidebarTextDetail';
 import styles from './EventDetail.module.css';
 import detailStyles from '../LEODetail.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const EventDetail = forwardRef<HTMLDivElement, LEODetailVariantType>(
-	function EventDetail(
-		{
-			data,
-			sidebarChildren,
-			headerChildren,
-			accordionTabs,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'leo-detail-event',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+type EventDetailProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'venue'
+	| 'dateRange'
+	| 'address'
+	| 'phone'
+	| 'phoneTollFree'
+	| 'email'
+	| 'websiteUrl'
+	| 'description'
+	| 'longitude'
+	| 'latitude'
+	| 'presentedBy'
+	| 'recurrence'
+	| 'time'
+	| 'social'
+> & {
+	price?: string;
+} & LEODetailLayoutProps;
 
-		const eventData = data as EventDetailType;
-		const headerChildrenEls = (
-			<div className={styles['header-content-wrapper']}>
-				{eventData.venue && eventData.dateRange && (
-					<HeaderText
-						text={[
-							{
-								text: eventData.venue.title,
-								url: eventData.venue.url,
-							},
-							eventData.dateRange,
-						]}
+const EventDetail = ({
+	venue,
+	dateRange,
+	address,
+	phone,
+	phoneTollFree,
+	email,
+	websiteUrl,
+	description,
+	longitude,
+	latitude,
+	presentedBy,
+	recurrence,
+	time,
+	social,
+	price,
+	sidebarChildren,
+	headerChildren,
+	accordionTabs,
+	className = '',
+	...otherProps
+}: EventDetailProps) => {
+	const classes = getClasses({
+		classes: ['leo-detail-event', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+
+	const headerChildrenEls = (
+		<div className={styles['header-content-wrapper']}>
+			<HeaderText
+				text={[
+					venue && {
+						text: venue.title,
+						url: venue.url,
+					},
+					dateRange,
+				]}
+			/>
+			{websiteUrl && <UrlButton url={websiteUrl} />}
+		</div>
+	);
+
+	const sidebarChildrenEls = (
+		<div className={styles['sidebar-wrapper']}>
+			<div className={styles['event-detail-wrapper']}>
+				<div className={styles['event-text-detail-wrapper']}>
+					<SidebarTextDetail
+						header='Presented By: '
+						body={presentedBy}
+						bodyUrl={websiteUrl}
+						headerTextProps={{
+							variant: 'textSm',
+							weight: 'bold',
+						}}
+						bodyTextProps={{
+							variant: 'textSm',
+							weight: 'medium',
+						}}
 					/>
-				)}
-				{eventData.weburl && (
-					<UrlButton url={eventData.weburl} />
-				)}
-			</div>
-		);
-
-		const sidebarChildrenEls = (
-			<div className={styles['sidebar-wrapper']}>
-				<div className={styles['event-detail-wrapper']}>
-					<div
-						className={styles['event-text-detail-wrapper']}
-					>
-						<SidebarTextDetail
-							header='Presented By: '
-							body={eventData.presentedBy}
-							bodyUrl={eventData.weburl}
-							headerTextProps={{
-								variant: 'textSm',
-								weight: 'bold',
-							}}
-							bodyTextProps={{
-								variant: 'textSm',
-								weight: 'medium',
-							}}
-						/>
-						<SidebarTextDetail
-							header='Price: '
-							body={eventData.price}
-							headerTextProps={{
-								variant: 'textSm',
-								weight: 'bold',
-							}}
-							bodyTextProps={{
-								variant: 'textSm',
-								weight: 'medium',
-							}}
-						/>
-						<SidebarTextDetail
-							header='Recurrence: '
-							body={eventData.recurrence}
-							headerTextProps={{
-								variant: 'textSm',
-								weight: 'bold',
-							}}
-							bodyTextProps={{
-								variant: 'textSm',
-								weight: 'medium',
-							}}
-						/>
-					</div>
-					<div className={detailStyles['contact-wrapper']}>
-						{eventData.time && (
-							<SidebarDetail
-								icon={{
-									def: faClock,
-									className: `${styles.icon}`,
-									iconSize: 'md',
-								}}
-								textProps={{
-									variant: 'textSm',
-									weight: 'medium',
-								}}
-							>
-								{eventData.time}
-							</SidebarDetail>
-						)}
-						<SidebarListingContactDetails
-							listingData={eventData}
-						/>
-					</div>
+					<SidebarTextDetail
+						header='Price: '
+						body={price}
+						headerTextProps={{
+							variant: 'textSm',
+							weight: 'bold',
+						}}
+						bodyTextProps={{
+							variant: 'textSm',
+							weight: 'medium',
+						}}
+					/>
+					<SidebarTextDetail
+						header='Recurrence: '
+						body={recurrence}
+						headerTextProps={{
+							variant: 'textSm',
+							weight: 'bold',
+						}}
+						bodyTextProps={{
+							variant: 'textSm',
+							weight: 'medium',
+						}}
+					/>
 				</div>
-				{eventData.social && (
-					<Socials socials={eventData.social} />
-				)}
-				{eventData.weburl && (
-					<UrlButton
-						className='hide-on-mobile'
-						url={eventData.weburl}
-						variant='link'
-						useEndIcon
+				<div className={detailStyles['contact-wrapper']}>
+					{time && (
+						<SidebarDetail
+							icon={{
+								def: faClock,
+								className: `${styles.icon}`,
+								iconSize: 'md',
+							}}
+							textProps={{
+								variant: 'textSm',
+								weight: 'medium',
+							}}
+						>
+							{time}
+						</SidebarDetail>
+					)}
+					<SidebarListingContactDetails
+						address={address}
+						phone={phone}
+						phoneTollFree={phoneTollFree}
+						email={email}
 					/>
-				)}
+				</div>
 			</div>
-		);
-
-		const accordionTabEls = buildAccordionTabs(
-			eventData,
-			listingsCategoryMap,
-			nonLEOListingCategoryMap,
-		);
-
-		return (
-			<ErrorBoundary name='Event Detail'>
-				<LEODetailLayout
-					ref={ref}
-					className={classes}
-					leoType='event'
-					data={data}
-					headerChildren={headerChildren || headerChildrenEls}
-					sidebarChildren={
-						sidebarChildren || sidebarChildrenEls
-					}
-					accordionTabs={accordionTabs || accordionTabEls}
-					defaultOpenAccordionTab='overview'
-					{...otherProps}
+			{social && <Socials socials={social} />}
+			{websiteUrl && (
+				<UrlButton
+					className='hide-on-mobile'
+					url={websiteUrl}
+					variant='link'
+					useEndIcon
 				/>
-			</ErrorBoundary>
-		);
-	},
-);
+			)}
+		</div>
+	);
+
+	const accordionTabEls = useMemo(
+		() => [
+			...accordionTabFactory.overview({ description }),
+			...accordionTabFactory.map({ longitude, latitude }),
+		],
+		[description, longitude, latitude],
+	);
+
+	return (
+		<ErrorBoundary name='Event Detail'>
+			<LEODetailLayout
+				className={classes}
+				headerChildren={headerChildren || headerChildrenEls}
+				sidebarChildren={sidebarChildren || sidebarChildrenEls}
+				accordionTabs={accordionTabs || accordionTabEls}
+				defaultOpenAccordionTab='overview'
+				favoritesKey='event'
+				{...otherProps}
+			/>
+		</ErrorBoundary>
+	);
+};
 
 export default EventDetail;

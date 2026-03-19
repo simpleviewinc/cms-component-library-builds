@@ -1,20 +1,37 @@
 :where(.radio-group) {
-	display: var(--radio-group-default-display-override, flex);
-	flex-direction: var(
+	/* Define all overridable variables at root for easy access */
+	--radio-group-display: var(
+		--radio-group-default-display-override,
+		flex
+	);
+	--radio-group-flex-direction: var(
 		--radio-group-default-flex-direction-override,
 		column
 	);
-	row-gap: var(
+	--radio-group-row-gap: var(
 		--radio-group-default-row-gap-override,
 		var(--space-1)
 	);
-}
-
-:where(.radio-group.button) {
-	flex-direction: var(
+	--radio-group-button-flex-direction: var(
 		--radio-group-button-flex-direction-override,
 		row
 	);
-	flex-wrap: var(--radio-group-button-flex-wrap-override, wrap);
-	gap: var(--radio-group-button-gap-override, var(--space-2));
+	--radio-group-button-flex-wrap: var(
+		--radio-group-button-flex-wrap-override,
+		wrap
+	);
+	--radio-group-button-gap: var(
+		--radio-group-button-gap-override,
+		var(--space-2)
+	);
+
+	display: var(--radio-group-display);
+	flex-direction: var(--radio-group-flex-direction);
+	row-gap: var(--radio-group-row-gap);
+}
+
+:where(.radio-group.button) {
+	flex-direction: var(--radio-group-button-flex-direction);
+	flex-wrap: var(--radio-group-button-flex-wrap);
+	gap: var(--radio-group-button-gap);
 }

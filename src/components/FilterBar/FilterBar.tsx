@@ -1,5 +1,5 @@
-import React, { forwardRef, useState } from 'react';
-import { SVComponentWithChildren } from '../../types/shared';
+import React, { useState } from 'react';
+import { SVComponentWithChildrenAndRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import FilterBarDefault from './FilterBarDefault';
 import FilterOverlay from '../FilterOverlay';
@@ -21,77 +21,70 @@ export type FilterBarProps = {
 		React.SetStateAction<boolean>
 	>;
 } & Omit<FilterBarDefaultProps, 'setFilterOverlayOpen'> &
-	SVComponentWithChildren &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+	SVComponentWithChildrenAndRef;
 
 /**
  * The Filter Bar visually represents and manages active filters, enhancing the overall usability of the LEO module.
  */
-const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
-	function FilterBar(
-		{
-			pageType = 'listings',
-			resultCount,
-			selectedFilters,
-			filters,
-			useBookDirect = false,
-			isFilterOverlayOpen = false,
-			setIsFilterOverlayOpen,
-			onFilterRemove,
-			onFiltersClear,
-			className = '',
-			children,
-			...args
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'filter-bar',
-				pageType,
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		const [
-			filterOverlayOpenFallback,
-			setFilterOverlayOpenFallback,
-		] = useState<boolean>(isFilterOverlayOpen);
+const FilterBar = ({
+	pageType = 'listings',
+	resultCount,
+	selectedFilters,
+	filters,
+	useBookDirect = false,
+	isFilterOverlayOpen = false,
+	setIsFilterOverlayOpen,
+	onFilterRemove,
+	onFiltersClear,
+	className = '',
+	children,
+	ref,
+	...args
+}: FilterBarProps) => {
+	const classes = getClasses({
+		classes: [
+			'filter-bar',
+			pageType,
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+	const [filterOverlayOpenFallback, setFilterOverlayOpenFallback] =
+		useState<boolean>(isFilterOverlayOpen);
 
-		// use the provided state setter or fallback to internal state
-		const filterOverlayOpen = setIsFilterOverlayOpen
-			? isFilterOverlayOpen
-			: filterOverlayOpenFallback;
-		const setFilterOverlayOpen =
-			setIsFilterOverlayOpen || setFilterOverlayOpenFallback;
+	// use the provided state setter or fallback to internal state
+	const filterOverlayOpen = setIsFilterOverlayOpen
+		? isFilterOverlayOpen
+		: filterOverlayOpenFallback;
+	const setFilterOverlayOpen =
+		setIsFilterOverlayOpen || setFilterOverlayOpenFallback;
 
-		return (
-			<ErrorBoundary name='FilterBar'>
-				<div
-					ref={ref}
-					className={classes}
-					{...args}
-				>
-					<FilterBarDefault
-						resultCount={resultCount}
-						pageType={pageType}
-						useBookDirect={useBookDirect}
-						selectedFilters={selectedFilters}
-						filters={filters}
-						setFilterOverlayOpen={setFilterOverlayOpen}
-						onFilterRemove={onFilterRemove}
-						onFiltersClear={onFiltersClear}
-					/>
-				</div>
-				<FilterOverlay
-					isOpen={filterOverlayOpen}
-					setIsOpen={setFilterOverlayOpen}
-				>
-					{children}
-				</FilterOverlay>
-			</ErrorBoundary>
-		);
-	},
-);
+	return (
+		<ErrorBoundary name='FilterBar'>
+			<div
+				ref={ref}
+				className={classes}
+				{...args}
+			>
+				<FilterBarDefault
+					resultCount={resultCount}
+					pageType={pageType}
+					useBookDirect={useBookDirect}
+					selectedFilters={selectedFilters}
+					filters={filters}
+					setFilterOverlayOpen={setFilterOverlayOpen}
+					onFilterRemove={onFilterRemove}
+					onFiltersClear={onFiltersClear}
+				/>
+			</div>
+			<FilterOverlay
+				isOpen={filterOverlayOpen}
+				setIsOpen={setFilterOverlayOpen}
+			>
+				{children}
+			</FilterOverlay>
+		</ErrorBoundary>
+	);
+};
 
 export default FilterBar;

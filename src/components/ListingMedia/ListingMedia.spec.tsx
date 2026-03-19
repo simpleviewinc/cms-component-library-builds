@@ -6,6 +6,7 @@ import { LinkAsset } from '../Link';
 import ListingMedia from './ListingMedia';
 import { GenerateSourcesProps } from '../../hooks';
 import styles from './ListingMedia.module.css';
+import createImageFromLeoMedia from '../../stories/utils/createImageFromLeoMedia';
 
 expect.extend(toHaveNoViolations);
 
@@ -13,7 +14,7 @@ const link: LinkAsset = {
 	url: 'https://simpleviewinc.com',
 };
 
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+const generateSourcesParams: Omit<GenerateSourcesProps, 'asset'> = {
 	defaultSize: {
 		width: 768,
 		aspect: 332 / 230,
@@ -36,19 +37,23 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 };
 
 const singleImageAsset = [
-	{
-		mediathumbfile: '',
-		mediaid: 9601,
-		mediafile:
-			'original_2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg',
-		sortorder: 0,
-		mediaurl:
-			'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg',
-		mediathumburl: 'https://rc.simpleviewcrm.com/images/listings/',
-		medianame: 'Simpleview Summit',
-		mediadesc: 'Simpleview Summit',
-		mediatype: 'Image',
-	},
+	createImageFromLeoMedia(
+		{
+			mediathumbfile: '',
+			mediaid: 9601,
+			mediafile:
+				'original_2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg',
+			sortorder: 0,
+			mediaurl:
+				'https://assets.simpleviewinc.com/simpleview/image/upload/c_limit,h_250,q_75,w_300/v1/clients/base/2024_Simpleview_MKE_086__99ada467-2f7d-4424-bee0-5ec080a7e9b6.jpg',
+			mediathumburl:
+				'https://rc.simpleviewcrm.com/images/listings/',
+			medianame: 'Simpleview Summit',
+			mediadesc: 'Simpleview Summit',
+			mediatype: 'Image',
+		},
+		generateSourcesParams,
+	),
 ];
 
 const multipleImageAssets = [
@@ -90,18 +95,13 @@ const multipleImageAssets = [
 		mediadesc: 'Test Image 2',
 		mediatype: 'Image',
 	},
-];
+].map((media) => createImageFromLeoMedia(media, generateSourcesParams));
 
 describe('ListingMedia', () => {
 	it('renders single image asset correctly', () => {
-		render(
-			<ListingMedia
-				asset={singleImageAsset}
-				assetFormat={assetFormat}
-			/>,
-		);
+		render(<ListingMedia assets={singleImageAsset} />);
 		const imageElement = screen.getByAltText(
-			`${singleImageAsset[0].mediadesc}`,
+			`${singleImageAsset[0].altText}`,
 		);
 		expect(imageElement).toBeInTheDocument();
 	});
@@ -110,8 +110,7 @@ describe('ListingMedia', () => {
 		render(
 			<ListingMedia
 				data-testId='listing-media'
-				asset={multipleImageAssets}
-				assetFormat={assetFormat}
+				assets={multipleImageAssets}
 			/>,
 		);
 		const imageElements = screen
@@ -132,8 +131,7 @@ describe('ListingMedia', () => {
 	it('renders a link', () => {
 		render(
 			<ListingMedia
-				asset={singleImageAsset}
-				assetFormat={assetFormat}
+				assets={singleImageAsset}
 				data-testid='test-listing-media'
 				link={link}
 			/>,
@@ -149,8 +147,7 @@ describe('ListingMedia', () => {
 	it('renders a tripbuilder button', () => {
 		render(
 			<ListingMedia
-				asset={singleImageAsset}
-				assetFormat={assetFormat}
+				assets={singleImageAsset}
 				data-testid='test-listing-media'
 				hasTripBuilder
 				favoritesData={{
@@ -171,8 +168,7 @@ describe('ListingMedia', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<ListingMedia
-				asset={multipleImageAssets}
-				assetFormat={assetFormat}
+				assets={multipleImageAssets}
 				hasTripBuilder
 			/>,
 		);

@@ -1,22 +1,94 @@
 :where(.carousel.card) {
-	--card-title-font-size: var(--font-size-text-md);
-	--card-title-line-height: var(--font-lineheight-text-md);
-	--card-title-letter-spacing: var(--font-letterspacing-text-md);
-	--card-meta-font-size: var(--font-size-text-xs);
-	--card-meta-line-height: var(--font-lineheight-text-xs);
-	--card-meta-letter-spacing: var(--font-letterspacing-text-xs);
-	--card-content-padding-block-top: 16px;
-	--card-content-padding-block-top-with-tag: 20px;
-	--card-content-padding-block-bottom: 16px;
-	--card-content-padding-inline: 20px;
-	--card-details-gap: 4px;
-	--card-favorite-button-inset: 20px 20px auto auto;
+	--carousel-card-title-font-size: var(
+		--carousel-card-title-font-size-override,
+		var(--font-size-text-md)
+	);
+	--carousel-card-title-line-height: var(
+		--carousel-card-title-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--carousel-card-title-letter-spacing: var(
+		--carousel-card-title-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--carousel-card-meta-font-size: var(
+		--carousel-card-meta-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--carousel-card-meta-line-height: var(
+		--carousel-card-meta-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--carousel-card-meta-letter-spacing: var(
+		--carousel-card-meta-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--carousel-card-content-padding-block-top: var(
+		--carousel-card-content-padding-block-top-override,
+		16px
+	);
+	--carousel-card-content-padding-block-top-with-tag: var(
+		--carousel-card-content-padding-block-top-with-tag-override,
+		20px
+	);
+	--carousel-card-content-padding-block-bottom: var(
+		--carousel-card-content-padding-block-bottom-override,
+		16px
+	);
+	--carousel-card-content-padding-inline: var(
+		--carousel-card-content-padding-inline-override,
+		20px
+	);
+	--carousel-card-details-gap: var(
+		--carousel-card-details-gap-override,
+		4px
+	);
+	--carousel-card-favorite-button-inset: var(
+		--carousel-card-favorite-button-inset-override,
+		20px 20px auto auto
+	);
+	--carousel-card-height-override: 100%;
+	--carousel-card-detail-grow-override: 1;
 }
 
 :where(.carousel.card :global(.card)) {
 	height: 100%;
-	--card-height: 100%;
-	--card-detail-grow: 1;
+	--card-height-override: var(--carousel-card-height-override);
+	--card-detail-grow-override: var(
+		--carousel-card-detail-grow-override
+	);
+	--card-title-font-size-override: var(
+		--carousel-card-title-font-size
+	);
+	--card-title-line-height-override: var(
+		--carousel-card-title-line-height
+	);
+	--card-title-letter-spacing-override: var(
+		--carousel-card-title-letter-spacing
+	);
+	--card-meta-font-size-override: var(--carousel-card-meta-font-size);
+	--card-meta-line-height-override: var(
+		--carousel-card-meta-line-height
+	);
+	--card-meta-letter-spacing-override: var(
+		--carousel-card-meta-letter-spacing
+	);
+	--card-content-padding-block-top-override: var(
+		--carousel-card-content-padding-block-top
+	);
+	--card-content-padding-block-top-with-tag-override: var(
+		--carousel-card-content-padding-block-top-with-tag
+	);
+	--card-content-padding-block-bottom-override: var(
+		--carousel-card-content-padding-block-bottom
+	);
+	--card-content-padding-inline-override: var(
+		--carousel-card-content-padding-inline
+	);
+	--card-details-gap-override: var(--carousel-card-details-gap);
+	--card-favorite-button-inset-override: var(
+		--carousel-card-favorite-button-inset
+	);
 }
 
 :where(.carousel.card :global(.swiper-slide)) {
@@ -25,8 +97,17 @@
 
 @container (min-width: 37.5em) {
 	:where(.carousel.card) {
-		--card-title-font-size: var(--font-size-text-lg);
-		--card-title-line-height: var(--font-lineheight-text-lg);
-		--card-title-letter-spacing: var(--font-letterspacing-text-lg);
+		--carousel-card-title-font-size: var(
+			--carousel-card-title-font-size-override,
+			var(--font-size-text-lg)
+		);
+		--carousel-card-title-line-height: var(
+			--carousel-card-title-line-height-override,
+			var(--font-lineheight-text-lg)
+		);
+		--carousel-card-title-letter-spacing: var(
+			--carousel-card-title-letter-spacing-override,
+			var(--font-letterspacing-text-lg)
+		);
 	}
 }

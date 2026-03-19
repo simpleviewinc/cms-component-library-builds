@@ -1,33 +1,37 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../../lib/componentLib';
 import LEOSlideLayout, {
-	LEOSlideMapLayoutProps,
+	LEOSlideLayoutProps,
 } from '../layout/LEOSlideLayout';
-import LEOSlideMapButton from './LEOSlideMapButton';
-import AmenityLabel from '../../AmenityLabel';
+import LEOSlideMapButton, {
+	LEOMapButtonProps,
+} from './LEOSlideMapButton';
 import { Text } from '../../Text';
 import Rating from '../../Rating';
 import PriceScale from '../../PriceScale';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 import slideStyles from '../LEOSlide.module.css';
-import { ListingType } from '../../../types/LEO/ListingType';
 import styles from './RestaurantSlide.module.css';
+import LEOSlideBulletItems from '../LEOSlideBulletItems/LEOSlideBulletItems';
 
-const RestaurantSlide = forwardRef<
-	HTMLDivElement,
-	Omit<LEOSlideMapLayoutProps, 'leoType'>
->(function RestaurantSlide(
-	{
-		data,
-		heading,
-		imageAspectRatio,
-		pageLayoutType,
-		onMapButtonClickHandler,
-		onMapButtonClickCallback,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
+type RestaurantSlideProps = LEOSlideLayoutProps &
+	Partial<Pick<LEOMapButtonProps, 'onViewOnMapClick'>> &
+	Pick<
+		SVSharedCollectionTypeBase,
+		'category' | 'region' | 'tripAdvisor' | 'price' | 'bulletItems'
+	>;
+
+const RestaurantSlide = ({
+	id,
+	category,
+	region,
+	tripAdvisor,
+	price,
+	onViewOnMapClick,
+	bulletItems,
+	className = '',
+	...otherProps
+}: RestaurantSlideProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-slide-restaurant',
@@ -36,90 +40,63 @@ const RestaurantSlide = forwardRef<
 		],
 		cssModules: [styles, slideStyles],
 	});
-	const listingData = data as ListingType;
 
 	return (
 		<LEOSlideLayout
-			ref={ref}
-			data={listingData}
-			leoType='restaurant'
-			imageAspectRatio={imageAspectRatio}
-			heading={heading}
+			id={id}
+			favoritesKey='restaurant'
 			{...otherProps}
 			className={classes}
 		>
-			{listingData.primary_category && (
+			{category && (
 				<Text
 					className={slideStyles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.primary_category.subcatname}
+					{category.title}
 				</Text>
 			)}
-			{listingData.region && (
+			{region && (
 				<Text
 					className={slideStyles['meta-text']}
 					as='p'
 					variant='textSm'
 					weight='medium'
 				>
-					{listingData.region}
+					{region.title}
 				</Text>
 			)}
-			{listingData.tripadvisor &&
-				listingData.tripadvisor.rating && (
-					<Rating
-						className={slideStyles.rating}
-						rating={listingData.tripadvisor.rating}
-						ratingLink={listingData.tripadvisor.taurl}
-						tripAdvisorRatingImageUrl={
-							listingData.tripadvisor.ratingimage
-						}
-					/>
-				)}
-			{!!listingData.custom?.price !== undefined && (
+			{!!tripAdvisor?.rating && (
+				<Rating
+					className={styles.rating}
+					rating={tripAdvisor.rating}
+					ratingLink={tripAdvisor.reviewLink}
+					tripAdvisorRatingImageUrl={tripAdvisor.ratingImage}
+				/>
+			)}
+			{price && (
 				<PriceScale
-					level={listingData.custom?.price.value}
+					level={price}
 					variant='textSm'
 					weight='medium'
 				/>
 			)}
-			{listingData.recid &&
-				pageLayoutType === 'map' &&
-				onMapButtonClickHandler && (
-					<LEOSlideMapButton
-						slideId={`${listingData.recid}`}
-						onMapButtonClickHandler={
-							onMapButtonClickHandler
-						}
-						onMapButtonClickCallback={
-							onMapButtonClickCallback
-						}
-					/>
-				)}
-			{listingData.amenities && (
-				<div className={styles.amenities}>
-					{listingData.amenities.slice(0, 3).map(
-						(amenity) =>
-							amenity.label && (
-								<AmenityLabel
-									aria-hidden='false'
-									key={amenity.fieldid}
-									title={amenity.label}
-									// icon={
-									// 	amenity.icon
-									// 		? amenity.icon
-									// 		: undefined
-									// }
-								/>
-							),
-					)}
-				</div>
+			{id && onViewOnMapClick && (
+				<LEOSlideMapButton
+					id={id}
+					onViewOnMapClick={onViewOnMapClick}
+				/>
+			)}
+			{bulletItems && (
+				<LEOSlideBulletItems
+					bulletItems={bulletItems}
+					className={styles.amenities}
+				/>
 			)}
 		</LEOSlideLayout>
 	);
-});
+};
 
 export default RestaurantSlide;

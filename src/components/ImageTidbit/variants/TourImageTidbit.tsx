@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faClock } from '@fortawesome/pro-regular-svg-icons';
 import { getClasses } from '../../../lib/componentLib';
 import ImageTidbitLayoutTemplate, {
@@ -7,14 +7,21 @@ import ImageTidbitLayoutTemplate, {
 import Icon from '../../Icon';
 import { Text } from '../../Text';
 import styles from '../ImageTidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const TourImageTidbit = forwardRef<
-	HTMLElement,
-	ImageTidbitLayoutTemplateProps
->(function TourImageTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface TourImageTidbitProps
+	extends ImageTidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'region' | 'duration'> {}
+
+const TourImageTidbit = ({
+	heading = 2,
+	className = '',
+	favoritesKey = 'listing',
+	region,
+	duration,
 	ref,
-) {
+	...otherProps
+}: TourImageTidbitProps) => {
 	const classes = getClasses({
 		classes: ['tour', ...className.trim().split(' ')],
 		cssModules: [styles],
@@ -23,21 +30,21 @@ const TourImageTidbit = forwardRef<
 	return (
 		<ImageTidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
 			ref={ref}
+			favoritesKey={favoritesKey}
 			{...otherProps}
 		>
-			{data.region && data.region.title && (
+			{region && (
 				<Text
 					className={`${styles['meta-text']} ${styles.region}`}
 					variant='textMd'
 					weight='medium'
 				>
-					{data.region.title}
+					{region.title}
 				</Text>
 			)}
-			{data.time_range && (
+			{duration && (
 				<span
 					className={`${styles['meta-text']} ${styles['icon-text']} ${styles['time-range']}`}
 				>
@@ -52,12 +59,12 @@ const TourImageTidbit = forwardRef<
 						variant='textSm'
 						weight='medium'
 					>
-						{data.time_range}
+						{duration}
 					</Text>
 				</span>
 			)}
 		</ImageTidbitLayoutTemplate>
 	);
-});
+};
 
 export default TourImageTidbit;

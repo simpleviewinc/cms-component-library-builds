@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import Footer, { type FooterProps } from './Footer';
 import SVSvgWhite from './SVSvgWhite';
 import { socialMedia } from '../../utils/test-data';

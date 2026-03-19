@@ -1,10 +1,13 @@
-import React, { useState, forwardRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { faXmark } from '@fortawesome/pro-solid-svg-icons';
 import ErrorBoundary from '../ErrorBoundary';
-import { SVComponent, HeadingType } from '../../types/shared';
+import {
+	SVComponentWithRef,
+	HeadingType,
+	MediaType,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { type DataType } from '../../types/data-types';
-import Link, { type LinkProps } from '../Link';
+import Link, { LinkAsset, type LinkProps } from '../Link';
 import Icon from '../Icon';
 import { Text } from '../Text';
 import SlideMedia from '../SlideMedia';
@@ -13,19 +16,41 @@ import styles from './Announcements.module.css';
 
 export type AnnouncementsProps = {
 	/**
-	 * The slide with the announcement information.
+	 * The id of the announcement slide.
 	 */
-	slide: DataType & {
-		color?: string;
-	};
+	id: string;
+	/**
+	 * The title of the announcement slide.
+	 */
+	title: string;
+	/**
+	 * The desctiption of the announcement slide.
+	 */
+	description?: string;
+	/**
+	 * The link object for the announcement slide.
+	 */
+	link?: LinkAsset;
+	/**
+	 * The asset object of the announcement slide.
+	 */
+	asset?: MediaType;
+	/**
+	 * The label of the call to action button. Default: 'Read More'.
+	 */
+	ctaLabel?: string;
+	/**
+	 * The background color of the announcement slide.
+	 */
+	slideColor?: string;
 	/**
 	 * Determines the heading tag of the announcement title.
 	 */
 	heading?: HeadingType;
 	/**
-	 * Overrides for the `read more` button that appears if there is a link in the slide object. The button's default text is `Read More`.
+	 * Overrides for the call to action button styling that appears if there is a link in the slide object.
 	 */
-	readMoreButtonProps?: Omit<LinkProps, 'to'> & {
+	ctaButtonProps?: Omit<LinkProps, 'to'> & {
 		label?: string | React.ReactElement;
 	};
 	/**
@@ -40,8 +65,7 @@ export type AnnouncementsProps = {
 	 * Changes the content of the close button.
 	 */
 	closeButtonContent?: string | React.ReactElement;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLDivElement>;
+} & SVComponentWithRef;
 
 /**
  * An announcement banner at the top of a page.
@@ -57,166 +81,158 @@ export type AnnouncementsProps = {
  * - `--announcements-image-max-width-override`, `--announcements-image-max-height-override`: Overrides for the Announcements image size.
  * - `--announcements-image-border-radius-override`: Overrides for the Announcements image border radius.
  */
-const Announcements = forwardRef<HTMLDivElement, AnnouncementsProps>(
-	function Announcements(
-		{
-			slide,
-			heading = 3,
-			readMoreButtonProps,
-			hideImage = false,
-			hideLink = false,
-			closeButtonContent,
-			className = '',
-			style,
-			...otherProps
-		},
-		ref,
-	) {
-		const { getCookie, setCookie } = useCookies();
-		const cookieName = `announcements_${slide?._id}`;
-		const hasSeenAnnouncement = getCookie(cookieName);
+const Announcements = ({
+	id,
+	title,
+	description,
+	link,
+	asset,
+	ctaLabel,
+	slideColor,
+	heading = 3,
+	ctaButtonProps,
+	hideImage = false,
+	hideLink = false,
+	closeButtonContent,
+	className = '',
+	ref,
+	style,
+	...otherProps
+}: AnnouncementsProps) => {
+	const { getCookie, setCookie } = useCookies();
+	const cookieName = `announcements_${id}`;
+	const hasSeenAnnouncement = getCookie(cookieName);
 
-		const [isOpen, setIsOpen] = useState(true);
-		const [useTransition, setUseTransition] = useState<boolean>();
-		const classes = getClasses({
-			classes: [
-				'announcements',
-				isOpen ? 'visible' : 'hidden',
-				useTransition ? 'transition' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
+	const [isOpen, setIsOpen] = useState(true);
+	const [useTransition, setUseTransition] = useState<boolean>();
+	const classes = getClasses({
+		classes: [
+			'announcements',
+			isOpen ? 'visible' : 'hidden',
+			useTransition ? 'transition' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	const handleCloseAnnouncement = () => {
+		setCookie({
+			name: cookieName,
+			value: 'true',
+			path: '/',
+			'max-age': 1438560 * 60, // 999 days
 		});
+		setUseTransition(true);
+	};
 
-		const handleCloseAnnouncement = () => {
-			setCookie({
-				name: cookieName,
-				value: 'true',
-				path: '/',
-				'max-age': 1438560 * 60, // 999 days
-			});
-			setUseTransition(true);
-		};
+	useEffect(() => {
+		if (!useTransition) return undefined;
+		const timeout = setTimeout(() => {
+			setIsOpen(false);
+		}, 500);
 
-		useEffect(() => {
-			if (!useTransition) return undefined;
-			const timeout = setTimeout(() => {
-				setIsOpen(false);
-			}, 500);
+		return () => clearTimeout(timeout);
+	}, [useTransition]);
 
-			return () => clearTimeout(timeout);
-		}, [useTransition]);
-
-		if (!slide) {
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.error(
-					'A slide must be provided to render the announcement.',
-				);
-			}
-			return <div />;
+	if (!id || !title) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.error(
+				'A slide must be provided to render the announcement.',
+			);
 		}
+		return <div />;
+	}
 
-		if (hasSeenAnnouncement) {
-			return <div />;
-		}
+	if (hasSeenAnnouncement) {
+		return <div />;
+	}
 
-		return (
-			<ErrorBoundary name='Announcements'>
-				<div
-					ref={ref}
-					className={classes}
-					style={
-						{
-							...(slide?.color
-								? {
-										'--announcements-bg-color':
-											slide?.color,
-								  }
-								: {}),
-							...style,
-						} as React.CSSProperties
-					}
-					{...otherProps}
-				>
-					<div className={styles.body}>
-						{!hideImage && !!slide?.asset && (
-							<SlideMedia
-								className={
-									styles['announcement-img-cont']
-								}
-								asset={{
-									id: slide.asset._id,
-									defaultSource: {
-										imageUrl: slide.asset.thumbnail,
-									},
-									altText: slide.asset.altText,
-									loading: 'eager',
-								}}
-								type={slide.asset.type}
-								aria-label={slide.title}
-							/>
-						)}
-						<Text
-							className={styles.title}
-							as={`h${heading}`}
-						>
-							{slide.title}
-						</Text>
-						<div className={styles.content}>
-							<Text className={styles.description}>
-								{slide.description}
-							</Text>
-							{!hideLink && slide.link && (
-								<Link
-									{...readMoreButtonProps}
-									className={styles['read-more']}
-									to={slide.link}
-									variant={
-										readMoreButtonProps?.variant ||
-										'secondaryGray'
-									}
-									size={
-										readMoreButtonProps?.size ||
-										'small'
-									}
-								>
-									{readMoreButtonProps?.label ||
-										slide?.ctaLabel ||
-										'Read More'}
-								</Link>
-							)}
-						</div>
-					</div>
-					<button
-						className={styles['close-button']}
-						aria-label='Close announcement'
-						onKeyDown={(e) => {
-							if (
-								e.key === 'Enter' ||
-								e.key === 'Space' ||
-								e.code === 'Enter' ||
-								e.code === 'Space'
-							) {
-								handleCloseAnnouncement();
-							}
-						}}
-						onClick={handleCloseAnnouncement}
+	return (
+		<ErrorBoundary name='Announcements'>
+			<div
+				ref={ref}
+				className={classes}
+				style={
+					{
+						...(slideColor
+							? {
+									'--announcements-bg-color':
+										slideColor,
+							  }
+							: {}),
+						...style,
+					} as React.CSSProperties
+				}
+				{...otherProps}
+			>
+				<div className={styles.body}>
+					{!hideImage && asset?.type === 'image' && (
+						<SlideMedia
+							className={styles['announcement-img-cont']}
+							asset={{
+								...asset,
+								loading: 'eager',
+							}}
+							aria-label={title}
+						/>
+					)}
+					<Text
+						className={styles.title}
+						as={`h${heading}`}
 					>
-						{closeButtonContent ?? (
-							<Icon
-								def={faXmark}
-								iconSize='lg'
-							/>
+						{title}
+					</Text>
+					<div className={styles.content}>
+						<Text className={styles.description}>
+							{description}
+						</Text>
+						{!hideLink && link && (
+							<Link
+								{...ctaButtonProps}
+								className={styles['read-more']}
+								to={link}
+								variant={
+									ctaButtonProps?.variant ||
+									'secondaryGray'
+								}
+								size={ctaButtonProps?.size || 'small'}
+							>
+								{ctaButtonProps?.label ||
+									ctaLabel ||
+									'Read More'}
+							</Link>
 						)}
-					</button>
+					</div>
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+				<button
+					className={styles['close-button']}
+					aria-label='Close announcement'
+					onKeyDown={(e) => {
+						if (
+							e.key === 'Enter' ||
+							e.key === 'Space' ||
+							e.code === 'Enter' ||
+							e.code === 'Space'
+						) {
+							handleCloseAnnouncement();
+						}
+					}}
+					onClick={handleCloseAnnouncement}
+				>
+					{closeButtonContent ?? (
+						<Icon
+							def={faXmark}
+							iconSize='lg'
+						/>
+					)}
+				</button>
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default Announcements;

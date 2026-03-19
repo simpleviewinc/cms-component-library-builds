@@ -1,13 +1,22 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React, { useState } from 'react';
-import LEOSlide, { LEOSlideProps } from './LEOSlide';
-import listingData, {
-	listingsCategoryMapping,
-} from '../../utils/test-data/LEO/ListingTestData';
+import { faBurger } from '@fortawesome/pro-solid-svg-icons';
+import LEOSlide, { LEOSlideProps, LEOSlideVariants } from './LEOSlide';
+import listingData from '../../utils/test-data/LEO/ListingTestData';
 import eventData from '../../utils/test-data/LEO/EventTestData';
 import offerData from '../../utils/test-data/LEO/OfferTestData';
-import { GenerateSourcesProps } from '../../hooks';
-import { POI } from '../Map/types';
+import { componentArgFactory } from '../../utils/utils';
+import { ListingType } from '../../types/LEO/ListingType';
+import createImageFromLeoMedia from '../../stories/utils/createImageFromLeoMedia';
+import { generateSources } from '../../hooks';
+import { EventType } from '../../types/LEO/EventType';
+import {
+	SVSharedCollectionTypeBase,
+	TermType,
+} from '../../types/shared';
+import { OfferType } from '../../types/LEO/OfferType';
+import getComponentVariant from '../../stories/utils/getComponentVariant';
+import { listingsDetailCategoryMap } from '../../utils/test-data/LEO/detail/ListingDetailTestData';
 
 export default {
 	title: 'Widgets/LEO Slide',
@@ -41,7 +50,9 @@ const Template: StoryFn<LEOSlideStoryArgs> = (
 	);
 };
 
-const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
+const generateSourcesParams: Partial<
+	Parameters<typeof generateSources>[0]
+> = {
 	defaultSize: {
 		width: 768,
 		aspect: 332 / 230,
@@ -63,69 +74,323 @@ const assetFormat: Omit<GenerateSourcesProps, 'asset'> = {
 	gravity: { x: 1100, y: 600 },
 };
 
+function getBestAttractionCategory({
+	primary_category: primaryCategory,
+	categories,
+}: ListingType): TermType | undefined {
+	if (primaryCategory) {
+		return {
+			title: primaryCategory.subcatname || '',
+		};
+	}
+
+	if (categories?.length) {
+		const primaryListCategory =
+			categories.find((category) => category.primary) ??
+			categories[0];
+		if (primaryListCategory) {
+			return {
+				title: primaryListCategory.subcatname || '',
+			};
+		}
+	}
+
+	return undefined;
+}
+
+export const { createArgs: createListingArgs } = componentArgFactory(
+	LEOSlideVariants,
+)<ListingType>(
+	(props) => {
+		const {
+			recid,
+			title,
+			url,
+			media = [],
+			region,
+			primary_category: primaryCategory,
+			tripadvisor,
+			amenities,
+			booking_price_avg: bookingPriceAverage,
+			booking_full: bookingFull,
+			custom,
+		} = props;
+
+		const common = {
+			id: String(recid),
+			title,
+			link: url ? { url } : undefined,
+			assets: media.map((item) =>
+				createImageFromLeoMedia(item, generateSourcesParams),
+			),
+			region: region
+				? {
+						id: region,
+						title: region,
+				  }
+				: undefined,
+			category: primaryCategory && {
+				id: primaryCategory.subcatid || '',
+				title: primaryCategory.subcatname || '',
+			},
+			tripAdvisor: tripadvisor
+				? {
+						rating: tripadvisor.rating,
+						reviewLink: tripadvisor.taurl,
+						ratingImage: tripadvisor.ratingimage,
+				  }
+				: undefined,
+			bulletItems:
+				amenities &&
+				amenities.map(({ label, fieldid }) => ({
+					id: fieldid,
+					value: label,
+					icon:
+						label === 'Catering'
+							? { def: faBurger }
+							: undefined,
+				})),
+		};
+
+		return {
+			attraction: {
+				...common,
+				category: getBestAttractionCategory(props),
+			},
+			restaurant: {
+				...common,
+				price: custom?.price?.value,
+			},
+			tour: {
+				...common,
+				duration: custom?.time_range,
+			},
+			event: {
+				...common,
+			},
+			offer: {
+				...common,
+			},
+			lodging: {
+				...common,
+				booking: {
+					averagePrice: bookingPriceAverage,
+					numberOfDeals: 4,
+					supplier: bookingFull?.suppliers?.[0]?.redirect_url
+						? {
+								url: bookingFull.suppliers[0]
+									.redirect_url,
+						  }
+						: undefined,
+				},
+			},
+		};
+	},
+	({ primary_category: primaryCategory }) =>
+		getComponentVariant({
+			type: 'listing',
+			listingsCategoryMap: listingsDetailCategoryMap,
+			primaryCategory: primaryCategory?.catid,
+		}),
+);
+
+function getBestVenue({
+	listing,
+	host,
+	location,
+	hostname,
+}: EventType): TermType | undefined {
+	if (listing) {
+		return {
+			title: listing.title,
+			url: listing.url,
+		};
+	}
+
+	if (host) {
+		return {
+			title: host.title,
+			url: host.url,
+		};
+	}
+
+	if (location) {
+		return {
+			title: location,
+		};
+	}
+
+	if (hostname) {
+		return {
+			title: hostname,
+		};
+	}
+
+	return undefined;
+}
+
+function getTicketsProps({
+	linkUrl,
+	ticketmaster,
+}: EventType): SVSharedCollectionTypeBase['tickets'] | undefined {
+	if (!linkUrl || !ticketmaster) {
+		return undefined;
+	}
+
+	return {
+		url: linkUrl,
+		upgrades: {
+			url: 'https://www.simpleviewinc.com/',
+		},
+	};
+}
+
+export const { createArgs: createEventArgs } = componentArgFactory(
+	LEOSlideVariants,
+)<EventType>(
+	(props) => {
+		const {
+			recid,
+			title,
+			url,
+			media = [],
+			nextDate,
+			categories,
+		} = props;
+
+		const common = {
+			id: String(recid),
+			title,
+			link: url ? { url } : undefined,
+			assets: media.map((item) =>
+				createImageFromLeoMedia(item, generateSourcesParams),
+			),
+		};
+
+		return {
+			event: {
+				...common,
+				nextDate,
+				venue: getBestVenue(props),
+				category: categories?.[0] && {
+					id: categories[0].catid,
+					title: categories[0].catname || '',
+				},
+				tickets: getTicketsProps(props),
+			},
+			attraction: {
+				...common,
+			},
+			restaurant: {
+				...common,
+			},
+			tour: {
+				...common,
+			},
+			lodging: {
+				...common,
+			},
+			offer: {
+				...common,
+			},
+		};
+	},
+	() => 'event',
+);
+
+export const { createArgs: createOfferArgs } = componentArgFactory(
+	LEOSlideVariants,
+)<OfferType>(
+	(props) => {
+		const { recid, title, url, listings, redeemstart, redeemend } =
+			props;
+
+		const common = {
+			id: String(recid),
+			title,
+			link: url ? { url } : undefined,
+			assets: [
+				createImageFromLeoMedia(props, generateSourcesParams),
+			],
+		};
+
+		return {
+			attraction: {
+				...common,
+			},
+			restaurant: {
+				...common,
+			},
+			tour: {
+				...common,
+			},
+			offer: {
+				...common,
+				listing: listings?.[0] && {
+					id: listings[0].recid,
+					title: listings[0].title,
+					url: listings[0].url,
+				},
+				startDate: redeemstart,
+				endDate: redeemend,
+			},
+			event: {
+				...common,
+			},
+			lodging: {
+				...common,
+			},
+		};
+	},
+	() => 'offer',
+);
+
 export const Attraction = Template.bind({});
 Attraction.args = {
-	data: listingData[0],
-	assetFormat,
+	...createListingArgs(listingData[0]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
 	width: 850,
 };
 
 export const Lodging = Template.bind({});
 Lodging.args = {
-	data: listingData[3],
-	assetFormat,
+	...{ ...createListingArgs(listingData[3]), booking: undefined },
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
 	width: 850,
 };
 
 export const BookDirect = Template.bind({});
 BookDirect.args = {
-	data: listingData[4],
-	assetFormat,
+	...createListingArgs(listingData[4]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
-	numberOfDeals: 4,
-	pageLayoutType: 'map',
 	width: 850,
 };
 
 export const Restaurant = Template.bind({});
 Restaurant.args = {
-	data: listingData[2],
-	assetFormat,
+	...createListingArgs(listingData[2]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
 	width: 850,
 };
 
 export const Event = Template.bind({});
 Event.args = {
-	data: eventData[0],
-	assetFormat,
+	...createEventArgs(eventData[0]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
-	ticketUpgradesUrl: 'https://www.simpleviewinc.com/',
 	width: 850,
 };
 
 export const Tour = Template.bind({});
 Tour.args = {
-	data: listingData[1],
-	assetFormat,
+	...createListingArgs(listingData[1]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
 	width: 850,
 };
 
 export const Offer = Template.bind({});
 Offer.args = {
-	data: offerData[0],
-	assetFormat,
+	...createOfferArgs(offerData[0]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
 	width: 850,
 };
 
@@ -144,34 +409,28 @@ const MapTemplate: StoryFn<LEOSlideStoryArgs> = (
 ) => {
 	const {
 		width,
-		pageLayoutType,
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		onMapButtonClickHandler,
 		...restArgs
 	} = {
 		...args,
 	};
-	const [slideId, setSlideId] = useState<POI['recid']>('');
+	const [slideId, setSlideId] = useState<
+		SVSharedCollectionTypeBase['id'] | undefined
+	>('');
+
 	return (
 		<div style={{ maxWidth: `${width}px` }}>
 			<LEOSlide
-				pageLayoutType={pageLayoutType}
-				onMapButtonClickHandler={setSlideId}
-				{...restArgs}
+				{...{ ...restArgs, onViewOnMapClick: setSlideId }}
 			/>
-			{pageLayoutType === 'map' && slideId !== '' && (
-				<p>Map Slide ID: {slideId}</p>
-			)}
+			{slideId && <p>Map Slide ID: {slideId}</p>}
 		</div>
 	);
 };
 
 export const Map = MapTemplate.bind({});
 Map.args = {
-	data: listingData[0],
-	assetFormat,
+	...createListingArgs(listingData[0]),
 	hasTripBuilder: true,
-	listingsCategoryMap: listingsCategoryMapping,
-	pageLayoutType: 'map',
 	width: 850,
 };

@@ -1,8 +1,9 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import { faCat } from '@fortawesome/pro-solid-svg-icons';
 import AvatarGroup, { type AvatarGroupProps } from './AvatarGroup';
 import { image } from '../../utils/test-data/Widgets/image';
+import { transformWidgetImagetoMediaType } from '../Avatar/Avatar.stories';
 
 export default {
 	title: 'System Assets/Avatar Group',
@@ -54,7 +55,7 @@ Image.args = {
 		dateStyle: 'medium',
 	})}`,
 	avatarData: {
-		avatarAsset: image,
+		avatarAsset: transformWidgetImagetoMediaType(image, 'xl'),
 		avatarDefaultAsset: defaultSVG,
 	},
 	link: { url: '/profile', target: '_blank' },

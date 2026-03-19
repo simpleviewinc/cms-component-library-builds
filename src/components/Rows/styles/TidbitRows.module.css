@@ -1,43 +1,64 @@
 :where(.rows.tidbit) {
-	--rows-display: flex;
-	--rows-direction: column;
-	--rows-gap: 1.25rem;
+	--rows-display: var(--rows-tidbit-display-override, flex);
+	--rows-direction: var(--rows-tidbit-direction-override, column);
+	--rows-gap: var(--rows-tidbit-gap-override, 1.25rem);
 }
 
 @container (min-width: 37.5em) {
 	:where(.rows.tidbit) {
-		--rows-display: grid;
-		--rows-gap: 1.25rem;
-		--rows-columns: repeat(2, 1fr);
-		--rows-rows: repeat(1, 1fr);
-		--rows-flow: column;
+		--rows-display: var(--rows-tidbit-display-override, grid);
+		--rows-gap: var(--rows-tidbit-gap-override, 1.25rem);
+		--rows-columns: var(
+			--rows-tidbit-columns-override,
+			repeat(2, 1fr)
+		);
+		--rows-rows: var(--rows-tidbit-rows-override, repeat(1, 1fr));
+		--rows-flow: var(--rows-tidbit-flow-override, column);
 	}
 
 	:where(.rows.tidbit.slide-count-3) {
-		--rows-columns: repeat(3, 1fr);
+		--rows-columns: var(
+			--rows-tidbit-slide-count-3-columns-override,
+			repeat(3, 1fr)
+		);
 	}
 }
 
 @container (min-width: 62.5em) {
 	:where(.rows.tidbit.slide-count-3) {
-		--rows-columns: repeat(3, 1fr);
+		--rows-columns: var(
+			--rows-tidbit-slide-count-3-columns-override,
+			repeat(3, 1fr)
+		);
 	}
 
 	:where(.rows.tidbit.slide-count-4) {
-		--rows-columns: repeat(4, 1fr);
+		--rows-columns: var(
+			--rows-tidbit-slide-count-4-columns-override,
+			repeat(4, 1fr)
+		);
 	}
 
 	:where(.rows.tidbit:not(.slide-count-4)) {
-		--line-clamp-max-line-override: 3;
-		--tidbit-title-font-size-override: var(--font-size-text-xl);
+		--line-clamp-max-line-override: var(
+			--rows-tidbit-line-clamp-override,
+			3
+		);
+		--tidbit-title-font-size-override: var(
+			--rows-tidbit-title-font-size-override,
+			var(--font-size-text-xl)
+		);
 		--tidbit-title-lineheight-override: var(
-			--font-lineheight-text-xl
+			--rows-tidbit-title-lineheight-override,
+			var(--font-lineheight-text-xl)
 		);
 		--tidbit-description-font-size-override: var(
-			--font-size-body-md
+			--rows-tidbit-description-font-size-override,
+			var(--font-size-body-md)
 		);
 		--tidbit-description-lineheight-override: var(
-			--font-lineheight-body-md
+			--rows-tidbit-description-lineheight-override,
+			var(--font-lineheight-body-md)
 		);
 	}
 }

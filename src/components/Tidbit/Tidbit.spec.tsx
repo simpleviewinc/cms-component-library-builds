@@ -3,6 +3,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import Tidbit from './Tidbit';
+import { createArgs } from './Tidbit.stories';
 import * as testData from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
@@ -11,26 +12,21 @@ describe('Tidbit', () => {
 	it('renders hotel data', () => {
 		render(
 			<Tidbit
-				data={{
-					...testData.accommodation,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.lodging)}
 				data-testid='test-tidbit'
 			/>,
 		);
 		const tidbit = screen.getByTestId('test-tidbit');
 		const hasTitle = tidbit.textContent?.includes(
-			testData.accommodation.title,
+			testData.lodging.title,
 		);
 		const hasDescription =
-			testData.accommodation.description &&
-			tidbit.textContent?.includes(
-				testData.accommodation.description,
-			);
+			testData.lodging.description &&
+			tidbit.textContent?.includes(testData.lodging.description);
 		const hasRegionTag =
-			testData.accommodation.subcats &&
+			testData.lodging.subcats &&
 			tidbit.textContent?.includes(
-				testData.accommodation.subcats[0].title,
+				testData.lodging.subcats[0].title,
 			);
 
 		expect(hasTitle).toBeTruthy();
@@ -41,10 +37,7 @@ describe('Tidbit', () => {
 	it('renders restaurant data', () => {
 		render(
 			<Tidbit
-				data={{
-					...testData.restaurant,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.restaurant)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -73,10 +66,7 @@ describe('Tidbit', () => {
 	it('renders event data', () => {
 		render(
 			<Tidbit
-				data={{
-					...testData.event,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.event)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -101,11 +91,7 @@ describe('Tidbit', () => {
 	it('renders tour data', () => {
 		render(
 			<Tidbit
-				data={{
-					...testData.tour,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.tour)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -128,8 +114,7 @@ describe('Tidbit', () => {
 	it('renders trail data', () => {
 		render(
 			<Tidbit
-				data={testData.trail}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.trail)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -152,8 +137,7 @@ describe('Tidbit', () => {
 	it('renders attraction data', () => {
 		render(
 			<Tidbit
-				data={testData.attraction}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.attraction)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -180,8 +164,7 @@ describe('Tidbit', () => {
 	it('renders blog data', () => {
 		render(
 			<Tidbit
-				data={testData.blog}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.blog)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -206,11 +189,7 @@ describe('Tidbit', () => {
 	it('renders offer data', () => {
 		render(
 			<Tidbit
-				data={{
-					...testData.offer,
-					hasTripBuilder: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.offer)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -233,8 +212,7 @@ describe('Tidbit', () => {
 	it('renders media gallery data', () => {
 		render(
 			<Tidbit
-				data={testData.mediaGallery}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				{...createArgs(testData.mediaGallery)}
 				data-testid='test-tidbit'
 			/>,
 		);
@@ -254,13 +232,7 @@ describe('Tidbit', () => {
 
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
-			<Tidbit
-				data={{
-					...testData.restaurant,
-					isDTN: true,
-				}}
-				listingsCategoryMap={testData.listingsCategoryMap}
-			/>,
+			<Tidbit {...createArgs(testData.restaurant)} />,
 		);
 		const results = await axe(container);
 

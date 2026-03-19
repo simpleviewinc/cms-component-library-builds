@@ -6,7 +6,7 @@ import React, {
 	AriaAttributes,
 	HTMLAttributes,
 } from 'react';
-import { debounce } from 'lodash';
+import debounce from 'lodash-es/debounce';
 
 export type PopoverPlacementRelative = {
 	anchor: 'relative';
@@ -315,7 +315,7 @@ export default function usePopover<K, T>({
 
 	const trigger: HTMLAttributes<T> = {
 		ref: triggerRef,
-		popovertarget: prefixedId,
+		popoverTarget: prefixedId,
 		'aria-haspopup': role,
 		'aria-expanded': isOpen,
 	} as HTMLAttributes<T>;

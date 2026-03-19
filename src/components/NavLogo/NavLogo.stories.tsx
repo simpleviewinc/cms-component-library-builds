@@ -1,4 +1,4 @@
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import NavLogo, { type NavLogoProps } from './NavLogo';
 
@@ -19,8 +19,7 @@ Standard.args = {
 	asset: {
 		id: 'logo',
 		defaultSource: {
-			imageUrl:
-				'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
+			url: 'https://www.simpleviewinc.com/includes/public/assets/shared/logos/logo-simpleview.svg',
 		},
 		altText: 'Simpleview Logo',
 		loading: 'eager',

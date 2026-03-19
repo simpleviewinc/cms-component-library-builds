@@ -144,7 +144,7 @@ const GuestDropdownControl = ({
 							size='medium'
 							variant='secondaryGray'
 							aria-label='Close'
-							popovertarget={id}
+							popoverTarget={id}
 						>
 							<Icon
 								def={faClose}
@@ -172,7 +172,7 @@ const GuestDropdownControl = ({
 							</Button>
 							<Button
 								startIcon={{ def: faCheck }}
-								popovertarget={id}
+								popoverTarget={id}
 								data-popover-last-button
 							>
 								Apply

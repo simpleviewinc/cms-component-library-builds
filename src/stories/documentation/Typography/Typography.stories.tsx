@@ -1,13 +1,13 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import React from 'react';
 import TypographyComponent, { TypographyProps } from './Typography';
 
 export default {
 	title: 'Universal Styles/Typography',
 	component: TypographyComponent,
-} as ComponentMeta<typeof TypographyComponent>;
+} as Meta<typeof TypographyComponent>;
 
-const Template: ComponentStory<typeof TypographyComponent> = (
+const Template: StoryFn<typeof TypographyComponent> = (
 	args: TypographyProps,
 ) => {
 	return <TypographyComponent {...args} />;

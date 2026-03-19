@@ -1,105 +1,113 @@
-import React, { forwardRef } from 'react';
-import { SVComponent, HeadingType } from '../../types/shared';
+import React, { useId } from 'react';
+import {
+	ImageType,
+	SVComponentWithRef,
+	SVSharedCollectionTypeBase,
+} from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import type { ListingType } from '../../types/LEO/ListingType';
-import type { ListingDetailType } from '../../types/LEO/detail/ListingDetailType';
-import { ListingCategoryMap } from '../../types/LEO/LEOSharedTypes';
-import LodgingMapPinSlide from './variants/LodgingMapPinSlide';
-import AttractionMapPinSlide from './variants/AttractionMapPinSlide';
-import RestaurantMapPinSlide from './variants/RestaurantMapPinSlide';
-import DefaultMapPinSlide from './variants/DefaultMapPinSlide';
-import { getListingVariantType } from '../../utils/utils';
+import { WrapLink } from '../Link';
+import { Text } from '../Text';
+import Rating from '../Rating';
+import SlideMedia from '../SlideMedia';
+import LineClamp from '../LineClamp';
 import styles from './MapPinSlide.module.css';
-import ErrorBoundary from '../ErrorBoundary';
 
-export type MapPinSlideProps = {
+export type MapPinSlideProps = Pick<
+	SVSharedCollectionTypeBase,
+	'title' | 'heading' | 'websiteUrl' | 'rating'
+> & {
+	asset?: ImageType;
 	/**
-	 * The object representing the data to display. Should be from a listing.
+	 * The text to display below the title in a slightly smaller type.
 	 */
-	data: ListingType | ListingDetailType;
+	subtitle?: string;
 	/**
-	 * An object with category IDs grouped into macro-categories.
+	 * The average rate to display. Should include the currency symbol.
 	 */
-	listingsCategoryMap: ListingCategoryMap;
-	/**
-	 * Determines the heading tag in the MapPinSlide's content section.
-	 */
-	heading?: HeadingType;
-	/**
-	 * The meta text that shows on a default slide variant.
-	 */
-	defaultContent?: string;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+	averageRate?: string;
+} & SVComponentWithRef;
 
 /**
  * MapPinSlide displays data as an image next to text. It is intended for use with the `Map` component.
  */
 
-const MapPinSlide = forwardRef<HTMLDivElement, MapPinSlideProps>(
-	function MapPinSlide(
-		{
-			data,
-			listingsCategoryMap,
-			heading = 3,
-			defaultContent,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: ['map-pin-slide', ...className.trim().split(' ')],
-			cssModules: [styles],
-		});
-		const dataType = getListingVariantType({
-			isListing: true,
-			isEvent: false,
-			isOffer: false,
-			listingsCategoryMap,
-			primaryCategory:
-				(data as ListingType).primary_category?.catid ||
-				(data as ListingDetailType).primaryCategory?.catid,
-		});
+const MapPinSlide = ({
+	title,
+	heading = 3,
+	subtitle,
+	averageRate,
+	websiteUrl,
+	rating,
+	asset,
+	className = '',
+	ref,
+	...otherProps
+}: MapPinSlideProps) => {
+	const id = useId();
+	const classes = getClasses({
+		classes: [
+			'map-pin-slide',
+			...className.trim().split(' '),
+			averageRate ? 'booking' : '',
+		],
+		cssModules: [styles],
+	});
 
-		const sharedProps = {
-			data,
-			heading,
-			className: classes,
-			ref,
-			...otherProps,
-		};
-
-		switch (dataType) {
-			case 'lodging':
-				return (
-					<ErrorBoundary name='Lodging Map Pin Slide'>
-						<LodgingMapPinSlide {...sharedProps} />
-					</ErrorBoundary>
-				);
-			case 'restaurant':
-				return (
-					<ErrorBoundary name='Restaurant Map Pin Slide'>
-						<RestaurantMapPinSlide {...sharedProps} />
-					</ErrorBoundary>
-				);
-			case 'attraction':
-				return (
-					<ErrorBoundary name='Attraction Map Pin Slide'>
-						<AttractionMapPinSlide {...sharedProps} />
-					</ErrorBoundary>
-				);
-			default:
-				return (
-					<ErrorBoundary name='Slide Map Pin Slide'>
-						<DefaultMapPinSlide
-							defaultContent={defaultContent}
-							{...sharedProps}
-						/>
-					</ErrorBoundary>
-				);
-		}
-	},
-);
+	return (
+		<div
+			className={classes}
+			ref={ref}
+			aria-labelledby={`${id}_title`}
+			{...otherProps}
+		>
+			<div className={styles.details}>
+				<WrapLink
+					link={websiteUrl ? { url: websiteUrl } : undefined}
+					className={styles['wrap-link']}
+				>
+					<Text
+						className={styles['map-pin-slide-title']}
+						id={`${id}_title`}
+						as={`h${heading}`}
+						variant='textSm'
+						weight='semibold'
+					>
+						{title}
+					</Text>
+				</WrapLink>
+				{averageRate && (
+					<p className={styles['meta-text-booking']}>
+						<span className={styles['average-price']}>
+							${averageRate}
+						</span>{' '}
+						avg. rate
+					</p>
+				)}
+				{subtitle && (
+					<LineClamp maxLine={2}>
+						<p className={styles['meta-text']}>
+							{subtitle}
+						</p>
+					</LineClamp>
+				)}
+				{rating && (
+					<Rating
+						className={styles.rating}
+						rating={rating.rating}
+						ratingLink={rating.link}
+						ratingType='tripAdvisor'
+						tripAdvisorRatingImageUrl={rating.image}
+					/>
+				)}
+			</div>
+			{asset && (
+				<SlideMedia
+					asset={{ ...asset, type: 'image' }}
+					aspectRatio={[1, 1]}
+				/>
+			)}
+		</div>
+	);
+};
 
 export default MapPinSlide;

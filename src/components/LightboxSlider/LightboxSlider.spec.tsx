@@ -2,12 +2,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import {
-	accommodation,
-	restaurant,
-	attraction,
-} from '../../utils/test-data';
+import { lodging, restaurant, attraction } from '../../utils/test-data';
 import LightboxSlider from './LightboxSlider';
+import { getAssetUrl } from '../../utils/utils';
 
 expect.extend(toHaveNoViolations);
 
@@ -16,12 +13,12 @@ jest.mock('swiper/react', () => ({
 	SwiperSlide: jest.fn(({ children }) => <div>{children}</div>),
 }));
 
-const itemArray = [accommodation, restaurant, attraction];
+const itemArray = [lodging, restaurant, attraction];
 const mappedLightboxSliderItems = itemArray.map((item) => ({
 	_id: item._id,
-	source: item.asset.videourl || item.asset.thumbnail,
+	source: getAssetUrl({ asset: item.asset, isVideo: true }),
 	type: item.asset.type,
-	defaultImage: item.asset.thumbnail,
+	defaultImage: getAssetUrl({ asset: item.asset }),
 	caption: item.title,
 }));
 const numberOfSlides = mappedLightboxSliderItems.length;

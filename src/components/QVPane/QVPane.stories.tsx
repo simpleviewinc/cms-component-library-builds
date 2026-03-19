@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
-import { StoryFn, Meta } from '@storybook/react';
+import { StoryFn, Meta } from '@storybook/react-webpack5';
 import { faLocationDot } from '@fortawesome/pro-regular-svg-icons';
 import QVPane from './QVPane';
 import Image from '../Image';
 import Icon from '../Icon';
 import { Text } from '../Text';
 import { WrapLink } from '../Link';
-import { accommodation } from '../../utils/test-data';
+import { lodging } from '../../utils/test-data';
 import { SVComponentWithChildren } from '../../types/shared';
+import { getAssetUrl } from '../../utils/utils';
 
 const Demo = ({ children }: SVComponentWithChildren) => {
 	const [quickviewPaneOpen, setQuickviewPaneOpen] = useState<
@@ -47,7 +48,7 @@ const Demo = ({ children }: SVComponentWithChildren) => {
 	);
 };
 
-const meta: Meta = {
+export default {
 	title: 'Widgets/Quick View Pane',
 	component: Demo,
 	parameters: {
@@ -58,37 +59,37 @@ const meta: Meta = {
 			},
 		},
 	},
-};
-
-export default meta;
+} as Meta<typeof Demo>;
 
 const Template: StoryFn = (args) => <Demo {...args} />;
-export const AccommodationShort = Template.bind({});
-AccommodationShort.args = {
+export const LodgingShort = Template.bind({});
+LodgingShort.args = {
 	children: (
 		<div>
 			<Image
-				id={accommodation.asset._id}
+				id={lodging.asset._id}
 				defaultSource={{
-					imageUrl: accommodation.asset.thumbnail,
+					url: getAssetUrl({
+						asset: lodging.asset,
+					}),
 				}}
 			/>
-			<WrapLink link={accommodation.link}>
-				<h3>{accommodation.title}</h3>
+			<WrapLink link={lodging.link}>
+				<h3>{lodging.title}</h3>
 			</WrapLink>
-			{!!accommodation.region && (
+			{!!lodging.region && (
 				<Text style={{ marginBottom: '10px' }}>
 					<Icon
 						def={faLocationDot}
 						style={{ marginRight: '5px' }}
 					/>
-					{accommodation.region.title}
+					{lodging.region.title}
 				</Text>
 			)}
-			{!!accommodation.rating && (
+			{!!lodging.rating && (
 				<WrapLink
 					link={{
-						url: accommodation.rating.link,
+						url: lodging.rating.link,
 						target: '_blank',
 					}}
 				>
@@ -96,42 +97,44 @@ AccommodationShort.args = {
 						id='rating-image'
 						style={{ marginBottom: '10px' }}
 						defaultSource={{
-							imageUrl: accommodation.rating.image,
+							url: lodging.rating.image,
 						}}
-						alt={`${accommodation.rating.rating} star rating`}
+						alt={`${lodging.rating.rating} star rating`}
 					/>
 				</WrapLink>
 			)}
-			<Text>{accommodation.description}</Text>
+			<Text>{lodging.description}</Text>
 		</div>
 	),
 };
-export const AccommodationLong = Template.bind({});
-AccommodationLong.args = {
+export const LodgingLong = Template.bind({});
+LodgingLong.args = {
 	children: (
 		<div>
 			<Image
-				id={accommodation.asset._id}
+				id={lodging.asset._id}
 				defaultSource={{
-					imageUrl: accommodation.asset.thumbnail,
+					url: getAssetUrl({
+						asset: lodging.asset,
+					}),
 				}}
 			/>
-			<WrapLink link={accommodation.link}>
-				<h3>{accommodation.title}</h3>
+			<WrapLink link={lodging.link}>
+				<h3>{lodging.title}</h3>
 			</WrapLink>
-			{!!accommodation.region && (
+			{!!lodging.region && (
 				<Text style={{ marginBottom: '10px' }}>
 					<Icon
 						def={faLocationDot}
 						style={{ marginRight: '5px' }}
 					/>
-					{accommodation.region.title}
+					{lodging.region.title}
 				</Text>
 			)}
-			{!!accommodation.rating && (
+			{!!lodging.rating && (
 				<WrapLink
 					link={{
-						url: accommodation.rating.link,
+						url: lodging.rating.link,
 						target: '_blank',
 					}}
 				>
@@ -139,17 +142,17 @@ AccommodationLong.args = {
 						id='rating-image'
 						style={{ marginBottom: '10px' }}
 						defaultSource={{
-							imageUrl: accommodation.rating.image,
+							url: lodging.rating.image,
 						}}
-						alt={`${accommodation.rating.rating} star rating`}
+						alt={`${lodging.rating.rating} star rating`}
 					/>
 				</WrapLink>
 			)}
-			<Text>{accommodation.description}</Text>
-			<Text>{accommodation.description}</Text>
-			<Text>{accommodation.description}</Text>
-			<Text>{accommodation.description}</Text>
-			<Text>{accommodation.description}</Text>
+			<Text>{lodging.description}</Text>
+			<Text>{lodging.description}</Text>
+			<Text>{lodging.description}</Text>
+			<Text>{lodging.description}</Text>
+			<Text>{lodging.description}</Text>
 		</div>
 	),
 };

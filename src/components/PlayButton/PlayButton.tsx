@@ -1,11 +1,10 @@
-import React, { forwardRef } from 'react';
-
-import { SVComponent } from '../../types/shared';
+import React from 'react';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import styles from './PlayButton.module.css';
 import ErrorBoundary from '../ErrorBoundary';
 import PlayButtonIconLarge from './PlayButtonIconLarge';
 import PlayButtonIconMedium from './PlayButtonIconMedium';
+import styles from './PlayButton.module.css';
 
 export type PlayButtonProps = {
 	/**
@@ -16,12 +15,30 @@ export type PlayButtonProps = {
 	 * Sets the `aria-label` of the button, defaults to `Play Video`.
 	 */
 	label?: string;
-	/**
-	 * Allows the `button` tag to be toggled. This will need to be set to false when used with `LightboxButton` as a wrapper.
-	 */
-	isButton?: boolean;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLButtonElement>;
+} & (
+	| (SVComponentWithRef<'button'> & {
+			/**
+			 * Allows the `button` tag to be toggled. Defaults to `true`. Set to `false` when used with `LightboxButton` as a wrapper.
+			 */
+			isButton?: true;
+	  })
+	| (SVComponentWithRef<'div'> & {
+			/**
+			 * Allows the `button` tag to be toggled. Set to `false` when used with `LightboxButton` as a wrapper.
+			 */
+			isButton: false;
+	  })
+);
+
+function isButtonProps(
+	props: PlayButtonProps,
+): props is SVComponentWithRef<'button'> & {
+	size?: 'medium' | 'large';
+	label?: string;
+	isButton?: true;
+} {
+	return props.isButton !== false;
+}
 
 /**
  * The `PlayButton` component is a button that displays a play
@@ -42,19 +59,16 @@ export type PlayButtonProps = {
  * random image with a semi-opaque black overlay to
  * demonstrate how it looks in different scenarios.
  */
-const PlayButton = forwardRef<
-	HTMLButtonElement | HTMLDivElement,
-	PlayButtonProps
->(function PlayButton(
-	{
+const PlayButton = (props: PlayButtonProps) => {
+	const {
 		size = 'large',
 		label = 'Play Video',
 		className = '',
-		isButton = true,
-		...args
-	},
-	ref,
-) {
+		// eslint-disable-next-line @typescript-eslint/no-unused-vars
+		isButton,
+		...rest
+	} = props;
+
 	let sizeActual = size;
 
 	if (size !== 'large' && size !== 'medium') {
@@ -87,25 +101,24 @@ const PlayButton = forwardRef<
 
 	return (
 		<ErrorBoundary name='PlayButton'>
-			{isButton ? (
+			{isButtonProps(props) ? (
 				<button
 					aria-label={label}
-					ref={ref as React.RefObject<HTMLButtonElement>}
 					className={classes}
-					{...args}
+					{...(rest as React.ComponentPropsWithRef<'button'>)}
 				>
 					<Icon />
 				</button>
 			) : (
 				<div
-					ref={ref as React.RefObject<HTMLDivElement>}
 					className={classes}
+					{...(rest as React.ComponentPropsWithRef<'div'>)}
 				>
 					<Icon />
 				</div>
 			)}
 		</ErrorBoundary>
 	);
-});
+};
 
 export default PlayButton;

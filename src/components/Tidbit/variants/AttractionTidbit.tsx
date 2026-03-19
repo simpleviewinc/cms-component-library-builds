@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import TidbitLayoutTemplate, {
 	TidbitLayoutTemplateProps,
 } from './TidbitLayoutTemplate';
@@ -6,48 +6,51 @@ import { getClasses } from '../../../lib/componentLib';
 import { WrapLink } from '../../Link';
 import Rating from '../../Rating';
 import styles from '../Tidbit.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const AttractionTidbit = forwardRef<
-	HTMLElement,
-	TidbitLayoutTemplateProps
->(function AttractionTidbit(
-	{ data, heading = 2, className = '', ...otherProps },
+export interface AttractionTidbitProps
+	extends TidbitLayoutTemplateProps,
+		Pick<SVSharedCollectionTypeBase, 'region' | 'rating'> {}
+
+const AttractionTidbit = ({
+	heading = 2,
+	className = '',
+	region,
+	rating,
 	ref,
-) {
+	...otherProps
+}: AttractionTidbitProps) => {
 	const classes = getClasses({
 		classes: ['attraction', ...className.trim().split(' ')],
 		cssModules: [styles],
 	});
 
-	const metaTextTitle = data.region && data.region.title;
-
-	const metaTextBody = data.rating ? (
-		<WrapLink
-			className={styles.rating}
-			link={{
-				url: data.rating.link,
-				target: '_blank',
-			}}
-		>
-			<Rating
-				ratingType='tripAdvisor'
-				tripAdvisorRatingImageUrl={data.rating.image}
-				rating={data.rating.rating}
-			/>
-		</WrapLink>
-	) : undefined;
-
 	return (
 		<TidbitLayoutTemplate
 			className={classes}
-			data={data}
 			heading={heading}
-			metaTextTitle={metaTextTitle}
-			metaTextBody={metaTextBody}
+			metaTextTitle={region?.title}
+			metaTextBody={
+				rating && (
+					<WrapLink
+						className={styles.rating}
+						link={{
+							url: rating.link,
+							target: '_blank',
+						}}
+					>
+						<Rating
+							ratingType='tripAdvisor'
+							tripAdvisorRatingImageUrl={rating.image}
+							rating={rating.rating}
+						/>
+					</WrapLink>
+				)
+			}
 			ref={ref}
 			{...otherProps}
 		/>
 	);
-});
+};
 
 export default AttractionTidbit;

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Meta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-webpack5';
 import ButtonWidget, { type ButtonWidgetProps } from './ButtonWidget';
 import { LinkProps } from '../Link';
 

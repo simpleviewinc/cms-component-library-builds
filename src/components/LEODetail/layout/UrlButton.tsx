@@ -1,10 +1,10 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import {
 	faChevronRight,
 	faGlobe,
 } from '@fortawesome/pro-regular-svg-icons';
 import ErrorBoundary from '../../ErrorBoundary';
-import { SVComponent } from '../../../types/shared';
+import { SVComponentWithRef } from '../../../types/shared';
 import { getClasses } from '../../../lib/componentLib';
 import Link, { LinkProps } from '../../Link';
 import Icon, { IconProps } from '../../Icon';
@@ -35,56 +35,54 @@ export type UrlButtonProps = {
 	 * The link's ending icon. Only active if `useEndIcon` is true.
 	 */
 	endIcon?: IconProps;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLAnchorElement>;
+} & SVComponentWithRef<'a'>;
 
-const UrlButton = forwardRef<HTMLAnchorElement, UrlButtonProps>(
-	function UrlButton(
-		{
-			url,
-			variant = 'primary',
-			text = 'Visit Website',
-			startIcon = {
-				def: faGlobe,
-				iconSize: 'md',
-			},
-			useEndIcon,
-			endIcon = {
-				def: faChevronRight,
-				iconSize: 'md',
-			},
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'link-button',
-				useEndIcon ? 'icons' : '',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-
-		return (
-			<ErrorBoundary name='UrlButton'>
-				<Link
-					ref={ref}
-					className={classes}
-					to={{ url }}
-					variant={variant}
-					{...otherProps}
-				>
-					<span className={styles['link-button-content']}>
-						{startIcon !== null && <Icon {...startIcon} />}
-						{text}
-						{useEndIcon && <Icon {...endIcon} />}
-					</span>
-				</Link>
-			</ErrorBoundary>
-		);
+const UrlButton = ({
+	url,
+	variant = 'primary',
+	text = 'Visit Website',
+	startIcon = {
+		def: faGlobe,
+		iconSize: 'md',
 	},
-);
+	useEndIcon,
+	endIcon = {
+		def: faChevronRight,
+		iconSize: 'md',
+	},
+	className = '',
+	ref,
+	...otherProps
+}: UrlButtonProps) => {
+	const classes = getClasses({
+		classes: [
+			'link-button',
+			useEndIcon ? 'icons' : '',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
+
+	return (
+		<ErrorBoundary name='UrlButton'>
+			<Link
+				ref={ref}
+				className={classes}
+				to={{ url }}
+				variant={variant}
+				{...(otherProps as Omit<
+					React.AnchorHTMLAttributes<HTMLAnchorElement>,
+					'href' | 'target'
+				>)}
+			>
+				<span className={styles['link-button-content']}>
+					{startIcon !== null && <Icon {...startIcon} />}
+					{text}
+					{useEndIcon && <Icon {...endIcon} />}
+				</span>
+			</Link>
+		</ErrorBoundary>
+	);
+};
 
 export default UrlButton;

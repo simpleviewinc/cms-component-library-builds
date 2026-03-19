@@ -1,35 +1,64 @@
-import React, { forwardRef } from 'react';
+import React, { useMemo } from 'react';
 import ErrorBoundary from '../../ErrorBoundary';
 import { getClasses } from '../../../lib/componentLib';
-import type { LEODetailVariantType } from './types';
-import type { ListingDetailType } from '../../../types/LEO/detail/ListingDetailType';
-import LEODetailLayout from '../layout/LEODetailLayout/LEODetailLayout';
-import buildAccordionTabs from '../layout/buildAccordionTabs';
+import LEODetailLayout, {
+	LEODetailLayoutProps,
+} from '../layout/LEODetailLayout/LEODetailLayout';
+import { accordionTabFactory } from '../layout/buildAccordionTabs';
 import SidebarListingContactDetails from '../layout/SidebarListingContactDetails';
 import TripAdvisorReviews from '../layout/TripAdvisorReviews';
-import PriceScale from '../../PriceScale';
+import PriceScale, { PriceRatingType } from '../../PriceScale';
 import HoursOpen from '../layout/HoursOpen';
 import Socials from '../layout/Socials';
 import UrlButton from '../layout/UrlButton';
 import HeaderText from '../layout/HeaderText';
 import styles from './RestaurantDetail.module.css';
+import { SVSharedCollectionTypeBase } from '../../../types/shared';
 
-const RestaurantDetail = forwardRef<
-	HTMLDivElement,
-	LEODetailVariantType
->(function RestaurantDetail(
-	{
-		data,
-		sidebarChildren,
-		headerChildren,
-		accordionTabs,
-		listingsCategoryMap,
-		nonLEOListingCategoryMap,
-		className = '',
-		...otherProps
-	},
-	ref,
-) {
+type RestaurantDetailProps = Pick<
+	SVSharedCollectionTypeBase,
+	| 'description'
+	| 'address'
+	| 'phone'
+	| 'phoneTollFree'
+	| 'email'
+	| 'region'
+	| 'category'
+	| 'websiteUrl'
+	| 'hoursOfOperation'
+	| 'tripAdvisor'
+	| 'social'
+	| 'longitude'
+	| 'latitude'
+	| 'amenities'
+	| 'similar'
+> & {
+	priceRating?: PriceRatingType;
+} & LEODetailLayoutProps;
+
+const RestaurantDetail = ({
+	description,
+	address,
+	phone,
+	phoneTollFree,
+	email,
+	region,
+	category,
+	websiteUrl,
+	priceRating,
+	hoursOfOperation,
+	tripAdvisor,
+	social,
+	longitude,
+	latitude,
+	amenities,
+	similar,
+	sidebarChildren,
+	headerChildren,
+	accordionTabs,
+	className = '',
+	...otherProps
+}: RestaurantDetailProps) => {
 	const classes = getClasses({
 		classes: [
 			'leo-detail-restaurant',
@@ -37,55 +66,45 @@ const RestaurantDetail = forwardRef<
 		],
 		cssModules: [styles],
 	});
-	const listingData = data as ListingDetailType;
+
+	const hasContactInfo = address || phone || phoneTollFree || email;
+
 	const headerChildrenEls = (
 		<div className={styles['header-content-wrapper']}>
-			{listingData.region && listingData.primaryCategory && (
-				<HeaderText
-					text={[
-						listingData.region,
-						listingData.primaryCategory.subcatname,
-					]}
-				/>
-			)}
-			{listingData.weburl && (
-				<UrlButton url={listingData.weburl} />
-			)}
+			<HeaderText text={[region?.title, category?.title]} />
+			{websiteUrl && <UrlButton url={websiteUrl} />}
 		</div>
 	);
 
 	const sidebarChildrenEls = (
 		<div className={styles['sidebar-wrapper']}>
 			<div className={styles['contact-wrapper']}>
-				{listingData.priceScale && (
+				{priceRating && (
 					<div className={styles['price-wrapper']}>
 						<span className={styles['price-wrapper-label']}>
 							Price:{' '}
 						</span>
-						<PriceScale level={listingData.priceScale} />
+						<PriceScale level={priceRating} />
 					</div>
 				)}
-				<SidebarListingContactDetails
-					listingData={listingData}
-				/>
+				{hasContactInfo && (
+					<SidebarListingContactDetails
+						address={address}
+						phone={phone}
+						phoneTollFree={phoneTollFree}
+						email={email}
+					/>
+				)}
 			</div>
-			{listingData.hoursOfOperation && (
-				<HoursOpen
-					hoursOfOperation={listingData.hoursOfOperation}
-				/>
+			{hoursOfOperation && (
+				<HoursOpen hoursOfOperation={hoursOfOperation} />
 			)}
-			{listingData.tripAdvisor?.rating && (
-				<TripAdvisorReviews
-					tripAdvisor={listingData.tripAdvisor}
-				/>
-			)}
-			{listingData.social && (
-				<Socials socials={listingData.social} />
-			)}
-			{listingData.weburl && (
+			{tripAdvisor && <TripAdvisorReviews {...tripAdvisor} />}
+			{social && <Socials socials={social} />}
+			{websiteUrl && (
 				<UrlButton
 					className='hide-on-mobile'
-					url={listingData.weburl}
+					url={websiteUrl}
 					variant='link'
 					useEndIcon
 				/>
@@ -93,27 +112,29 @@ const RestaurantDetail = forwardRef<
 		</div>
 	);
 
-	const accordionTabEls = buildAccordionTabs(
-		listingData,
-		listingsCategoryMap,
-		nonLEOListingCategoryMap,
+	const accordionTabEls = useMemo(
+		() => [
+			...accordionTabFactory.overview({ description }),
+			...accordionTabFactory.map({ longitude, latitude }),
+			...accordionTabFactory.amenities({ amenities }),
+			...accordionTabFactory.similar({ similar }),
+		],
+		[description, longitude, latitude, amenities, similar],
 	);
 
 	return (
 		<ErrorBoundary name='Restaurant Detail'>
 			<LEODetailLayout
-				ref={ref}
 				className={classes}
-				leoType='restaurant'
-				data={data}
 				headerChildren={headerChildren || headerChildrenEls}
 				sidebarChildren={sidebarChildren || sidebarChildrenEls}
 				accordionTabs={accordionTabs || accordionTabEls}
 				defaultOpenAccordionTab='overview'
+				favoritesKey='restaurant'
 				{...otherProps}
 			/>
 		</ErrorBoundary>
 	);
-});
+};
 
 export default RestaurantDetail;

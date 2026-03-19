@@ -4,6 +4,7 @@ import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import ImageBox from './ImageBox';
 import { image } from '../../utils/test-data/Widgets/image';
+import transformWidgetImageToMediaType from '../../stories/utils/transformWidgetImageToMediaType';
 
 const caption = `Yeah, but your scientists were so preoccupied with whether or not they could, they didn't stop to think if they should. Yeah, but John, if The Pirates of the Caribbean breaks down, the pirates don't eat the tourists. Life finds a way. They're using our own satellites against us. And the clock is ticking.`;
 
@@ -11,9 +12,10 @@ expect.extend(toHaveNoViolations);
 
 describe('ImageBox', () => {
 	it('renders an image', () => {
+		const mediaImage = transformWidgetImageToMediaType(image);
 		render(
 			<ImageBox
-				image={image}
+				image={mediaImage}
 				data-testid='test-image-box'
 			/>,
 		);
@@ -27,9 +29,10 @@ describe('ImageBox', () => {
 	});
 
 	it('renders a caption', () => {
+		const mediaImage = transformWidgetImageToMediaType(image);
 		render(
 			<ImageBox
-				image={image}
+				image={mediaImage}
 				caption={caption}
 				data-testid='test-image-box'
 			/>,
@@ -40,9 +43,13 @@ describe('ImageBox', () => {
 	});
 
 	it('renders an image with a 3:2 aspect ratio by default', () => {
+		const mediaImage = transformWidgetImageToMediaType(
+			image,
+			[3, 2],
+		);
 		render(
 			<ImageBox
-				image={image}
+				image={mediaImage}
 				data-testid='test-image-box'
 			/>,
 		);
@@ -57,11 +64,14 @@ describe('ImageBox', () => {
 		expect(imageHeightIsCorrect).toBeTruthy();
 	});
 
-	it('renders an image with a 16:9 aspect ratio if "aspectRatio" is set to "16:9"', () => {
+	it('renders an image with a 16:9 aspect ratio if transformed with 16:9', () => {
+		const mediaImage = transformWidgetImageToMediaType(
+			image,
+			[16, 9],
+		);
 		render(
 			<ImageBox
-				image={image}
-				aspectRatio={[16, 9]}
+				image={mediaImage}
 				data-testid='test-image-box'
 			/>,
 		);
@@ -77,9 +87,10 @@ describe('ImageBox', () => {
 	});
 
 	it('hides photo credits if "showCredits" is false', () => {
+		const mediaImage = transformWidgetImageToMediaType(image);
 		render(
 			<ImageBox
-				image={image}
+				image={mediaImage}
 				hidePhotoCredit
 				data-testid='test-image-box'
 			/>,
@@ -91,9 +102,10 @@ describe('ImageBox', () => {
 	});
 
 	it('hides the photo credit icon if "hidePhotoCreditIcon" is true', () => {
+		const mediaImage = transformWidgetImageToMediaType(image);
 		render(
 			<ImageBox
-				image={image}
+				image={mediaImage}
 				hidePhotoCreditIcon
 				data-testid='test-image-box'
 			/>,
@@ -107,7 +119,8 @@ describe('ImageBox', () => {
 	});
 
 	it('should not have any testable a11y violations', async () => {
-		const { container } = render(<ImageBox image={image} />);
+		const mediaImage = transformWidgetImageToMediaType(image);
+		const { container } = render(<ImageBox image={mediaImage} />);
 		const results = await axe(container);
 
 		expect(results).toHaveNoViolations();

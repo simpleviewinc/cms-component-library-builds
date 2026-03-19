@@ -1,10 +1,12 @@
 :where(.postcard-event .subcat),
 :where(.postcard-event .venue) {
-	color: var(--gray-600);
+	--postcard-event-text-color-override: var(--gray-600);
+	color: var(--postcard-event-text-color-override);
 }
 
 :where(.postcard-event .subcat) {
-	display: none;
+	--postcard-event-subcat-display-override: none;
+	display: var(--postcard-event-subcat-display-override);
 }
 
 :where(.postcard-event .text-content a.venue-wrapper) {
@@ -14,14 +16,20 @@
 }
 
 :where(.postcard-event .text-content) {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
+	--postcard-event-text-content-display-override: flex;
+	--postcard-event-text-content-flex-direction-override: column;
+	--postcard-event-text-content-gap-override: 2px;
+	display: var(--postcard-event-text-content-display-override);
+	flex-direction: var(
+		--postcard-event-text-content-flex-direction-override
+	);
+	gap: var(--postcard-event-text-content-gap-override);
 }
 
 @container (min-width: 35em) {
 	:where(.postcard-event .subcat) {
-		display: block;
+		--postcard-event-subcat-display-override: block;
+		display: var(--postcard-event-subcat-display-override);
 	}
 	:where(.postcard-event :global(.date)) {
 		width: 68px;
@@ -49,12 +57,24 @@
 @container (min-width: 56.25em) {
 	:where(.postcard-event .subcat),
 	:where(.postcard-event .venue) {
-		font-size: var(--font-size-text-md);
-		letter-spacing: var(--font-letterspacing-text-md);
-		line-height: var(--font-lineheight-text-md);
+		--postcard-event-text-font-size-override: var(
+			--font-size-text-md
+		);
+		--postcard-event-text-letter-spacing-override: var(
+			--font-letterspacing-text-md
+		);
+		--postcard-event-text-line-height-override: var(
+			--font-lineheight-text-md
+		);
+		font-size: var(--postcard-event-text-font-size-override);
+		letter-spacing: var(
+			--postcard-event-text-letter-spacing-override
+		);
+		line-height: var(--postcard-event-text-line-height-override);
 	}
 
 	:where(.postcard-event .text-content) {
-		gap: 4px;
+		--postcard-event-text-content-gap-override: 4px;
+		gap: var(--postcard-event-text-content-gap-override);
 	}
 }

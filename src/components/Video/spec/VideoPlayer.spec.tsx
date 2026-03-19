@@ -1,7 +1,7 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
-import ReactPlayer from 'react-player/lazy';
+import ReactPlayer from 'react-player';
 import VideoPlayer from '../VideoPlayer';
 
 expect.extend(toHaveNoViolations);
@@ -18,13 +18,6 @@ jest.mock('react', () => ({
 	useEffect: jest.fn(),
 }));
 
-// Replace react-player/lazy with react-player
-// Fix Segmentation Fault when using 'react-player/lazy' in tests
-// Learn more: https://github.com/cookpete/react-player/issues/1391
-jest.mock('react-player/lazy', () => {
-	return jest.requireActual('react-player');
-});
-
 describe('VideoPlayer', () => {
 	it('renders a vertical video', async () => {
 		render(
@@ -39,15 +32,15 @@ describe('VideoPlayer', () => {
 	});
 
 	it('can play a YouTube video', () => {
-		expect(ReactPlayer.canPlay(videos.youtube)).toBeTruthy();
+		expect(ReactPlayer.canPlay?.(videos.youtube)).toBeTruthy();
 	});
 
 	it('can play a Vimeo video', () => {
-		expect(ReactPlayer.canPlay(videos.vimeo)).toBeTruthy();
+		expect(ReactPlayer.canPlay?.(videos.vimeo)).toBeTruthy();
 	});
 
 	it('can play an MP4', () => {
-		expect(ReactPlayer.canPlay(videos.mp4)).toBeTruthy();
+		expect(ReactPlayer.canPlay?.(videos.mp4)).toBeTruthy();
 	});
 
 	it('should not have any testable a11y violations', async () => {

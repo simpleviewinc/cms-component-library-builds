@@ -1,11 +1,10 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faChevronRight } from '@fortawesome/pro-solid-svg-icons';
-import { SVComponent, HeadingType } from '../../types/shared';
+import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
-import { CategoryMap, DataType } from '../../types/data-types';
-import Cover from '../Cover';
+import Cover, { CoverProps } from '../Cover';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
-import Postcard from '../Postcard';
+import Postcard, { PostcardProps } from '../Postcard';
 import { LinkProps } from '../Link';
 import { IconProps } from '../Icon';
 import ErrorBoundary from '../ErrorBoundary';
@@ -13,13 +12,13 @@ import styles from './DynamicMarquee.module.css';
 
 export type DynamicMarqueeProps = {
 	/**
-	 * The array of objects representing the data to display.
+	 * The feature slide data that dsiplays as a Cover.
 	 */
-	data: DataType[];
+	featureSlide: CoverProps;
 	/**
-	 * An object with category IDs grouped into macro-categories.
+	 * The array of objects representing the non-feature slide data to display as Postcards.
 	 */
-	listingsCategoryMap: CategoryMap;
+	slides: PostcardProps[];
 	/**
 	 * Determines the heading tag for the slides.
 	 */
@@ -48,128 +47,113 @@ export type DynamicMarqueeProps = {
 	 * Remove the default max width and inline padding
 	 */
 	fullwidth?: boolean;
-} & SVComponent &
-	React.HTMLAttributes<HTMLElement>;
+} & SVComponentWithRef;
 
 /**
  * Dynamic Marquee displays data as a cover and three postcards.
  */
 
-const DynamicMarquee = forwardRef<HTMLDivElement, DynamicMarqueeProps>(
-	function DynamicMarquee(
-		{
-			data,
-			listingsCategoryMap,
-			slideHeading = 3,
-			heading = 2,
-			headingTitle,
-			headingLink,
-			headingLinkEndIcon = {
-				def: faChevronRight,
-				iconSize: 'sm',
-			},
-			headingButtonText = 'View All',
-			fullwidth,
-			className = '',
-			...otherProps
-		},
-		ref,
-	) {
-		const classes = getClasses({
-			classes: [
-				'dynamic-marquee',
-				fullwidth ? 'full-width' : 'contained-width',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
+const DynamicMarquee = ({
+	featureSlide,
+	slides,
+	slideHeading = 3,
+	heading = 2,
+	headingTitle,
+	headingLink,
+	headingLinkEndIcon = {
+		def: faChevronRight,
+		iconSize: 'sm',
+	},
+	headingButtonText = 'View All',
+	fullwidth,
+	className = '',
+	ref,
+	...otherProps
+}: DynamicMarqueeProps) => {
+	const classes = getClasses({
+		classes: [
+			'dynamic-marquee',
+			fullwidth ? 'full-width' : 'contained-width',
+			...className.trim().split(' '),
+		],
+		cssModules: [styles],
+	});
 
-		const sanitizedArr = data.slice(0, 4);
+	const sanitizedArr = slides.slice(0, 3);
 
-		if (data.length > 4) {
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					`Dynamic Marquee: Received too many slides in data. Only the first four will render.`,
-				);
-			}
+	if (!featureSlide) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Marquee: A featureSlide must be provided to render.`,
+			);
 		}
-		if (data.length < 4) {
-			if (
-				typeof process !== 'undefined' &&
-				process.env?.NODE_ENV !== 'production'
-			) {
-				// eslint-disable-next-line no-console
-				console.warn(
-					`Dynamic Marquee: Requires four slides to render but ${data.length} provided. Component will not render.`,
-				);
-			}
-			return <div />;
+	}
+	if (slides.length > 3) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Marquee: Received too many slides in data. Only the first three will render.`,
+			);
 		}
-		return (
-			<ErrorBoundary name='Dynamic Marquee'>
-				<div
-					ref={ref}
-					className={classes}
-					{...otherProps}
-				>
-					<CollectionHeader
-						className={styles.header}
-						title={headingTitle}
-						heading={heading}
-						link={headingLink}
-						linkEndIcon={headingLinkEndIcon}
-						buttonName={headingButtonText}
-					/>
-					<div className={styles['content-wrapper']}>
-						{sanitizedArr.map(
-							(datum, index) =>
-								index === 0 && (
-									<Cover
-										className={
-											styles['slide-primary']
-										}
-										key={datum.recid}
-										heading={slideHeading}
-										listingsCategoryMap={
-											listingsCategoryMap
-										}
-										data={datum}
-									/>
-								),
-						)}
-						<div
-							className={
-								styles['slide-secondary-wrapper']
-							}
-						>
-							{sanitizedArr.map(
-								(datum, index) =>
-									index !== 0 && (
-										<Postcard
-											className={
-												styles[
-													'slide-secondary'
-												]
-											}
-											key={datum.recid}
-											heading={slideHeading}
-											listingsCategoryMap={
-												listingsCategoryMap
-											}
-											data={datum}
-										/>
-									),
-							)}
-						</div>
+	}
+	if (slides.length < 3) {
+		if (
+			typeof process !== 'undefined' &&
+			process.env?.NODE_ENV !== 'production'
+		) {
+			// eslint-disable-next-line no-console
+			console.warn(
+				`Dynamic Marquee: Requires three slides to render but ${slides.length} provided. Component will not render.`,
+			);
+		}
+		return <div />;
+	}
+	return (
+		<ErrorBoundary name='Dynamic Marquee'>
+			<div
+				ref={ref}
+				className={classes}
+				{...otherProps}
+			>
+				<CollectionHeader
+					className={styles.header}
+					title={headingTitle}
+					heading={heading}
+					link={headingLink}
+					linkEndIcon={headingLinkEndIcon}
+					buttonName={headingButtonText}
+				/>
+				<div className={styles['content-wrapper']}>
+					{featureSlide && (
+						<Cover
+							className={styles['slide-primary']}
+							key={featureSlide.id}
+							heading={slideHeading}
+							{...featureSlide}
+						/>
+					)}
+					<div className={styles['slide-secondary-wrapper']}>
+						{sanitizedArr.map((slide) => (
+							<Postcard
+								className={styles['slide-secondary']}
+								key={slide.id}
+								{...slide}
+								sponsored={false} // this is not styled to support sponsored. Supressing for now. DTN specific components are planned.
+								heading={slideHeading}
+							/>
+						))}
 					</div>
 				</div>
-			</ErrorBoundary>
-		);
-	},
-);
+			</div>
+		</ErrorBoundary>
+	);
+};
 
 export default DynamicMarquee;

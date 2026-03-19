@@ -3,18 +3,60 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import DynamicDateMarquee from './DynamicDateMarquee';
+import { createArgs as createCoverArgs } from '../Cover/Cover.stories';
 import * as testData from '../../utils/test-data';
 
 expect.extend(toHaveNoViolations);
 
 const eventsDataArr = [
-	testData.event,
-	{ ...testData.event, recid: 101 },
-	{ ...testData.event, recid: 102 },
-	{ ...testData.event, recid: 103 },
-	{ ...testData.event, recid: 104 },
-	{ ...testData.event, recid: 105 },
-	{ ...testData.slide, recid: 106 },
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '101',
+	},
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '102',
+	},
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '103',
+	},
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '104',
+	},
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '105',
+	},
+	{
+		title: testData.event.title,
+		link: testData.event.link,
+		date: testData.event.nextDate,
+		venue: testData.event.venue,
+		category: testData.event.cat,
+		id: '106',
+	},
 ];
 
 describe('Dynamic Date Marquee', () => {
@@ -29,8 +71,8 @@ describe('Dynamic Date Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={eventsDataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.slide)}
+				slides={eventsDataArr}
 			/>,
 		);
 
@@ -56,8 +98,8 @@ describe('Dynamic Date Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={eventsDataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.slide)}
+				slides={eventsDataArr}
 			/>,
 		);
 
@@ -77,45 +119,12 @@ describe('Dynamic Date Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={[testData.event, testData.event, testData.event]}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.slide)}
+				slides={eventsDataArr.slice(0, 2)}
 				data-testid='test-date-marquee'
 			/>,
 		);
 
-		expect(screen.queryByTestId('test-date-marquee')).toBeFalsy();
-	});
-
-	it('renders only the event data', () => {
-		render(
-			<DynamicDateMarquee
-				data={[
-					testData.slide,
-					testData.accommodation,
-					testData.event,
-					testData.event,
-					testData.event,
-					testData.event,
-					testData.event,
-				]}
-				slideHeading={6}
-				listingsCategoryMap={testData.listingsCategoryMap}
-			/>,
-		);
-
-		expect(
-			screen.queryAllByRole('heading', { level: 6 }),
-		).toHaveLength(5);
-	});
-
-	it('does not render when no event data passed', () => {
-		render(
-			<DynamicDateMarquee
-				data={[testData.slide, testData.accommodation]}
-				listingsCategoryMap={testData.listingsCategoryMap}
-				data-testid='test-date-marquee'
-			/>,
-		);
 		expect(screen.queryByTestId('test-date-marquee')).toBeFalsy();
 	});
 
@@ -130,8 +139,8 @@ describe('Dynamic Date Marquee', () => {
 						url: 'https://www.simpleviewinc.com',
 					},
 				}}
-				data={eventsDataArr}
-				listingsCategoryMap={testData.listingsCategoryMap}
+				featureSlide={createCoverArgs(testData.slide)}
+				slides={eventsDataArr}
 			/>,
 		);
 		const results = await axe(container);

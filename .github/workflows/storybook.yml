@@ -11,14 +11,10 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout 🛎️
-              uses: actions/checkout@v2.3.1
-              with:
-                  persist-credentials: false
-
+              uses: actions/checkout@v6.0.2
             - name: Fetch existing docs from pages branch 📚
               run: |
-                  git config --global url."https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/".insteadOf "git@github.com:"
-                  git fetch git@github.com:simpleviewinc/cms-component-library.git pages:pages || echo "Pages branch doesn't exist yet"
+                  git fetch origin pages:pages || echo "Pages branch doesn't exist yet"
                   if git rev-parse --verify pages >/dev/null 2>&1; then
                     git checkout pages -- docs || echo "No docs folder yet"
                     mkdir -p docs-build

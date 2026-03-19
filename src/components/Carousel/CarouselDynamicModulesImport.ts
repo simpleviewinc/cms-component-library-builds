@@ -1,6 +1,6 @@
-import type { CarouselComponentType } from './types';
+import type { CarouselComponentKey } from './types';
 
-const loadStyles = async (type: CarouselComponentType) => {
+const loadStyles = async (type: CarouselComponentKey) => {
 	let module;
 	switch (type) {
 		case 'card':

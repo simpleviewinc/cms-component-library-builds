@@ -1,11 +1,11 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { faCircle } from '@fortawesome/pro-solid-svg-icons';
 import { IconProps } from '../Icon';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import Sticker from '../Sticker';
-import styles from './DifficultySticker.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './DifficultySticker.module.css';
 
 export enum DifficultyLevel {
 	easy = 'difficulty-easy',
@@ -26,16 +26,16 @@ export type DifficultyStickerProps = {
 	 * The Font Awesome icon definition
 	 */
 	startIcon?: IconProps['def'];
-} & SVComponent &
-	React.HTMLAttributes<HTMLSpanElement>;
+} & SVComponentWithRef<'span'>;
 
-const DifficultySticker = forwardRef<
-	HTMLSpanElement,
-	DifficultyStickerProps
->(function Difficulty(
-	{ className = '', level, label, startIcon = faCircle, ...props },
+const DifficultySticker = ({
+	className = '',
+	level,
+	label,
+	startIcon = faCircle,
 	ref,
-) {
+	...props
+}: DifficultyStickerProps) => {
 	const classes = getClasses({
 		classes: [
 			'difficulty-sticker',
@@ -68,5 +68,5 @@ const DifficultySticker = forwardRef<
 			</span>
 		</ErrorBoundary>
 	);
-});
+};
 export default DifficultySticker;

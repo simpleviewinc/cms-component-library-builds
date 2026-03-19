@@ -1,9 +1,9 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { getClasses } from '../../lib/componentLib';
-import { SVComponent } from '../../types/shared';
+import { SVComponentWithRef } from '../../types/shared';
 import DateRange from '../DateRange';
-import styles from './OfferDateValid.module.css';
 import ErrorBoundary from '../ErrorBoundary';
+import styles from './OfferDateValid.module.css';
 
 export type OfferDateValidProps = {
 	/**
@@ -32,69 +32,60 @@ export type OfferDateValidProps = {
 	 * Sets the date format. This property ultimately gets passed into the `Date` component.
 	 */
 	format?: string;
-} & SVComponent &
-	React.HtmlHTMLAttributes<HTMLSpanElement>;
+} & SVComponentWithRef<'span'>;
 
 /**
  * The `OfferDateValid` component renders a prefix string with a date range or single date.
  */
-const OfferDateValid = forwardRef<HTMLSpanElement, OfferDateValidProps>(
-	function OfferDateValid(
-		{
-			startDate,
-			endDate,
-			validRangePrefix = 'Valid',
-			validStartDatePrefix = 'Valid Starting',
-			validEndDatePrefix = 'Valid Through',
-			format = 'MMM d, yyyy',
-			className = '',
-			...remainingProps
-		},
-		ref,
-	) {
-		if (!startDate && !endDate) return null;
+const OfferDateValid = ({
+	startDate,
+	endDate,
+	validRangePrefix = 'Valid',
+	validStartDatePrefix = 'Valid Starting',
+	validEndDatePrefix = 'Valid Through',
+	format = 'MMM d, yyyy',
+	className = '',
+	ref,
+	...remainingProps
+}: OfferDateValidProps) => {
+	if (!startDate && !endDate) return null;
 
-		const classes = getClasses({
-			classes: [
-				'offer-date-valid',
-				...className.trim().split(' '),
-			],
-			cssModules: [styles],
-		});
-		let validPrefix = '';
+	const classes = getClasses({
+		classes: ['offer-date-valid', ...className.trim().split(' ')],
+		cssModules: [styles],
+	});
+	let validPrefix = '';
 
-		if (startDate && endDate) {
-			validPrefix = validRangePrefix;
-		} else if (startDate && !endDate) {
-			validPrefix = validStartDatePrefix;
-		} else if (!startDate && endDate) {
-			validPrefix = validEndDatePrefix;
-		}
+	if (startDate && endDate) {
+		validPrefix = validRangePrefix;
+	} else if (startDate && !endDate) {
+		validPrefix = validStartDatePrefix;
+	} else if (!startDate && endDate) {
+		validPrefix = validEndDatePrefix;
+	}
 
-		return (
-			<ErrorBoundary name='Offer Date Valid'>
-				<span
-					className={classes}
-					ref={ref}
-					{...remainingProps}
-				>
-					{!!startDate && !!endDate && (
-						<span className={styles['valid-prefix']}>
-							{validPrefix}:
-						</span>
-					)}
+	return (
+		<ErrorBoundary name='Offer Date Valid'>
+			<span
+				className={classes}
+				ref={ref}
+				{...remainingProps}
+			>
+				{!!startDate && !!endDate && (
+					<span className={styles['valid-prefix']}>
+						{validPrefix}:
+					</span>
+				)}
 
-					<DateRange
-						startDatePrefix={`${validPrefix}:`}
-						endDatePrefix={`${validPrefix}:`}
-						startDate={startDate}
-						endDate={endDate}
-						format={format}
-					/>
-				</span>
-			</ErrorBoundary>
-		);
-	},
-);
-
+				<DateRange
+					startDatePrefix={`${validPrefix}:`}
+					endDatePrefix={`${validPrefix}:`}
+					startDate={startDate}
+					endDate={endDate}
+					format={format}
+				/>
+			</span>
+		</ErrorBoundary>
+	);
+};
 export default OfferDateValid;
