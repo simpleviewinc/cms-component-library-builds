@@ -247,7 +247,7 @@
 }
 
 :where(.toggle .toggle-root[disabled], .toggle
-		.toggle-root[aria-disabled='true'], ) {
+		.toggle-root[aria-disabled='true']) {
 	background-color: var(--toggle-root-background-disabled);
 	cursor: not-allowed;
 }

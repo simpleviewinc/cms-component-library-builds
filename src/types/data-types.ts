@@ -149,5 +149,5 @@ export type SocialMediaLinkType = {
 	/**
 	 * Social media brand logo or icon
 	 */
-	icon: IconProps;
+	icon?: IconProps;
 };

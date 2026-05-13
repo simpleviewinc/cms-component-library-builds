@@ -141,3 +141,41 @@ Default.argTypes = {
 		},
 	},
 };
+
+export const WithSubmitButton = Template.bind({});
+WithSubmitButton.decorators = [
+	(Story, { args }) => {
+		const [selectedFilter, setSelectedFilter] = useState<
+			undefined | string
+		>();
+		const [query, setQuery] = useState('');
+
+		return (
+			<Story
+				args={{
+					...args,
+					selectedFilterButton: selectedFilter,
+					onFilterButtonChange: setSelectedFilter,
+					query,
+					onQueryChange: setQuery,
+				}}
+			/>
+		);
+	},
+];
+WithSubmitButton.args = {
+	...Default.args,
+	query: '',
+	showSearchSubmitButton: true,
+};
+WithSubmitButton.parameters = {
+	layout: 'fullscreen',
+};
+WithSubmitButton.argTypes = {
+	...Default.argTypes,
+	showSearchSubmitButton: {
+		control: {
+			disable: true,
+		},
+	},
+};

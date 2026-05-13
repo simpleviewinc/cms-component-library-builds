@@ -27,6 +27,10 @@ export type SearchInputProps = {
 	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
 	 */
 	labelHidden?: boolean;
+	/**
+	 * The option to hide or display the search submit button.
+	 */
+	showSearchSubmitButton?: boolean;
 } & SVComponentWithRef<'input'>;
 
 /**
@@ -46,6 +50,7 @@ const SearchInput = ({
 	hint,
 	placeholder,
 	labelHidden = false,
+	showSearchSubmitButton = false,
 	className = '',
 	value: argsValue = undefined,
 	defaultValue,
@@ -61,8 +66,15 @@ const SearchInput = ({
 	const [inputValue, setInputValue] = useState<string>(
 		String(argsValue || defaultValue || ''),
 	);
+	const disableSearchSubmitButton =
+		inputValue === undefined || inputValue === '';
+
 	const classes = getClasses({
-		classes: ['search-input', ...className.trim().split(' ')],
+		classes: [
+			'search-input',
+			showSearchSubmitButton ? 'with-search-submit-button' : '',
+			...className.trim().split(' '),
+		],
 		cssModules: [styles],
 	});
 
@@ -100,6 +112,12 @@ const SearchInput = ({
 			return;
 		}
 
+		if (showSearchSubmitButton) {
+			setInputValue(newValue);
+			inputRef.current.focus();
+			return;
+		}
+
 		const desc = Object.getOwnPropertyDescriptor(
 			Object.getPrototypeOf(inputRef.current),
 			'value',
@@ -129,45 +147,67 @@ const SearchInput = ({
 				>
 					{label}
 				</label>
-				<div className={styles['icon-wrapper']}>
-					<Icon
-						def={faSearch}
-						iconSize='md'
-						widthType='fixed'
-						className={styles.icon}
-						aria-hidden='true'
-					/>
-					<input
-						ref={inputRef}
-						type='text'
-						aria-describedby={
-							hint ? `${ID}-hinttext` : undefined
-						}
-						placeholder={placeholder}
-						id={ID}
-						name={NAME}
-						value={inputValue}
-						onChange={(e) => {
-							handleInput(e);
-							onChange?.(e);
-						}}
-						{...otherProps}
-					/>
-					<button
-						className={`${styles['cancel-button']}${
-							inputValue.length ? ` ${styles.active}` : ''
-						}`}
-						type='button'
-						aria-label='clear search input'
-						aria-controls={ID}
-						onClick={handleClearInput}
-					>
-						<Icon
-							def={faXmark}
-							iconSize='lg'
-							aria-hidden='true'
+				<div className={styles['input-wrapper']}>
+					<div className={styles['icon-wrapper']}>
+						{!showSearchSubmitButton && (
+							<Icon
+								def={faSearch}
+								iconSize='md'
+								widthType='fixed'
+								className={styles.icon}
+								aria-hidden='true'
+							/>
+						)}
+						<input
+							ref={inputRef}
+							type='text'
+							aria-describedby={
+								hint ? `${ID}-hinttext` : undefined
+							}
+							placeholder={placeholder}
+							id={ID}
+							name={NAME}
+							value={inputValue}
+							onChange={(e) => {
+								handleInput(e);
+								onChange?.(e);
+							}}
+							{...otherProps}
 						/>
-					</button>
+						<button
+							className={`${styles['cancel-button']}${
+								inputValue.length
+									? ` ${styles.active}`
+									: ''
+							}`}
+							type='button'
+							aria-label='clear search input'
+							aria-controls={ID}
+							onClick={handleClearInput}
+						>
+							<Icon
+								def={faXmark}
+								iconSize='lg'
+								aria-hidden='true'
+							/>
+						</button>
+					</div>
+					{showSearchSubmitButton && (
+						<button
+							className={styles['search-submit-button']}
+							type='submit'
+							aria-label='submit search'
+							disabled={disableSearchSubmitButton}
+						>
+							<Icon
+								def={faSearch}
+								iconSize='md'
+								widthType='fixed'
+								className={styles['search-submit-icon']}
+								aria-hidden='true'
+							/>
+						</button>
+					)}
 				</div>
 				{!!hint && (
 					<span

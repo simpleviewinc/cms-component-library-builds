@@ -85,6 +85,7 @@ export function generateSources({
 		cloud: {
 			cloudName,
 		},
+		url: { analytics: false },
 	});
 	const assetIsURL = asset.includes('http');
 	const image = cloudinary.image(asset);

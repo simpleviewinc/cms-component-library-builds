@@ -45,7 +45,6 @@ export type CardProps = {
  */
 const Card = ({
 	heading = 2,
-	credit = undefined,
 	hidePhotoCreditIcon = true,
 	className = '',
 	ref,
@@ -64,7 +63,7 @@ const Card = ({
 		...otherProps,
 	};
 
-	if (type in cardComponentMap) {
+	if (type && type in cardComponentMap && type !== 'default') {
 		const Component = cardComponentMap[type];
 
 		return (
@@ -76,7 +75,6 @@ const Card = ({
 	return (
 		<ErrorBoundary name='Slide Card'>
 			<DefaultCard
-				credit={credit}
 				hidePhotoCreditIcon={hidePhotoCreditIcon}
 				{...sharedProps}
 			/>

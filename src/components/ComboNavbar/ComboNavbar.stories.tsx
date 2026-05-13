@@ -19,6 +19,7 @@ import { useLocalStorage } from '../../hooks';
 import { FavoritesData } from '../FavoriteButton';
 import NavigationCallout from '../NavigationCallout';
 import Icon from '../Icon';
+import SearchInput from '../SearchInput';
 
 export default {
 	title: 'Widgets/Navbar/Combo Navbar',
@@ -257,4 +258,12 @@ Default.args = {
 	ctaChildrenMobileFooter: <CTAChildrenFooter />,
 	headerWidgetsDesktop: <HeaderWidgetsDesktop hideSearch />,
 	menuCallouts: <MenuCallouts />,
+	searchElement: (
+		<SearchInput
+			labelHidden
+			label='search'
+			name='search'
+			placeholder='Search...'
+		/>
+	),
 };

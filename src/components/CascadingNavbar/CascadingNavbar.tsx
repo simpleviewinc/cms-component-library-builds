@@ -14,8 +14,6 @@ import NavMenuButton, {
 import MobileNavigation, {
 	type MobileNavigationProps,
 } from '../MobileNavigation';
-import SearchInput, { type SearchInputProps } from '../SearchInput';
-import { type NavigationSearchProps } from '../NavigationSearch';
 import SocialIconContainer from '../SocialIconContainer';
 import SocialIcon from '../SocialIcon';
 import { SocialTypes } from '../SocialIcon/SocialIcon';
@@ -88,27 +86,13 @@ export type CascadingNavbarProps = {
 	 */
 	mobileNavItemCloseIcon?: MobileNavigationProps['closeIcon'];
 	/**
-	 * Label for the input field
+	 * A React node to render as the search UI in the mobile menu. Manage
+	 * search state externally and pass a fully-configured element (e.g. a
+	 * `<form>` wrapping `<SearchInput>`) so this component stays stateless
+	 * with respect to search.
 	 */
-	mobileSearchLabel?: SearchInputProps['label'];
-	/**
-	 * Programmatic name of the input field
-	 */
-	mobileSearchName?: SearchInputProps['name'];
-	/**
-	 * Placeholder text for the input field
-	 */
-	mobileSearchPlaceholder?: SearchInputProps['placeholder'];
-	/**
-	 * The hint text displayed below the input field
-	 */
-	mobileSearchHint?: SearchInputProps['hint'];
-	/**
-	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
-	 */
-	mobileSearchLabelHidden?: SearchInputProps['labelHidden'];
-} & SVComponentWithRef &
-	NavigationSearchProps;
+	mobileSearchElement?: React.ReactNode;
+} & SVComponentWithRef;
 
 /**
  * The CascadingNavbar component is a navigation bar with a primary and secondary navigation.
@@ -137,7 +121,6 @@ const CascadingNavbar = ({
 	ctaChildrenMobileHeader,
 	ctaChildrenMobileFooter,
 	headerWidgetsDesktop,
-	searchInputRef,
 	logoAsset,
 	logoLink,
 	logoLabel,
@@ -147,11 +130,7 @@ const CascadingNavbar = ({
 	mobileNavMenuAriaLabel,
 	mobileNavMenuCloseIcon,
 	mobileNavMenuOpenIcon,
-	mobileSearchLabel = 'Search',
-	mobileSearchName = 'mobile-nav-search',
-	mobileSearchHint,
-	mobileSearchLabelHidden = true,
-	mobileSearchPlaceholder = 'Search...',
+	mobileSearchElement,
 	className = '',
 	ref,
 	...args
@@ -284,19 +263,15 @@ const CascadingNavbar = ({
 					{mobileMenuOpen && (
 						<div className={styles['mobile-nav-wrapper']}>
 							<div className={styles['mobile-nav-body']}>
-								<SearchInput
-									className={styles['search-input']}
-									ref={searchInputRef}
-									label={mobileSearchLabel}
-									name={mobileSearchName}
-									placeholder={
-										mobileSearchPlaceholder
-									}
-									hint={mobileSearchHint}
-									labelHidden={
-										mobileSearchLabelHidden
-									}
-								/>
+								{mobileSearchElement && (
+									<div
+										className={
+											styles['search-input']
+										}
+									>
+										{mobileSearchElement}
+									</div>
+								)}
 								<MobileNavigation
 									navLists={mobileNav}
 									navOpen={mobileMenuOpen}

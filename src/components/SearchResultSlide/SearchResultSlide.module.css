@@ -178,6 +178,13 @@
 	color: var(--search-result-slide-description-color);
 }
 
+:where(.search-result-slide.allow-user-select-text .content .meta),
+:where(.search-result-slide.allow-user-select-text
+		.content
+		.description-clamp) {
+	z-index: calc(var(--search-result-slide-title-z-index) + 10);
+}
+
 @container (min-width: 37.5em) {
 	:where(.search-result-slide) {
 		display: var(--search-result-slide-container-display);

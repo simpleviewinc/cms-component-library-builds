@@ -1,9 +1,6 @@
 :where(.nav-search) {
 	/* Define all overridable variables at root for easy access */
-	--nav-search-position: var(
-		--nav-search-position-override,
-		relative
-	);
+	--nav-search-position: var(--nav-search-position-override, static);
 	--nav-search-z-index: var(
 		--nav-search-z-index-override,
 		var(--layer-2)
@@ -80,6 +77,8 @@
 		--nav-search-container-position-override,
 		absolute
 	);
+	--nav-search-inset-top: var(--nav-search-inset-top-override, 100%);
+	--nav-search-inset-right: var(--nav-search-inset-right-override, 0);
 	--nav-search-container-min-width: var(
 		--nav-search-container-min-width-override,
 		26rem
@@ -169,8 +168,8 @@
 
 :where(.nav-search .search-container) {
 	position: var(--nav-search-container-position);
-	inset: calc(100% + var(--nav-search-space-bottom, var(--space-6)))
-		calc(var(--nav-search-space-right, 2.25rem) * -1) auto auto;
+	inset: var(--nav-search-inset-top) var(--nav-search-inset-right)
+		auto auto;
 	min-width: var(--nav-search-container-min-width);
 	padding-block: var(--nav-search-container-padding-block);
 	padding-inline: var(--nav-search-container-padding-inline);

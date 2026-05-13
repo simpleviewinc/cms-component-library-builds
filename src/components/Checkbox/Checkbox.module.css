@@ -185,7 +185,7 @@
 }
 
 :where(.checkbox .checkbox-root[disabled], .checkbox
-		.checkbox-root[aria-disabled='true'], ) {
+		.checkbox-root[aria-disabled='true']) {
 	background-color: var(--checkbox-root-disabled-bg-color);
 	border: var(--checkbox-root-disabled-border);
 	cursor: not-allowed;

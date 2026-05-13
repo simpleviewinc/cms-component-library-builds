@@ -175,8 +175,9 @@
 	color: var(--mobile-nav-link-level-1-color);
 }
 
-:where(.mobile-nav .nav-list.secondary)
-	:where(:global(.nav-link), :global(.nav-link.level-1)) {
+:where(.mobile-nav
+		.nav-list.secondary
+		:global(.nav-link), :global(.nav-link.level-1)) {
 	font-size: var(--mobile-nav-list-secondary-link-font-size);
 	line-height: var(--mobile-nav-list-secondary-link-line-height);
 	letter-spacing: var(

@@ -336,7 +336,7 @@
 }
 
 :where(.radio .radio-root[disabled], .radio
-		.radio-root[aria-disabled='true'], ) {
+		.radio-root[aria-disabled='true']) {
 	background-color: var(--radio-root-disabled-bg-color);
 	border: var(--radio-root-disabled-border);
 	cursor: var(--radio-root-disabled-cursor);

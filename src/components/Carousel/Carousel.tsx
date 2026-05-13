@@ -14,7 +14,6 @@ import ErrorBoundary from '../ErrorBoundary';
 import { SVComponentWithRef, HeadingType } from '../../types/shared';
 import { getClasses } from '../../lib/componentLib';
 import { LinkProps } from '../Link';
-import loadStyles from './CarouselDynamicModulesImport';
 import { IconProps } from '../Icon';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import CarouselArrows from '../Pagination/CarouselArrows';
@@ -23,6 +22,7 @@ import CarouselPositionIndicator from '../Pagination/CarouselPositionIndicator';
 import { CarouselComponentKey, CarouselComponentMap } from './types';
 import carouselComponentMap from './carouselComponentMap';
 import styles from './Carousel.module.css';
+import loadStyles from './CarouselDynamicModulesImport';
 
 export type CarouselProps<
 	T extends CarouselComponentKey = CarouselComponentKey,

@@ -229,14 +229,54 @@
 		--search-input-hint-line-height-override,
 		var(--font-lineheight-text-sm)
 	);
+	--search-button-disabled-cursor: var(
+		--search-button-disabled-cursor-override,
+		not-allowed
+	);
 
 	display: var(--search-input-display);
 	flex-direction: var(--search-input-flex-direction);
 	gap: var(--search-input-gap);
 }
 
+:where(.search-input.with-search-submit-button) {
+	--search-input-padding: var(
+		--search-input-padding-override,
+		0.625rem
+	);
+	--search-input-border-radius: var(
+		--search-input-border-radius-override,
+		var(--radius-md) 0 0 var(--radius-md)
+	);
+	--search-submit-button-border-radius: var(
+		--search-submit-button-border-radius-override,
+		0 var(--radius-md) var(--radius-md) 0
+	);
+	--search-submit-button-padding: var(
+		--search-submit-button-padding-override,
+		0.5rem
+	);
+	--search-submit-button-min-width: var(
+		--search-submit-button-min-width-override,
+		42px
+	);
+	--search-submit-button-bg: var(
+		--search-submit-button-bg-override,
+		var(--brand-500)
+	);
+	--search-submit-button-color: var(
+		--search-submit-button-color-override,
+		var(--base-white)
+	);
+}
+
+:where(.search-input .input-wrapper) {
+	display: flex;
+}
+
 :where(.search-input .icon-wrapper) {
 	position: var(--search-input-icon-wrapper-position);
+	flex-grow: 1;
 }
 
 :where(.search-input .icon) {
@@ -267,6 +307,20 @@
 	font-weight: var(--search-input-font-weight);
 	font-size: var(--search-input-font-size);
 	line-height: var(--search-input-line-height);
+	cursor: text;
+}
+
+:where(.search-input.with-search-submit-button .search-submit-button) {
+	padding: var(--search-submit-button-padding);
+	min-width: var(--search-submit-button-min-width);
+	background-color: var(--search-submit-button-bg);
+	color: var(--search-submit-button-color);
+	border-radius: var(--search-submit-button-border-radius);
+}
+
+:where(.search-input.with-search-submit-button
+		.search-submit-button:disabled) {
+	cursor: var(--search-button-disabled-cursor);
 }
 
 :where(.search-input input)::placeholder {

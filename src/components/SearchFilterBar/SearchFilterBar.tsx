@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import debounce from 'lodash-es/debounce';
 import {
 	faCheck,
@@ -42,6 +42,12 @@ export type SearchFilterBarProps = {
 	 * Callback function to run when search query string changes
 	 */
 	onQueryChange?: (query: string) => void;
+	/**
+	 * When true, displays a submit button and only triggers `onQueryChange` when
+	 * the button is clicked or Enter is pressed, rather than on every keystroke.
+	 * When false (default), search updates automatically as the user types.
+	 */
+	showSearchSubmitButton?: boolean;
 } & SVComponentWithRef;
 
 /**
@@ -51,6 +57,7 @@ const SearchFilterBar = ({
 	filterButtons,
 	selectedFilterButton,
 	defaultFilterButton = 'all',
+	showSearchSubmitButton = false,
 	onFilterButtonChange,
 	query,
 	onQueryChange,
@@ -60,6 +67,15 @@ const SearchFilterBar = ({
 }: SearchFilterBarProps) => {
 	const [isFilterOverlayOpen, setIsFilterOverlayOpen] =
 		useState(false);
+	const [pendingQuery, setPendingQuery] = useState(query || '');
+
+	const prevQuery = useRef(query);
+	useEffect(() => {
+		if (prevQuery.current !== query) {
+			setPendingQuery(query || '');
+			prevQuery.current = query;
+		}
+	}, [query]);
 
 	const filterParams = useMemo(() => {
 		if (!filterButtons) {
@@ -161,16 +177,38 @@ const SearchFilterBar = ({
 				className={classes}
 				{...otherProps}
 			>
-				<SearchInput
-					className={`search-field ${styles['search-field']}`}
-					name='search'
-					label='Search'
-					defaultValue={query}
-					onChange={(e) =>
-						onQueryChange?.(e.currentTarget.value)
-					}
-					labelHidden
-				/>
+				{showSearchSubmitButton ? (
+					<form
+						onSubmit={(e) => {
+							e.preventDefault();
+							onQueryChange?.(pendingQuery);
+						}}
+					>
+						<SearchInput
+							className={`search-field ${styles['search-field']}`}
+							name='search'
+							label='Search'
+							defaultValue={query}
+							onChange={(e) => {
+								const val = e.currentTarget.value;
+								setPendingQuery(val);
+							}}
+							showSearchSubmitButton
+							labelHidden
+						/>
+					</form>
+				) : (
+					<SearchInput
+						className={`search-field ${styles['search-field']}`}
+						name='search'
+						label='Search'
+						defaultValue={query}
+						onChange={(e) =>
+							onQueryChange?.(e.currentTarget.value)
+						}
+						labelHidden
+					/>
+				)}
 				{query ? (
 					<>
 						<div

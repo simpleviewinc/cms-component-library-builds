@@ -14,8 +14,8 @@ import { IconProps } from '../Icon';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
 import rowComponentMap from './rowComponentMap';
 import { RowComponentKey, RowComponentMap } from './types';
-import loadStyles from './RowDynamicModulesImport';
 import styles from './Rows.module.css';
+import loadStyles from './RowDynamicModulesImport';
 
 export const maxSlideCount: Record<RowComponentKey, number> = {
 	card: 5,

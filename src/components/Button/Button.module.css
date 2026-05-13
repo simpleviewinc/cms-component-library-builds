@@ -297,7 +297,7 @@
 	--icon-btn-size: var(--icon-btn-size-override, 2.25rem);
 }
 
-:where(.btn:not(.btn-inherit).btn-small.btn-link, .link:not(.btn-inherit).btn-small.btn-link, ) {
+:where(.btn:not(.btn-inherit).btn-small.btn-link, .link:not(.btn-inherit).btn-small.btn-link) {
 	--font-size: var(--font-size-text-sm);
 	--line-height: var(--font-lineheight-text-sm);
 	--font-weight: var(--font-weight-medium);
@@ -329,7 +329,7 @@
 	--icon-btn-size: var(--icon-btn-size-override, 2.5rem);
 }
 
-:where(.btn:not(.btn-inherit).btn-medium.btn-link, .link:not(.btn-inherit).btn-medium.btn-link, ) {
+:where(.btn:not(.btn-inherit).btn-medium.btn-link, .link:not(.btn-inherit).btn-medium.btn-link) {
 	--font-size: var(--font-size-text-sm);
 	--line-height: var(--font-lineheight-text-sm);
 	--font-weight: var(--font-weight-semibold);
@@ -355,7 +355,7 @@
 	--icon-btn-size: var(--icon-btn-size-override, 2.75rem);
 }
 
-:where(.btn:not(.btn-inherit).btn-large.btn-link, .link:not(.btn-inherit).btn-large.btn-link, ) {
+:where(.btn:not(.btn-inherit).btn-large.btn-link, .link:not(.btn-inherit).btn-large.btn-link) {
 	--font-size: var(--font-size-text-md);
 	--line-height: var(--font-lineheight-text-md);
 	--font-weight: var(--font-weight-semibold);
@@ -381,7 +381,7 @@
 	--icon-btn-size: var(--icon-btn-size-override, 3rem);
 }
 
-:where(.btn:not(.btn-inherit).btn-xlarge.btn-link, .link:not(.btn-inherit).btn-xlarge.btn-link, ) {
+:where(.btn:not(.btn-inherit).btn-xlarge.btn-link, .link:not(.btn-inherit).btn-xlarge.btn-link) {
 	--font-size: var(--font-size-text-md);
 	--line-height: var(--font-lineheight-text-md);
 	--font-weight: var(--font-weight-semibold);
@@ -407,7 +407,7 @@
 	--icon-btn-size: var(--icon-btn-size-override, 3.5rem);
 }
 
-:where(.btn:not(.btn-inherit).btn-2xlarge.btn-link, .link:not(.btn-inherit).btn-2xlarge.btn-link, ) {
+:where(.btn:not(.btn-inherit).btn-2xlarge.btn-link, .link:not(.btn-inherit).btn-2xlarge.btn-link) {
 	--font-size: var(--font-size-text-lg);
 	--line-height: var(--font-lineheight-text-lg);
 	--font-weight: var(--font-weight-semibold);

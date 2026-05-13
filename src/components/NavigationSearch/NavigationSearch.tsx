@@ -16,6 +16,22 @@ export type NavigationSearchProps = {
 	 * Custom ref to be applied to the search input. Can be used to grab the input value.
 	 */
 	searchInputRef?: React.RefObject<HTMLInputElement | null>;
+	/**
+	 * Value for the search input.
+	 */
+	searchValue?: string;
+	/**
+	 * onChange handler for the search input.
+	 */
+	searchOnChange?: React.ChangeEventHandler<HTMLInputElement>;
+	/**
+	 * Name of the search input field. Defaults to `'site-search'`.
+	 */
+	searchName?: string;
+	/**
+	 * The option to hide or display the search submit button.
+	 */
+	showSearchSubmitButton?: boolean;
 } & SVComponentWithRef;
 
 /**
@@ -28,6 +44,10 @@ export type NavigationSearchProps = {
  */
 const NavigationSearch = ({
 	searchInputRef = undefined,
+	searchValue,
+	searchOnChange,
+	searchName = 'site-search',
+	showSearchSubmitButton = false,
 	className = '',
 	ref,
 	...otherProps
@@ -123,9 +143,12 @@ const NavigationSearch = ({
 						className={styles['search-input']}
 						ref={searchInputRef}
 						label='Search'
-						name='site-search'
+						name={searchName}
 						placeholder='Search...'
 						labelHidden
+						value={searchValue}
+						onChange={searchOnChange}
+						showSearchSubmitButton={showSearchSubmitButton}
 					/>
 				</div>
 			</div>

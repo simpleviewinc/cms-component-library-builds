@@ -22,12 +22,14 @@ const links = socialMedia.map((link) => {
 				variant='inherit'
 				aria-label={`visit our ${siteName} page`}
 			>
-				<Icon
-					className={styles.icon}
-					iconSize='md'
-					aria-hidden='true'
-					{...link.icon}
-				/>
+				{link.icon && (
+					<Icon
+						className={styles.icon}
+						iconSize='md'
+						aria-hidden='true'
+						{...link.icon}
+					/>
+				)}
 			</Link>
 		</li>
 	);

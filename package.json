@@ -1,5 +1,5 @@
 {
-  "version": "3.0.0",
+  "version": "3.0.1",
   "name": "@simpleview/cms-component-library",
   "description": "Simpleview CMS Component Library",
   "module": "dist/index.js",
@@ -41,7 +41,7 @@
     "clean": "rimraf --glob ./dist/* tsconfig.dist.tsbuildinfo",
     "build": "npm run clean && tsc --build tsconfig.dist.json && npm run copyCssModules",
     "publish": "scripts/publish",
-    "start": "concurrently \"tsc --build tsconfig.dist.json --watch\" \"nodemon --watch src --ext css --exec \\\"npm run copyCssModules\\\"\""
+    "start": "concurrently \"tsc --build tsconfig.dist.json --watch\" \"nodemon --watch src --ext css --exec \\\"npm run copyCssModules\\\"\" \"sh -c 'while [ ! -f dist/index.js ]; do sleep 1; done && npm run copyCssModules && touch /tmp/ready'\""
   },
   "repository": {
     "type": "git",

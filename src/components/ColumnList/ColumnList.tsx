@@ -15,9 +15,9 @@ import type {
 } from './types';
 import type { CollectionHeaderProps } from '../CollectionHeader/CollectionHeader';
 import CollectionHeader from '../CollectionHeader/CollectionHeader';
-import loadStyles from './ColumnListDynamicModulesImport';
 import columnListComponentMap from './columnListComponentMap';
 import styles from './ColumnList.module.css';
+import loadStyles from './ColumnListDynamicModulesImport';
 
 export type ColumnListProps<
 	T extends ColumnListComponentKey = ColumnListComponentKey,

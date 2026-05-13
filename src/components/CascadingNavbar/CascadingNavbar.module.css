@@ -80,6 +80,7 @@
 		--space-3
 	);
 	--cascading-navbar-cascading-nav-align-items-override: center;
+	--nav-calls-to-action-position-override: relative;
 
 	width: 100%;
 	inline-size: 100%;

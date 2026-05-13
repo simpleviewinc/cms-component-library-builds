@@ -11,9 +11,7 @@ import NavMenuButton, {
 import MobileNavigation, {
 	type MobileNavigationProps,
 } from '../MobileNavigation';
-import SearchInput, { type SearchInputProps } from '../SearchInput';
 import { type SVComponentWithRef } from '../../types/shared';
-import { type NavigationSearchProps } from '../NavigationSearch';
 import NavCallsToAction from '../NavCallsToAction';
 import ComboNavigation from '../ComboNavigation';
 import SocialIconContainer from '../SocialIconContainer';
@@ -101,25 +99,8 @@ export type ComboNavbarProps = {
 	/**
 	 * Label for the input field
 	 */
-	searchLabel?: SearchInputProps['label'];
-	/**
-	 * Programmatic name of the input field
-	 */
-	searchName?: SearchInputProps['name'];
-	/**
-	 * Placeholder text for the input field
-	 */
-	searchPlaceholder?: SearchInputProps['placeholder'];
-	/**
-	 * The hint text displayed below the input field
-	 */
-	searchHint?: SearchInputProps['hint'];
-	/**
-	 * The option to hide or display the label visually. The label content will still be present for screen readers while the label is hidden.
-	 */
-	searchLabelHidden?: SearchInputProps['labelHidden'];
-} & SVComponentWithRef &
-	NavigationSearchProps;
+	searchElement?: React.ReactNode;
+} & SVComponentWithRef;
 
 /**
  * The ComboNavbar component displays a header with a combo navigation system
@@ -149,7 +130,6 @@ const ComboNavbar = ({
 	ctaChildrenMobileHeader,
 	ctaChildrenMobileFooter,
 	headerWidgetsDesktop,
-	searchInputRef,
 	className = '',
 	shortcutLinks,
 	navMenuAriaLabel,
@@ -157,11 +137,7 @@ const ComboNavbar = ({
 	navHideMenuText,
 	navMenuOpenIcon,
 	menuCallouts,
-	searchLabel = 'Search',
-	searchName = 'mobile-nav-search',
-	searchHint,
-	searchLabelHidden = true,
-	searchPlaceholder = 'Search...',
+	searchElement,
 	navItemOpenIcon,
 	navItemCloseIcon,
 	ref,
@@ -428,15 +404,15 @@ const ComboNavbar = ({
 							<div
 								className={styles['desktop-nav-search']}
 							>
-								<SearchInput
-									className={styles['search-input']}
-									ref={searchInputRef}
-									label={searchLabel}
-									name={searchName}
-									placeholder={searchPlaceholder}
-									hint={searchHint}
-									labelHidden={searchLabelHidden}
-								/>
+								{searchElement && (
+									<div
+										className={
+											styles['search-input']
+										}
+									>
+										{searchElement}
+									</div>
+								)}
 							</div>
 							<div
 								className={styles['desktop-nav-social']}
@@ -484,15 +460,15 @@ const ComboNavbar = ({
 							<div
 								className={styles['mobile-nav-search']}
 							>
-								<SearchInput
-									className={styles['search-input']}
-									ref={searchInputRef}
-									label={searchLabel}
-									name={searchName}
-									placeholder={searchPlaceholder}
-									hint={searchHint}
-									labelHidden={searchLabelHidden}
-								/>
+								{searchElement && (
+									<div
+										className={
+											styles['search-input']
+										}
+									>
+										{searchElement}
+									</div>
+								)}
 							</div>
 							<div
 								className={

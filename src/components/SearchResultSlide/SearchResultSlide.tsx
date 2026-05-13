@@ -43,6 +43,10 @@ export type SearchResultSlideProps = {
 	 */
 	heading?: HeadingType;
 	/**
+	 * Allows the conent of the slide to be selected by the user
+	 */
+	allowUserSelectText?: boolean;
+	/**
 	 * Toggle default gutters
 	 */
 	fullwidth?: boolean;
@@ -63,6 +67,7 @@ const SearchResultSlide = ({
 	description,
 	pageType,
 	link,
+	allowUserSelectText = true,
 	fullwidth = false,
 	className = '',
 	ref,
@@ -72,6 +77,7 @@ const SearchResultSlide = ({
 		classes: [
 			'search-result-slide',
 			fullwidth ? 'fullwidth' : 'contained-width',
+			allowUserSelectText ? 'allow-user-select-text' : '',
 			...className.trim().split(' '),
 		],
 		cssModules: [styles],
@@ -184,7 +190,10 @@ const SearchResultSlide = ({
 							<span {...injectDangerousHtml(pathname)} />
 						</Text>
 					</div>
-					<LineClamp maxLine={3}>
+					<LineClamp
+						maxLine={3}
+						className={styles['description-clamp']}
+					>
 						<Text
 							as='p'
 							className={`description ${styles.description}`}

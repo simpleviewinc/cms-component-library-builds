@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useState } from 'react';
 import { Meta, StoryFn } from '@storybook/react-webpack5';
 import SearchInput, { type SearchInputProps } from './SearchInput';
 
@@ -9,16 +9,7 @@ export default {
 
 const Template: StoryFn<typeof SearchInput> = (
 	args: SearchInputProps,
-) => {
-	const inputRef = useRef<HTMLInputElement | null>(null);
-
-	return (
-		<SearchInput
-			ref={inputRef}
-			{...args}
-		/>
-	);
-};
+) => <SearchInput {...args} />;
 
 export const Search = Template.bind({});
 Search.args = {
@@ -29,7 +20,9 @@ Search.args = {
 	placeholder: 'This is placeholder text',
 	labelHidden: false,
 	value: 'default value',
+	autoComplete: 'off',
 };
+
 Search.argTypes = {
 	name: {
 		type: { name: 'string', required: true },
@@ -65,4 +58,43 @@ Search.argTypes = {
 			},
 		},
 	},
+};
+
+const SearchWithSubmitTemplate: StoryFn<typeof SearchInput> = (
+	args: SearchInputProps,
+) => {
+	const [submittedValue, setSubmittedValue] = useState<string | null>(
+		null,
+	);
+	const { name } = args;
+	return (
+		<div>
+			<form
+				role='search'
+				onSubmit={(e) => {
+					e.preventDefault();
+					const data = new FormData(e.currentTarget);
+					setSubmittedValue(data.get(name) as string);
+				}}
+			>
+				<SearchInput {...args} />
+			</form>
+			{submittedValue !== null && (
+				<p style={{ marginTop: '1rem' }}>
+					Submitted:{' '}
+					<strong>{submittedValue || '(empty)'}</strong>
+				</p>
+			)}
+		</div>
+	);
+};
+
+export const SearchWithSubmitButton = SearchWithSubmitTemplate.bind({});
+SearchWithSubmitButton.args = {
+	label: 'Search',
+	name: 'search-with-submit',
+	id: 'search-with-submit',
+	placeholder: 'Enter a search term…',
+	showSearchSubmitButton: true,
+	autoComplete: 'off',
 };

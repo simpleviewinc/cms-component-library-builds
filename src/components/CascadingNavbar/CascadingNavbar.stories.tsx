@@ -15,6 +15,7 @@ import Link from '../Link';
 import { socialMedia, weather } from '../../utils/test-data';
 import { useLocalStorage } from '../../hooks';
 import { FavoritesData } from '../FavoriteButton';
+import SearchInput from '../SearchInput';
 
 export default {
 	title: 'Widgets/Navbar/Cascading Navbar',
@@ -146,4 +147,12 @@ Default.args = {
 	ctaChildrenMobileHeader: <CTAChildren />,
 	ctaChildrenMobileFooter: <CTAChildrenFooter />,
 	headerWidgetsDesktop: <HeaderWidgetsDesktop />,
+	mobileSearchElement: (
+		<SearchInput
+			labelHidden
+			label='mobile-search'
+			name='mobile-search'
+			placeholder='Search...'
+		/>
+	),
 };
