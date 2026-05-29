@@ -4,7 +4,7 @@
 
 ## Table of Contents
 [Quickstart](#quick-start) - A guide to setting up the repo  
-[NPM Scripts](#npm-scripts) - A list of scripts available in the `package.json`  
+[Yarn Scripts](#yarn-scripts) - A list of scripts available in the `package.json`  
 [Repo Structure](#repo-structure) - An guided explanation of the repo stucture  
 [Unit Testing Overview](#unit-testing) - Overview and example of unit testing with Jest  
 [Storybook Stories Overview](#stories) - Overview and example of stories in Storybook  
@@ -37,12 +37,14 @@
       ```
 
 3. **Install Dependencies**
-    1. Open CMD Prompt (or your terminal of choice) and cd to D:\cms30\cms-component-library: `cd cms-component-library`
-    2. Execute `npm install`
+    1. Enable [Corepack](https://nodejs.org/api/corepack.html) so Yarn 4 is available: `corepack enable`
+    2. Open CMD Prompt (or your terminal of choice) and cd to D:\cms30\cms-component-library: `cd cms-component-library`
+    3. Execute `yarn install`
 
     ```shell
+    corepack enable
     cd cms-component-library
-    npm install
+    yarn install
     ```
 
 4. **Configure VS Code**  
@@ -67,18 +69,18 @@
 5. **Start Storybook**  
     Storybook is the main method of local testing.
     1.  Open CMD Prompt (or your terminal of choice) and cd to D:\cms30\cms-component-library: `cd cms-component-library`
-    2.  Execute `npm run storybook`
+    2.  Execute `yarn storybook`
     3.  Visit `http://localhost:6006` on your local machine
 
     ```shell
     cd cms-component-library
-    npm run storybook
+    yarn storybook
     ```
 
 [Back to top](#cms-component-library)
 
-## NPM Scripts
-A list of the scripts available via `package.json` and their functions. Scripts are run via the command `npm run [script]`
+## Yarn Scripts
+A list of the scripts available via `package.json` and their functions. Scripts are run via the command `yarn [script]`
 
 - `storybook`: Starts up Storybook
 - `build-storybook`: Builds storybook for production (GitHub Pages)

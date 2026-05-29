@@ -19,8 +19,7 @@ const config: Config = {
 	/* Mock non-JS files */
 	moduleNameMapper: {
 		'^react-player$': '<rootDir>/__MOCKS__/react-player.tsx',
-		'.+\\.(css|styl|less|sass|scss)$':
-			'<rootDir>/node_modules/jest-css-modules',
+		'.+\\.(css|styl|less|sass|scss)$': 'jest-css-modules',
 		'.+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$':
 			'<rootDir>/__MOCKS__/file-mock.js',
 	},

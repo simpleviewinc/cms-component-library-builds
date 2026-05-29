@@ -8,12 +8,12 @@ RUN update-ca-certificates
 
 RUN corepack enable && corepack prepare yarn@4.11.0 --activate
 
-# npm install in a way that allows caching
+# yarn install in a way that allows caching
 COPY package.json /app/package.json
-COPY package-lock.json /app/package-lock.json
-COPY .npmrc /app/.npmrc
+COPY yarn.lock /app/yarn.lock
+COPY .yarnrc.yml /app/.yarnrc.yml
 
-RUN cd /app && npm install
+RUN cd /app && yarn install --immutable
 
 # copy the rest of the content
 WORKDIR /app
@@ -24,6 +24,6 @@ COPY tsconfig.json ./
 COPY tsconfig.dist.json /app/tsconfig.dist.json
 COPY modules.d.ts /app/modules.d.ts
 
-RUN npm run build
+RUN yarn build
 
-CMD ["npm", "run", "start"]
+CMD ["yarn", "start"]

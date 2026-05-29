@@ -20,13 +20,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6.0.2
+        with:
+          lfs: true
+      - run: corepack enable
       - uses: actions/setup-node@v3
         with:
           node-version: ${{ env.NODE_VERSION }}
-          cache: "npm"
-      - run: npm ci
-      - run: npm run code-quality
-      - run: npm run test:ci
+          cache: "yarn"
+      - run: yarn install --immutable
+      - run: yarn code-quality
+      - run: yarn test:ci
       - uses: stefanzweifel/git-auto-commit-action@v4
         with:
           commit_message: Automated code formatting

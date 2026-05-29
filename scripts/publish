@@ -6,7 +6,7 @@ if [ -z "$1" ]; then
 	exit 1
 fi
 
-npm run build
+yarn build
 
-npm version $1
-npm publish --access public
+yarn version $1
+yarn npm publish --access public

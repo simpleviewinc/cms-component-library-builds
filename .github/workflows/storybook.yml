@@ -25,11 +25,13 @@ jobs:
                   else
                     mkdir -p docs-build
                   fi
+            - name: Enable Corepack
+              run: corepack enable
             - name: Install and Build 🔧
               run:
-                  | # Install npm packages and build the Storybook files
-                  npm install
-                  npm run build-storybook -- -o ./docs-build/${{ github.ref_name }}
+                  | # Install yarn packages and build the Storybook files
+                  yarn install --immutable
+                  yarn build-storybook -o ./docs-build/${{ github.ref_name }}
             - name: Deploy 🚀
               uses: JamesIves/github-pages-deploy-action@3.6.2
               with:
