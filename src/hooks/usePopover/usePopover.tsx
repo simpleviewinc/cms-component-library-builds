@@ -294,7 +294,7 @@ export default function usePopover<K, T>({
 					if (newStyles.length) {
 						if (breakpoint) {
 							breakpointStyles.push(
-								`@media (min-width: ${breakpoint}em) { ${selector} { ${newStyles.join(
+								`@container (min-width: ${breakpoint}em) { ${selector} { ${newStyles.join(
 									'; ',
 								)} } }`,
 							);

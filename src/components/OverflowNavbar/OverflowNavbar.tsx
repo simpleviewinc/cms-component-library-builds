@@ -35,9 +35,17 @@ export type OverflowNavbarProps = {
 	 */
 	triggerButtonProps?: ButtonProps;
 	/**
-	 * The text to display in the popover trigger button.
+	 * The text to display in the popover trigger button. Will default to 'All Categories' if not provided.
 	 */
 	triggerButtonText?: string;
+	/**
+	 * The text to display in the popover trigger button in mobile view. Will default non-mobile or 'All Categories' if not provided.
+	 */
+	triggerButtonTextMobile?: string;
+	/**
+	 * Props for the popover trigger button. Will default to non-mobile if not provided.
+	 */
+	triggerButtonMobileProps?: ButtonProps;
 	/**
 	 * Props for the popover close button.
 	 */
@@ -77,6 +85,8 @@ const OverflowNavbar = ({
 	},
 	closeButtonProps,
 	triggerButtonText = 'All Categories',
+	triggerButtonTextMobile,
+	triggerButtonMobileProps,
 	linkIcon,
 	navLinkGap = 20,
 	navLinkDescriptorText,
@@ -111,6 +121,10 @@ const OverflowNavbar = ({
 		}
 		maxVisibleCount = 1;
 	}
+	const mobileButtonText =
+		triggerButtonTextMobile ?? triggerButtonText;
+	const mobileButtonTrigger =
+		triggerButtonMobileProps ?? triggerButtonProps;
 
 	const [visibleLinks, setVisibleLinks] = useState<
 		OverflowNavbarProps['navLinks']
@@ -266,9 +280,13 @@ const OverflowNavbar = ({
 						aria-hidden={
 							!(visibleLinks.length === 0 && !isMobile)
 						}
-						{...triggerButtonProps}
+						{...(isMobile
+							? mobileButtonTrigger
+							: triggerButtonProps)}
 					>
-						{triggerButtonText}
+						{isMobile
+							? mobileButtonText
+							: triggerButtonText}
 					</Button>
 				)}
 				<div
@@ -335,7 +353,9 @@ const OverflowNavbar = ({
 									isMobile) && {
 									...trigger,
 								})}
-								{...triggerButtonProps}
+								{...(isMobile
+									? mobileButtonTrigger
+									: triggerButtonProps)}
 								tabIndex={
 									visibleLinks.length > 0 || isMobile
 										? 0
@@ -348,12 +368,18 @@ const OverflowNavbar = ({
 									)
 								}
 							>
-								{triggerButtonText}
+								{isMobile
+									? mobileButtonText
+									: triggerButtonText}
 							</Button>
 							<div
 								className={styles['overflow-content']}
 								aria-label={
-									`${triggerButtonText}` || 'View All'
+									`${
+										isMobile
+											? mobileButtonText
+											: triggerButtonText
+									}` || 'View All'
 								}
 								{...popover}
 							>

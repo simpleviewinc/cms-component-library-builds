@@ -13,7 +13,7 @@ COPY package.json /app/package.json
 COPY yarn.lock /app/yarn.lock
 COPY .yarnrc.yml /app/.yarnrc.yml
 
-RUN cd /app && yarn install --immutable
+RUN cd /app && yarn install
 
 # copy the rest of the content
 WORKDIR /app

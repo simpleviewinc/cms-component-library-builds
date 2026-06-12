@@ -45,7 +45,7 @@ the lowest breakpoint.
 	- \`center\`: Aligns the floating element to the center of the viewport.
 	- \`end\`: Aligns the floating element to the end of the viewport.
 - \`gap\`: The gap between the floating element and the anchor, or the gap between the floating element and the edges of the viewport.
-- \`breakpoint\`: The breakpoint at which the placement applies in EM units (\`min-width\`).
+- \`breakpoint\`: The container breakpoint at which the placement applies in EM units (\`min-width\`).
 
 For example, the following placement array will position the floating element
 in the center of the viewport below 600px (37.5 em), and align it centered

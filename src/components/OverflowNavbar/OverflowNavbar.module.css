@@ -8,10 +8,6 @@
 		--overflow-navbar-padding-override,
 		20px 24px
 	);
-	--overflow-navbar-padding-medium: var(
-		--overflow-navbar-padding-medium-override,
-		20px 40px
-	);
 	--overflow-navbar-visible-list-width: var(
 		--overflow-navbar-visible-list-width-override,
 		100%
@@ -36,44 +32,28 @@
 		--overflow-navbar-descriptor-display-override,
 		none
 	);
-	--overflow-navbar-descriptor-display-medium: var(
-		--overflow-navbar-descriptor-display-medium-override,
-		inline-block
-	);
-	--overflow-navbar-descriptor-color-medium: var(
-		--overflow-navbar-descriptor-color-medium-override,
+	--overflow-navbar-descriptor-color: var(
+		--overflow-navbar-descriptor-color-override,
 		var(--base-black)
 	);
-	--overflow-navbar-descriptor-font-size-medium: var(
-		--overflow-navbar-descriptor-font-size-medium-override,
+	--overflow-navbar-descriptor-font-size: var(
+		--overflow-navbar-descriptor-font-size-override,
 		var(--font-size-body-md)
 	);
-	--overflow-navbar-descriptor-font-size-large: var(
-		--overflow-navbar-descriptor-font-size-large-override,
-		var(--font-size-body-lg)
-	);
-	--overflow-navbar-descriptor-letterspacing-medium: var(
-		--overflow-navbar-descriptor-letterspacing-medium-override,
+	--overflow-navbar-descriptor-letterspacing: var(
+		--overflow-navbar-descriptor-letterspacing-override,
 		var(--font-letterspacing-body-md)
 	);
-	--overflow-navbar-descriptor-letterspacing-large: var(
-		--overflow-navbar-descriptor-letterspacing-large-override,
-		var(--font-letterspacing-body-lg)
-	);
-	--overflow-navbar-descriptor-lineheight-medium: var(
-		--overflow-navbar-descriptor-lineheight-medium-override,
+	--overflow-navbar-descriptor-lineheight: var(
+		--overflow-navbar-descriptor-lineheight-override,
 		var(--font-lineheight-body-md)
 	);
-	--overflow-navbar-descriptor-lineheight-large: var(
-		--overflow-navbar-descriptor-lineheight-large-override,
-		var(--font-lineheight-body-lg)
-	);
-	--overflow-navbar-descriptor-font-weight-medium: var(
-		--overflow-navbar-descriptor-font-weight-medium-override,
+	--overflow-navbar-descriptor-font-weight: var(
+		--overflow-navbar-descriptor-font-weight-override,
 		var(--font-weight-bold)
 	);
-	--overflow-navbar-descriptor-max-width-medium: var(
-		--overflow-navbar-descriptor-max-width-medium-override,
+	--overflow-navbar-descriptor-max-width: var(
+		--overflow-navbar-descriptor-max-width-override,
 		400px
 	);
 	--overflow-navbar-list-padding: var(
@@ -83,10 +63,6 @@
 	--overflow-navbar-visible-list-height: var(
 		--overflow-navbar-visible-list-height-override,
 		0
-	);
-	--overflow-navbar-visible-list-height-medium: var(
-		--overflow-navbar-visible-list-height-medium-override,
-		44px
 	);
 	--overflow-navbar-list-item-list-style: var(
 		--overflow-navbar-list-item-list-style-override,
@@ -176,10 +152,6 @@
 		--overflow-navbar-trigger-button-width-override,
 		100%
 	);
-	--overflow-navbar-trigger-button-width-medium: var(
-		--overflow-navbar-trigger-button-width-medium-override,
-		fit-content
-	);
 	--overflow-navbar-trigger-button-justify-content: var(
 		--overflow-navbar-trigger-button-justify-content-override,
 		center
@@ -232,17 +204,9 @@
 		--overflow-navbar-popover-width-override,
 		100%
 	);
-	--overflow-navbar-popover-width-medium: var(
-		--overflow-navbar-popover-width-medium-override,
-		447px
-	);
 	--overflow-navbar-popover-border-radius: var(
 		--overflow-navbar-popover-border-radius-override,
 		1rem 1rem 0 0
-	);
-	--overflow-navbar-popover-border-radius-medium: var(
-		--overflow-navbar-popover-border-radius-medium-override,
-		1rem
 	);
 	--overflow-navbar-popover-border: var(
 		--overflow-navbar-popover-border-override,
@@ -252,17 +216,9 @@
 		--overflow-navbar-popover-height-override,
 		calc(100% - var(--overflow-navbar-popover-gap))
 	);
-	--overflow-navbar-popover-height-medium: var(
-		--overflow-navbar-popover-height-medium-override,
-		fit-content
-	);
 	--overflow-navbar-popover-padding: var(
 		--overflow-navbar-popover-padding-override,
 		60px 36px 36px
-	);
-	--overflow-navbar-popover-padding-medium: var(
-		--overflow-navbar-popover-padding-medium-override,
-		60px
 	);
 	--overflow-navbar-popover-box-shadow: var(
 		--overflow-navbar-popover-box-shadow-override,
@@ -300,8 +256,8 @@
 		--overflow-navbar-close-button-height-override,
 		30px
 	);
-	--overflow-navbar-visible-wrapper-display-medium: var(
-		--overflow-navbar-visible-wrapper-display-medium-override,
+	--overflow-navbar-visible-wrapper-display: var(
+		--overflow-navbar-visible-wrapper-display-override,
 		flex
 	);
 	--overflow-navbar-visible-wrapper-no-links-opacity: var(
@@ -316,44 +272,28 @@
 		--overflow-navbar-visible-wrapper-no-links-pointer-events-override,
 		none
 	);
-	--overflow-navbar-visible-link-padding-right-medium: var(
-		--overflow-navbar-visible-link-padding-right-medium-override,
+	--overflow-navbar-visible-link-padding-right: var(
+		--overflow-navbar-visible-link-padding-right-override,
 		20px
 	);
-	--overflow-navbar-visible-link-padding-right-large: var(
-		--overflow-navbar-visible-link-padding-right-large-override,
-		28px
-	);
-	--overflow-navbar-visible-link-color-medium: var(
-		--overflow-navbar-visible-link-color-medium-override,
+	--overflow-navbar-visible-link-color: var(
+		--overflow-navbar-visible-link-color-override,
 		var(--base-black)
 	);
-	--overflow-navbar-visible-link-font-size-medium: var(
-		--overflow-navbar-visible-link-font-size-medium-override,
+	--overflow-navbar-visible-link-font-size: var(
+		--overflow-navbar-visible-link-font-size-override,
 		var(--font-size-body-md)
 	);
-	--overflow-navbar-visible-link-font-size-large: var(
-		--overflow-navbar-visible-link-font-size-large-override,
-		var(--font-size-body-lg)
-	);
-	--overflow-navbar-visible-link-letterspacing-medium: var(
-		--overflow-navbar-visible-link-letterspacing-medium-override,
+	--overflow-navbar-visible-link-letterspacing: var(
+		--overflow-navbar-visible-link-letterspacing-override,
 		var(--font-letterspacing-body-md)
 	);
-	--overflow-navbar-visible-link-letterspacing-large: var(
-		--overflow-navbar-visible-link-letterspacing-large-override,
-		var(--font-letterspacing-body-lg)
-	);
-	--overflow-navbar-visible-link-lineheight-medium: var(
-		--overflow-navbar-visible-link-lineheight-medium-override,
+	--overflow-navbar-visible-link-lineheight: var(
+		--overflow-navbar-visible-link-lineheight-override,
 		var(--font-lineheight-body-md)
 	);
-	--overflow-navbar-visible-link-lineheight-large: var(
-		--overflow-navbar-visible-link-lineheight-large-override,
-		var(--font-lineheight-body-lg)
-	);
-	--overflow-navbar-visible-link-font-weight-medium: var(
-		--overflow-navbar-visible-link-font-weight-medium-override,
+	--overflow-navbar-visible-link-font-weight: var(
+		--overflow-navbar-visible-link-font-weight-override,
 		var(--font-weight-medium)
 	);
 
@@ -481,11 +421,94 @@
 
 @container (min-width: 37.5em) {
 	:where(.overflow-navbar) {
-		padding: var(--overflow-navbar-padding-medium);
+		--overflow-navbar-padding: var(
+			--overflow-navbar-padding-override,
+			20px 40px
+		);
+		--overflow-navbar-descriptor-display: var(
+			--overflow-navbar-descriptor-display-override,
+			inline-block
+		);
+		--overflow-navbar-descriptor-color: var(
+			--overflow-navbar-descriptor-color-override,
+			var(--base-black)
+		);
+		--overflow-navbar-descriptor-font-size: var(
+			--overflow-navbar-descriptor-font-size-override,
+			var(--font-size-body-md)
+		);
+		--overflow-navbar-descriptor-letterspacing: var(
+			--overflow-navbar-descriptor-letterspacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		--overflow-navbar-descriptor-lineheight: var(
+			--overflow-navbar-descriptor-lineheight-override,
+			var(--font-lineheight-body-md)
+		);
+		--overflow-navbar-descriptor-font-weight: var(
+			--overflow-navbar-descriptor-font-weight-override,
+			var(--font-weight-bold)
+		);
+		--overflow-navbar-descriptor-max-width: var(
+			--overflow-navbar-descriptor-max-width-override,
+			400px
+		);
+		--overflow-navbar-visible-list-height: var(
+			--overflow-navbar-visible-list-height-override,
+			44px
+		);
+		--overflow-navbar-trigger-button-width: var(
+			--overflow-navbar-trigger-button-width-override,
+			fit-content
+		);
+		--overflow-navbar-popover-width: var(
+			--overflow-navbar-popover-width-override,
+			447px
+		);
+		--overflow-navbar-popover-border-radius: var(
+			--overflow-navbar-popover-border-radius-override,
+			1rem
+		);
+		--overflow-navbar-popover-height: var(
+			--overflow-navbar-popover-height-override,
+			fit-content
+		);
+		--overflow-navbar-popover-padding: var(
+			--overflow-navbar-popover-padding-override,
+			60px
+		);
+		--overflow-navbar-visible-wrapper-display: var(
+			--overflow-navbar-visible-wrapper-display-override,
+			flex
+		);
+		--overflow-navbar-visible-link-padding-right: var(
+			--overflow-navbar-visible-link-padding-right-override,
+			20px
+		);
+		--overflow-navbar-visible-link-color: var(
+			--overflow-navbar-visible-link-color-override,
+			var(--base-black)
+		);
+		--overflow-navbar-visible-link-font-size: var(
+			--overflow-navbar-visible-link-font-size-override,
+			var(--font-size-body-md)
+		);
+		--overflow-navbar-visible-link-letterspacing: var(
+			--overflow-navbar-visible-link-letterspacing-override,
+			var(--font-letterspacing-body-md)
+		);
+		--overflow-navbar-visible-link-lineheight: var(
+			--overflow-navbar-visible-link-lineheight-override,
+			var(--font-lineheight-body-md)
+		);
+		--overflow-navbar-visible-link-font-weight: var(
+			--overflow-navbar-visible-link-font-weight-override,
+			var(--font-weight-medium)
+		);
 	}
 
 	:where(.overflow-navbar .visible-wrapper) {
-		display: var(--overflow-navbar-visible-wrapper-display-medium);
+		display: var(--overflow-navbar-visible-wrapper-display);
 	}
 
 	:where(.overflow-navbar .visible-wrapper.no-links),
@@ -554,76 +577,91 @@
 	}
 
 	:where(.overflow-navbar .descriptor) {
-		display: var(--overflow-navbar-descriptor-display-medium);
-		color: var(--overflow-navbar-descriptor-color-medium);
-		font-size: var(--overflow-navbar-descriptor-font-size-medium);
-		letter-spacing: var(
-			--overflow-navbar-descriptor-letterspacing-medium
-		);
-		line-height: var(
-			--overflow-navbar-descriptor-lineheight-medium
-		);
-		font-weight: var(
-			--overflow-navbar-descriptor-font-weight-medium
-		);
-		max-width: var(--overflow-navbar-descriptor-max-width-medium);
+		display: var(--overflow-navbar-descriptor-display);
+		color: var(--overflow-navbar-descriptor-color);
+		font-size: var(--overflow-navbar-descriptor-font-size);
+		letter-spacing: var(--overflow-navbar-descriptor-letterspacing);
+		line-height: var(--overflow-navbar-descriptor-lineheight);
+		font-weight: var(--overflow-navbar-descriptor-font-weight);
+		max-width: var(--overflow-navbar-descriptor-max-width);
 	}
 
 	:where(.overflow-navbar ul.visible),
 	:where(.overflow-navbar ul.visible *) {
-		height: var(--overflow-navbar-visible-list-height-medium);
+		height: var(--overflow-navbar-visible-list-height);
 	}
 
 	:where(.overflow-navbar ul.visible li) {
 		padding-right: var(
-			--overflow-navbar-visible-link-padding-right-medium
+			--overflow-navbar-visible-link-padding-right
 		);
-		color: var(--overflow-navbar-visible-link-color-medium);
-		font-size: var(--overflow-navbar-visible-link-font-size-medium);
+		color: var(--overflow-navbar-visible-link-color);
+		font-size: var(--overflow-navbar-visible-link-font-size);
 		letter-spacing: var(
-			--overflow-navbar-visible-link-letterspacing-medium
+			--overflow-navbar-visible-link-letterspacing
 		);
-		line-height: var(
-			--overflow-navbar-visible-link-lineheight-medium
-		);
-		font-weight: var(
-			--overflow-navbar-visible-link-font-weight-medium
-		);
+		line-height: var(--overflow-navbar-visible-link-lineheight);
+		font-weight: var(--overflow-navbar-visible-link-font-weight);
 	}
 
 	:where(.overflow-navbar :global(.popover)[popover]) {
-		width: var(--overflow-navbar-popover-width-medium);
-		border-radius: var(
-			--overflow-navbar-popover-border-radius-medium
-		);
-		height: var(--overflow-navbar-popover-height-medium);
-		padding: var(--overflow-navbar-popover-padding-medium);
+		width: var(--overflow-navbar-popover-width);
+		border-radius: var(--overflow-navbar-popover-border-radius);
+		height: var(--overflow-navbar-popover-height);
+		padding: var(--overflow-navbar-popover-padding);
 	}
 
 	:where(.overflow-navbar .trigger-button) {
-		width: var(--overflow-navbar-trigger-button-width-medium);
+		width: var(--overflow-navbar-trigger-button-width);
 	}
 }
 
 @container (min-width: 62.5em) {
-	:where(.overflow-navbar ul.visible li) {
-		padding-right: var(
-			--overflow-navbar-visible-link-padding-right-large
+	:where(.overflow-navbar) {
+		--overflow-navbar-descriptor-font-size: var(
+			--overflow-navbar-descriptor-font-size-override,
+			var(--font-size-body-lg)
 		);
-		font-size: var(--overflow-navbar-visible-link-font-size-large);
-		letter-spacing: var(
-			--overflow-navbar-visible-link-letterspacing-large
+		--overflow-navbar-descriptor-letterspacing: var(
+			--overflow-navbar-descriptor-letterspacing-override,
+			var(--font-letterspacing-body-lg)
 		);
-		line-height: var(
-			--overflow-navbar-visible-link-lineheight-large
+		--overflow-navbar-descriptor-lineheight: var(
+			--overflow-navbar-descriptor-lineheight-override,
+			var(--font-lineheight-body-lg)
+		);
+		--overflow-navbar-visible-link-padding-right: var(
+			--overflow-navbar-visible-link-padding-right-override,
+			28px
+		);
+		--overflow-navbar-visible-link-font-size: var(
+			--overflow-navbar-visible-link-font-size-override,
+			var(--font-size-body-lg)
+		);
+		--overflow-navbar-visible-link-letterspacing: var(
+			--overflow-navbar-visible-link-letterspacing-override,
+			var(--font-letterspacing-body-lg)
+		);
+		--overflow-navbar-visible-link-lineheight: var(
+			--overflow-navbar-visible-link-lineheight-override,
+			var(--font-lineheight-body-lg)
 		);
 	}
 
-	:where(.overflow-navbar .descriptor) {
-		font-size: var(--overflow-navbar-descriptor-font-size-large);
-		letter-spacing: var(
-			--overflow-navbar-descriptor-letterspacing-large
+	:where(.overflow-navbar ul.visible li) {
+		padding-right: var(
+			--overflow-navbar-visible-link-padding-right
 		);
-		line-height: var(--overflow-navbar-descriptor-lineheight-large);
+		font-size: var(--overflow-navbar-visible-link-font-size);
+		letter-spacing: var(
+			--overflow-navbar-visible-link-letterspacing
+		);
+		line-height: var(--overflow-navbar-visible-link-lineheight);
+	}
+
+	:where(.overflow-navbar .descriptor) {
+		font-size: var(--overflow-navbar-descriptor-font-size);
+		letter-spacing: var(--overflow-navbar-descriptor-letterspacing);
+		line-height: var(--overflow-navbar-descriptor-lineheight);
 	}
 }

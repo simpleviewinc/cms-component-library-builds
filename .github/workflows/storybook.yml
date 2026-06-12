@@ -12,6 +12,8 @@ jobs:
         steps:
             - name: Checkout 🛎️
               uses: actions/checkout@v6.0.2
+              with:
+                lfs: true
             - name: Fetch existing docs from pages branch 📚
               run: |
                   git fetch origin pages:pages || echo "Pages branch doesn't exist yet"
