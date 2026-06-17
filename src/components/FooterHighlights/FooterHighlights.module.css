@@ -113,7 +113,7 @@
 	background: var(--slide-media-bg, transparent);
 }
 
-:where(.footer-highlights .slide img) {
+:where(.footer-highlights .slide .img-cont img) {
 	inset: 0;
 	height: 100%;
 	width: 100%;
