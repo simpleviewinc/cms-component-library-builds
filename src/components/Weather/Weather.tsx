@@ -43,14 +43,16 @@ const Weather = ({
 		return null;
 	}
 
-	const isUrl = (icon:string) => {
+	const isUrl = (icon: string) => {
 		try {
 			const url = new URL(icon);
-    	return url.protocol === "http:" || url.protocol === "https:";
+			return (
+				url.protocol === 'http:' || url.protocol === 'https:'
+			);
 		} catch {
-			return false
+			return false;
 		}
-	}
+	};
 
 	return (
 		<ErrorBoundary fallback={<div />}>
@@ -71,7 +73,10 @@ const Weather = ({
 							aria-hidden='true'
 						/>
 					) : (
-						<i className={currentWeather.icon} aria-hidden='true'/>
+						<i
+							className={currentWeather.icon}
+							aria-hidden='true'
+						/>
 					)}
 					<span className={styles.text}>
 						<span className='sr-only'>
