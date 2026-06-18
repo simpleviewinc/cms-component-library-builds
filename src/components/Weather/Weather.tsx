@@ -12,7 +12,7 @@ export type WeatherProps = {
 	 */
 	link?: LinkAsset;
 	/**
-	 * Weather data from the API (`data.current`)
+	 * Weather data from the API (`data.current`). Icon (`data.current.icon`) is applied as a class name (for use with `weathericons`) unless it is a url, then that image will render.
 	 */
 	currentWeather?: WeatherAPIResponseDay;
 } & SVComponentWithRef;
@@ -43,6 +43,15 @@ const Weather = ({
 		return null;
 	}
 
+	const isUrl = (icon:string) => {
+		try {
+			const url = new URL(icon);
+    	return url.protocol === "http:" || url.protocol === "https:";
+		} catch {
+			return false
+		}
+	}
+
 	return (
 		<ErrorBoundary fallback={<div />}>
 			<div
@@ -54,12 +63,16 @@ const Weather = ({
 					className={styles.inner}
 					link={link}
 				>
-					<img
-						className={styles.icon}
-						src={currentWeather?.icon}
-						alt=''
-						aria-hidden='true'
-					/>
+					{isUrl(currentWeather.icon) ? (
+						<img
+							className={styles.icon}
+							src={currentWeather?.icon}
+							alt=''
+							aria-hidden='true'
+						/>
+					) : (
+						<i className={currentWeather.icon} aria-hidden='true'/>
+					)}
 					<span className={styles.text}>
 						<span className='sr-only'>
 							Weather, currently{' '}
