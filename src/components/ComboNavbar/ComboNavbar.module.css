@@ -175,6 +175,10 @@
 		--combo-navbar-desktop-callouts-gap-override,
 		0.25rem
 	);
+	--combo-navbar-menu-z-index: var(
+		--combo-navbar-menu-z-index-override,
+		var(--layer-4)
+	);
 
 	width: 100%;
 	inline-size: 100%;
@@ -364,6 +368,7 @@
 		'nav search' 249fr
 		'nav social' 249fr
 		'nav callouts' 910fr / 767fr 505fr;
+	z-index: var(--combo-navbar-menu-z-index);
 }
 
 :where(.combo-navbar .desktop .combo-menu-wrapper .desktop-nav-body) {
