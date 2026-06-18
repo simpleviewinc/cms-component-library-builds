@@ -176,7 +176,7 @@
 		0.25rem
 	);
 	--combo-navbar-menu-z-index: var(
-		--combo-navbar-manue-z-index-override,
+		--combo-navbar-menu-z-index-override,
 		var(--layer-4)
 	);
 
