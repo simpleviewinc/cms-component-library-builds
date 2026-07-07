@@ -1,0 +1,744 @@
+:where(.leo-detail) {
+	/* Base variables accessible from root */
+	--content-padding-block: var(
+		--content-padding-block-override,
+		24px 40px
+	);
+	--content-gap: var(--content-gap-override, 16px);
+
+	/* Link button variables */
+	--link-button-content-display: var(
+		--link-button-content-display-override,
+		flex
+	);
+	--link-button-content-gap: var(
+		--link-button-content-gap-override,
+		var(--space-1)
+	);
+
+	/* Header text content variables */
+	--header-text-content-display: var(
+		--header-text-content-display-override,
+		flex
+	);
+	--header-text-content-flex-direction: var(
+		--header-text-content-flex-direction-override,
+		column
+	);
+	--header-text-content-gap: var(
+		--header-text-content-gap-override,
+		4px
+	);
+	--header-text-content-margin-bottom: var(
+		--header-text-content-margin-bottom-override,
+		24px
+	);
+	--header-text-content-margin-top: var(
+		--header-text-content-margin-top-override,
+		4px
+	);
+	--header-text-font-size: var(
+		--header-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--header-text-line-height: var(
+		--header-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--header-text-letter-spacing: var(
+		--header-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+
+	/* Sidebar variables */
+	--sidebar-text-color: var(
+		--sidebar-text-color-override,
+		var(--gray-900)
+	);
+	--sidebar-detail-display: var(
+		--sidebar-detail-display-override,
+		flex
+	);
+	--sidebar-detail-align-items: var(
+		--sidebar-detail-align-items-override,
+		start
+	);
+	--sidebar-detail-gap: var(--sidebar-detail-gap-override, 10px);
+	--sidebar-detail-text-color: var(
+		--sidebar-detail-text-color-override,
+		var(--gray-900)
+	);
+	--sidebar-detail-text-font-size: var(
+		--sidebar-detail-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--sidebar-detail-text-line-height: var(
+		--sidebar-detail-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--sidebar-detail-text-letter-spacing: var(
+		--sidebar-detail-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--sidebar-detail-text-font-weight: var(
+		--sidebar-detail-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+
+	/* Sidebar header variables */
+	--sidebar-detail-text-header-color: var(
+		--sidebar-detail-text-header-color-override,
+		var(--gray-900)
+	);
+	--sidebar-detail-text-header-font-size: var(
+		--sidebar-detail-text-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--sidebar-detail-text-header-line-height: var(
+		--sidebar-detail-text-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--sidebar-detail-text-header-letter-spacing: var(
+		--sidebar-detail-text-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--sidebar-detail-text-header-font-weight: var(
+		--sidebar-detail-text-header-font-weight-override,
+		var(--font-weight-bold)
+	);
+
+	/* Contact link variables */
+	--contact-link-color: var(
+		--contact-link-color-override,
+		var(--gray-900)
+	);
+	--contact-link-font-size: var(
+		--contact-link-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--contact-link-line-height: var(
+		--contact-link-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--contact-link-letter-spacing: var(
+		--contact-link-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--contact-link-font-weight: var(
+		--contact-link-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--contact-link-text-decoration: var(
+		--contact-link-text-decoration-override,
+		none
+	);
+	--contact-link-font-style: var(
+		--contact-link-font-style-override,
+		normal
+	);
+	--contact-link-color-visited: var(
+		--contact-link-color-visited-override,
+		var(--gray-900)
+	);
+	--contact-icon-color: var(
+		--contact-icon-color-override,
+		var(--brand-700)
+	);
+
+	/* Listing content details variables */
+	--sidebar-listing-content-details-display: var(
+		--sidebar-listing-content-details-display-override,
+		flex
+	);
+	--sidebar-listing-content-details-flex-direction: var(
+		--sidebar-listing-content-details-flex-direction-override,
+		column
+	);
+	--sidebar-listing-content-details-gap: var(
+		--sidebar-listing-content-details-gap-override,
+		12px
+	);
+
+	/* Phone numbers variables */
+	--sidebar-phone-numbers-display: var(
+		--sidebar-phone-numbers-display-override,
+		flex
+	);
+	--sidebar-phone-numbers-flex-direction: var(
+		--sidebar-phone-numbers-flex-direction-override,
+		column
+	);
+	--contact-link-tollfree-font-size: var(
+		--contact-link-tollfree-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--contact-link-tollfree-line-height: var(
+		--contact-link-tollfree-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--contact-link-tollfree-letter-spacing: var(
+		--contact-link-tollfree-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--contact-link-tollfree-font-weight: var(
+		--contact-link-tollfree-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--contact-link-tollfree-text-decoration: var(
+		--contact-link-tollfree-text-decoration-override,
+		none
+	);
+	--contact-link-tollfree-font-style: var(
+		--contact-link-tollfree-font-style-override,
+		normal
+	);
+
+	/* TripAdvisor variables */
+	--sidebar-tripadvisor-display: var(
+		--sidebar-tripadvisor-display-override,
+		flex
+	);
+	--sidebar-tripadvisor-flex-direction: var(
+		--sidebar-tripadvisor-flex-direction-override,
+		column
+	);
+	--sidebar-tripadvisor-gap: var(
+		--sidebar-tripadvisor-gap-override,
+		var(--space-1)
+	);
+
+	/* Hours open variables */
+	--hours-open-display: var(--hours-open-display-override, flex);
+	--hours-open-flex-direction: var(
+		--hours-open-flex-direction-override,
+		row
+	);
+	--hours-open-gap: var(--hours-open-gap-override, var(--space-3));
+	--hours-open-text-font-size: var(
+		--hours-open-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--hours-open-text-line-height: var(
+		--hours-open-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--hours-open-text-letter-spacing: var(
+		--hours-open-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--hours-open-text-font-weight: var(
+		--hours-open-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--hours-open-day-layout-display: var(
+		--hours-open-day-layout-display-override,
+		flex
+	);
+	--hours-open-day-layout-flex-direction: var(
+		--hours-open-day-layout-flex-direction-override,
+		column
+	);
+	--hours-open-day-layout-gap: var(
+		--hours-open-day-layout-gap-override,
+		var(--space-2)
+	);
+	--hours-open-day-font-weight: var(
+		--hours-open-day-font-weight-override,
+		var(--font-weight-bold)
+	);
+
+	/* Accordion variables */
+	--accordion-tabs-gap: var(--accordion-tabs-gap-override, 40px);
+	--default-accordion-text-margin: var(
+		--default-accordion-text-margin-override,
+		20px 0 0
+	);
+	--default-accordion-text-font-size: var(
+		--default-accordion-text-font-size-override,
+		var(--font-size-body-md)
+	);
+	--default-accordion-text-line-height: var(
+		--default-accordion-text-line-height-override,
+		var(--font-lineheight-body-md)
+	);
+	--default-accordion-text-letter-spacing: var(
+		--default-accordion-text-letter-spacing-override,
+		var(--font-letterspacing-body-md)
+	);
+	--default-accordion-text-font-weight: var(
+		--default-accordion-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+
+	/* Map marker variables */
+	--map-marker-position: var(
+		--map-marker-position-override,
+		absolute
+	);
+	--map-marker-translate: var(
+		--map-marker-translate-override,
+		-50% 0
+	);
+	--map-marker-width: var(--map-marker-width-override, max-content);
+	--map-marker-height: var(--map-marker-height-override, auto);
+	--map-marker-padding: var(--map-marker-padding-override, 36px 0 0);
+
+	/* Events and offers variables */
+	--events-and-offers-display: var(
+		--events-and-offers-display-override,
+		flex
+	);
+	--events-and-offers-flex-direction: var(
+		--events-and-offers-flex-direction-override,
+		column
+	);
+	--events-and-offers-gap: var(
+		--events-and-offers-gap-override,
+		12px
+	);
+
+	/* Layout bridge variables - expose layout variables to end users */
+	--leo-detail-content-padding-block-override: initial;
+	--leo-detail-content-gap-override: initial;
+	--leo-detail-content-padding-inline-override: initial;
+	--leo-detail-content-max-width-override: initial;
+	--leo-detail-content-display-override: initial;
+	--leo-detail-content-flex-direction-override: initial;
+
+	/* Variant variables - set these from .leo-detail to customize variants */
+	--leo-detail-sidebar-gap-override: initial;
+	--leo-detail-sidebar-detail-text-display-override: initial;
+	--leo-detail-sidebar-detail-text-flex-direction-override: initial;
+	--leo-detail-sidebar-detail-text-gap-override: initial;
+}
+
+:where(.leo-detail .hide-on-mobile) {
+	display: none;
+}
+
+:where(.leo-detail .link-button-content) {
+	display: var(--link-button-content-display);
+	gap: var(--link-button-content-gap);
+}
+
+/* HEADER */
+:where(.leo-detail .header-wrapper .header-text-content) {
+	display: var(--header-text-content-display);
+	flex-direction: var(--header-text-content-flex-direction);
+	gap: var(--header-text-content-gap);
+	margin-bottom: var(--header-text-content-margin-bottom);
+	margin-top: var(--header-text-content-margin-top);
+}
+
+:where(.leo-detail
+		.header-wrapper
+		.header-text-content
+		a.link-wrapper:hover) {
+	text-decoration: underline;
+}
+
+:where(.leo-detail .header-wrapper .header-text-content p) {
+	font-size: var(--header-text-font-size);
+	line-height: var(--header-text-line-height);
+	letter-spacing: var(--header-text-letter-spacing);
+}
+
+/* SIDEBAR */
+:where(.leo-detail .sidebar-detail :global(.text)) {
+	--text-base-color-override: var(--sidebar-text-color);
+}
+
+:where(.leo-detail .sidebar-detail) {
+	display: var(--sidebar-detail-display);
+	align-items: var(--sidebar-detail-align-items);
+	gap: var(--sidebar-detail-gap);
+}
+
+:where(.leo-detail .sidebar-text-detail span) {
+	color: var(--sidebar-detail-text-color);
+	font-size: var(--sidebar-detail-text-font-size);
+	line-height: var(--sidebar-detail-text-line-height);
+	letter-spacing: var(--sidebar-detail-text-letter-spacing);
+	font-weight: var(--sidebar-detail-text-font-weight);
+}
+
+:where(.leo-detail .sidebar-text-detail .detail-header) {
+	color: var(--sidebar-detail-text-header-color);
+	font-size: var(--sidebar-detail-text-header-font-size);
+	line-height: var(--sidebar-detail-text-header-line-height);
+	letter-spacing: var(--sidebar-detail-text-header-letter-spacing);
+	font-weight: var(--sidebar-detail-text-header-font-weight);
+}
+
+:where(.leo-detail .sidebar-text-detail .detail-text-link) {
+	display: inline;
+}
+
+:where(.leo-detail .sidebar-text-detail a.detail-text-link:hover) {
+	text-decoration: underline;
+}
+
+:where(.leo-detail .sidebar-detail),
+:where(.leo-detail .sidebar-detail .contact-link) {
+	color: var(--contact-link-color);
+	font-size: var(--contact-link-font-size);
+	line-height: var(--contact-link-line-height);
+	letter-spacing: var(--contact-link-letter-spacing);
+	font-weight: var(--contact-link-font-weight);
+	text-decoration: var(--contact-link-text-decoration);
+	font-style: var(--contact-link-font-style);
+}
+
+:where(.leo-detail .sidebar-detail .contact-link):visited {
+	color: var(--contact-link-color-visited);
+}
+
+:where(.leo-detail .sidebar-detail :global(.icon)) {
+	flex-shrink: 0;
+}
+
+:where(.leo-detail .contact-wrapper),
+:where(.leo-detail .sidebar-listing-contact-details) {
+	display: var(--sidebar-listing-content-details-display);
+	flex-direction: var(
+		--sidebar-listing-content-details-flex-direction
+	);
+	gap: var(--sidebar-listing-content-details-gap);
+}
+
+:where(.leo-detail .sidebar-detail :global(.icon)),
+:where(.leo-detail .sidebar-detail .contact-icon) {
+	--icon-color-override: var(--contact-icon-color);
+}
+
+:where(.leo-detail .phone-numbers) {
+	display: var(--sidebar-phone-numbers-display);
+	flex-direction: var(--sidebar-phone-numbers-flex-direction);
+}
+
+:where(.leo-detail .phone-numbers .tollfree) {
+	font-size: var(--contact-link-tollfree-font-size);
+	line-height: var(--contact-link-tollfree-line-height);
+	letter-spacing: var(--contact-link-tollfree-letter-spacing);
+	font-weight: var(--contact-link-tollfree-font-weight);
+	text-decoration: var(--contact-link-tollfree-text-decoration);
+	font-style: var(--contact-link-tollfree-font-style);
+}
+
+:where(.leo-detail .sidebar-tripadvisor) {
+	display: var(--sidebar-tripadvisor-display);
+	flex-direction: var(--sidebar-tripadvisor-flex-direction);
+	gap: var(--sidebar-tripadvisor-gap);
+}
+
+/* HOURS OF OPERATION */
+:where(.leo-detail .hours-open) {
+	display: var(--hours-open-display);
+	flex-direction: var(--hours-open-flex-direction);
+	gap: var(--hours-open-gap);
+	font-size: var(--hours-open-text-font-size);
+	line-height: var(--hours-open-text-line-height);
+	letter-spacing: var(--hours-open-text-letter-spacing);
+	font-weight: var(--hours-open-text-font-weight);
+}
+
+:where(.leo-detail .hours-open .days),
+:where(.leo-detail .hours-open .hours) {
+	display: var(--hours-open-day-layout-display);
+	flex-direction: var(--hours-open-day-layout-flex-direction);
+	gap: var(--hours-open-day-layout-gap);
+}
+
+:where(.leo-detail .hours-open .days .day) {
+	font-weight: var(--hours-open-day-font-weight);
+}
+
+/* SOCIALS */
+:where(.leo-detail .socials) {
+	--social-icon-padding-inline-override: var(
+		--leo-detail-socials-padding-inline-override,
+		0
+	);
+	--social-icon-padding-block-override: var(
+		--leo-detail-socials-padding-block-override,
+		0
+	);
+	--social-icon-list-justification-override: var(
+		--leo-detail-social-icon-list-justification-override,
+		start
+	);
+	--social-icon-gap-override: var(
+		--leo-detail-social-icon-gap-override,
+		12px
+	);
+}
+
+:where(.leo-detail .socials ul) {
+	--social-icon-list-justification-override: var(
+		--leo-detail-social-icon-list-justification-override,
+		start
+	);
+	--social-icon-gap-override: var(
+		--leo-detail-social-icon-gap-override,
+		12px
+	);
+}
+
+:where(.leo-detail .socials ul li) {
+	padding: 0;
+}
+
+:where(.leo-detail .socials .social-icon) {
+	--social-icon-color-override: var(
+		--leo-sidebar-social-icon-color-override,
+		var(--gray-700)
+	);
+	border: var(
+		--leo-detail-social-icon-border-override,
+		1px solid var(--gray-300)
+	);
+	box-shadow: var(
+		--leo-detail-social-icon-box-shadow-override,
+		var(--shadow-xs)
+	);
+}
+
+/* ACCORDION */
+:where(.leo-detail :global(.accordion)) {
+	--accordion-tabs-gap-override: var(--accordion-tabs-gap);
+}
+
+:where(.leo-detail :global(.accordion) [data-inner-html] p) {
+	margin: var(--default-accordion-text-margin);
+	font-size: var(--default-accordion-text-font-size);
+	line-height: var(--default-accordion-text-line-height);
+	letter-spacing: var(--default-accordion-text-letter-spacing);
+	font-weight: var(--default-accordion-text-font-weight);
+}
+
+/* AMENITIES */
+:where(.leo-detail .amenities-table) {
+	width: var(--amenities-table-width);
+}
+
+:where(.leo-detail .amenities-table th) {
+	text-align: var(--amenities-title-text-align);
+	font-size: var(--amenities-title-font-size);
+	color: var(--amenities-title-color);
+}
+
+:where(.leo-detail .amenities-table .description:not(.boolean)) {
+	font-weight: var(--amenities-title-font-weight);
+}
+
+:where(.leo-detail
+		.amenities-table
+		tr.group-name
+		th:not(.description)) {
+	padding-top: var(--amenities-title-padding-top);
+}
+
+:where(.leo-detail
+		.amenities-table
+		tbody:first-child
+		tr.group-name:first-child
+		th) {
+	padding-top: 0;
+}
+
+:where(.leo-detail .amenities-table table) {
+	padding-inline-start: var(--amenities-table-padding-inline-start);
+}
+
+/* MAP */
+:where(.leo-detail .map-tab [data-map-marker]) {
+	--map-marker-position-override: var(--map-marker-position);
+	--map-marker-translate-override: var(--map-marker-translate);
+	--map-marker-width-override: var(--map-marker-width);
+	--map-marker-height-override: var(--map-marker-height);
+	--map-marker-padding-override: var(--map-marker-padding);
+}
+
+/* EVENTS AND OFFERS */
+:where(.leo-detail .events-offers) {
+	container-type: inline-size;
+	display: var(--events-and-offers-display);
+	flex-direction: var(--events-and-offers-flex-direction);
+	gap: var(--events-and-offers-gap);
+}
+
+@media (min-width: 37.5em) {
+	:where(.leo-detail) {
+		--sidebar-listing-content-details-gap: var(
+			--sidebar-listing-content-details-gap-override,
+			16px
+		);
+	}
+
+	:where(.leo-detail .hide-on-mobile) {
+		display: unset;
+	}
+
+	:where(.leo-detail .link-button.icons .link-button-content) {
+		gap: var(
+			--leo-detail-link-button-two-icons-content-gap-override,
+			var(--space-2)
+		);
+		font-size: var(
+			--leo-detail-link-button-two-icons-content-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--leo-detail-link-button-two-icons-content-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--leo-detail-link-button-two-icons-content-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+		font-weight: var(
+			--leo-detail-link-button-two-icons-content-font-weight-override,
+			var(--font-weight-semibold)
+		);
+	}
+
+	:where(.leo-detail .contact-wrapper),
+	:where(.leo-detail .sidebar-listing-contact-details) {
+		gap: var(
+			--leo-detail-sidebar-listing-content-details-gap-override,
+			16px
+		);
+	}
+
+	:where(.leo-detail .socials ul) {
+		--social-icon-list-justification-override: var(
+			--leo-detail-social-icon-list-justification-override,
+			start
+		);
+		--social-icon-gap-override: var(
+			--leo-detail-social-icon-gap-override,
+			8px
+		);
+	}
+}
+
+@media (min-width: 62.5em) {
+	:where(.leo-detail .header-wrapper .header-text-content p) {
+		font-size: var(
+			--header-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--header-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--header-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-text-detail span) {
+		font-size: var(
+			--sidebar-detail-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--sidebar-detail-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--sidebar-detail-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-text-detail .detail-header) {
+		font-size: var(
+			--sidebar-detail-text-header-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--sidebar-detail-text-header-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--sidebar-detail-text-header-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-detail .detail-text) {
+		font-size: var(
+			--contact-link-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--contact-link-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--contact-link-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .sidebar-detail .contact-link) {
+		font-size: var(
+			--contact-link-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--contact-link-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--contact-link-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .phone-numbers .tollfree) {
+		font-size: var(
+			--contact-link-tollfree-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--contact-link-tollfree-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--contact-link-tollfree-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .hours-open) {
+		font-size: var(
+			--hours-open-text-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--hours-open-text-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--hours-open-text-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail .socials ul) {
+		--social-icon-gap-override: var(
+			--leo-detail-social-icon-gap-override,
+			12px
+		);
+	}
+
+	:where(.leo-detail :global(.accordion)) {
+		--accordion-tabs-gap-override: var(
+			--leo-detail-accordion-tabs-gap-override,
+			60px
+		);
+	}
+}

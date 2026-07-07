@@ -1,0 +1,106 @@
+:where(.avatar) {
+	/* Layout variables */
+	--avatar-display: var(--avatar-display-override, inline-flex);
+	--avatar-place-items: var(--avatar-place-items-override, center);
+	--avatar-border-radius: var(
+		--avatar-border-radius-override,
+		var(--radius-full)
+	);
+	--avatar-overflow: var(--avatar-overflow-override, hidden);
+	--avatar-background-color: var(
+		--avatar-background-color-override,
+		var(--gray-100)
+	);
+	--avatar-border: var(
+		--avatar-border-override,
+		0.5px solid rgba(0, 0, 0, 0.08)
+	);
+	--avatar-width: var(--avatar-width-override, 2.5rem);
+	--avatar-height: var(--avatar-height-override, var(--avatar-width));
+
+	/* Wrapper variables */
+	--avatar-wrapper-display: var(
+		--avatar-wrapper-display-override,
+		inline-flex
+	);
+	--avatar-wrapper-place-items: var(
+		--avatar-wrapper-place-items-override,
+		center
+	);
+	--avatar-wrapper-width: var(--avatar-wrapper-width-override, 100%);
+	--avatar-wrapper-height: var(
+		--avatar-wrapper-height-override,
+		100%
+	);
+	--avatar-wrapper-padding: var(--avatar-wrapper-padding-override, 0);
+
+	/* Focus outline variables */
+	--avatar-focus-outline: var(
+		--avatar-focus-outline-override,
+		var(--ring-brand)
+	);
+	--avatar-focus-outline-offset: var(
+		--avatar-focus-outline-offset-override,
+		0
+	);
+
+	/* SVG variables */
+	--avatar-svg-width: var(--avatar-svg-width-override, 100%);
+
+	display: var(--avatar-display);
+	place-items: var(--avatar-place-items);
+	border-radius: var(--avatar-border-radius);
+	overflow: var(--avatar-overflow);
+	background-color: var(--avatar-background-color);
+	width: var(--avatar-width);
+	height: var(--avatar-height);
+	border: var(--avatar-border);
+}
+
+:where(.avatar .avatar-wrapper) {
+	display: var(--avatar-wrapper-display);
+	place-items: var(--avatar-wrapper-place-items);
+	width: var(--avatar-wrapper-width);
+	height: var(--avatar-wrapper-height);
+	padding: var(--avatar-wrapper-padding);
+}
+
+:where(.avatar .avatar-wrapper a:global(.link)) {
+	display: var(--avatar-wrapper-display);
+	place-items: var(--avatar-wrapper-place-items);
+	width: var(--avatar-wrapper-width);
+	height: var(--avatar-wrapper-height);
+}
+
+:where(.avatar.svg svg) {
+	width: var(--avatar-svg-width);
+}
+
+:where(.avatar:has(a:focus-visible)) {
+	outline: var(--avatar-focus-outline);
+	outline-offset: var(--avatar-focus-outline-offset);
+}
+
+:where(.avatar:not(.image).xs) {
+	--avatar-wrapper-padding: var(--space-1);
+}
+
+:where(.avatar:not(.image).sm) {
+	--avatar-wrapper-padding: var(--space-2);
+}
+
+:where(.avatar:not(.image).md) {
+	--avatar-wrapper-padding: var(--space-2);
+}
+
+:where(.avatar:not(.image).lg) {
+	--avatar-wrapper-padding: 10px;
+}
+
+:where(.avatar:not(.image).xl) {
+	--avatar-wrapper-padding: var(--space-3);
+}
+
+:where(.avatar:not(.image).xxl) {
+	--avatar-wrapper-padding: var(--space-4);
+}

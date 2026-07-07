@@ -1,0 +1,185 @@
+:where(.pagination) {
+	/* Define all overridable variables at root for easy access */
+	--pagination-variant-display: var(
+		--pagination-variant-display-override,
+		flex
+	);
+	--pagination-variant-justify-content: var(
+		--pagination-variant-justify-content-override,
+		space-between
+	);
+	--pagination-variant-align-items: var(
+		--pagination-variant-align-items-override,
+		center
+	);
+	--pagination-variant-large-display: var(
+		--pagination-variant-large-display-override,
+		none
+	);
+	--pagination-variant-large-display-medium: var(
+		--pagination-variant-large-display-medium-override,
+		flex
+	);
+	--pagination-variant-large-gap-medium: var(
+		--pagination-variant-large-gap-medium-override,
+		2px
+	);
+	--pagination-button-disabled-opacity: var(
+		--pagination-button-disabled-opacity-override,
+		0.7
+	);
+	--pagination-list-list-style: var(
+		--pagination-list-list-style-override,
+		none
+	);
+	--pagination-list-padding: var(
+		--pagination-list-padding-override,
+		0
+	);
+	--pagination-list-margin: var(--pagination-list-margin-override, 0);
+	--pagination-numbers-display: var(
+		--pagination-numbers-display-override,
+		flex
+	);
+	--pagination-numbers-gap: var(
+		--pagination-numbers-gap-override,
+		2px
+	);
+	--pagination-page-buttons-min-height: var(
+		--pagination-page-buttons-min-height-override,
+		40px
+	);
+	--pagination-page-buttons-min-width: var(
+		--pagination-page-buttons-min-width-override,
+		40px
+	);
+	--pagination-page-buttons-padding-inline: var(
+		--pagination-page-buttons-padding-inline-override,
+		15px
+	);
+	--pagination-page-buttons-align-items: var(
+		--pagination-page-buttons-align-items-override,
+		center
+	);
+	--pagination-page-buttons-justify-content: var(
+		--pagination-page-buttons-justify-content-override,
+		center
+	);
+	--pagination-page-buttons-box-shadow: var(
+		--pagination-page-buttons-box-shadow-override,
+		none
+	);
+	--pagination-page-buttons-background-color: var(
+		--pagination-page-buttons-background-color-override,
+		transparent
+	);
+	--pagination-page-buttons-border: var(
+		--pagination-page-buttons-border-override,
+		1px solid transparent
+	);
+	--pagination-page-buttons-transition: var(
+		--pagination-page-buttons-transition-override,
+		border-color 300ms
+	);
+	--pagination-page-buttons-hover-border-color: var(
+		--pagination-page-buttons-hover-border-color-override,
+		var(--gray-300)
+	);
+	--pagination-page-buttons-focus-ring-shadow: var(
+		--pagination-page-buttons-focus-ring-shadow-override,
+		0px 0px 0px 2px var(--base-white)
+	);
+	--pagination-elipsis-margin-inline: var(
+		--pagination-elipsis-margin-inline-override,
+		16px
+	);
+	--pagination-elipsis-margin-block-start: var(
+		--pagination-elipsis-margin-block-start-override,
+		8px
+	);
+	--pagination-current-page-background-color: var(
+		--pagination-current-page-background-color-override,
+		var(--gray-200)
+	);
+	--pagination-current-page-color: var(
+		--pagination-current-page-color-override,
+		var(--gray-800)
+	);
+	--pagination-current-page-disabled-opacity: var(
+		--pagination-current-page-disabled-opacity-override,
+		1
+	);
+}
+
+:where(.pagination .variant-small, .pagination .variant-large) {
+	display: var(--pagination-variant-display);
+	justify-content: var(--pagination-variant-justify-content);
+	align-items: var(--pagination-variant-align-items);
+}
+
+:where(.pagination .variant-large) {
+	display: var(--pagination-variant-large-display);
+}
+
+:where(.pagination button:disabled) {
+	opacity: var(--pagination-button-disabled-opacity);
+}
+
+:where(.pagination ul, .pagination li) {
+	list-style: var(--pagination-list-list-style);
+	padding: var(--pagination-list-padding);
+	margin: var(--pagination-list-margin);
+}
+
+/* Large variant */
+:where(.pagination .numbers) {
+	display: var(--pagination-numbers-display);
+	gap: var(--pagination-numbers-gap);
+}
+
+:where(.pagination .numbers .page-buttons) {
+	min-height: var(--pagination-page-buttons-min-height);
+	min-width: var(--pagination-page-buttons-min-width);
+	padding-inline: var(--pagination-page-buttons-padding-inline);
+	align-items: var(--pagination-page-buttons-align-items);
+	justify-content: var(--pagination-page-buttons-justify-content);
+	box-shadow: var(--pagination-page-buttons-box-shadow);
+	background-color: var(--pagination-page-buttons-background-color);
+	border: var(--pagination-page-buttons-border);
+	transition: var(--pagination-page-buttons-transition);
+}
+
+:where(.pagination .numbers .page-buttons:focus) {
+	--ring-brand-white-box-shadow: var(
+		--pagination-page-buttons-focus-ring-shadow
+	);
+}
+
+:where(.pagination .numbers .page-buttons:not(.current-page)):hover {
+	border-color: var(--pagination-page-buttons-hover-border-color);
+}
+
+:where(.pagination .numbers .elipsis) {
+	margin-inline: var(--pagination-elipsis-margin-inline);
+	margin-block-start: var(--pagination-elipsis-margin-block-start);
+}
+
+:where(.pagination .numbers .current-page) {
+	background-color: var(--pagination-current-page-background-color);
+	color: var(--pagination-current-page-color);
+}
+
+:where(.pagination .numbers .current-page:disabled) {
+	opacity: var(--pagination-current-page-disabled-opacity);
+}
+
+@container (min-width: 37.5em) {
+	:where(.pagination .variant-small) {
+		display: none;
+	}
+
+	:where(.pagination .variant-large) {
+		display: var(--pagination-variant-large-display-medium);
+		gap: var(--pagination-variant-large-gap-medium);
+	}
+}

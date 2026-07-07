@@ -1,0 +1,55 @@
+:where(.accordion) {
+	/* Layout variables */
+	--accordion-position: var(--accordion-position-override, relative);
+	--accordion-display: var(--accordion-display-override, grid);
+	--accordion-grid-template-columns: var(
+		--accordion-grid-template-columns-override,
+		minmax(0, 1fr)
+	);
+	--accordion-tabs-gap: var(--accordion-tabs-gap-override, 8px);
+	--accordion-container-type: var(
+		--accordion-container-type-override,
+		inline-size
+	);
+	--accordion-margin: var(--accordion-margin-override, 0);
+	--accordion-max-width: var(--accordion-max-width-override, none);
+
+	position: var(--accordion-position);
+	display: var(--accordion-display);
+	grid-template-columns: var(--accordion-grid-template-columns);
+	gap: var(--accordion-tabs-gap);
+	container-type: var(--accordion-container-type);
+	margin: var(--accordion-margin);
+	max-width: var(--accordion-max-width);
+}
+
+:where(.accordion.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.accordion.contained-width) {
+	padding-inline: var(
+		--accordion-padding-inline-override,
+		var(--page-margin)
+	);
+	max-width: var(
+		--accordion-max-width-override,
+		var(--width-content-with-margin)
+	);
+}
+
+@container (min-width: 37.5em) {
+	/* AccordionTab manages its own responsive behavior */
+}
+
+@container (min-width: 62.5em) {
+	:where(.accordion) {
+		--accordion-margin: 0 auto;
+		--accordion-max-width: 900px;
+	}
+
+	:where(.accordion.contained-width) {
+		padding-inline: var(--accordion-padding-inline-override, 0);
+		max-width: var(--accordion-max-width);
+	}
+}

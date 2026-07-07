@@ -1,0 +1,193 @@
+:where(.cookie-banner) {
+	--cookie-banner-width: var(--cookie-banner-width-override, 100%);
+	--cookie-banner-max-width: var(
+		--cookie-banner-max-width-override,
+		342px
+	);
+	--cookie-banner-margin: var(--cookie-banner-margin-override, 0);
+	--cookie-banner-bottom: var(--cookie-banner-bottom-override, 0);
+	--cookie-banner-left: var(--cookie-banner-left-override, 0);
+	--cookie-banner-box-shadow: var(
+		--cookie-banner-box-shadow-override,
+		var(--shadow-lg)
+	);
+	--cookie-banner-border: var(
+		--cookie-banner-border-override,
+		1px solid var(--gray-300)
+	);
+	--cookie-banner-border-radius: var(
+		--cookie-banner-border-radius-override,
+		var(--radius-md)
+	);
+	--cookie-banner-padding: var(
+		--cookie-banner-padding-override,
+		28px 32px
+	);
+	--cookie-banner-z-index: var(
+		--cookie-banner-z-index-override,
+		var(--layer-important)
+	);
+	--cookie-banner-height-open: var(
+		--cookie-banner-height-open-override,
+		fit-content
+	);
+	--cookie-banner-inner-display: var(
+		--cookie-banner-inner-display-override,
+		flex
+	);
+	--cookie-banner-inner-flex-direction: var(
+		--cookie-banner-inner-flex-direction-override,
+		column
+	);
+	--cookie-banner-inner-gap: var(
+		--cookie-banner-inner-gap-override,
+		20px
+	);
+	--cookie-banner-exit-button-position: var(
+		--cookie-banner-exit-button-position-override,
+		absolute
+	);
+	--cookie-banner-exit-button-top: var(
+		--cookie-banner-exit-button-top-override,
+		10px
+	);
+	--cookie-banner-exit-button-right: var(
+		--cookie-banner-exit-button-right-override,
+		10px
+	);
+	--cookie-banner-exit-button-padding: var(
+		--cookie-banner-exit-button-padding-override,
+		0
+	);
+	--cookie-banner-exit-button-background-color: var(
+		--cookie-banner-exit-button-background-color-override,
+		transparent
+	);
+	--cookie-banner-exit-button-color: var(
+		--cookie-banner-exit-button-color-override,
+		var(--gray-500)
+	);
+	--cookie-banner-accept-button-width: var(
+		--cookie-banner-accept-button-width-override,
+		fit-content
+	);
+	--cookie-banner-accept-button-height: var(
+		--cookie-banner-accept-button-height-override,
+		fit-content
+	);
+	--cookie-banner-accept-button-shrink: var(
+		--cookie-banner-accept-button-shrink-override,
+		0
+	);
+	--cookie-banner-link-font-size: var(
+		--cookie-banner-link-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--cookie-banner-link-line-height: var(
+		--cookie-banner-link-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--cookie-banner-link-font-weight: var(
+		--cookie-banner-link-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--cookie-banner-link-display: var(
+		--cookie-banner-link-display-override,
+		inline
+	);
+	--cookie-banner-link-text-decoration: var(
+		--cookie-banner-link-text-decoration-override,
+		underline
+	);
+	--cookie-banner-link-letter-spacing: var(
+		--cookie-banner-link-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+	--cookie-banner-child-font-size: var(
+		--cookie-banner-child-font-size-override,
+		var(--font-size-body-sm)
+	);
+
+	display: block;
+	position: fixed;
+	height: 0;
+	opacity: 0;
+	pointer-events: none;
+	width: var(--cookie-banner-width);
+	max-width: var(--cookie-banner-max-width);
+	margin: var(--cookie-banner-margin);
+	bottom: var(--cookie-banner-bottom);
+	left: var(--cookie-banner-left);
+	box-shadow: var(--cookie-banner-box-shadow);
+	border: var(--cookie-banner-border);
+	border-radius: var(--cookie-banner-border-radius);
+	padding: var(--cookie-banner-padding);
+	z-index: var(--cookie-banner-z-index);
+}
+
+:where(dialog.cookie-banner.open) {
+	height: var(--cookie-banner-height-open);
+	opacity: 1;
+	pointer-events: all;
+}
+
+:where(.cookie-banner.open .inner-content) {
+	display: var(--cookie-banner-inner-display);
+	flex-direction: var(--cookie-banner-inner-flex-direction);
+	gap: var(--cookie-banner-inner-gap);
+}
+
+:where(.cookie-banner.open .cookie-banner-exit-button) {
+	position: var(--cookie-banner-exit-button-position);
+	top: var(--cookie-banner-exit-button-top);
+	right: var(--cookie-banner-exit-button-right);
+	padding: var(--cookie-banner-exit-button-padding);
+	background-color: var(--cookie-banner-exit-button-background-color);
+	color: var(--cookie-banner-exit-button-color);
+}
+
+:where(.cookie-banner.open .cookie-banner-accept-button) {
+	width: var(--cookie-banner-accept-button-width);
+	height: var(--cookie-banner-accept-button-height);
+	flex-shrink: var(--cookie-banner-accept-button-shrink);
+}
+
+:where(.cookie-banner .link) {
+	--font-size: var(--cookie-banner-link-font-size);
+	--line-height: var(--cookie-banner-link-line-height);
+	--font-weight: var(--cookie-banner-link-font-weight);
+
+	display: var(--cookie-banner-link-display);
+	text-decoration: var(--cookie-banner-link-text-decoration);
+	letter-spacing: var(--cookie-banner-link-letter-spacing);
+}
+
+:where(.cookie-banner .child-content > p) {
+	font-size: var(--cookie-banner-child-font-size);
+}
+
+@container (min-width: 37.5em) {
+	:where(.cookie-banner) {
+		--cookie-banner-padding: var(
+			--cookie-banner-padding-override,
+			28px 44px
+		);
+		--cookie-banner-max-width: var(
+			--cookie-banner-max-width-override,
+			720px
+		);
+		--cookie-banner-inner-flex-direction: var(
+			--cookie-banner-inner-flex-direction-override,
+			row
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.cookie-banner) {
+		--cookie-banner-max-width: var(
+			--cookie-banner-max-width-override,
+			754px
+		);
+	}
+}

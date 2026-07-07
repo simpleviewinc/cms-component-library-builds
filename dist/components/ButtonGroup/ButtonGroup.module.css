@@ -1,0 +1,96 @@
+:where(.button-group) {
+	--button-group-gap: var(--button-group-gap-override, 86px);
+	--button-group-background-color: var(
+		--button-group-background-color-override,
+		var(--brand-600)
+	);
+	--button-group-border-radius: var(
+		--button-group-border-radius-override,
+		var(--radius-md)
+	);
+	--button-group-button-padding-block: var(
+		--button-group-button-padding-block-override,
+		var(--space-3)
+	);
+	--button-group-button-font-weight: var(
+		--button-group-button-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--button-group-button-color: var(
+		--button-group-button-color-override,
+		var(--base-white)
+	);
+	--button-group-button-disabled-opacity: var(
+		--button-group-button-disabled-opacity-override,
+		0.4
+	);
+	--button-group-divider-inset-block: var(
+		--button-group-divider-inset-block-override,
+		var(--space-2)
+	);
+	--button-group-divider-width: var(
+		--button-group-divider-width-override,
+		1px
+	);
+	--button-group-divider-color: var(
+		--button-group-divider-color-override,
+		var(--brand-500)
+	);
+	--button-group-icon-gap-override: var(--space-2);
+
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+	max-width: 100%;
+	background-color: var(--button-group-background-color);
+	border-radius: var(--button-group-border-radius);
+	padding: 0;
+	position: relative;
+}
+
+:where(.button-group) > button {
+	--icon-gap-override: var(--button-group-icon-gap-override);
+
+	position: relative;
+	justify-content: center;
+	padding-block: var(--button-group-button-padding-block);
+	font-weight: var(--button-group-button-font-weight);
+	color: var(--button-group-button-color);
+	background-color: transparent;
+	border: none;
+	border-radius: unset;
+	box-shadow: none;
+}
+
+:where(.button-group) > button:focus-visible {
+	outline: none;
+}
+
+:where(.button-group) > button:focus-visible span {
+	text-decoration: underline;
+}
+
+:where(.button-group) > button:focus-visible .icon {
+	display: none;
+}
+
+:where(.button-group) > button:disabled {
+	opacity: var(--button-group-button-disabled-opacity);
+}
+
+:where(.button-group) > button:not(:last-child):after {
+	position: absolute;
+	inset: var(--button-group-divider-inset-block) 0
+		var(--button-group-divider-inset-block) auto;
+	translate: -50% 0;
+	display: block;
+	width: var(--button-group-divider-width);
+	content: '';
+	background-color: var(--button-group-divider-color);
+	pointer-events: none;
+}
+
+@media (hover: hover) {
+	:where(.button-group) > button {
+		border: none;
+	}
+}

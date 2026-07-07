@@ -1,0 +1,168 @@
+:where(.lightbox-image) {
+	/* Define all overridable variables at root for easy access */
+	--lightbox-image-display: var(
+		--lightbox-image-display-override,
+		inline-block
+	);
+	--lightbox-image-cont-position: var(
+		--lightbox-image-cont-position-override,
+		relative
+	);
+	--lightbox-image-cont-width: var(
+		--lightbox-image-cont-width-override,
+		fit-content
+	);
+	--lightbox-image-cont-margin: var(
+		--lightbox-image-cont-margin-override,
+		0 auto
+	);
+	--lightbox-image-cont-line-height: var(
+		--lightbox-image-cont-line-height-override,
+		0
+	);
+	--lightbox-image-inner-width: var(
+		--lightbox-image-inner-width-override,
+		fit-content
+	);
+	--lightbox-image-photo-credit-align-self: var(
+		--lightbox-image-photo-credit-align-self-override,
+		var(--lightbox-photo-credit-alignment, end)
+	);
+	--lightbox-image-photo-credit-justify-self: var(
+		--lightbox-image-photo-credit-justify-self-override,
+		var(--lightbox-photo-credit-justification, end)
+	);
+	--lightbox-image-photo-credit-padding: var(
+		--lightbox-image-photo-credit-padding-override,
+		var(--lightbox-photo-credit-padding, 0.5rem)
+	);
+	--lightbox-image-photo-credit-position: var(
+		--lightbox-image-photo-credit-position-override,
+		absolute
+	);
+	--lightbox-image-photo-credit-bottom: var(
+		--lightbox-image-photo-credit-bottom-override,
+		var(--lightbox-photo-credit-bottom, 0)
+	);
+	--lightbox-image-photo-credit-right: var(
+		--lightbox-image-photo-credit-right-override,
+		var(--lightbox-photo-credit-top, 0)
+	);
+	--lightbox-image-caption-margin-top: var(
+		--lightbox-image-caption-margin-top-override,
+		0.5rem
+	);
+	--lightbox-image-caption-text-align: var(
+		--lightbox-image-caption-text-align-override,
+		center
+	);
+	--lightbox-image-caption-color: var(
+		--lightbox-image-caption-color-override,
+		var(--base-white)
+	);
+	--lightbox-image-caption-font-size: var(
+		--lightbox-image-caption-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--lightbox-image-caption-line-height: var(
+		--lightbox-image-caption-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--lightbox-image-caption-letter-spacing: var(
+		--lightbox-image-caption-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--lightbox-image-caption-font-weight: var(
+		--lightbox-image-caption-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--lightbox-image-image-background-color: var(
+		--lightbox-image-image-background-color-override,
+		transparent
+	);
+	--lightbox-image-image-background-image: var(
+		--lightbox-image-image-background-image-override,
+		none
+	);
+	--lightbox-image-image-max-height: var(
+		--lightbox-image-image-max-height-override,
+		75vh
+	);
+	--lightbox-image-image-border-radius: var(
+		--lightbox-image-image-border-radius-override,
+		0
+	);
+
+	display: var(--lightbox-image-display);
+}
+
+:where(.lightbox-image .lightbox-img-cont) {
+	position: var(--lightbox-image-cont-position);
+	width: var(--lightbox-image-cont-width);
+	margin: var(--lightbox-image-cont-margin);
+	line-height: var(--lightbox-image-cont-line-height);
+}
+
+:where(.lightbox-image .lightbox-img-cont .lightbox-image) {
+	width: var(--lightbox-image-inner-width);
+}
+
+:where(.lightbox-image .lightbox-img-cont .lightbox-photo-credit) {
+	align-self: var(--lightbox-image-photo-credit-align-self);
+	justify-self: var(--lightbox-image-photo-credit-justify-self);
+	padding: var(--lightbox-image-photo-credit-padding);
+	position: var(--lightbox-image-photo-credit-position);
+	bottom: var(--lightbox-image-photo-credit-bottom);
+	right: var(--lightbox-image-photo-credit-right);
+}
+
+:where(.lightbox-image .caption) {
+	margin-top: var(--lightbox-image-caption-margin-top);
+	text-align: var(--lightbox-image-caption-text-align);
+	color: var(--lightbox-image-caption-color);
+	font-size: var(--lightbox-image-caption-font-size);
+	line-height: var(--lightbox-image-caption-line-height);
+	letter-spacing: var(--lightbox-image-caption-letter-spacing);
+	font-weight: var(--lightbox-image-caption-font-weight);
+}
+
+:where(.lightbox-image img) {
+	background-color: var(--lightbox-image-image-background-color);
+	background-image: var(--lightbox-image-image-background-image);
+	max-height: var(--lightbox-image-image-max-height);
+	border-radius: var(--lightbox-image-image-border-radius);
+}
+
+@container (min-width: 35em) {
+	:where(.lightbox-image) {
+		--lightbox-image-caption-font-size: var(
+			--lightbox-image-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		--lightbox-image-caption-line-height: var(
+			--lightbox-image-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		--lightbox-image-caption-letter-spacing: var(
+			--lightbox-image-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.lightbox-image) {
+		--lightbox-image-caption-font-size: var(
+			--lightbox-image-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		--lightbox-image-caption-line-height: var(
+			--lightbox-image-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		--lightbox-image-caption-letter-spacing: var(
+			--lightbox-image-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+}

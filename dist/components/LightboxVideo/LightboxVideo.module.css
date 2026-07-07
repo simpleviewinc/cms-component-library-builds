@@ -1,0 +1,107 @@
+:where(.lightbox-video) {
+	/* Define all overridable variables at root for easy access */
+	--lightbox-video-border-radius: var(
+		--lightbox-video-border-radius-override,
+		0
+	);
+	--lightbox-video-overflow: var(
+		--lightbox-video-overflow-override,
+		hidden
+	);
+	--lightbox-video-caption-margin-top: var(
+		--lightbox-video-caption-margin-top-override,
+		0.5rem
+	);
+	--lightbox-video-caption-text-align: var(
+		--lightbox-video-caption-text-align-override,
+		center
+	);
+	--lightbox-video-caption-color: var(
+		--lightbox-video-caption-color-override,
+		var(--base-white)
+	);
+	--lightbox-video-caption-font-size: var(
+		--lightbox-video-caption-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--lightbox-video-caption-line-height: var(
+		--lightbox-video-caption-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--lightbox-video-caption-letter-spacing: var(
+		--lightbox-video-caption-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--lightbox-video-caption-font-weight: var(
+		--lightbox-video-caption-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--lightbox-video-player-width: var(
+		--lightbox-video-player-width-override,
+		inherit
+	);
+	--lightbox-video-max-height: var(
+		--lightbox-video-max-height-override,
+		75vh
+	);
+	--lightbox-video-player-margin: var(
+		--lightbox-video-player-margin-override,
+		0 auto
+	);
+}
+
+:where(.lightbox-video .video) {
+	border-radius: var(--lightbox-video-border-radius);
+	overflow: var(--lightbox-video-overflow);
+}
+
+:where(.lightbox-video .caption) {
+	margin-top: var(--lightbox-video-caption-margin-top);
+	text-align: var(--lightbox-video-caption-text-align);
+	color: var(--lightbox-video-caption-color);
+	font-size: var(--lightbox-video-caption-font-size);
+	line-height: var(--lightbox-video-caption-line-height);
+	letter-spacing: var(--lightbox-video-caption-letter-spacing);
+	font-weight: var(--lightbox-video-caption-font-weight);
+}
+
+@container (min-width: 35em) {
+	:where(.lightbox-video) {
+		--lightbox-video-caption-font-size: var(
+			--lightbox-video-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		--lightbox-video-caption-line-height: var(
+			--lightbox-video-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		--lightbox-video-caption-letter-spacing: var(
+			--lightbox-video-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+
+	:where(.lightbox-video :global(.video-player)) {
+		--video-width-override: var(--lightbox-video-player-width);
+		width: var(--lightbox-video-player-width);
+		max-height: var(--lightbox-video-max-height);
+		margin: var(--lightbox-video-player-margin);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.lightbox-video) {
+		--lightbox-video-caption-font-size: var(
+			--lightbox-video-caption-font-size-override,
+			var(--font-size-text-sm)
+		);
+		--lightbox-video-caption-line-height: var(
+			--lightbox-video-caption-line-height-override,
+			var(--font-lineheight-text-sm)
+		);
+		--lightbox-video-caption-letter-spacing: var(
+			--lightbox-video-caption-letter-spacing-override,
+			var(--font-letterspacing-text-sm)
+		);
+	}
+}

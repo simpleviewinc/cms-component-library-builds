@@ -1,0 +1,54 @@
+:where(.nav-logo) {
+	/* Define all overridable variables at root for easy access */
+	--nav-logo-display: var(--nav-logo-display-override, inline-block);
+	--nav-logo-width: var(--nav-logo-width-override, 148px);
+	--nav-logo-margin: var(--nav-logo-margin-override, 24px);
+	--nav-logo-margin-inline: var(
+		--nav-logo-margin-inline-override,
+		var(--nav-logo-margin)
+	);
+	--nav-logo-margin-block: var(
+		--nav-logo-margin-block-override,
+		var(--nav-logo-margin)
+	);
+	--nav-logo-img-background: var(
+		--nav-logo-img-background-override,
+		none
+	);
+	--nav-logo-img-width: var(--nav-logo-img-width-override, 100%);
+	--nav-logo-img-height: var(--nav-logo-img-height-override, auto);
+	--nav-logo-visited-color: var(
+		--nav-logo-visited-color-override,
+		inherit
+	);
+
+	display: var(--nav-logo-display);
+	width: var(--nav-logo-width);
+	margin-inline: var(--nav-logo-margin-inline);
+	margin-block: var(--nav-logo-margin-block);
+}
+
+:where(.nav-logo img),
+:where(.nav-logo svg) {
+	background: var(--nav-logo-img-background);
+	width: var(--nav-logo-img-width);
+	height: var(--nav-logo-img-height);
+}
+
+:where(.nav-logo):visited {
+	color: var(--nav-logo-visited-color);
+}
+
+@container (min-width: 62.5em) {
+	:where(.nav-logo) {
+		--nav-logo-margin: var(--nav-logo-margin-override, 40px);
+		--nav-logo-margin-inline: var(
+			--nav-logo-margin-inline-override,
+			var(--nav-logo-margin)
+		);
+		--nav-logo-margin-block: var(
+			--nav-logo-margin-block-override,
+			var(--nav-logo-margin)
+		);
+	}
+}

@@ -1,0 +1,178 @@
+:where(.avatar-group) {
+	/* Layout variables */
+	--avatar-group-display: var(
+		--avatar-group-display-override,
+		inline-block
+	);
+	--avatar-group-wrapper-display: var(
+		--avatar-group-wrapper-display-override,
+		inline-flex
+	);
+	--avatar-group-wrapper-align-items: var(
+		--avatar-group-wrapper-align-items-override,
+		center
+	);
+	--avatar-group-wrapper-gap: var(
+		--avatar-group-wrapper-gap-override,
+		10px
+	);
+
+	/* Link variables */
+	--avatar-group-link-display: var(
+		--avatar-group-link-display-override,
+		inline-flex
+	);
+	--avatar-group-link-gap: var(
+		--avatar-group-link-gap-override,
+		10px
+	);
+	--avatar-group-icon-gap: var(
+		--avatar-group-icon-gap-override,
+		10px
+	);
+
+	/* Header variables */
+	--avatar-group-header-color: var(
+		--avatar-group-header-color-override,
+		var(--gray-900)
+	);
+	--avatar-group-header-font-weight: var(
+		--avatar-group-header-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--avatar-group-header-font-size: var(
+		--avatar-group-header-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--avatar-group-header-line-height: var(
+		--avatar-group-header-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--avatar-group-header-letter-spacing: var(
+		--avatar-group-header-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+
+	/* Sub-header variables */
+	--avatar-group-sub-header-color: var(
+		--avatar-group-sub-header-color-override,
+		var(--gray-600)
+	);
+	--avatar-group-sub-header-font-weight: var(
+		--avatar-group-sub-header-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--avatar-group-sub-header-font-size: var(
+		--avatar-group-sub-header-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--avatar-group-sub-header-line-height: var(
+		--avatar-group-sub-header-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--avatar-group-sub-header-letter-spacing: var(
+		--avatar-group-sub-header-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+
+	/* Focus variables */
+	--avatar-group-focus-ring: var(
+		--avatar-group-focus-ring-override,
+		none
+	);
+	--avatar-group-avatar-focus-ring: var(
+		--avatar-group-avatar-focus-ring-override,
+		var(--ring-brand)
+	);
+	--avatar-group-avatar-focus-ring-offset: var(
+		--avatar-group-avatar-focus-ring-offset-override,
+		0
+	);
+
+	display: var(--avatar-group-display);
+}
+
+:where(.avatar-group .wrapper) {
+	display: var(--avatar-group-wrapper-display);
+	align-items: var(--avatar-group-wrapper-align-items);
+	gap: var(--avatar-group-wrapper-gap);
+}
+
+:where(.avatar-group :global(.link)) {
+	display: var(--avatar-group-link-display);
+	--icon-gap: var(--avatar-group-icon-gap);
+}
+
+:where(.avatar-group .header) {
+	color: var(--avatar-group-header-color);
+	font-weight: var(--avatar-group-header-font-weight);
+	font-size: var(--avatar-group-header-font-size);
+	line-height: var(--avatar-group-header-line-height);
+	letter-spacing: var(--avatar-group-header-letter-spacing);
+}
+
+:where(.avatar-group .sub-header) {
+	color: var(--avatar-group-sub-header-color);
+	font-weight: var(--avatar-group-sub-header-font-weight);
+	font-size: var(--avatar-group-sub-header-font-size);
+	line-height: var(--avatar-group-sub-header-line-height);
+	letter-spacing: var(--avatar-group-sub-header-letter-spacing);
+}
+
+:where(.avatar-group a):focus-visible {
+	outline: var(--avatar-group-focus-ring);
+}
+
+:where(.avatar-group:has(a:focus-visible) :global(.avatar)) {
+	outline: var(--avatar-group-avatar-focus-ring);
+	outline-offset: var(--avatar-group-avatar-focus-ring-offset);
+}
+
+/* Size variants */
+:where(.avatar-group.md) {
+	--avatar-group-icon-gap: var(--space-3);
+	--avatar-group-header-font-size: var(--font-size-text-md);
+	--avatar-group-header-line-height: var(--font-lineheight-text-md);
+	--avatar-group-header-letter-spacing: var(
+		--font-letterspacing-text-md
+	);
+	--avatar-group-sub-header-font-size: var(--font-size-text-sm);
+	--avatar-group-sub-header-line-height: var(
+		--font-lineheight-text-sm
+	);
+	--avatar-group-sub-header-letter-spacing: var(
+		--font-letterspacing-text-sm
+	);
+}
+
+:where(.avatar-group.lg) {
+	--avatar-group-icon-gap: var(--space-3);
+	--avatar-group-header-font-size: var(--font-size-text-md);
+	--avatar-group-header-line-height: var(--font-lineheight-text-md);
+	--avatar-group-header-letter-spacing: var(
+		--font-letterspacing-text-md
+	);
+	--avatar-group-sub-header-font-size: var(--font-size-text-sm);
+	--avatar-group-sub-header-line-height: var(
+		--font-lineheight-text-sm
+	);
+	--avatar-group-sub-header-letter-spacing: var(
+		--font-letterspacing-text-sm
+	);
+}
+
+:where(.avatar-group.xl) {
+	--avatar-group-icon-gap: var(--space-4);
+	--avatar-group-header-font-size: var(--font-size-text-lg);
+	--avatar-group-header-line-height: var(--font-lineheight-text-lg);
+	--avatar-group-header-letter-spacing: var(
+		--font-letterspacing-text-lg
+	);
+	--avatar-group-sub-header-font-size: var(--font-size-text-sm);
+	--avatar-group-sub-header-line-height: var(
+		--font-lineheight-text-sm
+	);
+	--avatar-group-sub-header-letter-spacing: var(
+		--font-letterspacing-text-sm
+	);
+}

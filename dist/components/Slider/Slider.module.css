@@ -1,0 +1,254 @@
+:where(.slider) {
+	/* Define all overridable variables at root for easy access */
+	--slider-theme-color: var(--slider-theme-color-override, #007aff);
+	--slider-navigation-color: var(
+		--slider-navigation-color-override,
+		var(--slider-theme-color)
+	);
+	--slider-pagination-color: var(
+		--slider-pagination-color-override,
+		var(--slider-theme-color)
+	);
+	--slider-navigation-size: var(
+		--slider-navigation-size-override,
+		44px
+	);
+	--slider-navigation-left: var(
+		--slider-navigation-left-override,
+		-44px
+	); /* hardcoded: navigation-size * -1 */
+	--slider-navigation-right: var(
+		--slider-navigation-right-override,
+		-44px
+	); /* hardcoded: navigation-size * -1 */
+	--slider-pagination-bullet-size: var(
+		--slider-pagination-bullet-size-override,
+		10px
+	);
+	--slider-pagination-bullet-width: var(
+		--slider-pagination-bullet-width-override,
+		var(--slider-pagination-bullet-size)
+	);
+	--slider-pagination-bullet-height: var(
+		--slider-pagination-bullet-height-override,
+		var(--slider-pagination-bullet-size)
+	);
+	--slider-pagination-bullet-inactive-color: var(
+		--slider-pagination-bullet-inactive-color-override,
+		var(--slider-pagination-color)
+	);
+	--slider-pagination-bullet-opacity: var(
+		--slider-pagination-bullet-opacity-override,
+		1
+	);
+	--slider-pagination-bullet-inactive-opacity: var(
+		--slider-pagination-bullet-inactive-opacity-override,
+		0.2
+	);
+	--slider-pagination-bullet-vertical-gap: var(
+		--slider-pagination-bullet-vertical-gap-override,
+		6px
+	);
+	--slider-pagination-bullet-horizontal-gap: var(
+		--slider-pagination-bullet-horizontal-gap-override,
+		4px
+	);
+	--slider-pagination-dots-column-gap: var(
+		--slider-pagination-dots-column-gap-override,
+		8px
+	); /* hardcoded: horizontal-gap * 2 */
+	--slider-pagination-dots-row-gap: var(
+		--slider-pagination-dots-row-gap-override,
+		12px
+	); /* hardcoded: vertical-gap * 2 */
+	--slider-margin: var(--slider-margin-override, 0 auto);
+	--slider-padding: var(
+		--slider-padding-override,
+		0 44px
+	); /* hardcoded: 0 navigation-size */
+	--slider-max-width: var(--slider-max-width-override, 1200px);
+	--slider-cont-position: var(
+		--slider-cont-position-override,
+		relative
+	);
+	--slider-nav-button-position: var(
+		--slider-nav-button-position-override,
+		absolute
+	);
+	--slider-nav-button-top: var(--slider-nav-button-top-override, 50%);
+	--slider-nav-button-transform: var(
+		--slider-nav-button-transform-override,
+		translateY(-50%)
+	);
+	--slider-nav-button-bg: var(
+		--slider-nav-button-bg-override,
+		transparent
+	);
+	--slider-nav-icon-font-family: var(
+		--slider-nav-icon-font-family-override,
+		swiper-icons
+	);
+	--slider-nav-icon-font-size: var(
+		--slider-nav-icon-font-size-override,
+		var(--slider-navigation-size)
+	);
+	--slider-nav-icon-color: var(
+		--slider-nav-icon-color-override,
+		var(--slider-navigation-color)
+	);
+	--slider-nav-icon-text-transform: var(
+		--slider-nav-icon-text-transform-override,
+		none
+	);
+	--slider-nav-icon-font-style: var(
+		--slider-nav-icon-font-style-override,
+		normal
+	);
+	--slider-nav-icon-letter-spacing: var(
+		--slider-nav-icon-letter-spacing-override,
+		0
+	);
+	--slider-nav-icon-font-variant: var(
+		--slider-nav-icon-font-variant-override,
+		initial
+	);
+	--slider-nav-icon-line-height: var(
+		--slider-nav-icon-line-height-override,
+		1
+	);
+	--slider-thumbs-cursor: var(
+		--slider-thumbs-cursor-override,
+		pointer
+	);
+	--slider-dots-display: var(--slider-dots-display-override, flex);
+	--slider-dots-justify-content: var(
+		--slider-dots-justify-content-override,
+		center
+	);
+	--slider-dots-align-items: var(
+		--slider-dots-align-items-override,
+		center
+	);
+	--slider-dot-padding: var(--slider-dot-padding-override, 0);
+	--slider-dot-margin: var(--slider-dot-margin-override, 0);
+	--slider-dot-border-radius: var(
+		--slider-dot-border-radius-override,
+		50%
+	);
+	--slider-dot-bg: var(
+		--slider-dot-bg-override,
+		var(--slider-pagination-bullet-inactive-color)
+	);
+	--slider-dot-cursor: var(--slider-dot-cursor-override, pointer);
+	--slider-dot-opacity: var(
+		--slider-dot-opacity-override,
+		var(--slider-pagination-bullet-inactive-opacity)
+	);
+	--slider-dot-active-opacity: var(
+		--slider-dot-active-opacity-override,
+		var(--slider-pagination-bullet-opacity)
+	);
+	--slider-dot-active-bg: var(
+		--slider-dot-active-bg-override,
+		var(--slider-pagination-color)
+	);
+
+	/* Legacy Swiper variable support */
+	--swiper-theme-color: var(--slider-theme-color);
+	--swiper-navigation-color: var(--slider-navigation-color);
+	--swiper-pagination-color: var(--slider-pagination-color);
+	--swiper-navigation-size: var(--slider-navigation-size);
+	--swiper-pagination-bullet-size: var(
+		--slider-pagination-bullet-size
+	);
+	--swiper-pagination-bullet-width: var(
+		--slider-pagination-bullet-width
+	);
+	--swiper-pagination-bullet-height: var(
+		--slider-pagination-bullet-height
+	);
+	--swiper-pagination-bullet-inactive-color: var(
+		--slider-pagination-bullet-inactive-color
+	);
+	--swiper-pagination-bullet-opacity: var(
+		--slider-pagination-bullet-opacity
+	);
+	--swiper-pagination-bullet-inactive-opacity: var(
+		--slider-pagination-bullet-inactive-opacity
+	);
+	--swiper-pagination-bullet-vertical-gap: var(
+		--slider-pagination-bullet-vertical-gap
+	);
+	--swiper-pagination-bullet-horizontal-gap: var(
+		--slider-pagination-bullet-horizontal-gap
+	);
+
+	margin: var(--slider-margin);
+	padding: var(--slider-padding);
+	max-width: var(--slider-max-width);
+}
+
+:where(.slider *) {
+	user-select: none;
+	-moz-user-select: none;
+	-webkit-user-select: none;
+	-ms-user-select: none;
+}
+
+:where(.slider .slider-cont) {
+	position: var(--slider-cont-position);
+}
+
+:where(.slider .slider-cont .nav-button) {
+	position: var(--slider-nav-button-position);
+	top: var(--slider-nav-button-top);
+	transform: var(--slider-nav-button-transform);
+	background: var(--slider-nav-button-bg);
+}
+
+:where(.slider .slider-cont .nav-button[data-nav-direction='prev']) {
+	left: var(--slider-navigation-left);
+}
+
+:where(.slider .slider-cont .nav-button[data-nav-direction='next']) {
+	right: var(--slider-navigation-right);
+}
+
+:where(.slider .slider-cont i.nav-button-icon) {
+	font-family: var(--slider-nav-icon-font-family);
+	font-size: var(--slider-nav-icon-font-size);
+	color: var(--slider-nav-icon-color);
+	text-transform: var(--slider-nav-icon-text-transform) !important;
+	font-style: var(--slider-nav-icon-font-style);
+	letter-spacing: var(--slider-nav-icon-letter-spacing);
+	font-variant: var(--slider-nav-icon-font-variant);
+	line-height: var(--slider-nav-icon-line-height);
+}
+
+:where(.slider [class~='swiper-thumbs'] [class~='swiper-slide']) {
+	cursor: var(--slider-thumbs-cursor);
+}
+
+:where(.slider .dots-cont) {
+	display: var(--slider-dots-display);
+	justify-content: var(--slider-dots-justify-content);
+	align-items: var(--slider-dots-align-items);
+	column-gap: var(--slider-pagination-dots-column-gap);
+	row-gap: var(--slider-pagination-dots-row-gap);
+}
+
+:where(.slider .dots-cont .dot) {
+	padding: var(--slider-dot-padding);
+	margin: var(--slider-dot-margin);
+	width: var(--slider-pagination-bullet-width);
+	height: var(--slider-pagination-bullet-height);
+	border-radius: var(--slider-dot-border-radius);
+	background: var(--slider-dot-bg);
+	cursor: var(--slider-dot-cursor);
+	opacity: var(--slider-dot-opacity);
+}
+
+:where(.slider .dots-cont .dot.active) {
+	opacity: var(--slider-dot-active-opacity);
+	background-color: var(--slider-dot-active-bg);
+}

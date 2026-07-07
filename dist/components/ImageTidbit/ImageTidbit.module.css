@@ -1,0 +1,304 @@
+:where(.image-tidbit) {
+	/* Color variables */
+	--image-tidbit-title-color: var(
+		--image-tidbit-title-color-override,
+		var(--gray-950)
+	);
+	--image-tidbit-meta-color: var(
+		--image-tidbit-meta-color-override,
+		var(--gray-600)
+	);
+
+	/* Layout variables */
+	--image-tidbit-grid-columns: var(
+		--image-tidbit-grid-columns-override,
+		100px minmax(0, 1fr)
+	);
+	--image-tidbit-gap: var(
+		--image-tidbit-gap-override,
+		var(--space-3)
+	);
+	--image-tidbit-content-gap: var(
+		--image-tidbit-content-gap-override,
+		2px
+	);
+	--image-tidbit-content-padding-top: var(
+		--image-tidbit-content-padding-top-override,
+		var(--space-1)
+	);
+	--image-tidbit-border-radius: var(
+		--image-tidbit-border-radius-override,
+		12px
+	);
+	--image-tidbit-icon-gap: var(--image-tidbit-icon-gap-override, 6px);
+
+	/* Title variables */
+	--image-tidbit-title-font-size: var(
+		--image-tidbit-title-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--image-tidbit-title-line-height: var(
+		--image-tidbit-title-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	--image-tidbit-title-letter-spacing: var(
+		--image-tidbit-title-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
+
+	/* Nav item title variables */
+	--image-tidbit-navitem-title-font-size: var(
+		--image-tidbit-navitem-title-font-size-override,
+		var(--font-size-display-sm)
+	);
+	--image-tidbit-navitem-title-line-height: var(
+		--image-tidbit-navitem-title-line-height-override,
+		var(--font-lineheight-display-sm)
+	);
+	--image-tidbit-navitem-title-letter-spacing: var(
+		--image-tidbit-navitem-title-letter-spacing-override,
+		var(--font-letterspacing-display-sm)
+	);
+	--image-tidbit-navitem-gap: var(
+		--image-tidbit-navitem-gap-override,
+		var(--space-5)
+	);
+	--image-tidbit-navitem-content-padding-top: var(
+		--image-tidbit-navitem-content-padding-top-override,
+		0
+	);
+
+	/* Meta text variables */
+	--image-tidbit-meta-font-size: var(
+		--image-tidbit-meta-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--image-tidbit-meta-line-height: var(
+		--image-tidbit-meta-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--image-tidbit-meta-letter-spacing: var(
+		--image-tidbit-meta-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--image-tidbit-meta-icon-font-size: var(
+		--image-tidbit-meta-icon-font-size-override,
+		inherit
+	);
+
+	/* Description variables */
+	--image-tidbit-description-font-size: var(
+		--image-tidbit-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--image-tidbit-description-line-height: var(
+		--image-tidbit-description-line-height-override,
+		var(--font-lineheight-body-sm)
+	);
+	--image-tidbit-description-letter-spacing: var(
+		--image-tidbit-description-letter-spacing-override,
+		var(--font-letterspacing-body-sm)
+	);
+
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--image-tidbit-grid-columns);
+	align-items: start;
+	gap: var(--image-tidbit-gap);
+	inline-size: 100%;
+}
+
+:where(.image-tidbit .content-wrapper) {
+	width: 100%;
+	display: flex;
+	flex-direction: column;
+	gap: var(--image-tidbit-content-gap);
+	order: 2;
+	padding-top: var(--image-tidbit-content-padding-top);
+}
+
+:where(.image-tidbit .image-wrapper) {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--image-tidbit-border-radius);
+	inline-size: 100%;
+	z-index: var(--layer-4);
+	pointer-events: none;
+	flex-shrink: 0;
+}
+
+:where(.image-tidbit .title-wrapper)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-2);
+	content: '';
+}
+
+:where(.image-tidbit .content-wrapper)
+	:where(a, button):not(.title-wrapper) {
+	position: relative;
+	z-index: var(--layer-4);
+}
+
+/* Text content */
+
+:where(.image-tidbit .title) {
+	color: var(--image-tidbit-title-color);
+	font-size: var(--image-tidbit-title-font-size);
+	line-height: var(--image-tidbit-title-line-height);
+	letter-spacing: var(--image-tidbit-title-letter-spacing);
+}
+
+:where(.image-tidbit.navItem .title) {
+	font-size: var(--image-tidbit-navitem-title-font-size);
+	line-height: var(--image-tidbit-navitem-title-line-height);
+	letter-spacing: var(--image-tidbit-navitem-title-letter-spacing);
+	z-index: var(--layer-2);
+}
+
+:where(.image-tidbit .meta-text),
+:where(.image-tidbit .description) {
+	color: var(--image-tidbit-meta-color);
+}
+
+:where(.image-tidbit .meta-text) {
+	font-size: var(--image-tidbit-meta-font-size);
+	line-height: var(--image-tidbit-meta-line-height);
+	letter-spacing: var(--image-tidbit-meta-letter-spacing);
+}
+
+:where(.image-tidbit .description) {
+	font-size: var(--image-tidbit-description-font-size);
+	line-height: var(--image-tidbit-description-line-height);
+	letter-spacing: var(--image-tidbit-description-letter-spacing);
+}
+
+:where(.image-tidbit .rating) {
+	display: block;
+}
+
+:where(.image-tidbit .meta-text.icon-text) {
+	display: flex;
+	align-items: center;
+	gap: var(--image-tidbit-icon-gap);
+}
+
+:where(.image-tidbit .meta-text.icon-text .time-range-icon),
+:where(.image-tidbit .meta-text.icon-text .mg-camera-icon),
+:where(.image-tidbit .meta-text.icon-text .trail-icon) {
+	flex-shrink: 0;
+}
+
+/* Event item */
+
+:where(.image-tidbit .date-sticker) {
+	position: absolute;
+	inset: 0 0 auto;
+	z-index: var(--layer-2);
+}
+
+/* Nav item */
+
+:where(.image-tidbit.navItem) {
+	align-items: center;
+	gap: var(--image-tidbit-navitem-gap);
+}
+
+:where(.image-tidbit.navItem .content-wrapper) {
+	padding-top: var(--image-tidbit-navitem-content-padding-top);
+}
+
+/* Media queries */
+
+@media (hover: hover) {
+	:where(.image-tidbit:hover a.title-wrapper, .image-tidbit
+			a.venue-wrapper:hover, .image-tidbit
+			a.listing-venue:hover) {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	:where(.image-tidbit:hover:has(.rating
+				a:hover, a.venue-wrapper:hover, :global(.favorite-button):hover, a.listing-venue:hover)
+			a.title-wrapper) {
+		text-decoration: none;
+	}
+}
+
+@container (min-width: 35em) {
+	:where(.image-tidbit) {
+		grid-template-columns: var(
+			--image-tidbit-grid-columns-override,
+			125px minmax(0, 1fr)
+		);
+		gap: var(--image-tidbit-gap-override, var(--space-4));
+	}
+
+	:where(.image-tidbit)
+		:where(.meta-text, .meta-text :global(.text)) {
+		font-size: var(
+			--image-tidbit-meta-font-size-override,
+			var(--font-size-text-md)
+		);
+		line-height: var(
+			--image-tidbit-meta-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-meta-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.image-tidbit .title) {
+		font-size: var(
+			--image-tidbit-title-font-size-override,
+			var(--font-size-display-xs)
+		);
+		line-height: var(
+			--image-tidbit-title-line-height-override,
+			var(--font-lineheight-display-xs)
+		);
+		letter-spacing: var(
+			--image-tidbit-title-letter-spacing-override,
+			var(--font-letterspacing-display-xs)
+		);
+	}
+
+	:where(.image-tidbit .description) {
+		font-size: var(
+			--image-tidbit-description-font-size-override,
+			var(--font-size-body-md)
+		);
+		line-height: var(
+			--image-tidbit-description-line-height-override,
+			var(--font-lineheight-body-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-description-letter-spacing-override,
+			var(--font-letterspacing-body-md)
+		);
+	}
+
+	:where(.image-tidbit.navItem .title) {
+		font-size: var(
+			--image-tidbit-navitem-title-font-size-override,
+			var(--font-size-display-md)
+		);
+		line-height: var(
+			--image-tidbit-navitem-title-line-height-override,
+			var(--font-lineheight-display-md)
+		);
+		letter-spacing: var(
+			--image-tidbit-navitem-title-letter-spacing-override,
+			var(--font-letterspacing-display-md)
+		);
+	}
+
+	:where(.image-tidbit) :where(.mg-camera-icon, .time-range-icon) {
+		font-size: var(
+			--image-tidbit-meta-icon-font-size-override,
+			var(--font-size-text-lg)
+		);
+	}
+}

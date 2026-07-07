@@ -1,0 +1,135 @@
+:where(.collection-header) {
+	--collection-header-margin-block-end: var(
+		--collection-header-margin-block-end-override,
+		var(--space-3)
+	);
+	--collection-header-gap: var(
+		--collection-header-gap-override,
+		var(--space-4)
+	);
+	--collection-header-title-color: var(
+		--collection-header-title-color-override,
+		var(--base-black)
+	);
+	--collection-header-title-font-size: var(
+		--collection-header-title-font-size-override,
+		var(--font-size-display-xs)
+	);
+	--collection-header-title-line-height: var(
+		--collection-header-title-line-height-override,
+		var(--font-lineheight-display-xs)
+	);
+	--collection-header-title-letter-spacing: var(
+		--collection-header-title-letter-spacing-override,
+		var(--font-letterspacing-display-xs)
+	);
+	--collection-header-title-font-weight: var(
+		--collection-header-title-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--collection-header-link-max-width: var(
+		--collection-header-link-max-width-override,
+		20%
+	);
+	--collection-header-link-margin-block-start: var(
+		--collection-header-link-margin-block-start-override,
+		6px
+	);
+	--collection-header-link-font-weight: var(
+		--collection-header-link-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--collection-header-link-icon-flex-shrink: var(
+		--collection-header-link-icon-flex-shrink-override,
+		0
+	);
+	--collection-header-link-icon-font-weight: var(
+		--collection-header-link-icon-font-weight-override,
+		var(--font-weight-semibold)
+	);
+
+	display: flex;
+	margin-block-end: var(--collection-header-margin-block-end);
+	gap: var(--collection-header-gap);
+	max-width: 100%;
+}
+
+:where(.collection-header :is(h1, h2, h3, h4, h5, h6)) {
+	color: var(--collection-header-title-color);
+	font-size: var(--collection-header-title-font-size);
+	line-height: var(--collection-header-title-line-height);
+	letter-spacing: var(--collection-header-title-letter-spacing);
+	font-weight: var(--collection-header-title-font-weight);
+	width: max-content;
+	max-width: 100%;
+	min-width: min-content;
+	flex: 0 0 max-content;
+}
+
+:where(.collection-header:has(:global(.link))
+		:is(h1, h2, h3, h4, h5, h6)) {
+	max-width: calc(
+		100% - var(--collection-header-link-max-width) -
+			var(--collection-header-gap)
+	);
+}
+
+:where(.collection-header :global(.link)) {
+	margin-block-start: var(
+		--collection-header-link-margin-block-start
+	);
+	font-weight: var(--collection-header-link-font-weight);
+	flex: 0 0
+		minmax(var(--collection-header-link-max-width), max-content);
+}
+
+:where(.collection-header :global(.link .icon)) {
+	flex-shrink: var(--collection-header-link-icon-flex-shrink);
+	font-weight: var(--collection-header-link-icon-font-weight);
+}
+
+:where(.collection-header.with-separator) {
+	--collection-header-margin-block-end: var(
+		--collection-header-margin-block-end-override,
+		0.75rem
+	);
+	--collection-header-padding-block-end: var(
+		--collection-header-padding-block-end-override,
+		0.75rem
+	);
+
+	padding-block-end: var(--collection-header-padding-block-end);
+	border-bottom: 1px solid var(--gray-200);
+}
+
+@container (min-width: 37.5em) {
+	:where(.collection-header) {
+		--collection-header-margin-block-end: var(
+			--collection-header-margin-block-end-override,
+			var(--space-4)
+		);
+		--collection-header-title-font-size: var(
+			--collection-header-title-font-size-override,
+			var(--font-size-display-sm)
+		);
+		--collection-header-title-line-height: var(
+			--collection-header-title-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
+		--collection-header-title-letter-spacing: var(
+			--collection-header-title-letter-spacing-override,
+			var(--font-letterspacing-display-sm)
+		);
+	}
+
+	:where(.collection-header.with-separator) {
+		--collection-header-margin-block-end: var(
+			--collection-header-margin-block-end-override,
+			1rem
+		);
+		--collection-header-padding-block-end: var(
+			--collection-header-padding-block-end-override,
+			1rem
+		);
+	}
+}

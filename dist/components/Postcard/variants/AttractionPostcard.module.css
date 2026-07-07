@@ -1,0 +1,64 @@
+:where(.postcard-attraction .text-content) {
+	--postcard-attraction-text-content-display-override: flex;
+	--postcard-attraction-text-content-flex-direction-override: column;
+	--postcard-attraction-text-content-gap-override: var(--space-05);
+	display: var(--postcard-attraction-text-content-display-override);
+	flex-direction: var(
+		--postcard-attraction-text-content-flex-direction-override
+	);
+	gap: var(--postcard-attraction-text-content-gap-override);
+}
+
+:where(.postcard-attraction .text-content .subcat) {
+	--postcard-attraction-subcat-display-override: none;
+	display: var(--postcard-attraction-subcat-display-override);
+}
+
+:where(.postcard-attraction .text-content :global(.rating)) {
+	width: fit-content;
+	z-index: var(--layer-3);
+}
+
+:where(.postcard-attraction .region),
+:where(.postcard-attraction .subcat) {
+	--postcard-attraction-region-color-override: var(--gray-600);
+	--postcard-attraction-region-font-weight-override: var(
+		--font-weight-medium
+	);
+	color: var(--postcard-attraction-region-color-override);
+	font-weight: var(--postcard-attraction-region-font-weight-override);
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-attraction .text-content .subcat) {
+		--postcard-attraction-subcat-display-override: block;
+		display: var(--postcard-attraction-subcat-display-override);
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-attraction .text-content) {
+		--postcard-attraction-text-content-gap-override: var(--space-1);
+		gap: var(--postcard-attraction-text-content-gap-override);
+	}
+
+	:where(.postcard-attraction .region),
+	:where(.postcard-attraction .subcat) {
+		--postcard-attraction-region-font-size-override: var(
+			--font-size-text-md
+		);
+		--postcard-attraction-region-letter-spacing-override: var(
+			--font-letterspacing-text-md
+		);
+		--postcard-attraction-region-line-height-override: var(
+			--font-lineheight-text-md
+		);
+		font-size: var(--postcard-attraction-region-font-size-override);
+		letter-spacing: var(
+			--postcard-attraction-region-letter-spacing-override
+		);
+		line-height: var(
+			--postcard-attraction-region-line-height-override
+		);
+	}
+}

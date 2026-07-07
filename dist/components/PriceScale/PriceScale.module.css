@@ -1,0 +1,73 @@
+:where(.price-scale) {
+	/* Define all overridable variables at root for easy access */
+	--price-scale-position: var(
+		--price-scale-position-override,
+		relative
+	);
+	--price-scale-pointer-events: var(
+		--price-scale-pointer-events-override,
+		all
+	);
+	--price-scale-sign-full-opacity: var(
+		--price-scale-sign-full-opacity-override,
+		1
+	);
+	--price-scale-sign-empty-opacity: var(
+		--price-scale-sign-empty-opacity-override,
+		0.5
+	);
+	--price-scale-screen-reader-position: var(
+		--price-scale-screen-reader-position-override,
+		absolute
+	);
+	--price-scale-screen-reader-top: var(
+		--price-scale-screen-reader-top-override,
+		0
+	);
+	--price-scale-screen-reader-display: var(
+		--price-scale-screen-reader-display-override,
+		inline-block
+	);
+	--price-scale-screen-reader-height: var(
+		--price-scale-screen-reader-height-override,
+		100%
+	);
+	--price-scale-screen-reader-width: var(
+		--price-scale-screen-reader-width-override,
+		100%
+	);
+	--price-scale-screen-reader-opacity: var(
+		--price-scale-screen-reader-opacity-override,
+		0
+	);
+	--price-scale-screen-reader-white-space: var(
+		--price-scale-screen-reader-white-space-override,
+		nowrap
+	);
+	--price-scale-screen-reader-overflow: var(
+		--price-scale-screen-reader-overflow-override,
+		hidden
+	);
+
+	position: var(--price-scale-position);
+	pointer-events: var(--price-scale-pointer-events);
+}
+
+:where(.price-scale .sign-full) {
+	opacity: var(--price-scale-sign-full-opacity);
+}
+
+:where(.price-scale .sign-empty) {
+	opacity: var(--price-scale-sign-empty-opacity);
+}
+
+:where(.price-scale .screen-reader) {
+	position: var(--price-scale-screen-reader-position);
+	top: var(--price-scale-screen-reader-top);
+	display: var(--price-scale-screen-reader-display);
+	height: var(--price-scale-screen-reader-height);
+	width: var(--price-scale-screen-reader-width);
+	opacity: var(--price-scale-screen-reader-opacity);
+	white-space: var(--price-scale-screen-reader-white-space);
+	overflow: var(--price-scale-screen-reader-overflow);
+}

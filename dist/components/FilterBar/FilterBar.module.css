@@ -1,0 +1,571 @@
+:where(.filter-bar) {
+	/* Default container */
+	--filter-bar-display: var(--filter-bar-display-override, flex);
+	--filter-bar-flex-direction: var(
+		--filter-bar-flex-direction-override,
+		column
+	);
+	--filter-bar-position: var(
+		--filter-bar-position-override,
+		relative
+	);
+	--filter-bar-padding: var(
+		--filter-bar-padding-override,
+		var(--space-4) var(--space-6)
+	);
+	--filter-bar-width: var(--filter-bar-width-override, 100%);
+	--filter-bar-background-color: var(
+		--filter-bar-background-color-override,
+		var(--base-white)
+	);
+	--filter-bar-border-bottom: var(
+		--filter-bar-border-bottom-override,
+		1px solid var(--gray-200)
+	);
+	--filter-bar-box-shadow: var(
+		--filter-bar-box-shadow-override,
+		var(--shadow-xs)
+	);
+
+	/* Header */
+	--filter-bar-header-display: var(
+		--filter-bar-header-display-override,
+		flex
+	);
+	--filter-bar-header-gap: var(
+		--filter-bar-header-gap-override,
+		var(--space-2)
+	);
+	--filter-bar-header-width: var(
+		--filter-bar-header-width-override,
+		100%
+	);
+	--filter-bar-header-justify-content: var(
+		--filter-bar-header-justify-content-override,
+		space-between
+	);
+	--filter-bar-header-align-items: var(
+		--filter-bar-header-align-items-override,
+		center
+	);
+
+	/* Controls wrapper */
+	--filter-bar-controls-wrapper-display: var(
+		--filter-bar-controls-wrapper-display-override,
+		flex
+	);
+	--filter-bar-controls-wrapper-gap: var(
+		--filter-bar-controls-wrapper-gap-override,
+		var(--space-2)
+	);
+	--filter-bar-controls-wrapper-width: var(
+		--filter-bar-controls-wrapper-width-override,
+		95%
+	);
+
+	/* Controls */
+	--filter-bar-controls-display: var(
+		--filter-bar-controls-display-override,
+		flex
+	);
+	--filter-bar-controls-gap: var(
+		--filter-bar-controls-gap-override,
+		var(--space-2)
+	);
+	--filter-bar-controls-width: var(
+		--filter-bar-controls-width-override,
+		100%
+	);
+	--filter-bar-controls-max-width: var(
+		--filter-bar-controls-max-width-override,
+		448px
+	);
+
+	/* Search filter */
+	--filter-bar-search-filter-max-width: var(
+		--filter-bar-search-filter-max-width-override,
+		332px
+	);
+	--filter-bar-search-filter-width: var(
+		--filter-bar-search-filter-width-override,
+		100%
+	);
+	--filter-bar-search-filter-display: var(
+		--filter-bar-search-filter-display-override,
+		inline
+	);
+
+	/* Filter button wrapper */
+	--filter-bar-filter-button-wrapper-position: var(
+		--filter-bar-filter-button-wrapper-position-override,
+		relative
+	);
+	--filter-bar-filter-button-wrapper-flex-shrink: var(
+		--filter-bar-filter-button-wrapper-flex-shrink-override,
+		0
+	);
+
+	/* Filter button - child override */
+	--button-block-padding-override: 11px;
+
+	/* Filter button active state */
+	--filter-bar-filter-button-active-bg-color: var(
+		--filter-bar-filter-button-active-bg-color-override,
+		var(--brand-50)
+	);
+	--filter-bar-filter-button-active-bg-color-hover: var(
+		--filter-bar-filter-button-active-bg-color-hover-override,
+		var(--gray-400)
+	);
+	--filter-bar-filter-button-active-text-color: var(
+		--filter-bar-filter-button-active-text-color-override,
+		var(--brand-700)
+	);
+	--filter-bar-filter-button-active-border: var(
+		--filter-bar-filter-button-active-border-override,
+		1px solid var(--brand-400)
+	);
+	--filter-bar-filter-button-active-hover-bg-color: var(
+		--filter-bar-filter-button-active-hover-bg-color-override,
+		var(--gray-100)
+	);
+	--filter-bar-filter-button-active-hover-text-color: var(
+		--filter-bar-filter-button-active-hover-text-color-override,
+		var(--gray-800)
+	);
+	--filter-bar-filter-button-active-hover-border: var(
+		--filter-bar-filter-button-active-hover-border-override,
+		1px solid var(--gray-300)
+	);
+
+	/* Selected filters count badge */
+	--filter-bar-badge-position: var(
+		--filter-bar-badge-position-override,
+		absolute
+	);
+	--filter-bar-badge-top: var(--filter-bar-badge-top-override, -6px);
+	--filter-bar-badge-right: var(
+		--filter-bar-badge-right-override,
+		-6px
+	);
+	--filter-bar-badge-height: var(
+		--filter-bar-badge-height-override,
+		24px
+	);
+	--filter-bar-badge-width: var(
+		--filter-bar-badge-width-override,
+		24px
+	);
+	--filter-bar-badge-border-radius: var(
+		--filter-bar-badge-border-radius-override,
+		var(--radius-full)
+	);
+	--filter-bar-badge-background-color: var(
+		--filter-bar-badge-background-color-override,
+		var(--brand-700)
+	);
+	--filter-bar-badge-color: var(
+		--filter-bar-badge-color-override,
+		var(--base-white)
+	);
+	--filter-bar-badge-font-weight: var(
+		--filter-bar-badge-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--filter-bar-badge-font-size: var(
+		--filter-bar-badge-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--filter-bar-badge-line-height: var(
+		--filter-bar-badge-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--filter-bar-badge-letter-spacing: var(
+		--filter-bar-badge-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--filter-bar-badge-display: var(
+		--filter-bar-badge-display-override,
+		flex
+	);
+	--filter-bar-badge-justify-content: var(
+		--filter-bar-badge-justify-content-override,
+		center
+	);
+	--filter-bar-badge-align-items: var(
+		--filter-bar-badge-align-items-override,
+		center
+	);
+	--filter-bar-badge-border: var(
+		--filter-bar-badge-border-override,
+		2px solid var(--base-white)
+	);
+	--filter-bar-badge-pointer-events: var(
+		--filter-bar-badge-pointer-events-override,
+		none
+	);
+
+	/* Book direct variant */
+	--filter-bar-book-direct-padding: var(
+		--filter-bar-book-direct-padding-override,
+		var(--space-4) 0
+	);
+	--filter-bar-book-direct-header-justify-content: var(
+		--filter-bar-book-direct-header-justify-content-override,
+		center
+	);
+	--filter-bar-book-direct-controls-wrapper-justify-content: var(
+		--filter-bar-book-direct-controls-wrapper-justify-content-override,
+		center
+	);
+	--filter-bar-book-direct-controls-justify-content: var(
+		--filter-bar-book-direct-controls-justify-content-override,
+		center
+	);
+	--filter-bar-book-direct-guest-dropdown-width: var(
+		--filter-bar-book-direct-guest-dropdown-width-override,
+		100%
+	);
+	--filter-bar-book-direct-search-filter-display: var(
+		--filter-bar-book-direct-search-filter-display-override,
+		none
+	);
+	--filter-bar-book-direct-filter-button-wrapper-display: var(
+		--filter-bar-book-direct-filter-button-wrapper-display-override,
+		none
+	);
+
+	/* Search result string */
+	--filter-bar-search-result-display: var(
+		--filter-bar-search-result-display-override,
+		none
+	);
+	--filter-bar-search-result-font-size: var(
+		--filter-bar-search-result-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--filter-bar-search-result-letter-spacing: var(
+		--filter-bar-search-result-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--filter-bar-search-result-line-height: var(
+		--filter-bar-search-result-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--filter-bar-search-result-font-weight: var(
+		--filter-bar-search-result-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--filter-bar-search-result-color: var(
+		--filter-bar-search-result-color-override,
+		var(--gray-700)
+	);
+	--filter-bar-search-result-text-wrap: var(
+		--filter-bar-search-result-text-wrap-override,
+		nowrap
+	);
+	--filter-bar-search-result-count-font-weight: var(
+		--filter-bar-search-result-count-font-weight-override,
+		var(--font-weight-bold)
+	);
+	--filter-bar-search-result-count-color: var(
+		--filter-bar-search-result-count-color-override,
+		var(--gray-950)
+	);
+
+	/* Selected filters */
+	--filter-bar-selected-filters-display: var(
+		--filter-bar-selected-filters-display-override,
+		none
+	);
+	--filter-bar-selected-filters-flex-wrap: var(
+		--filter-bar-selected-filters-flex-wrap-override,
+		wrap
+	);
+	--filter-bar-selected-filters-gap: var(
+		--filter-bar-selected-filters-gap-override,
+		var(--space-2)
+	);
+	--filter-bar-selected-filters-margin-top: var(
+		--filter-bar-selected-filters-margin-top-override,
+		0
+	);
+	--filter-bar-selected-filters-active-margin-top: var(
+		--filter-bar-selected-filters-active-margin-top-override,
+		var(--space-4)
+	);
+}
+
+:where(.filter-bar .default) {
+	display: var(--filter-bar-display);
+	flex-direction: var(--filter-bar-flex-direction);
+	position: var(--filter-bar-position);
+	padding: var(--filter-bar-padding);
+	width: var(--filter-bar-width);
+	background-color: var(--filter-bar-background-color);
+	border-bottom: var(--filter-bar-border-bottom);
+	box-shadow: var(--filter-bar-box-shadow);
+}
+
+:where(.filter-bar .default .header),
+:where(.filter-bar .default .controls),
+:where(.filter-bar .default .controls-wrapper) {
+	display: var(--filter-bar-header-display);
+	gap: var(--filter-bar-header-gap);
+	width: var(--filter-bar-header-width);
+}
+
+:where(.filter-bar .default .header) {
+	justify-content: var(--filter-bar-header-justify-content);
+	align-items: var(--filter-bar-header-align-items);
+}
+
+:where(.filter-bar .default .controls) {
+	max-width: var(--filter-bar-controls-max-width);
+}
+
+:where(.filter-bar .default.book-direct .controls-wrapper),
+:where(.filter-bar .default.book-direct .controls) {
+	justify-content: var(
+		--filter-bar-book-direct-controls-wrapper-justify-content
+	);
+	width: var(--filter-bar-controls-width);
+}
+
+:where(.filter-bar
+		.default.book-direct
+		.controls
+		.guest-dropdown-filter) {
+	width: var(--filter-bar-book-direct-guest-dropdown-width);
+}
+
+:where(.filter-bar .default .controls .search-filter) {
+	max-width: var(--filter-bar-search-filter-max-width);
+	width: var(--filter-bar-search-filter-width);
+	display: var(--filter-bar-search-filter-display);
+}
+
+:where(.filter-bar .default.book-direct .search-filter),
+:where(.filter-bar .default.book-direct .filter-button-wrapper),
+:where(.filter-bar .default .search-result-string),
+:where(.filter-bar .default .selected-filters) {
+	display: var(--filter-bar-book-direct-search-filter-display);
+}
+
+/* Filter Button */
+:where(.filter-bar .default .controls .filter-button-wrapper) {
+	position: var(--filter-bar-filter-button-wrapper-position);
+	flex-shrink: var(--filter-bar-filter-button-wrapper-flex-shrink);
+}
+
+:where(.filter-bar
+		.default
+		.controls
+		.filter-button-wrapper
+		:global(.btn.btn-secondary-gray).filter-button) {
+	--button-block-padding-override: 11px;
+}
+
+:where(.filter-bar
+		.default.active-filters
+		.controls
+		.filter-button-wrapper
+		:global(.btn.btn-secondary-gray).filter-button) {
+	--bg-color: var(--filter-bar-filter-button-active-bg-color);
+	--bg-color-hover: var(
+		--filter-bar-filter-button-active-bg-color-hover
+	);
+	--text-color: var(--filter-bar-filter-button-active-text-color);
+	border: var(--filter-bar-filter-button-active-border);
+}
+
+/* Book Direct */
+:where(.filter-bar .default.book-direct) {
+	padding: var(--filter-bar-book-direct-padding);
+}
+
+:where(.filter-bar .default.book-direct .header) {
+	justify-content: var(
+		--filter-bar-book-direct-header-justify-content
+	);
+}
+
+:where(.filter-bar .default .controls-wrapper) {
+	width: var(--filter-bar-controls-wrapper-width);
+}
+
+:where(.filter-bar .default .controls .selected-filters-count-badge) {
+	position: var(--filter-bar-badge-position);
+	top: var(--filter-bar-badge-top);
+	right: var(--filter-bar-badge-right);
+	height: var(--filter-bar-badge-height);
+	width: var(--filter-bar-badge-width);
+	border-radius: var(--filter-bar-badge-border-radius);
+	background-color: var(--filter-bar-badge-background-color);
+	color: var(--filter-bar-badge-color);
+	font-weight: var(--filter-bar-badge-font-weight);
+	font-size: var(--filter-bar-badge-font-size);
+	line-height: var(--filter-bar-badge-line-height);
+	letter-spacing: var(--filter-bar-badge-letter-spacing);
+	display: var(--filter-bar-badge-display);
+	justify-content: var(--filter-bar-badge-justify-content);
+	align-items: var(--filter-bar-badge-align-items);
+	border: var(--filter-bar-badge-border);
+	pointer-events: var(--filter-bar-badge-pointer-events);
+}
+
+@media (hover: hover) {
+	:where(.filter-bar
+			.default.active-filters
+			.controls
+			.filter-button-wrapper
+			:global(.btn.btn-secondary-gray).filter-button:hover) {
+		--bg-color: var(
+			--filter-bar-filter-button-active-hover-bg-color
+		);
+		--text-color: var(
+			--filter-bar-filter-button-active-hover-text-color
+		);
+		border: var(--filter-bar-filter-button-active-hover-border);
+	}
+}
+
+@media (min-width: 23.438rem) {
+	:where(.filter-bar) {
+		--filter-bar-book-direct-padding: var(
+			--filter-bar-book-direct-padding-override,
+			var(--space-4) var(--space-6)
+		);
+		--filter-bar-book-direct-header-justify-content: var(
+			--filter-bar-book-direct-header-justify-content-override,
+			space-between
+		);
+		--filter-bar-controls-wrapper-width: var(
+			--filter-bar-controls-wrapper-width-override,
+			100%
+		);
+	}
+}
+
+@media (min-width: 37.5rem) {
+	:where(.filter-bar) {
+		--filter-bar-search-result-display: var(
+			--filter-bar-search-result-display-override,
+			block
+		);
+		--filter-bar-selected-filters-display: var(
+			--filter-bar-selected-filters-display-override,
+			flex
+		);
+		--filter-bar-book-direct-controls-wrapper-justify-content: var(
+			--filter-bar-book-direct-controls-wrapper-justify-content-override,
+			flex-start
+		);
+		--filter-bar-book-direct-controls-justify-content: var(
+			--filter-bar-book-direct-controls-justify-content-override,
+			flex-start
+		);
+		--filter-bar-book-direct-guest-dropdown-width: var(
+			--filter-bar-book-direct-guest-dropdown-width-override,
+			auto
+		);
+	}
+
+	:where(.filter-bar .default .search-result-string) {
+		display: var(--filter-bar-search-result-display);
+		font-size: var(--filter-bar-search-result-font-size);
+		letter-spacing: var(--filter-bar-search-result-letter-spacing);
+		line-height: var(--filter-bar-search-result-line-height);
+		font-weight: var(--filter-bar-search-result-font-weight);
+		color: var(--filter-bar-search-result-color);
+		text-wrap: var(--filter-bar-search-result-text-wrap);
+	}
+
+	:where(.filter-bar .default .search-result-string .count) {
+		font-weight: var(--filter-bar-search-result-count-font-weight);
+		color: var(--filter-bar-search-result-count-color);
+	}
+
+	:where(.filter-bar .default .selected-filters) {
+		display: var(--filter-bar-selected-filters-display);
+		flex-wrap: var(--filter-bar-selected-filters-flex-wrap);
+		gap: var(--filter-bar-selected-filters-gap);
+		margin-top: var(--filter-bar-selected-filters-margin-top);
+	}
+
+	:where(.filter-bar .default.active-filters .selected-filters) {
+		margin-top: var(
+			--filter-bar-selected-filters-active-margin-top
+		);
+	}
+
+	:where(.filter-bar .default.book-direct .controls-wrapper),
+	:where(.filter-bar .default.book-direct .controls) {
+		justify-content: var(
+			--filter-bar-book-direct-controls-wrapper-justify-content
+		);
+	}
+	:where(.filter-bar
+			.default.book-direct
+			.controls
+			.guest-dropdown-filter) {
+		width: var(--filter-bar-book-direct-guest-dropdown-width);
+	}
+}
+
+@media (min-width: 62.5rem) {
+	:where(.filter-bar) {
+		--filter-bar-search-result-text-wrap: var(
+			--filter-bar-search-result-text-wrap-override,
+			nowrap
+		);
+		--filter-bar-book-direct-controls-display: var(
+			--filter-bar-book-direct-controls-display-override,
+			flex
+		);
+		--filter-bar-book-direct-controls-gap: var(
+			--filter-bar-book-direct-controls-gap-override,
+			var(--space-2)
+		);
+		--filter-bar-book-direct-controls-width: var(
+			--filter-bar-book-direct-controls-width-override,
+			fit-content
+		);
+		--filter-bar-book-direct-filter-button-wrapper-display: var(
+			--filter-bar-book-direct-filter-button-wrapper-display-override,
+			block
+		);
+		--filter-bar-book-direct-selected-filters-display: var(
+			--filter-bar-book-direct-selected-filters-display-override,
+			flex
+		);
+	}
+
+	:where(.filter-bar .default .search-result-string) {
+		display: var(--filter-bar-search-result-display);
+		font-size: var(--filter-bar-search-result-font-size);
+		letter-spacing: var(--filter-bar-search-result-letter-spacing);
+		line-height: var(--filter-bar-search-result-line-height);
+		font-weight: var(--filter-bar-search-result-font-weight);
+		color: var(--filter-bar-search-result-color);
+		text-wrap: var(--filter-bar-search-result-text-wrap);
+	}
+
+	:where(.filter-bar .default.book-direct .controls) {
+		display: var(--filter-bar-book-direct-controls-display);
+		gap: var(--filter-bar-book-direct-controls-gap);
+		width: var(--filter-bar-book-direct-controls-width);
+	}
+
+	:where(.filter-bar .default.book-direct .filter-button-wrapper) {
+		display: var(
+			--filter-bar-book-direct-filter-button-wrapper-display
+		);
+	}
+
+	:where(.filter-bar .default .selected-filters) {
+		display: var(--filter-bar-book-direct-selected-filters-display);
+		flex-wrap: var(--filter-bar-selected-filters-flex-wrap);
+		gap: var(--filter-bar-selected-filters-gap);
+	}
+}

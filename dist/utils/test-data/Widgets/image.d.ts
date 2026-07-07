@@ -1,0 +1,98 @@
+import WidgetImageType from '../../../types/Widgets/ImageType';
+export declare const image: WidgetImageType;
+export declare const video: {
+    _id: string;
+    image_id: string;
+    videotype: string;
+    videoid: string;
+    title: string;
+    content_owner: string;
+    title_sort: string;
+    updated: string;
+    private: boolean;
+    deleted: boolean;
+    created: string;
+    image: {
+        _id: string;
+        title: string;
+        content_owner: string;
+        title_sort: string;
+        updated: string;
+        private: boolean;
+        resource_raw: {
+            asset_id: string;
+            public_id: string;
+            version: number;
+            version_id: string;
+            signature: string;
+            width: number;
+            height: number;
+            format: string;
+            resource_type: string;
+            created_at: string;
+            pages: number;
+            bytes: number;
+            type: string;
+            etag: string;
+            placeholder: boolean;
+            url: string;
+            secure_url: string;
+            folder: string;
+            access_mode: string;
+            original_filename: string;
+            api_key: string;
+        };
+        deleted: boolean;
+        created: string;
+        id: string;
+        type: string;
+        resource: {
+            raw: {
+                resource_type: string;
+                format: string;
+                pages: number;
+                public_id: string;
+            };
+        };
+        inAssetRequest: boolean;
+        alt_text: string;
+        expired: boolean;
+    };
+    resource_raw: {
+        asset_id: string;
+        public_id: string;
+        version: number;
+        version_id: string;
+        signature: string;
+        width: number;
+        height: number;
+        format: string;
+        resource_type: string;
+        created_at: string;
+        pages: number;
+        bytes: number;
+        type: string;
+        etag: string;
+        placeholder: boolean;
+        url: string;
+        secure_url: string;
+        folder: string;
+        access_mode: string;
+        original_filename: string;
+        api_key: string;
+    };
+    id: string;
+    type: string;
+    resource: {
+        raw: {
+            resource_type: string;
+            format: string;
+            pages: number;
+            public_id: string;
+        };
+    };
+    inAssetRequest: boolean;
+    alt_text: string;
+    expired: boolean;
+};
+export declare const images: WidgetImageType[];

@@ -1,0 +1,203 @@
+:where(.guest-counter) {
+	/* Trigger Button */
+	--guest-counter-trigger-button-padding: var(
+		--guest-counter-trigger-button-padding-override,
+		10px 24px 10px 20px
+	);
+	--guest-counter-trigger-button-min-width: var(
+		--guest-counter-trigger-button-min-width-override,
+		78px
+	);
+	--guest-counter-trigger-button-min-height: var(
+		--guest-counter-trigger-button-min-height-override,
+		auto
+	);
+	--guest-counter-trigger-button-box-shadow: var(
+		--guest-counter-trigger-button-box-shadow-override,
+		none
+	);
+
+	/* Trigger Button Span */
+	--guest-counter-trigger-button-span-gap: var(
+		--guest-counter-trigger-button-span-gap-override,
+		var(--space-1)
+	);
+
+	/* Trigger Button SVG */
+	--guest-counter-trigger-button-svg-font-weight: var(
+		--guest-counter-trigger-button-svg-font-weight-override,
+		var(--font-weight-regular)
+	);
+
+	/* Popover */
+	--guest-counter-popover-gap: var(
+		--guest-counter-popover-gap-override,
+		var(--space-5)
+	);
+	--guest-counter-popover-width: var(
+		--guest-counter-popover-width-override,
+		212px
+	);
+	--guest-counter-popover-padding: var(
+		--guest-counter-popover-padding-override,
+		24px 28px 20px
+	);
+	--guest-counter-popover-border: var(
+		--guest-counter-popover-border-override,
+		1px solid var(--gray-300)
+	);
+	--guest-counter-popover-box-shadow: var(
+		--guest-counter-popover-box-shadow-override,
+		var(--shadow-2xl)
+	);
+	--guest-counter-popover-border-radius: var(
+		--guest-counter-popover-border-radius-override,
+		var(--radius-2xl)
+	);
+
+	/* Popover Header */
+	--guest-counter-popover-header-gap: var(
+		--guest-counter-popover-header-gap-override,
+		var(--space-2)
+	);
+
+	/* Close Button */
+	--guest-counter-close-button-right: var(
+		--guest-counter-close-button-right-override,
+		20px
+	);
+	--guest-counter-close-button-width: var(
+		--guest-counter-close-button-width-override,
+		30px
+	);
+	--guest-counter-close-button-height: var(
+		--guest-counter-close-button-height-override,
+		30px
+	);
+	--guest-counter-close-button-margin-inline-start: var(
+		--guest-counter-close-button-margin-inline-start-override,
+		-9px
+	);
+
+	/* Text Input */
+	--guest-counter-text-input-font-weight: var(
+		--guest-counter-text-input-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--guest-counter-text-input-font-size: var(
+		--guest-counter-text-input-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--guest-counter-text-input-line-height: var(
+		--guest-counter-text-input-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	--guest-counter-text-input-letter-spacing: var(
+		--guest-counter-text-input-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
+
+	/* Child Component Overrides */
+	--guest-counter-z-index: var(
+		--guest-counter-z-index-override,
+		var(--layer-2, inherit)
+	);
+}
+
+:where(.guest-counter .trigger-button) {
+	position: relative;
+	padding: var(--guest-counter-trigger-button-padding);
+	min-width: var(--guest-counter-trigger-button-min-width);
+	min-height: var(--guest-counter-trigger-button-min-height);
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+	justify-content: center;
+	flex-shrink: 0;
+	box-shadow: var(--guest-counter-trigger-button-box-shadow);
+}
+
+:where(.guest-counter .trigger-button):focus-visible {
+	z-index: var(--guest-counter-z-index);
+}
+
+:where(.guest-counter .trigger-button > span) {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--guest-counter-trigger-button-span-gap);
+	width: 100%;
+}
+
+:where(.guest-counter .trigger-button svg) {
+	font-weight: var(--guest-counter-trigger-button-svg-font-weight);
+}
+
+:where(.guest-counter :global(.popover)[popover]) {
+	flex-direction: column;
+	gap: var(--guest-counter-popover-gap);
+	width: var(--guest-counter-popover-width);
+	padding: var(--guest-counter-popover-padding);
+	border: var(--guest-counter-popover-border);
+	box-shadow: var(--guest-counter-popover-box-shadow);
+	border-radius: var(--guest-counter-popover-border-radius);
+}
+
+:where(.guest-counter :global(.popover):popover-open) {
+	display: flex;
+}
+
+:where(.guest-counter .popover-header) {
+	display: flex;
+	flex-direction: row;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--guest-counter-popover-header-gap);
+}
+
+:where(.guest-counter .close-button) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	text-align: center;
+	aspect-ratio: 1;
+	border-radius: 50%;
+	position: absolute;
+	right: var(--guest-counter-close-button-right);
+	width: var(--guest-counter-close-button-width);
+	height: var(--guest-counter-close-button-height);
+	padding: 0;
+	margin-inline-start: var(
+		--guest-counter-close-button-margin-inline-start
+	);
+	cursor: pointer;
+}
+
+:where(.guest-counter .update-button) {
+	justify-content: center;
+}
+
+:where(.guest-counter :global(.text-input input)) {
+	font-weight: var(--guest-counter-text-input-font-weight);
+	font-size: var(--guest-counter-text-input-font-size);
+	line-height: var(--guest-counter-text-input-line-height);
+	letter-spacing: var(--guest-counter-text-input-letter-spacing);
+}
+
+@media (min-width: 37.5em) {
+	:where(.guest-counter) {
+		--guest-counter-trigger-button-padding: var(
+			--guest-counter-trigger-button-padding-override,
+			10px 20px 10px 14px
+		);
+		--guest-counter-trigger-button-min-width: var(
+			--guest-counter-trigger-button-min-width-override,
+			68px
+		);
+		--guest-counter-trigger-button-min-height: var(
+			--guest-counter-trigger-button-min-height-override,
+			42px
+		);
+	}
+}

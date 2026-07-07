@@ -1,0 +1,67 @@
+:where(.leo-detail-restaurant) {
+	--sidebar-gap: var(
+		--leo-detail-sidebar-gap-override,
+		var(--sidebar-gap-override, var(--space-8))
+	);
+	--contact-wrapper-gap: var(
+		--contact-wrapper-gap-override,
+		var(--space-4)
+	);
+	--price-font-size: var(
+		--price-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--price-line-height: var(
+		--price-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--price-letter-spacing: var(
+		--price-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+}
+
+:where(.leo-detail-restaurant .sidebar-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sidebar-gap);
+}
+
+:where(.leo-detail-restaurant .sidebar-wrapper .contact-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--contact-wrapper-gap);
+}
+
+:where(.leo-detail-restaurant .sidebar-wrapper .price-wrapper) {
+	font-size: var(--price-font-size);
+	line-height: var(--price-line-height);
+	letter-spacing: var(--price-letter-spacing);
+}
+
+:where(.leo-detail-restaurant .sidebar-wrapper .price-wrapper-label) {
+	font-weight: var(--font-weight-bold);
+}
+
+@media (min-width: 62.5em) {
+	:where(.leo-detail-restaurant) {
+		--price-font-size: var(
+			--price-font-size-override,
+			var(--font-size-text-md)
+		);
+		--price-line-height: var(
+			--price-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		--price-letter-spacing: var(
+			--price-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+	}
+
+	:where(.leo-detail-restaurant .sidebar-wrapper .price-wrapper) {
+		font-size: var(--price-font-size);
+		line-height: var(--price-line-height);
+		letter-spacing: var(--price-letter-spacing);
+	}
+}

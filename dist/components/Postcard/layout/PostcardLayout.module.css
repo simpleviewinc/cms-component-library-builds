@@ -1,0 +1,444 @@
+:where(.postcard-layout) {
+	--postcard-layout-title-font-size: var(
+		--postcard-layout-title-font-size-override,
+		var(--font-size-text-md)
+	);
+	--postcard-layout-title-letter-spacing: var(
+		--postcard-layout-title-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--postcard-layout-title-line-height: var(
+		--postcard-layout-title-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--postcard-layout-image-width-internal: var(
+		--postcard-layout-image-width,
+		100px
+	);
+	--postcard-layout-border-radius: var(
+		--postcard-layout-border-radius-override,
+		var(--radius-xl)
+	);
+	--postcard-layout-border-size: var(
+		--postcard-layout-border-size-override,
+		1px
+	);
+	--postcard-layout-border-color: var(
+		--postcard-layout-border-color-override,
+		var(--gray-300)
+	);
+	--postcard-layout-width: var(
+		--postcard-layout-width-override,
+		100%
+	);
+	--postcard-layout-max-width: var(
+		--postcard-layout-max-width-override,
+		900px
+	);
+	--postcard-layout-min-height: var(
+		--postcard-layout-min-height-override,
+		125px
+	);
+	--postcard-layout-container-type: var(
+		--postcard-layout-container-type-override,
+		inline-size
+	);
+	--postcard-layout-box-sizing: var(
+		--postcard-layout-box-sizing-override,
+		border-box
+	);
+	--postcard-layout-position: var(
+		--postcard-layout-position-override,
+		relative
+	);
+	--postcard-layout-inner-overflow: var(
+		--postcard-layout-inner-overflow-override,
+		clip
+	);
+	--postcard-layout-inner-bg-color: var(
+		--postcard-layout-inner-bg-color-override,
+		var(--base-white)
+	);
+	--postcard-layout-inner-display: var(
+		--postcard-layout-inner-display-override,
+		flex
+	);
+	--postcard-layout-inner-flex-direction: var(
+		--postcard-layout-inner-flex-direction-override,
+		row-reverse
+	);
+	--postcard-layout-inner-height: var(
+		--postcard-layout-inner-height-override,
+		100%
+	);
+	--postcard-layout-wraplink-before-position: var(
+		--postcard-layout-wraplink-before-position-override,
+		absolute
+	);
+	--postcard-layout-wraplink-before-content: var(
+		--postcard-layout-wraplink-before-content-override,
+		''
+	);
+	--postcard-layout-wraplink-before-inset: var(
+		--postcard-layout-wraplink-before-inset-override,
+		0
+	);
+	--postcard-layout-wraplink-before-z-index: var(
+		--postcard-layout-wraplink-before-z-index-override,
+		var(--layer-3)
+	);
+	--postcard-layout-link-z-index: var(
+		--postcard-layout-link-z-index-override,
+		var(--layer-4)
+	);
+	--postcard-layout-image-wrapper-position: var(
+		--postcard-layout-image-wrapper-position-override,
+		relative
+	);
+	--postcard-layout-image-wrapper-max-width: var(
+		--postcard-layout-image-wrapper-max-width-override,
+		var(--space-24)
+	);
+	--postcard-layout-image-wrapper-bg-color: var(
+		--postcard-layout-image-wrapper-bg-color-override,
+		lightgray
+	);
+	--postcard-layout-image-wrapper-min-width: var(
+		--postcard-layout-image-wrapper-min-width-override,
+		var(--postcard-layout-image-width-internal)
+	);
+	--postcard-layout-image-wrapper-overflow: var(
+		--postcard-layout-image-wrapper-overflow-override,
+		hidden
+	);
+	--postcard-layout-img-cont-width: var(
+		--postcard-layout-img-cont-width-override,
+		100%
+	);
+	--postcard-layout-img-cont-height: var(
+		--postcard-layout-img-cont-height-override,
+		100%
+	);
+	--postcard-layout-img-cont-z-index: var(
+		--postcard-layout-img-cont-z-index-override,
+		var(--layer-4)
+	);
+	--postcard-layout-img-cont-pointer-events: var(
+		--postcard-layout-img-cont-pointer-events-override,
+		none
+	);
+	--postcard-layout-picture-content-position: var(
+		--postcard-layout-picture-content-position-override,
+		absolute
+	);
+	--postcard-layout-picture-content-inset: var(
+		--postcard-layout-picture-content-inset-override,
+		0
+	);
+	--postcard-layout-picture-content-pointer-events: var(
+		--postcard-layout-picture-content-pointer-events-override,
+		none
+	);
+	--postcard-layout-picture-content-height: var(
+		--postcard-layout-picture-content-height-override,
+		100%
+	);
+	--postcard-layout-content-wrapper-display: var(
+		--postcard-layout-content-wrapper-display-override,
+		flex
+	);
+	--postcard-layout-content-wrapper-flex-direction: var(
+		--postcard-layout-content-wrapper-flex-direction-override,
+		column
+	);
+	--postcard-layout-content-wrapper-justify-content: var(
+		--postcard-layout-content-wrapper-justify-content-override,
+		center
+	);
+	--postcard-layout-content-wrapper-gap: var(
+		--postcard-layout-content-wrapper-gap-override,
+		var(--space-05)
+	);
+	--postcard-layout-content-wrapper-padding: var(
+		--postcard-layout-content-wrapper-padding-override,
+		var(--space-5) var(--space-4)
+	);
+	--postcard-layout-content-wrapper-flex: var(
+		--postcard-layout-content-wrapper-flex-override,
+		1
+	);
+	--postcard-layout-title-z-index: var(
+		--postcard-layout-title-z-index-override,
+		var(--layer-4)
+	);
+	--postcard-layout-img-photo-credit-display: var(
+		--postcard-layout-img-photo-credit-display-override,
+		none
+	);
+	--postcard-layout-photo-credit-position: var(
+		--postcard-layout-photo-credit-position-override,
+		absolute
+	);
+	--postcard-layout-photo-credit-bottom: var(
+		--postcard-layout-photo-credit-bottom-override,
+		var(--space-4)
+	);
+	--postcard-layout-photo-credit-right: var(
+		--postcard-layout-photo-credit-right-override,
+		var(--space-4)
+	);
+	--postcard-layout-photo-credit-z-index: var(
+		--postcard-layout-photo-credit-z-index-override,
+		var(--layer-5)
+	);
+	--postcard-layout-sponsored-position: var(
+		--postcard-layout-sponsored-position-override,
+		absolute
+	);
+	--postcard-layout-sponsored-inset: var(
+		--postcard-layout-sponsored-inset-override,
+		-2px auto auto
+	);
+	--postcard-layout-sponsored-inset-inline-start: var(
+		--postcard-layout-sponsored-inset-inline-start-override,
+		var(--space-2)
+	);
+	--postcard-layout-sponsored-transform: var(
+		--postcard-layout-sponsored-transform-override,
+		translateY(-100%)
+	);
+	--postcard-layout-sponsored-display: var(
+		--postcard-layout-sponsored-display-override,
+		block
+	);
+	--postcard-layout-sponsored-font-size: var(
+		--postcard-layout-sponsored-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--postcard-layout-sponsored-color: var(
+		--postcard-layout-sponsored-color-override,
+		var(--gray-500)
+	);
+	--postcard-layout-content-photo-credit-display: var(
+		--postcard-layout-content-photo-credit-display-override,
+		flex
+	);
+
+	width: var(--postcard-layout-width);
+	max-width: var(--postcard-layout-max-width);
+	min-height: var(--postcard-layout-min-height);
+	container-type: var(--postcard-layout-container-type);
+	box-sizing: var(--postcard-layout-box-sizing);
+	position: var(--postcard-layout-position);
+}
+
+:where(.postcard-layout .postcard-inner) {
+	overflow: var(--postcard-layout-inner-overflow);
+	border-radius: var(--postcard-layout-border-radius);
+	border: var(--postcard-layout-border-size)
+		var(--postcard-layout-border-color) solid;
+	background-color: var(--postcard-layout-inner-bg-color);
+	display: var(--postcard-layout-inner-display);
+	flex-direction: var(--postcard-layout-inner-flex-direction);
+	height: var(--postcard-layout-inner-height);
+}
+
+:where(.postcard-layout a.slide-wraplink)::before {
+	position: var(--postcard-layout-wraplink-before-position);
+	content: var(--postcard-layout-wraplink-before-content);
+	inset: var(--postcard-layout-wraplink-before-inset);
+	z-index: var(--postcard-layout-wraplink-before-z-index);
+}
+
+:where(.postcard-layout) :where(a, button):not(.slide-wraplink) {
+	z-index: var(--postcard-layout-link-z-index);
+}
+
+:where(.postcard-layout .image-wrapper) {
+	position: var(--postcard-layout-image-wrapper-position);
+	max-width: var(--postcard-layout-image-wrapper-max-width);
+	background-color: var(--postcard-layout-image-wrapper-bg-color);
+	min-width: var(--postcard-layout-image-wrapper-min-width);
+	overflow: var(--postcard-layout-image-wrapper-overflow);
+}
+
+:where(.postcard-layout .image-wrapper :global(.img-cont)) {
+	--aspect-ratio-override: var(
+		--postcard-aspect-mobile-override,
+		var(--postcard-aspect-override, 100/125)
+	);
+	width: var(--postcard-layout-img-cont-width);
+	height: var(--postcard-layout-img-cont-height);
+	z-index: var(--postcard-layout-img-cont-z-index);
+}
+
+:where(.postcard-layout
+		.image-wrapper:global(.img-cont):not(a, button)) {
+	pointer-events: var(--postcard-layout-img-cont-pointer-events);
+}
+
+:where(.postcard-layout .image-wrapper .picture-content) {
+	position: var(--postcard-layout-picture-content-position);
+	inset: var(--postcard-layout-picture-content-inset);
+	pointer-events: var(
+		--postcard-layout-picture-content-pointer-events
+	);
+	height: var(--postcard-layout-picture-content-height);
+}
+
+:where(.postcard-layout .content-wrapper) {
+	display: var(--postcard-layout-content-wrapper-display);
+	flex-direction: var(
+		--postcard-layout-content-wrapper-flex-direction
+	);
+	justify-content: var(
+		--postcard-layout-content-wrapper-justify-content
+	);
+	gap: var(--postcard-layout-content-wrapper-gap);
+	padding: var(--postcard-layout-content-wrapper-padding);
+	flex: var(--postcard-layout-content-wrapper-flex);
+}
+
+:where(.postcard-layout .content-wrapper .title) {
+	font-size: var(--postcard-layout-title-font-size);
+	letter-spacing: var(--postcard-layout-title-letter-spacing);
+	line-height: var(--postcard-layout-title-line-height);
+	z-index: var(--postcard-layout-title-z-index);
+}
+
+@media (hover: hover) {
+	:where(.postcard-layout:hover .title),
+	:where(.postcard-layout
+			.content-wrapper
+			a:not(:global(.btn-primary), :global(.btn-link)):hover) {
+		text-decoration: underline;
+	}
+
+	:where(.postcard-layout:hover:has(.content-wrapper
+				a:not(.a.slide-wraplink):hover, button:hover)
+			.title) {
+		text-decoration: none;
+	}
+}
+
+:where(.postcard-layout .image-wrapper :global(.photo-credit)) {
+	display: var(--postcard-layout-img-photo-credit-display);
+	position: var(--postcard-layout-photo-credit-position);
+	bottom: var(--postcard-layout-photo-credit-bottom);
+	right: var(--postcard-layout-photo-credit-right);
+	z-index: var(--postcard-layout-photo-credit-z-index);
+}
+
+:where(.postcard-layout .sponsored) {
+	position: var(--postcard-layout-sponsored-position);
+	inset: var(--postcard-layout-sponsored-inset);
+	inset-inline-start: var(
+		--postcard-layout-sponsored-inset-inline-start
+	);
+	transform: var(--postcard-layout-sponsored-transform);
+	display: var(--postcard-layout-sponsored-display);
+	font-size: var(--postcard-layout-sponsored-font-size);
+	color: var(--postcard-layout-sponsored-color);
+}
+
+:where(.postcard-layout .content-wrapper :global(.photo-credit)) {
+	display: var(--postcard-layout-content-photo-credit-display);
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-layout) {
+		--postcard-layout-image-width-internal: var(
+			--postcard-layout-image-width,
+			225px
+		);
+		--postcard-layout-border-radius: var(
+			--postcard-layout-border-radius-override,
+			var(--radius-2xl)
+		);
+		--postcard-layout-min-height: var(
+			--postcard-layout-min-height-override,
+			225px
+		);
+		--postcard-layout-img-photo-credit-display: var(
+			--postcard-layout-img-photo-credit-display-override,
+			block
+		);
+		--postcard-layout-content-wrapper-padding: var(
+			--postcard-layout-content-wrapper-padding-override,
+			28px
+		);
+		--postcard-layout-content-wrapper-gap: var(
+			--postcard-layout-content-wrapper-gap-override,
+			var(--space-05)
+		);
+		--postcard-layout-title-font-size: var(
+			--postcard-layout-title-font-size-override,
+			var(--font-size-text-xl)
+		);
+		--postcard-layout-title-letter-spacing: var(
+			--postcard-layout-title-letter-spacing-override,
+			var(--font-letterspacing-text-xl)
+		);
+		--postcard-layout-title-line-height: var(
+			--postcard-layout-title-line-height-override,
+			var(--font-lineheight-text-xl)
+		);
+		--postcard-layout-content-photo-credit-display: var(
+			--postcard-layout-content-photo-credit-display-override,
+			none
+		);
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
+		--aspect-ratio-override: var(
+			--postcard-aspect-tablet-override,
+			var(--postcard-aspect-override, 1/1)
+		);
+	}
+
+	:where(.postcard-layout
+			.image-wrapper:global(.img-cont .favorite-button)) {
+		--image-padding: var(--space-4);
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-layout) {
+		--postcard-layout-image-width-internal: var(
+			--postcard-layout-image-width,
+			375px
+		);
+		--postcard-layout-min-height: var(
+			--postcard-layout-min-height-override,
+			250px
+		);
+		--postcard-layout-content-wrapper-gap: var(
+			--postcard-layout-content-wrapper-gap-override,
+			var(--space-1)
+		);
+		--postcard-layout-title-font-size: var(
+			--postcard-layout-title-font-size-override,
+			var(--font-size-display-xs)
+		);
+		--postcard-layout-title-letter-spacing: var(
+			--postcard-layout-title-letter-spacing-override,
+			var(--font-letterspacing-display-xs)
+		);
+		--postcard-layout-title-line-height: var(
+			--postcard-layout-title-line-height-override,
+			var(--font-lineheight-display-xs)
+		);
+	}
+
+	:where(.postcard-layout
+			.image-wrapper:global(.img-cont .favorite-button)) {
+		--image-padding: 28px;
+	}
+
+	:where(.postcard-layout .image-wrapper :global(.img-cont)) {
+		--aspect-ratio-override: var(
+			--postcard-aspect-desktop-override,
+			var(--postcard-aspect-override, 375/250)
+		);
+	}
+}

@@ -1,0 +1,156 @@
+:where(.alternating-banner) {
+	--alt-banner-gap: var(--alt-banner-gap-override, 12px);
+	--alt-banner-padding-inline: var(
+		--alt-banner-padding-inline-override,
+		var(--page-margin)
+	);
+	--alt-banner-max-width: var(
+		--alt-banner-max-width-override,
+		var(--width-content-with-margin)
+	);
+	--alt-banner-heading-gap: var(
+		--alt-banner-heading-gap-override,
+		8px
+	);
+	--alt-banner-heading-link-margin-block-start: var(
+		--alt-banner-heading-link-margin-block-start-override,
+		0
+	);
+	--alt-banner-heading-link-max-width: var(
+		--alt-banner-heading-link-max-width-override,
+		100%
+	);
+	--alt-banner-content-gap: var(
+		--alt-banner-content-gap-override,
+		60px
+	);
+	--alt-banner-child-title-font-size: var(
+		--alt-banner-child-title-font-size-override,
+		var(--font-size-text-xl)
+	);
+	--alt-banner-child-title-line-height: var(
+		--alt-banner-child-title-line-height-override,
+		var(--font-lineheight-text-xl)
+	);
+	--alt-banner-child-title-letter-spacing: var(
+		--alt-banner-child-title-letter-spacing-override,
+		var(--font-letterspacing-text-xl)
+	);
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-gap);
+	margin: 0 auto;
+}
+
+:where(.alternating-banner.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.alternating-banner.contained-width) {
+	padding-inline: var(--alt-banner-padding-inline);
+	max-width: var(--alt-banner-max-width);
+}
+
+:where(.alternating-banner .alternating-banner-heading) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-heading-gap);
+}
+
+:where(.alternating-banner .alternating-banner-heading a) {
+	width: fit-content;
+	margin-block-start: var(
+		--alt-banner-heading-link-margin-block-start
+	);
+	--collection-header-link-max-width: var(
+		--alt-banner-heading-link-max-width
+	);
+}
+
+:where(.alternating-banner .content) {
+	container-type: inline-size;
+	display: flex;
+	flex-direction: column;
+	gap: var(--alt-banner-content-gap);
+}
+
+:where(.alternating-banner .content :is(h1, h2, h3, h4, h5, h6)) {
+	--font-size-title-override: var(--alt-banner-child-title-font-size);
+	--line-height-title-override: var(
+		--alt-banner-child-title-line-height
+	);
+	--letter-spacing-title-override: var(
+		--alt-banner-child-title-letter-spacing
+	);
+}
+
+@container (min-width: 37.5em) {
+	:where(.alternating-banner) {
+		--alt-banner-gap: var(--alt-banner-gap-override, 16px);
+		--alt-banner-heading-gap: var(
+			--alt-banner-heading-gap-override,
+			20px
+		);
+		--alt-banner-heading-link-margin-block-start: var(
+			--alt-banner-heading-link-margin-block-start-override,
+			6px
+		);
+		--alt-banner-heading-link-max-width: var(
+			--alt-banner-heading-link-max-width-override,
+			20%
+		);
+		--alt-banner-content-gap: var(
+			--alt-banner-content-gap-override,
+			80px
+		);
+		--alt-banner-child-title-font-size: var(
+			--alt-banner-child-title-font-size-override,
+			var(--font-size-display-sm)
+		);
+		--alt-banner-child-title-line-height: var(
+			--alt-banner-child-title-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
+		--alt-banner-child-title-letter-spacing: var(
+			--alt-banner-child-title-letter-spacing-override,
+			var(--font-letterspacing-display-sm)
+		);
+	}
+
+	:where(.alternating-banner .alternating-banner-heading) {
+		flex-direction: row;
+		align-items: center;
+	}
+
+	:where(.alternating-banner .alternating-banner-title) {
+		font-size: var(--font-size-display-sm);
+		line-height: var(--font-lineheight-display-sm);
+		letter-spacing: var(--font-letterspacing-display-sm);
+		font-weight: var(--font-weight-semibold);
+	}
+
+	:where(.alternating-banner .content article:nth-child(even)) {
+		--grid-column-image: 2;
+		--grid-column-content: 1;
+		--banner-justify-content-override: space-between;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.alternating-banner) {
+		--alt-banner-child-title-font-size: var(
+			--alt-banner-child-title-font-size-override,
+			var(--font-size-display-md)
+		);
+		--alt-banner-child-title-line-height: var(
+			--alt-banner-child-title-line-height-override,
+			var(--font-lineheight-display-md)
+		);
+		--alt-banner-child-title-letter-spacing: var(
+			--alt-banner-child-title-letter-spacing-override,
+			var(--font-letterspacing-display-md)
+		);
+	}
+}

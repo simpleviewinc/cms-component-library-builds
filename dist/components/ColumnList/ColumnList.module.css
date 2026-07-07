@@ -1,0 +1,53 @@
+:where(.column-list) {
+	--column-list-name: var(--column-list-name-override, column-list);
+	--column-list-display: var(--column-list-display-override, flex);
+	--column-list-direction: var(
+		--column-list-direction-override,
+		column
+	);
+	--column-list-gap: var(--column-list-gap-override, 20px);
+	--column-list-padding-inline: var(
+		--column-list-padding-inline-override,
+		var(--page-margin)
+	);
+	--column-list-max-width: var(
+		--column-list-max-width-override,
+		var(--width-content-with-margin)
+	);
+	--column-list-container-type: var(
+		--container-type-override,
+		inline-size
+	);
+	--column-list-container-height: var(
+		--column-list-height-override,
+		100%
+	);
+	--column-list-container-width: var(
+		--column-list-width-override,
+		100%
+	);
+
+	margin-inline: auto;
+}
+
+:where(.column-list.fullwidth) {
+	max-width: 100%;
+}
+
+:where(.column-list.contained-width) {
+	padding-inline: var(--column-list-padding-inline);
+	max-width: var(--column-list-max-width);
+}
+
+:where(.column-list .column-list-wrapper) {
+	display: var(--column-list-display);
+	gap: var(--column-list-gap);
+	flex-direction: var(--column-list-direction);
+}
+
+:where(.column-list .column-list-wrapper > .container-root) {
+	container-type: var(--column-list-container-type);
+	container-name: var(--column-list-name);
+	height: var(--column-list-container-height);
+	width: var(--column-list-container-width);
+}

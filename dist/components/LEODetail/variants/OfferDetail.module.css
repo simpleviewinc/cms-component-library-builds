@@ -1,0 +1,39 @@
+:where(.leo-detail-offer) {
+	--content-padding-block-override: 24px;
+	--sidebar-gap: var(
+		--leo-detail-sidebar-gap-override,
+		var(--sidebar-gap-override, var(--space-8))
+	);
+}
+
+:where(.leo-detail-offer .show-on-mobile) {
+	display: block;
+}
+
+:where(.leo-detail-offer .hide-on-mobile) {
+	display: none;
+}
+
+:where(.leo-detail-offer .header-contact) {
+	margin-bottom: 24px;
+}
+
+:where(.leo-detail-offer .sidebar-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sidebar-gap);
+}
+
+@media (min-width: 37.5em) {
+	:where(.leo-detail-offer) {
+		--content-padding-block-override: 40px;
+	}
+
+	:where(.leo-detail-offer .show-on-mobile) {
+		display: none;
+	}
+
+	:where(.leo-detail-offer .hide-on-mobile) {
+		display: block;
+	}
+}

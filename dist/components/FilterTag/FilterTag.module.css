@@ -1,0 +1,335 @@
+/* Base gray/sm */
+
+:where(.filter-tag) {
+	/* Icon */
+	--filter-tag-icon-size: var(--filter-tag-icon-size-override, 10px);
+	--filter-tag-icon-width: var(--filter-tag-icon-width-override, 7px);
+	--filter-tag-icon-height: var(
+		--filter-tag-icon-height-override,
+		10px
+	);
+	--filter-tag-icon-gap: var(--filter-tag-icon-gap-override, 4px);
+	--filter-tag-icon-color: var(
+		--filter-tag-icon-color-override,
+		var(--gray-500)
+	);
+	--filter-tag-icon-color-disabled: var(
+		--filter-tag-icon-color-disabled-override,
+		var(--gray-300)
+	);
+
+	/* Text */
+	--filter-tag-text-font-size: var(
+		--filter-tag-text-font-size-override,
+		var(--font-size-body-xs)
+	);
+	--filter-tag-text-line-height: var(
+		--filter-tag-text-line-height-override,
+		1.125rem
+	);
+	--filter-tag-text-letter-spacing: var(
+		--filter-tag-text-letter-spacing-override,
+		var(--font-letterspacing-body-xs)
+	);
+	--filter-tag-text-font-weight: var(
+		--filter-tag-text-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--filter-tag-text-color: var(
+		--filter-tag-text-color-override,
+		var(--gray-700)
+	);
+	--filter-tag-text-color-disabled: var(
+		--filter-tag-text-color-disabled-override,
+		var(--gray-400)
+	);
+
+	/* Tag */
+	--filter-tag-padding: var(--filter-tag-padding-override, 2px 8px);
+	--filter-tag-height: var(--filter-tag-height-override, 22px);
+	--filter-tag-bg: var(--filter-tag-bg-override, var(--gray-100));
+	--filter-tag-bg-hover: var(
+		--filter-tag-bg-hover-override,
+		var(--gray-200)
+	);
+	--filter-tag-bg-disabled: var(
+		--filter-tag-bg-disabled-override,
+		var(--gray-100)
+	);
+	--filter-tag-border-color: var(
+		--filter-tag-border-color-override,
+		var(--gray-300)
+	);
+	--filter-tag-border-color-disabled: var(
+		--filter-tag-border-color-disabled-override,
+		var(--gray-300)
+	);
+	--filter-tag-border-radius: var(
+		--filter-tag-border-radius-override,
+		var(--radius-2xl)
+	);
+
+	/* Focus */
+	--filter-tag-focus-ring: var(
+		--filter-tag-focus-ring-override,
+		var(--ring-gray)
+	);
+
+	/* Transition */
+	--filter-tag-transition-params: var(
+		--filter-tag-transition-params-override,
+		200ms ease 0s
+	);
+
+	/* Button */
+	--filter-tag-button-width: var(
+		--filter-tag-button-width-override,
+		24px
+	);
+	--filter-tag-button-height: var(
+		--filter-tag-button-height-override,
+		24px
+	);
+	--filter-tag-button-visibility: var(
+		--filter-tag-button-visibility-override,
+		hidden
+	);
+	--filter-tag-button-pointer-events: var(
+		--filter-tag-button-pointer-events-override,
+		none
+	);
+	--filter-tag-mobile-button-visibility: var(
+		--filter-tag-mobile-button-visibility-override,
+		visible
+	);
+	--filter-tag-mobile-button-pointer-events: var(
+		--filter-tag-mobile-button-pointer-events-override,
+		all
+	);
+
+	background-color: var(--filter-tag-bg);
+	max-width: 100%;
+	height: var(--filter-tag-height);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--filter-tag-icon-gap);
+	padding: var(--filter-tag-padding);
+	border-radius: var(--filter-tag-border-radius);
+	border: 1px solid var(--filter-tag-border-color);
+	font-size: var(--filter-tag-text-font-size);
+	line-height: var(--filter-tag-text-line-height);
+	letter-spacing: var(--filter-tag-text-letter-spacing);
+	font-weight: var(--filter-tag-text-font-weight);
+	color: var(--filter-tag-text-color);
+	transition: background-color var(--filter-tag-transition-params),
+		outline var(--filter-tag-transition-params);
+	position: relative;
+}
+
+@media (hover: hover) {
+	:where(.filter-tag:hover) {
+		background-color: var(--filter-tag-bg-hover);
+	}
+}
+
+:where(.filter-tag:has(:focus-visible)) {
+	outline: var(--filter-tag-focus-ring);
+	background-color: var(--filter-tag-bg-hover);
+}
+
+:where(.filter-tag[aria-disabled='true']) {
+	background-color: var(--filter-tag-bg-disabled);
+	border-color: var(--filter-tag-border-color-disabled);
+	color: var(--filter-tag-text-color-disabled);
+	cursor: not-allowed;
+}
+
+:where(.filter-tag > *) {
+	max-width: 100%;
+}
+
+:where(.filter-tag .button-wrapper) {
+	position: relative;
+	width: var(--filter-tag-icon-width);
+	height: var(--filter-tag-icon-height);
+	font-size: var(--filter-tag-icon-size);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	line-height: 1;
+}
+
+:where(.filter-tag .button) {
+	visibility: var(--filter-tag-button-visibility);
+	pointer-events: var(--filter-tag-button-pointer-events);
+	z-index: 1;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	padding: 0;
+	margin: 0;
+	width: var(--filter-tag-button-width);
+	height: var(--filter-tag-button-height);
+	background: none;
+}
+
+:where(.filter-tag .mobile-button) {
+	visibility: var(--filter-tag-mobile-button-visibility);
+	pointer-events: var(--filter-tag-mobile-button-pointer-events);
+	z-index: 1;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background: none;
+}
+
+:where(.filter-tag .button:disabled) {
+	pointer-events: none;
+	cursor: not-allowed;
+}
+
+/* focus ring moved to parent div */
+.filter-tag .button:focus-visible,
+.filter-tag .mobile-button:focus-visible {
+	outline: none;
+}
+
+:where(.filter-tag :global(.icon)) {
+	font-size: var(--filter-tag-icon-size);
+	color: var(--filter-tag-icon-color);
+	width: var(--filter-tag-icon-width);
+	height: var(--filter-tag-icon-height);
+	margin: auto;
+	padding: 0;
+}
+
+:where(.filter-tag[aria-disabled='true'] :global(.icon)) {
+	color: var(--filter-tag-icon-color-disabled);
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+:where(.filter-tag :global(.icon) svg) {
+	font-size: var(--filter-tag-icon-size);
+	line-height: 1;
+	width: var(--filter-tag-icon-width);
+	height: var(--filter-tag-icon-height);
+	margin: 0;
+	padding: 0;
+}
+
+@media (min-width: 37.5em) {
+	:where(.filter-tag) {
+		--filter-tag-button-visibility: var(
+			--filter-tag-button-visibility-override,
+			visible
+		);
+		--filter-tag-button-pointer-events: var(
+			--filter-tag-button-pointer-events-override,
+			all
+		);
+		--filter-tag-mobile-button-visibility: var(
+			--filter-tag-mobile-button-visibility-override,
+			hidden
+		);
+		--filter-tag-mobile-button-pointer-events: var(
+			--filter-tag-mobile-button-pointer-events-override,
+			none
+		);
+	}
+}
+
+/* brand */
+
+:where(.filter-tag.brand) {
+	--filter-tag-icon-color: var(
+		--filter-tag-icon-color-override,
+		var(--brand-500)
+	);
+	--filter-tag-icon-color-disabled: var(
+		--filter-tag-icon-color-disabled-override,
+		var(--brand-300)
+	);
+	--filter-tag-text-color: var(
+		--filter-tag-text-color-override,
+		var(--brand-700)
+	);
+	--filter-tag-text-color-disabled: var(
+		--filter-tag-text-color-disabled-override,
+		var(--brand-400)
+	);
+	--filter-tag-bg: var(--filter-tag-bg-override, var(--brand-50));
+	--filter-tag-bg-hover: var(
+		--filter-tag-bg-hover-override,
+		var(--brand-100)
+	);
+	--filter-tag-bg-disabled: var(
+		--filter-tag-bg-disabled-override,
+		var(--brand-50)
+	);
+	--filter-tag-border-color: var(
+		--filter-tag-border-color-override,
+		var(--brand-200)
+	);
+	--filter-tag-border-color-disabled: var(
+		--filter-tag-border-color-disabled-override,
+		var(--brand-200)
+	);
+	--filter-tag-focus-ring: var(
+		--filter-tag-focus-ring-override,
+		var(--ring-brand)
+	);
+}
+
+/* md */
+
+:where(.filter-tag.md) {
+	--filter-tag-text-font-size: var(
+		--filter-tag-text-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--filter-tag-text-line-height: var(
+		--filter-tag-text-line-height-override,
+		1rem
+	);
+	--filter-tag-text-letter-spacing: var(
+		--filter-tag-text-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--filter-tag-padding: var(--filter-tag-padding-override, 2px 10px);
+	--filter-tag-height: var(--filter-tag-height-override, 24px);
+}
+
+/* lg */
+
+:where(.filter-tag.lg) {
+	--filter-tag-text-font-size: var(
+		--filter-tag-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--filter-tag-text-line-height: var(
+		--filter-tag-text-line-height-override,
+		1.125rem
+	);
+	--filter-tag-text-letter-spacing: var(
+		--filter-tag-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--filter-tag-icon-size: var(--filter-tag-icon-size-override, 15px);
+	--filter-tag-icon-width: var(--filter-tag-icon-width-override, 9px);
+	--filter-tag-icon-height: var(
+		--filter-tag-icon-height-override,
+		15px
+	);
+	--filter-tag-icon-gap: var(--filter-tag-icon-gap-override, 6px);
+	--filter-tag-padding: var(--filter-tag-padding-override, 4px 12px);
+	--filter-tag-height: var(--filter-tag-height-override, 26px);
+}

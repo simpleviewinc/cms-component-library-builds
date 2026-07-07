@@ -1,0 +1,18 @@
+:where(.bullet) {
+	--bullet-inline-size: var(--bullet-inline-size-override, 90px);
+	--bullet-aspect-ratio: var(--bullet-aspect-ratio-override, 1);
+	--bullet-border-radius: var(--bullet-border-radius-override, 16px);
+	--bullet-bg-color: var(--bullet-bg-color-override, #ebeef3);
+	--bullet-icon-height: var(--bullet-icon-height-override, 1.625rem);
+
+	display: grid;
+	place-items: center;
+	inline-size: var(--bullet-inline-size);
+	aspect-ratio: var(--bullet-aspect-ratio);
+	border-radius: var(--bullet-border-radius);
+	background-color: var(--bullet-bg-color);
+}
+
+:where(.bullet-icon) {
+	height: var(--bullet-icon-height) !important;
+}

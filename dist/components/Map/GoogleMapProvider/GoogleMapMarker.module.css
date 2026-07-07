@@ -1,0 +1,344 @@
+:where(.marker) {
+	/* Define all overridable variables at root for easy access */
+	--marker-position: var(--marker-position-override, relative);
+	--marker-icon-size: var(--marker-icon-size-override, 50px);
+	--marker-icon-color: var(
+		--marker-icon-color-override,
+		var(--brand-500)
+	);
+	--marker-info-window-offset: var(
+		--marker-info-window-offset-override,
+		10px
+	);
+	--marker-map-marker-position: var(
+		--marker-map-marker-position-override,
+		fixed
+	);
+	--marker-map-marker-translate: var(
+		--marker-map-marker-translate-override,
+		-50% -50%
+	);
+	--marker-map-marker-width: var(
+		--marker-map-marker-width-override,
+		100%
+	);
+	--marker-map-marker-height: var(
+		--marker-map-marker-height-override,
+		100svh
+	);
+	--marker-map-marker-padding: var(
+		--marker-map-marker-padding-override,
+		24px 24px 88px
+	);
+	--marker-btn-background-color: var(
+		--marker-btn-background-color-override,
+		transparent
+	);
+	--marker-btn-position: var(
+		--marker-btn-position-override,
+		absolute
+	);
+	--marker-btn-left: var(--marker-btn-left-override, 50%);
+	--marker-btn-top: var(--marker-btn-top-override, 50%);
+	--marker-btn-transform: var(
+		--marker-btn-transform-override,
+		translate(-50%, -50%)
+	);
+	--marker-icon-font-size: var(
+		--marker-icon-font-size-override,
+		var(--marker-icon-size)
+	);
+	--marker-icon-width: var(
+		--marker-icon-width-override,
+		var(--marker-icon-size)
+	);
+	--marker-icon-height-fallback: var(
+		--marker-icon-height-fallback-override,
+		var(--marker-icon-size)
+	);
+	--marker-icon-max-inline-size: var(
+		--marker-icon-max-inline-size-override,
+		unset
+	);
+	--marker-icon-color-value: var(
+		--marker-icon-color-value-override,
+		var(--marker-icon-color)
+	);
+	--marker-component-width: var(
+		--marker-component-width-override,
+		var(--marker-icon-size)
+	);
+	--marker-component-height-fallback: var(
+		--marker-component-height-fallback-override,
+		var(--marker-icon-size)
+	);
+	--marker-component-max-inline-size: var(
+		--marker-component-max-inline-size-override,
+		unset
+	);
+	--marker-component-default-active-hover-opacity: var(
+		--marker-component-default-active-hover-opacity-override,
+		0
+	);
+	--marker-component-default-focus-opacity: var(
+		--marker-component-default-focus-opacity-override,
+		0
+	);
+	--marker-active-component-default-active-hover-opacity: var(
+		--marker-active-component-default-active-hover-opacity-override,
+		1
+	);
+	--marker-btn-active-component-default-active-hover-opacity: var(
+		--marker-btn-active-component-default-active-hover-opacity-override,
+		1
+	);
+	--marker-btn-hover-component-default-active-hover-opacity: var(
+		--marker-btn-hover-component-default-active-hover-opacity-override,
+		1
+	);
+	--marker-btn-focus-outline: var(
+		--marker-btn-focus-outline-override,
+		none
+	);
+	--marker-btn-focus-visible-default-focus-opacity: var(
+		--marker-btn-focus-visible-default-focus-opacity-override,
+		1
+	);
+	--marker-info-position: var(
+		--marker-info-position-override,
+		var(--marker-map-marker-position)
+	);
+	--marker-info-top: var(--marker-info-top-override, 0);
+	--marker-info-left: var(--marker-info-left-override, 0);
+	--marker-info-translate: var(
+		--marker-info-translate-override,
+		var(--marker-map-marker-translate)
+	);
+	--marker-info-z-index: var(
+		--marker-info-z-index-override,
+		var(--layer-important)
+	);
+	--marker-info-display: var(--marker-info-display-override, flex);
+	--marker-info-align-items: var(
+		--marker-info-align-items-override,
+		end
+	);
+	--marker-info-justify-content: var(
+		--marker-info-justify-content-override,
+		center
+	);
+	--marker-info-width: var(
+		--marker-info-width-override,
+		var(--marker-map-marker-width)
+	);
+	--marker-info-height: var(
+		--marker-info-height-override,
+		var(--marker-map-marker-height)
+	);
+	--marker-info-padding: var(
+		--marker-info-padding-override,
+		var(--marker-map-marker-padding)
+	);
+	--marker-info-pointer-events: var(
+		--marker-info-pointer-events-override,
+		none
+	);
+	--marker-info-map-pin-slide-pointer-events: var(
+		--marker-info-map-pin-slide-pointer-events-override,
+		all
+	);
+	--marker-rate-pin-icon-size: var(
+		--marker-rate-pin-icon-size-override,
+		fit-content
+	);
+	--marker-rate-pin-icon-height: var(
+		--marker-rate-pin-icon-height-override,
+		36px
+	);
+	--marker-rate-pin-btn-padding: var(
+		--marker-rate-pin-btn-padding-override,
+		0
+	);
+	--marker-active-rate-pin-border-color: var(
+		--marker-active-rate-pin-border-color-override,
+		none
+	);
+	--marker-active-rate-pin-background-color: var(
+		--marker-active-rate-pin-background-color-override,
+		var(--brand-600)
+	);
+	--marker-active-rate-pin-text-color: var(
+		--marker-active-rate-pin-text-color-override,
+		var(--base-white)
+	);
+	--marker-rate-pin-btn-focus-visible-border-color: var(
+		--marker-rate-pin-btn-focus-visible-border-color-override,
+		var(--brand-500)
+	);
+	--marker-rate-pin-btn-focus-visible-outline: var(
+		--marker-rate-pin-btn-focus-visible-outline-override,
+		none
+	);
+	--marker-info-position-medium: var(
+		--marker-info-position-medium-override,
+		absolute
+	);
+	--marker-info-inset-medium: var(
+		--marker-info-inset-medium-override,
+		auto auto
+			calc(
+				(var(--icon-height, var(--marker-icon-size)) / 2) +
+					var(--marker-info-window-offset)
+			)
+			50%
+	);
+	--marker-info-translate-medium: var(
+		--marker-info-translate-medium-override,
+		-50% 0
+	);
+	--marker-info-display-medium: var(
+		--marker-info-display-medium-override,
+		block
+	);
+	--marker-info-width-medium: var(
+		--marker-info-width-medium-override,
+		max-content
+	);
+	--marker-info-max-width-medium: var(
+		--marker-info-max-width-medium-override,
+		324px
+	);
+	--marker-info-height-medium: var(
+		--marker-info-height-medium-override,
+		auto
+	);
+	--marker-info-padding-medium: var(
+		--marker-info-padding-medium-override,
+		0
+	);
+
+	position: var(--marker-position);
+	--icon-size: var(--marker-icon-size);
+	--icon-color: var(--marker-icon-color);
+	--info-window-offset: var(--marker-info-window-offset);
+
+	--map-marker-position: var(--marker-map-marker-position);
+	--map-marker-translate: var(--marker-map-marker-translate);
+	--map-marker-width: var(--marker-map-marker-width);
+	--map-marker-height: var(--marker-map-marker-height);
+	--map-marker-padding: var(--marker-map-marker-padding);
+}
+
+:where(.btn) {
+	background-color: var(--marker-btn-background-color);
+	position: var(--marker-btn-position);
+	left: var(--marker-btn-left);
+	top: var(--marker-btn-top);
+	transform: var(--marker-btn-transform);
+}
+
+:where(.marker :global(.sv-map-marker-icon)) {
+	font-size: var(--marker-icon-font-size);
+	width: var(--marker-icon-width);
+	height: var(--icon-height, var(--marker-icon-height-fallback));
+	max-inline-size: var(--marker-icon-max-inline-size);
+	color: var(--marker-icon-color-value);
+}
+
+:where(.marker :global(.sv-map-marker-component)) {
+	width: var(--marker-component-width);
+	height: var(--icon-height, var(--marker-component-height-fallback));
+	max-inline-size: var(--marker-component-max-inline-size);
+}
+
+:where(.marker
+		:global(.sv-map-marker-component .default .active-hover)),
+:where(.marker :global(.sv-map-marker-component .default .focus)) {
+	opacity: var(--marker-component-default-active-hover-opacity);
+}
+
+:where(.marker.active
+		:global(.sv-map-marker-component .default .active-hover)),
+:where(.marker
+		.btn:active
+		:global(.sv-map-marker-component .default .active-hover)),
+:where(.marker
+		.btn:hover
+		:global(.sv-map-marker-component .default .active-hover)) {
+	opacity: var(
+		--marker-active-component-default-active-hover-opacity
+	);
+}
+
+:where(.marker .btn:has(:global(.default))):focus-visible {
+	outline: var(--marker-btn-focus-outline);
+}
+
+:where(.marker .btn):focus-visible
+	:global(.sv-map-marker-component .default .focus) {
+	opacity: var(--marker-btn-focus-visible-default-focus-opacity);
+}
+
+:where(.info) {
+	position: var(--marker-info-position);
+	top: var(--marker-info-top);
+	left: var(--marker-info-left);
+	translate: var(--marker-info-translate);
+	z-index: var(--marker-info-z-index);
+	display: var(--marker-info-display);
+	align-items: var(--marker-info-align-items);
+	justify-content: var(--marker-info-justify-content);
+	width: var(--marker-info-width);
+	height: var(--marker-info-height);
+	padding: var(--marker-info-padding);
+	pointer-events: var(--marker-info-pointer-events);
+}
+
+:where(.info :global(.map-pin-slide)) {
+	pointer-events: var(--marker-info-map-pin-slide-pointer-events);
+}
+
+:where(.marker:has(:global(.rate-pin))) {
+	--icon-size: var(--marker-rate-pin-icon-size);
+	--icon-height: var(--marker-rate-pin-icon-height);
+}
+
+:where(.marker:has(:global(.rate-pin)) button) {
+	padding: var(--marker-rate-pin-btn-padding);
+}
+
+:where(.marker.active:has(:global(.rate-pin))) {
+	--rate-pin-border-color-override: var(
+		--marker-active-rate-pin-border-color
+	);
+	--rate-pin-background-color-override: var(
+		--marker-active-rate-pin-background-color
+	);
+	--rate-pin-text-color-override: var(
+		--marker-active-rate-pin-text-color
+	);
+}
+
+:where(.marker:has(:global(.rate-pin)) button):focus-visible
+	:global(.rate-pin) {
+	--rate-pin-border-color-override: var(
+		--marker-rate-pin-btn-focus-visible-border-color
+	);
+}
+
+:where(.marker:has(:global(.rate-pin)) button):focus-visible {
+	outline: var(--marker-rate-pin-btn-focus-visible-outline);
+}
+
+@media (min-width: 37.5em) {
+	:where(.info) {
+		position: var(--marker-info-position-medium);
+		inset: var(--marker-info-inset-medium);
+		translate: var(--marker-info-translate-medium);
+		display: var(--marker-info-display-medium);
+		width: var(--marker-info-width-medium);
+		max-width: var(--marker-info-max-width-medium);
+		height: var(--marker-info-height-medium);
+		padding: var(--marker-info-padding-medium);
+	}
+}

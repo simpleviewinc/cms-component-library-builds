@@ -1,0 +1,188 @@
+:where(.dynamic-date-marquee) {
+	/* Container */
+	--dynamic-date-marquee-container-type: var(
+		--dynamic-date-marquee-container-type-override,
+		inline-size
+	);
+	--dynamic-date-marquee-position: var(
+		--dynamic-date-marquee-position-override,
+		relative
+	);
+	--dynamic-date-marquee-margin: var(
+		--dynamic-date-marquee-margin-override,
+		0 auto
+	);
+
+	/* Width variants */
+	--dynamic-date-marquee-fullwidth-max-width: var(
+		--dynamic-date-marquee-fullwidth-max-width-override,
+		100%
+	);
+	--dynamic-date-marquee-contained-padding-inline: var(
+		--dynamic-date-marquee-contained-padding-inline-override,
+		var(--page-margin)
+	);
+	--dynamic-date-marquee-contained-max-width: var(
+		--dynamic-date-marquee-contained-max-width-override,
+		var(--width-content-with-margin)
+	);
+
+	/* Header */
+	--dynamic-date-marquee-header-margin-bottom: var(
+		--dynamic-date-marquee-header-margin-bottom-override,
+		12px
+	);
+
+	/* Content wrapper */
+	--dynamic-date-marquee-content-display: var(
+		--dynamic-date-marquee-content-display-override,
+		grid
+	);
+	--dynamic-date-marquee-content-gap: var(
+		--dynamic-date-marquee-content-gap-override,
+		20px
+	);
+
+	/* Child overrides - Cover */
+	--cover-min-height-override: var(
+		--date-marquee-cover-min-height-override,
+		300px
+	);
+
+	/* Secondary wrapper */
+	--dynamic-date-marquee-secondary-display: var(
+		--dynamic-date-marquee-secondary-display-override,
+		flex
+	);
+	--dynamic-date-marquee-secondary-direction: var(
+		--dynamic-date-marquee-secondary-direction-override,
+		column
+	);
+	--dynamic-date-marquee-secondary-gap: var(
+		--dynamic-date-marquee-secondary-gap-override,
+		20px
+	);
+
+	container-type: var(--dynamic-date-marquee-container-type);
+	position: var(--dynamic-date-marquee-position);
+	margin: var(--dynamic-date-marquee-margin);
+}
+
+:where(.dynamic-date-marquee.fullwidth) {
+	max-width: var(--dynamic-date-marquee-fullwidth-max-width);
+}
+
+:where(.dynamic-date-marquee.contained-width) {
+	padding-inline: var(
+		--dynamic-date-marquee-contained-padding-inline
+	);
+	max-width: var(--dynamic-date-marquee-contained-max-width);
+}
+
+:where(.dynamic-date-marquee .header) {
+	margin-bottom: var(--dynamic-date-marquee-header-margin-bottom);
+}
+
+:where(.dynamic-date-marquee .content-wrapper) {
+	display: var(--dynamic-date-marquee-content-display);
+	gap: var(--dynamic-date-marquee-content-gap);
+}
+
+:where(.dynamic-date-marquee .content-wrapper :global(.cover)) {
+	/* Variables cascade from root */
+}
+
+:where(.dynamic-date-marquee
+		.content-wrapper
+		.slide-primary
+		:global(.img-cont)) {
+	height: 100%;
+}
+
+:where(.dynamic-date-marquee
+		.content-wrapper
+		.slide-secondary-wrapper) {
+	display: var(--dynamic-date-marquee-secondary-display);
+	flex-direction: var(--dynamic-date-marquee-secondary-direction);
+	gap: var(--dynamic-date-marquee-secondary-gap);
+}
+
+@container (min-width: 37.5em) {
+	:where(.dynamic-date-marquee) {
+		--dynamic-date-marquee-header-margin-bottom: var(
+			--dynamic-date-marquee-header-margin-bottom-override,
+			16px
+		);
+		--dynamic-date-marquee-content-gap: var(
+			--dynamic-date-marquee-content-gap-override,
+			28px
+		);
+		--cover-min-height-override: var(
+			--date-marquee-cover-min-height-override,
+			470px
+		);
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.dynamic-date-marquee) {
+		--dynamic-date-marquee-content-grid-columns: var(
+			--dynamic-date-marquee-content-grid-columns-override,
+			8fr 5fr
+		);
+		--dynamic-date-marquee-content-min-height: var(
+			--dynamic-date-marquee-content-min-height-override,
+			500px
+		);
+		--dynamic-date-marquee-content-height: var(
+			--dynamic-date-marquee-content-height-override,
+			100%
+		);
+		--cover-min-height-override: var(
+			--date-marquee-cover-min-height-override,
+			500px
+		);
+		--dynamic-date-marquee-secondary-grid-column-start: var(
+			--dynamic-date-marquee-secondary-grid-column-start-override,
+			2
+		);
+		--dynamic-date-marquee-secondary-justify-content: var(
+			--dynamic-date-marquee-secondary-justify-content-override,
+			space-between
+		);
+		--dynamic-date-marquee-secondary-align-self: var(
+			--dynamic-date-marquee-secondary-align-self-override,
+			stretch
+		);
+		--dynamic-date-marquee-secondary-max-width: var(
+			--dynamic-date-marquee-secondary-max-width-override,
+			560px
+		);
+		--dynamic-date-marquee-secondary-padding: var(
+			--dynamic-date-marquee-secondary-padding-override,
+			20px 0
+		);
+	}
+
+	:where(.dynamic-date-marquee .content-wrapper) {
+		grid-template-columns: var(
+			--dynamic-date-marquee-content-grid-columns
+		);
+		min-height: var(--dynamic-date-marquee-content-min-height);
+		height: var(--dynamic-date-marquee-content-height);
+	}
+
+	:where(.dynamic-date-marquee
+			.content-wrapper
+			.slide-secondary-wrapper) {
+		grid-column-start: var(
+			--dynamic-date-marquee-secondary-grid-column-start
+		);
+		justify-content: var(
+			--dynamic-date-marquee-secondary-justify-content
+		);
+		align-self: var(--dynamic-date-marquee-secondary-align-self);
+		max-width: var(--dynamic-date-marquee-secondary-max-width);
+		padding: var(--dynamic-date-marquee-secondary-padding);
+	}
+}

@@ -1,0 +1,39 @@
+:where(.leo-detail-tour) {
+	--content-padding-block-override: 24px;
+	--content-gap-override: 40px;
+	--sidebar-gap: var(
+		--leo-detail-sidebar-gap-override,
+		var(--sidebar-gap-override, var(--space-8))
+	);
+	--contact-display: var(
+		--leo-detail-sidebar-detail-text-display-override,
+		var(--contact-display-override, flex)
+	);
+	--contact-flex-direction: var(
+		--leo-detail-sidebar-detail-text-flex-direction-override,
+		var(--contact-flex-direction-override, column)
+	);
+	--contact-gap: var(
+		--leo-detail-sidebar-detail-text-gap-override,
+		var(--contact-gap-override, var(--space-4))
+	);
+}
+
+:where(.leo-detail-tour .sidebar-wrapper) {
+	display: flex;
+	flex-direction: column;
+	gap: var(--sidebar-gap);
+}
+
+:where(.leo-detail-tour .contact-wrapper) {
+	display: var(--contact-display);
+	flex-direction: var(--contact-flex-direction);
+	gap: var(--contact-gap);
+}
+
+@media (min-width: 37.5em) {
+	:where(.leo-detail-tour) {
+		--content-padding-block-override: 40px;
+		--content-gap-override: 24px;
+	}
+}

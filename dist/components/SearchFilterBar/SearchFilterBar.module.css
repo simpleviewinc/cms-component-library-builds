@@ -1,0 +1,323 @@
+:where(.search-filter-bar) {
+	/* Define all overridable variables at root for easy access */
+	--search-filter-bar-display: var(
+		--search-filter-bar-display-override,
+		flex
+	);
+	--search-filter-bar-flex-direction: var(
+		--search-filter-bar-flex-direction-override,
+		column
+	);
+	--search-filter-bar-gap: var(
+		--search-filter-bar-gap-override,
+		0.75rem
+	);
+	--search-filter-bar-justify-content: var(
+		--search-filter-bar-justify-content-override,
+		center
+	);
+	--search-filter-bar-margin-inline: var(
+		--search-filter-bar-margin-inline-override,
+		auto
+	);
+	--search-filter-bar-padding-inline-internal: var(
+		--search-filter-bar-padding-inline-override,
+		var(--page-margin)
+	);
+	--search-filter-bar-max-width-internal: var(
+		--search-filter-bar-max-width-override,
+		var(--width-text-with-margin)
+	);
+	--search-filter-bar-mobile-filters-display: var(
+		--search-filter-bar-mobile-filters-display-override,
+		flex
+	);
+	--search-filter-bar-mobile-filters-gap: var(
+		--search-filter-bar-mobile-filters-gap-override,
+		1rem
+	);
+	--search-filter-bar-mobile-filters-align-items: var(
+		--search-filter-bar-mobile-filters-align-items-override,
+		center
+	);
+	--search-filter-bar-mobile-filters-justify-content: var(
+		--search-filter-bar-mobile-filters-justify-content-override,
+		space-between
+	);
+	--search-filter-bar-desktop-filters-display: var(
+		--search-filter-bar-desktop-filters-display-override,
+		none
+	);
+	--search-filter-bar-filter-button-wrapper-position: var(
+		--search-filter-bar-filter-button-wrapper-position-override,
+		relative
+	);
+	--search-filter-bar-filter-button-wrapper-flex-shrink: var(
+		--search-filter-bar-filter-button-wrapper-flex-shrink-override,
+		0
+	);
+	--search-filter-bar-filter-button-block-padding: var(
+		--search-filter-bar-filter-button-block-padding-override,
+		11px
+	);
+	--search-filter-bar-active-controls-bg-color: var(
+		--search-filter-bar-active-controls-bg-color-override,
+		var(--brand-50)
+	);
+	--search-filter-bar-active-controls-bg-color-hover: var(
+		--search-filter-bar-active-controls-bg-color-hover-override,
+		var(--gray-400)
+	);
+	--search-filter-bar-active-controls-text-color: var(
+		--search-filter-bar-active-controls-text-color-override,
+		var(--brand-700)
+	);
+	--search-filter-bar-active-controls-border: var(
+		--search-filter-bar-active-controls-border-override,
+		1px solid var(--brand-400)
+	);
+	--search-filter-bar-badge-position: var(
+		--search-filter-bar-badge-position-override,
+		absolute
+	);
+	--search-filter-bar-badge-top: var(
+		--search-filter-bar-badge-top-override,
+		-6px
+	);
+	--search-filter-bar-badge-right: var(
+		--search-filter-bar-badge-right-override,
+		-6px
+	);
+	--search-filter-bar-badge-height: var(
+		--search-filter-bar-badge-height-override,
+		24px
+	);
+	--search-filter-bar-badge-width: var(
+		--search-filter-bar-badge-width-override,
+		24px
+	);
+	--search-filter-bar-badge-border-radius: var(
+		--search-filter-bar-badge-border-radius-override,
+		var(--radius-full)
+	);
+	--search-filter-bar-badge-bg: var(
+		--search-filter-bar-badge-bg-override,
+		var(--brand-700)
+	);
+	--search-filter-bar-badge-color: var(
+		--search-filter-bar-badge-color-override,
+		var(--base-white)
+	);
+	--search-filter-bar-badge-font-weight: var(
+		--search-filter-bar-badge-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--search-filter-bar-badge-font-size: var(
+		--search-filter-bar-badge-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--search-filter-bar-badge-line-height: var(
+		--search-filter-bar-badge-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--search-filter-bar-badge-letter-spacing: var(
+		--search-filter-bar-badge-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--search-filter-bar-badge-display: var(
+		--search-filter-bar-badge-display-override,
+		flex
+	);
+	--search-filter-bar-badge-justify-content: var(
+		--search-filter-bar-badge-justify-content-override,
+		center
+	);
+	--search-filter-bar-badge-align-items: var(
+		--search-filter-bar-badge-align-items-override,
+		center
+	);
+	--search-filter-bar-badge-border: var(
+		--search-filter-bar-badge-border-override,
+		2px solid var(--base-white)
+	);
+	--search-filter-bar-badge-pointer-events: var(
+		--search-filter-bar-badge-pointer-events-override,
+		none
+	);
+	--search-filter-bar-overlay-display: var(
+		--search-filter-bar-overlay-display-override,
+		flex
+	);
+	--search-filter-bar-overlay-flex-direction: var(
+		--search-filter-bar-overlay-flex-direction-override,
+		column
+	);
+	--search-filter-bar-overlay-gap: var(
+		--search-filter-bar-overlay-gap-override,
+		1rem
+	);
+	--search-filter-bar-overlay-height: var(
+		--search-filter-bar-overlay-height-override,
+		100%
+	);
+	--search-filter-bar-overlay-radio-group-gap: var(
+		--search-filter-bar-overlay-radio-group-gap-override,
+		0.75rem
+	);
+	--search-filter-bar-overlay-apply-btn-margin-block-start: var(
+		--search-filter-bar-overlay-apply-btn-margin-block-start-override,
+		auto
+	);
+	--search-filter-bar-overlay-apply-btn-margin-block-end: var(
+		--search-filter-bar-overlay-apply-btn-margin-block-end-override,
+		0
+	);
+	--search-filter-bar-overlay-apply-btn-justify-content: var(
+		--search-filter-bar-overlay-apply-btn-justify-content-override,
+		center
+	);
+	--search-filter-bar-container-gap: var(
+		--search-filter-bar-container-gap-override,
+		1.25rem
+	);
+	--search-filter-bar-container-mobile-filters-display: var(
+		--search-filter-bar-container-mobile-filters-display-override,
+		none
+	);
+	--search-filter-bar-container-overlay-display: var(
+		--search-filter-bar-container-overlay-display-override,
+		none
+	);
+	--search-filter-bar-container-desktop-filters-display: var(
+		--search-filter-bar-container-desktop-filters-display-override,
+		flex
+	);
+	--search-filter-bar-container-desktop-filters-justify-content: var(
+		--search-filter-bar-container-desktop-filters-justify-content-override,
+		center
+	);
+	--search-filter-bar-container-desktop-filters-flex-direction: var(
+		--search-filter-bar-container-desktop-filters-flex-direction-override,
+		column
+	);
+	--search-filter-bar-container-desktop-filters-gap: var(
+		--search-filter-bar-container-desktop-filters-gap-override,
+		1.25rem
+	);
+
+	display: var(--search-filter-bar-display);
+	flex-direction: var(--search-filter-bar-flex-direction);
+	gap: var(--search-filter-bar-gap);
+	justify-content: var(--search-filter-bar-justify-content);
+	margin-inline: var(--search-filter-bar-margin-inline);
+	padding-inline: var(--search-filter-bar-padding-inline-internal);
+	max-width: var(--search-filter-bar-max-width-internal);
+}
+
+:where(.search-filter-bar .mobile-filters) {
+	display: var(--search-filter-bar-mobile-filters-display);
+	gap: var(--search-filter-bar-mobile-filters-gap);
+	align-items: var(--search-filter-bar-mobile-filters-align-items);
+	justify-content: var(
+		--search-filter-bar-mobile-filters-justify-content
+	);
+}
+
+:where(.search-filter-bar .desktop-filters) {
+	display: var(--search-filter-bar-desktop-filters-display);
+}
+
+:where(.search-filter-bar .filter-button-wrapper) {
+	position: var(--search-filter-bar-filter-button-wrapper-position);
+	flex-shrink: var(
+		--search-filter-bar-filter-button-wrapper-flex-shrink
+	);
+}
+
+:where(.search-filter-bar
+		.filter-button-wrapper
+		:global(.btn.btn-secondary-gray).filter-button) {
+	--button-block-padding-override: var(
+		--search-filter-bar-filter-button-block-padding
+	);
+}
+
+:where(.search-filter-bar.active-controls
+		.filter-button-wrapper
+		:global(.btn.btn-secondary-gray).filter-button) {
+	--bg-color: var(--search-filter-bar-active-controls-bg-color);
+	--bg-color-hover: var(
+		--search-filter-bar-active-controls-bg-color-hover
+	);
+	--text-color: var(--search-filter-bar-active-controls-text-color);
+	border: var(--search-filter-bar-active-controls-border);
+}
+
+:where(.search-filter-bar .selected-filters-count-badge) {
+	position: var(--search-filter-bar-badge-position);
+	top: var(--search-filter-bar-badge-top);
+	right: var(--search-filter-bar-badge-right);
+	height: var(--search-filter-bar-badge-height);
+	width: var(--search-filter-bar-badge-width);
+	border-radius: var(--search-filter-bar-badge-border-radius);
+	background-color: var(--search-filter-bar-badge-bg);
+	color: var(--search-filter-bar-badge-color);
+	font-weight: var(--search-filter-bar-badge-font-weight);
+	font-size: var(--search-filter-bar-badge-font-size);
+	line-height: var(--search-filter-bar-badge-line-height);
+	letter-spacing: var(--search-filter-bar-badge-letter-spacing);
+	display: var(--search-filter-bar-badge-display);
+	justify-content: var(--search-filter-bar-badge-justify-content);
+	align-items: var(--search-filter-bar-badge-align-items);
+	border: var(--search-filter-bar-badge-border);
+	pointer-events: var(--search-filter-bar-badge-pointer-events);
+}
+
+:where(.search-filter-bar .filter-overlay) {
+	display: var(--search-filter-bar-overlay-display);
+	flex-direction: var(--search-filter-bar-overlay-flex-direction);
+	gap: var(--search-filter-bar-overlay-gap);
+	height: var(--search-filter-bar-overlay-height);
+}
+
+:where(.search-filter-bar .filter-overlay :global(.radio-group)) {
+	gap: var(--search-filter-bar-overlay-radio-group-gap);
+}
+
+:where(.search-filter-bar .filter-overlay .apply-btn) {
+	margin-block-start: var(
+		--search-filter-bar-overlay-apply-btn-margin-block-start
+	);
+	margin-block-end: var(
+		--search-filter-bar-overlay-apply-btn-margin-block-end
+	);
+	justify-content: var(
+		--search-filter-bar-overlay-apply-btn-justify-content
+	);
+}
+
+@container (min-width: 37.5em) {
+	:where(.search-filter-bar) {
+		gap: var(--search-filter-bar-container-gap);
+	}
+
+	:where(.search-filter-bar .mobile-filters),
+	:where(.search-filter-bar .filter-overlay) {
+		display: var(
+			--search-filter-bar-container-mobile-filters-display
+		);
+	}
+
+	:where(.search-filter-bar .desktop-filters) {
+		display: var(
+			--search-filter-bar-container-desktop-filters-display
+		);
+		justify-content: var(
+			--search-filter-bar-container-desktop-filters-justify-content
+		);
+		flex-direction: var(
+			--search-filter-bar-container-desktop-filters-flex-direction
+		);
+		gap: var(--search-filter-bar-container-desktop-filters-gap);
+	}
+}

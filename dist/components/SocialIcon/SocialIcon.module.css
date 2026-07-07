@@ -1,0 +1,59 @@
+:where(.social-icon) {
+	/* Define all overridable variables at root for easy access */
+	--social-icon-display: var(
+		--social-icon-display-override,
+		inline-flex
+	);
+	--social-icon-background: var(
+		--social-icon-background-override,
+		var(--base-white)
+	);
+	--social-icon-color: var(
+		--social-icon-color-override,
+		var(--brand-600)
+	);
+	--social-icon-border-radius: var(
+		--social-icon-border-radius-override,
+		0.5rem
+	);
+	--social-icon-justify-content: var(
+		--social-icon-justify-content-override,
+		center
+	);
+	--social-icon-align-items: var(
+		--social-icon-align-items-override,
+		center
+	);
+	--social-icon-flex-shrink: var(
+		--social-icon-flex-shrink-override,
+		0
+	);
+	--social-icon-aspect-ratio: var(
+		--social-icon-aspect-ratio-override,
+		1/1
+	);
+	--social-icon-width-sm: var(--social-icon-width-override, 2rem);
+	--social-icon-width-md: var(--social-icon-width-override, 2.5rem);
+	--social-icon-width-lg: var(--social-icon-width-override, 3.75rem);
+
+	display: var(--social-icon-display);
+	background-color: var(--social-icon-background);
+	color: var(--social-icon-color);
+	border-radius: var(--social-icon-border-radius);
+	justify-content: var(--social-icon-justify-content);
+	align-items: var(--social-icon-align-items);
+	flex-shrink: var(--social-icon-flex-shrink);
+	aspect-ratio: var(--social-icon-aspect-ratio);
+}
+
+:where(.social-icon.sm) {
+	width: var(--social-icon-width-sm);
+}
+
+:where(.social-icon.md) {
+	width: var(--social-icon-width-md);
+}
+
+:where(.social-icon.lg) {
+	width: var(--social-icon-width-lg);
+}

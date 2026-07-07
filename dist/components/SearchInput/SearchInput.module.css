@@ -1,0 +1,376 @@
+:where(.search-input) {
+	/* Define all overridable variables at root for easy access */
+	--search-input-display: var(--search-input-display-override, flex);
+	--search-input-flex-direction: var(
+		--search-input-flex-direction-override,
+		column
+	);
+	--search-input-gap: var(--search-input-gap-override, 6px);
+	--search-input-icon-wrapper-position: var(
+		--search-input-icon-wrapper-position-override,
+		relative
+	);
+	--search-input-icon-position: var(
+		--search-input-icon-position-override,
+		absolute
+	);
+	--search-input-icon-top: var(--search-input-icon-top-override, 50%);
+	--search-input-icon-left: var(
+		--search-input-icon-left-override,
+		13.334px
+	);
+	--search-input-icon-transform: var(
+		--search-input-icon-transform-override,
+		translateY(-50%)
+	);
+	--search-input-icon-color: var(
+		--search-input-icon-color-override,
+		var(--gray-500)
+	);
+	--search-input-icon-pointer-events: var(
+		--search-input-icon-pointer-events-override,
+		none
+	);
+	--search-input-label-font-family: var(
+		--search-input-label-font-family-override,
+		var(--font-brand-body)
+	);
+	--search-input-label-color: var(
+		--search-input-label-color-override,
+		var(--gray-700)
+	);
+	--search-input-label-font-size: var(
+		--search-input-label-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--search-input-label-font-weight: var(
+		--search-input-label-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--search-input-label-line-height: var(
+		--search-input-label-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--search-input-width: var(--search-input-width-override, 100%);
+	--search-input-bg: var(
+		--search-input-bg-override,
+		var(--base-white)
+	);
+	--search-input-border: var(
+		--search-input-border-override,
+		1px solid var(--gray-300)
+	);
+	--search-input-border-radius: var(
+		--search-input-border-radius-override,
+		var(--radius-md)
+	);
+	--search-input-padding: var(
+		--search-input-padding-override,
+		0.625rem 2.875rem 0.625rem 2.625rem
+	);
+	--search-input-color: var(
+		--search-input-color-override,
+		var(--gray-900)
+	);
+	--search-input-font-family: var(
+		--search-input-font-family-override,
+		var(--font-brand-body)
+	);
+	--search-input-font-weight: var(
+		--search-input-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--search-input-font-size: var(
+		--search-input-font-size-override,
+		var(--font-size-text-md)
+	);
+	--search-input-line-height: var(
+		--search-input-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--search-input-placeholder-color: var(
+		--search-input-placeholder-color-override,
+		var(--gray-400)
+	);
+	--search-input-placeholder-opacity: var(
+		--search-input-placeholder-opacity-override,
+		1
+	);
+	--search-input-placeholder-font-family: var(
+		--search-input-placeholder-font-family-override,
+		var(--font-brand-body)
+	);
+	--search-input-placeholder-font-weight: var(
+		--search-input-placeholder-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--search-input-placeholder-font-size: var(
+		--search-input-placeholder-font-size-override,
+		var(--font-size-text-md)
+	);
+	--search-input-placeholder-line-height: var(
+		--search-input-placeholder-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--search-input-cancel-button-position: var(
+		--search-input-cancel-button-position-override,
+		absolute
+	);
+	--search-input-cancel-button-inset: var(
+		--search-input-cancel-button-inset-override,
+		50% 14px auto auto
+	);
+	--search-input-cancel-button-translate: var(
+		--search-input-cancel-button-translate-override,
+		0 -50%
+	);
+	--search-input-cancel-button-display: var(
+		--search-input-cancel-button-display-override,
+		flex
+	);
+	--search-input-cancel-button-align-items: var(
+		--search-input-cancel-button-align-items-override,
+		center
+	);
+	--search-input-cancel-button-justify-content: var(
+		--search-input-cancel-button-justify-content-override,
+		center
+	);
+	--search-input-cancel-button-width: var(
+		--search-input-cancel-button-width-override,
+		var(--space-6)
+	);
+	--search-input-cancel-button-aspect-ratio: var(
+		--search-input-cancel-button-aspect-ratio-override,
+		1
+	);
+	--search-input-cancel-button-padding: var(
+		--search-input-cancel-button-padding-override,
+		0
+	);
+	--search-input-cancel-button-margin: var(
+		--search-input-cancel-button-margin-override,
+		0
+	);
+	--search-input-cancel-button-color: var(
+		--search-input-cancel-button-color-override,
+		var(--gray-500)
+	);
+	--search-input-cancel-button-bg: var(
+		--search-input-cancel-button-bg-override,
+		none
+	);
+	--search-input-cancel-button-border: var(
+		--search-input-cancel-button-border-override,
+		none
+	);
+	--search-input-cancel-button-opacity: var(
+		--search-input-cancel-button-opacity-override,
+		0
+	);
+	--search-input-cancel-button-visibility: var(
+		--search-input-cancel-button-visibility-override,
+		hidden
+	);
+	--search-input-cancel-button-pointer-events: var(
+		--search-input-cancel-button-pointer-events-override,
+		none
+	);
+	--search-input-cancel-button-transition: var(
+		--search-input-cancel-button-transition-override,
+		opacity 0.2s ease,
+		visibility 0.2s ease
+	);
+	--search-input-cancel-button-active-opacity: var(
+		--search-input-cancel-button-active-opacity-override,
+		1
+	);
+	--search-input-cancel-button-active-visibility: var(
+		--search-input-cancel-button-active-visibility-override,
+		visible
+	);
+	--search-input-cancel-button-active-pointer-events: var(
+		--search-input-cancel-button-active-pointer-events-override,
+		all
+	);
+	--search-input-disabled-bg: var(
+		--search-input-disabled-bg-override,
+		var(--gray-50)
+	);
+	--search-input-disabled-color: var(
+		--search-input-disabled-color-override,
+		var(--gray-500)
+	);
+	--search-input-disabled-cursor: var(
+		--search-input-disabled-cursor-override,
+		not-allowed
+	);
+	--search-input-hint-margin-top: var(
+		--search-input-hint-margin-top-override,
+		var(--space-05)
+	);
+	--search-input-hint-color: var(
+		--search-input-hint-color-override,
+		var(--gray-600)
+	);
+	--search-input-hint-font-family: var(
+		--search-input-hint-font-family-override,
+		var(--font-brand-body)
+	);
+	--search-input-hint-font-size: var(
+		--search-input-hint-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--search-input-hint-font-weight: var(
+		--search-input-hint-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--search-input-hint-line-height: var(
+		--search-input-hint-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--search-button-disabled-cursor: var(
+		--search-button-disabled-cursor-override,
+		not-allowed
+	);
+
+	display: var(--search-input-display);
+	flex-direction: var(--search-input-flex-direction);
+	gap: var(--search-input-gap);
+}
+
+:where(.search-input.with-search-submit-button) {
+	--search-input-padding: var(
+		--search-input-padding-override,
+		0.625rem
+	);
+	--search-input-border-radius: var(
+		--search-input-border-radius-override,
+		var(--radius-md) 0 0 var(--radius-md)
+	);
+	--search-submit-button-border-radius: var(
+		--search-submit-button-border-radius-override,
+		0 var(--radius-md) var(--radius-md) 0
+	);
+	--search-submit-button-padding: var(
+		--search-submit-button-padding-override,
+		0.5rem
+	);
+	--search-submit-button-min-width: var(
+		--search-submit-button-min-width-override,
+		42px
+	);
+	--search-submit-button-bg: var(
+		--search-submit-button-bg-override,
+		var(--brand-500)
+	);
+	--search-submit-button-color: var(
+		--search-submit-button-color-override,
+		var(--base-white)
+	);
+}
+
+:where(.search-input .input-wrapper) {
+	display: flex;
+}
+
+:where(.search-input .icon-wrapper) {
+	position: var(--search-input-icon-wrapper-position);
+	flex-grow: 1;
+}
+
+:where(.search-input .icon) {
+	position: var(--search-input-icon-position);
+	top: var(--search-input-icon-top);
+	left: var(--search-input-icon-left);
+	transform: var(--search-input-icon-transform);
+	color: var(--search-input-icon-color);
+	pointer-events: var(--search-input-icon-pointer-events);
+}
+
+:where(.search-input label) {
+	font-family: var(--search-input-label-font-family);
+	color: var(--search-input-label-color);
+	font-size: var(--search-input-label-font-size);
+	font-weight: var(--search-input-label-font-weight);
+	line-height: var(--search-input-label-line-height);
+}
+
+:where(.search-input input) {
+	width: var(--search-input-width);
+	background-color: var(--search-input-bg);
+	border: var(--search-input-border);
+	border-radius: var(--search-input-border-radius);
+	padding: var(--search-input-padding);
+	color: var(--search-input-color);
+	font-family: var(--search-input-font-family);
+	font-weight: var(--search-input-font-weight);
+	font-size: var(--search-input-font-size);
+	line-height: var(--search-input-line-height);
+	cursor: text;
+}
+
+:where(.search-input.with-search-submit-button .search-submit-button) {
+	padding: var(--search-submit-button-padding);
+	min-width: var(--search-submit-button-min-width);
+	background-color: var(--search-submit-button-bg);
+	color: var(--search-submit-button-color);
+	border-radius: var(--search-submit-button-border-radius);
+}
+
+:where(.search-input.with-search-submit-button
+		.search-submit-button:disabled) {
+	cursor: var(--search-button-disabled-cursor);
+}
+
+:where(.search-input input)::placeholder {
+	color: var(--search-input-placeholder-color);
+	opacity: var(--search-input-placeholder-opacity);
+	font-family: var(--search-input-placeholder-font-family);
+	font-weight: var(--search-input-placeholder-font-weight);
+	font-size: var(--search-input-placeholder-font-size);
+	line-height: var(--search-input-placeholder-line-height);
+}
+
+:where(.search-input .cancel-button) {
+	position: var(--search-input-cancel-button-position);
+	inset: var(--search-input-cancel-button-inset);
+	translate: var(--search-input-cancel-button-translate);
+	display: var(--search-input-cancel-button-display);
+	align-items: var(--search-input-cancel-button-align-items);
+	justify-content: var(--search-input-cancel-button-justify-content);
+	width: var(--search-input-cancel-button-width);
+	aspect-ratio: var(--search-input-cancel-button-aspect-ratio);
+	padding: var(--search-input-cancel-button-padding);
+	margin: var(--search-input-cancel-button-margin);
+	color: var(--search-input-cancel-button-color);
+	background: var(--search-input-cancel-button-bg);
+	border: var(--search-input-cancel-button-border);
+	opacity: var(--search-input-cancel-button-opacity);
+	visibility: var(--search-input-cancel-button-visibility);
+	pointer-events: var(--search-input-cancel-button-pointer-events);
+	transition: var(--search-input-cancel-button-transition);
+}
+
+:where(.search-input .cancel-button.active) {
+	opacity: var(--search-input-cancel-button-active-opacity);
+	visibility: var(--search-input-cancel-button-active-visibility);
+	pointer-events: var(
+		--search-input-cancel-button-active-pointer-events
+	);
+}
+
+:where(.search-input input:disabled) {
+	background-color: var(--search-input-disabled-bg);
+	color: var(--search-input-disabled-color);
+	cursor: var(--search-input-disabled-cursor);
+}
+
+:where(.search-input .hint) {
+	margin-top: var(--search-input-hint-margin-top);
+	color: var(--search-input-hint-color);
+	font-family: var(--search-input-hint-font-family);
+	font-size: var(--search-input-hint-font-size);
+	font-weight: var(--search-input-hint-font-weight);
+	line-height: var(--search-input-hint-line-height);
+}

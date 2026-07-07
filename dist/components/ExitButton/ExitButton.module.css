@@ -1,0 +1,66 @@
+:where(.exit-button) {
+	/* Container */
+	--exit-button-border-radius: var(
+		--exit-button-border-radius-override,
+		100%
+	);
+	--exit-button-background-color: var(
+		--exit-button-background-color-override,
+		rgba(255, 255, 255, 0.15)
+	);
+	--exit-button-backdrop-filter: var(
+		--exit-button-backdrop-filter-override,
+		var(--backdrop-blur-md)
+	);
+	--exit-button-border: var(--exit-button-border-override, none);
+
+	/* Icon */
+	--exit-button-icon-color: var(
+		--exit-button-icon-color-override,
+		var(--base-white)
+	);
+
+	/* Disabled state */
+	--exit-button-background-color-disabled: var(
+		--exit-button-background-color-disabled-override,
+		rgba(255, 255, 255, 0.07)
+	);
+	--exit-button-cursor-disabled: var(
+		--exit-button-cursor-disabled-override,
+		not-allowed
+	);
+	--exit-button-icon-opacity-disabled: var(
+		--exit-button-icon-opacity-disabled-override,
+		0.4
+	);
+
+	/* Hover state */
+	--exit-button-background-color-hover: var(
+		--exit-button-background-color-hover-override,
+		rgba(255, 255, 255, 0.25)
+	);
+
+	border-radius: var(--exit-button-border-radius);
+	background-color: var(--exit-button-background-color);
+	backdrop-filter: var(--exit-button-backdrop-filter);
+	border: var(--exit-button-border);
+}
+
+:where(.exit-button :global(.icon)) {
+	color: var(--exit-button-icon-color);
+}
+
+:where(.exit-button:disabled) {
+	background-color: var(--exit-button-background-color-disabled);
+	cursor: var(--exit-button-cursor-disabled);
+}
+
+:where(.exit-button:disabled :global(.icon)) {
+	opacity: var(--exit-button-icon-opacity-disabled);
+}
+
+@media (hover: hover) {
+	:where(.exit-button:not(:disabled)):hover {
+		background-color: var(--exit-button-background-color-hover);
+	}
+}

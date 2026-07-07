@@ -1,0 +1,378 @@
+/* base - sm/unselected */
+
+:where(.date-button) {
+	/* Colors - Unselected */
+	--date-button-unselected-fg-color: var(
+		--date-button-unselected-fg-color-override,
+		var(--gray-700)
+	);
+	--date-button-unselected-bg-color: var(
+		--date-button-unselected-bg-color-override,
+		transparent
+	);
+	--date-button-unselected-bg-color-hover: var(
+		--date-button-unselected-bg-color-hover-override,
+		var(--brand-200)
+	);
+
+	/* Colors - Selected */
+	--date-button-selected-fg-color: var(
+		--date-button-selected-fg-color-override,
+		var(--brand-800)
+	);
+	--date-button-selected-bg-color: var(
+		--date-button-selected-bg-color-override,
+		var(--brand-100)
+	);
+	--date-button-selected-bg-color-hover: var(
+		--date-button-selected-bg-color-hover-override,
+		var(--brand-200)
+	);
+	--date-button-selected-bg-color-disabled: var(
+		--date-button-selected-bg-color-disabled-override,
+		var(--brand-100)
+	);
+	--date-button-selected-font-weight: var(
+		--date-button-selected-font-weight-override,
+		var(--font-weight-medium)
+	);
+
+	/* Colors - Active */
+	--date-button-active-fg-color: var(
+		--date-button-active-fg-color-override,
+		var(--base-white)
+	);
+	--date-button-active-bg-color: var(
+		--date-button-active-bg-color-override,
+		var(--brand-600)
+	);
+	--date-button-active-bg-color-hover: var(
+		--date-button-active-bg-color-hover-override,
+		var(--brand-700)
+	);
+	--date-button-active-bg-color-disabled: var(
+		--date-button-active-bg-color-disabled-override,
+		var(--brand-200)
+	);
+	--date-button-active-font-weight: var(
+		--date-button-active-font-weight-override,
+		var(--font-weight-medium)
+	);
+
+	/* Colors - Disabled */
+	--date-button-disabled-fg-color: var(
+		--date-button-disabled-fg-color-override,
+		var(--gray-400)
+	);
+	--date-button-disabled-bg-color: var(
+		--date-button-disabled-bg-color-override,
+		transparent
+	);
+
+	/* Layout */
+	--date-button-position: var(
+		--date-button-position-override,
+		relative
+	);
+	--date-button-width: var(--date-button-width-override, 40px);
+	--date-button-height: var(--date-button-height-override, 40px);
+	--date-button-max-width: var(
+		--date-button-max-width-override,
+		100%
+	);
+	--date-button-display: var(
+		--date-button-display-override,
+		inline-flex
+	);
+	--date-button-justify-content: var(
+		--date-button-justify-content-override,
+		center
+	);
+	--date-button-align-items: var(
+		--date-button-align-items-override,
+		center
+	);
+	--date-button-border: var(--date-button-border-override, none);
+	--date-button-border-radius: var(
+		--date-button-border-radius-override,
+		var(--radius-full)
+	);
+
+	/* Typography */
+	--date-button-font-size: var(
+		--date-button-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--date-button-letter-spacing: var(
+		--date-button-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--date-button-font-weight: var(
+		--date-button-font-weight-override,
+		var(--font-weight-regular)
+	);
+	--date-button-line-height: var(
+		--date-button-line-height-override,
+		1
+	);
+
+	/* Transition */
+	--date-button-transition-timing: var(
+		--date-button-transition-timing-override,
+		200ms ease 0s
+	);
+
+	/* In-range before pseudo-element */
+	--date-button-before-position: var(
+		--date-button-before-position-override,
+		absolute
+	);
+	--date-button-before-top: var(
+		--date-button-before-top-override,
+		50%
+	);
+	--date-button-before-left: var(
+		--date-button-before-left-override,
+		50%
+	);
+	--date-button-before-content: var(
+		--date-button-before-content-override,
+		''
+	);
+	--date-button-before-z-index: var(
+		--date-button-before-z-index-override,
+		-1
+	);
+	--date-button-before-middle-transform: var(
+		--date-button-before-middle-transform-override,
+		translate(-50%, -50%)
+	);
+	--date-button-before-middle-width: var(
+		--date-button-before-middle-width-override,
+		92px
+	);
+	--date-button-before-middle-height: var(
+		--date-button-before-middle-height-override,
+		40px
+	);
+	--date-button-before-leading-transform: var(
+		--date-button-before-leading-transform-override,
+		translate(0%, -50%)
+	);
+	--date-button-before-leading-width: var(
+		--date-button-before-leading-width-override,
+		46px
+	);
+	--date-button-before-leading-height: var(
+		--date-button-before-leading-height-override,
+		40px
+	);
+	--date-button-before-trailing-transform: var(
+		--date-button-before-trailing-transform-override,
+		translate(-100%, -50%)
+	);
+	--date-button-before-trailing-width: var(
+		--date-button-before-trailing-width-override,
+		46px
+	);
+	--date-button-before-trailing-height: var(
+		--date-button-before-trailing-height-override,
+		40px
+	);
+
+	position: var(--date-button-position);
+	width: var(--date-button-width);
+	height: var(--date-button-height);
+	max-width: var(--date-button-max-width);
+	display: var(--date-button-display);
+	justify-content: var(--date-button-justify-content);
+	align-items: var(--date-button-align-items);
+	border: var(--date-button-border);
+	border-radius: var(--date-button-border-radius);
+	font-size: var(--date-button-font-size);
+	letter-spacing: var(--date-button-letter-spacing);
+	font-weight: var(--date-button-font-weight);
+	line-height: var(--date-button-line-height);
+	color: var(--date-button-unselected-fg-color);
+	background-color: var(--date-button-unselected-bg-color);
+	transition: background-color var(--date-button-transition-timing),
+		color var(--date-button-transition-timing);
+}
+
+@media (hover: hover) {
+	:where(.date-button:hover) {
+		background-color: var(--date-button-unselected-bg-color-hover);
+	}
+}
+
+:where(.date-button:focus-visible) {
+	background-color: var(--date-button-unselected-bg-color-hover);
+}
+
+:where(.date-button[disabled]) {
+	color: var(--date-button-disabled-fg-color);
+	background-color: var(--date-button-disabled-bg-color);
+	cursor: not-allowed;
+}
+
+/* selected */
+
+:where(.date-button.selected) {
+	color: var(--date-button-selected-fg-color);
+	background-color: var(--date-button-selected-bg-color);
+	font-weight: var(--date-button-selected-font-weight);
+}
+
+@media (hover: hover) {
+	:where(.date-button.selected:hover) {
+		background-color: var(--date-button-selected-bg-color-hover);
+	}
+}
+
+:where(.date-button.selected:focus-visible) {
+	background-color: var(--date-button-selected-bg-color-hover);
+}
+
+:where(.date-button.selected[disabled]) {
+	color: var(--date-button-disabled-fg-color);
+	background-color: var(--date-button-selected-bg-color-disabled);
+}
+
+/* in-range */
+
+:where(.date-button.selected.position-middle)::before {
+	position: var(--date-button-before-position);
+	top: var(--date-button-before-top);
+	left: var(--date-button-before-left);
+	transform: var(--date-button-before-middle-transform);
+	content: var(--date-button-before-content);
+	width: var(--date-button-before-middle-width);
+	height: var(--date-button-before-middle-height);
+	background-color: var(--date-button-selected-bg-color);
+	z-index: var(--date-button-before-z-index);
+}
+
+:where(.date-button.selected.position-leading-edge)::before {
+	position: var(--date-button-before-position);
+	top: var(--date-button-before-top);
+	left: var(--date-button-before-left);
+	transform: var(--date-button-before-leading-transform);
+	content: var(--date-button-before-content);
+	width: var(--date-button-before-leading-width);
+	height: var(--date-button-before-leading-height);
+	background-color: var(--date-button-selected-bg-color);
+	z-index: var(--date-button-before-z-index);
+}
+
+:where(.date-button.selected.position-trailing-edge)::before {
+	position: var(--date-button-before-position);
+	top: var(--date-button-before-top);
+	left: var(--date-button-before-left);
+	transform: var(--date-button-before-trailing-transform);
+	content: var(--date-button-before-content);
+	width: var(--date-button-before-trailing-width);
+	height: var(--date-button-before-trailing-height);
+	background-color: var(--date-button-selected-bg-color);
+	z-index: var(--date-button-before-z-index);
+}
+
+/* active */
+
+:where(.date-button.active) {
+	color: var(--date-button-active-fg-color);
+	background-color: var(--date-button-active-bg-color);
+	font-weight: var(--date-button-active-font-weight);
+}
+
+@media (hover: hover) {
+	:where(.date-button.active:hover) {
+		background-color: var(--date-button-active-bg-color-hover);
+	}
+}
+
+:where(.date-button.active:focus-visible) {
+	background-color: var(--date-button-active-bg-color-hover);
+}
+
+:where(.date-button.active[disabled]) {
+	color: var(--date-button-disabled-fg-color);
+	background-color: var(--date-button-active-bg-color-disabled);
+}
+
+/* lg */
+
+:where(.date-button.lg) {
+	--date-button-width: var(--date-button-width-override, 54px);
+	--date-button-height: var(--date-button-height-override, 54px);
+	--date-button-font-size: var(
+		--date-button-font-size-override,
+		var(--font-size-text-md)
+	);
+	--date-button-letter-spacing: var(
+		--date-button-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--date-button-before-middle-width: var(
+		--date-button-before-middle-width-override,
+		124px
+	);
+	--date-button-before-middle-height: var(
+		--date-button-before-middle-height-override,
+		54px
+	);
+	--date-button-before-leading-width: var(
+		--date-button-before-leading-width-override,
+		62px
+	);
+	--date-button-before-leading-height: var(
+		--date-button-before-leading-height-override,
+		54px
+	);
+	--date-button-before-trailing-width: var(
+		--date-button-before-trailing-width-override,
+		62px
+	);
+	--date-button-before-trailing-height: var(
+		--date-button-before-trailing-height-override,
+		54px
+	);
+}
+
+@container (min-width: 31.25em) {
+	:where(.date-button) {
+		--date-button-width: var(--date-button-width-override, 54px);
+		--date-button-height: var(--date-button-height-override, 54px);
+		--date-button-font-size: var(
+			--date-button-font-size-override,
+			var(--font-size-text-md)
+		);
+		--date-button-letter-spacing: var(
+			--date-button-letter-spacing-override,
+			var(--font-letterspacing-text-md)
+		);
+		--date-button-before-middle-width: var(
+			--date-button-before-middle-width-override,
+			124px
+		);
+		--date-button-before-middle-height: var(
+			--date-button-before-middle-height-override,
+			54px
+		);
+		--date-button-before-leading-width: var(
+			--date-button-before-leading-width-override,
+			62px
+		);
+		--date-button-before-leading-height: var(
+			--date-button-before-leading-height-override,
+			54px
+		);
+		--date-button-before-trailing-width: var(
+			--date-button-before-trailing-width-override,
+			62px
+		);
+		--date-button-before-trailing-height: var(
+			--date-button-before-trailing-height-override,
+			54px
+		);
+	}
+}

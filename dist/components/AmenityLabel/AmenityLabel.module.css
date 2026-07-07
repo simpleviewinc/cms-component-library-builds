@@ -1,0 +1,102 @@
+:where(.amenity-label) {
+	/* Layout variables */
+	--amenity-label-color: var(
+		--amenity-label-color-override,
+		var(--gray-600)
+	);
+	--amenity-label-display: var(
+		--amenity-label-display-override,
+		inline-flex
+	);
+	--amenity-label-flex-direction: var(
+		--amenity-label-flex-direction-override,
+		column
+	);
+	--amenity-label-align-items: var(
+		--amenity-label-align-items-override,
+		center
+	);
+	--amenity-label-justify-content: var(
+		--amenity-label-justify-content-override,
+		center
+	);
+	--amenity-label-gap: var(--amenity-label-gap-override, 0);
+
+	/* Title variables */
+	--amenity-label-title-font-size: var(
+		--amenity-label-title-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--amenity-label-title-line-height: var(
+		--amenity-label-title-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--amenity-label-title-letter-spacing: var(
+		--amenity-label-title-letter-spacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--amenity-label-title-font-weight: var(
+		--amenity-label-title-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--amenity-label-title-text-align: var(
+		--amenity-label-title-text-align-override,
+		center
+	);
+
+	/* Icon variables */
+	--amenity-label-icon-color: var(
+		--amenity-label-icon-color-override,
+		var(--gray-600)
+	);
+	--amenity-label-icon-width: var(
+		--amenity-label-icon-width-override,
+		calc(2px + 1.125rem)
+	);
+	--amenity-label-icon-height: var(
+		--amenity-label-icon-height-override,
+		calc(2px + 1.125rem)
+	);
+	--amenity-label-icon-font-size: var(
+		--amenity-label-icon-font-size-override,
+		1.125rem
+	);
+
+	color: var(--amenity-label-color);
+	display: var(--amenity-label-display);
+	flex-direction: var(--amenity-label-flex-direction);
+	align-items: var(--amenity-label-align-items);
+	justify-content: var(--amenity-label-justify-content);
+	gap: var(--amenity-label-gap);
+}
+
+:where(.amenity-label .title) {
+	font-size: var(--amenity-label-title-font-size);
+	line-height: var(--amenity-label-title-line-height);
+	letter-spacing: var(--amenity-label-title-letter-spacing);
+	font-weight: var(--amenity-label-title-font-weight);
+	text-align: var(--amenity-label-title-text-align);
+}
+
+:where(.amenity-label :global(.icon)) {
+	color: var(--amenity-label-icon-color);
+	width: var(--amenity-label-icon-width);
+	height: var(--amenity-label-icon-height);
+}
+
+:where(.amenity-label :global(.icon) svg) {
+	font-size: var(--amenity-label-icon-font-size);
+}
+
+:where(.amenity-label.lg) {
+	--amenity-label-flex-direction: row;
+	--amenity-label-gap: var(--space-2);
+	--amenity-label-title-font-size: var(--font-size-text-xl);
+	--amenity-label-title-line-height: var(--font-lineheight-text-xl);
+	--amenity-label-title-letter-spacing: var(
+		--font-letterspacing-text-xl
+	);
+	--amenity-label-icon-width: calc(2px + 1.375rem);
+	--amenity-label-icon-height: calc(2px + 1.375rem);
+	--amenity-label-icon-font-size: 1.375rem;
+}

@@ -1,0 +1,254 @@
+:where(.tidbit) {
+	/* Define all overridable variables at root for easy access */
+	--tidbit-title-text-color: var(
+		--tidbit-title-text-color-override,
+		var(--gray-950)
+	);
+	--tidbit-meta-text-color: var(
+		--tidbit-meta-text-color-override,
+		var(--gray-600)
+	);
+	--tidbit-position: var(--tidbit-position-override, relative);
+	--tidbit-display: var(--tidbit-display-override, flex);
+	--tidbit-flex-direction: var(
+		--tidbit-flex-direction-override,
+		column
+	);
+	--tidbit-gap: var(--tidbit-gap-override, var(--space-05));
+	--tidbit-inline-size: var(--tidbit-inline-size-override, 100%);
+	--tidbit-title-font-size: var(
+		--tidbit-title-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--tidbit-title-font-size-medium: var(
+		--tidbit-title-font-size-override,
+		var(--font-size-text-xl)
+	);
+	--tidbit-title-line-height: var(
+		--tidbit-title-lineheight-override,
+		var(--font-lineheight-text-lg)
+	);
+	--tidbit-title-line-height-medium: var(
+		--tidbit-title-lineheight-override,
+		var(--font-lineheight-text-xl)
+	);
+	--tidbit-description-font-size: var(
+		--tidbit-description-font-size-override,
+		var(--font-size-body-sm)
+	);
+	--tidbit-description-font-size-medium: var(
+		--tidbit-description-font-size-override,
+		var(--font-size-body-md)
+	);
+	--tidbit-description-line-height: var(
+		--tidbit-description-lineheight-override,
+		var(--font-lineheight-body-sm)
+	);
+	--tidbit-description-line-height-medium: var(
+		--tidbit-description-lineheight-override,
+		var(--font-lineheight-body-md)
+	);
+	--tidbit-line-clamp-max-line-medium: var(
+		--tidbit-line-clamp-max-line-override,
+		3
+	);
+	--tidbit-time-range-display: var(
+		--tidbit-time-range-display-override,
+		flex
+	);
+	--tidbit-time-range-align-items: var(
+		--tidbit-time-range-align-items-override,
+		center
+	);
+	--tidbit-time-range-gap: var(--tidbit-time-range-gap-override, 6px);
+	--tidbit-difficulty-display: var(
+		--tidbit-difficulty-display-override,
+		inline-flex
+	);
+	--tidbit-difficulty-align-items: var(
+		--tidbit-difficulty-align-items-override,
+		center
+	);
+	--tidbit-difficulty-bg-color: var(
+		--tidbit-difficulty-bg-color-override,
+		transparent
+	);
+	--tidbit-rating-height: var(--tidbit-rating-height-override, 20px);
+	--tidbit-rating-display: var(
+		--tidbit-rating-display-override,
+		flex
+	);
+	--tidbit-rating-align-items: var(
+		--tidbit-rating-align-items-override,
+		center
+	);
+	--tidbit-link-z-index: var(
+		--tidbit-link-z-index-override,
+		var(--layer-4)
+	);
+	--tidbit-link-position: var(
+		--tidbit-link-position-override,
+		relative
+	);
+	--tidbit-link-width: var(--tidbit-link-width-override, fit-content);
+	--tidbit-title-link-before-content: var(
+		--tidbit-title-link-before-content-override,
+		''
+	);
+	--tidbit-title-link-before-position: var(
+		--tidbit-title-link-before-position-override,
+		absolute
+	);
+	--tidbit-title-link-before-top: var(
+		--tidbit-title-link-before-top-override,
+		0
+	);
+	--tidbit-title-link-before-left: var(
+		--tidbit-title-link-before-left-override,
+		0
+	);
+	--tidbit-title-link-before-width: var(
+		--tidbit-title-link-before-width-override,
+		100%
+	);
+	--tidbit-title-link-before-height: var(
+		--tidbit-title-link-before-height-override,
+		100%
+	);
+	--tidbit-title-link-before-z-index: var(
+		--tidbit-title-link-before-z-index-override,
+		1
+	);
+	--tidbit-link-text-decoration: var(
+		--tidbit-link-text-decoration-override,
+		none
+	);
+	--tidbit-meta-display: var(--tidbit-meta-display-override, block);
+
+	--title-text-color: var(--tidbit-title-text-color);
+	--meta-text-color: var(--tidbit-meta-text-color);
+
+	position: var(--tidbit-position);
+	display: var(--tidbit-display);
+	flex-direction: var(--tidbit-flex-direction);
+	gap: var(--tidbit-gap);
+	inline-size: var(--tidbit-inline-size);
+}
+
+:where(.tidbit .tidbit-title > a)::before {
+	content: var(--tidbit-title-link-before-content);
+	position: var(--tidbit-title-link-before-position);
+	top: var(--tidbit-title-link-before-top);
+	left: var(--tidbit-title-link-before-left);
+	width: var(--tidbit-title-link-before-width);
+	height: var(--tidbit-title-link-before-height);
+	z-index: var(--tidbit-title-link-before-z-index);
+}
+
+:where(.tidbit a) {
+	text-decoration: var(--tidbit-link-text-decoration);
+}
+
+:where(.tidbit .tidbit-title) {
+	color: var(--title-text-color);
+	font-size: var(--tidbit-title-font-size);
+	line-height: var(--tidbit-title-line-height);
+}
+
+:where(.tidbit a.title-text[href]):visited {
+	color: var(--title-text-color);
+}
+
+:where(.tidbit .tidbit-meta-body),
+:where(.tidbit .tidbit-meta-title) {
+	--text-base-color-override: var(--meta-text-color);
+
+	display: var(--tidbit-meta-display);
+}
+
+:where(.tidbit .tidbit-description) {
+	color: var(--meta-text-color);
+	font-size: var(--tidbit-description-font-size);
+	line-height: var(--tidbit-description-line-height);
+}
+
+:where(.tidbit :global(.text) .rating) {
+	height: var(--tidbit-rating-height);
+	display: var(--tidbit-rating-display);
+	align-items: var(--tidbit-rating-align-items);
+}
+
+:where(.tidbit) :where(a, button):not(.tidbit-title > a) {
+	position: var(--tidbit-link-position);
+	width: var(--tidbit-link-width);
+	z-index: var(--tidbit-link-z-index);
+}
+
+:where(.tidbit .tidbit-meta),
+:where(.tidbit .tidbit-difficulty) {
+	display: var(--tidbit-meta-display);
+	color: var(--meta-text-color);
+}
+
+/*----- tour -----*/
+
+:where(.tidbit.tour .tidbit-time-range) {
+	display: var(--tidbit-time-range-display);
+	align-items: var(--tidbit-time-range-align-items);
+	gap: var(--tidbit-time-range-gap);
+}
+
+/*----- trail -----*/
+
+:where(.tidbit .tidbit-difficulty) {
+	display: var(--tidbit-difficulty-display);
+	align-items: var(--tidbit-difficulty-align-items);
+	background-color: var(--tidbit-difficulty-bg-color);
+}
+
+:where(.tidbit.trail .tidbit-difficulty :global(.sticker)) {
+	--sticker-background-color-override: transparent;
+	--sticker-color-override: var(--gray-600);
+	--sticker-font-size-override: var(--font-size-text-sm);
+	--sticker-font-weight-override: var(--font-weight-medium);
+	--sticker-line-height-override: var(--font-lineheight-text-sm);
+	--sticker-padding-inline-override: 3px 0;
+	--sticker-padding-block-override: 0;
+	--icon-height-override: 18px;
+	--sticker-gap-override: 4px;
+
+	letter-spacing: var(--font-letterspacing-text-sm);
+}
+
+/*----- media queries -----*/
+
+@media (hover: hover) {
+	:where(.tidbit:hover .tidbit-title > a),
+	:where(.tidbit a.venue:hover),
+	:where(.tidbit a.listing:hover) {
+		color: inherit;
+		text-decoration: underline;
+	}
+
+	:where(.tidbit:hover:has(a.venue:hover, a.listing:hover, a.rating:hover)
+			.tidbit-title
+			> a) {
+		text-decoration: none;
+	}
+}
+
+@container (min-width: 35em) {
+	:where(.tidbit) {
+		--line-clamp-max-line-override: 3;
+	}
+
+	:where(.tidbit .tidbit-title) {
+		font-size: var(--tidbit-title-font-size-medium);
+		line-height: var(--tidbit-title-line-height-medium);
+	}
+
+	:where(.tidbit .tidbit-description) {
+		font-size: var(--tidbit-description-font-size-medium);
+		line-height: var(--tidbit-description-line-height-medium);
+	}
+}

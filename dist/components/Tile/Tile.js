@@ -1,0 +1,39 @@
+import React from 'react';
+import { getClasses } from '../../lib/componentLib';
+import { WrapLink } from '../Link';
+import { Text } from '../Text';
+import ErrorBoundary from '../ErrorBoundary';
+import styles from './Tile.module.css';
+/**
+ * The Tile component displays data as an optional link and a simple title with a background image. The tiles fill 100% width and have set min widths and will grow in height to accommodate long titles.
+ *
+ * The following classes and CSS variables can be utilized for conditional rendering / to override default styles:
+ * - `.wrap-title` class applied will apply overflow-break to the title.
+ * - `--tile-title-wrap-override` Overrides the title's overflow-break.
+ * - `--tile-min-height-override`: Adjusts the min height of the tile.
+ * - `--tile-padding-block-override`: Adjusts the block padding of the tile.
+ * - `--tile-padding-inline-override`: Adjusts the inline padding of the tile.
+ * - `--tile-border-radius-override`: Adjusts the border radius of the tile.
+ * - `--tile-bg-image-overlay`: Adjusts the background overlay of the tile image.
+ * - `--tile-title-color-override`: Adjusts the color of the title.
+ * - `--tile-transform` & `--tile-transform-hover`: Adjusts the transform properties.
+ * - `--tile-transition-override`: Adjusts the transition duration and timing-function of the title.
+ */
+const Tile = ({ heading = 2, className = '', style, background, title, link, ref, ...otherProps }) => {
+    const classes = getClasses({
+        classes: ['tile', 'slide', ...className.trim().split(' ')],
+        cssModules: [styles],
+    });
+    return (React.createElement(ErrorBoundary, { name: 'Tile' },
+        React.createElement("article", { className: classes, ref: ref, style: {
+                '--tile-title-wrap': `${className === 'wrap-title'
+                    ? 'break-word'
+                    : 'normal'}`,
+                '--tile-image-background': `url(${background})`,
+                ...style,
+            }, ...otherProps },
+            React.createElement(WrapLink, { className: styles['tile-title-wrapper'], link: link },
+                React.createElement(Text, { className: styles['tile-title'], as: `h${heading}`, variant: 'textSm', weight: 'bold' }, title)),
+            React.createElement("div", { role: 'img', "aria-label": title, className: styles.image }))));
+};
+export default Tile;

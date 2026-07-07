@@ -1,0 +1,107 @@
+:where(.photo-credit) {
+	/* Define all overridable variables at root for easy access */
+	--photo-credit-display: var(--photo-credit-display-override, flex);
+	--photo-credit-align-items: var(
+		--photo-credit-align-items-override,
+		center
+	);
+	--photo-credit-sticker-padding-inline: var(
+		--photo-credit-sticker-padding-inline-override,
+		var(--space-2)
+	);
+	--photo-credit-sticker-padding-block: var(
+		--photo-credit-sticker-padding-block-override,
+		var(--space-05)
+	);
+	--photo-credit-sticker-font-size: var(
+		--photo-credit-sticker-font-size-override,
+		var(--font-size-text-tiny)
+	);
+	--photo-credit-sticker-letter-spacing: var(
+		--photo-credit-sticker-letter-spacing-override,
+		var(--font-letterspacing-text-tiny)
+	);
+	--photo-credit-sticker-line-height: var(
+		--photo-credit-sticker-line-height-override,
+		var(--font-lineheight-text-tiny)
+	);
+	--photo-credit-sticker-font-weight: var(
+		--photo-credit-sticker-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--photo-credit-contained-sticker-background-color: var(
+		--photo-credit-contained-sticker-background-color-override,
+		rgba(0, 0, 0, 0.25)
+	);
+	--photo-credit-contained-sticker-color: var(
+		--photo-credit-contained-sticker-color-override,
+		var(--base-white)
+	);
+	--photo-credit-contained-sticker-blur: var(
+		--photo-credit-contained-sticker-blur-override,
+		var(--backdrop-blur-sm)
+	);
+	--photo-credit-uncontained-sticker-padding: var(
+		--photo-credit-uncontained-sticker-padding-override,
+		0
+	);
+	--photo-credit-uncontained-sticker-background-color: var(
+		--photo-credit-uncontained-sticker-background-color-override,
+		transparent
+	);
+	--photo-credit-uncontained-sticker-color: var(
+		--photo-credit-uncontained-sticker-color-override,
+		var(--gray-500)
+	);
+	--photo-credit-icon-font-size: var(
+		--photo-credit-icon-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--photo-credit-icon-flex-shrink: var(
+		--photo-credit-icon-flex-shrink-override,
+		0
+	);
+	--photo-credit-uncontained-icon-color: var(
+		--photo-credit-uncontained-icon-color-override,
+		var(--gray-400)
+	);
+
+	display: var(--photo-credit-display);
+	align-items: var(--photo-credit-align-items);
+}
+
+:where(.photo-credit .photo-credit-sticker) {
+	--sticker-padding-inline: var(
+		--photo-credit-sticker-padding-inline
+	);
+	--sticker-padding-block: var(--photo-credit-sticker-padding-block);
+	--sticker-font-size: var(--photo-credit-sticker-font-size);
+	letter-spacing: var(--photo-credit-sticker-letter-spacing);
+	--sticker-line-height: var(--photo-credit-sticker-line-height);
+	--sticker-font-weight: var(--photo-credit-sticker-font-weight);
+}
+
+:where(.photo-credit.contained .photo-credit-sticker) {
+	--sticker-background-color: var(
+		--photo-credit-contained-sticker-background-color
+	);
+	--sticker-color: var(--photo-credit-contained-sticker-color);
+	--sticker-blur: var(--photo-credit-contained-sticker-blur);
+}
+
+:where(.photo-credit.uncontained .photo-credit-sticker) {
+	padding: var(--photo-credit-uncontained-sticker-padding);
+	--sticker-background-color: var(
+		--photo-credit-uncontained-sticker-background-color
+	);
+	--sticker-color: var(--photo-credit-uncontained-sticker-color);
+}
+
+:where(.photo-credit :global(.icon)) {
+	--icon-font-size: var(--photo-credit-icon-font-size);
+	flex-shrink: var(--photo-credit-icon-flex-shrink);
+}
+
+:where(.photo-credit.uncontained .photo-credit-sticker :global(.icon)) {
+	color: var(--photo-credit-uncontained-icon-color);
+}

@@ -1,0 +1,50 @@
+:where(.postcard-default :global(.lightbox-button)) {
+	transform: scale(0.635); /* will be 50px (medium sized) */
+	backdrop-filter: var(--backdrop-blur-md);
+}
+
+:where(.postcard-default.sponsored) {
+	--line-clamp-max-line-override: none;
+}
+
+:where(.postcard-default .description) {
+	--postcard-description-color-override: var(--gray-600);
+	color: var(--postcard-description-color-override);
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-default:not(.sponsored)) {
+		--line-clamp-max-line-override: 4;
+	}
+
+	:where(.postcard-default :global(.lightbox-button)) {
+		transform: scale(1); /* will be 80px (large sized) */
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-default:not(.sponsored)) {
+		--line-clamp-max-line-override: 3;
+	}
+
+	:where(.postcard-default .description) {
+		--postcard-description-font-weight-override: var(
+			--font-weight-regular
+		);
+		--postcard-description-font-size-override: var(
+			--font-size-body-md
+		);
+		--postcard-description-letter-spacing-override: var(
+			--font-letterspacing-body-md
+		);
+		--postcard-description-line-height-override: var(
+			--font-lineheight-body-md
+		);
+		font-weight: var(--postcard-description-font-weight-override);
+		font-size: var(--postcard-description-font-size-override);
+		letter-spacing: var(
+			--postcard-description-letter-spacing-override
+		);
+		line-height: var(--postcard-description-line-height-override);
+	}
+}

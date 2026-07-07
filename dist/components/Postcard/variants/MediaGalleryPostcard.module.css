@@ -1,0 +1,67 @@
+:where(.postcard-media-gallery .description) {
+	--postcard-media-gallery-description-color-override: var(
+		--gray-600
+	);
+	color: var(--postcard-media-gallery-description-color-override);
+}
+
+:where(.postcard-media-gallery .postcard-media-tag-wrapper) {
+	--postcard-media-gallery-tag-wrapper-position-override: absolute;
+	--postcard-media-gallery-tag-wrapper-top-override: 16px;
+	--postcard-media-gallery-tag-wrapper-right-override: 16px;
+	--postcard-media-gallery-tag-wrapper-z-index-override: var(
+		--layer-5
+	);
+	position: var(
+		--postcard-media-gallery-tag-wrapper-position-override
+	);
+	top: var(--postcard-media-gallery-tag-wrapper-top-override);
+	right: var(--postcard-media-gallery-tag-wrapper-right-override);
+	z-index: var(--postcard-media-gallery-tag-wrapper-z-index-override);
+}
+
+:where(.postcard-media-gallery .postcard-media-tag) {
+	--sticker-padding-inline: var(--space-2);
+}
+
+@container (min-width: 35em) {
+	:where(.postcard-media-gallery) {
+		--line-clamp-max-line-override: 4;
+	}
+}
+
+@container (min-width: 56.25em) {
+	:where(.postcard-media-gallery .description) {
+		--postcard-media-gallery-description-font-weight-override: var(
+			--font-weight-regular
+		);
+		--postcard-media-gallery-description-font-size-override: var(
+			--font-size-body-md
+		);
+		--postcard-media-gallery-description-letter-spacing-override: var(
+			--font-letterspacing-body-md
+		);
+		--postcard-media-gallery-description-line-height-override: var(
+			--font-lineheight-body-md
+		);
+		font-weight: var(
+			--postcard-media-gallery-description-font-weight-override
+		);
+		font-size: var(
+			--postcard-media-gallery-description-font-size-override
+		);
+		letter-spacing: var(
+			--postcard-media-gallery-description-letter-spacing-override
+		);
+		line-height: var(
+			--postcard-media-gallery-description-line-height-override
+		);
+	}
+
+	:where(.postcard-media-gallery .postcard-media-tag-wrapper) {
+		--postcard-media-gallery-tag-wrapper-top-override: 28px;
+		--postcard-media-gallery-tag-wrapper-right-override: 28px;
+		top: var(--postcard-media-gallery-tag-wrapper-top-override);
+		right: var(--postcard-media-gallery-tag-wrapper-right-override);
+	}
+}

@@ -1,0 +1,422 @@
+:where(.rows.iconTile) {
+	--rows-display: var(--rows-icon-tile-display-override, grid);
+	--rows-columns: var(
+		--rows-icon-tile-columns-override,
+		repeat(3, 1fr)
+	);
+	--rows-rows: var(--rows-icon-tile-rows-override, repeat(1, 1fr));
+	--rows-gap: var(--rows-icon-tile-gap-override, 0.25rem);
+	--icon-tile-padding-block-override: var(
+		--rows-icon-tile-padding-block-override,
+		0.75rem
+	);
+	--icon-tile-padding-inline-override: var(
+		--rows-icon-tile-padding-inline-override,
+		0.5rem
+	);
+	--icon-tile-gap-override: var(
+		--rows-icon-tile-gap-inner-override,
+		0.125rem
+	);
+	--icon-tile-icon-max-size: var(
+		--rows-icon-tile-icon-max-size-override,
+		1.125rem
+	);
+	--icon-tile-font-size: var(
+		--rows-icon-tile-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--icon-tile-line-height: var(
+		--rows-icon-tile-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--icon-tile-font-letterspacing: var(
+		--rows-icon-tile-font-letterspacing-override,
+		var(--font-letterspacing-text-xs)
+	);
+	--icon-tile-font-weight: var(
+		--rows-icon-tile-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--icon-tile-row-min-height: var(
+		--rows-icon-tile-min-height-override,
+		5rem
+	);
+}
+
+:where(.rows.iconTile :global(.icon-tile)) {
+	height: 100%;
+	min-height: var(
+		--icon-tile-min-height-override,
+		var(--icon-tile-row-min-height)
+	);
+}
+
+:where(.rows.iconTile :global(.icon-tile .icon)) {
+	--icon-font-size-override: var(--icon-tile-icon-max-size);
+	max-width: var(--icon-tile-icon-max-size);
+	max-height: var(--icon-tile-icon-max-size);
+}
+
+:where(.rows.iconTile :global(.icon-tile :is(h1, h2, h3, h4, h5, h6))) {
+	font-size: var(--icon-tile-font-size);
+	line-height: var(--icon-tile-line-height);
+	letter-spacing: var(--icon-tile-font-letterspacing);
+	font-weight: var(--icon-tile-font-weight);
+}
+
+/* 4 across */
+:where(.rows.iconTile.slide-count-4) {
+	--rows-columns: var(
+		--rows-icon-tile-slide-count-4-columns-override,
+		repeat(2, 1fr)
+	);
+	--rows-rows: var(
+		--rows-icon-tile-slide-count-4-rows-override,
+		repeat(2, 1fr)
+	);
+}
+
+/* 5 across */
+:where(.rows.iconTile.slide-count-5) {
+	--rows-columns: var(
+		--rows-icon-tile-slide-count-5-columns-override,
+		repeat(12, 1fr)
+	);
+	--rows-rows: var(
+		--rows-icon-tile-slide-count-5-rows-override,
+		repeat(2, 1fr)
+	);
+}
+
+:where(.rows.iconTile.slide-count-5 .row-wrapper > :nth-child(1)) {
+	grid-column: 1 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-5 .row-wrapper > :nth-child(2)) {
+	grid-column: 5 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-5 .row-wrapper > :nth-child(3)) {
+	grid-column: 9 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-5 .row-wrapper > :nth-child(4)) {
+	grid-column: 1 / span 6;
+	grid-row: 2;
+}
+
+:where(.rows.iconTile.slide-count-5 .row-wrapper > :nth-child(5)) {
+	grid-column: 7 / span 6;
+	grid-row: 2;
+}
+
+/* 6 across */
+:where(.rows.iconTile.slide-count-6) {
+	--rows-columns: var(
+		--rows-icon-tile-slide-count-6-columns-override,
+		repeat(3, 1fr)
+	);
+	--rows-rows: var(
+		--rows-icon-tile-slide-count-6-rows-override,
+		repeat(2, 1fr)
+	);
+}
+
+/* 7 across */
+:where(.rows.iconTile.slide-count-7) {
+	--rows-columns: var(
+		--rows-icon-tile-slide-count-7-columns-override,
+		repeat(12, 1fr)
+	);
+	--rows-rows: var(
+		--rows-icon-tile-slide-count-7-rows-override,
+		repeat(3, 1fr)
+	);
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(1)) {
+	grid-column: 1 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(2)) {
+	grid-column: 5 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(3)) {
+	grid-column: 9 / span 4;
+	grid-row: 1;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(4)) {
+	grid-column: 1 / span 6;
+	grid-row: 2;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(5)) {
+	grid-column: 7 / span 6;
+	grid-row: 2;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(6)) {
+	grid-column: 1 / span 6;
+	grid-row: 3;
+}
+
+:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(7)) {
+	grid-column: 7 / span 6;
+	grid-row: 3;
+}
+
+@container (min-width: 37.5em) {
+	:where(.rows.iconTile) {
+		--icon-tile-padding-block-override: var(
+			--rows-icon-tile-padding-block-override,
+			1.25rem
+		);
+		--icon-tile-padding-inline-override: var(
+			--rows-icon-tile-padding-inline-override,
+			1.25rem
+		);
+		--icon-tile-gap-override: var(
+			--rows-icon-tile-gap-inner-override,
+			0.25rem
+		);
+		--icon-tile-icon-max-size: var(
+			--rows-icon-tile-icon-max-size-override,
+			1.375rem
+		);
+		--icon-tile-font-size: var(
+			--rows-icon-tile-font-size-override,
+			var(--font-size-text-md)
+		);
+		--icon-tile-line-height: var(
+			--rows-icon-tile-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		--icon-tile-font-letterspacing: var(
+			--rows-icon-tile-font-letterspacing-override,
+			var(--font-letterspacing-text-md)
+		);
+		--icon-tile-row-min-height: var(
+			--rows-icon-tile-min-height-override,
+			5.875rem
+		);
+	}
+
+	/* 4 across */
+	:where(.rows.iconTile.slide-count-4) {
+		--rows-columns: var(
+			--rows-icon-tile-slide-count-4-columns-override,
+			repeat(4, 1fr)
+		);
+		--rows-rows: var(
+			--rows-icon-tile-slide-count-4-rows-override,
+			repeat(1, 1fr)
+		);
+	}
+
+	/* 5 across */
+	:where(.rows.iconTile.slide-count-5) {
+		--rows-columns: var(
+			--rows-icon-tile-slide-count-5-columns-override,
+			repeat(5, 1fr)
+		);
+		--rows-rows: var(
+			--rows-icon-tile-slide-count-5-rows-override,
+			repeat(1, 1fr)
+		);
+	}
+
+	:where(.rows.iconTile.slide-count-5 .row-wrapper > *) {
+		grid-column: unset;
+		grid-row: unset;
+	}
+
+	/* 6 across */
+	:where(.rows.iconTile.slide-count-6) {
+		--rows-columns: var(
+			--rows-icon-tile-slide-count-6-columns-override,
+			repeat(6, 1fr)
+		);
+		--rows-rows: var(
+			--rows-icon-tile-slide-count-6-rows-override,
+			repeat(1, 1fr)
+		);
+		--icon-tile-padding-block-override: var(
+			--rows-icon-tile-padding-block-override,
+			0.75rem
+		);
+		--icon-tile-padding-inline-override: var(
+			--rows-icon-tile-padding-inline-override,
+			0.5rem
+		);
+		--icon-tile-gap-override: var(
+			--rows-icon-tile-gap-inner-override,
+			0.125rem
+		);
+		--icon-tile-icon-max-size: var(
+			--rows-icon-tile-icon-max-size-override,
+			1.125rem
+		);
+		--icon-tile-font-size: var(
+			--rows-icon-tile-font-size-override,
+			var(--font-size-text-xs)
+		);
+		--icon-tile-line-height: var(
+			--rows-icon-tile-line-height-override,
+			var(--font-lineheight-text-xs)
+		);
+		--icon-tile-font-letterspacing: var(
+			--rows-icon-tile-font-letterspacing-override,
+			var(--font-letterspacing-text-xs)
+		);
+		--icon-tile-font-weight: var(
+			--rows-icon-tile-font-weight-override,
+			var(--font-weight-semibold)
+		);
+		--icon-tile-row-min-height: var(
+			--rows-icon-tile-min-height-override,
+			5rem
+		);
+	}
+
+	/* 7 across */
+	:where(.rows.iconTile.slide-count-7) {
+		--rows-columns: var(
+			--rows-icon-tile-slide-count-7-columns-override,
+			repeat(12, 1fr)
+		);
+		--rows-rows: var(
+			--rows-icon-tile-slide-count-7-rows-override,
+			repeat(2, 1fr)
+		);
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(1)) {
+		grid-column: 1 / span 3;
+		grid-row: 1;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(2)) {
+		grid-column: 4 / span 3;
+		grid-row: 1;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(3)) {
+		grid-column: 7 / span 3;
+		grid-row: 1;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(4)) {
+		grid-column: 10 / span 3;
+		grid-row: 1;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(5)) {
+		grid-column: 1 / span 4;
+		grid-row: 2;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(6)) {
+		grid-column: 5 / span 4;
+		grid-row: 2;
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > :nth-child(7)) {
+		grid-column: 9 / span 4;
+		grid-row: 2;
+	}
+}
+
+@container (min-width: 62.5em) {
+	:where(.rows.iconTile) {
+		--rows-gap: var(--rows-icon-tile-gap-override, 0.5rem);
+		--icon-tile-padding-block-override: var(
+			--rows-icon-tile-padding-block-override,
+			1.25rem
+		);
+		--icon-tile-padding-inline-override: var(
+			--rows-icon-tile-padding-inline-override,
+			2.5rem
+		);
+		--icon-tile-gap-override: var(
+			--rows-icon-tile-gap-inner-override,
+			0.5rem
+		);
+		--icon-tile-icon-max-size: var(
+			--rows-icon-tile-icon-max-size-override,
+			2.125rem
+		);
+		--icon-tile-font-size: var(
+			--rows-icon-tile-font-size-override,
+			var(--font-size-text-xl)
+		);
+		--icon-tile-line-height: var(
+			--rows-icon-tile-line-height-override,
+			var(--font-lineheight-text-xl)
+		);
+		--icon-tile-font-letterspacing: var(
+			--rows-icon-tile-font-letterspacing-override,
+			var(--font-letterspacing-text-xl)
+		);
+		--icon-tile-row-min-height: var(
+			--rows-icon-tile-min-height-override,
+			8.25rem
+		);
+	}
+
+	/* 7 across */
+	:where(.rows.iconTile.slide-count-7) {
+		--rows-columns: var(
+			--rows-icon-tile-slide-count-7-columns-override,
+			repeat(7, 1fr)
+		);
+		--rows-rows: var(
+			--rows-icon-tile-slide-count-7-rows-override,
+			repeat(1, 1fr)
+		);
+		--icon-tile-padding-block-override: var(
+			--rows-icon-tile-padding-block-override,
+			1.25rem
+		);
+		--icon-tile-padding-inline-override: var(
+			--rows-icon-tile-padding-inline-override,
+			1.25rem
+		);
+		--icon-tile-gap-override: var(
+			--rows-icon-tile-gap-inner-override,
+			0.25rem
+		);
+		--icon-tile-icon-max-size: var(
+			--rows-icon-tile-icon-max-size-override,
+			1.375rem
+		);
+		--icon-tile-font-size: var(
+			--rows-icon-tile-font-size-override,
+			var(--font-size-text-md)
+		);
+		--icon-tile-line-height: var(
+			--rows-icon-tile-line-height-override,
+			var(--font-lineheight-text-md)
+		);
+		--icon-tile-font-letterspacing: var(
+			--rows-icon-tile-font-letterspacing-override,
+			var(--font-letterspacing-text-md)
+		);
+		--icon-tile-row-min-height: var(
+			--rows-icon-tile-min-height-override,
+			5.875rem
+		);
+	}
+
+	:where(.rows.iconTile.slide-count-7 .row-wrapper > *) {
+		grid-column: unset;
+		grid-row: unset;
+	}
+}

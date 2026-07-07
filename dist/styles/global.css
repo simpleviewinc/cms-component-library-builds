@@ -1,0 +1,81 @@
+@import url('./normalize.css');
+@import url('./swatches.css');
+@import url('./foundations.css');
+
+:where(body) {
+	container-type: inline-size;
+	text-align: start;
+}
+
+:where(h1, h2, h3, h4, h5, h6) {
+	margin: 0;
+	font-weight: inherit;
+	line-height: inherit;
+}
+
+:where(b, strong) {
+	font-weight: var(--font-weight-7);
+}
+
+:where(i, em) {
+	font-style: italic;
+}
+
+:where(.sr-only) {
+	border: 0;
+	clip: rect(0, 0, 0, 0);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+}
+
+:where(.focus-visible-ring-brand):focus-visible {
+	outline: var(--ring-brand);
+}
+
+:where(.focus-visible-ring-brand-white):focus-visible {
+	outline: var(--ring-brand-white);
+	outline-offset: var(--ring-brand-white-outline-offset);
+	box-shadow: var(--ring-brand-white-box-shadow);
+}
+
+:where(.focus-visible-ring-gray):focus-visible {
+	outline: var(--ring-gray);
+}
+
+:where(.focus-visible-ring-white):focus-visible {
+	outline: var(--ring-white);
+}
+
+:where(.focus-visible-ring-error):focus-visible {
+	outline: var(--ring-error);
+}
+
+@supports (selector(scrollbar-width)) {
+	:where(body *) {
+		scrollbar-color: var(--scrollbar-thumb-color)
+			var(--scrollbar-track-color);
+		scrollbar-width: thin;
+	}
+}
+
+/* webkit selectors don't work with :where() */
+@supports (selector(::-webkit-scrollbar)) {
+	body *::-webkit-scrollbar {
+		width: var(--scrollbar-size);
+	}
+
+	body *::-webkit-scrollbar-track {
+		background: var(--scrollbar-track-color);
+	}
+
+	body *::-webkit-scrollbar-thumb {
+		background: var(--scrollbar-thumb-color);
+		border-radius: var(--scrollbar-radius);
+		background-clip: padding-box;
+		border: calc(var(--scrollbar-size) / 4) solid rgba(0, 0, 0, 0);
+	}
+}

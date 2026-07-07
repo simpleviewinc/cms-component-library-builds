@@ -1,0 +1,118 @@
+:where(.tag) {
+	/* Define all overridable variables at root for easy access */
+	--tag-font-size: var(--tag-font-size-override, 0);
+	--tag-tag-display: var(--tag-tag-display-override, inline-block);
+	--tag-tag-padding-block: var(--tag-tag-padding-block-override, 6px);
+	--tag-tag-padding-inline: var(
+		--tag-tag-padding-inline-override,
+		8px
+	);
+	--tag-tag-font-size: var(--tag-tag-font-size-override, 0.75rem);
+	--tag-tag-font-weight: var(--tag-tag-font-weight-override, 500);
+	--tag-tag-line-height: var(--tag-tag-line-height-override, 1);
+	--tag-tag-text-color: var(
+		--tag-tag-text-color-override,
+		var(--color-text-primary)
+	);
+	--tag-tag-text-decoration: var(
+		--tag-tag-text-decoration-override,
+		inherit
+	);
+	--tag-tag-border-radius: var(--tag-tag-border-radius-override, 4px);
+	--tag-tag-bg-color: var(
+		--tag-tag-bg-color-override,
+		var(--color-bg-meta)
+	);
+	--tag-tag-bg-color-hover: var(
+		--tag-tag-bg-color-hover-override,
+		var(--color-bg-meta-hover)
+	);
+	--tag-sticker-display: var(
+		--tag-sticker-display-override,
+		inline-block
+	);
+	--tag-sticker-padding-block: var(
+		--tag-sticker-padding-block-override,
+		8px
+	);
+	--tag-sticker-padding-inline: var(
+		--tag-sticker-padding-inline-override,
+		12px
+	);
+	--tag-sticker-font-size: var(
+		--tag-sticker-font-size-override,
+		0.75rem
+	);
+	--tag-sticker-font-weight: var(
+		--tag-sticker-font-weight-override,
+		500
+	);
+	--tag-sticker-line-height: var(
+		--tag-sticker-line-height-override,
+		1
+	);
+	--tag-sticker-text-decoration: var(
+		--tag-sticker-text-decoration-override,
+		inherit
+	);
+	--tag-sticker-border-radius: var(
+		--tag-sticker-border-radius-override,
+		4px
+	);
+	--tag-sticker-bg-color: var(
+		--tag-sticker-bg-color-override,
+		var(--color-brand-primary)
+	);
+	--tag-sticker-bg-color-hover: var(
+		--tag-sticker-bg-color-hover-override,
+		var(--color-brand-primary-dark)
+	);
+	--tag-sticker-text-color: var(
+		--tag-sticker-text-color-override,
+		var(--color-white)
+	);
+
+	font-size: var(--tag-font-size);
+}
+
+:where(.tag-tag > :is(a, span)) {
+	display: var(--tag-tag-display);
+	padding-block: var(--tag-tag-padding-block);
+	padding-inline: var(--tag-tag-padding-inline);
+	font-size: var(--tag-tag-font-size);
+	font-weight: var(--tag-tag-font-weight);
+	line-height: var(--tag-tag-line-height);
+	color: var(--tag-tag-text-color);
+	text-decoration: var(--tag-tag-text-decoration);
+	border-radius: var(--tag-tag-border-radius);
+	background-color: var(--tag-tag-bg-color);
+}
+
+:where(.tag-sticker > :is(a, span)) {
+	display: var(--tag-sticker-display);
+	padding-block: var(--tag-sticker-padding-block);
+	padding-inline: var(--tag-sticker-padding-inline);
+	font-size: var(--tag-sticker-font-size);
+	font-weight: var(--tag-sticker-font-weight);
+	line-height: var(--tag-sticker-line-height);
+	text-decoration: var(--tag-sticker-text-decoration);
+	border-radius: var(--tag-sticker-border-radius);
+	background-color: var(--tag-sticker-bg-color);
+}
+
+:where(.tag-sticker > :is(a, span)),
+:where(.tag-sticker > :is(a, span)):visited {
+	color: var(--tag-sticker-text-color);
+}
+
+@media (hover: hover) {
+	:where(.tag-tag > a):hover {
+		background-color: var(--tag-tag-bg-color-hover);
+	}
+}
+
+@media (hover: hover) {
+	:where(.tag-sticker > a):hover {
+		background-color: var(--tag-sticker-bg-color-hover);
+	}
+}

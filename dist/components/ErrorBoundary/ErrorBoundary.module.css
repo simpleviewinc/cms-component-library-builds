@@ -1,0 +1,27 @@
+:where(.error) {
+	text-align: center;
+	padding: 1rem;
+	margin: 1rem;
+	border: 1px solid var(--error-900);
+	border-radius: var(--radius-sm);
+	background-color: var(--error-100);
+}
+
+:where(.error .description) {
+	font-size: var(--font-size-text-lg);
+	line-height: var(--font-lineheight-text-lg);
+	letter-spacing: var(--font-letterspacing-text-lg);
+	font-weight: var(--font-weight-regular);
+	text-align: center;
+	color: var(--error-800);
+}
+
+:where(.error .detail) {
+	padding-top: 1rem;
+	font-size: var(--font-size-text-sm);
+	line-height: var(--font-lineheight-text-sm);
+	letter-spacing: var(--font-letterspacing-text-sm);
+	font-weight: var(--font-weight-regular);
+	text-align: center;
+	color: var(--error-950);
+}

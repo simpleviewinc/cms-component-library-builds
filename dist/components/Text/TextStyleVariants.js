@@ -1,0 +1,31 @@
+var TextStyleVariants;
+(function (TextStyleVariants) {
+    TextStyleVariants["displayXs"] = "ddk-display-xs";
+    TextStyleVariants["displaySm"] = "ddk-display-sm";
+    TextStyleVariants["displayMd"] = "ddk-display-md";
+    TextStyleVariants["displayLg"] = "ddk-display-lg";
+    TextStyleVariants["displayXl"] = "ddk-display-xl";
+    TextStyleVariants["display2xl"] = "ddk-display-2xl";
+    TextStyleVariants["textTiny"] = "ddk-text-tiny";
+    TextStyleVariants["textXs"] = "ddk-text-xs";
+    TextStyleVariants["textSm"] = "ddk-text-sm";
+    TextStyleVariants["textMd"] = "ddk-text-md";
+    TextStyleVariants["textLg"] = "ddk-text-lg";
+    TextStyleVariants["textXl"] = "ddk-text-xl";
+    TextStyleVariants["bodyTiny"] = "ddk-body-tiny";
+    TextStyleVariants["bodyXs"] = "ddk-body-xs";
+    TextStyleVariants["bodySm"] = "ddk-body-sm";
+    TextStyleVariants["bodyMd"] = "ddk-body-md";
+    TextStyleVariants["bodyLg"] = "ddk-body-lg";
+    TextStyleVariants["bodyXl"] = "ddk-body-xl";
+    TextStyleVariants["inherit"] = "ddk-inherit-style";
+})(TextStyleVariants || (TextStyleVariants = {}));
+export default TextStyleVariants;
+export var TextWeightVariants;
+(function (TextWeightVariants) {
+    TextWeightVariants["regular"] = "ddk-regular";
+    TextWeightVariants["medium"] = "ddk-medium";
+    TextWeightVariants["semibold"] = "ddk-semibold";
+    TextWeightVariants["bold"] = "ddk-bold";
+    TextWeightVariants["inherit"] = "ddk-inherit-weight";
+})(TextWeightVariants || (TextWeightVariants = {}));

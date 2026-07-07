@@ -1,0 +1,116 @@
+:where(.rating) {
+	/* Define all overridable variables at root for easy access */
+	--rating-position: var(--rating-position-override, relative);
+	--rating-z-index: var(--rating-z-index-override, 2);
+	--rating-display: var(--rating-display-override, inline-flex);
+	--rating-gap: var(--rating-gap-override, var(--space-1));
+	--rating-align-items: var(--rating-align-items-override, center);
+	--rating-min-height: var(--rating-min-height-override, 20px);
+	--rating-font-size: var(
+		--rating-font-size-override,
+		var(--font-size-text-xs)
+	);
+	--rating-line-height: var(
+		--rating-line-height-override,
+		var(--font-lineheight-text-xs)
+	);
+	--rating-font-weight: var(
+		--rating-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--rating-black-color: var(
+		--rating-black-color-override,
+		var(--gray-600)
+	);
+	--rating-white-color: var(
+		--rating-white-color-override,
+		var(--base-white)
+	);
+	--rating-btn-inherit-gap: var(
+		--rating-btn-inherit-gap-override,
+		6px
+	);
+	--rating-icon-color: var(
+		--rating-icon-color-override,
+		var(--brand-600)
+	);
+	--rating-viator-icon-color: var(
+		--rating-viator-icon-color-override,
+		var(--viator-yellow)
+	);
+	--rating-icons-display: var(--rating-icons-display-override, flex);
+	--rating-icons-align-items: var(
+		--rating-icons-align-items-override,
+		center
+	);
+	--rating-icons-gap: var(
+		--rating-icons-gap-override,
+		var(--space-05)
+	);
+	--rating-star-viator-icons-gap: var(
+		--rating-star-viator-icons-gap-override,
+		0
+	);
+	--rating-ta-image-width: var(
+		--rating-ta-image-width-override,
+		auto
+	);
+	--rating-ta-image-height: var(
+		--rating-ta-image-height-override,
+		20px
+	);
+	--rating-ta-image-background: var(
+		--rating-ta-image-background-override,
+		#fff
+	);
+
+	position: var(--rating-position);
+	z-index: var(--rating-z-index);
+	display: var(--rating-display);
+	gap: var(--rating-gap);
+	align-items: var(--rating-align-items);
+	min-height: var(--rating-min-height);
+	font-size: var(--rating-font-size);
+	line-height: var(--rating-line-height);
+	font-weight: var(--rating-font-weight);
+}
+
+:where(.rating.black),
+:where(.rating.black a[href]):visited {
+	color: var(--rating-black-color);
+}
+
+:where(.rating.white),
+:where(.rating.white a[href]):visited {
+	color: var(--rating-white-color);
+}
+
+:where(.rating.custom.star :global(.btn-inherit)),
+:where(.rating.viator :global(.btn-inherit)) {
+	gap: var(--rating-btn-inherit-gap);
+}
+
+:where(.rating .rating-icon) {
+	color: var(--rating-icon-color);
+}
+
+:where(.rating.viator .rating-icon) {
+	color: var(--rating-viator-icon-color);
+}
+
+:where(.rating .rating-icons) {
+	display: var(--rating-icons-display);
+	align-items: var(--rating-icons-align-items);
+	gap: var(--rating-icons-gap);
+}
+
+:where(.rating.custom.star .rating-icons),
+:where(.rating.viator .rating-icons) {
+	gap: var(--rating-star-viator-icons-gap);
+}
+
+:where(.rating .ta-rating-image) {
+	width: var(--rating-ta-image-width);
+	height: var(--rating-ta-image-height);
+	background: var(--rating-ta-image-background);
+}

@@ -1,0 +1,96 @@
+:where(.carousel-position-indicator) {
+	/* Define all overridable variables at root for easy access */
+	--carousel-position-indicator-transition-params: var(
+		--carousel-position-indicator-transition-params-override,
+		200ms ease 0s
+	);
+	--carousel-position-indicator-background-color-base: var(
+		--carousel-position-indicator-background-color-base-override,
+		var(--gray-500)
+	);
+	--carousel-position-indicator-background-transparency: var(
+		--carousel-position-indicator-background-transparency-override,
+		80%
+	);
+	--carousel-position-indicator-background-color: var(
+		--carousel-position-indicator-background-color-override,
+		color-mix(
+			in srgb,
+			var(--carousel-position-indicator-background-color-base),
+			transparent
+				var(
+					--carousel-position-indicator-background-transparency
+				)
+		)
+	);
+	--carousel-position-indicator-background-color-fallback: var(
+		--carousel-position-indicator-background-color-fallback-override,
+		var(--gray-200)
+	);
+	--carousel-position-indicator-width: var(
+		--carousel-position-indicator-width-override,
+		100%
+	);
+	--carousel-position-indicator-height: var(
+		--carousel-position-indicator-height-override,
+		0.5rem
+	);
+	--carousel-position-indicator-border-radius: var(
+		--carousel-position-indicator-border-radius-override,
+		4px
+	);
+	--carousel-position-indicator-display: var(
+		--carousel-position-indicator-display-override,
+		flex
+	);
+	--carousel-position-indicator-justify-content: var(
+		--carousel-position-indicator-justify-content-override,
+		stretch
+	);
+	--carousel-position-indicator-align-items: var(
+		--carousel-position-indicator-align-items-override,
+		stretch
+	);
+	--carousel-position-indicator-position: var(
+		--carousel-position-indicator-position-override,
+		relative
+	);
+	--carousel-position-indicator-thumb-display: var(
+		--carousel-position-indicator-thumb-display-override,
+		block
+	);
+	--carousel-position-indicator-thumb-height: var(
+		--carousel-position-indicator-thumb-height-override,
+		100%
+	);
+	--carousel-position-indicator-thumb-color: var(
+		--carousel-position-indicator-thumb-color-override,
+		var(--gray-500)
+	);
+
+	width: var(--carousel-position-indicator-width);
+	height: var(--carousel-position-indicator-height);
+	/* Fallback for browsers that don't support color-mix */
+	background-color: var(
+		--carousel-position-indicator-background-color-fallback
+	);
+	background-color: var(
+		--carousel-position-indicator-background-color
+	);
+	border-radius: var(--carousel-position-indicator-border-radius);
+	display: var(--carousel-position-indicator-display);
+	justify-content: var(--carousel-position-indicator-justify-content);
+	align-items: var(--carousel-position-indicator-align-items);
+	position: var(--carousel-position-indicator-position);
+}
+
+:where(.carousel-position-indicator .thumb) {
+	display: var(--carousel-position-indicator-thumb-display);
+	height: var(--carousel-position-indicator-thumb-height);
+	width: var(--thumb-width);
+	translate: var(--thumb-offset) 0;
+	transition: translate
+		var(--carousel-position-indicator-transition-params);
+	border-radius: var(--carousel-position-indicator-border-radius);
+	background-color: var(--carousel-position-indicator-thumb-color);
+}

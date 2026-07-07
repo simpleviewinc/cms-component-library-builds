@@ -1,0 +1,298 @@
+:where(.highlight-card-slide) {
+	/* Layout */
+	--highlight-card-slide-gap: var(
+		--highlight-card-slide-gap-override,
+		0.5rem
+	);
+	--highlight-card-slide-image-border-radius: var(
+		--highlight-card-slide-image-border-radius-override,
+		0.5rem
+	);
+	--highlight-card-slide-date-wrapper-inset-inline-start: var(
+		--highlight-card-slide-date-wrapper-inset-inline-start-override,
+		0.25rem
+	);
+	--highlight-card-slide-date-wrapper-inset-block-end: var(
+		--highlight-card-slide-date-wrapper-inset-block-end-override,
+		0.25rem
+	);
+	--highlight-card-slide-description-wrapper-margin-bottom: var(
+		--highlight-card-slide-description-wrapper-margin-bottom-override,
+		0.5rem
+	);
+
+	/* Typography */
+	--highlight-card-slide-title-font-size: var(
+		--highlight-card-slide-title-font-size-override,
+		var(--font-size-text-xl)
+	);
+	--highlight-card-slide-title-line-height: var(
+		--highlight-card-slide-title-line-height-override,
+		var(--font-lineheight-text-xl)
+	);
+	--highlight-card-slide-title-letter-spacing: var(
+		--highlight-card-slide-title-letter-spacing-override,
+		var(--font-letterspacing-text-xl)
+	);
+	--highlight-card-slide-description-font-size: var(
+		--highlight-card-slide-description-font-size-override,
+		var(--font-size-body-md)
+	);
+	--highlight-card-slide-description-line-height: var(
+		--highlight-card-slide-description-line-height-override,
+		var(--font-lineheight-body-md)
+	);
+	--highlight-card-slide-description-letter-spacing: var(
+		--highlight-card-slide-description-letter-spacing-override,
+		var(--font-letterspacing-body-md)
+	);
+
+	/* Child Component Overrides - LineClamp */
+	--line-clamp-max-line-override: var(
+		--highlight-card-slide-line-clamp-max-line-override
+	);
+
+	/* Child Component Overrides - DateSticker */
+	--date-sticker-inline-size-override: var(
+		--highlight-card-slide-date-sticker-inline-size-override
+	);
+	--date-sticker-block-size-override: var(
+		--highlight-card-slide-date-sticker-block-size-override
+	);
+	--date-sticker-month-font-size-override: var(
+		--highlight-card-slide-date-sticker-month-font-size-override
+	);
+	--date-sticker-month-font-weight-override: var(
+		--highlight-card-slide-date-sticker-month-font-weight-override
+	);
+	--date-sticker-month-font-letterspacing-override: var(
+		--highlight-card-slide-date-sticker-month-font-letterspacing-override
+	);
+	--date-sticker-day-font-size-override: var(
+		--highlight-card-slide-date-sticker-day-font-size-override
+	);
+	--date-sticker-day-font-weight-override: var(
+		--highlight-card-slide-date-sticker-day-font-weight-override
+	);
+	--date-sticker-day-font-letterspacing-override: var(
+		--highlight-card-slide-date-sticker-day-font-letterspacing-override
+	);
+
+	display: flex;
+	flex-direction: column-reverse;
+	position: relative;
+	gap: var(--highlight-card-slide-gap);
+	container-type: inline-size;
+}
+
+:where(.highlight-card-slide.has-link:hover .title) {
+	text-decoration: underline;
+}
+
+:where(.highlight-card-slide .highlight-card-link)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
+}
+
+:where(.highlight-card-slide a.title-wraplink)::before {
+	position: absolute;
+	inset: 0;
+	z-index: var(--layer-3);
+	content: '';
+}
+
+:where(.highlight-card-slide .highlight-card-link span) {
+	z-index: var(--layer-4);
+}
+
+:where(.highlight-card-slide .image-wrapper) {
+	position: relative;
+	border-radius: var(--highlight-card-slide-image-border-radius);
+	overflow: clip;
+}
+
+:where(.highlight-card-slide .image-wrapper:has(img)) {
+	aspect-ratio: var(--image-aspect);
+}
+
+:where(.highlight-card-slide .image-wrapper img) {
+	width: 100%;
+	height: 100%;
+}
+
+:where(.highlight-card-slide .image-wrapper .date-wrapper) {
+	position: absolute;
+	inset-inline-start: var(
+		--highlight-card-slide-date-wrapper-inset-inline-start
+	);
+	inset-block-end: var(
+		--highlight-card-slide-date-wrapper-inset-block-end
+	);
+	z-index: var(--layer-4);
+	pointer-events: none;
+}
+
+:where(.highlight-card-slide .content-wrapper .description-wrapper) {
+	margin-bottom: var(
+		--highlight-card-slide-description-wrapper-margin-bottom
+	);
+}
+
+@container (min-width: 20.313em) {
+	:where(.highlight-card-slide) {
+		--highlight-card-slide-gap: var(
+			--highlight-card-slide-gap-override,
+			0.75rem
+		);
+		--highlight-card-slide-date-wrapper-inset-inline-start: var(
+			--highlight-card-slide-date-wrapper-inset-inline-start-override,
+			0.75rem
+		);
+		--highlight-card-slide-date-wrapper-inset-block-end: var(
+			--highlight-card-slide-date-wrapper-inset-block-end-override,
+			0.75rem
+		);
+		--highlight-card-slide-line-clamp-max-line-override: 3;
+		--highlight-card-slide-date-sticker-inline-size-override: 54px;
+		--highlight-card-slide-date-sticker-block-size-override: 54px;
+		--highlight-card-slide-date-sticker-month-font-size-override: var(
+			--font-size-text-xs
+		);
+		--highlight-card-slide-date-sticker-month-font-weight-override: var(
+			--font-weight-semibold
+		);
+		--highlight-card-slide-date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-xs
+		);
+		--highlight-card-slide-date-sticker-day-font-size-override: var(
+			--font-size-display-xs
+		);
+		--highlight-card-slide-date-sticker-day-font-weight-override: var(
+			--font-weight-semibold
+		);
+		--highlight-card-slide-date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-xs
+		);
+	}
+
+	:where(.highlight-card-slide .title) {
+		font-size: var(--highlight-card-slide-title-font-size);
+		line-height: var(--highlight-card-slide-title-line-height);
+		letter-spacing: var(
+			--highlight-card-slide-title-letter-spacing
+		);
+	}
+}
+
+@container (min-width: 26.813em) {
+	:where(.highlight-card-slide) {
+		--highlight-card-slide-gap: var(
+			--highlight-card-slide-gap-override,
+			1rem
+		);
+		--highlight-card-slide-date-wrapper-inset-inline-start: var(
+			--highlight-card-slide-date-wrapper-inset-inline-start-override,
+			1rem
+		);
+		--highlight-card-slide-date-wrapper-inset-block-end: var(
+			--highlight-card-slide-date-wrapper-inset-block-end-override,
+			1rem
+		);
+		--highlight-card-slide-title-font-size: var(
+			--highlight-card-slide-title-font-size-override,
+			var(--font-size-display-xs)
+		);
+		--highlight-card-slide-title-line-height: var(
+			--highlight-card-slide-title-line-height-override,
+			var(--font-lineheight-display-xs)
+		);
+		--highlight-card-slide-title-letter-spacing: var(
+			--highlight-card-slide-title-letter-spacing-override,
+			var(--font-letterspacing-display-xs)
+		);
+		--highlight-card-slide-description-wrapper-margin-bottom: var(
+			--highlight-card-slide-description-wrapper-margin-bottom-override,
+			0.75rem
+		);
+		--highlight-card-slide-date-sticker-inline-size-override: 75px;
+		--highlight-card-slide-date-sticker-block-size-override: 75px;
+		--highlight-card-slide-date-sticker-month-font-size-override: var(
+			--font-size-text-sm
+		);
+		--highlight-card-slide-date-sticker-month-font-letterspacing-override: var(
+			--font-letterspacing-text-sm
+		);
+		--highlight-card-slide-date-sticker-day-font-size-override: var(
+			--font-size-display-md
+		);
+		--highlight-card-slide-date-sticker-day-font-weight-override: var(
+			--font-weight-bold
+		);
+		--highlight-card-slide-date-sticker-day-font-letterspacing-override: var(
+			--font-letterspacing-display-md
+		);
+	}
+
+	:where(.highlight-card-slide .title) {
+		font-size: var(--highlight-card-slide-title-font-size);
+		line-height: var(--highlight-card-slide-title-line-height);
+		letter-spacing: var(
+			--highlight-card-slide-title-letter-spacing
+		);
+	}
+
+	:where(.highlight-card-slide .description) {
+		font-size: var(--highlight-card-slide-description-font-size);
+		line-height: var(
+			--highlight-card-slide-description-line-height
+		);
+		letter-spacing: var(
+			--highlight-card-slide-description-letter-spacing
+		);
+	}
+}
+
+@container (min-width: 37.5em) {
+	:where(.highlight-card-slide) {
+		--highlight-card-slide-gap: var(
+			--highlight-card-slide-gap-override,
+			0.75rem
+		);
+		--highlight-card-slide-date-wrapper-inset-inline-start: var(
+			--highlight-card-slide-date-wrapper-inset-inline-start-override,
+			1.125rem
+		);
+		--highlight-card-slide-date-wrapper-inset-block-end: var(
+			--highlight-card-slide-date-wrapper-inset-block-end-override,
+			1.125rem
+		);
+		--highlight-card-slide-title-font-size: var(
+			--highlight-card-slide-title-font-size-override,
+			var(--font-size-display-sm)
+		);
+		--highlight-card-slide-title-line-height: var(
+			--highlight-card-slide-title-line-height-override,
+			var(--font-lineheight-display-sm)
+		);
+		--highlight-card-slide-title-letter-spacing: var(
+			--highlight-card-slide-title-letter-spacing-override,
+			var(--font-letterspacing-display-sm)
+		);
+		--highlight-card-slide-description-wrapper-margin-bottom: var(
+			--highlight-card-slide-description-wrapper-margin-bottom-override,
+			1rem
+		);
+		--highlight-card-slide-date-sticker-inline-size-override: 86px;
+		--highlight-card-slide-date-sticker-block-size-override: 86px;
+	}
+
+	:where(.highlight-card-slide .title) {
+		font-size: var(--highlight-card-slide-title-font-size);
+		line-height: var(--highlight-card-slide-title-line-height);
+		letter-spacing: var(
+			--highlight-card-slide-title-letter-spacing
+		);
+	}
+}

@@ -1,0 +1,66 @@
+:where(.grid) {
+	/* Column Configuration */
+	--grid-xs-cols: var(--grid-xs-cols-override, 1);
+	--grid-sm-cols: var(--grid-sm-cols-override, 2);
+	--grid-md-cols: var(--grid-md-cols-override, 2);
+	--grid-lg-cols: var(--grid-lg-cols-override, 3);
+	--grid-xl-cols: var(--grid-xl-cols-override, 3);
+	--grid-min-auto-column-size: var(
+		--grid-min-auto-column-size-override,
+		280px
+	);
+
+	/* Inner Grid */
+	--grid-inner-gap: var(--grid-inner-gap-override, var(--size-8));
+
+	/* Legacy Variables for Backwards Compatibility */
+	--xs-cols: var(--grid-xs-cols);
+	--sm-cols: var(--grid-sm-cols);
+	--md-cols: var(--grid-md-cols);
+	--lg-cols: var(--grid-lg-cols);
+	--xl-cols: var(--grid-xl-cols);
+	--min-auto-column-size: var(--grid-min-auto-column-size);
+
+	container-type: inline-size;
+}
+:where(.grid .inner) {
+	display: grid;
+	align-items: center;
+	justify-items: center;
+	gap: var(--grid-inner-gap);
+	margin: 0 auto;
+}
+:where(.grid.auto .inner) {
+	grid-template-columns: repeat(
+		auto-fit,
+		minmax(var(--min-auto-column-size), 1fr)
+	);
+}
+:where(.grid:not(.auto) .inner) {
+	width: fit-content;
+}
+@container (min-width: 320px) {
+	:where(.grid:not(.auto) .inner) {
+		grid-template-columns: repeat(var(--xs-cols), minmax(0, 1fr));
+	}
+}
+@container (min-width: 380px) {
+	:where(.grid:not(.auto) .inner) {
+		grid-template-columns: repeat(var(--sm-cols), minmax(0, 1fr));
+	}
+}
+@container (min-width: 580px) {
+	:where(.grid:not(.auto) .inner) {
+		grid-template-columns: repeat(var(--md-cols), minmax(0, 1fr));
+	}
+}
+@container (min-width: 780px) {
+	:where(.grid:not(.auto) .inner) {
+		grid-template-columns: repeat(var(--lg-cols), minmax(0, 1fr));
+	}
+}
+@container (min-width: 980px) {
+	:where(.grid:not(.auto) .inner) {
+		grid-template-columns: repeat(var(--xl-cols), minmax(0, 1fr));
+	}
+}

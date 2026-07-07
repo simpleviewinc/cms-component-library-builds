@@ -1,0 +1,23 @@
+:where(.video) {
+	/* Define all overridable variables at root for easy access */
+	--video-position: var(--video-position-override, relative);
+	--video-z-index: var(--video-z-index-override, var(--layer-2));
+	--video-width: var(--video-width-override, 100%);
+	--video-aspect-ratio: var(--video-aspectratio-override, 16 / 9);
+	--video-aspect-ratio-vertical: var(
+		--video-aspectratio-override,
+		9 / 16
+	);
+
+	position: var(--video-position);
+	z-index: var(--video-z-index);
+}
+
+:where(.video-player) {
+	width: var(--video-width);
+	aspect-ratio: var(--video-aspect-ratio);
+}
+
+:where(.video.vertical .video-player) {
+	aspect-ratio: var(--video-aspect-ratio-vertical);
+}

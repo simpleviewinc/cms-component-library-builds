@@ -1,0 +1,246 @@
+/* Trigger Button */
+
+:where(.share-button) {
+	/* Define all overridable variables at root for easy access */
+	--share-button-icon-btn-size: var(
+		--share-button-icon-btn-size-override,
+		2rem
+	);
+	--share-button-icon-container-size: var(
+		--share-button-icon-container-size-override,
+		1.25rem
+	);
+	--share-button-icon-font-size: var(
+		--share-button-icon-font-size-override,
+		1.125rem
+	);
+	--share-button-backdrop-filter: var(
+		--share-button-backdrop-filter-override,
+		var(--backdrop-blur-sm)
+	);
+	--share-button-backdrop-filter-text: var(
+		--share-button-backdrop-filter-override,
+		var(--backdrop-blur-md)
+	);
+	--share-button-icon-border-radius: var(
+		--share-button-icon-border-radius-override,
+		100%
+	);
+	--share-button-icon-padding-block-end: var(
+		--share-button-icon-padding-block-end-override,
+		1px
+	);
+	--share-button-text-border-radius: var(
+		--share-button-text-border-radius-override,
+		0.5rem
+	);
+	--share-button-text-padding: var(
+		--share-button-text-padding-override,
+		0.5625rem 0.75rem
+	);
+	--share-button-text-gap: var(
+		--share-button-text-gap-override,
+		0.625rem
+	);
+	--share-button-text-font-size: var(
+		--share-button-text-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--share-button-text-line-height: var(
+		--share-button-text-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--share-button-text-letter-spacing: var(
+		--share-button-text-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--share-button-text-font-weight: var(
+		--share-button-text-font-weight-override,
+		var(--font-weight-semibold)
+	);
+	--share-button-light-color: var(
+		--share-button-color-override,
+		var(--gray-800)
+	);
+	--share-button-light-bg: var(
+		--share-button-background-color-override,
+		var(--base-white)
+	);
+	--share-button-light-border: var(
+		--share-button-border-override,
+		1px solid var(--gray-300)
+	);
+	--share-button-light-bg-hover: var(
+		--share-button-background-color-hover-override,
+		var(--gray-200)
+	);
+	--share-button-light-bg-disabled: var(
+		--share-button-background-color-disabled-override,
+		var(--gray-100)
+	);
+	--share-button-light-color-disabled: var(
+		--share-button-light-color-disabled-override,
+		var(--gray-400)
+	);
+	--share-button-light-disabled-opacity: var(
+		--share-button-disabled-text-opacity-override,
+		1
+	);
+	--share-button-dark-color: var(
+		--share-button-color-override,
+		var(--base-white)
+	);
+	--share-button-dark-bg: var(
+		--share-button-background-color-override,
+		rgba(0, 0, 0, 0.5)
+	);
+	--share-button-dark-border: var(
+		--share-button-border-override,
+		none
+	);
+	--share-button-dark-bg-hover: var(
+		--share-button-background-color-hover-override,
+		rgba(0, 0, 0, 0.7)
+	);
+	--share-button-dark-bg-disabled: var(
+		--share-button-background-color-disabled-override,
+		rgba(0, 0, 0, 0.5)
+	);
+	--share-button-dark-disabled-opacity: var(
+		--share-button-disabled-text-opacity-override,
+		0.5
+	);
+	--share-button-disabled-cursor: var(
+		--share-button-disabled-cursor-override,
+		not-allowed
+	);
+	--share-button-menu-border-radius: var(
+		--share-button-menu-border-radius-override,
+		0.5rem
+	);
+	--share-button-menu-border: var(
+		--share-button-menu-border-override,
+		1px solid var(--gray-300)
+	);
+	--share-button-menu-bg: var(
+		--share-button-menu-background-override,
+		var(--base-white)
+	);
+	--share-button-menu-padding: var(
+		--share-button-menu-padding-override,
+		1rem 1.5rem
+	);
+	--share-button-menu-display: var(
+		--share-button-menu-display-override,
+		flex
+	);
+	--share-button-menu-gap: var(
+		--share-button-menu-gap-override,
+		0.375rem
+	);
+	--share-button-menu-item-border: var(
+		--share-button-menu-item-border-override,
+		1px solid var(--gray-300)
+	);
+	--share-button-menu-item-social-icon-color: var(
+		--share-button-menu-item-social-icon-color-override,
+		var(--icon-color)
+	);
+
+	/* Legacy support for icon button overrides */
+	--icon-btn-size-override: var(--share-button-icon-btn-size);
+	--icon-container-size-override: var(
+		--share-button-icon-container-size
+	);
+	--icon-font-size-override: var(--share-button-icon-font-size);
+}
+
+:where(.share-button.icon-only .share-button-trigger) {
+	backdrop-filter: var(--share-button-backdrop-filter);
+	border-radius: var(--share-button-icon-border-radius);
+	padding-block-end: var(--share-button-icon-padding-block-end);
+}
+
+:where(.share-button.with-text .share-button-trigger) {
+	backdrop-filter: var(--share-button-backdrop-filter-text);
+	border-radius: var(--share-button-text-border-radius);
+	padding: var(--share-button-text-padding);
+	gap: var(--share-button-text-gap);
+	font-size: var(--share-button-text-font-size);
+	line-height: var(--share-button-text-line-height);
+	letter-spacing: var(--share-button-text-letter-spacing);
+	font-weight: var(--share-button-text-font-weight);
+}
+
+:where(.share-button.light .share-button-trigger) {
+	color: var(--share-button-light-color);
+	background-color: var(--share-button-light-bg);
+	border: var(--share-button-light-border);
+}
+
+:where(.share-button.dark .share-button-trigger) {
+	color: var(--share-button-dark-color);
+	background-color: var(--share-button-dark-bg);
+	border: var(--share-button-dark-border);
+}
+
+@media (hover: hover) {
+	:where(.share-button.light
+			.share-button-trigger:not(:disabled):hover) {
+		background-color: var(--share-button-light-bg-hover);
+	}
+
+	:where(.share-button.dark
+			.share-button-trigger:not(:disabled):hover) {
+		background-color: var(--share-button-dark-bg-hover);
+	}
+}
+
+:where(.share-button.light .share-button-trigger:disabled) {
+	background-color: var(--share-button-light-bg-disabled);
+	color: var(--share-button-light-color-disabled);
+	cursor: var(--share-button-disabled-cursor);
+}
+
+:where(.share-button.dark .share-button-trigger:disabled) {
+	background-color: var(--share-button-dark-bg-disabled);
+	cursor: var(--share-button-disabled-cursor);
+}
+
+:where(.share-button.light
+		.share-button-trigger:disabled
+		:global(.icon), .share-button.light
+		.share-button-trigger:disabled
+		> span) {
+	opacity: var(--share-button-light-disabled-opacity);
+}
+
+:where(.share-button.dark
+		.share-button-trigger:disabled
+		:global(.icon), .share-button.dark
+		.share-button-trigger:disabled
+		> span) {
+	opacity: var(--share-button-dark-disabled-opacity);
+}
+
+/* Popover */
+
+:where(.share-button .share-menu) {
+	border-radius: var(--share-button-menu-border-radius);
+	border: var(--share-button-menu-border);
+	background-color: var(--share-button-menu-bg);
+	padding: var(--share-button-menu-padding);
+	display: var(--share-button-menu-display);
+	gap: var(--share-button-menu-gap);
+}
+
+:where(.share-button .share-menu-item) {
+	--social-icon-color: var(
+		--icon-color-override,
+		var(
+			--share-button-menu-item-social-icon-color,
+			var(--icon-color)
+		)
+	);
+	border: var(--share-button-menu-item-border);
+}

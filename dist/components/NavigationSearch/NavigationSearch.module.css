@@ -1,0 +1,201 @@
+:where(.nav-search) {
+	/* Define all overridable variables at root for easy access */
+	--nav-search-position: var(--nav-search-position-override, static);
+	--nav-search-z-index: var(
+		--nav-search-z-index-override,
+		var(--layer-2)
+	);
+	--nav-search-toggle-position: var(
+		--nav-search-toggle-position-override,
+		relative
+	);
+	--nav-search-toggle-display: var(
+		--nav-search-toggle-display-override,
+		flex
+	);
+	--nav-search-toggle-align-items: var(
+		--nav-search-toggle-align-items-override,
+		center
+	);
+	--nav-search-toggle-justify-content: var(
+		--nav-search-toggle-justify-content-override,
+		center
+	);
+	--nav-search-toggle-width: var(
+		--nav-search-toggle-width-override,
+		var(--space-6)
+	);
+	--nav-search-toggle-aspect-ratio: var(
+		--nav-search-toggle-aspect-ratio-override,
+		1
+	);
+	--nav-search-toggle-padding: var(
+		--nav-search-toggle-padding-override,
+		0
+	);
+	--nav-search-toggle-margin: var(
+		--nav-search-toggle-margin-override,
+		0
+	);
+	--nav-search-toggle-color: var(
+		--nav-search-toggle-color-override,
+		var(--base-white)
+	);
+	--nav-search-toggle-background: var(
+		--nav-search-toggle-background-override,
+		none
+	);
+	--nav-search-toggle-border: var(
+		--nav-search-toggle-border-override,
+		none
+	);
+	--nav-search-icon-transition: var(
+		--nav-search-icon-transition-override,
+		opacity 0.2s ease
+	);
+	--nav-search-open-icon-opacity: var(
+		--nav-search-open-icon-opacity-override,
+		1
+	);
+	--nav-search-close-icon-position: var(
+		--nav-search-close-icon-position-override,
+		absolute
+	);
+	--nav-search-close-icon-inset: var(
+		--nav-search-close-icon-inset-override,
+		50% auto auto 50%
+	);
+	--nav-search-close-icon-translate: var(
+		--nav-search-close-icon-translate-override,
+		-50% -50%
+	);
+	--nav-search-close-icon-opacity: var(
+		--nav-search-close-icon-opacity-override,
+		0
+	);
+	--nav-search-container-position: var(
+		--nav-search-container-position-override,
+		absolute
+	);
+	--nav-search-inset-top: var(--nav-search-inset-top-override, 100%);
+	--nav-search-inset-right: var(--nav-search-inset-right-override, 0);
+	--nav-search-container-min-width: var(
+		--nav-search-container-min-width-override,
+		26rem
+	);
+	--nav-search-container-padding-block: var(
+		--nav-search-container-padding-block-override,
+		var(--space-6)
+	);
+	--nav-search-container-padding-inline: var(
+		--nav-search-container-padding-inline-override,
+		var(--space-10)
+	);
+	--nav-search-container-background: var(
+		--nav-search-container-background-override,
+		var(--base-white)
+	);
+	--nav-search-container-border: var(
+		--nav-search-container-border-override,
+		1px solid var(--gray-200)
+	);
+	--nav-search-container-opacity: var(
+		--nav-search-container-opacity-override,
+		0
+	);
+	--nav-search-container-visibility: var(
+		--nav-search-container-visibility-override,
+		hidden
+	);
+	--nav-search-container-transition: var(
+		--nav-search-container-transition-override,
+		opacity 0.2s ease,
+		visibility 0.2s ease
+	);
+	--nav-search-inactive-pointer-events: var(
+		--nav-search-inactive-pointer-events-override,
+		none
+	);
+	--nav-search-active-open-icon-opacity: var(
+		--nav-search-active-open-icon-opacity-override,
+		0
+	);
+	--nav-search-active-close-icon-opacity: var(
+		--nav-search-active-close-icon-opacity-override,
+		1
+	);
+	--nav-search-active-container-opacity: var(
+		--nav-search-active-container-opacity-override,
+		1
+	);
+	--nav-search-active-container-visibility: var(
+		--nav-search-active-container-visibility-override,
+		visible
+	);
+
+	position: var(--nav-search-position);
+	z-index: var(--nav-search-z-index);
+}
+
+:where(.nav-search .search-toggle) {
+	position: var(--nav-search-toggle-position);
+	display: var(--nav-search-toggle-display);
+	align-items: var(--nav-search-toggle-align-items);
+	justify-content: var(--nav-search-toggle-justify-content);
+	width: var(--nav-search-toggle-width);
+	aspect-ratio: var(--nav-search-toggle-aspect-ratio);
+	padding: var(--nav-search-toggle-padding);
+	margin: var(--nav-search-toggle-margin);
+	color: var(--nav-search-toggle-color);
+	background: var(--nav-search-toggle-background);
+	border: var(--nav-search-toggle-border);
+}
+
+:where(.nav-search .open-icon, .nav-search .close-icon) {
+	transition: var(--nav-search-icon-transition);
+}
+
+:where(.nav-search .open-icon) {
+	opacity: var(--nav-search-open-icon-opacity);
+}
+
+:where(.nav-search .close-icon) {
+	position: var(--nav-search-close-icon-position);
+	inset: var(--nav-search-close-icon-inset);
+	translate: var(--nav-search-close-icon-translate);
+	opacity: var(--nav-search-close-icon-opacity);
+}
+
+:where(.nav-search .search-container) {
+	position: var(--nav-search-container-position);
+	inset: var(--nav-search-inset-top) var(--nav-search-inset-right)
+		auto auto;
+	min-width: var(--nav-search-container-min-width);
+	padding-block: var(--nav-search-container-padding-block);
+	padding-inline: var(--nav-search-container-padding-inline);
+	background: var(--nav-search-container-background);
+	border: var(--nav-search-container-border);
+	opacity: var(--nav-search-container-opacity);
+	visibility: var(--nav-search-container-visibility);
+	transition: var(--nav-search-container-transition);
+}
+
+:where(.nav-search:not(.active))
+	:where(.search-container, .search-container *) {
+	pointer-events: var(--nav-search-inactive-pointer-events);
+}
+
+/*----- active search -----*/
+
+:where(.nav-search.active .open-icon) {
+	opacity: var(--nav-search-active-open-icon-opacity);
+}
+
+:where(.nav-search.active .close-icon) {
+	opacity: var(--nav-search-active-close-icon-opacity);
+}
+
+:where(.nav-search.active .search-container) {
+	opacity: var(--nav-search-active-container-opacity);
+	visibility: var(--nav-search-active-container-visibility);
+}

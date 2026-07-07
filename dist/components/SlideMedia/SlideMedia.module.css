@@ -1,0 +1,222 @@
+:where(.img-cont) {
+	/* Define all overridable variables at root for easy access */
+	--slide-media-image-height: var(
+		--slide-media-image-height-override,
+		100%
+	);
+	--slide-media-bg: var(--slide-media-bg-override, transparent);
+	--slide-media-border-radius: var(
+		--slide-media-border-radius-override,
+		0
+	);
+	--slide-media-overflow: var(
+		--slide-media-overflow-override,
+		inherit
+	);
+	--slide-media-display: var(--slide-media-display-override, grid);
+	--slide-media-grid-template-columns: var(
+		--slide-media-grid-template-columns-override,
+		1fr
+	);
+	--slide-media-grid-template-rows: var(
+		--slide-media-grid-template-rows-override,
+		1fr
+	);
+	--slide-media-grid-column: var(
+		--slide-media-grid-column-override,
+		1 / 1
+	);
+	--slide-media-grid-row: var(--slide-media-grid-row-override, 1 / 1);
+	--slide-media-position: var(
+		--slide-media-position-override,
+		relative
+	);
+	--slide-media-z-index: var(
+		--slide-media-z-index-override,
+		var(--layer-1)
+	);
+	--slide-media-width: var(--slide-media-width-override, 100%);
+	--slide-media-aspect-ratio: var(
+		--slide-media-aspect-ratio-override,
+		var(--aspect-ratio-override, var(--aspect-ratio))
+	);
+	--slide-media-link-pointer-events: var(
+		--slide-media-link-pointer-events-override,
+		all
+	);
+	--slide-media-after-content: var(
+		--slide-media-after-content-override,
+		''
+	);
+	--slide-media-after-position: var(
+		--slide-media-after-position-override,
+		absolute
+	);
+	--slide-media-after-z-index: var(
+		--slide-media-after-z-index-override,
+		var(--layer-2)
+	);
+	--slide-media-after-inset: var(
+		--slide-media-after-inset-override,
+		0
+	);
+	--slide-media-after-pointer-events: var(
+		--slide-media-after-pointer-events-override,
+		none
+	);
+	--slide-media-link-display: var(
+		--slide-media-link-display-override,
+		block
+	);
+	--slide-media-link-width: var(
+		--slide-media-link-width-override,
+		100%
+	);
+	--slide-media-link-height: var(
+		--slide-media-link-height-override,
+		100%
+	);
+	--slide-media-link-text-decoration: var(
+		--slide-media-link-text-decoration-override,
+		none
+	);
+	--slide-media-link-color: var(
+		--slide-media-link-color-override,
+		inherit
+	);
+	--slide-media-image-object-fit: var(
+		--slide-media-image-object-fit-override,
+		cover
+	);
+	--slide-media-play-button-z-index: var(
+		--slide-media-play-button-z-index-override,
+		var(--layer-4)
+	);
+	--slide-media-play-button-bg: var(
+		--slide-media-play-button-bg-override,
+		transparent
+	);
+	--slide-media-lightbox-button-align-self: var(
+		--slide-media-lightbox-button-align-self-override,
+		center
+	);
+	--slide-media-lightbox-button-justify-self: var(
+		--slide-media-lightbox-button-justify-self-override,
+		center
+	);
+	--slide-media-lightbox-button-height: var(
+		--slide-media-lightbox-button-height-override,
+		fit-content
+	);
+	--slide-media-lightbox-button-width: var(
+		--slide-media-lightbox-button-width-override,
+		fit-content
+	);
+	--slide-media-lightbox-button-border-radius: var(
+		--slide-media-lightbox-button-border-radius-override,
+		var(--radius-full)
+	);
+	--slide-media-lightbox-button-padding: var(
+		--slide-media-lightbox-button-padding-override,
+		0
+	);
+	--slide-media-lightbox-button-z-index: var(
+		--slide-media-lightbox-button-z-index-override,
+		var(--layer-4)
+	);
+	--slide-media-tb-button-position: var(
+		--slide-media-tb-button-position-override,
+		absolute
+	);
+	--slide-media-tb-button-inset: var(
+		--slide-media-tb-button-inset-override,
+		var(--image-padding) var(--image-padding) auto auto
+	);
+	--slide-media-tb-button-z-index: var(
+		--slide-media-tb-button-z-index-override,
+		var(--layer-4)
+	);
+	--slide-media-tb-button-display: var(
+		--slide-media-tb-button-display-override,
+		flex
+	);
+	--slide-media-tb-button-align-items: var(
+		--slide-media-tb-button-align-items-override,
+		center
+	);
+	--slide-media-tb-button-justify-content: var(
+		--slide-media-tb-button-justify-content-override,
+		center
+	);
+
+	display: var(--slide-media-display);
+	grid-template-columns: var(--slide-media-grid-template-columns);
+	grid-template-rows: var(--slide-media-grid-template-rows);
+}
+
+:where(.img-cont .image-wrapper),
+:where(.img-cont :global(.lightbox-media)),
+:where(.img-cont :global(.lightbox-button)) {
+	grid-column: var(--slide-media-grid-column);
+	grid-row: var(--slide-media-grid-row);
+}
+
+:where(.img-cont, .img-cont .slide-image) {
+	position: var(--slide-media-position);
+	z-index: var(--slide-media-z-index);
+	width: var(--slide-media-width);
+	aspect-ratio: var(--slide-media-aspect-ratio);
+}
+
+:where(.img-cont) :where(a, button) {
+	pointer-events: var(--slide-media-link-pointer-events);
+}
+
+:where(.img-cont)::after {
+	content: var(--slide-media-after-content);
+	position: var(--slide-media-after-position);
+	z-index: var(--slide-media-after-z-index);
+	inset: var(--slide-media-after-inset);
+	background: var(--slide-media-bg);
+	pointer-events: var(--slide-media-after-pointer-events);
+	border-radius: var(--slide-media-border-radius);
+}
+
+:where(.img-cont :global(.link)) {
+	display: var(--slide-media-link-display);
+	width: var(--slide-media-link-width);
+	height: var(--slide-media-link-height);
+	text-decoration: var(--slide-media-link-text-decoration);
+	color: var(--slide-media-link-color);
+}
+
+:where(.img-cont .slide-image) {
+	height: var(--slide-media-image-height);
+	object-fit: var(--slide-media-image-object-fit);
+	border-radius: var(--slide-media-border-radius);
+	overflow: var(--slide-media-overflow);
+}
+
+:where(.img-cont .play-button) {
+	z-index: var(--slide-media-play-button-z-index);
+	background-color: var(--slide-media-play-button-bg);
+}
+
+:where(.img-cont :global(.lightbox-button)) {
+	align-self: var(--slide-media-lightbox-button-align-self);
+	justify-self: var(--slide-media-lightbox-button-justify-self);
+	height: var(--slide-media-lightbox-button-height);
+	width: var(--slide-media-lightbox-button-width);
+	border-radius: var(--slide-media-lightbox-button-border-radius);
+	padding: var(--slide-media-lightbox-button-padding);
+	z-index: var(--slide-media-lightbox-button-z-index);
+}
+
+:where(.img-cont .tb-button) {
+	position: var(--slide-media-tb-button-position);
+	inset: var(--slide-media-tb-button-inset);
+	z-index: var(--slide-media-tb-button-z-index);
+	display: var(--slide-media-tb-button-display);
+	align-items: var(--slide-media-tb-button-align-items);
+	justify-content: var(--slide-media-tb-button-justify-content);
+}

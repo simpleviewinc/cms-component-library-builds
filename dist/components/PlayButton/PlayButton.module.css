@@ -1,0 +1,61 @@
+:where(.play-button) {
+	/* Define all overridable variables at root for easy access */
+	--play-button-border: var(--play-button-border-override, 0);
+	--play-button-border-radius: var(
+		--play-button-border-radius-override,
+		var(--radius-full)
+	);
+	--play-button-background: var(
+		--play-button-background-override,
+		none
+	);
+	--play-button-margin: var(--play-button-margin-override, 0);
+	--play-button-padding: var(--play-button-padding-override, 0);
+	--play-button-backdrop-filter: var(
+		--play-button-backdrop-filter-override,
+		var(--backdrop-blur-md)
+	);
+	--play-button-webkit-backdrop-filter: var(
+		--play-button-webkit-backdrop-filter-override,
+		var(--backdrop-blur-md)
+	);
+	--play-button-fill: var(
+		--play-button-fill-override,
+		rgba(255, 255, 255, 0.5)
+	);
+	--play-button-fill-transition: var(
+		--play-button-fill-transition-override,
+		fill 0.3s ease-out
+	);
+	--play-button-fill-focus: var(
+		--play-button-fill-focus-override,
+		rgba(255, 255, 255, 0.7)
+	);
+	--play-button-fill-hover: var(
+		--play-button-fill-hover-override,
+		rgba(255, 255, 255, 0.7)
+	);
+
+	border: var(--play-button-border);
+	border-radius: var(--play-button-border-radius);
+	background: var(--play-button-background);
+	margin: var(--play-button-margin);
+	padding: var(--play-button-padding);
+	backdrop-filter: var(--play-button-backdrop-filter);
+	-webkit-backdrop-filter: var(--play-button-webkit-backdrop-filter);
+}
+
+:where(.play-button svg [data-sv-play-button-fill-path]) {
+	fill: var(--play-button-fill);
+	transition: var(--play-button-fill-transition);
+}
+
+:where(.play-button:focus-visible svg [data-sv-play-button-fill-path]) {
+	fill: var(--play-button-fill-focus);
+}
+
+@media (hover: hover) {
+	:where(.play-button:hover svg [data-sv-play-button-fill-path]) {
+		fill: var(--play-button-fill-hover);
+	}
+}

@@ -1,0 +1,319 @@
+/*===========================================*/
+/*=====----- DEFAULT (PRIMARY) NAV -----=====*/
+/*===========================================*/
+
+:where(.cascading-nav) {
+	--cascading-nav-padding-vertical: var(
+		--cascading-nav-padding-vertical-override,
+		27px
+	);
+	--cascading-nav-padding-horizontal: var(
+		--cascading-nav-padding-horizontal-override,
+		40px
+	);
+	--cascading-nav-top-level-gap: var(
+		--cascading-nav-top-level-gap-override,
+		24px
+	);
+	--cascading-nav-dropdown-padding-vertical: var(
+		--cascading-nav-dropdown-padding-vertical-override,
+		40px
+	);
+	--cascading-nav-dropdown-padding-horizontal: var(
+		--cascading-nav-dropdown-padding-horizontal-override,
+		40px
+	);
+	--cascading-nav-align-items: var(
+		--cascading-nav-align-items-override,
+		baseline
+	);
+	--cascading-nav-nav-item-control-gap: var(
+		--cascading-nav-nav-item-control-gap-override,
+		var(--space-1)
+	);
+	--cascading-nav-dropdown-toggle-width: var(
+		--cascading-nav-dropdown-toggle-width-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-toggle-height: var(
+		--cascading-nav-dropdown-toggle-height-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-toggle-color: var(
+		--cascading-nav-dropdown-toggle-color-override,
+		var(--base-white)
+	);
+	--cascading-nav-dropdown-toggle-icon-font-size-override: var(
+		--font-size-text-sm
+	);
+	--cascading-nav-nav-link-font-size: var(
+		--cascading-nav-nav-link-font-size-override,
+		var(--font-size-text-md)
+	);
+	--cascading-nav-nav-link-line-height: var(
+		--cascading-nav-nav-link-line-height-override,
+		var(--font-lineheight-text-md)
+	);
+	--cascading-nav-nav-link-letter-spacing: var(
+		--cascading-nav-nav-link-letter-spacing-override,
+		var(--font-letterspacing-text-md)
+	);
+	--cascading-nav-nav-link-color: var(
+		--cascading-nav-nav-link-color-override,
+		var(--gray-950)
+	);
+	--cascading-nav-nav-link-level-1-font-weight: var(
+		--cascading-nav-nav-link-level-1-font-weight-override,
+		var(--font-weight-medium)
+	);
+	--cascading-nav-nav-link-level-1-font-size: var(
+		--cascading-nav-nav-link-level-1-font-size-override,
+		var(--font-size-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-line-height: var(
+		--cascading-nav-nav-link-level-1-line-height-override,
+		var(--font-lineheight-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing-override,
+		var(--font-letterspacing-text-lg)
+	);
+	--cascading-nav-nav-link-level-1-color: var(
+		--cascading-nav-nav-link-level-1-color-override,
+		var(--base-white)
+	);
+	--cascading-nav-nav-link-level-1-focus-outline: var(
+		--cascading-nav-nav-link-level-1-focus-outline-override,
+		var(--ring-brand-white)
+	);
+	--cascading-nav-dropdown-menu-width: var(
+		--cascading-nav-dropdown-menu-width-override,
+		315px
+	);
+	--cascading-nav-dropdown-menu-bg: var(
+		--cascading-nav-dropdown-menu-bg-override,
+		var(--base-white)
+	);
+	--cascading-nav-dropdown-menu-border: var(
+		--cascading-nav-dropdown-menu-border-override,
+		1px solid var(--gray-200)
+	);
+	--cascading-nav-dropdown-inner-gap: var(
+		--cascading-nav-dropdown-inner-gap-override,
+		var(--space-4)
+	);
+	--cascading-nav-dropdown-menu-nested-width: var(
+		--cascading-nav-dropdown-menu-nested-width-override,
+		292px
+	);
+	--cascading-nav-dropdown-menu-nav-item-min-block-size: var(
+		--cascading-nav-dropdown-menu-nav-item-min-block-size-override,
+		var(--space-6)
+	);
+	--cascading-nav-dropdown-toggle-dropdown-color: var(
+		--cascading-nav-dropdown-toggle-dropdown-color-override,
+		var(--gray-500)
+	);
+
+	position: relative;
+	align-items: var(--cascading-nav-align-items);
+	/* Expose legacy variables for backward compatibility */
+	--padding-vertical: var(--cascading-nav-padding-vertical);
+	--padding-horizontal: var(--cascading-nav-padding-horizontal);
+	--top-level-gap: var(--cascading-nav-top-level-gap);
+	--dropdown-padding-vertical: var(
+		--cascading-nav-dropdown-padding-vertical
+	);
+	--dropdown-padding-horizontal: var(
+		--cascading-nav-dropdown-padding-horizontal
+	);
+	--align-items: var(--cascading-nav-align-items);
+}
+
+:where(.cascading-nav .nav-list) {
+	display: flex;
+	align-items: baseline;
+	gap: 8px 0;
+	padding: 0;
+	margin: 0;
+	list-style: none;
+}
+
+:where(.cascading-nav :global(.nav-item)) {
+	inline-size: auto;
+}
+
+:where(.cascading-nav :global(.nav-item.level-1)) {
+	padding: var(--cascading-nav-padding-vertical)
+		calc(var(--cascading-nav-top-level-gap) / 2);
+}
+
+:where(.cascading-nav :global(.nav-item.level-1):first-child) {
+	padding-left: var(--cascading-nav-padding-horizontal);
+}
+
+:where(.cascading-nav :global(.nav-item.level-1):last-child) {
+	padding-right: var(--cascading-nav-padding-horizontal);
+}
+
+:where(.cascading-nav :global(.nav-item-control)) {
+	position: relative;
+	gap: var(--cascading-nav-nav-item-control-gap);
+}
+
+:where(.cascading-nav :global(.dropdown-toggle.level-1)) {
+	position: absolute;
+	inset: 50% 0 auto auto;
+	translate: 100% -50%;
+	width: var(--cascading-nav-dropdown-toggle-width);
+	height: var(--cascading-nav-dropdown-toggle-height);
+	min-width: 0;
+	min-height: 0;
+	color: var(--cascading-nav-dropdown-toggle-color);
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+:where(.cascading-nav :global(.dropdown-toggle.level-1)):focus {
+	opacity: 1;
+}
+
+:where(.cascading-nav
+		:global(.dropdown-toggle.level-1)
+		:global(.icon)) {
+	--icon-font-size-override: var(
+		--cascading-nav-dropdown-toggle-icon-font-size-override
+	);
+}
+
+:where(.cascading-nav :global(.nav-link)) {
+	font-size: var(--cascading-nav-nav-link-font-size);
+	line-height: var(--cascading-nav-nav-link-line-height);
+	letter-spacing: var(--cascading-nav-nav-link-letter-spacing);
+	color: var(--cascading-nav-nav-link-color);
+}
+
+:where(.cascading-nav :global(.nav-link)):visited {
+	color: var(--cascading-nav-nav-link-color);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)) {
+	font-weight: var(--cascading-nav-nav-link-level-1-font-weight);
+	font-size: var(--cascading-nav-nav-link-level-1-font-size);
+	line-height: var(--cascading-nav-nav-link-level-1-line-height);
+	letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing
+	);
+	color: var(--cascading-nav-nav-link-level-1-color);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)):visited {
+	color: var(--cascading-nav-nav-link-level-1-color);
+}
+
+:where(.cascading-nav :global(.nav-link.level-1)):focus-visible,
+:where(.cascading-nav :global(.dropdown-toggle.level-1)):focus-visible {
+	outline: var(--cascading-nav-nav-link-level-1-focus-outline);
+}
+
+/*----- dropdown menus -----*/
+
+:where(.cascading-nav :global(.dropdown-menu)) {
+	position: absolute;
+	top: 100%;
+	left: 0;
+	z-index: var(--layer-2);
+	display: block;
+	width: var(--cascading-nav-dropdown-menu-width);
+	height: auto;
+	padding: var(--cascading-nav-dropdown-padding-vertical) 0;
+	background: var(--cascading-nav-dropdown-menu-bg);
+	border: var(--cascading-nav-dropdown-menu-border);
+	overflow: visible;
+	transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+:where(.cascading-nav :global(.dropdown-inner)) {
+	gap: var(--cascading-nav-dropdown-inner-gap);
+	padding: 0;
+}
+
+:where(.cascading-nav :global(.dropdown-menu .dropdown-menu)) {
+	top: calc(var(--cascading-nav-dropdown-padding-vertical) * -1);
+	left: 100%;
+	width: var(--cascading-nav-dropdown-menu-nested-width);
+}
+
+:where(.cascading-nav :global(.dropdown-menu .nav-item)) {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	inline-size: 100%;
+	min-block-size: var(
+		--cascading-nav-dropdown-menu-nav-item-min-block-size
+	);
+	padding: 0 var(--cascading-nav-dropdown-padding-horizontal);
+}
+
+:where(.cascading-nav :global(.dropdown-menu .nav-link)) {
+	flex-grow: 1;
+}
+
+:where(.cascading-nav
+		:global(.dropdown-menu)
+		:global(.dropdown-toggle)) {
+	color: var(--cascading-nav-dropdown-toggle-dropdown-color);
+}
+
+/*----- dropdowns positioned on left -----*/
+
+:where(.cascading-nav
+		:global(.dropdown-menu.position-left .dropdown-menu)) {
+	left: auto;
+	right: 100%;
+}
+
+/*===================================*/
+/*=====----- SECONDARY NAV -----=====*/
+/*===================================*/
+
+:where(.cascading-nav.secondary) {
+	--cascading-nav-padding-vertical: var(
+		--cascading-nav-padding-vertical-override,
+		15.5px
+	);
+	--cascading-nav-nav-link-font-size: var(
+		--cascading-nav-nav-link-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--cascading-nav-nav-link-line-height: var(
+		--cascading-nav-nav-link-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--cascading-nav-nav-link-letter-spacing: var(
+		--cascading-nav-nav-link-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-font-size: var(
+		--cascading-nav-nav-link-level-1-font-size-override,
+		var(--font-size-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-line-height: var(
+		--cascading-nav-nav-link-level-1-line-height-override,
+		var(--font-lineheight-text-sm)
+	);
+	--cascading-nav-nav-link-level-1-letter-spacing: var(
+		--cascading-nav-nav-link-level-1-letter-spacing-override,
+		var(--font-letterspacing-text-sm)
+	);
+
+	/* Update legacy variables */
+	--padding-vertical: var(--cascading-nav-padding-vertical);
+}
+
+:where(.cascading-nav.secondary :global(.nav-link)),
+:where(.cascading-nav.secondary :global(.nav-link.level-1)) {
+	font-size: var(--cascading-nav-nav-link-font-size);
+	line-height: var(--cascading-nav-nav-link-line-height);
+	letter-spacing: var(--cascading-nav-nav-link-letter-spacing);
+}
