@@ -104,7 +104,6 @@ const TrailMap = ({
 			<LightboxMedia
 				isOpen={isOpen}
 				setIsOpen={setIsOpen}
-				type='component'
 				media={mapComponent}
 			/>
 		</>

@@ -3,10 +3,9 @@ import React, { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import { axe, toHaveNoViolations } from 'jest-axe';
 import userEvent from '@testing-library/user-event';
-import LightboxMedia from './LightboxMedia';
-import { LightboxImageProps } from './LightboxImage';
-import { LightboxSliderProps } from '../LightboxSlider';
-import { LightboxVideoProps } from '../LightboxVideo';
+import LightboxMedia, {
+	LightboxMediaContent,
+} from './LightboxMedia';
 import LightboxButton from '../LightboxButton';
 import Image from '../Image';
 import {
@@ -24,17 +23,12 @@ jest.mock('react', () => ({
 }));
 
 export type DemoProps = {
-	type: 'slider' | 'video' | 'image';
-	media?:
-		| LightboxSliderProps
-		| LightboxVideoProps
-		| LightboxImageProps;
+	media?: LightboxMediaContent;
 };
 
 describe('LightboxMedia', () => {
 	const Demo = ({
-		type = 'image',
-		media = { id: '1', defaultSource: { url: '' } },
+		media = { kind: 'image', id: '1', defaultSource: { url: '' } },
 	}: DemoProps) => {
 		const [lightBoxOpen, setLightBoxOpen] = useState<
 			boolean | boolean[]
@@ -68,7 +62,6 @@ describe('LightboxMedia', () => {
 				<LightboxMedia
 					isOpen={lightBoxOpen}
 					setIsOpen={setLightBoxOpen}
-					type={type}
 					media={media}
 					data-testid='lightbox-media'
 				/>
@@ -79,8 +72,8 @@ describe('LightboxMedia', () => {
 	it('renders the lightbox media component', () => {
 		render(
 			<Demo
-				type='image'
 				media={{
+					kind: 'image',
 					id: '1',
 					defaultSource: { url: '' },
 				}}
@@ -96,8 +89,8 @@ describe('LightboxMedia', () => {
 		const testCaption = 'Test caption';
 		render(
 			<Demo
-				type='video'
 				media={{
+					kind: 'video',
 					source: testSource,
 					caption: testCaption,
 					isOpen: true,
@@ -117,8 +110,8 @@ describe('LightboxMedia', () => {
 		const testCaption = 'Test caption';
 		render(
 			<Demo
-				type='image'
 				media={{
+					kind: 'image',
 					id: '1',
 					defaultSource: { url: testUrl },
 					credit: testCredit,
@@ -151,8 +144,8 @@ describe('LightboxMedia', () => {
 		}));
 		render(
 			<Demo
-				type='slider'
 				media={{
+					kind: 'slider',
 					items: mappedTestSliderItems,
 					showDots: true,
 					isOpen: true,
@@ -179,8 +172,8 @@ describe('LightboxMedia', () => {
 	it('should not have any testable a11y violations', async () => {
 		const { container } = render(
 			<Demo
-				type='image'
 				media={{
+					kind: 'image',
 					id: '1',
 					defaultSource: { url: '' },
 				}}

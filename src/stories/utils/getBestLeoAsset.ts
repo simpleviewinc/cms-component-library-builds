@@ -1,21 +1,31 @@
-import { LightboxMediaProps } from '../../components/LightboxMedia/LightboxMedia';
+import { LightboxMediaContent } from '../../components/LightboxMedia/LightboxMedia';
 import { ImageType } from '../../types/shared';
 
 export function getBestLeoAsset({
 	sliderMedia,
 	asset,
 }: {
-	sliderMedia?: LightboxMediaProps['media'];
+	sliderMedia?: LightboxMediaContent;
 	asset?: ImageType;
 }): ImageType | undefined {
-	const sliderMediaItems =
-		sliderMedia && 'items' in sliderMedia ? sliderMedia.items : [];
-
 	if (asset) {
 		return asset;
 	}
 
-	const firstSliderAsset = sliderMediaItems.find(
+	if (!sliderMedia || !('kind' in sliderMedia)) {
+		return undefined;
+	}
+
+	if (sliderMedia.kind === 'image') {
+		const { kind: _kind, ...imageProps } = sliderMedia;
+		return imageProps;
+	}
+
+	if (sliderMedia.kind !== 'slider') {
+		return undefined;
+	}
+
+	const firstSliderAsset = sliderMedia.items.find(
 		(item) => item.type === 'image',
 	);
 

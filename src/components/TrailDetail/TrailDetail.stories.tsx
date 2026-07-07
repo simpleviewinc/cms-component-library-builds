@@ -99,6 +99,7 @@ const coreTrailData = {
 };
 
 const sliderMedia = {
+	kind: 'slider' as const,
 	items: mappedSliderItems,
 	showDots: false,
 	isOpen: true,
@@ -116,6 +117,7 @@ export const TrailCustom = Template.bind({});
 TrailCustom.args = {
 	...coreTrailData,
 	sliderMedia: {
+		kind: 'slider' as const,
 		items: mappedSliderItems,
 		showDots: false,
 		isOpen: true,

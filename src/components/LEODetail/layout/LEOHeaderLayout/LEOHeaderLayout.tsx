@@ -156,31 +156,40 @@ const LEOHeaderLayout = ({
 								<LightboxMedia
 									isOpen={isOpen}
 									setIsOpen={setIsOpen}
-									type={
+									media={
 										media.length === 1
-											? 'image'
-											: 'slider'
+											? {
+													kind: 'image',
+													id: media[0].id,
+													defaultSource:
+														media[0]
+															.defaultSource,
+													caption:
+														media[0].caption,
+													credit: media[0].credit,
+												}
+											: {
+													kind: 'slider',
+													showDots: false,
+													isOpen: true,
+													items: media.map(
+														({
+															id: _id,
+															defaultSource,
+															caption,
+															credit,
+														}) => ({
+															_id,
+															source: defaultSource?.url,
+															type: 'image',
+															defaultImage:
+																defaultSource?.url,
+															caption,
+															credit,
+														}),
+													),
+												}
 									}
-									media={{
-										showDots: false,
-										isOpen: true,
-										items: media.map(
-											({
-												id: _id,
-												defaultSource,
-												caption,
-												credit,
-											}) => ({
-												_id,
-												source: defaultSource?.url,
-												type: 'image',
-												defaultImage:
-													defaultSource?.url,
-												caption,
-												credit,
-											}),
-										),
-									}}
 								/>
 							</>
 						)}

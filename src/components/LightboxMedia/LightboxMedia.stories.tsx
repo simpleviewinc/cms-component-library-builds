@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { StoryFn, Meta } from '@storybook/react-webpack5';
-import LightboxMedia from './LightboxMedia';
+import LightboxMedia, {
+	LightboxMediaContent,
+} from './LightboxMedia';
 import LightboxButton from '../LightboxButton';
-import { LightboxSliderProps } from '../LightboxSlider';
-import { LightboxVideoProps } from '../LightboxVideo';
-import { LightboxImageProps } from './LightboxImage';
 import Image from '../Image';
 import {
 	mediaGallery,
@@ -19,20 +18,16 @@ import {
 import { getAssetUrl } from '../../utils/utils';
 
 export type DemoProps = {
-	type: 'slider' | 'video' | 'image';
-	media:
-		| LightboxSliderProps
-		| LightboxVideoProps
-		| LightboxImageProps;
+	media: LightboxMediaContent;
 };
 
 const Demo = ({
-	type = 'image',
-	media = { id: '1', defaultSource: { url: '' } },
+	media = { kind: 'image', id: '1', defaultSource: { url: '' } },
 }: DemoProps) => {
 	const [lightBoxOpen, setLightBoxOpen] = useState<
 		boolean | boolean[]
 	>(false);
+	const mediaKind = 'kind' in media ? media.kind : 'component';
 
 	return (
 		<>
@@ -48,7 +43,7 @@ const Demo = ({
 					isOpen={lightBoxOpen}
 					setIsOpen={setLightBoxOpen}
 				>
-					<h5>{`Click me, I'm a LightboxMedia ${type} component`}</h5>
+					<h5>{`Click me, I'm a LightboxMedia ${mediaKind} component`}</h5>
 					<Image
 						id={mediaGallery.asset._id}
 						defaultSource={{
@@ -62,7 +57,6 @@ const Demo = ({
 			<LightboxMedia
 				isOpen={lightBoxOpen}
 				setIsOpen={setLightBoxOpen}
-				type={type}
 				media={media}
 			/>
 		</>
@@ -78,8 +72,8 @@ const Template: StoryFn<DemoProps> = (args) => <Demo {...args} />;
 
 export const WithSingleImage = Template.bind({});
 WithSingleImage.args = {
-	type: 'image',
 	media: {
+		kind: 'image',
 		id: '1',
 		defaultSource: {
 			url: getAssetUrl({ asset: mediaGallery.asset }),
@@ -91,8 +85,8 @@ WithSingleImage.args = {
 
 export const WithSingleTallImage = Template.bind({});
 WithSingleTallImage.args = {
-	type: 'image',
 	media: {
+		kind: 'image',
 		id: '1',
 		defaultSource: {
 			url: getAssetUrl({ asset: mediaGalleryTall.asset }),
@@ -104,8 +98,8 @@ WithSingleTallImage.args = {
 
 export const WithSingleVideo = Template.bind({});
 WithSingleVideo.args = {
-	type: 'video',
 	media: {
+		kind: 'video',
 		source: 'https://youtu.be/UYvYYGDJ8Ko',
 		caption: 'Test caption',
 		isOpen: true,
@@ -133,8 +127,8 @@ const mappedSliderItems = sliderItems.map((item) => ({
 }));
 
 WithSlider.args = {
-	type: 'slider',
 	media: {
+		kind: 'slider',
 		items: mappedSliderItems,
 		showDots: false,
 		isOpen: true,

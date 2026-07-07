@@ -7,7 +7,8 @@ import type {
 	SVComponentWithRef,
 } from '../../../types/shared';
 import LightboxMedia, {
-	LightboxMediaProps,
+	LightboxMediaImage,
+	LightboxMediaSlider,
 } from '../../LightboxMedia/LightboxMedia';
 import { GenerateSourcesProps } from '../../../hooks';
 import Image from '../../Image';
@@ -20,7 +21,7 @@ export type TrailImageProps = {
 	/**
 	 * Array of images or videos that will display in a Lightbox.
 	 */
-	sliderMedia?: LightboxMediaProps['media'];
+	sliderMedia?: LightboxMediaSlider | LightboxMediaImage;
 	/**
 	 * Sets the format of the primary asset.
 	 */
@@ -54,9 +55,11 @@ const TrailImage = ({
 
 	const [isOpen, setIsOpen] = useState<boolean | boolean[]>(false);
 	const slideCount =
-		sliderMedia && 'items' in sliderMedia
+		sliderMedia?.kind === 'slider'
 			? sliderMedia.items.length
-			: 0;
+			: sliderMedia?.kind === 'image'
+				? 1
+				: 0;
 
 	return (
 		<ErrorBoundary name='Trail Image'>
@@ -96,7 +99,6 @@ const TrailImage = ({
 						<LightboxMedia
 							isOpen={isOpen}
 							setIsOpen={setIsOpen}
-							type={slideCount === 1 ? 'image' : 'slider'}
 							media={sliderMedia}
 						/>
 					</>
@@ -119,7 +121,6 @@ const TrailImage = ({
 					<LightboxMedia
 						isOpen={isOpen}
 						setIsOpen={setIsOpen}
-						type={slideCount === 1 ? 'image' : 'slider'}
 						media={sliderMedia}
 					/>
 				</>

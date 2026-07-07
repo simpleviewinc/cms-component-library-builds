@@ -128,11 +128,11 @@ const CoverLayoutTemplate = ({
 					</LightboxButton>
 					<LightboxMedia
 						media={{
+							kind: 'video',
 							source: asset.defaultSource.url,
 							caption: asset.altText,
 							isOpen: lightBoxOpen,
 						}}
-						type='video'
 						isOpen={lightBoxOpen}
 						setIsOpen={setLightBoxOpen}
 						aria-hidden={!lightBoxOpen}
