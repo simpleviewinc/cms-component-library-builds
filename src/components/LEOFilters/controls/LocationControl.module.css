@@ -1,9 +1,0 @@
-.location-control {
-	display: flex;
-	flex-direction: column;
-	gap: var(--location-control-gap);
-	--location-control-gap: var(
-		--leo-filters-location-control-gap-override,
-		var(--location-control-gap-override, 0.5rem)
-	);
-}

@@ -1,9 +1,0 @@
-:where(.hide-on-mobile) {
-	display: none;
-}
-
-@container (min-width: 37.5em) {
-	:where(:global(.leo-slide:not(.sm)) .hide-on-mobile) {
-		display: inline-flex;
-	}
-}
